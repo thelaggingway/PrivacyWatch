@@ -592,7 +592,7 @@
       "incident": false,
       "training": {
         "label": "On by default",
-        "detail": "Free Gemini App and AI Studio: training ON. Used to improve Google products and ML technologies. Paying for Gemini Advanced does NOT change this — same policy as free.",
+        "detail": "Free Gemini App and AI Studio: training ON. Used to improve Google products and ML technologies. Paying for Gemini Advanced does NOT change this — same policy as free. Google uses your History to train generative AI models and personalize your experience, depending on your settings.",
         "default": "on",
         "optOut": "setting"
       },
@@ -617,7 +617,7 @@
       "sourceUrl": "https://support.google.com/gemini/answer/13594961",
       "privacyUrl": "https://support.google.com/gemini/answer/13594961",
       "sourceDate": "2026-12-04",
-      "notes": "Critical: paying for Gemini Advanced does NOT improve privacy. Training is on by default regardless of subscription tier. Opt-out via 'Keep Activity' setting — but disabling it also removes chat history. Privacy Hub (last updated December 2, 2026). Re-verified 2026-12-04: temporary / History-off chats are now retained 'around two months' (the hub said 72 hours on 2026-09-30); 18-month default, 3/36-month options, 3-year human-review retention, and the training rules are unchanged.",
+      "notes": "Critical: paying for Gemini Advanced does NOT improve privacy. Training is on by default regardless of subscription tier. Opt-out via the Gemini History settings (formerly called Keep Activity); turning History off also removes chat history. Privacy Hub (last updated December 2, 2026). Re-verified 2026-12-04: the hub renamed Gemini Apps Activity to Gemini History and Keep Activity to the History setting; temporary / History-off chats are now retained 'around two months' (the hub said 72 hours on 2026-09-30). 18-month default, 3/36-month options, 3-year human-review retention, and the training rules are unchanged. Every quote below was re-copied from the live hub on 2026-12-04.",
       "compliance": {
         "dpa": "silent",
         "soc2": "silent",
@@ -628,26 +628,26 @@
         {
           "field": "training",
           "url": "https://support.google.com/gemini/answer/13594961",
-          "quote": "Google uses your activity to provide, develop, and improve its services (including training generative AI models), as well as to protect Google, its users, and the public with the help of human reviewers.",
-          "retrieved": "2026-09-30"
+          "quote": "Depending on your settings, Google also uses your history to train generative AI models and personalize your experience.",
+          "retrieved": "2026-12-04"
         },
         {
           "field": "training",
           "url": "https://support.google.com/gemini/answer/13594961",
-          "quote": "If the Keep Activity setting is off: Your future chats won’t appear in your Activity, and won’t be used to train our AI models, unless you choose to send Google feedback.",
-          "retrieved": "2026-09-30"
+          "quote": "If the History setting is off:\n\nYour future chats won’t appear in your History.\n\nKeep in mind\nFuture chats will still be saved for around 2 months and used to respond to you, process your feedback, and protect Google, its users, and the public, with help from human reviewers.",
+          "retrieved": "2026-12-04"
         },
         {
           "field": "training",
           "url": "https://ai.google.dev/gemini-api/terms",
-          "quote": "Google uses the content you submit to the Services and any generated responses to provide, improve, and develop Google products and services and machine learning technologies",
-          "retrieved": "2026-09-30"
+          "quote": "When you use Unpaid Services, including, for example, Google AI Studio and the unpaid quota on Gemini API, Google uses the content you submit to the Services and any generated responses to provide, improve, and develop Google products and services and machine learning technologies",
+          "retrieved": "2026-12-04"
         },
         {
           "field": "retention",
           "url": "https://support.google.com/gemini/answer/13594961",
-          "quote": "You can change your auto-delete setting in Gemini Apps Activity from the default of 18 months to 3 months, 36 months, or indefinite.",
-          "retrieved": "2026-09-30"
+          "quote": "You can change your auto-delete setting in Gemini History from the default of 18 months to 3 months, 36 months, or indefinite. You can also manually delete your Gemini Apps chats anytime.",
+          "retrieved": "2026-12-04"
         },
         {
           "field": "retention",
@@ -658,23 +658,23 @@
         {
           "field": "retention",
           "url": "https://support.google.com/gemini/answer/13594961",
-          "quote": "Chats reviewed by human reviewers (and related data like your language, device type, location info, or feedback) are not deleted when you delete your activity. Instead, they are retained for up to three years.",
-          "retrieved": "2026-09-30"
+          "quote": "Chats reviewed by human reviewers (and related data like your language, device type, location info, or feedback) are not deleted when you delete your history. Instead, they are retained for up to three years.",
+          "retrieved": "2026-12-04"
         },
         {
           "field": "zdr",
           "url": "https://support.google.com/gemini/answer/13594961",
-          "retrieved": "2026-09-30"
+          "retrieved": "2026-12-04"
         },
         {
           "field": "location",
           "url": "https://support.google.com/gemini/answer/13594961",
-          "retrieved": "2026-09-30"
+          "retrieved": "2026-12-04"
         },
         {
           "field": "compliance",
           "url": "https://support.google.com/gemini/answer/13594961",
-          "retrieved": "2026-09-30"
+          "retrieved": "2026-12-04"
         }
       ]
     },
@@ -1342,13 +1342,13 @@
       "incident": false,
       "training": {
         "label": "No without separate consent — except as necessary to provide the service",
-        "detail": "Privacy Policy (updated 2026-11-27): '除法律法规另有规定、为您提供本服务所必需，未经您的单独同意，大模型开放平台原则上不会将您的数据用于模型训练或优化' [except where law requires it or it is necessary to provide this service, BigModel will in principle not use your data for model training or optimisation without your separate consent]; aggregated statistics are used for analysis. The User Agreement (also 2026-11-27) no longer contains the 2026-09 'maintain and optimize' or anonymised-training clauses, and §9 says uploaded data is not used or disclosed beyond your service request without authorisation. Service Agreement §4.5 says the same, with exceptions for lawful authority requests and separate agreement. The carve-out 为提供本服务所必需 (as necessary to provide the service) is not defined anywhere in the policy, and no self-serve opt-out or consent flow is documented.",
+        "detail": "Privacy Policy (updated 2026-11-27): BigModel will in principle not use your data for model training or optimisation without your separate consent, except where law requires it or it is necessary to provide this service (原文：'除法律法规另有规定、为您提供本服务所必需，未经您的单独同意，大模型开放平台原则上不会将您的数据用于模型训练或优化'). Aggregated statistics are used for analysis only and are not linked to your identity. The User Agreement (also 2026-11-27) no longer contains the 2026-09 'maintain and optimize' or anonymised-training clauses, and §9 says uploaded data is not used or disclosed beyond your service request without authorisation. The Service Agreement §4.5 says the same (no unauthorised use or disclosure of your data beyond what the service requires, apart from lawful authority requests and separate agreement); that document carries no update date and its page metadata is dated 2026-10-14. The carve-out 为提供本服务所必需 (as necessary to provide the service) is not defined anywhere in the policy, and no self-serve opt-out or consent flow is documented.",
         "default": "opt-in",
         "optOut": "contract"
       },
       "retention": {
         "label": "30-day (batch); vague (general)",
-        "detail": "Batch API files: 30-day auto-delete. General API data: 'minimum necessary period' — no specific number.",
+        "detail": "Batch API files: 30-day auto-delete. General API data: 'minimum necessary period' — no specific number. 隐私政策：'我们只会在达成本政策所述目的所需的最短必要期限内保留您的个人信息' [we keep personal information only for the shortest period necessary for the purposes of this policy, unless law requires longer].",
         "kind": "indefinite"
       },
       "zdr": {
@@ -1360,7 +1360,7 @@
       "location": {
         "label": "China only",
         "flag": "🇨🇳",
-        "detail": "Policy: all data stored within PRC. No cross-border transfer currently. The policies are published in Chinese only.",
+        "detail": "Policy: all data stored within PRC (原文：'我们在中国境内运营中收集和产生的个人信息存储在中国境内。'), with no cross-border transfer for now (原文：'目前我们不会跨境传输或存储您的个人信息'). The policies are published in Chinese only.",
         "regions": [
           "CN"
         ]
@@ -1368,7 +1368,7 @@
       "sourceUrl": "https://docs.bigmodel.cn/cn/terms/privacy-policy",
       "privacyUrl": "https://docs.bigmodel.cn/cn/terms/privacy-policy",
       "sourceDate": "2026-12-04",
-      "notes": "Privacy Policy, User Agreement and Service Agreement were all reissued 2026-11-27, and the sidebar now marks 用户协议 / 隐私政策 / Z.AI 账号服务须知 as new; the account is a unified Z.AI account. Re-verified 2026-12-04: the User Agreement no longer conflicts with the privacy policy — the old 'maintain and optimize' and anonymised-training clauses are gone — and the no-training-without-consent rule is stated in the Privacy Policy. Caution, not High Risk: training needs separate consent, but the 'necessary to provide this service' carve-out is not defined and the documents remain Chinese-only. No public DPA. Operator Beijing Zhipu Huazhang Technology has been on the US Entity List since Jan 2025. A US-analysis view is that sending controlled technology to its hosted API may itself be an export. International users should look at Z.ai (Singapore entity) instead. For context, Z.AI's international privacy policy (last update September 29, 2025) says it may use publicly available internet data 'to train our models', but that is about public data, not API inputs.",
+      "notes": "Privacy Policy and User Agreement were both reissued 2026-11-27, and the sidebar now marks 用户协议 / 隐私政策 / Z.AI 账号服务须知 as new; the account is a unified Z.AI account. The Service Agreement was not part of that reissue: it shows no 更新日期 and its page metadata (dateModified) reads 2026-10-14. Re-verified 2026-12-04: the User Agreement no longer conflicts with the privacy policy — the old 'maintain and optimize' and anonymised-training clauses are gone — and the no-training-without-consent rule is stated in the Privacy Policy. Caution, not High Risk: training needs separate consent, but the 'necessary to provide this service' carve-out is not defined and the documents remain Chinese-only. No public DPA. Operator Beijing Zhipu Huazhang Technology has been on the US Entity List since Jan 2025. A US-analysis view is that sending controlled technology to its hosted API may itself be an export. International users should look at Z.ai (Singapore entity) instead. For context only, Z.AI's international privacy policy (last update September 29, 2025) says it may use publicly available internet data 'to train our models'; that is about public data, not API inputs, so it is not used as evidence for this row's training value.",
       "relatedUrls": [
         "https://docs.z.ai/legal-agreement/privacy-policy"
       ],
@@ -1398,33 +1398,27 @@
           "retrieved": "2026-12-04"
         },
         {
-          "field": "training",
-          "url": "https://docs.z.ai/legal-agreement/privacy-policy",
-          "quote": "Public Information. We may obtain publicly available information via the Internet sources in order to train our models and provide services.",
-          "retrieved": "2026-12-04"
-        },
-        {
           "field": "retention",
           "url": "https://docs.bigmodel.cn/cn/terms/privacy-policy",
-          "quote": "我们只会在达成本政策所述目的所需的最短必要期限内保留您的个人信息，除非法律法规另有强制的留存时间要求。 [We retain personal information only for the shortest period necessary for the purposes in this policy, unless laws require longer.]",
+          "quote": "我们只会在达成本政策所述目的所需的最短必要期限内保留您的个人信息，除非法律法规另有强制的留存时间要求。",
           "retrieved": "2026-12-04"
         },
         {
           "field": "retention",
           "url": "https://docs.bigmodel.cn/cn/guide/tools/batch",
-          "quote": "系统只保留您的数据 30 天。请及时下载和备份您的数据，过期后文件将自动删除，无法恢复。 [The system keeps your data for only 30 days; files are automatically deleted after expiry.]",
+          "quote": "系统只保留您的数据 30 天。请及时下载和备份您的数据，过期后文件将自动删除，无法恢复。",
           "retrieved": "2026-12-04"
         },
         {
           "field": "location",
           "url": "https://docs.bigmodel.cn/cn/terms/privacy-policy",
-          "quote": "我们在中国境内运营中收集和产生的个人信息存储在中国境内。 [Personal information collected and generated in our operations in China is stored in China.]",
+          "quote": "我们在中国境内运营中收集和产生的个人信息存储在中国境内。",
           "retrieved": "2026-12-04"
         },
         {
           "field": "location",
           "url": "https://docs.bigmodel.cn/cn/terms/privacy-policy",
-          "quote": "目前我们不会跨境传输或存储您的个人信息 [We currently do not transfer or store your personal information across borders]",
+          "quote": "目前我们不会跨境传输或存储您的个人信息",
           "retrieved": "2026-12-04"
         },
         {
@@ -3668,7 +3662,7 @@
         {
           "field": "retention",
           "url": "https://docs.perplexity.ai/docs/resources/privacy-security",
-          "quote": "Retention, use, and security practices vary by API, model, and account configuration, so this page should be read together with the API Terms of Service, product-specific terms, the Data Processing Addendum, and any written agreement between you and Perplexity.",
+          "quote": "Retention, use, and security practices vary by API, model, and account configuration, so this page should be read together with the API Terms of Service, applicable product-specific terms, the Data Processing Addendum, and any written agreement between you and Perplexity.",
           "retrieved": "2026-12-04"
         },
         {
