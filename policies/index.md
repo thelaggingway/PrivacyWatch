@@ -140,3 +140,12 @@ Since v1.7.0 every `providers.json` row carries per-field `evidence[]` (source U
 | Provider | Surface | Category | Primary Source | Research Note |
 | --- | --- | --- | --- | --- |
 | **JarvisLabs** | API | Inference | [Terms of Service](https://jarvislabs.ai/termsandservice) (its privacy-policy section; no standalone policy exists) | [jarvislabs-api--2026-11-18.md](./jarvislabs-api--2026-11-18.md) |
+
+> **Research note (2026-12-04):** source-verified notes for the v1.16.1 catalog-drift corrections, one section per provider.
+
+| Provider | Surface | Category | Primary Source | Research Note |
+| --- | --- | --- | --- | --- |
+| **Google Gemini** | Gemini App / AI Studio | US Frontier | [Gemini Apps Privacy Hub](https://support.google.com/gemini/answer/13594961) (last updated 2 Dec 2026) | [catalog-drift--2026-12-04.md](./catalog-drift--2026-12-04.md) |
+| **Perplexity** | API | Inference | [API Privacy & Security](https://docs.perplexity.ai/docs/resources/privacy-security), [API ToS](https://www.perplexity.ai/hub/legal/perplexity-api-terms-of-service) | [catalog-drift--2026-12-04.md](./catalog-drift--2026-12-04.md) |
+| **StreamLake** | API | Inference | [ToS](https://www.streamlake.ai/document/DOC/mgkchnd89grpt1961fw), [Privacy Policy](https://www.streamlake.ai/document/DOC/mgkci47q13qr66h9i54) (both 27 Nov 2026) | [catalog-drift--2026-12-04.md](./catalog-drift--2026-12-04.md) |
+| **Zhipu AI / GLM** | BigModel (China) | Chinese | [Privacy Policy](https://docs.bigmodel.cn/cn/terms/privacy-policy), [User Agreement](https://docs.bigmodel.cn/cn/terms/user-agreement) (both 27 Nov 2026), [Service Agreement](https://docs.bigmodel.cn/cn/terms/service-agreement) (no update date; page metadata 2026-10-14) | [catalog-drift--2026-12-04.md](./catalog-drift--2026-12-04.md) |
