@@ -592,7 +592,7 @@
       "incident": false,
       "training": {
         "label": "On by default",
-        "detail": "Free Gemini App and AI Studio: training ON. Used to improve Google products and ML technologies. Paying for Gemini Advanced does NOT change this — same policy as free. Google uses your History to train generative AI models and personalize your experience, depending on your settings.",
+        "detail": "Free Gemini App and AI Studio: training ON. Used to improve Google products and ML technologies. Paying for Gemini Advanced does NOT change this — same policy as free. Google uses your History to train generative AI models and personalize your experience, depending on your settings; you can stop future chats being reviewed to train generative AI models anytime in your Gemini History settings.",
         "default": "on",
         "optOut": "setting"
       },
@@ -629,6 +629,12 @@
           "field": "training",
           "url": "https://support.google.com/gemini/answer/13594961",
           "quote": "Depending on your settings, Google also uses your history to train generative AI models and personalize your experience.",
+          "retrieved": "2026-12-04"
+        },
+        {
+          "field": "training",
+          "url": "https://support.google.com/gemini/answer/13594961",
+          "quote": "How you can control what’s shared with reviewers\n\nYou can stop your future chats from being reviewed to train generative AI models anytime in your Gemini History settings.",
           "retrieved": "2026-12-04"
         },
         {
