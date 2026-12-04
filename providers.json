@@ -1,7 +1,7 @@
 {
   "meta": {
-    "lastUpdated": "2026-11-18",
-    "version": "1.16.0",
+    "lastUpdated": "2026-12-04",
+    "version": "1.16.1",
     "description": "PrivacyWatch — LLM data privacy, retention, and model training tracker",
     "maintainer": "WyrdWerk (github.com/thelaggingway/PrivacyWatch)",
     "license": "CC-BY-4.0",
@@ -598,7 +598,7 @@
       },
       "retention": {
         "label": "18 months default; 3yr if reviewed",
-        "detail": "Activity auto-deleted after 18 months by default (changeable to 3 or 36 months, or never). With Keep Activity off or in Temporary Chats, retained 72 hours. Human-reviewed chats retained up to 3 years.",
+        "detail": "Activity auto-deleted after 18 months by default (changeable to 3 or 36 months, or indefinite). Temporary chats and chats with History off are 'retained with your account for around two months'. Human-reviewed chats are retained up to three years.",
         "kind": "fixed",
         "days": 548
       },
@@ -616,8 +616,8 @@
       },
       "sourceUrl": "https://support.google.com/gemini/answer/13594961",
       "privacyUrl": "https://support.google.com/gemini/answer/13594961",
-      "sourceDate": "2026-09-30",
-      "notes": "Critical: paying for Gemini Advanced does NOT improve privacy. Training is on by default regardless of subscription tier. Opt-out via 'Keep Activity' setting — but disabling it also removes chat history. Source updated from 404 URL to Gemini Apps Privacy Hub (last updated May 19, 2026). Re-verified 2026-09-30.",
+      "sourceDate": "2026-12-04",
+      "notes": "Critical: paying for Gemini Advanced does NOT improve privacy. Training is on by default regardless of subscription tier. Opt-out via 'Keep Activity' setting — but disabling it also removes chat history. Privacy Hub (last updated December 2, 2026). Re-verified 2026-12-04: temporary / History-off chats are now retained 'around two months' (the hub said 72 hours on 2026-09-30); 18-month default, 3/36-month options, 3-year human-review retention, and the training rules are unchanged.",
       "compliance": {
         "dpa": "silent",
         "soc2": "silent",
@@ -652,8 +652,8 @@
         {
           "field": "retention",
           "url": "https://support.google.com/gemini/answer/13594961",
-          "quote": "Temporary chats and chats you have when Keep Activity is off are retained with your account for 72 hours",
-          "retrieved": "2026-09-30"
+          "quote": "Temporary chats and chats you have when your History setting is off are retained with your account for around two months",
+          "retrieved": "2026-12-04"
         },
         {
           "field": "retention",
@@ -1338,12 +1338,12 @@
       "surfaceType": "api",
       "category": "chinese",
       "categoryLabel": "Chinese",
-      "rating": "high-risk",
+      "rating": "caution",
       "incident": false,
       "training": {
-        "label": "On by default (unless agreed otherwise)",
-        "detail": "User Agreement (effective Sep 4, 2026): Zhipu may use data generated while you use the platform to 'maintain and optimize' services '但是您与智谱另有约定的除外' [unless otherwise agreed with Zhipu]. Anonymized content may be used for 'machine learning or model algorithm training' without further consent. Users also grant a '永久的、免费的' [perpetual, free] sub-licensable licence over non-personal content. Service Agreement §4.5 says no unauthorized use of 'your data' beyond providing the service, which is in tension with these clauses. No self-serve opt-out.",
-        "default": "on",
+        "label": "No without separate consent — except as necessary to provide the service",
+        "detail": "Privacy Policy (updated 2026-11-27): '除法律法规另有规定、为您提供本服务所必需，未经您的单独同意，大模型开放平台原则上不会将您的数据用于模型训练或优化' [except where law requires it or it is necessary to provide this service, BigModel will in principle not use your data for model training or optimisation without your separate consent]; aggregated statistics are used for analysis. The User Agreement (also 2026-11-27) no longer contains the 2026-09 'maintain and optimize' or anonymised-training clauses, and §9 says uploaded data is not used or disclosed beyond your service request without authorisation. Service Agreement §4.5 says the same, with exceptions for lawful authority requests and separate agreement. The carve-out 为提供本服务所必需 (as necessary to provide the service) is not defined anywhere in the policy, and no self-serve opt-out or consent flow is documented.",
+        "default": "opt-in",
         "optOut": "contract"
       },
       "retention": {
@@ -1360,15 +1360,15 @@
       "location": {
         "label": "China only",
         "flag": "🇨🇳",
-        "detail": "Policy: all data stored within PRC. No cross-border transfer currently. English policy not published — Chinese only.",
+        "detail": "Policy: all data stored within PRC. No cross-border transfer currently. The policies are published in Chinese only.",
         "regions": [
           "CN"
         ]
       },
       "sourceUrl": "https://docs.bigmodel.cn/cn/terms/privacy-policy",
       "privacyUrl": "https://docs.bigmodel.cn/cn/terms/privacy-policy",
-      "sourceDate": "2026-09-30",
-      "notes": "Privacy policy (May 20, 2025) available in Chinese only. No public DPA. Operator Beijing Zhipu Huazhang Technology has been on the US Entity List since Jan 2025. A US-analysis view is that sending controlled technology to its hosted API may itself be an export. International users should look at Z.ai (Singapore entity) instead.",
+      "sourceDate": "2026-12-04",
+      "notes": "Privacy Policy, User Agreement and Service Agreement were all reissued 2026-11-27, and the sidebar now marks 用户协议 / 隐私政策 / Z.AI 账号服务须知 as new; the account is a unified Z.AI account. Re-verified 2026-12-04: the User Agreement no longer conflicts with the privacy policy — the old 'maintain and optimize' and anonymised-training clauses are gone — and the no-training-without-consent rule is stated in the Privacy Policy. Caution, not High Risk: training needs separate consent, but the 'necessary to provide this service' carve-out is not defined and the documents remain Chinese-only. No public DPA. Operator Beijing Zhipu Huazhang Technology has been on the US Entity List since Jan 2025. A US-analysis view is that sending controlled technology to its hosted API may itself be an export. International users should look at Z.ai (Singapore entity) instead. For context, Z.AI's international privacy policy (last update September 29, 2025) says it may use publicly available internet data 'to train our models', but that is about public data, not API inputs.",
       "relatedUrls": [
         "https://docs.z.ai/legal-agreement/privacy-policy"
       ],
@@ -1381,61 +1381,61 @@
       "evidence": [
         {
           "field": "training",
-          "url": "https://docs.bigmodel.cn/cn/terms/user-agreement",
-          "quote": "为了改善我们向您提供的产品和服务的质量，我们可能利用您使用大模型平台或平台内模型过程中产生的数据，定位、维护和优化我们的产品和服务，但是您与智谱另有约定的除外。 [To improve quality, we may use data generated while you use the platform or its models to locate, maintain and optimize our products and services, unless you and Zhipu agree otherwise.]",
-          "retrieved": "2026-09-30"
+          "url": "https://docs.bigmodel.cn/cn/terms/privacy-policy",
+          "quote": "除法律法规另有规定、为您提供本服务所必需，未经您的单独同意，大模型开放平台原则上不会将您的数据用于模型训练或优化。为优化平台服务体验，大模型开放平台可能对提供服务过程中形成的聚合数据进行统计分析；除法律法规另有规定外，此类统计分析仅基于聚合数据开展，不与您的特定身份相关联，也不用于识别或定位特定用户。",
+          "retrieved": "2026-12-04"
         },
         {
           "field": "training",
           "url": "https://docs.bigmodel.cn/cn/terms/user-agreement",
-          "quote": "改进我们的产品和服务（包括使用匿名数据进行机器学习或模型算法训练），按照相关法律法规规定，此类数据已不属于个人信息范畴，因此此类处理后的数据的使用无需另行征得您的同意。 [improve our products and services (including using anonymized data for machine learning or model algorithm training); such data is no longer personal information, so its use needs no further consent.]",
-          "retrieved": "2026-09-30"
-        },
-        {
-          "field": "training",
-          "url": "https://docs.bigmodel.cn/cn/terms/user-agreement",
-          "quote": "在法律允许的范围内，您免费授予智谱及其关联公司非排他的、无地域限制的、永久的、免费的许可使用 [to the extent permitted by law, you grant Zhipu and its affiliates a non-exclusive, worldwide, perpetual, free licence]",
-          "retrieved": "2026-09-30"
+          "quote": "就用户上传数据，大模型开放平台除执行您的服务要求外，不会进行任何未获授权的使用及披露；除非：",
+          "retrieved": "2026-12-04"
         },
         {
           "field": "training",
           "url": "https://docs.bigmodel.cn/cn/terms/service-agreement",
-          "quote": "4.5 就您的数据，除为您提供服务所必需外，智谱不会进行任何未获授权的使用及披露 [Regarding your data, Zhipu will not make any unauthorized use or disclosure except as necessary to provide the service]",
-          "retrieved": "2026-09-30"
+          "quote": "4.5 就您的数据，除为您提供服务所必需外，智谱不会进行任何未获授权的使用及披露；但以下情形除外：",
+          "retrieved": "2026-12-04"
+        },
+        {
+          "field": "training",
+          "url": "https://docs.z.ai/legal-agreement/privacy-policy",
+          "quote": "Public Information. We may obtain publicly available information via the Internet sources in order to train our models and provide services.",
+          "retrieved": "2026-12-04"
         },
         {
           "field": "retention",
           "url": "https://docs.bigmodel.cn/cn/terms/privacy-policy",
           "quote": "我们只会在达成本政策所述目的所需的最短必要期限内保留您的个人信息，除非法律法规另有强制的留存时间要求。 [We retain personal information only for the shortest period necessary for the purposes in this policy, unless laws require longer.]",
-          "retrieved": "2026-09-30"
+          "retrieved": "2026-12-04"
         },
         {
           "field": "retention",
           "url": "https://docs.bigmodel.cn/cn/guide/tools/batch",
           "quote": "系统只保留您的数据 30 天。请及时下载和备份您的数据，过期后文件将自动删除，无法恢复。 [The system keeps your data for only 30 days; files are automatically deleted after expiry.]",
-          "retrieved": "2026-09-30"
+          "retrieved": "2026-12-04"
         },
         {
           "field": "location",
           "url": "https://docs.bigmodel.cn/cn/terms/privacy-policy",
           "quote": "我们在中国境内运营中收集和产生的个人信息存储在中国境内。 [Personal information collected and generated in our operations in China is stored in China.]",
-          "retrieved": "2026-09-30"
+          "retrieved": "2026-12-04"
         },
         {
           "field": "location",
           "url": "https://docs.bigmodel.cn/cn/terms/privacy-policy",
           "quote": "目前我们不会跨境传输或存储您的个人信息 [We currently do not transfer or store your personal information across borders]",
-          "retrieved": "2026-09-30"
+          "retrieved": "2026-12-04"
         },
         {
           "field": "zdr",
           "url": "https://docs.bigmodel.cn/cn/terms/privacy-policy",
-          "retrieved": "2026-09-30"
+          "retrieved": "2026-12-04"
         },
         {
           "field": "compliance",
           "url": "https://docs.bigmodel.cn/cn/terms/service-agreement",
-          "retrieved": "2026-09-30"
+          "retrieved": "2026-12-04"
         }
       ]
     },
@@ -3623,35 +3623,35 @@
       "surfaceType": "api",
       "category": "inference",
       "categoryLabel": "Inference",
-      "rating": "guarded",
+      "rating": "caution",
       "incident": false,
       "training": {
         "label": "Off — explicit",
-        "detail": "API ToS §2.3.3: Perplexity shall not use Customer Content to train, retrain, fine-tune or otherwise improve any generative AI models. Chat Completions docs repeat that customer data is not used to train models. The Search API addendum is a different posture (see notes).",
+        "detail": "API ToS §2.3.3: Perplexity shall not use Customer Content to train, retrain, fine-tune or otherwise improve any generative AI models. The Privacy & Security docs add \"No training by default\", with the caveat that certain APIs may be subject to product-specific terms. The Search API addendum is a different posture (see notes).",
         "default": "off",
         "optOut": "not-needed"
       },
       "retention": {
-        "label": "Not stored (Chat Completions)",
-        "detail": "Chat Completions API: 'We do not retain data sent through the Chat Completions API' — only billing metadata (tokens, model, timestamps, API key). The Search API addendum says zero-data-retention obligations in the main API terms do not apply to Search.",
-        "kind": "none"
+        "label": "Varies by API, model and account; no ZDR by default",
+        "detail": "The privacy & security page no longer states that Chat Completions data is not retained. Retention 'var[ies] by API, model, and account configuration'; ZDR 'is not default' and applies only to eligible accounts under a written agreement. Perplexity keeps usage metadata (request and token counts, model, timestamps, duration, API key) to operate and bill. The Embeddings API applies ZDR by default; third-party models may require limited retention; the Search API addendum disapplies the main ZDR terms.",
+        "kind": "silent"
       },
       "zdr": {
-        "label": "Yes — Chat Completions default",
-        "detail": "Docs describe a Zero Data Retention Policy for the Chat Completions API. The Search API addendum expressly carves out ZDR and other enhanced security obligations.",
-        "status": "full",
-        "access": "default"
+        "label": "Available — account-level, written agreement",
+        "detail": "'Zero Data Retention is not default': ZDR is available only to eligible customers through an account-level configuration under a written agreement with Perplexity. The Embeddings API applies ZDR by default. Not every model supports ZDR.",
+        "status": "partial",
+        "access": "approval"
       },
       "location": {
         "label": "Undisclosed",
         "flag": "❓",
-        "detail": "API ToS, DPA, and privacy-security docs do not name processing countries or regions for Chat Completions inference.",
+        "detail": "The API ToS, DPA and Privacy & Security docs do not name processing countries or regions for API inference; third-party model providers' terms apply to their models.",
         "regions": []
       },
       "sourceUrl": "https://www.perplexity.ai/hub/legal/perplexity-api-terms-of-service",
       "privacyUrl": "https://docs.perplexity.ai/docs/resources/privacy-security",
-      "sourceDate": "2026-09-30",
-      "notes": "Re-verified 2026-09-30 against live API ToS (updated 23 Jan 2026), Chat Completions privacy-security docs, public DPA, and trust.perplexity.ai. Search API is governed by a 22 Sep 2025 addendum that permits use of Search Data to improve products and disapplies ZDR. HIPAA requires a separately executed BAA; Trust Center lists a 2025 HIPAA gap assessment, not a blanket BAA.",
+      "sourceDate": "2026-12-04",
+      "notes": "Re-verified 2026-12-04 against live API ToS (last updated 23 Jan 2026), the Privacy & Security docs page, public DPA, and trust.perplexity.ai. The earlier reading — 'We do not retain data sent through the Chat Completions API' and ZDR on by default for Chat Completions — is no longer on the page; it now says ZDR is not default and retention varies by API, model and account. No-training remains explicit in ToS §2.3.3. Caution reflects retention and ZDR that depend on an account agreement rather than a published default; training is off, which keeps it out of High Risk. Search API is governed by a 22 Sep 2025 addendum that permits use of Search Data to improve products and disapplies ZDR. HIPAA requires a separately executed BAA; Trust Center lists a 2025 HIPAA gap assessment, not a blanket BAA.",
       "compliance": {
         "dpa": "public",
         "soc2": "type2",
@@ -3663,43 +3663,54 @@
           "field": "training",
           "url": "https://www.perplexity.ai/hub/legal/perplexity-api-terms-of-service",
           "quote": "Perplexity shall not use (or authorize third parties to use) Customer Content to train, retrain, fine-tune or otherwise improve any generative artificial intelligence models.",
-          "retrieved": "2026-09-30"
+          "retrieved": "2026-12-04"
         },
         {
           "field": "retention",
           "url": "https://docs.perplexity.ai/docs/resources/privacy-security",
-          "quote": "We do not retain data sent through the Chat Completions API, and we do not use customer data to train our models or for any purpose beyond processing the immediate request.",
-          "retrieved": "2026-09-30"
+          "quote": "Retention, use, and security practices vary by API, model, and account configuration, so this page should be read together with the API Terms of Service, product-specific terms, the Data Processing Addendum, and any written agreement between you and Perplexity.",
+          "retrieved": "2026-12-04"
+        },
+        {
+          "field": "retention",
+          "url": "https://docs.perplexity.ai/docs/resources/privacy-security",
+          "quote": "Perplexity collects limited usage metadata—such as request and token counts, model used, timestamps, duration, and API key—to operate and bill the service, along with account information such as name and email address.",
+          "retrieved": "2026-12-04"
         },
         {
           "field": "zdr",
           "url": "https://docs.perplexity.ai/docs/resources/privacy-security",
-          "quote": "We do not retain data sent through the Chat Completions API, and we do not use customer data to train our models or for any purpose beyond processing the immediate request.",
-          "retrieved": "2026-09-30"
+          "quote": "Zero Data Retention is not default: ZDR is available only to eligible customers through an account-level configuration under a written agreement with Perplexity. If ZDR has not been enabled for your account, do not assume that Perplexity or its model providers apply zero data retention to your requests. The exception is the Embeddings API, which applies ZDR by default: inputs and outputs are not stored or logged.",
+          "retrieved": "2026-12-04"
+        },
+        {
+          "field": "zdr",
+          "url": "https://docs.perplexity.ai/docs/resources/privacy-security",
+          "quote": "Not every model supports ZDR.",
+          "retrieved": "2026-12-04"
         },
         {
           "field": "location",
           "url": "https://docs.perplexity.ai/docs/resources/privacy-security",
-          "quote": "",
-          "retrieved": "2026-09-30"
+          "retrieved": "2026-12-04"
         },
         {
           "field": "compliance",
           "url": "https://www.perplexity.ai/hub/legal/perplexity-api-terms-of-service",
           "quote": "This Agreement incorporates by reference Perplexity’s Data Processing Addendum (“DPA”), available at www.perplexity.ai/hub/legal/dpa.",
-          "retrieved": "2026-09-30"
+          "retrieved": "2026-12-04"
         },
         {
           "field": "compliance",
           "url": "https://docs.perplexity.ai/docs/resources/privacy-security",
           "quote": "SOC 2 Type II Report",
-          "retrieved": "2026-09-30"
+          "retrieved": "2026-12-04"
         },
         {
           "field": "compliance",
           "url": "https://www.perplexity.ai/hub/legal/perplexity-api-terms-of-service",
           "quote": "unless Customer and Perplexity have executed a Business Associate Agreement.",
-          "retrieved": "2026-09-30"
+          "retrieved": "2026-12-04"
         }
       ]
     },
@@ -8490,13 +8501,13 @@
       "surfaceType": "api",
       "category": "inference",
       "categoryLabel": "Inference",
-      "rating": "high-risk",
+      "rating": "caution",
       "incident": false,
       "training": {
-        "label": "On — email opt-out",
-        "detail": "ToS §4.6.3(f): StreamLake may use Content to \"create, test, improve, train, or otherwise develop the artificial intelligence or machine learning models, systems, architecture, weights or related technology used by StreamLake in connection with the Services.\" §4.6.4: revoke \"by sending an email to support@StreamLake.ai\".",
-        "default": "on",
-        "optOut": "email"
+        "label": "Not addressed — ToS says Content is non-proprietary",
+        "detail": "The ToS was rewritten 2026-11-27. The clause that let StreamLake train on Content (§4.6.3(f) in the previous version) is gone, as is the email revocation line, and the Privacy Policy (also updated 2026-11-27) makes no training statement. The current ToS instead says Content 'will be considered non-proprietary and non-confidential', and the only remaining use of 'train' is a prohibition on the user. What happens to Content is undocumented, so training is recorded as silent rather than off.",
+        "default": "silent",
+        "optOut": "silent"
       },
       "retention": {
         "label": "Stored while needed — no fixed period",
@@ -8520,22 +8531,10 @@
       "sourceUrl": "https://www.streamlake.ai/document/DOC/mgkchnd89grpt1961fw",
       "privacyUrl": "https://www.streamlake.ai/document/DOC/mgkci47q13qr66h9i54",
       "relatedUrls": [],
-      "sourceDate": "2026-09-30",
-      "notes": "The Terms permit training use of Content and allow revocation by email. The Privacy Policy specifies Singapore storage, worldwide support teams, and no fixed retention period. In February 2026, Beijing fined Kuaishou for cybersecurity and content-control failures; this was not a reported StreamLake API-data breach. Re-verified 2026-09-30.",
+      "sourceDate": "2026-12-04",
+      "notes": "The ToS (update time 2026-11-27 04:37:03) no longer permits training on Content and the Privacy Policy (update time 2026-11-27 04:39:43) never addresses it. Training is undocumented, not off: 'silent' / Caution is the 2026-09-30 precedent for documents that do not address model training (GMICloud, AtlasCloud), not High Risk, which is reserved for a documented training permission. The Privacy Policy specifies Singapore storage, worldwide support teams, and no fixed retention period. In February 2026, Beijing fined Kuaishou for cybersecurity and content-control failures; this was not a reported StreamLake API-data breach. Re-verified 2026-12-04.",
       "incidents": [],
       "evidence": [
-        {
-          "field": "training",
-          "url": "https://www.streamlake.ai/document/DOC/mgkchnd89grpt1961fw",
-          "quote": "(f) create, test, improve, train, or otherwise develop the artificial intelligence or machine learning models, systems, architecture, weights or related technology used by StreamLake in connection with the Services;",
-          "retrieved": "2026-09-30"
-        },
-        {
-          "field": "training",
-          "url": "https://www.streamlake.ai/document/DOC/mgkchnd89grpt1961fw",
-          "quote": "If you do not wish us to continue using all or part of the Content, you may notify us to revoke the authorization by sending an email to support@StreamLake.ai",
-          "retrieved": "2026-09-30"
-        },
         {
           "field": "retention",
           "url": "https://www.streamlake.ai/document/DOC/mgkci47q13qr66h9i54",
@@ -8559,6 +8558,18 @@
           "url": "https://www.streamlake.ai/document/DOC/mgkci47q13qr66h9i54",
           "quote": "teams located around the world",
           "retrieved": "2026-09-30"
+        },
+        {
+          "field": "training",
+          "url": "https://www.streamlake.ai/document/DOC/mgkchnd89grpt1961fw",
+          "quote": "You acknowledge and agree that Content you uploaded or published will be considered non-proprietary and non-confidential.",
+          "retrieved": "2026-12-04"
+        },
+        {
+          "field": "training",
+          "url": "https://www.streamlake.ai/document/DOC/mgkchnd89grpt1961fw",
+          "quote": "use the Services or any content, data, information, or other materials made available through the Services (including “Output”, defined below) for purposes of, directly or indirectly, creating, testing, improving, training, or otherwise developing your or any third party’s artificial intelligence or machine learning models, systems, architecture, weights or related technology.",
+          "retrieved": "2026-12-04"
         }
       ]
     },
