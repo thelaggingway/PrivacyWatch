@@ -3,6 +3,26 @@
 All policy changes, new providers, and corrections are logged here.
 Format: `[YYYY-MM-DD] Provider — what changed — source`
 
+## v1.23.0 — 2026-12-10
+
+**Wave 7: every Clean row re-verified**, plus the only Unverified row, **three new enterprise surfaces** (101 → 104 rows) and **four rating changes**. 13 more deep dossiers, 63 in total.
+
+- **New row `runway-enterprise` — Runway Enterprise Services, Guarded.** Enterprise Terms (2026-06-01): "Runway may not use Customer Content as training data for the Services", and the Services include third-party models. ZDR appears only on the Enterprise sales page, and retention has no fixed period, so not Clean. Public DPA, SOC 2 Type II, 30 subprocessors.
+- **New row `tinker` — Thinking Machines Tinker, Guarded.** Service Terms §3(c): Thinking Machines "will not use, copy or share any of your Customer Content" to improve its technologies. Tinker Serving does not store prompts or outputs after a request, except flagged requests (30 days); checkpoints stay until deleted. Public DPA; no SOC 2 or BAA.
+- **New row `fish-audio-enterprise` — Fish Audio Customer Agreement, Caution.** Fish promises no training only while ZDR is enabled, and Authorised Users still accept the public Terms, which allow training, so `training.default` is `conflicting`. No DPA and no stated retention.
+- **Novita AI — Clean → Guarded.** The Terms (2026-11-30) limit no-training and ZDR to Novita-hosted models; for Third-Party APIs, a Model Provider "may log, retain, review, or use your Inputs and Outputs, including for model training". 53 of 57 catalogue models are third-party. `training.default` `off` → `tier-dependent`, `zdr.status` → `partial`.
+- **Chutes — Clean → Guarded.** Terms, Privacy Policy and DPA reissued 2026-11-01; all earlier quotes are gone. No-training stands, but zero retention covers only TEE models; others follow the Model Provider's retention, generally up to 30 days, and flagged content up to two years (`retention.kind` `transient` → `fixed`, `zdr.access` → `self-serve`). Location now US, Asia and worldwide.
+- **AkashML — Clean → Guarded.** The GPU-operator contract that bars retention and training covers only voice, image and transcription features; text prompts run on independent Akash providers with no quoted contract. Error logs are kept up to 30 days.
+- **ionstream — Unverified → Caution.** The MSA v4 (2026-10-07) now limits use of Customer Data to performing the Services, so the documents address customer data but stay silent on training, retention and ZDR. `sourceUrl` → the MSA.
+- **Crusoe — Clean, unchanged.** Zero retention is now in the DPA v1.4 (2026-11-09) for the Managed Inference Service, excluding async inference and fine-tuning.
+- **Parasail — Clean, unchanged.** Public DPA (2026-11-04) and SOC 2 Type II added (`compliance` `dpa` `public`, `soc2` `type2`); `retention.kind` `silent` → `transient`. Hardware comes from unnamed hosting partners.
+- **MARA — Clean, unchanged.** Both cited URLs 404; moved to mara.com/legal/. **Nextbit — Clean, unchanged.** Moved to the English documents, which govern; caching and the Global Endpoint's 30-day legal hold recorded. **Inceptron, Relace — Clean, unchanged.** Evidence and notes refreshed.
+- **Runway, Thinking Machines, Fish Audio** notes now point to their new sibling pages. The Runway dossier no longer quotes a help-centre sentence that is gone from the live page.
+
+Version 1.22.0 → 1.23.0.
+
+---
+
 ## v1.22.0 — 2026-12-10
 
 **Wave 6: 11 more deep dossiers** (io.net, DigitalOcean, Fish Audio, Nex AGI, Thinking Machines, Liquid AI, Black Forest Labs, Runway, MiniMax Code China, plus the two new consumer pages), **two new surfaces** (99 → 101 rows) and **two rating changes**. Every High Risk and incident-flagged row now has a deep dossier. 50 deep dossiers in total.

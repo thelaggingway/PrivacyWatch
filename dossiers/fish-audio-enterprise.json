@@ -1,0 +1,190 @@
+{
+  "providerId": "fish-audio-enterprise",
+  "lastUpdated": "2026-12-10",
+  "summary": "Fish Audio's Customer Agreement of August 10, 2026 gives enterprise buyers a documented data-protection choice that the public Terms of Use do not. Without the Zero Data Retention setting, the agreement licenses Customer Materials to provide or improve the Services and lets Fish Audio build Aggregated Data and use it to improve its Models, but it never says that Customer Materials are used to train a model. The public Terms of Use that Authorised Users must accept do authorize training on Content, and neither document says which governs enterprise traffic, so the training position is conflicting rather than off. With ZDR enabled in the Services, section 4.4 bars retaining Customer Materials past the request, bars using them to train, fine-tune, develop, test or otherwise improve any model, and overrides the general licences for as long as the setting is on. ZDR covers only services Fish Audio designates as eligible, does not reach data derived before it was switched on, and is lost for any feature that needs retention. The agreement is reached by accepting it, buying or renewing a paid account, or signing an Order Form, and it requires each Authorised User to accept the public Platform Terms of Use as well. The enterprise page, which is marketing rather than a contract, says data stays in the United States by default, inference also runs from Asia-Pacific edge regions including Tokyo, the SOC 2 Type II audit is underway, and a BAA can be signed for qualifying healthcare workloads. No Data Processing Addendum or public subprocessor list is published.",
+  "corporate": {
+    "entity": "Hanabi AI, Inc. dba Fish Audio",
+    "jurisdiction": "Delaware, United States",
+    "address": "1111B S Governors Ave STE 48109 Dover, DE 19904, United States",
+    "parentEntity": "No parent company or ownership link is stated in the Customer Agreement, the Terms of Use, the Privacy Policy or the enterprise page reviewed.",
+    "governingLaw": "The laws of the State of Delaware, without giving effect to conflict-of-laws principles, with a carve-out for certain US public educational institutions",
+    "disputeResolution": "The Customer Agreement consents to the personal and exclusive jurisdiction and venue of the Federal and state courts located in New Castle County, Delaware",
+    "privacyContact": "support@fish.audio for privacy questions; notices under the Customer Agreement go to business@fish.audio",
+    "euUkRep": "No EU or UK representative is named in the documents reviewed."
+  },
+  "sources": [
+    {
+      "title": "Customer Agreement",
+      "url": "https://fish.audio/enterprise-terms/",
+      "role": "terms",
+      "fetchMethod": "html",
+      "effectiveDate": "2026-08-10",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Last updated August 10, 2026. Binds the entity that accepts it or purchases a paid account. Section 4.2 licenses Customer Materials, section 4.3 covers Aggregated Data, and section 4.4 defines opt-in Zero Data Retention. Section 3.3 requires each Authorised User to accept the Platform Terms of Use. No Data Processing Addendum and no HIPAA clause."
+    },
+    {
+      "title": "Enterprise page (FAQ)",
+      "url": "https://fish.audio/enterprise/",
+      "role": "faq",
+      "fetchMethod": "html",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Marketing page. The only provider statement of default storage location, edge inference regions, ZDR on enterprise contracts, SOC 2 status and BAA availability. It is not a contract and the Customer Agreement does not incorporate it."
+    },
+    {
+      "title": "Terms of Use",
+      "url": "https://fish.audio/terms/",
+      "role": "terms",
+      "fetchMethod": "html",
+      "effectiveDate": "2024-08-18",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "The public Platform Terms of Use. Every Authorised User under the Customer Agreement must accept them, and they still authorize training on Usage Data and Content. The enterprise Customer Agreement neither amends nor disapplies them for Authorised Users."
+    },
+    {
+      "title": "Privacy Policy",
+      "url": "https://fish.audio/privacy/",
+      "role": "privacy",
+      "fetchMethod": "html",
+      "effectiveDate": "2024-08-28",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Purpose-based retention with no API-specific period. Says data from EEA, Swiss and UK residents may be transferred and stored outside the European Region under appropriate safeguards."
+    },
+    {
+      "title": "Self-hosting introduction (native Markdown)",
+      "url": "https://docs.fish.audio/developer-guide/self-hosting/introduction",
+      "role": "catalog",
+      "fetchMethod": "native-md",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "States that enterprise self-hosting puts the cluster, network boundary and data under customer control, including an air-gapped mode. Documentation rather than a signed agreement."
+    }
+  ],
+  "matrix": [
+    {
+      "label": "Enterprise Customer Agreement, ZDR not enabled",
+      "processor": "Hanabi AI, Inc.",
+      "training": "Conflicting. The Customer Agreement never says Customer Materials train a model, but the public Terms of Use that Authorised Users accept do authorize training on Content, and neither document says which governs enterprise traffic.",
+      "retention": "No fixed period. Fish Audio performs routine backups, the customer exports and deletes its own Customer Material, and the Privacy Policy keeps Content as long as needed for the systems to work.",
+      "zdr": "Available for ZDR-eligible services, but switched off until the customer enables it.",
+      "hipaa": "Enterprise page says a BAA can be signed for qualifying healthcare workloads; the contract is silent.",
+      "notes": "Section 4.4 changes the defaults only while ZDR is enabled. Authorised Users must also accept the public Terms of Use.",
+      "sourceUrl": "https://fish.audio/enterprise-terms/"
+    },
+    {
+      "label": "Enterprise Customer Agreement, ZDR enabled",
+      "processor": "Hanabi AI, Inc.",
+      "training": "Off for the Customer Agreement's licences while ZDR is on: section 4.4 bars training on Customer Materials notwithstanding sections 4.2 and 4.3. It does not mention the public Terms of Use, so whether the user-level authorization also falls away is not stated.",
+      "retention": "Request-only. Customer Materials are deleted in the ordinary course after the request, with transient copies, caches, hashes and routine backups as narrow allowances.",
+      "zdr": "Opt-in through a setting in the Services, prospective, limited to ZDR-eligible services and features.",
+      "hipaa": "Enterprise page says a BAA can be signed; the contract is silent.",
+      "notes": "Section 4.4 does not cover Aggregated Data created before ZDR was on, Feedback, data kept for law, non-content metadata, or third-party tools the customer elects to use.",
+      "sourceUrl": "https://fish.audio/enterprise-terms/"
+    },
+    {
+      "label": "Enterprise self-hosted speech stack",
+      "processor": "Customer-operated infrastructure",
+      "training": "Determined by the customer inside its own boundary.",
+      "retention": "The customer's own retention policy.",
+      "zdr": "Not applicable because the hosted request path is removed.",
+      "hipaa": "Customer-controlled environment.",
+      "notes": "Offered as a premium enterprise tier on the enterprise page and described in the self-hosting documentation.",
+      "sourceUrl": "https://docs.fish.audio/developer-guide/self-hosting/introduction"
+    },
+    {
+      "label": "Public pay-as-you-go API (Terms of Use)",
+      "processor": "Hanabi AI, Inc.",
+      "training": "On. Usage Data and Content may be used to develop, train or enhance models, with no opt-out.",
+      "retention": "Purpose-based; no fixed API period.",
+      "zdr": "Not documented.",
+      "hipaa": "Not addressed.",
+      "notes": "Tracked at /p/fish-audio and rated High Risk. Authorised Users on an enterprise account still accept these terms.",
+      "sourceUrl": "https://fish.audio/terms/"
+    }
+  ],
+  "contractGaps": [
+    {
+      "topic": "Training conflicts across the two agreements when ZDR is off",
+      "severity": "gap",
+      "summary": "Two agreements reach the same Customer Materials and the published text does not say which governs. The public Terms of Use say they apply to the user's use of the Services, and they authorize training on Usage Data and Content. The Customer Agreement is the final and exclusive agreement between Fish Audio and the Customer, and it never says Customer Materials train a model: it licenses them to provide or improve the Services, lets Aggregated Data improve the Models, and names models trained on Aggregated Data. The Customer Agreement requires each Authorised User to accept the public Terms, and the public Terms incorporate Additional Terms but do not say the Customer Agreement overrides them. With ZDR on, section 4.4 bars training notwithstanding sections 4.2 and 4.3, but it does not mention the public Terms. On the published documents, a buyer cannot tell whether enterprise traffic is trained on, so the row records the field as conflicting.",
+      "quote": "Customer grants Fish Audio a non-exclusive, worldwide, royalty-free and fully paid license during the Order Term to use the Customer Material as necessary for purposes of providing and/or improving the Services",
+      "contractSource": "https://fish.audio/enterprise-terms/",
+      "docSource": "https://fish.audio/terms/"
+    },
+    {
+      "topic": "Authorised Users must accept the public Terms that authorize training",
+      "severity": "conflict",
+      "summary": "The Customer Agreement requires each Authorised User to accept the public Platform Terms of Use, which say Usage Data and Content may be used to train or enhance models. The Customer Agreement does not carve that sentence out and the public Terms do not say the enterprise agreement overrides them, so the parties and the scope of each agreement are the only thing separating the two positions: the public Terms bind the user, the Customer Agreement binds the Customer, and nothing published says how that resolves for the same traffic.",
+      "quote": "Customer may permit any Authorized Users to access and use the features and functions of the Services as contemplated by this Agreement, subject to each such Authorized User’s acceptance of the Platform Terms of Use.",
+      "contractSource": "https://fish.audio/enterprise-terms/",
+      "docSource": "https://fish.audio/terms/"
+    },
+    {
+      "topic": "ZDR is a setting that can be switched off and does not cover everything",
+      "severity": "carve-out",
+      "summary": "ZDR applies only while it is enabled, only to services Fish Audio designates as eligible, and only from the moment it is switched on. Aggregated Data created earlier, Feedback, data kept for law, non-content metadata and any third-party tool the customer connects stay outside it. Using a feature that needs retention drops ZDR for the materials that feature handles, and the contract warns that enabling ZDR may disable such features.",
+      "quote": "ZDR applies only to Customer Materials processed through the Services while ZDR is enabled for Customer. ZDR does not apply to:",
+      "contractSource": "https://fish.audio/enterprise-terms/"
+    },
+    {
+      "topic": "Aggregated Data can feed models whenever ZDR is off",
+      "severity": "carve-out",
+      "summary": "When ZDR is off, Fish Audio may derive Aggregated Data from Customer Materials and use it to improve its Models, subject to a de-identification condition. The enterprise page says request text and audio are never written to disk when ZDR is on, but nothing on the page or in the contract explains what happens to Aggregated Data derived before it was turned on.",
+      "quote": "otherwise use Aggregated Data for its lawful business purposes and as permitted under the Agreement, including to improve its Models; provided that such Aggregated Data does not identify Customer or Customer’s Confidential Information.",
+      "contractSource": "https://fish.audio/enterprise-terms/"
+    },
+    {
+      "topic": "No Data Processing Addendum, no SOC 2 report and no BAA in the contract",
+      "severity": "gap",
+      "summary": "The Customer Agreement has no data-processing terms for personal data and no subprocessor schedule. The enterprise page says the SOC 2 Type II audit is underway and that a BAA can be signed for qualifying healthcare workloads, and it describes ZDR as available on enterprise contracts. All three statements are marketing and none is incorporated into the agreement.",
+      "quote": "Our SOC 2 Type II audit is currently underway, and the report will be available to customers under NDA once it is complete.",
+      "contractSource": "https://fish.audio/enterprise/",
+      "docSource": "https://fish.audio/enterprise-terms/"
+    },
+    {
+      "topic": "Storage location is stated on a marketing page, not in the contract",
+      "severity": "gap",
+      "summary": "The Customer Agreement names a Dover, Delaware address but does not say where Customer Materials are stored or processed. The enterprise page says data stays in the United States by default and inference runs from U.S. and Asia-Pacific edge regions including Tokyo. No primary source reviewed states a China data-centre, processing or ownership link.",
+      "quote": "By default your data stays in the United States, hosted on Google Cloud with Cloudflare R2 storage, and inference runs from edge regions in the U.S. and Asia-Pacific (Tokyo) so your users get low latency wherever they are.",
+      "contractSource": "https://fish.audio/enterprise/",
+      "docSource": "https://fish.audio/enterprise-terms/"
+    }
+  ],
+  "subprocessors": {
+    "listType": "silent",
+    "summary": "No subprocessor list or trust centre is published. The enterprise page names Google Cloud hosting and Cloudflare R2 storage; the Privacy Policy names Stripe as the payment processor. The Privacy Policy otherwise refers to service providers, advertising partners, analytics partners and business partners without naming them, and gives no advance-notice period for changes. The Customer Agreement has no subprocessor schedule.",
+    "namedVendors": [
+      "Google Cloud",
+      "Cloudflare R2",
+      "Stripe, Inc."
+    ]
+  },
+  "changelog": [
+    {
+      "date": "2026-12-10",
+      "title": "Enterprise surface split from the public API",
+      "summary": "The Fish Audio enterprise surface was researched as a separate row on 2026-12-10. The Customer Agreement remains dated August 10, 2026, and still offers opt-in Zero Data Retention that bars training and retention while enabled. Without ZDR it licenses Customer Materials to improve the Services and lets Aggregated Data improve the Models, but it never expressly says Customer Materials train a model. Every Authorised User must still accept the public Terms of Use, which do authorize training. The enterprise page, which is not a contract, supplies the only statements on storage location, SOC 2 status and BAA availability. The public row at /p/fish-audio is unchanged.",
+      "sourceUrl": "https://fish.audio/enterprise-terms/",
+      "quotes": [
+        {
+          "label": "Customer Agreement update date",
+          "text": "Last updated August 10, 2026"
+        },
+        {
+          "label": "Section 4.4(b)(ii) — ZDR and training",
+          "text": "Fish Audio will not use Customer Materials to train, fine-tune, develop, test, or otherwise improve any Model, artificial intelligence or machine-learning model, or the Services; and"
+        },
+        {
+          "label": "Section 4.4(e) — precedence",
+          "text": "In the event of any conflict between this Section 4.4 and Sections 4.2 or 4.3, this Section 4.4 will control for so long as ZDR is enabled."
+        },
+        {
+          "label": "Section 3.3 — Authorised Users accept the Platform Terms",
+          "text": "subject to each such Authorized User’s acceptance of the Platform Terms of Use."
+        }
+      ]
+    }
+  ]
+}

@@ -172,10 +172,10 @@
       "contractSource": "https://runway.com/terms-of-use"
     },
     {
-      "topic": "Third-party model commitments rest on an FAQ rather than the contract",
+      "topic": "Third-party model providers are covered only through Runway's own promise",
       "severity": "gap",
-      "summary": "The Enterprise page and the Enterprise FAQ say the no-training commitment reaches models hosted from other labs. The Enterprise Services Terms themselves promise only that Runway may not use Customer Content as training data, and say nothing about the providers behind the relayed models. A customer must read a help-centre FAQ to find the wider commitment.",
-      "quote": "Runway has secured contractual commitments from all third party model providers that they will not train on Customer Content, including inputs and outputs.",
+      "summary": "The Enterprise Services Terms define the Services to include third-party models, so Runway's promise not to use Customer Content as training data reaches content sent to them. The terms do not themselves bind those model providers, and the help-centre FAQ sentence about Runway's contractual commitments from every third-party provider could not be found on the live page in December 2026.",
+      "quote": "For clarity, unless otherwise stated in an Order, the Services are inclusive of all (a) models, including third party models, provided via Runway’s platform and APIs",
       "contractSource": "https://runway.com/enterprise-terms",
       "docSource": "https://help.runwayml.com/hc/en-us/articles/51248305153683-Enterprise-FAQ-Third-Party-Models-in-Runway"
     },
@@ -270,8 +270,8 @@
           "text": "Yes, on Enterprise agreements. Runway supports zero data retention, with custom deletion windows or configurations as needed."
         },
         {
-          "label": "Third-party model commitment",
-          "text": "Runway has secured contractual commitments from all third party model providers that they will not train on Customer Content, including inputs and outputs."
+          "label": "Third-party models are part of the Services",
+          "text": "For clarity, unless otherwise stated in an Order, the Services are inclusive of all (a) models, including third party models, provided via Runway’s platform and APIs"
         },
         {
           "label": "Subprocessor locations",

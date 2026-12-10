@@ -1,0 +1,226 @@
+{
+  "providerId": "mara",
+  "lastUpdated": "2026-12-10",
+  "summary": "MARA keeps its Clean rating, but every source URL in providers.json now returns 404. The live replacements are /legal/ai-policies and /legal/privacy-policy, and their content carries the original Clean claims: the Cloud Terms say “MARA may not train models on Customer Content from the Services.” The Cloud Privacy Policy says inference inputs and outputs are not retained, and the policy adds that MARA does not share User AI Data with third parties for training. The binding training ban sits in the Cloud Terms; the no-retention statement is repeated in the Cloud Privacy Policy incorporated into those Terms. Two caveats matter: MARA says it provides no proprietary generative models, so named third-party terms govern the actual models, and the separate website privacy policy gives a 12-month personal-information period that does not apply to inference content under the more specific Cloud policy. No DPA, subprocessor list, notice period, SOC 2 claim, or HIPAA BAA was found on the live legal pages. The Terms say users input data “into the models hosted by us”, so the provider's own no-training term covers hosted serving; no primary source shows prompts relayed to a downstream operator under unread training terms. If such a relay is established, the opacity rule would give Caution. No batch or fine-tuning API documentation appears in the live site map, so those paths could not be checked beyond the general Cloud Terms.",
+  "corporate": {
+    "entity": "MARA Holdings, Inc.",
+    "jurisdiction": "Nevada corporation, New York governing law and New York courts, with offices in Florida",
+    "address": "1010 S Federal Hwy., Suite 2700, Hallandale Beach, FL 33009, United States",
+    "governingLaw": "New York law, without regard to conflict-of-laws rules",
+    "disputeResolution": "State and federal courts in New York, New York",
+    "privacyContact": "inference@mara.com and info@mara.com"
+  },
+  "sources": [
+    {
+      "title": "MARA Cloud Terms of Service, embedded in AI Policies",
+      "url": "https://www.mara.com/legal/ai-policies",
+      "role": "terms",
+      "fetchMethod": "html",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Live replacement for the cited /mara-legals/ai-policies URL. The Webflow sitemap shows a last modification on 13 October 2026. Section 1.3 says MARA provides no proprietary generative models, section 2.2 bans training and says MARA does not collect or view User AI Data, section 5.2 preserves query logs but excludes Customer Content, section 3.3 authorizes subprocessors, and section 11.3 sets New York law."
+    },
+    {
+      "title": "MARA Cloud Privacy Policy, embedded in AI Policies",
+      "url": "https://www.mara.com/legal/ai-policies",
+      "role": "privacy",
+      "fetchMethod": "html",
+      "effectiveDate": "2025-12-08",
+      "retrieved": "2026-12-10",
+      "status": "embedded",
+      "notes": "The same live page holds the Cloud Privacy Policy after the Cloud Terms. It says it does not cover personal data processed as a processor, bans third-party training use of User AI Data, states that inference inputs and outputs are not retained, and allows storage in the United States and other countries."
+    },
+    {
+      "title": "MARA website Privacy Policy",
+      "url": "https://www.mara.com/legal/privacy-policy",
+      "role": "privacy",
+      "fetchMethod": "html",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Live replacement for the cited /mara-legals/privacy-policy URL. This is a separate, general website policy rather than the Cloud policy. Section 5 gives 12 months from last engagement for personal information unless law requires longer; section 8 gives the postal and email contacts."
+    },
+    {
+      "title": "Old AI Policies URL",
+      "url": "https://www.mara.com/mara-legals/ai-policies",
+      "role": "terms",
+      "fetchMethod": "html",
+      "retrieved": "2026-12-10",
+      "status": "dead",
+      "notes": "Returns HTTP 404 with a Webflow Not Found page. The live replacement is https://www.mara.com/legal/ai-policies."
+    },
+    {
+      "title": "Old Privacy Policy URL",
+      "url": "https://www.mara.com/mara-legals/privacy-policy",
+      "role": "privacy",
+      "fetchMethod": "html",
+      "retrieved": "2026-12-10",
+      "status": "dead",
+      "notes": "Returns HTTP 404 with a Webflow Not Found page. The live replacement is https://www.mara.com/legal/privacy-policy."
+    },
+    {
+      "title": "MARA site map",
+      "url": "https://www.mara.com/sitemap.xml",
+      "role": "other",
+      "fetchMethod": "html",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Used to find the replacement legal URLs. The AI Policies and website Privacy Policy entries both carry lastmod 13 October 2026."
+    }
+  ],
+  "matrix": [
+    {
+      "label": "MARA Cloud inference Service",
+      "processor": "MARA Holdings, Inc.",
+      "training": "Cloud Terms section 2.2 says MARA may not train models on Customer Content from the Services; Cloud Privacy Policy says User AI Data is not shared with third parties for training",
+      "retention": "Cloud Privacy Policy says inputs provided by users and generated outputs are not retained, and that MARA does not retain inputs and outputs associated with its inference Services",
+      "zdr": "Default behavior: inference inputs and outputs are not retained; operational logs are deleted when no longer needed to provide the Services",
+      "hipaa": "No BAA or health-data program appears in the live legal pages",
+      "notes": "This is the surface the Clean row covers. The promise is API and inference specific enough to bind: the Cloud Privacy Policy names inference Services and says it does not apply to personal data MARA processes for customers and partners as a processor.",
+      "sourceUrl": "https://www.mara.com/legal/ai-policies"
+    },
+    {
+      "label": "Third-party models served through MARA Cloud",
+      "processor": "The model developer or serving partner named by the applicable Third-Party Terms",
+      "training": "MARA is barred from training on Customer Content, but MARA states that it develops no proprietary generative models and every model is subject to its own third-party terms",
+      "retention": "The Cloud Privacy Policy states no retention of inference inputs and outputs by MARA; those terms were not supplied for any downstream model operator",
+      "zdr": "Documented for the MARA service, not verified for the operator behind any particular model",
+      "hipaa": "Not stated for third-party model traffic",
+      "notes": "The contract says customers are bound by Third-Party Terms and breaches of them are breaches of the MARA agreement, but the AI Policies page does not publish the names or the terms themselves.",
+      "sourceUrl": "https://www.mara.com/legal/ai-policies"
+    },
+    {
+      "label": "Service Usage Data and query logs",
+      "processor": "MARA Holdings, Inc.",
+      "training": "Cloud Terms section 5.2 permits query logs and service operation data to be used to develop and improve products, but excludes Customer Content from that category",
+      "retention": "No maximum period is stated for query logs; the Cloud Privacy Policy deletes inference operational logs when they are no longer necessary to provide the Services",
+      "zdr": "Metadata path outside the content promise; the exclusion of Customer Content is contractual",
+      "hipaa": "Not stated",
+      "notes": "MARA does not give a field list, retention ceiling, or definition of when an operational log is no longer necessary, so the clean finding covers request content rather than every log.",
+      "sourceUrl": "https://www.mara.com/legal/ai-policies"
+    },
+    {
+      "label": "Customer support, account and website information",
+      "processor": "MARA Holdings, Inc. as controller",
+      "training": "No training use is stated for support or website personal information; the vendor-disclosure clause only bars third-party training use of User AI Data",
+      "retention": "The general website policy keeps personal information for as long as needed, or 12 months from last engagement unless law permits or requires longer",
+      "zdr": "Not applicable, because this data is retained separately from inference content",
+      "hipaa": "Not stated",
+      "notes": "These records include communications, payment details, cookie and device data. They are not covered by the inference no-retention sentence.",
+      "sourceUrl": "https://www.mara.com/legal/privacy-policy"
+    },
+    {
+      "label": "Third-party marketplace access",
+      "processor": "The marketplace operator for registration and billing; MARA for the Service",
+      "training": "The Cloud Terms still govern the Service when a customer enters through a marketplace",
+      "retention": "No marketplace-specific content retention rule appears in the reviewed documents",
+      "zdr": "Same MARA service promise, but the marketplace agreement is outside the published page",
+      "hipaa": "Not stated",
+      "notes": "Section 3.5 sends billing to the marketplace agreement. That agreement is not linked from the AI Policies page, so the marketplace path could not be checked end to end.",
+      "sourceUrl": "https://www.mara.com/legal/ai-policies"
+    }
+  ],
+  "contractGaps": [
+    {
+      "topic": "Two privacy policies give different retention rules",
+      "severity": "conflict",
+      "summary": "The general website policy says personal information is kept for a limited period or 12 months from last engagement. The Cloud Privacy Policy says inference inputs and outputs are not retained. The Cloud policy is the more specific document and is an Additional Document under the Cloud Terms, so it governs the MARA Cloud inference surface; the 12-month rule applies to website and account personal information. Both quotes are from live pages.",
+      "quote": "We retain your Personal Data for the period necessary to fulfill the purposes outlined in this Policy, including to provide the Services, comply with our legal obligations, resolve disputes, and enforce our agreements. Inputs provided by users and any generated outputs are not retained.",
+      "contractSource": "https://www.mara.com/legal/ai-policies",
+      "docSource": "https://www.mara.com/legal/privacy-policy"
+    },
+    {
+      "topic": "Third-party model terms govern but are not published",
+      "severity": "gap",
+      "summary": "MARA says it has no proprietary generative models and all provided models carry their own terms. Those documents are not linked. Section 2.2 nevertheless says users input data into models hosted by us, and no primary source shows a prompt relay to a separate operator. The provider-side training ban and no-retention rule therefore cover hosted serving. Evidence of a downstream relay under unread training terms would make the row Caution under the opacity precedent.",
+      "quote": "For clarity, MARA does not develop or provide any proprietary generative artificial intelligence models, and all such models provided through the Service are subject to their respective applicable Third-Party Terms.",
+      "contractSource": "https://www.mara.com/legal/ai-policies",
+      "docSource": "https://www.mara.com/legal/ai-policies"
+    },
+    {
+      "topic": "Subprocessor authorization has no list or notice rule",
+      "severity": "gap",
+      "summary": "Section 3.3 authorizes affiliated and unaffiliated subprocessors and a changing payment processor. No public list, advance notice period, object-and-terminate right, transfer mechanism, or subprocessor deletion obligation appears in the live Cloud documents.",
+      "quote": "Customer authorizes MARA to engage affiliated and unaffiliated Subprocessors to perform some or all of its obligations under the Agreement to provide the Services",
+      "contractSource": "https://www.mara.com/legal/ai-policies",
+      "docSource": "https://www.mara.com/legal/privacy-policy"
+    },
+    {
+      "topic": "Query log fields and lifetime are not defined",
+      "severity": "undefined-term",
+      "summary": "MARA reserves query logs and service usage data for administration, development, improvement, support and abuse work, but does not define what a query log contains or how long it survives. The exclusion of Customer Content keeps this out of the ZDR promise, but the log scope remains open.",
+      "quote": "Notwithstanding anything to the contrary in this Agreement, we may collect and use query logs, and any data (but not Customer Content) relating to the operation, support and/or use of the Service (“Service Usage Data”) to provide administrative services to our customers, develop, improve, support, and operate our products and Service, or to investigate fraud, abuse or violations of this Agreement.",
+      "contractSource": "https://www.mara.com/legal/ai-policies",
+      "docSource": "https://www.mara.com/legal/privacy-policy"
+    },
+    {
+      "topic": "Processing countries are broader than the row's location label",
+      "severity": "gap",
+      "summary": "The provider row records US only. The Cloud Privacy Policy permits storage and processing in the United States and other countries unless a separate agreement says otherwise, without naming those countries. The location label is therefore a description of the named country, not an exclusive residency commitment.",
+      "quote": "Except as otherwise agreed to in a separate agreement with you, your data may be stored and processed in the United States and other countries outside the United States, which may have data protection laws that differ from the laws in your country.",
+      "contractSource": "https://www.mara.com/legal/ai-policies",
+      "docSource": "https://www.mara.com/legal/privacy-policy"
+    },
+    {
+      "topic": "No data processing agreement is published",
+      "severity": "gap",
+      "summary": "The Cloud Privacy Policy says processor-side data is handled under customer and partner agreements, and the Cloud Terms authorize subprocessors, but no DPA text, Article 28 terms, audit right, breach deadline, or standard contractual clause was found. Customers would need a negotiated agreement.",
+      "quote": "This Policy does not apply to Personal Data we process in our role as a data processor or service provider on behalf of our customers or partners.",
+      "contractSource": "https://www.mara.com/legal/ai-policies",
+      "docSource": "https://www.mara.com/legal/privacy-policy"
+    }
+  ],
+  "subprocessors": {
+    "listType": "silent",
+    "summary": "The Cloud Terms give broad authorization for affiliated and unaffiliated subprocessors and a third-party payment processor, but publish no names, categories, countries, notice mechanism, or DPA. No public list and no request route could be found in the live legal pages.",
+    "namedVendors": []
+  },
+  "relays": [
+    {
+      "model": "All generative models made available through MARA Cloud",
+      "mode": "Third-party model service behind the MARA Cloud API",
+      "operator": "The developer or serving partner named by the applicable Third-Party Terms",
+      "jurisdiction": "MARA permits storage and processing in the United States and other countries; no per-model country is published",
+      "notes": "MARA disclaims developing or providing proprietary generative models. Its no-training and no-retention statements describe the Cloud service, not the unpublished operator terms.",
+      "sourceUrl": "https://www.mara.com/legal/ai-policies"
+    }
+  ],
+  "changelog": [
+    {
+      "date": "2026-12-10",
+      "title": "Legal pages move and the website policy gains a separate retention period",
+      "summary": "Both URLs in providers.json now return 404 after a Webflow site rebuild. The new /legal/ai-policies page reproduces the old Cloud Terms and Cloud Privacy Policy text, including the training ban, no view of User AI Data, no retention of inference inputs and outputs, and US or other-country processing. The new /legal/privacy-policy page is a separate website notice with 12 months from last engagement. Cloud policy is the binding one for inference because the Cloud Terms incorporate it and specifically address inference Services; no rating change follows. The 2026-09-30 evidence quotes otherwise reproduce verbatim on the new URL.",
+      "sourceUrl": "https://www.mara.com/legal/ai-policies",
+      "comparedTo": "2026-09-30",
+      "quotes": [
+        {
+          "label": "Training ban",
+          "text": "MARA may not train models on Customer Content from the Services."
+        },
+        {
+          "label": "No proprietary models",
+          "text": "MARA does not develop or provide any proprietary generative artificial intelligence models"
+        },
+        {
+          "label": "No third-party training use",
+          "text": "we do not share any User AI Data with third parties for the purposes of training, fine-tuning or related activities."
+        },
+        {
+          "label": "No retention",
+          "text": "We do not retain inputs and outputs associated with our inference Services."
+        },
+        {
+          "label": "No collection of content",
+          "text": "We do not collect or view the contents of User AI Data"
+        },
+        {
+          "label": "Location",
+          "text": "your data may be stored and processed in the United States and other countries outside the United States, which may have data protection laws that differ from the laws in your country"
+        },
+        {
+          "label": "Website retention",
+          "text": "or 12 months from your last engagement, unless a longer retention period is required or permitted by law (such as tax, accounting, or other legal requirements)."
+        }
+      ]
+    }
+  ]
+}

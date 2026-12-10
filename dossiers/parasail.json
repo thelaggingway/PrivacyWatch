@@ -1,0 +1,328 @@
+{
+  "providerId": "parasail",
+  "lastUpdated": "2026-12-10",
+  "summary": "Parasail keeps its Clean rating, and December 2026 turned up a better paper trail than the September review found. A public Data Processing Agreement dated November 4, 2026 is incorporated into the Terms, names the processor and subprocessor roles, carries EU and UK Standard Contractual Clauses, and adds a deletion duty on termination. A Security page states a completed SOC 2 Type II examination, and the documentation repeats the no-training and no-retention rules for Serverless and Dedicated Instances. The Terms dated November 10, 2025 and the Privacy Policy dated September 8, 2026 are otherwise unchanged: Content is not used to train Parasail's own models, serverless and dedicated inputs are not stored or logged, and batch inputs are generally kept 30 days. Parasail says it hosts the models but does not own or control them, and it relies on unnamed hosting partners for the underlying hardware. Three caveats keep the dossier from being a clean sweep. The Terms and the Privacy Policy name Parasail, Inc. while the DPA names Parasail AI, Inc., and the DPA says it governs on conflict. The documentation permits optional model-training use with explicit customer agreement, which the absolute Terms wording does not describe. And Elastic Endpoints are sold today while the Terms still describe only three services, so their data handling is not written down anywhere.",
+  "corporate": {
+    "entity": "Parasail, Inc. in the Terms and Privacy Policy; the Data Processing Agreement names Parasail AI, Inc.",
+    "jurisdiction": "United States; California governing law, San Mateo address, arbitration seated in San Francisco",
+    "address": "4 West 4th Avenue, San Mateo, CA 94402, United States",
+    "governingLaw": "Laws of the State of California, excluding conflict-of-laws rules, the United Nations Convention on the International Sale of Goods, and the Uniform Computer Information Transactions Act",
+    "disputeResolution": "Arbitration under the Commercial Arbitration Rules of the American Arbitration Association, seated in San Francisco, with individual-only claims and a jury and class-action waiver; San Francisco courts hear anything arbitration does not cover",
+    "privacyContact": "hello@parasail.io for privacy questions; legal@parasail.io for notices"
+  },
+  "sources": [
+    {
+      "title": "Parasail Terms of Service",
+      "url": "https://www.parasail.io/legal/terms-of-service",
+      "role": "terms",
+      "fetchMethod": "browser",
+      "effectiveDate": "2025-11-10",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "The URL cited in providers.json, still live and dated November 10, 2025. Section 1 names Parasail, Inc. Section 2.7 keeps the no-training promise. Sections 3.1 to 3.3 describe serverless, dedicated, and batch handling. Section 3.2 lets a customer require a particular provider's cloud for a fee. Section 12 sets AAA arbitration in San Francisco and section 13.9 sets California law."
+    },
+    {
+      "title": "Parasail Privacy Policy",
+      "url": "https://www.parasail.io/legal/privacy-policy",
+      "role": "privacy",
+      "fetchMethod": "browser",
+      "effectiveDate": "2026-09-08",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Dated September 8, 2026 and unchanged since the last review. Section 5 bars training on Input, Output, and personal data inside them. Section 9 names the United States, the European Union, and other provider countries. Section 10 separates serverless and dedicated handling from the 30-day batch rule. Contact is hello@parasail.io."
+    },
+    {
+      "title": "Parasail Data Processing Addendum",
+      "url": "https://www.parasail.io/legal/dpa",
+      "role": "dpa",
+      "fetchMethod": "browser",
+      "effectiveDate": "2026-11-04",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Last updated November 4, 2026 and incorporated into the Terms, which it overrides on conflict. Names Parasail AI, Inc. as the contracting party, generally authorizes subprocessors with no notice period, sets SCC Modules 2 and 3 plus the UK addendum, and requires deletion on termination. The DPA links to the Terms, but the Terms and Privacy Policy never mention an addendum and the site footer links only to the Terms, Privacy Policy, and trust page."
+    },
+    {
+      "title": "Parasail Security and account management overview",
+      "url": "https://docs.parasail.io/parasail-docs/security-and-account-management/overview.md",
+      "role": "retention",
+      "fetchMethod": "native-md",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Native markdown. Repeats the no-training rule, adds that optional model-training use needs explicit customer agreement, describes operational metadata, and gives a product retention table that covers Serverless and Dedicated Instances but not Batch or Elastic Endpoints. Points to trust.parasail.io, which no longer resolves."
+    },
+    {
+      "title": "Serverless product documentation",
+      "url": "https://docs.parasail.io/parasail-docs/products/overview.md",
+      "role": "other",
+      "fetchMethod": "native-md",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Native markdown. Describes shared on-demand inference at api.parasail.io/v1 and points to Elastic Endpoints for private capacity. No data handling statement beyond the security overview."
+    },
+    {
+      "title": "Dedicated Instances documentation",
+      "url": "https://docs.parasail.io/parasail-docs/products/overview-1.md",
+      "role": "other",
+      "fetchMethod": "native-md",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Native markdown. Private endpoints for most Hugging Face transformers on Parasail GPUs, with speculative decoding, private repositories, FP8 quantization, and autoscaling. No retention period or region list appears."
+    },
+    {
+      "title": "Elastic Endpoints documentation",
+      "url": "https://docs.parasail.io/parasail-docs/products/capacity.md",
+      "role": "other",
+      "fetchMethod": "native-md",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Native markdown. Private per-organization capacity billed per token at Serverless plus 25 percent, set up through sales. No retention, training, or location statement appears, and the Terms do not describe the product."
+    },
+    {
+      "title": "Serverless model catalogue",
+      "url": "https://docs.parasail.io/parasail-docs/products/overview/models.md",
+      "role": "catalog",
+      "fetchMethod": "native-md",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Native markdown generated daily from the models endpoint. Lists 42 serverless model IDs, from DeepSeek, Moonshot, Z.ai, Qwen, Meta, Google, Mistral, MiniMax, OpenAI open weights, and others, with context windows and pricing."
+    },
+    {
+      "title": "Parasail model library",
+      "url": "https://www.parasail.io/models",
+      "role": "catalog",
+      "fetchMethod": "browser",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Rendered in a live browser. The page advertises 42+ open and frontier models, matching the 42 IDs in the docs catalogue. Every entry is listed for serverless use, the page uses no partner or relay label, and no document maps a model to a serving provider."
+    },
+    {
+      "title": "Responses API documentation",
+      "url": "https://docs.parasail.io/parasail-docs/products/overview/responses-api.md",
+      "role": "retention",
+      "fetchMethod": "native-md",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Native markdown. The gateway has no server-side state: store must be false on every request and previous_response_id is unsupported, so callers resend the full history."
+    },
+    {
+      "title": "Parasail trust and security page",
+      "url": "https://www.parasail.io/trust",
+      "role": "other",
+      "fetchMethod": "browser",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "States that Parasail completed a SOC 2 Type II examination covering the Security Trust Services Criteria. The report is confidential and available under NDA. No subprocessor list or DPA link is published here."
+    },
+    {
+      "title": "Parasail pricing",
+      "url": "https://www.parasail.io/pricing",
+      "role": "faq",
+      "fetchMethod": "browser",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Rendered in a live browser. Lists Serverless, Elastic Endpoints, Enterprise Elastic, and Dedicated tiers; three of the four carry a SOC 2 Type II line. Enterprise Elastic mentions custom and fine-tuned weights. No region or residency option is listed."
+    },
+    {
+      "title": "Parasail Trust Center (retired host)",
+      "url": "https://trust.parasail.io/",
+      "role": "other",
+      "fetchMethod": "html",
+      "retrieved": "2026-12-10",
+      "status": "dead",
+      "notes": "Still linked from the documentation security page. The host redirects to a Secureframe error page showing a 404, so the trust centre it used to serve is gone. The replacement is https://www.parasail.io/trust."
+    }
+  ],
+  "matrix": [
+    {
+      "label": "Serverless (42 models in the live catalogue)",
+      "processor": "Parasail, Inc. as the contracting provider, on shared capacity that includes third-party hosting partners",
+      "training": "Section 2.7 says Parasail will not use Content to train its own models or improve the Platform, and the Privacy Policy repeats the rule for Input, Output, and personal data inside them",
+      "retention": "Inputs are not stored or logged, are not inspected without permission, and are kept only as long as needed to generate and deliver Output. Prompt and usage metadata may be inspected but is masked",
+      "zdr": "Documented in the Privacy Policy and in the docs retention table, with no customer setting needed",
+      "hipaa": "No HIPAA programme, BAA, or healthcare page was found in the reviewed sources",
+      "notes": "The 42 figure is a December 2026 count from the daily-generated catalogue, not a fixed list. No page names a per-model serving provider or applies a partner or relay label.",
+      "sourceUrl": "https://www.parasail.io/legal/privacy-policy"
+    },
+    {
+      "label": "Dedicated Instances",
+      "processor": "Parasail, Inc. on single-tenant GPUs",
+      "training": "Same section 2.7 promise, restated for dedicated inputs in the docs retention table",
+      "retention": "No storage or logging of inputs, no inspection without permission, and request-duration retention, per the Privacy Policy and the docs table",
+      "zdr": "Documented alongside serverless handling",
+      "hipaa": "Not stated for dedicated deployments",
+      "notes": "The Terms allow Parasail to swap hardware and the hardware provider, and a customer who needs a particular provider's cloud must ask, possibly for a fee. No default region is offered.",
+      "sourceUrl": "https://docs.parasail.io/parasail-docs/security-and-account-management/overview.md"
+    },
+    {
+      "label": "Elastic Endpoints",
+      "processor": "Parasail, Inc. on private capacity",
+      "training": "No product-specific training statement. The general section 2.7 rule and the docs security page are the only text",
+      "retention": "Not documented. Neither the Terms nor the docs table covers Elastic Endpoints, and the product page says nothing about input handling",
+      "zdr": "Tier-dependent and not documented. The product is private capacity, not a stated retention model",
+      "hipaa": "Not stated",
+      "notes": "New in the December 2026 docs, with sales-led setup and Serverless plus 25 percent pricing. It is the clearest documentation gap in the offering.",
+      "sourceUrl": "https://docs.parasail.io/parasail-docs/products/capacity.md"
+    },
+    {
+      "label": "Batch",
+      "processor": "Parasail, Inc. storing data on its own servers",
+      "training": "Section 2.7 applies, and the batch section grants only a storage licence for providing the Service",
+      "retention": "Inputs are stored on Parasail servers and generally kept 30 days, with the timeframe allowed to vary; Output is likewise stored for about 30 days",
+      "zdr": "Not zero retention. The Terms and Privacy Policy both describe stored batch data",
+      "hipaa": "Not stated for batch jobs",
+      "notes": "Batch is described in the Terms and Privacy Policy but has no page in the current documentation index, so the 30-day figure has no operational page behind it.",
+      "sourceUrl": "https://www.parasail.io/legal/terms-of-service"
+    },
+    {
+      "label": "Customer and fine-tuned weights on Dedicated Instances",
+      "processor": "Parasail, Inc.",
+      "training": "The docs say fine-tuned model data is not used to train Parasail models, and customer weights stay on the customer's deployment",
+      "retention": "No period is stated for uploaded weights, adapters, or private Hugging Face repositories",
+      "zdr": "Not addressed separately from inference traffic",
+      "hipaa": "Not stated",
+      "notes": "Private repository tokens and FP8 quantization are supported. Parasail documents no hosted fine-tuning or training product, and nothing in the Terms describes weight storage or deletion on termination.",
+      "sourceUrl": "https://docs.parasail.io/parasail-docs/products/overview-1.md"
+    },
+    {
+      "label": "Responses API",
+      "processor": "Parasail, Inc.",
+      "training": "Same section 2.7 rule",
+      "retention": "Stateless by design: store must be false and the gateway does not hold server-side response state",
+      "zdr": "Consistent with the no-storage rule, and conversation state must be resent by the caller",
+      "hipaa": "Not stated",
+      "notes": "Stateful chaining through previous_response_id is unsupported, which removes the main path by which a provider would keep conversation data.",
+      "sourceUrl": "https://docs.parasail.io/parasail-docs/products/overview/responses-api.md"
+    },
+    {
+      "label": "Account, billing, and support records",
+      "processor": "Parasail, Inc. as data controller",
+      "training": "No training use is stated for account or support data",
+      "retention": "Kept as long as needed to provide the Platform or for legal, dispute, and enforcement purposes, with the criteria listed but no fixed periods",
+      "zdr": "Outside the inference content rule",
+      "hipaa": "Not stated",
+      "notes": "Stripe processes card payments and Parasail says it keeps no card numbers. CRM and support vendors are named by category, and the Privacy Policy lists seven website analytics tools separately from the inference service.",
+      "sourceUrl": "https://www.parasail.io/legal/privacy-policy"
+    }
+  ],
+  "contractGaps": [
+    {
+      "topic": "The contract and the DPA name different legal entities",
+      "severity": "conflict",
+      "summary": "The Terms and the Privacy Policy name Parasail, Inc. The Data Processing Addendum names Parasail AI, Inc. Neither the Terms nor the Privacy Policy mentions an addendum, and the site footer links only to the Terms, Privacy Policy, and trust page, yet the DPA says it is incorporated into the Terms and governs on conflict. For processing terms the DPA naming controls, while the Terms name remains the one used for notices and the San Mateo address, so a customer cannot tell from the public pages which registered entity signs.",
+      "quote": "entered into between Parasail AI, Inc. (“Parasail”) and the customer (“Customer”)",
+      "contractSource": "https://www.parasail.io/legal/dpa",
+      "docSource": "https://www.parasail.io/legal/terms-of-service"
+    },
+    {
+      "topic": "Elastic Endpoints are sold but not described in the Terms",
+      "severity": "gap",
+      "summary": "The Terms say the Platform has three services, serverless, dedicated, and batch. Elastic Endpoints appear in the docs and on the pricing page and carry no retention or training statement of their own. Their handling therefore rests on general wording written for other products.",
+      "quote": "There are currently three ways to use the Platform: “serverless”, “dedicated”, and “batch”",
+      "contractSource": "https://www.parasail.io/legal/terms-of-service",
+      "docSource": "https://docs.parasail.io/parasail-docs/products/capacity.md"
+    },
+    {
+      "topic": "Documentation allows an opt-in training path the Terms do not mention",
+      "severity": "conflict",
+      "summary": "Section 2.7 says Parasail will not use Content to train its own models or improve the Platform, with no exception. The documentation security page adds that optional model-training use requires explicit customer agreement. The Terms are the binding text and contain no such option, so the docs describe a possibility the contract does not create.",
+      "quote": "We mean it. We will not use your Content to train our own models or to improve the Platform.",
+      "contractSource": "https://www.parasail.io/legal/terms-of-service",
+      "docSource": "https://docs.parasail.io/parasail-docs/security-and-account-management/overview.md"
+    },
+    {
+      "topic": "Subprocessors are authorized in general, with no list and no notice period",
+      "severity": "gap",
+      "summary": "The DPA lets Parasail engage subprocessors under general customer authorization and requires only equivalent contractual protection. No public subprocessor list exists and no change-notice period in days is stated. The Privacy Policy names Stripe for payments and seven website analytics tools, describes CRM and support vendors only by category, and never maps any of them to the inference path.",
+      "quote": "Customer hereby generally authorizes the engagement of subprocessors.",
+      "contractSource": "https://www.parasail.io/legal/dpa",
+      "docSource": "https://www.parasail.io/legal/privacy-policy"
+    },
+    {
+      "topic": "Hosting partners are unnamed and expressly outside Parasail's control",
+      "severity": "carve-out",
+      "summary": "The Terms say Parasail does not own or control the models it makes available, and that hardware, software, networking, and storage come from third-party vendors and hosting partners whose acts it does not control. No page names those partners, maps a model to a serving provider, or states where a given request is processed, so the operator of the inference path cannot be verified beyond Parasail as the contracting party.",
+      "quote": "You understand that we work with third-party vendors and hosting partners to provide the necessary hardware, software, networking, storage, and related technology required to provide the Platform.",
+      "contractSource": "https://www.parasail.io/legal/terms-of-service",
+      "docSource": "https://docs.parasail.io/parasail-docs/products/overview/models.md"
+    },
+    {
+      "topic": "Residency is a negotiation, not a published option",
+      "severity": "carve-out",
+      "summary": "The Privacy Policy names the United States, the European Union, and any other country where Parasail or its providers have facilities. The DPA says Parasail is located in the United States and may process anywhere its subprocessors operate. The only way to pin a location is the dedicated election to work within a particular provider's cloud, which must be requested and may carry a fee.",
+      "quote": "If, for compliance purposes or other reasons, you wish to require us to work within a particular provider’s cloud, you need to let us know that; you acknowledge that there may be an additional fee associated with this election.",
+      "contractSource": "https://www.parasail.io/legal/terms-of-service",
+      "docSource": "https://www.parasail.io/legal/dpa"
+    },
+    {
+      "topic": "The batch period is a general rule that may vary",
+      "severity": "undefined-term",
+      "summary": "Both the Terms and the Privacy Policy say batch inputs are stored for 30 days as a general rule and that the specific timeframe may vary. No page sets a maximum, a deletion procedure, or a way to request earlier deletion, and the batch product has no current documentation page.",
+      "quote": "As general rule, we will store your Customer Inputs for 30 days, though the specific timeframe may vary.",
+      "contractSource": "https://www.parasail.io/legal/terms-of-service",
+      "docSource": "https://www.parasail.io/legal/privacy-policy"
+    },
+    {
+      "topic": "The Trust Center the docs point to is gone",
+      "severity": "gap",
+      "summary": "The documentation security page sends readers to trust.parasail.io for compliance information and certification status. That host now returns a Secureframe 404. The replacement security page states a completed SOC 2 Type II examination but publishes no certificate, subprocessor list, or report without an NDA.",
+      "quote": "Use the Parasail Trust Center for current compliance information, security documentation, and certification status.",
+      "contractSource": "https://docs.parasail.io/parasail-docs/security-and-account-management/overview.md",
+      "docSource": "https://trust.parasail.io/"
+    }
+  ],
+  "subprocessors": {
+    "listType": "silent",
+    "summary": "No public subprocessor list is published. The Terms describe the vendors as third-party vendors and hosting partners that provide hardware, software, networking, and storage. The DPA gives Parasail general customer authorization to engage subprocessors, requires equivalent contractual protection, and states no notice period in days. The Privacy Policy names Stripe for card payments and lists seven website analytics and visitor-intelligence tools, while CRM and support vendors are described only by category. None of these is mapped to the inference path.",
+    "namedVendors": [
+      "Stripe",
+      "Plausible Analytics",
+      "Google Analytics",
+      "Microsoft Clarity",
+      "LinkedIn Insight Tag",
+      "Ahrefs Web Analytics",
+      "RB2B",
+      "Gravity"
+    ]
+  },
+  "relays": [
+    {
+      "model": "Kimi K3.1 Pro, GLM-5.3, DeepSeek V4.1 Flash, Qwen3.8, Llama 4 Maverick, Gemma 4, gpt-oss-120b, and the other catalogue models",
+      "mode": "Serverless inference through the Parasail API",
+      "operator": "Parasail, Inc. as the contracting provider",
+      "jurisdiction": "United States, the European Union, or another country where Parasail or its providers operate, per the Privacy Policy",
+      "notes": "All 42 serverless IDs are open-weight models. The Terms say Parasail hosts the models but does not own or control them, that a proprietary model may carry the owner's own Model EULA, and that hardware, networking, and storage come from third-party hosting partners Parasail does not control. Where each model physically runs is not established by the public documents.",
+      "sourceUrl": "https://www.parasail.io/legal/terms-of-service"
+    }
+  ],
+  "changelog": [
+    {
+      "date": "2026-12-10",
+      "title": "Public DPA and SOC 2 page confirmed, Elastic Endpoints left undocumented",
+      "summary": "Against the 2026-09-30 row, the Terms dated November 10, 2025 and the Privacy Policy dated September 8, 2026 reproduce unchanged, including the no-training rule, the serverless and dedicated no-storage rule, and the 30-day batch period. New since the last review are a public Data Processing Agreement dated November 4, 2026 that is incorporated into the Terms and overrides them on conflict, and a Security page reporting a completed SOC 2 Type II examination. The DPA names Parasail AI, Inc. while the Terms name Parasail, Inc., and the docs security page now permits optional model-training use with explicit agreement, which the Terms do not. Elastic Endpoints are sold without any contract or docs statement on handling, and the trust.parasail.io host linked from the docs is dead.",
+      "sourceUrl": "https://www.parasail.io/legal/dpa",
+      "comparedTo": "2026-09-30",
+      "quotes": [
+        {
+          "label": "Training",
+          "text": "We mean it. We will not use your Content to train our own models or to improve the Platform."
+        },
+        {
+          "label": "Serverless handling",
+          "text": "We do not store or log any personal data you send as Input to the “serverless” and “dedicated” versions of the Service, and we will not inspect such data without your permission"
+        },
+        {
+          "label": "Batch storage",
+          "text": "We generally store and log any personal data you send as Input to the “batch” version of the Service for 30 days, though the specific timeframe may vary."
+        },
+        {
+          "label": "DPA precedence",
+          "text": "In the event of a conflict between this Addendum and any element of the Terms, the terms of this Addendum will govern."
+        },
+        {
+          "label": "Optional training",
+          "text": "For optional model-training use, Parasail requires explicit customer agreement."
+        }
+      ]
+    }
+  ]
+}
