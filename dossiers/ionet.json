@@ -1,0 +1,370 @@
+{
+  "providerId": "ionet",
+  "lastUpdated": "2026-12-10",
+  "summary": "High Risk is not supported by the December 2026 documents. The Terms effective September 21, 2026 never name model training: section 9.1 designates submitted content as non-confidential and section 9.2 grants a perpetual, irrevocable, sublicensable licence to use and exploit it in connection with the Company's business, but no clause says the content is used to train models. The privacy policy's only related language is the generic 'develop, test, and improve our Services' line, which the 2026 audit precedent treats as Caution, not High Risk. Two things narrow the picture rather than widen it. First, IO Intelligence now documents Zero Data Retention for Confidential Inference and Secure AI models, so the row's blanket 'ZDR not documented' is out of date. Second, the terms name fifteen service providers in section 5 and authorise sharing with 'other service providers', with no notice period and no published DPA. The April 2024 GPU-metadata attack is confirmed by io.net's own report and stays an additive flag. Recommendation: Caution with the incident flag kept, because the rating basis in providers.json rests on a training use no document states.",
+  "corporate": {
+    "entity": "IO.NET Inc.",
+    "jurisdiction": "United States; Delaware corporation, governed by Delaware law",
+    "governingLaw": "Laws of the State of Delaware, without giving effect to conflict of law principles; the CISG is disclaimed",
+    "disputeResolution": "Section 18.2 opens with an unresolved placeholder on the live page, so the arbitration forum is not identifiable; the same section waives jury trial and class actions and sets a one-year limit on claims",
+    "privacyContact": "privacy@io.net; support@io.net for service and technical requests"
+  },
+  "sources": [
+    {
+      "title": "io.net Terms of Service",
+      "url": "https://io.net/terms",
+      "role": "terms",
+      "fetchMethod": "html",
+      "effectiveDate": "2026-09-21",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Effective Date September 21, 2026, unchanged from the provider row. Section 9 is the User Content clause, section 5 names the fifteen service providers, section 4.6 covers cluster data loss and section 14.2 covers deletion on termination. The page never uses the words train, training or model."
+    },
+    {
+      "title": "io.net Privacy Policy",
+      "url": "https://io.net/privacy",
+      "role": "privacy",
+      "fetchMethod": "html",
+      "effectiveDate": "2025-08-18",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Last updated August 18th 2025. Section 7 sets the account-level retention rule, section 5 describes improvement uses of collected information, section 14.1 places the described data in the United States with AWS and Auth0. The policy never mentions training or inference content."
+    },
+    {
+      "title": "IO Cloud overview",
+      "url": "https://io.net/docs/guides/clouds/io-cloud",
+      "role": "catalog",
+      "fetchMethod": "native-md",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Describes IO Cloud as the GPU cluster product built on a distributed network of IO workers. This is the marketplace surface that section 4.6 of the Terms prices per cluster."
+    },
+    {
+      "title": "Start using IO Cloud",
+      "url": "https://io.net/docs/guides/clouds/start-using-io-cloud",
+      "role": "other",
+      "fetchMethod": "native-md",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Covers cluster types, IO Credit payment, and GPU and location selection, which is the only place a customer can choose where compute runs."
+    },
+    {
+      "title": "Confidential Inference overview",
+      "url": "https://io.net/docs/guides/confidential-inference/overview",
+      "role": "retention",
+      "fetchMethod": "native-md",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "The page that changes the row's ZDR answer: it states Zero Data Retention mode, no stored prompts or responses, token counts only for billing, and attestation-based verification."
+    },
+    {
+      "title": "Confidential Chat",
+      "url": "https://io.net/docs/guides/confidential-inference/confidential-chat",
+      "role": "retention",
+      "fetchMethod": "native-md",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "The console counterpart, limited to models carrying the Secure AI badge. States that a conversation is not stored on any server."
+    },
+    {
+      "title": "Confidential Compute overview",
+      "url": "https://io.net/docs/guides/clouds/confidential-compute-overview",
+      "role": "other",
+      "fetchMethod": "native-md",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "The cluster-side TEE product, available on request through managed services. Claims HIPAA, GDPR and PCI DSS coverage without publishing the agreements that would carry those obligations."
+    },
+    {
+      "title": "Training as a Service (TaaS)",
+      "url": "https://io.net/docs/guides/intelligence/training-as-a-service",
+      "role": "other",
+      "fetchMethod": "native-md",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Beta fine-tuning product run from the dashboard, explicitly outside the IO Intelligence API endpoints. Gives no deletion rule for datasets, jobs or trained models."
+    },
+    {
+      "title": "IO Intelligence payments and plans",
+      "url": "https://io.net/docs/guides/payment/io-intelligence-payments",
+      "role": "faq",
+      "fetchMethod": "native-md",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Describes the free Standard allowance, the Professional and Developer plans, and IO Credits. No plan carries separate data terms."
+    },
+    {
+      "title": "io.net Trust Center",
+      "url": "https://trust.io.net",
+      "role": "other",
+      "fetchMethod": "browser",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Rendered trust portal, last updated August 14, 2025. Shows a SOC 2 badge and 89 controls, one downloadable document, and no subprocessor list and no DPA. Most controls sit behind a request-access form."
+    },
+    {
+      "title": "Enterprise security answer page",
+      "url": "https://io.net/p/faq-is-io-net-secure-for-enterprise-workloads",
+      "role": "faq",
+      "fetchMethod": "browser",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "An io.net-hosted answer page rather than a policy. It is the only place that says a DPA is available on request and that a BAA exists for Confidential Compute customers, and it describes SOC 2 as in progress while the trust portal shows the badge."
+    },
+    {
+      "title": "Audit trail and logging answer page",
+      "url": "https://io.net/p/faq-does-io-net-provide-audit-trails-and-logging-for-gpu-workloads",
+      "role": "faq",
+      "fetchMethod": "browser",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Gives 90-day standard and up to seven-year enterprise log retention with immutable logs. Neither the Terms nor the privacy policy states a log retention period, so these figures rest on this answer page alone."
+    },
+    {
+      "title": "25th April Incident Report",
+      "url": "https://ionet.medium.com/25th-april-incident-report-176e5fb5c576",
+      "role": "other",
+      "fetchMethod": "browser",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "io.net's own post, dated April 27, 2024 and signed by CTO Gaurav Sharma, covering the GPU-metadata attack. A direct fetch from this environment returned a Cloudflare block on both curl and headless Chromium, so the text was read from the Wayback snapshot listed next."
+    },
+    {
+      "title": "Wayback copy of the incident report",
+      "url": "https://web.archive.org/web/20260722203109/https://ionet.medium.com/25th-april-incident-report-176e5fb5c576",
+      "role": "other",
+      "fetchMethod": "html",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Snapshot taken July 22, 2026. Carries the full report text, including the hardware-isolation statement quoted in the row and the API flaw that leaked user IDs."
+    },
+    {
+      "title": "io.net status page",
+      "url": "https://status.io.net",
+      "role": "other",
+      "fetchMethod": "browser",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Lists availability incidents from 2025 through December 2026 and no security incident after April 2024. Nothing on the page supports the November 2025 provider-node story that the enterprise answer page tells."
+    },
+    {
+      "title": "Use io.net models on OpenRouter (BYOK)",
+      "url": "https://io.net/docs/guides/intelligence/integrations/openrouter-byok",
+      "role": "other",
+      "fetchMethod": "native-md",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Documents a route where OpenRouter receives the request and forwards it to io.net under the customer key, so a second operator handles prompt content on that path."
+    }
+  ],
+  "matrix": [
+    {
+      "label": "IO Cloud GPU clusters and the GPU marketplace",
+      "processor": "IO.NET Inc. plus the GPU suppliers behind each cluster",
+      "training": "Not stated. The Terms never name training; section 9.2 grants a perpetual licence to use and exploit submitted content in connection with the Company's business, and section 9.1 treats that content as non-confidential, so nothing in the contract restrains a training use.",
+      "retention": "Cluster data lives for the life of the cluster. Section 4.6 warns that an automatic stop or termination may permanently lose data that the customer has not exported, and that io.net keeps no backup on the customer's behalf. Account information is kept while the account exists.",
+      "zdr": "No zero-retention option is documented for standard clusters. Confidential Compute is a separate product requested through managed services.",
+      "hipaa": "Claimed for Confidential Compute on an io.net answer page, with no published BAA text and no BAA document in the trust centre.",
+      "notes": "GPU location can be chosen when a cluster is deployed, which is the only residency control the docs describe. Section 4.6 also states that io.net is not liable for data lost when a balance runs out.",
+      "sourceUrl": "https://io.net/docs/guides/clouds/start-using-io-cloud"
+    },
+    {
+      "label": "IO Intelligence serverless inference on standard models",
+      "processor": "IO.NET Inc. on its own GPU network",
+      "training": "Not stated in any primary source. The inference documentation is silent, the privacy policy addresses account information rather than prompts, and the only grant over submitted content is the section 9.2 licence. A reviewer cannot quote a training promise or a training prohibition for this path.",
+      "retention": "No prompt-level retention period is published. The privacy policy gives an account-level rule only, so the length of time a prompt or completion exists is undocumented for standard models.",
+      "zdr": "Not documented for standard models. Zero retention is described only for models carrying attestation support.",
+      "hipaa": "No inference-specific BAA or HIPAA statement is published.",
+      "notes": "The Standard plan includes a free daily allowance, and no separate terms are published for the ai.io.net console that fronts this API.",
+      "sourceUrl": "https://io.net/docs/guides/payment/io-intelligence-payments"
+    },
+    {
+      "label": "Confidential Inference and Secure AI models",
+      "processor": "IO.NET Inc. on GPUs running inside a Trusted Execution Environment",
+      "training": "No training clause exists, so the storage-free design is the guarantee rather than a contractual no-training promise. Prompts are documented as absent from logs and storage, which removes the material a training pipeline would need.",
+      "retention": "Documented zero retention: prompts and responses are never stored and only token counts are recorded for billing. The console version adds that a conversation is not stored on any server.",
+      "zdr": "Self-serve. A customer creates an API key and filters models on the attestation flag; no sales approval is described.",
+      "hipaa": "Not stated for the confidential path, even though the cluster-side Confidential Compute page lists HIPAA workloads.",
+      "notes": "Attestation proves which GPU and container image answered the request and signs the response. It does not replace a DPA, and the docs do not say which jurisdictions host the confidential fleet.",
+      "sourceUrl": "https://io.net/docs/guides/confidential-inference/overview"
+    },
+    {
+      "label": "Training as a Service fine-tuning",
+      "processor": "IO.NET Inc. on IO Intelligence training infrastructure",
+      "training": "The customer's own dataset trains the customer's fine-tune. The Terms grant io.net the section 9.2 licence over uploaded content, and the product docs make no separate statement about reuse.",
+      "retention": "No deletion rule is published for datasets, training jobs, logs or trained adapters. The dashboard offers a model download once a job completes, and logs can be downloaded locally.",
+      "zdr": "Not applicable; the product exists to retain job artefacts.",
+      "hipaa": "Not stated.",
+      "notes": "The docs place TaaS outside the IO Intelligence API, so an inference-only review does not cover this product.",
+      "sourceUrl": "https://io.net/docs/guides/intelligence/training-as-a-service"
+    },
+    {
+      "label": "Account, billing and on-chain records",
+      "processor": "IO.NET Inc. with AWS, Auth0 and the other section 5 providers",
+      "training": "No training use is stated for account data. The privacy policy uses collected information to develop, test and improve the Services, which is the generic improvement wording the audit treats as Caution rather than a training statement.",
+      "retention": "Kept while the account is open. An erasure request cannot reach data written to a public blockchain, and the policy says such records cannot be changed or deleted.",
+      "zdr": "Not applicable to account records.",
+      "hipaa": "No BAA is published for account data.",
+      "notes": "Section 5 authorises sharing with the named providers and with other service providers, with no notice period and no objection right.",
+      "sourceUrl": "https://io.net/privacy"
+    }
+  ],
+  "contractGaps": [
+    {
+      "topic": "The licence permits a training use that no document describes",
+      "severity": "gap",
+      "summary": "Section 9.2 grants a perpetual, irrevocable, sublicensable licence to use and exploit submitted content in connection with the Company's business. The Terms never say whether prompts or outputs feed model training, so the contract allows the use while the documents stay silent on whether it happens. The row records training as on for this reason, and the gap is the absence of a stated practice either way.",
+      "quote": "You hereby grant to the Company an irrevocable, non-exclusive, royalty-free and fully paid, transferable, perpetual, and worldwide license to reproduce, distribute, publicly display and perform, prepare derivative works of, incorporate into other works, and otherwise use and exploit your User Content, and to grant sublicenses of the foregoing rights, in connection with the Services and the Company’s business",
+      "contractSource": "https://io.net/terms",
+      "docSource": "https://io.net/docs/guides/confidential-inference/overview"
+    },
+    {
+      "topic": "Submitted content is designated non-confidential",
+      "severity": "carve-out",
+      "summary": "Section 9.1 removes confidentiality from anything a customer posts or submits. With confidentiality gone, a customer cannot rely on a confidentiality obligation to restrain reuse of prompts, and the only limit left is the scope of the licence.",
+      "quote": "Any User Content you post on or through the Services will be considered non-confidential and non-proprietary.",
+      "contractSource": "https://io.net/terms",
+      "docSource": "https://io.net/privacy"
+    },
+    {
+      "topic": "Log retention figures appear only on a marketing answer page",
+      "severity": "conflict",
+      "summary": "The answer page promises 90 days of standard log retention and up to seven years on enterprise, with immutable logs. The Terms and the privacy policy publish no log retention period, and the privacy policy's account-level rule is the only retention statement in the agreements. The answer page is not incorporated into the Terms, so the figures are a claim rather than a commitment.",
+      "quote": "Standard plan: 90 days of log retention.",
+      "contractSource": "https://io.net/terms",
+      "docSource": "https://io.net/p/faq-does-io-net-provide-audit-trails-and-logging-for-gpu-workloads"
+    },
+    {
+      "topic": "SOC 2 status is described three ways",
+      "severity": "conflict",
+      "summary": "The trust portal displays a SOC 2 badge, the answer page says certification is in progress with an expected Q3 2026 date and elsewhere that the audit started in February 2026, and the docs FAQ repeats the in-progress wording. No audit report is downloadable, so the badge is not evidence of a completed Type II.",
+      "quote": "SOC 2 Type II certification in progress (expected Q3 2026)",
+      "contractSource": "https://trust.io.net",
+      "docSource": "https://io.net/p/faq-is-io-net-secure-for-enterprise-workloads"
+    },
+    {
+      "topic": "A DPA is said to be available on request but none is published",
+      "severity": "gap",
+      "summary": "An io.net answer page tells enterprise buyers that a data processing agreement is available on request. The trust centre publishes a vulnerability disclosure policy and control descriptions but no DPA, and the Terms do not incorporate one. Nothing published sets subprocessor notice, audit rights or breach notification.",
+      "quote": "Data Processing Agreement (DPA): Available on request",
+      "contractSource": "https://io.net/p/faq-is-io-net-secure-for-enterprise-workloads",
+      "docSource": "https://trust.io.net"
+    },
+    {
+      "topic": "Subprocessor authorisation is open-ended",
+      "severity": "gap",
+      "summary": "Section 5 names fifteen providers and then authorises sharing with other service providers as necessary. There is no notice period, no objection right and no vendor list in the trust centre, so a customer learns about a new recipient only from the Terms.",
+      "quote": "You authorize the Company to share your information with these and other service providers as necessary for the provision of the Services.",
+      "contractSource": "https://io.net/terms",
+      "docSource": "https://trust.io.net"
+    },
+    {
+      "topic": "Blockchain records survive an erasure request",
+      "severity": "carve-out",
+      "summary": "The privacy policy says data written to a public blockchain cannot be changed or deleted and that erasure requests cannot reach it. Wallet addresses, transactions and token balances are named as on-chain data, so part of the record about a customer is outside any deletion process.",
+      "quote": "Note that we cannot delete information stored on public cryptographic blockchains.",
+      "contractSource": "https://io.net/privacy",
+      "docSource": "https://io.net/terms"
+    },
+    {
+      "topic": "The Services definition may not reach the inference API domain",
+      "severity": "undefined-term",
+      "summary": "The Terms define Services as what is provided through or on the io.net website. IO Intelligence is served from api.intelligence.io.solutions, and the console publishes no separate terms, so whether the agreement covers inference traffic depends on reading the website wording broadly.",
+      "quote": "This Agreement sets forth the terms and conditions that govern your use of and access to the products, materials, and services provided through or on the io.net website (the “Website”), including any Company-provided computer or mobile software or application (collectively, the “Services”).",
+      "contractSource": "https://io.net/terms",
+      "docSource": "https://io.net/docs/guides/intelligence/training-as-a-service"
+    },
+    {
+      "topic": "HIPAA coverage is claimed without published terms",
+      "severity": "gap",
+      "summary": "The enterprise answer page says a BAA is available for Confidential Compute customers and the compute docs say workloads comply with HIPAA. No BAA text, covered-service list or eligibility rule is published, and the trust centre holds no BAA document.",
+      "quote": "HIPAA: Available via BAA for Confidential Compute customers",
+      "contractSource": "https://io.net/p/faq-is-io-net-secure-for-enterprise-workloads",
+      "docSource": "https://io.net/docs/guides/clouds/confidential-compute-overview"
+    }
+  ],
+  "subprocessors": {
+    "listType": "public",
+    "url": "https://io.net/terms",
+    "count": 15,
+    "summary": "Section 5 of the Terms names fifteen providers and authorises sharing with them and with other service providers. The list carries no notice period, no objection process and no processing locations, and the trust centre publishes no vendor list. Auth0 and AWS match the privacy policy's United States statement; the GPU suppliers behind the marketplace are not named as service providers at all.",
+    "namedVendors": [
+      "Google",
+      "Cloudflare",
+      "Vercel",
+      "AWS",
+      "Auth0",
+      "Amplitude",
+      "Stripe",
+      "Slack",
+      "Discord",
+      "X",
+      "Sentry",
+      "Retool",
+      "Betterstack",
+      "Linear",
+      "Freshdesk"
+    ]
+  },
+  "relays": [
+    {
+      "model": "Open-weight models served through IO Intelligence",
+      "mode": "Serverless chat completions and Responses API on io.net hardware",
+      "operator": "IO.NET Inc. on GPU suppliers it does not name per model",
+      "jurisdiction": "Not disclosed. The privacy policy places the personal data it describes in the United States and says nothing about where inference runs.",
+      "notes": "Prompts reach io.net and its GPU suppliers. A model creator is not a party to the request, and no per-model location statement exists.",
+      "sourceUrl": "https://io.net/docs/guides/intelligence/exploring-ai-models"
+    },
+    {
+      "model": "Secure AI models with attestation support",
+      "mode": "Confidential inference inside a GPU Trusted Execution Environment",
+      "operator": "IO.NET Inc.",
+      "jurisdiction": "Not disclosed",
+      "notes": "The attestation report names the GPU, the container image digest and the signing address. Environment and host jurisdiction are outside what the report proves.",
+      "sourceUrl": "https://io.net/docs/guides/confidential-inference/overview"
+    },
+    {
+      "model": "io.net models reached through OpenRouter BYOK",
+      "mode": "OpenRouter receives the request and forwards it to io.net using the customer's io.net key",
+      "operator": "OpenRouter, then IO.NET Inc.",
+      "jurisdiction": "OpenRouter's own infrastructure, followed by io.net's undisclosed inference fleet",
+      "notes": "A second operator sees prompt content on this path, and its retention terms apply before io.net's do.",
+      "sourceUrl": "https://io.net/docs/guides/intelligence/integrations/openrouter-byok"
+    }
+  ],
+  "changelog": [
+    {
+      "date": "2026-12-10",
+      "title": "No training statement, but confidential inference now documents zero retention",
+      "summary": "Against the 2026-09-30 row, the Terms still carry the same section 9 licence and still never name training, so the High Risk basis in providers.json is not reproduced by any primary source and the precedent for generic improvement wording points to Caution. ZDR has moved: Confidential Inference and Secure AI models are documented as storing no prompts or responses and recording token counts only, so the row's blanket 'not documented' no longer holds for that path. Section 5 names fifteen service providers with open-ended authorisation, and the trust centre still publishes no DPA and no vendor list. The incident flag stays as the April 2024 GPU-metadata attack.",
+      "sourceUrl": "https://io.net/docs/guides/confidential-inference/overview",
+      "comparedTo": "2026-09-30",
+      "quotes": [
+        {
+          "label": "User content treated as non-confidential",
+          "text": "Any User Content you post on or through the Services will be considered non-confidential and non-proprietary."
+        },
+        {
+          "label": "Perpetual licence over submitted content",
+          "text": "You hereby grant to the Company an irrevocable, non-exclusive, royalty-free and fully paid, transferable, perpetual, and worldwide license to reproduce, distribute, publicly display and perform, prepare derivative works of, incorporate into other works, and otherwise use and exploit your User Content, and to grant sublicenses of the foregoing rights, in connection with the Services and the Company’s business"
+        },
+        {
+          "label": "Zero retention for confidential inference",
+          "text": "Confidential compute operates in **Zero Data Retention (ZDR) mode"
+        },
+        {
+          "label": "Account-level retention",
+          "text": "The Services may retain the information we collect about you for as long as you maintain an account with the Service."
+        },
+        {
+          "label": "Improvement wording that never names training",
+          "text": "We use the information we have to develop, test, and improve our Services, including by conducting surveys and research, and testing and troubleshooting new products and features."
+        },
+        {
+          "label": "Incident report",
+          "text": "The actual hardware of the GPUs remained secure. Malicious users could not access the underlying resources, as running compute jobs on users’ hardware is extremely secured and protected by multiple permission layers."
+        }
+      ]
+    }
+  ]
+}

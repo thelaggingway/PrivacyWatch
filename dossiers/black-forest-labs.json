@@ -1,0 +1,299 @@
+{
+  "providerId": "black-forest-labs",
+  "lastUpdated": "2026-12-10",
+  "summary": "The High Risk rating stays on the FLUX API, and the December 2026 documents answer both open questions against the row. The API Terms, last revised August 4 2026, still say the Company may use Inputs and Outputs to train its models, and their section 9b says they supplement the Developer Terms rather than replace them. The email opt-out lives in the general Website and FLUX Terms, which say a separate Developer Terms contract governs API use for that endpoint, and the Developer Terms grant no training licence at all. So the opt-out does not govern FLUX API traffic: the API is governed by the API Terms and the Developer Terms, and neither offers a training opt-out. Nothing is stated about retaining inputs or outputs beyond a time-limited retrieval window for Video Outputs. Processing locations are still not named in the privacy policy, and its training sentence does not exclude API traffic. The rest of the surface splits cleanly. FLUX [dev] weights licensed for self-hosting run on the customer's servers. FLUX models sold by Microsoft in Foundry are governed by Microsoft's Product Terms, which bar Microsoft from training on Customer Data, and the BFL supplemental terms carry no training or retention clause. The enterprise page now advertises zero data retention on its Managed API as well as on co-development, but no public contract sets the terms of that offer, and BFL does not publish a list of the infrastructure vendors that host the API.",
+  "corporate": {
+    "entity": "Black Forest Labs Inc. is the contracting party for Developers outside the European Union; BFL GmbH is the contracting party for Developers in the European Union or using the FLUX Services through an EU establishment",
+    "jurisdiction": "United States; Black Forest Labs Inc. lists its address in San Francisco, California, and the EU contracting entity is BFL GmbH in Freiburg im Breisgau, Germany",
+    "address": "Black Forest Labs Inc, 2261 Market Street STE 22997, San Francisco, CA 94114; BFL GmbH, Ingeborg-Krummer-Schroth-Straße 18, 79106 Freiburg im Breisgau, Germany",
+    "governingLaw": "Not fetched: the API Terms, Developer Terms, general Terms and Self-Hosted Commercial License Terms reviewed here do not state governing law. Section 17 of the Developer Terms and section 11.2 of the general Terms cover arbitration, and the general Terms put that arbitration clause only on US Residents.",
+    "disputeResolution": "Section 17 of the Developer Terms and section 11.2 of the general Terms carry a binding individual arbitration clause and class action waiver with a 30-day written opt-out sent to legal@blackforestlabs.ai. The forum and governing law are not stated in the clauses reviewed.",
+    "euUkRep": "BFL GmbH is the data controller and contracting entity for the EEA, Switzerland and the United Kingdom, at Ingeborg-Krummer-Schroth-Straße 18, 79106 Freiburg im Breisgau, Germany",
+    "privacyContact": "privacy@blackforestlabs.ai, with a training objection sent to the same address under the subject heading Training Opt Out; Data Protection Officer at dpo@blackforestlabs.ai; legal matters to legal@blackforestlabs.ai"
+  },
+  "sources": [
+    {
+      "title": "FLUX API Service Terms",
+      "url": "https://bfl.ai/legal/flux-api-service-terms",
+      "role": "terms",
+      "fetchMethod": "html",
+      "effectiveDate": "2026-08-04",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Last Revised on August 4, 2026, and the URL cited in providers.json still serves it. Section 2b grants the training licence; section 5 covers Video Output retrieval windows; section 8 sends self-hosting to the Self-Hosted Commercial License Terms; section 9b says the API Terms supplement the Developer Terms. A stale server-rendered copy at the same address with an _rsc parameter still carries the May 29, 2025 text, so only the current page counts."
+    },
+    {
+      "title": "EU FLUX API Service Terms",
+      "url": "https://bfl.ai/legal/eu-api-service-terms",
+      "role": "terms",
+      "fetchMethod": "html",
+      "effectiveDate": "2026-08-26",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Last Revised on August 26, 2026. Carries the same section 2b training licence and section 5 storage text for Developers in the European Union or using the services through an EU establishment. The Developer Terms point EU readers to a /legal/eu-flux-api-service-terms address, which returns 404; this is the live page."
+    },
+    {
+      "title": "Developer Terms of Service",
+      "url": "https://bfl.ai/legal/developer-terms-of-service",
+      "role": "terms",
+      "fetchMethod": "html",
+      "effectiveDate": "2026-08-04",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Last Revised on August 4, 2026. Section 2b lists the FLUX API Terms and the Self-Hosted Commercial License Terms as the Service Terms and makes them control for the service they cover. Section 3a says the Developer retains rights in Inputs. The terms contain no training licence and no training opt-out."
+    },
+    {
+      "title": "EU Developer Terms of Service",
+      "url": "https://bfl.ai/legal/eu-developer-terms-of-service",
+      "role": "terms",
+      "fetchMethod": "html",
+      "effectiveDate": "2026-08-26",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Last Revised on August 26, 2026. Makes BFL GmbH the Company for EU Developers and lists the same two Service Terms. The API Terms page names it as the EU companion to the API Terms."
+    },
+    {
+      "title": "Website and FLUX Terms of Service",
+      "url": "https://bfl.ai/legal/terms-of-service",
+      "role": "terms",
+      "fetchMethod": "html",
+      "effectiveDate": "2026-08-01",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Last Revised on August 1, 2026. This is the page providers.json cites for the email opt-out. Its scope paragraph sends access under a separate agreement such as the Developer Terms to that contract for the listed endpoint, and its section 1.2e holds the opt-out and the Beta and specific-program carve-out."
+    },
+    {
+      "title": "Privacy Policy",
+      "url": "https://bfl.ai/legal/privacy-policy",
+      "role": "privacy",
+      "fetchMethod": "html",
+      "effectiveDate": "2026-08-01",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Last Revised on August 1, 2026. Section 7 states a general retention rule with no period. The training paragraph names Inputs and Outputs and offers an objection at privacy@blackforestlabs.ai. The international transfer paragraph still names no destination country."
+    },
+    {
+      "title": "Self-Hosted Commercial License Terms",
+      "url": "https://bfl.ai/legal/self-hosted-commercial-license-terms",
+      "role": "terms",
+      "fetchMethod": "html",
+      "effectiveDate": "2026-08-04",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Last Revised on August 4, 2026. Covers download, hosting and fine-tuning of FLUX [dev] Models on the customer's own systems. Section 8 says these terms do not grant FLUX API access."
+    },
+    {
+      "title": "Enterprise",
+      "url": "https://bfl.ai/enterprise",
+      "role": "catalog",
+      "fetchMethod": "html",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Undated marketing page. Three delivery options: Managed API, Self-hosted Open Weights and Co-development. The Managed API now lists zero data retention, and Co-development lists dedicated instances with zero data retention and network isolation. Offers tailored enterprise agreements and DPAs on request, and links Azure AI Foundry as another route to the models."
+    },
+    {
+      "title": "BFL Trust Center: Subprocessors",
+      "url": "https://trust.bfl.ai/subprocessors",
+      "role": "subprocessors",
+      "fetchMethod": "browser",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Client-rendered Vanta page; the ten entries were read in a headless browser. Microsoft Azure is the only cloud provider listed, and no inference or GPU vendor is named. The list gives no processing locations and no change-notice period."
+    },
+    {
+      "title": "Microsoft Foundry model-specific terms",
+      "url": "https://learn.microsoft.com/en-us/legal/microsoft-foundry/model-specific-terms",
+      "role": "terms",
+      "fetchMethod": "html",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "The page moved from the /azure/foundry/responsible-ai/models/ address to /legal/microsoft-foundry/. The Black Forest Labs section adds use restrictions and makes BFL an intended third-party beneficiary. It has no training, retention or processing-location clause."
+    },
+    {
+      "title": "Microsoft Product Terms: universal license terms for Online Services",
+      "url": "https://www.microsoft.com/licensing/terms/product/ForallOnlineServices/EAEAS",
+      "role": "terms",
+      "fetchMethod": "html",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Undated. The Use of Content for Training section governs Microsoft Generative AI Services, which includes Foundry Models sold by Azure, and bars Microsoft from training on Customer Data except on documented instructions. The same page treats Output Content as Customer Data."
+    }
+  ],
+  "matrix": [
+    {
+      "label": "FLUX API, self-serve developer account (the surface rated High Risk)",
+      "processor": "Black Forest Labs Inc. outside the EU; BFL GmbH for EU Developers",
+      "training": "On by contract: section 2b of the API Terms says the Company may use Inputs and Outputs to train and improve its models. The Developer Terms add no training clause and no opt-out, and section 9b of the API Terms keeps the Developer Terms in force without creating an opt-out.",
+      "retention": "Not stated for inputs or image outputs. Section 5 covers Video Outputs only: they arrive by a time-limited retrieval URL and may be deleted after the retrieval window. The privacy policy retains information for as long as reasonably necessary with no period.",
+      "zdr": "Not documented in any public contract for the self-serve API. The enterprise page offers zero data retention on the Managed API, but the contract that carries it is not published.",
+      "hipaa": "Not addressed. The API Terms and Developer Terms contain no HIPAA clause and no business associate addendum.",
+      "notes": "The privacy policy says inputs and generated outputs are used to train and improve the models and offers an objection at privacy@blackforestlabs.ai. That paragraph does not exclude API traffic and sits beside the API Terms training licence, so it reads as a privacy-rights route rather than a contractual training switch. No document says whether it would reach API records.",
+      "sourceUrl": "https://bfl.ai/legal/flux-api-service-terms"
+    },
+    {
+      "label": "Website and FLUX Terms of Service (Playground and general site)",
+      "processor": "Black Forest Labs Inc. or BFL GmbH",
+      "training": "On by default with a prospective email opt-out to legal@blackforestlabs.ai. Beta Offerings and programs with specific terms are excluded, and those terms control instead.",
+      "retention": "No period stated. The opt-out leaves content already used for training, content kept for safety, security or legal compliance, and Feedback outside it.",
+      "zdr": "Not offered on this surface.",
+      "hipaa": "Not addressed.",
+      "notes": "The scope paragraph sends a user who accesses FLUX models under a separate agreement such as the Developer Terms to that contract for the listed endpoint. For API traffic the Developer Terms and API Terms therefore displace this page, including its opt-out.",
+      "sourceUrl": "https://bfl.ai/legal/terms-of-service"
+    },
+    {
+      "label": "EU FLUX API Service Terms",
+      "processor": "BFL GmbH",
+      "training": "On by contract on the same terms as the non-EU API Terms: section 2b says the Company may use Inputs and Outputs to train and improve its models.",
+      "retention": "The same section 5 retrieval-window rule for Video Outputs and no period for other inputs or outputs.",
+      "zdr": "Not documented.",
+      "hipaa": "Not addressed.",
+      "notes": "Last Revised on August 26, 2026. It differs from the non-EU API Terms only in the EU contracting entity and the EU Developer Terms it incorporates.",
+      "sourceUrl": "https://bfl.ai/legal/eu-api-service-terms"
+    },
+    {
+      "label": "FLUX [dev] self-hosted under the Commercial License Terms",
+      "processor": "The customer, on its own servers or private cloud",
+      "training": "Not applicable to the customer's data: inference runs on the customer's own systems and BFL receives no inputs. BFL states no training claim on this path because no hosted processing occurs.",
+      "retention": "Set by the operator. Section 7 requires the customer to delete the licensed models, Derivatives and related BFL technology when the licence ends.",
+      "zdr": "Not a hosted BFL guarantee; the data boundary is the customer's infrastructure.",
+      "hipaa": "Not addressed.",
+      "notes": "The enterprise page names FLUX.1 [dev], FLUX.2 [dev] and FLUX.2 [klein] 4B and 9B as available for self-hosting. Section 8 says the terms grant no FLUX API access, so API keys and self-hosted weights are separate arrangements.",
+      "sourceUrl": "https://bfl.ai/legal/self-hosted-commercial-license-terms"
+    },
+    {
+      "label": "FLUX models sold by Microsoft in Foundry",
+      "processor": "Microsoft as the seller; BFL is an intended third-party beneficiary of the supplemental terms",
+      "training": "Off for Microsoft: the Product Terms say Microsoft Generative AI Services will not use Customer Data to train any generative AI foundation model except on documented instructions. The BFL supplemental terms add no training clause of their own.",
+      "retention": "Not stated in the BFL supplemental terms or the Foundry model-specific terms. The Microsoft Product Terms govern the rest of the relationship.",
+      "zdr": "Not documented in the sources fetched for this path.",
+      "hipaa": "Not addressed in the BFL supplemental terms; governed by the Microsoft agreement.",
+      "notes": "The enterprise page lists Foundry as pay-as-you-go or provisioned throughput with Microsoft-backed service levels. This is the only public route to FLUX inference that the fetched documents describe as not training on customer content.",
+      "sourceUrl": "https://learn.microsoft.com/en-us/legal/microsoft-foundry/model-specific-terms"
+    },
+    {
+      "label": "Enterprise agreement, tailored or dedicated instance",
+      "processor": "Black Forest Labs Inc. or BFL GmbH under a negotiated agreement",
+      "training": "Tier-dependent and not stated. The enterprise page offers tailored contractual arrangements but publishes no terms, so no training default can be quoted for a negotiated deal.",
+      "retention": "The enterprise page advertises zero data retention on Managed API and dedicated instances with zero data retention for co-development. No public document defines either window, so the terms are tier-dependent.",
+      "zdr": "Advertised on the enterprise page for Managed API and co-development; not documented in a public contract.",
+      "hipaa": "Not addressed publicly; DPAs and security documentation are available on request.",
+      "notes": "The API Terms say that where an Order Form to a FLUX Model API Services Agreement specifies them, the API Terms are incorporated and the rest of that Agreement governs. That unpublished Agreement is where an enterprise training or retention term would sit.",
+      "sourceUrl": "https://bfl.ai/enterprise"
+    }
+  ],
+  "contractGaps": [
+    {
+      "topic": "The email opt-out sits in a contract the API Terms displace",
+      "severity": "conflict",
+      "summary": "The general Terms offer a prospective email opt-out from training, but the same page sends a user who accesses FLUX models under the Developer Terms to that contract for the endpoint. The API Terms, which the Developer Terms make controlling for API use, grant the training licence without an opt-out and say they supplement the Developer Terms. Read together, the opt-out does not govern FLUX API traffic, which leaves the API with training on and no stated opt-out.",
+      "quote": "If you access Flux models pursuant to a separate agreement or license, for example, the Developer Terms of Service, the terms of that contract, and applicable order form, govern your use of the Flux models for the listed, specific endpoint only.",
+      "contractSource": "https://bfl.ai/legal/flux-api-service-terms",
+      "docSource": "https://bfl.ai/legal/terms-of-service"
+    },
+    {
+      "topic": "The privacy policy offers a second training objection",
+      "severity": "conflict",
+      "summary": "The privacy policy says inputs and generated outputs are used to train the models and invites an objection by email with the subject heading Training Opt Out. It does not limit that sentence to the Playground or exclude API traffic. A Developer who reads only the API Terms would not know the objection exists, and neither document says whether it applies to API records, so the two routes to stopping training differ by surface and by strength.",
+      "quote": "If you object to us using your data for training and improvement purposes, you can contact us at privacy@blackforestlabs.ai using the subject heading “Training Opt Out” and providing your account details.",
+      "contractSource": "https://bfl.ai/legal/flux-api-service-terms",
+      "docSource": "https://bfl.ai/legal/privacy-policy"
+    },
+    {
+      "topic": "Zero data retention is advertised without a public contract",
+      "severity": "gap",
+      "summary": "The enterprise page now lists zero data retention on the Managed API, and dedicated instances with zero data retention for co-development. No fetched document defines what is not stored, for how long anything is kept for abuse review, or which agreement carries the promise. The self-serve API has no retention period for inputs or image outputs at all.",
+      "quote": "Zero data retention and auto-scaling infrastructure.",
+      "contractSource": "https://bfl.ai/legal/flux-api-service-terms",
+      "docSource": "https://bfl.ai/enterprise"
+    },
+    {
+      "topic": "No named processing location for the hosted API",
+      "severity": "gap",
+      "summary": "The privacy policy still says EU, UK and Swiss information may be transferred outside the collection country without naming a destination. The Trust Center lists Microsoft Azure as a cloud provider but gives no processing location for inference. The privacy policy describes EU Developers' controller as BFL GmbH, which does not by itself show where inference runs.",
+      "quote": "For users residing in Switzerland, UK or the EEA, the information we collect from you may be transferred to, and stored at/processed in countries outside the country they were collected from.",
+      "contractSource": "https://bfl.ai/legal/flux-api-service-terms",
+      "docSource": "https://bfl.ai/legal/privacy-policy"
+    },
+    {
+      "topic": "The subprocessor list names no inference infrastructure",
+      "severity": "gap",
+      "summary": "The Trust Center lists ten subprocessors, of which Microsoft Azure is the only cloud provider, and it does not name a GPU or inference vendor or give a change-notice period. The API Terms and Developer Terms give no subprocessor notice or objection right either, so a customer cannot see which infrastructure processes inference or object to a change.",
+      "quote": "Microsoft Azure • Cloud provider",
+      "contractSource": "https://bfl.ai/legal/flux-api-service-terms",
+      "docSource": "https://trust.bfl.ai/subprocessors"
+    },
+    {
+      "topic": "Retention covers only Video Outputs",
+      "severity": "gap",
+      "summary": "Section 5 of the API Terms promises a retrieval window for Video Outputs and says BFL may delete them after it. Image inputs, image outputs and prompts have no storage rule in the API Terms, so the privacy policy's open-ended retention rule is the only text that applies to them.",
+      "quote": "The Company does not guarantee long-term storage of Video Outputs and may delete them after expiry of the retrieval window.",
+      "contractSource": "https://bfl.ai/legal/flux-api-service-terms",
+      "docSource": "https://bfl.ai/legal/privacy-policy"
+    },
+    {
+      "topic": "The Foundry route runs under Microsoft's training promise",
+      "severity": "carve-out",
+      "summary": "When FLUX models are bought from Microsoft, Microsoft's Product Terms state the no-training rule and the BFL supplemental terms add restrictions without a training clause. This route therefore behaves differently from the BFL API. It also does not show that BFL itself undertakes anything when Microsoft serves the model, because the BFL text speaks only of being an intended beneficiary of the Microsoft agreement.",
+      "quote": "Microsoft Generative AI Services will not use Customer Data to train any generative AI foundation model, except pursuant to Customer’s documented instructions.",
+      "contractSource": "https://learn.microsoft.com/en-us/legal/microsoft-foundry/model-specific-terms",
+      "docSource": "https://www.microsoft.com/licensing/terms/product/ForallOnlineServices/EAEAS"
+    }
+  ],
+  "subprocessors": {
+    "listType": "public",
+    "url": "https://trust.bfl.ai/subprocessors",
+    "count": 10,
+    "summary": "The BFL Trust Center lists ten subprocessors: GitHub, Vanta, Microsoft Azure, Google Workspace, Google Drive, Linear, Remote, Rippling, Trello and DocuSign. The list gives no processing locations and no change-notice period, and the API Terms and Developer Terms provide no subprocessor notice or objection right. Microsoft Azure is the only cloud provider named, so the list does not identify which infrastructure serves inference.",
+    "namedVendors": [
+      "GitHub",
+      "Vanta",
+      "Microsoft Azure",
+      "Google Workspace",
+      "Google Drive",
+      "Linear",
+      "Remote",
+      "Rippling",
+      "Trello",
+      "DocuSign"
+    ]
+  },
+  "changelog": [
+    {
+      "date": "2026-12-10",
+      "title": "API training unchanged; the opt-out is confirmed to sit outside the API contract",
+      "summary": "Against the providers.json source date of 2026-09-30, the API Terms URL still serves the August 4 2026 text and section 2b still grants training on Inputs and Outputs. The row's open question about the opt-out now has an answer from the provider's own text: the general Terms send API use to the Developer Terms, and the Developer Terms and API Terms offer no opt-out. The row also needs three corrections. The general Terms were revised on August 1 2026 and the API Terms on August 4, not on the date the row records. The privacy policy has a separate training objection that does not exclude API traffic. The enterprise page now advertises zero data retention on the Managed API as well as co-development, and BFL publishes a ten-item subprocessor list that names no inference vendor. Processing locations are still not named. The rating stays High Risk.",
+      "sourceUrl": "https://bfl.ai/legal/flux-api-service-terms",
+      "comparedTo": "2026-09-30",
+      "quotes": [
+        {
+          "label": "API training licence (unchanged)",
+          "text": "Developer acknowledges that the foregoing means the Company may use Inputs and Outputs to train and improve its artificial intelligence models, algorithms, and related technology, products, and services."
+        },
+        {
+          "label": "General Terms scope",
+          "text": "If you access Flux models pursuant to a separate agreement or license, for example, the Developer Terms of Service, the terms of that contract, and applicable order form, govern your use of the Flux models for the listed, specific endpoint only."
+        },
+        {
+          "label": "General Terms opt-out",
+          "text": "Unless you are participating in a Beta Offering or a program with specific terms, in which case, those terms control, you may opt out of Company using your Input and Output to train our Flux models by contacting us at legal@blackforestlabs.ai."
+        },
+        {
+          "label": "API Terms relationship clause",
+          "text": "These API Terms supplement and do not replace the Developer Terms or the Agreement."
+        },
+        {
+          "label": "Privacy policy training objection",
+          "text": "If you object to us using your data for training and improvement purposes, you can contact us at privacy@blackforestlabs.ai using the subject heading “Training Opt Out” and providing your account details."
+        },
+        {
+          "label": "Managed API ZDR (new)",
+          "text": "Zero data retention and auto-scaling infrastructure."
+        },
+        {
+          "label": "No named destination",
+          "text": "For users residing in Switzerland, UK or the EEA, the information we collect from you may be transferred to, and stored at/processed in countries outside the country they were collected from."
+        }
+      ]
+    }
+  ]
+}

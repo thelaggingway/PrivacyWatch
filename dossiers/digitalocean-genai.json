@@ -1,0 +1,454 @@
+{
+  "providerId": "digitalocean-genai",
+  "lastUpdated": "2026-12-10",
+  "summary": "The Caution rating no longer rests on anything current. DigitalOcean now publishes GenAI service terms and a data-privacy page that names training and retention directly. The page, last verified November 10, 2026, says DigitalOcean does not use hosted-model data to train, retrain or fine-tune any model, does not store model inputs or outputs outside its opt-in Signals product, and routes OpenAI and Anthropic traffic under those providers' zero-retention arrangements. Momentum runs the other way too: the Terms scope the Services Content licence to providing the service 'and for no other reason', and Service Terms section 9 repeats the no-training promise for prompt caches. What remains are documented caveats rather than opacity: Claude Fable 5, 5.1 and 5.2 carry a mandatory 30-day retention, the Files API is outside ZDR and outside HIPAA, batch output files live 29 to 30 days, Service Terms section 4.5.2 lets DigitalOcean retain inputs and outputs to investigate violations, Managed Agents prohibit PHI, and no EU residency is offered. That profile fits Guarded. The April 2021 billing-profile breach stays an additive flag and does not move the base rating: DigitalOcean published no notice of its own, so the flag rests on the text of its customer email, reproduced in full by a recipient, and on its security chief speaking on the record.",
+  "corporate": {
+    "entity": "DigitalOcean, LLC",
+    "jurisdiction": "United States; Delaware limited liability company, governed by Delaware law",
+    "governingLaw": "Laws of the State of Delaware, without regard to conflict of law principles",
+    "disputeResolution": "American Arbitration Association arbitration under its Consumer Arbitration Rules, with hearings in Wilmington, Delaware; New Castle County state and federal courts for suits outside arbitration; jury trial and class action waived",
+    "privacyContact": "privacy@digitalocean.com; BAA requests go through Sales for new customers and Support for existing ones"
+  },
+  "sources": [
+    {
+      "title": "DigitalOcean Terms of Service Agreement",
+      "url": "https://www.digitalocean.com/legal/terms-of-service-agreement",
+      "role": "terms",
+      "fetchMethod": "html",
+      "effectiveDate": "2026-08-22",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Last updated August 22, 2026. Section 4.3 now limits the Services Content licence to providing the service and separates Usage Data from Services Content; section 4.7 keeps the relocation clause; section 4.8 adds AI Features language and points to service-specific terms."
+    },
+    {
+      "title": "DigitalOcean Service Specific Terms",
+      "url": "https://www.digitalocean.com/legal/tos-service-specific-terms",
+      "role": "terms",
+      "fetchMethod": "html",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Incorporated by ToS section 4.2. Section 2 covers the Gradient AI Platform Service, section 4 the AI Model Terms including the abuse-monitoring retention in 4.5.2, section 5 batch inference and section 9 prompt caching. This document did not exist in the form the 2026-09-30 row reviewed."
+    },
+    {
+      "title": "DigitalOcean Privacy Policy",
+      "url": "https://www.digitalocean.com/legal/privacy-policy",
+      "role": "privacy",
+      "fetchMethod": "html",
+      "effectiveDate": "2026-10-13",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Last updated October 13, 2026. Opens by excluding customer-processed content from its scope, keeps the 90-day account deletion line, and never mentions model training or generative AI."
+    },
+    {
+      "title": "DigitalOcean Data Processing Agreement",
+      "url": "https://www.digitalocean.com/legal/data-processing-agreement",
+      "role": "dpa",
+      "fetchMethod": "html",
+      "effectiveDate": "2026-10-14",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Last updated October 14, 2026, three days after the privacy policy. Section 7.4.3 gives 30 days to object to a new subprocessor, section 7.6 promises deletion within 30 days of deactivation, and the whole agreement is limited to Personal Data."
+    },
+    {
+      "title": "DigitalOcean Subprocessors",
+      "url": "https://www.digitalocean.com/trust/subprocessors",
+      "role": "subprocessors",
+      "fetchMethod": "html",
+      "effectiveDate": "2026-06-10",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Last updated June 10, 2026. Lists AWS, Cloudflare and Traversal for all services, a Cloudways set, and optional add-ons. Model providers behind inference are covered only by an entry reading LLM Models with a location of Various, based on supplier."
+    },
+    {
+      "title": "DigitalOcean AI Data Privacy",
+      "url": "https://docs.digitalocean.com/products/inference/details/data-privacy/",
+      "role": "retention",
+      "fetchMethod": "native-md",
+      "effectiveDate": "2026-11-10",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Last verified November 10, 2026. The decisive source for this review: hosted-model no-training, no storage of inputs or outputs, OpenAI and Anthropic retention, the Fable 30-day rule, the Files API carve-out, batch retention table, and the opt-in Signals product."
+    },
+    {
+      "title": "DigitalOcean Inference model catalog",
+      "url": "https://docs.digitalocean.com/products/inference/details/models/",
+      "role": "catalog",
+      "fetchMethod": "native-md",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Separates DigitalOcean-hosted models from third-party OpenAI and Anthropic tables, marks hosted entries BAA Eligible per model, and states that EU data residency is not available."
+    },
+    {
+      "title": "Dedicated Inference",
+      "url": "https://docs.digitalocean.com/products/inference/how-to/use-dedicated-inference/",
+      "role": "other",
+      "fetchMethod": "native-md",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Dedicated deployments run in ATL1, NYC2 and TOR1 only, each inside a VPC with the customer's other resources in that datacenter."
+    },
+    {
+      "title": "Managed Agents harness runtime data privacy",
+      "url": "https://docs.digitalocean.com/products/managed-agents/agent-harness-runtime/details/data-privacy/",
+      "role": "retention",
+      "fetchMethod": "native-md",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Separate disclosure for the agent product: no training, retention while needed to provide the service, United States processing, and an express prohibition on submitting PHI under the Public Preview Terms."
+    },
+    {
+      "title": "Knowledge Bases features",
+      "url": "https://docs.digitalocean.com/products/knowledge-bases/details/features/",
+      "role": "other",
+      "fetchMethod": "native-md",
+      "effectiveDate": "2026-11-11",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Last verified November 11, 2026. Source data lands in the customer's Spaces bucket and indexes in a DigitalOcean OpenSearch cluster, so knowledge-base retention follows those services."
+    },
+    {
+      "title": "Third-Party AI Models",
+      "url": "https://www.digitalocean.com/legal/third-party-ai-models",
+      "role": "terms",
+      "fetchMethod": "html",
+      "effectiveDate": "2026-12-08",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Last updated December 8, 2026. Lists licence links per model family and says Anthropic and OpenAI use is subject to those providers' policies. It states no retention rule of its own."
+    },
+    {
+      "title": "HIPAA at DigitalOcean",
+      "url": "https://www.digitalocean.com/trust/hipaa-at-do",
+      "role": "other",
+      "fetchMethod": "html",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Offers a BAA through Sales or Support. Does not name inference or the agent products as covered services, so coverage must be matched to the BAA Eligible column in the model catalog."
+    },
+    {
+      "title": "Certification reports",
+      "url": "https://www.digitalocean.com/trust/certification-reports",
+      "role": "other",
+      "fetchMethod": "html",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "States SOC 2 Type II and SOC 3 Type II certification by Schellman and Company, with reports available through the certification centre."
+    },
+    {
+      "title": "TechCrunch report on the 2021 billing-data exposure",
+      "url": "https://techcrunch.com/2021/04/28/digitalocean-customer-billing-data-breach/",
+      "role": "other",
+      "fetchMethod": "html",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "April 28, 2021. Quotes the customer email and a statement from the security chief that 1% of billing profiles were affected. The URL in providers.json still resolves. This is the only source cited by the provider row, and it is press coverage rather than a DigitalOcean notice."
+    },
+    {
+      "title": "Customer email on the April 2021 billing exposure, reproduced in full",
+      "url": "https://news.ycombinator.com/item?id=26977618",
+      "role": "other",
+      "fetchMethod": "html",
+      "effectiveDate": "2021-04-29",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "A recipient posted the complete DigitalOcean email on April 29, 2021. The wording matches the passages quoted by TechCrunch, BleepingComputer, SecurityWeek and The Register. It is first-party text hosted on a third-party forum, because DigitalOcean published no notice of its own: no blog post, support article, trust-centre notice or status entry for this event exists at any digitalocean.com URL checked."
+    },
+    {
+      "title": "SecurityWeek report with the security chief's statement",
+      "url": "https://www.securityweek.com/digitalocean-discloses-breach-involving-billing-information",
+      "role": "other",
+      "fetchMethod": "html",
+      "effectiveDate": "2021-04-28",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Carries an emailed statement from Tyler Healy, VP of security, giving the 1% figure, confirming the fix, and saying affected users and data protection authorities were notified. He is the same official TechCrunch quoted, so the number has an on-record DigitalOcean source even though no report was published."
+    },
+    {
+      "title": "DigitalOcean response to the Mailchimp incident",
+      "url": "https://www.digitalocean.com/blog/digitalocean-response-to-mailchimp-security-incident",
+      "role": "other",
+      "fetchMethod": "html",
+      "effectiveDate": "2022-08-15",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "DigitalOcean's own account of the August 2022 supplier breach that exposed customer email addresses. It is a confirmed incident touching DigitalOcean customers, caused inside a vendor, and it is not in the providers.json incident list."
+    },
+    {
+      "title": "CVE-2026-99312 KVM guest-to-host escape",
+      "url": "https://www.digitalocean.com/blog/cve-2026-99312-kvm-patch",
+      "role": "other",
+      "fetchMethod": "html",
+      "effectiveDate": "2026-11-19",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Published November 19, 2026. A researcher demonstrated host memory reads from a Droplet with nested virtualization on AMD hosts. DigitalOcean patched the fleet and reports no exploitation; this is a fixed vulnerability, not a confirmed breach, so it belongs in notes and not in the incident flag."
+    }
+  ],
+  "matrix": [
+    {
+      "label": "Serverless inference on DigitalOcean-hosted models",
+      "processor": "DigitalOcean, LLC",
+      "training": "Off. The data-privacy page says DigitalOcean does not use hosted-model data to train, retrain or fine-tune any model and does not share it for those purposes, and the creator of the underlying open-weight model never receives the request.",
+      "retention": "Prompts and outputs are not stored on DigitalOcean infrastructure. Prompt caching keeps cache entries derived from Services Content, which are ephemeral and isolated per account.",
+      "zdr": "Default for this path, with the abuse-monitoring and caching exceptions described below.",
+      "hipaa": "BAA Eligible is marked per model in the catalog, and the customer must execute a BAA through Sales or Support first.",
+      "notes": "The catalog lists Qwen, DeepSeek, gpt-oss-120b and similar open-weight families as DigitalOcean-hosted. No EU residency is offered, and the only deployments with a stated region are the dedicated ones in Atlanta, New York and Toronto.",
+      "sourceUrl": "https://docs.digitalocean.com/products/inference/details/data-privacy/"
+    },
+    {
+      "label": "Serverless inference on third-party models, including OpenAI and Anthropic",
+      "processor": "DigitalOcean fronts the request; OpenAI or Anthropic serves the model",
+      "training": "Governed by the receiving provider, not by DigitalOcean. The docs state each provider's arrangement rather than a DigitalOcean promise for this traffic.",
+      "retention": "DigitalOcean stores no agent input or output. OpenAI treats the store parameter as false under its zero data retention policy, and Anthropic deletes prompts and outputs after generation except where law or abuse handling requires otherwise.",
+      "zdr": "Pass-through only. Anthropic's Zero Retention Policy applies to most Claude models, and a mandatory 30-day retention replaces it for Claude Fable 5, 5.1 and 5.2.",
+      "hipaa": "Third-party tables in the catalog carry no BAA Eligible column, so coverage is not established for these models.",
+      "notes": "The provider list spans OpenAI, Anthropic, Meta, Moonshot, NVIDIA, Alibaba, Z.ai, MiniMax, Mistral and media models served through fal.",
+      "sourceUrl": "https://docs.digitalocean.com/products/inference/details/models/"
+    },
+    {
+      "label": "Batch inference",
+      "processor": "DigitalOcean as a pass-through to OpenAI and Anthropic",
+      "training": "Prompts and request content are not stored for training or for any purpose beyond the current batch job.",
+      "retention": "Output and error files are kept 29 to 30 days from job completion. Policy-violating content is kept up to a year for law enforcement compliance and is never exposed to end users.",
+      "zdr": "Outside ZDR for the retention window, because result files persist for about a month.",
+      "hipaa": "No batch-specific BAA statement was found.",
+      "notes": "The docs warn that everything is purged after the window and that results must be downloaded first.",
+      "sourceUrl": "https://docs.digitalocean.com/products/inference/details/data-privacy/"
+    },
+    {
+      "label": "Files API for large context documents",
+      "processor": "The upstream model provider that stores the file",
+      "training": "The no-training rule for hosted models still applies to DigitalOcean's own use, but the file itself lives upstream under that provider's terms.",
+      "retention": "Files stay until an authenticated DELETE call removes them. They are not purged automatically.",
+      "zdr": "Explicitly outside ZDR, and the docs say the pipeline is not HIPAA-compliant.",
+      "hipaa": "Excluded by the same sentence.",
+      "notes": "This is the sharpest data-handling carve-out in the product and it is stated plainly, which is why the row belongs at Guarded rather than Clean.",
+      "sourceUrl": "https://docs.digitalocean.com/products/inference/details/data-privacy/"
+    },
+    {
+      "label": "Prompt caching",
+      "processor": "DigitalOcean, on infrastructure and storage tiers it selects",
+      "training": "Off. Cache entries are processed solely to provide the service and are not used to train, fine-tune or improve a DigitalOcean model.",
+      "retention": "Entries are ephemeral, subject to eviction and to the retention windows in the documentation, and are not a storage or backup feature.",
+      "zdr": "Consistent with the no-storage default for prompts, but routing may place cache entries on tiers DigitalOcean selects and the Terms allow relocation to other jurisdictions.",
+      "hipaa": "No cache-specific BAA statement was found.",
+      "notes": "Caching is isolated per account by default, can be disabled, and where it is used with a third-party model both the caching and the retention then depend on that provider.",
+      "sourceUrl": "https://www.digitalocean.com/legal/tos-service-specific-terms"
+    },
+    {
+      "label": "Managed Agents, including the harness runtime and action gateway",
+      "processor": "DigitalOcean, LLC",
+      "training": "Off. DigitalOcean does not use Services Content, tool inputs, tool results or agent outputs to train, fine-tune or improve a generalized AI or machine-learning model.",
+      "retention": "Services Content is kept for as long as needed to provide the service and then per the retention schedule. Data in the preview may be lost or destroyed on termination.",
+      "zdr": "Not a zero-retention product; the agent runtime keeps workspace data for the life of the service.",
+      "hipaa": "Excluded. The Public Preview Terms forbid submitting PHI or PCI data through these services.",
+      "notes": "Processing happens in the United States regions where the service operates, and the agent products remain a public preview.",
+      "sourceUrl": "https://docs.digitalocean.com/products/managed-agents/agent-harness-runtime/details/data-privacy/"
+    },
+    {
+      "label": "Knowledge Bases",
+      "processor": "DigitalOcean Spaces and OpenSearch inside the customer's account",
+      "training": "The retrieval corpus is customer content served back to the customer's prompts; the hosted-model no-training rule covers any model call that reads it.",
+      "retention": "Source data sits in the customer's Spaces bucket and indexes in a DigitalOcean OpenSearch cluster, so retention follows those services until the customer deletes them.",
+      "zdr": "Not applicable; the product is designed to persist and index content.",
+      "hipaa": "Same per-model BAA position as the model that answers the query; the storage layer is standard Spaces and OpenSearch.",
+      "notes": "The docs recommend putting the knowledge base and its OpenSearch cluster in the same region to cut latency.",
+      "sourceUrl": "https://docs.digitalocean.com/products/knowledge-bases/details/features/"
+    },
+    {
+      "label": "Dedicated Inference",
+      "processor": "DigitalOcean, LLC on dedicated GPUs",
+      "training": "Same no-training duty as the hosted serverless path, because the models are the same DigitalOcean-hosted entries.",
+      "retention": "Requests follow the hosted-model no-storage rule. The customer controls the deployment and its VPC, but no separate retention statement exists for dedicated traffic.",
+      "zdr": "Follows the hosted-model default; no dedicated-only ZDR document was found.",
+      "hipaa": "Per-model BAA eligibility from the hosted catalog.",
+      "notes": "Available in ATL1, NYC2 and TOR1 only, which rules out EU residency for this deployment type as well.",
+      "sourceUrl": "https://docs.digitalocean.com/products/inference/how-to/use-dedicated-inference/"
+    },
+    {
+      "label": "Signals tracing and evaluation, opt-in preview",
+      "processor": "DigitalOcean, LLC in a United States data center region",
+      "training": "Off. Trace content, Signals, inference inputs and outputs are not used to train, fine-tune or improve any generalized model, including foundation models offered to other customers.",
+      "retention": "Traces follow the standard retention practices, can be deleted through the Signals deletion API, and stop being captured when the feature is disabled.",
+      "zdr": "Not applicable while enabled; the product exists to store traces. Disabling it stops further capture.",
+      "hipaa": "The docs say automated redaction does not by itself satisfy HIPAA or PCI obligations, so coverage is not established.",
+      "notes": "Signals must be enabled per agent or per model, and it stores data only in a United States region with no localization option.",
+      "sourceUrl": "https://docs.digitalocean.com/products/inference/details/data-privacy/"
+    },
+    {
+      "label": "Account, billing and support records",
+      "processor": "DigitalOcean, LLC",
+      "training": "No training use is stated for account data. The privacy policy uses Usage Data to operate, improve and analyse the service.",
+      "retention": "Kept as long as needed to provide the service or meet legal obligations. Account data is deleted within 90 days of purging, and the DPA promises deletion within 30 days of deactivation for personal data.",
+      "zdr": "Not applicable.",
+      "hipaa": "BAA available on request through Sales or Support.",
+      "notes": "The privacy policy governs account-level personal information and expressly excludes content customers process through the services.",
+      "sourceUrl": "https://www.digitalocean.com/legal/privacy-policy"
+    }
+  ],
+  "contractGaps": [
+    {
+      "topic": "Abuse monitoring lets DigitalOcean retain inputs and outputs",
+      "severity": "carve-out",
+      "summary": "The data-privacy page says DigitalOcean does not store model inputs or outputs, while Service Terms section 4.5.2 reserves the right to monitor inputs and outputs and to retain relevant content and metadata to investigate violations. The contract is the binding text, so the no-storage statement describes the default path and not an absolute rule.",
+      "quote": "We may retain relevant content and associated metadata to the extent reasonably necessary for such purposes, subject to its confidentiality and security obligations.",
+      "contractSource": "https://www.digitalocean.com/legal/tos-service-specific-terms",
+      "docSource": "https://docs.digitalocean.com/products/inference/details/data-privacy/"
+    },
+    {
+      "topic": "Claude Fable 5, 5.1 and 5.2 require 30-day retention",
+      "severity": "carve-out",
+      "summary": "Three Anthropic models cannot be used without a mandatory 30-day retention of prompts and completions for trust and safety review. DigitalOcean routes those requests to a compliant workspace automatically, so the choice is the model, not a setting.",
+      "quote": "For Claude Fable 5, 5.1, and 5.2, access requires a mandatory 30-day data retention of prompts and completions for trust and safety reviews.",
+      "contractSource": "https://www.digitalocean.com/legal/third-party-ai-models",
+      "docSource": "https://docs.digitalocean.com/products/inference/details/data-privacy/"
+    },
+    {
+      "topic": "The Files API is outside ZDR and outside HIPAA",
+      "severity": "carve-out",
+      "summary": "Files uploaded through the Files API persist upstream until an authenticated DELETE call, and the docs say the pipeline qualifies for neither ZDR nor HIPAA. Everything else in the inference product is described as non-storing, so this is the one endpoint where a customer must act to remove data.",
+      "quote": "Because of this persistent storage behavior, the Files API pipeline does not qualify for Zero Data Retention (ZDR) frameworks and is not HIPAA-compliant.",
+      "contractSource": "https://docs.digitalocean.com/products/inference/details/data-privacy/",
+      "docSource": "https://www.digitalocean.com/legal/tos-service-specific-terms"
+    },
+    {
+      "topic": "The privacy policy both includes and excludes prompt content",
+      "severity": "conflict",
+      "summary": "The policy opens by saying it does not apply to content customers process through the services, then section 1.III says DigitalOcean collects personal information included in the input and file uploads a user provides. The ToS and Service Terms govern Services Content, so the exclusion sentence is the binding scope and section 1.III is best read as covering account-level material such as support attachments.",
+      "quote": "This Privacy Policy (the “Privacy Policy”) does not apply to information or content our customers may process when using our Services.",
+      "contractSource": "https://www.digitalocean.com/legal/terms-of-service-agreement",
+      "docSource": "https://www.digitalocean.com/legal/privacy-policy"
+    },
+    {
+      "topic": "The model providers behind inference are not named as subprocessors",
+      "severity": "gap",
+      "summary": "The subprocessor page lists AWS, Cloudflare and Traversal for all services and then an optional entry reading LLM Models with a location of Various, based on supplier. A customer cannot tell from the list which model providers receive prompts, and the Terms allow DigitalOcean to share non-content usage information with those providers.",
+      "quote": "LLM Models (refer to DigitalOcean Cloud Console for optional LLM service add-ons available)",
+      "contractSource": "https://www.digitalocean.com/legal/tos-service-specific-terms",
+      "docSource": "https://www.digitalocean.com/trust/subprocessors"
+    },
+    {
+      "topic": "Prompt cache entries can be routed and stored at DigitalOcean's discretion",
+      "severity": "carve-out",
+      "summary": "Caching may place cache entries on infrastructure and storage tiers DigitalOcean selects, consistent with the ToS clause that lets it move Services Content to other jurisdictions at its sole discretion. Cache entries are ephemeral, but their location is not something the customer chooses.",
+      "quote": "To provide Prompt Caching, we may route requests to, and store or process cache entries on, infrastructure and storage tiers we select, consistent with Section 4.7 of the TOS.",
+      "contractSource": "https://www.digitalocean.com/legal/tos-service-specific-terms",
+      "docSource": "https://www.digitalocean.com/legal/terms-of-service-agreement"
+    },
+    {
+      "topic": "The no-training duty lives in documentation, not in the DPA",
+      "severity": "gap",
+      "summary": "The DPA governs Personal Data only and contains no training clause. The no-training commitment appears in the inference data-privacy page and in Service Terms section 9 for caches, so a customer relying on the DPA alone does not get a training promise for non-personal prompt content.",
+      "quote": "This DPA applies where and only to the extent that DigitalOcean processes Personal Data on behalf of the Customer in the course of providing the Services and such Personal Data is subject to Data Protection Laws of the appropriate jurisdiction, including the State of California, the European Union, the European Economic Area and/or its member states, Switzerland and/or the United Kingdom. The parties agree to comply with the terms and conditions in this DPA in connection with such Personal Data.",
+      "contractSource": "https://www.digitalocean.com/legal/data-processing-agreement",
+      "docSource": "https://docs.digitalocean.com/products/inference/details/data-privacy/"
+    },
+    {
+      "topic": "Managed Agents forbid PHI while inference is BAA eligible",
+      "severity": "carve-out",
+      "summary": "The agent products sit under Public Preview Terms that prohibit PHI and PCI data, whereas hosted inference models carry a per-model BAA Eligible mark. A customer cannot treat the whole AI platform as one HIPAA posture.",
+      "quote": "You must not submit highly sensitive data through the Services, including Protected Health Information (PHI) under HIPAA or financial data subject to PCI-DSS",
+      "contractSource": "https://docs.digitalocean.com/products/managed-agents/agent-harness-runtime/details/data-privacy/",
+      "docSource": "https://docs.digitalocean.com/products/inference/details/models/"
+    },
+    {
+      "topic": "The catalog contradicts itself on EU data residency",
+      "severity": "conflict",
+      "summary": "The catalog introduction says EU data residency is not available through DigitalOcean, while the usage notes for several OpenAI models describe EU residency behaviour and its Processing mode limits. The intro statement governs the DigitalOcean service and the row notes repeat the upstream provider's capability, so a customer should treat the intro as binding and confirm any residency claim with DigitalOcean before relying on it.",
+      "quote": "EU data residency supports Standard processing only. Fast, Flex, and Batch modes are unavailable for EU data residency requests",
+      "contractSource": "https://www.digitalocean.com/legal/terms-of-service-agreement",
+      "docSource": "https://docs.digitalocean.com/products/inference/details/models/"
+    },
+    {
+      "topic": "No EU residency, and the ToS allows relocation",
+      "severity": "gap",
+      "summary": "The model catalog states that EU data residency is not available, Dedicated Inference runs only in North American regions, and the ToS keeps the right to move Services Content to other jurisdictions unless a written agreement says otherwise. A European customer cannot pin inference to the EU.",
+      "quote": "EU data residency is not currently available through DigitalOcean.",
+      "contractSource": "https://www.digitalocean.com/legal/terms-of-service-agreement",
+      "docSource": "https://docs.digitalocean.com/products/inference/details/models/"
+    }
+  ],
+  "subprocessors": {
+    "listType": "public",
+    "url": "https://www.digitalocean.com/trust/subprocessors",
+    "count": 3,
+    "summary": "The page was last updated June 10, 2026. It lists three service subprocessors for all DigitalOcean services, a separate Cloudways set, and a group of optional add-ons that includes Exa Labs, Google Cloud, MongoDB, Oracle and an unnamed LLM Models entry. The DPA adds 30 days to object to a change, and objections go to privacy@digitalocean.com.",
+    "namedVendors": [
+      "Amazon Web Services",
+      "Cloudflare",
+      "Traversal",
+      "Exa Labs, Inc.",
+      "Google (GCP)",
+      "MongoDB",
+      "Oracle",
+      "Percona",
+      "Wasabi",
+      "VAST"
+    ]
+  },
+  "relays": [
+    {
+      "model": "OpenAI GPT-5.x, GPT-6.x and gpt-oss models",
+      "mode": "Third-party model served through the DigitalOcean inference endpoint",
+      "operator": "OpenAI",
+      "jurisdiction": "OpenAI's own infrastructure; no DigitalOcean residency commitment",
+      "notes": "The docs say OpenAI's zero data retention policy excludes content from abuse monitoring logs and treats store as false, while some endpoints may keep limited application state.",
+      "sourceUrl": "https://docs.digitalocean.com/products/inference/details/data-privacy/"
+    },
+    {
+      "model": "Anthropic Claude models, including Fable 5, 5.1 and 5.2",
+      "mode": "Third-party model served through the DigitalOcean inference endpoint",
+      "operator": "Anthropic",
+      "jurisdiction": "Anthropic's own infrastructure; no DigitalOcean residency commitment",
+      "notes": "Anthropic applies its Zero Retention Policy, but the three Fable models require 30-day retention of prompts and completions.",
+      "sourceUrl": "https://docs.digitalocean.com/products/inference/details/data-privacy/"
+    },
+    {
+      "model": "fal media models, including FLUX.1-schnell, Stable Audio 2.5 and ElevenLabs TTS",
+      "mode": "Third-party model served through the inference endpoint",
+      "operator": "Fal.ai, named as a subprocessor in the Service Terms",
+      "jurisdiction": "Not stated",
+      "notes": "Media generation requests route to fal, which the Service Terms list as a subprocessor for the named models.",
+      "sourceUrl": "https://www.digitalocean.com/legal/tos-service-specific-terms"
+    }
+  ],
+  "changelog": [
+    {
+      "date": "2026-12-10",
+      "title": "Training and ZDR now stated for inference, with named carve-outs",
+      "summary": "Against the 2026-09-30 row, the ToS was last updated August 22, 2026 with a narrowed Services Content licence and AI Features language, a new Service Specific Terms document covers the Gradient AI Platform and prompt caching, and the inference data-privacy page, last verified November 10, 2026, says outright that DigitalOcean does not train on hosted-model data and does not store inputs or outputs. The DPA moved to October 14, 2026, three days after the October 13 privacy policy, and the subprocessor page to June 10, 2026. The row's Caution basis, that no GenAI terms existed and only improvement wording applied, no longer holds; the documented caveats point to Guarded. The 2021 billing breach stays an additive flag, re-verified from the customer email text and the security chief's on-record statement because DigitalOcean hosts no notice of its own.",
+      "sourceUrl": "https://docs.digitalocean.com/products/inference/details/data-privacy/",
+      "comparedTo": "2026-09-30",
+      "quotes": [
+        {
+          "label": "Hosted-model no-training",
+          "text": "DigitalOcean does not use this data to train, retrain, or fine-tune any model, and does not share it with any third parties for training or fine-tuning."
+        },
+        {
+          "label": "No storage of inputs or outputs",
+          "text": "We do not store model inputs or outputs on DigitalOcean infrastructure, except for conversation data that DigitalOcean Signals collects after you enable it."
+        },
+        {
+          "label": "Licence limited to providing the service",
+          "text": "you grant DigitalOcean a license to host, store, transfer, display, perform, reproduce, modify for the purpose of formatting for display, and distribute your Services Content solely for the purpose of providing the Services to you and for no other reason."
+        },
+        {
+          "label": "Prompt cache no-training",
+          "text": "We process cache entries solely to provide the Services to you and do not use them to train, fine-tune, or improve any DigitalOcean model."
+        },
+        {
+          "label": "Generative AI service terms",
+          "text": "We may provide additional service-specific terms, disclosures, or restrictions applicable to certain AI Features as part of the Service Terms or product documentation."
+        },
+        {
+          "label": "Thirty-day subprocessor objection",
+          "text": "DigitalOcean will provide Customer with at least 30 days to object to the addition or replacement of Subprocessors in connection with DigitalOcean’s performance under the Agreement, calculated from the date DigitalOcean provides notice to Customer."
+        },
+        {
+          "label": "Customer notice on the 2021 billing exposure",
+          "text": "On April 26, 2021, we confirmed an unauthorized exposure of details associated with the billing profile on your DigitalOcean account."
+        }
+      ]
+    }
+  ]
+}

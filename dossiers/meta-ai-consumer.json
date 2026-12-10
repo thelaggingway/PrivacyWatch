@@ -1,0 +1,363 @@
+{
+  "providerId": "meta-ai-consumer",
+  "lastUpdated": "2026-12-10",
+  "summary": "Meta AI in its own app and across Facebook, Instagram, WhatsApp and Messenger lists interactions among the data used for training and publishes no training toggle or default setting. Meta's Transparency Center lists people's interactions with AI features among the data used to develop and improve AI at Meta, Privacy Center says interactions can be used to train AI models, and the controls offered are export, public-vibe removal and deletion. Retention has no fixed period, the AI Terms warn that deleting messages or an account may not remove Meta's copy, and conversations can be reviewed manually by people. EU and UK users have a forward-looking objection route; other regions have no published equivalent. Meta names the United States, Ireland, Denmark and Sweden among processing locations. The rating is High Risk: training is on with no self-serve opt-out.",
+  "corporate": {
+    "entity": "Meta Platforms, Inc.",
+    "jurisdiction": "United States (California; headquarters in Menlo Park)",
+    "address": "1 Meta Way, Menlo Park, CA 94025, USA",
+    "governingLaw": "California, without regard to conflict of law provisions, under the Meta Terms of Service",
+    "disputeResolution": "Exclusive jurisdiction in the U.S. District Court for the Northern District of California or a state court in San Mateo County; the AI Terms defer disputes to the Meta Terms of Service",
+    "euUkRep": "Meta Platforms Ireland Limited, Merrion Road, Dublin 4, D04 X2K5, Ireland, is the EU controller; the UK AI Terms name Meta Platforms, Inc. as the contracting entity",
+    "privacyContact": "Meta Privacy Center and the privacy rights channel at help.meta.com/support/privacy"
+  },
+  "sources": [
+    {
+      "title": "Meta AIs Terms of Service",
+      "url": "https://www.facebook.com/legal/ai-terms",
+      "role": "terms",
+      "fetchMethod": "keenable",
+      "effectiveDate": "2026-05-13",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Effective May 13, 2026. Applies to Meta AIs accessed through any Meta Product. Says information shared with AIs is sometimes retained and used, permits automated or manual human review, and warns that deletion may not remove Meta's copy. It never uses the word training."
+    },
+    {
+      "title": "EU Meta AIs Terms of Service",
+      "url": "https://www.facebook.com/legal/eu-ai-terms",
+      "role": "terms",
+      "fetchMethod": "keenable",
+      "effectiveDate": "2026-05-13",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Effective May 13, 2026. Contracting entity is Meta Platforms Ireland Limited. Same content rules and human-review clause as the general terms."
+    },
+    {
+      "title": "UK Meta AIs Terms of Service",
+      "url": "https://www.facebook.com/legal/uk-ai-terms",
+      "role": "terms",
+      "fetchMethod": "keenable",
+      "effectiveDate": "2026-05-13",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Effective May 13, 2026. Names Meta Platforms, Inc. as the contracting entity for UK users, not Meta Platforms Ireland."
+    },
+    {
+      "title": "Meta Privacy Policy",
+      "url": "https://www.facebook.com/privacy/policy/",
+      "role": "privacy",
+      "fetchMethod": "keenable",
+      "effectiveDate": "2026-07-23",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Effective July 23, 2026. Covers AI at Meta, sets case-by-case retention, and names the United States, Ireland, Denmark and Sweden among data-centre locations."
+    },
+    {
+      "title": "AI at Meta: transparency about training data",
+      "url": "https://transparency.meta.com/features/ai-at-meta-training-data",
+      "role": "other",
+      "fetchMethod": "keenable",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Undated disclosure page. The clearest statement that interactions with AI at Meta features are among the data used to develop and improve AI at Meta and that datasets used to train it may include those details."
+    },
+    {
+      "title": "Privacy Center: How Meta uses information for generative AI models",
+      "url": "https://www.facebook.com/privacy/genai",
+      "role": "faq",
+      "fetchMethod": "keenable",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Undated hub. Links the public-content, interaction and third-party information explainers and the model-training explainer."
+    },
+    {
+      "title": "Privacy Center: Your interactions with AI features",
+      "url": "https://www.facebook.com/privacy/dialog/your-interactions-with-ai-features/",
+      "role": "faq",
+      "fetchMethod": "keenable",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Undated dialog. Says interactions such as messages, questions and image requests can be used to train AI models, and links download and correction controls but no training toggle."
+    },
+    {
+      "title": "Privacy Center: How generative AI models work",
+      "url": "https://www.facebook.com/privacy/dialog/how-generative-ai-models-work",
+      "role": "faq",
+      "fetchMethod": "keenable",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Undated dialog. Says Meta may use chat messages and replies to improve the model, and that deleted information is not used for future training even though the model does not change at that moment."
+    },
+    {
+      "title": "Manage your information on Meta AI and Vibes",
+      "url": "https://www.meta.com/help/artificial-intelligence/1771195753735844",
+      "role": "faq",
+      "fetchMethod": "keenable",
+      "effectiveDate": "2025-04-10",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Published April 10, 2025 and updated in the weeks before retrieval. Lists export, public-vibe removal and chat and media deletion as the Meta AI controls; no training toggle."
+    },
+    {
+      "title": "WhatsApp Help Center: About Meta AI",
+      "url": "https://faq.whatsapp.com/2257017191175152",
+      "role": "faq",
+      "fetchMethod": "keenable",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Undated. Says Meta may use prompts, shared messages and feedback to improve AI quality; only messages sent to Meta AI or mentioning @Meta AI can be read; deletion is the control offered."
+    },
+    {
+      "title": "Making AI Work Harder for Europeans",
+      "url": "https://about.fb.com/news/2025/04/making-ai-work-harder-for-europeans/",
+      "role": "other",
+      "fetchMethod": "keenable",
+      "effectiveDate": "2025-04-14",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Published April 14, 2025 and updated March 27, 2026. States that EU interactions with Meta AI are used to train and improve the models, describes the objection form, and excludes private messages unless shared with an AI and public data from under-18 EU accounts."
+    },
+    {
+      "title": "Building AI Technology for the UK in a Responsible and Transparent Way",
+      "url": "https://about.fb.com/news/2024/09/building-ai-technology-for-the-uk-in-a-responsible-and-transparent-way/",
+      "role": "other",
+      "fetchMethod": "keenable",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Newsroom post. Confirms UK adults can use an objection form to object to their data training generative AI models, and that public data from UK under-18 accounts is excluded."
+    },
+    {
+      "title": "Meta Help: Information for people who do not use Muse (objection route)",
+      "url": "https://www.meta.com/help/superintelligence/4532990443643263",
+      "role": "faq",
+      "fetchMethod": "keenable",
+      "effectiveDate": "2026-07-09",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Published July 9, 2026 and updated since. Although titled for Muse, its objection section describes the AI at Meta route: objection forms in Facebook, Instagram, Meta and WhatsApp accounts, applied to the logged-in account and linked Accounts Center accounts, for future use."
+    },
+    {
+      "title": "How to manage your Muse data",
+      "url": "https://www.meta.com/help/superintelligence/2225571704857152",
+      "role": "faq",
+      "fetchMethod": "keenable",
+      "effectiveDate": "2026-07-09",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Published July 9, 2026 and updated in the hours before retrieval. Shows that the separate Muse agent has a Help improve our AI models toggle, on when first used and applying to previous interactions. It does not say the toggle covers Meta AI."
+    },
+    {
+      "title": "Meta Terms of Service",
+      "url": "https://www.facebook.com/terms",
+      "role": "terms",
+      "fetchMethod": "keenable",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Supplies the governing law, exclusive court forum and dispute clause that the AI Terms incorporate by reference."
+    },
+    {
+      "title": "What are the Meta Products",
+      "url": "https://www.facebook.com/legal/meta-products",
+      "role": "other",
+      "fetchMethod": "keenable",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Lists AI at Meta and the apps, with Meta AI and Muse linked in the footer, which is how the AI Terms reach the app and the four social surfaces."
+    }
+  ],
+  "matrix": [
+    {
+      "label": "Meta AI app and web (meta.ai)",
+      "processor": "Meta Platforms, Inc. (controller)",
+      "training": "Training applies; interactions can be used to train AI models. No training toggle.",
+      "retention": "No fixed period; case-by-case while needed. Deletion may not remove Meta's copy.",
+      "zdr": "Not offered",
+      "hipaa": "No consumer BAA published",
+      "notes": "The help page for the Meta AI and Vibes apps lists export, public-vibe removal and chat and media deletion only.",
+      "sourceUrl": "https://www.meta.com/help/artificial-intelligence/1771195753735844"
+    },
+    {
+      "label": "Meta AI in Facebook",
+      "processor": "Meta Platforms, Inc. (controller)",
+      "training": "Training applies; interactions with AI features are listed among the data used for AI at Meta",
+      "retention": "No fixed period; case-by-case",
+      "zdr": "Not offered",
+      "notes": "The AI Terms apply to Meta AIs accessed through any Meta Product. Public posts and interactions are separate data sources that Meta also uses.",
+      "sourceUrl": "https://www.facebook.com/legal/ai-terms"
+    },
+    {
+      "label": "Meta AI in Instagram",
+      "processor": "Meta Platforms, Inc. (controller)",
+      "training": "Training applies; same interaction and public-content sources as Facebook",
+      "retention": "No fixed period; case-by-case",
+      "zdr": "Not offered",
+      "notes": "Instagram is a Meta Product under the same AI Terms and Privacy Policy.",
+      "sourceUrl": "https://www.facebook.com/legal/ai-terms"
+    },
+    {
+      "label": "Meta AI in Messenger",
+      "processor": "Meta Platforms, Inc. (controller)",
+      "training": "Training applies; interactions with Meta AI can train models",
+      "retention": "No fixed period; case-by-case",
+      "zdr": "Not offered",
+      "notes": "Private messages with friends and family are not used unless someone shares them with an AI feature. Some AI chats use Private Processing.",
+      "sourceUrl": "https://www.facebook.com/legal/ai-terms"
+    },
+    {
+      "label": "Meta AI in WhatsApp",
+      "processor": "Meta Platforms, Inc. (controller), with WhatsApp providing the integration",
+      "training": "Training applies; Meta may use prompts, shared messages and feedback to improve AI quality",
+      "retention": "No fixed period in the WhatsApp help page; Meta Privacy Policy governs",
+      "zdr": "Not offered",
+      "notes": "Only messages that mention @Meta AI or are shared with Meta AI can be read. Personal chats stay end-to-end encrypted. Users can delete individual Meta AI chats or request deletion of shared information.",
+      "sourceUrl": "https://faq.whatsapp.com/2257017191175152"
+    },
+    {
+      "label": "Private Processing AI chats",
+      "processor": "Meta Platforms, Inc.",
+      "training": "Not stated separately for Private Processing chats",
+      "retention": "Not stated separately; Meta says it cannot read or access the messages",
+      "zdr": "Not zero data retention; confidentiality of content is the stated protection",
+      "notes": "The AI Terms carve Private Processing chats out of Meta's ability to read messages, but they do not describe deletion or training rules for those chats.",
+      "sourceUrl": "https://www.facebook.com/legal/ai-terms"
+    },
+    {
+      "label": "EU users",
+      "processor": "Meta Platforms Ireland Limited (controller)",
+      "training": "Training applies; EU interactions with Meta AI are used to train and improve the models",
+      "retention": "No fixed period; case-by-case under the Privacy Policy",
+      "zdr": "Not offered",
+      "notes": "EU users can object to future use through a form; public data from under-18 EU accounts is excluded, and private messages are excluded unless shared with an AI.",
+      "sourceUrl": "https://about.fb.com/news/2025/04/making-ai-work-harder-for-europeans/"
+    },
+    {
+      "label": "UK users",
+      "processor": "Meta Platforms, Inc. (controller under the UK AI Terms)",
+      "training": "Training applies; public content from adult accounts is used to train models, and the global AI Terms and Privacy Policy govern interactions",
+      "retention": "No fixed period; case-by-case under the Privacy Policy",
+      "zdr": "Not offered",
+      "notes": "UK adults can use an objection form; public data from UK under-18 accounts is excluded.",
+      "sourceUrl": "https://www.facebook.com/legal/uk-ai-terms"
+    },
+    {
+      "label": "Muse (separate agent, for contrast)",
+      "processor": "Meta Platforms, Inc. / Muse",
+      "training": "On by default for Muse on a secure VM; the Help improve our AI models toggle covers past and future interactions",
+      "retention": "Governed by the separate Muse privacy policy",
+      "zdr": "Not applicable to Meta AI",
+      "notes": "Muse is a different product with its own privacy policy and a training toggle. That setting is on when a user first uses Muse and changes apply to previous interactions. The Meta AI pages do not say that the Muse control covers Meta AI.",
+      "sourceUrl": "https://www.meta.com/help/superintelligence/2225571704857152"
+    },
+    {
+      "label": "Meta Model API (commercial contrast)",
+      "processor": "Meta Platforms, Inc. or Meta Platforms Ireland Limited",
+      "training": "Standard Services do not train; Contributor Services may train on Content",
+      "retention": "As needed; no ordinary maximum",
+      "zdr": "Available only when Meta enables it; excluded from Contributor",
+      "notes": "The Model API contract does not govern Meta AI in Meta Products. It is shown only to mark the boundary with the separate API row.",
+      "sourceUrl": "https://dev.meta.ai/legal/terms-of-service"
+    }
+  ],
+  "contractGaps": [
+    {
+      "topic": "The AI Terms never name model training",
+      "severity": "gap",
+      "summary": "The consumer AI Terms say Meta uses Content to provide, maintain and improve services, permits human review, and points to the Privacy Policy for data processing. The training statements sit in the Privacy Center, Transparency Center and WhatsApp help pages. A reader of the contract alone would not find a training clause or a training control.",
+      "quote": "Meta uses Content and related information as described in the Meta Terms of Service and Meta Privacy Policy, and may do so through automated or manual (i.e. human) review and through third-party vendors in some instances",
+      "contractSource": "https://www.facebook.com/legal/ai-terms",
+      "docSource": "https://transparency.meta.com/features/ai-at-meta-training-data"
+    },
+    {
+      "topic": "No published training default or training switch",
+      "severity": "gap",
+      "summary": "Meta never states that training is on or off by default, because it publishes no training setting at all. Interactions are described as usable for training and the only controls offered are export, public-vibe removal and deletion. A reader cannot find a default, an opt-in, or an opt-out in the documents.",
+      "quote": "Your interactions with AI features can be used to train AI models.",
+      "contractSource": "https://www.facebook.com/legal/ai-terms",
+      "docSource": "https://www.facebook.com/privacy/dialog/your-interactions-with-ai-features/"
+    },
+    {
+      "topic": "No training toggle for Meta AI",
+      "severity": "gap",
+      "summary": "The Meta AI help page offers export, removal of public vibes and deletion of chats and media. The Privacy Center offers export and correction. Neither publishes a setting that stops interactions being used for training, unlike the separate Muse agent, which has a Help improve our AI models toggle.",
+      "quote": "From here, you can export your information, remove all public vibes, or delete all chats and media.",
+      "contractSource": "https://www.meta.com/help/artificial-intelligence/1771195753735844",
+      "docSource": "https://www.facebook.com/privacy/dialog/your-interactions-with-ai-features/"
+    },
+    {
+      "topic": "Deleting messages or an account may not delete Meta's copy",
+      "severity": "carve-out",
+      "summary": "The AI Terms warn that deleting individual messages, threads or an account may not remove Meta's copy of the information. The Privacy Center separately says deleted information is not used for future training, which addresses the training dataset but not every retained copy. The AI Terms are the binding contract; the Privacy Center describes how deletion is applied.",
+      "quote": "Depending on how you use AIs, deleting individual messages, entire threads, or even your account may not delete our copy of your personal information",
+      "contractSource": "https://www.facebook.com/legal/ai-terms",
+      "docSource": "https://www.facebook.com/privacy/dialog/how-generative-ai-models-work"
+    },
+    {
+      "topic": "The objection route exists only in some countries and looks forward",
+      "severity": "carve-out",
+      "summary": "EU and UK users can object to their interactions and public information being used to develop AI at Meta in future. Meta scopes the objection to the logged-in account and any accounts in the same Accounts Center. No equivalent self-serve route is published for users outside those regions, and the objection does not withdraw data already used.",
+      "quote": "you may be able to submit an objection request. This may include the right to object to your interactions with features that are part of AI at Meta and the public information you’ve shared on Meta Products being used to develop and improve AI at Meta in the future",
+      "contractSource": "https://www.facebook.com/legal/ai-terms",
+      "docSource": "https://www.meta.com/help/superintelligence/4532990443643263"
+    },
+    {
+      "topic": "Three regional AI contracts with different counterparties",
+      "severity": "gap",
+      "summary": "The general AI Terms contract with Meta Platforms, Inc. The EU version contracts with Meta Platforms Ireland Limited. The UK version stays with Meta Platforms, Inc. Which entity a consumer can pursue depends on residence, and the parts we compared describe the same content rules and human-review clause.",
+      "quote": "These terms are a legally binding agreement between you and Meta Platforms, Inc. (“Meta”, “we”, “our”, or “us”).",
+      "contractSource": "https://www.facebook.com/legal/uk-ai-terms",
+      "docSource": "https://www.facebook.com/legal/eu-ai-terms"
+    },
+    {
+      "topic": "Human review of conversations has no opt-out",
+      "severity": "carve-out",
+      "summary": "The AI Terms say Meta will sometimes review interactions with AIs, including conversation content, by automated or manual human review. Private Processing chats are carved out because Meta cannot read them, but the terms publish no way to refuse review of an ordinary Meta AI chat.",
+      "quote": "In some cases, Meta will review your interactions with AIs, including the content of your conversations with or messages to AIs, and this review may be automated or manual (human).",
+      "contractSource": "https://www.facebook.com/legal/ai-terms"
+    },
+    {
+      "topic": "Search partners are unnamed and receive queries",
+      "severity": "gap",
+      "summary": "Meta may send search terms based on a chat to select search partners. The AI Terms do not name them or link a list, though they say the queries are not connected to the account. A consumer cannot tell which third party receives the query.",
+      "quote": "Meta may share certain information with select partners, like search engines, to provide you with the most relevant information in connection with our AIs.",
+      "contractSource": "https://www.facebook.com/legal/ai-terms"
+    },
+    {
+      "topic": "Under-18 protections are regional, not global",
+      "severity": "carve-out",
+      "summary": "Meta's EU and UK announcements exclude public data from under-18 accounts in those regions from training. The global AI Terms do not state that exclusion, so the protection cannot be read as applying everywhere.",
+      "quote": "public data from the accounts of people in the EU under the age of 18 is not being used for training purposes.",
+      "contractSource": "https://www.facebook.com/legal/ai-terms",
+      "docSource": "https://about.fb.com/news/2025/04/making-ai-work-harder-for-europeans/"
+    }
+  ],
+  "subprocessors": {
+    "listType": "silent",
+    "summary": "Meta does not publish a consumer subprocessor list for Meta AI. The Model API subprocessor page covers commercial API processing only and does not describe the vendors behind Meta AI in the consumer apps. The Privacy Policy says information is shared with partners, vendors, service providers and other third parties without naming them."
+  },
+  "changelog": [
+    {
+      "date": "2026-12-10",
+      "title": "Consumer Meta AI separated from the Model API row",
+      "summary": "This is the first consumer dossier for Meta AI. The consumer product states that interactions are used for training, publishes no training toggle or default setting, keeps information case by case without a maximum, permits manual review of conversations, and warns that deletion may not remove Meta's copy. EU and UK users can object to future use; other regions have no equivalent route. The Model API's Standard and Contributor tiers are a separate commercial contract and do not govern Meta AI in Meta Products.",
+      "sourceUrl": "https://transparency.meta.com/features/ai-at-meta-training-data",
+      "quotes": [
+        {
+          "label": "Training data includes interactions",
+          "text": "The information we use to develop and improve AI at Meta includes a mix of publicly available data, licensed data and information from Meta’s products and services. This includes publicly shared posts from Instagram and Facebook and people’s interactions with AI at Meta features."
+        },
+        {
+          "label": "Privacy Center",
+          "text": "Your interactions with AI features can be used to train AI models."
+        },
+        {
+          "label": "Retention",
+          "text": "We keep information as long as we need it to provide our Products, comply with legal obligations or protect our or other’s interests. We decide how long we need information on a case-by-case basis."
+        },
+        {
+          "label": "EU objection",
+          "text": "These notifications will also include a link to a form where people can object to their data being used in this way at any time."
+        }
+      ]
+    }
+  ]
+}

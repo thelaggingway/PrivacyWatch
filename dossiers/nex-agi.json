@@ -1,0 +1,212 @@
+{
+  "providerId": "nex-agi",
+  "lastUpdated": "2026-12-10",
+  "summary": "The hosted API surface behind this row is NorthGate, and its live policy still says Last Update: July 2025. It is provided and controlled by Shanghai Qiji Zhifeng Co., Ltd. in Shanghai, China. The same English policy is served at api.nex-agi.cn and api.nex-agi.com with identical rendered text; the .com host introduces no different controller, governing law, data region, training rule, or retention rule. The public model site at nex-agi.com has no legal links and returns 404 on its privacy, terms, and user-agreement paths. The gateway route at /terms now renders a page-not-found message, while /user-agreement is a real route that currently displays no agreement text. User Content explicitly helps optimize Nex-AGI models, and training and refining models is a stated purpose across account, user, communication, device, and log data. Retention runs while the account is active with open-ended business purposes, and collected data may be processed and stored on Shanghai servers. No DPA, subprocessor list, zero-retention tier, training opt-out, or API-versus-consumer legal split is published. Both hosts remain High Risk under the repo rules, and no separate international dossier is warranted because there is no distinct international policy to rate.",
+  "corporate": {
+    "entity": "Shanghai Qiji Zhifeng Co., Ltd.; the page footer gives 上海奇绩智峰智能科技有限公司 [Shanghai Qiji Zhifeng Intelligent Technology Co., Ltd.]",
+    "jurisdiction": "China (Shanghai)",
+    "address": "Shanghai, China; no street address is published in the policy",
+    "parentEntity": "No parent company or ownership link is asserted in the policy or the public model site. The policy names Shanghai Qiji Zhifeng Co., Ltd. as the provider and controller, and the footer names 上海奇绩智峰智能科技有限公司 [Shanghai Qiji Zhifeng Intelligent Technology Co., Ltd.] as the site builder.",
+    "governingLaw": "Not stated in the published privacy policy, and no terms document currently renders on the gateway",
+    "disputeResolution": "The EEA, Swiss, and UK supplement gives a right to complain to a local data protection authority; no arbitration or court clause is published",
+    "privacyContact": "api-service@qijizhifeng.com",
+    "euUkRep": "No EU or UK representative is named in the EEA, Swiss, and UK supplement."
+  },
+  "sources": [
+    {
+      "title": "NorthGate Platform Privacy Policy (.cn host)",
+      "url": "https://api.nex-agi.cn/privacy-policy",
+      "role": "privacy",
+      "fetchMethod": "browser",
+      "effectiveDate": "2025-07",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "JavaScript SPA; the rendered policy text was read in Chromium. This is the sourceUrl and privacyUrl cited in providers.json and still resolves without a redirect. The policy has no numbered source date beyond Last Update: July 2025 and no version archive."
+    },
+    {
+      "title": "NorthGate Platform Privacy Policy (.com host)",
+      "url": "https://api.nex-agi.com/privacy-policy",
+      "role": "privacy",
+      "fetchMethod": "browser",
+      "effectiveDate": "2025-07",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Rendered text is identical to the .cn host, including the Shanghai controller, Shanghai storage, July 2025 update date, and Chinese footer. This is not a separate international policy."
+    },
+    {
+      "title": "Gateway /terms route",
+      "url": "https://api.nex-agi.cn/terms",
+      "role": "terms",
+      "fetchMethod": "browser",
+      "retrieved": "2026-12-10",
+      "status": "dead",
+      "notes": "HTTP 200 from the SPA shell but the rendered body is only a Chinese page-not-found message and footer. The providers.json note that the ToS URL is itself the privacy policy no longer matches the live route. The .com host renders the same message."
+    },
+    {
+      "title": "Gateway /user-agreement route",
+      "url": "https://api.nex-agi.cn/user-agreement",
+      "role": "terms",
+      "fetchMethod": "browser",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "The SPA has a /user-agreement route and login checkbox links to it, but the live self-use-mode deployment renders only the footer; no agreement text is published there. The .com host behaves identically."
+    },
+    {
+      "title": "Nex-AGI public model site",
+      "url": "https://nex-agi.com/",
+      "role": "catalog",
+      "fetchMethod": "browser",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Public model and open-source project site. It has no links whose text or href mentions privacy, terms, or legal documents, and /privacy-policy, /terms, and /user-agreement each return HTTP 404. Try Now points to OpenRouter, a third-party surface."
+    },
+    {
+      "title": "Nex-AGI model announcement (English)",
+      "url": "https://nex-agi.com/n1/en/",
+      "role": "catalog",
+      "fetchMethod": "browser",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Provider-owned product page describing the Nex ecosystem and naming Shanghai Innovation Institute and Shanghai Qiji Zhifeng Co., Ltd. among collaborators. It is not a legal document and states no ownership or parent relationship."
+    }
+  ],
+  "matrix": [
+    {
+      "label": "NorthGate hosted API (api.nex-agi.cn)",
+      "processor": "Shanghai Qiji Zhifeng Co., Ltd.",
+      "training": "On — User Content helps optimize Nex-AGI models, and the policy lists training and refining models as a purpose",
+      "retention": "While the account is active, with open-ended service-improvement, dispute, safety, and security purposes; no fixed deletion period",
+      "zdr": "Not published and no no-training tier is described",
+      "hipaa": "Not addressed",
+      "notes": "The policy places source text, generated content, communications, device and usage information, and log data in its training and refinement purpose. Only marketing unsubscribe and account deletion are described as choices.",
+      "sourceUrl": "https://api.nex-agi.cn/privacy-policy"
+    },
+    {
+      "label": "NorthGate hosted API (api.nex-agi.com)",
+      "processor": "Shanghai Qiji Zhifeng Co., Ltd.",
+      "training": "Same as the .cn host",
+      "retention": "Same as the .cn host",
+      "zdr": "Not published",
+      "hipaa": "Not addressed",
+      "notes": "The rendered policy text is identical to the .cn host. The .com TLD is an alternate host for the same English policy, not an international contract.",
+      "sourceUrl": "https://api.nex-agi.com/privacy-policy"
+    },
+    {
+      "label": "EEA, Swiss, and UK users of the same API",
+      "processor": "Shanghai Qiji Zhifeng Co., Ltd.",
+      "training": "Same purpose; the legal-bases table applies training and refinement to User Content, communication, device and usage information, and log data",
+      "retention": "Same retention language; data rights are added but no regional deletion period is added",
+      "zdr": "Not published",
+      "hipaa": "Not addressed",
+      "notes": "The supplement says servers are situated in Shanghai and that European-region personal data may be processed and stored there. Safeguards are mentioned only for cross-border transfers.",
+      "sourceUrl": "https://api.nex-agi.cn/privacy-policy"
+    },
+    {
+      "label": "Public Nex-AGI model or consumer site (nex-agi.com)",
+      "processor": "Not stated on the site",
+      "training": "Not documented on this surface",
+      "retention": "Not documented on this surface",
+      "zdr": "Not documented",
+      "hipaa": "Not addressed",
+      "notes": "No legal links are present. The site's Try Now action points to OpenRouter; its privacy, terms, and user-agreement paths return 404. This is a surface gap, not evidence of different data handling.",
+      "sourceUrl": "https://nex-agi.com/"
+    }
+  ],
+  "contractGaps": [
+    {
+      "topic": "No separate international policy exists despite the .com host",
+      "severity": "gap",
+      "summary": "The .com page has English text, but its controller, update date, storage location, training purpose, retention wording, contact address, and Chinese footer all match the .cn page. No alternate governing law, EU or US data centre, region selection, or different entity is published. Like Zhipu and MiniMax, the provider has two top-level surfaces, but unlike them it has not published materially different legal terms on the non-mainland-style host.",
+      "quote": "Welcome to NorthGate Platform! Our services are provided and controlled by Shanghai Qiji Zhifeng Co., Ltd. (\"we\" or \"Shanghai Qiji Zhifeng\") in Shanghai, China through web pages (\"the services\").",
+      "contractSource": "https://api.nex-agi.com/privacy-policy",
+      "docSource": "https://api.nex-agi.cn/privacy-policy"
+    },
+    {
+      "topic": "Terms URL in providers.json no longer serves terms",
+      "severity": "gap",
+      "summary": "The row notes said the ToS URL was itself the privacy policy. The /terms route now returns an SPA shell whose rendered text says the page was not found. A /user-agreement route exists in the client bundle and login checkbox, but the current self-use-mode site renders no agreement text there. The live legal source is therefore the privacy policy alone.",
+      "quote": "页面未找到，请检查您的浏览器地址是否正确",
+      "contractSource": "https://api.nex-agi.cn/user-agreement",
+      "docSource": "https://api.nex-agi.cn/terms"
+    },
+    {
+      "topic": "Training scope extends beyond submitted prompts",
+      "severity": "gap",
+      "summary": "The collection section ties User Content to model optimization, and the use section names training and refining underlying technology. The EEA legal-bases table applies that purpose to User Content, Communication Information, Device and Usage Information, and Log Data, relying on legitimate interests and consent. No training opt-out is described.",
+      "quote": "This includes training and refining our underlying technology, such as Nex-AGI models and algorithms.",
+      "contractSource": "https://api.nex-agi.cn/privacy-policy"
+    },
+    {
+      "topic": "Retention is open-ended and account-linked",
+      "severity": "gap",
+      "summary": "The policy gives no fixed period. It keeps information as long as necessary for the services and other legitimate business purposes, explicitly retains account, input, and payment information while the account is active, and does not publish a post-closure deletion window. Account deletion is irreversible but is not framed as a timed purge." ,
+      "quote": "For example, account, input, and payment information are retained while your account is active. Violation-related information is retained until the violation is resolved.",
+      "contractSource": "https://api.nex-agi.cn/privacy-policy"
+    },
+    {
+      "topic": "All regional processing still lands on Shanghai servers",
+      "severity": "gap",
+      "summary": "The main retention section and the European supplement both name Shanghai. The supplement warns European users that personal data may be processed and stored there. Cross-border safeguards are mentioned, but no non-mainland inference region, residency choice, or transfer mechanism is identified.",
+      "quote": "It is important to note that our servers are situated in Shanghai, China. Consequently, when you utilize our services, your personal data may be processed and stored on our servers located in Shanghai, China.",
+      "contractSource": "https://api.nex-agi.cn/privacy-policy"
+    },
+    {
+      "topic": "Service providers are named only by category",
+      "severity": "gap",
+      "summary": "The policy lists hosting, customer service, cloud, content delivery, support and safety monitoring, email, analytics, payment, and other IT providers, but names no vendor and gives no notice period. No standalone DPA, subprocessor page, or certification is published on either host.",
+      "quote": "These providers include hosting services, customer service vendors, cloud services, content delivery services, support and safety monitoring services, email communication software, web analytics services, payment and transaction processors, and other information technology providers.",
+      "contractSource": "https://api.nex-agi.cn/privacy-policy"
+    },
+    {
+      "topic": "Only marketing and account-deletion choices are published",
+      "severity": "carve-out",
+      "summary": "The rights section offers access, correction, transfer, deletion, restriction, consent withdrawal, marketing objection, and complaint rights, then names an unsubscribe link for marketing email and irreversible account deletion. It does not describe a way to exclude content from model training or to keep prompts unstored.",
+      "quote": "If you prefer not to receive marketing or advertising emails, you can simply use the \"unsubscribe\" link or mechanism provided in those emails.",
+      "contractSource": "https://api.nex-agi.cn/privacy-policy"
+    }
+  ],
+  "subprocessors": {
+    "listType": "silent",
+    "summary": "No subprocessor list or DPA is published. The Privacy Policy describes unnamed service providers by function and says they may access, process, or store personal information only while performing duties for the provider. It also says third-party product and service traffic is handled under the third party's own policy."
+  },
+  "changelog": [
+    {
+      "date": "2026-12-10",
+      "title": "Live policy still carries the July 2025 update date",
+      "summary": "Compared with the 2026-09-30 row, the live policy text is unchanged on the questions that drive the rating. It still says Shanghai Qiji Zhifeng provides and controls the service, still trains and refines models from User Content, keeps account and input data while the account is active, and stores information on Shanghai servers. The same text appears word for word on the .com host.",
+      "sourceUrl": "https://api.nex-agi.cn/privacy-policy",
+      "comparedTo": "2026-09-30",
+      "quotes": [
+        {
+          "label": "Policy update date",
+          "text": "Last Update: July 2025"
+        },
+        {
+          "label": "Training purpose",
+          "text": "To Improve and Develop Our Services: We analyze how you use the services to identify areas for improvement, develop new features, and enhance the overall user experience. This includes training and refining our underlying technology, such as Nex-AGI models and algorithms."
+        },
+        {
+          "label": "Storage location",
+          "text": "We store the information we collect in secure servers located in Shanghai, China."
+        }
+      ]
+    },
+    {
+      "date": "2026-12-10",
+      "title": "Terms route audit confirms drift from the providers.json note",
+      "summary": "The old ToS-is-the-privacy-policy note no longer describes the live gateway. The /terms path returns an SPA shell with a Chinese page-not-found body on both hosts. The client bundle exposes /user-agreement and the login form links to it, but the deployed self-use-mode page shows only the footer. No separate terms document was found on nex-agi.com either.",
+      "sourceUrl": "https://api.nex-agi.cn/terms",
+      "comparedTo": "2026-09-30",
+      "quotes": [
+        {
+          "label": "Rendered /terms body",
+          "text": "页面未找到，请检查您的浏览器地址是否正确"
+        },
+        {
+          "label": "Rendered footer on /user-agreement",
+          "text": "© 2026 NorthGate · Built by 上海奇绩智峰智能科技有限公司"
+        }
+      ]
+    }
+  ]
+}

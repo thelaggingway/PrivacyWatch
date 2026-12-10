@@ -1,0 +1,283 @@
+{
+  "providerId": "runway",
+  "lastUpdated": "2026-12-10",
+  "summary": "The High Risk rating stays on the self-serve Runway API, and the December 2026 sources resolve both open questions. The Terms of Use were re-dated to October 23 2026 with the same section 4.4, which still lets the Company use Inputs and Outputs to train its models under a perpetual, irrevocable licence and states no opt-out. Those Terms explicitly govern APIs and are the contract a developer accepts when getting an API key through an ordinary account, so they govern the developer API by default. The Enterprise Services Terms, last updated June 1 2026, still forbid using Customer Content as training data, and they cover Runway APIs supplied under an Order. Runway now advertises zero data retention on Enterprise agreements only, while its self-serve API has no retention period and returns outputs as links that expire within 24 to 48 hours. A separate Enterprise page is warranted: under AGENTS.md rules the surface would move from High Risk to Guarded on Enterprise, the two contracts differ in governing law, data protection and subprocessors, and a reader on the ordinary API would otherwise never see the Enterprise terms. The evidence for an Enterprise page is public marketing and contract text, so the page must be labelled as the contract on offer rather than a verified setting on any account. Runway's public subprocessor list now names 30 vendors across six countries, which also updates the row's United States-only processing location.",
+  "corporate": {
+    "entity": "Runway AI, Inc., a Delaware corporation, with its Affiliates as the Runway party in the Enterprise Services Terms",
+    "jurisdiction": "United States; incorporated in Delaware with offices at 18 West 18th Street, 11th Floor, New York, NY, and the Terms of Use say the Services are controlled and offered from facilities in the United States",
+    "address": "18 West 18th Street, 11th Floor, New York, NY 10011, USA",
+    "governingLaw": "Terms of Use: the Federal Arbitration Act governs arbitration, and the clause is a class and jury waiver with a 30-day mail opt-out. Enterprise Services Terms: the internal laws of New York without conflict-of-laws rules, with exclusive jurisdiction in New York County courts.",
+    "disputeResolution": "Terms of Use: informal dispute resolution first, then binding JAMS arbitration after 60 days, with an opt-out notice posted to 800 North State Street Suite 304, Dover, DE 19901 within 30 days. Enterprise Services Terms: court litigation in New York County with a jury and class action waiver and no arbitration clause.",
+    "privacyContact": "Privacy request portal linked from the Privacy Policy; legal notices to legal@runwayml.com, which the DPA gives for subprocessor objections"
+  },
+  "sources": [
+    {
+      "title": "Terms of Use Agreement",
+      "url": "https://runway.com/terms-of-use",
+      "role": "terms",
+      "fetchMethod": "html",
+      "effectiveDate": "2026-10-23",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Last updated October 23, 2026; the row records September 15, 2026. Section 1 now grants API use to any account without a purchase condition, section 2.1 covers API keys, section 3.3 says there is no obligation to store content, section 4.4 carries the training clause, section 15 covers US control, and section 16 carries arbitration. The September 15 version kept the same section 4.4 training text."
+    },
+    {
+      "title": "Runway Enterprise Services Terms",
+      "url": "https://runway.com/enterprise-terms",
+      "role": "terms",
+      "fetchMethod": "html",
+      "effectiveDate": "2026-06-01",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Last updated June 1, 2026. The Services definition includes Runway APIs supplied under an Order. Under Runway Responsibilities, the Customer Content clause limits use of Customer Content and bars its use as training data, and the Data Protection clause incorporates the DPA. The effects of termination clause covers the 30-day export and deletion. Governing law is New York."
+    },
+    {
+      "title": "Privacy Policy",
+      "url": "https://runway.com/privacy-policy",
+      "role": "privacy",
+      "fetchMethod": "html",
+      "effectiveDate": "2026-10-23",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Effective as of October 23, 2026; the row records May 11, 2026. The data retention section keeps the three-year face scan and voiceprint limit and states a general retention rule with no fixed period. The international data transfer section says Runway is headquartered in the United States and uses vendors in other countries."
+    },
+    {
+      "title": "Customer Data Processing Addendum",
+      "url": "https://runway.com/customer-data-processing-addendum.pdf",
+      "role": "dpa",
+      "fetchMethod": "html",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Undated seven-page PDF, incorporated into the Enterprise Services Terms. Section 4.1 links the subprocessor list and sets a 15-day objection window. Clause 8 carries the UK and EU standard contractual clauses. Appendix II states the retention criterion and names Runway AI, Inc. at the New York address as data importer."
+    },
+    {
+      "title": "Subprocessors for Runway AI, Inc.",
+      "url": "https://runway.com/customer-subprocessors",
+      "role": "subprocessors",
+      "fetchMethod": "html",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "The address the DPA gives as runwayml.com/customer-subprocessors/ now redirects here. The page lists 30 vendors with a processing activity and processor location for each. Ten are located outside the United States. No update date is shown."
+    },
+    {
+      "title": "Runway Dev for Enterprise",
+      "url": "https://dev.runway.com/enterprise",
+      "role": "catalog",
+      "fetchMethod": "html",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Undated marketing page for the enterprise API. Promises no training on inputs or outputs on every model, zero data retention on Enterprise agreements, a DPA with 48-hour breach notice, and a 15-day subprocessor objection window. It is not a contract."
+    },
+    {
+      "title": "Can I use AI image and video generation commercially in my product?",
+      "url": "https://dev.runway.com/learn/commercial-use",
+      "role": "faq",
+      "fetchMethod": "html",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Undated guide. Section 8.2 says Enterprise agreements carry the no-training commitment and ZDR, and it extends that to models hosted from other labs. Every Dev account is described as pay as you go under the Terms of Use."
+    },
+    {
+      "title": "Enterprise FAQ: Third-party Models in Runway",
+      "url": "https://help.runwayml.com/hc/en-us/articles/51248305153683-Enterprise-FAQ-Third-party-Models-in-Runway",
+      "role": "faq",
+      "fetchMethod": "browser",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Last Updated April 29, 2026. Says enterprise terms and DPAs apply to third-party models through the platform and the APIs, and that Runway secured no-training commitments from every third-party model provider. The help centre blocks plain HTTP clients, so the page was read through the page reader."
+    },
+    {
+      "title": "API Output Formats",
+      "url": "https://docs.dev.runwayml.com/assets/outputs.md",
+      "role": "retention",
+      "fetchMethod": "native-md",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Undated documentation page. Says output URLs expire within 24 to 48 hours of accessing the API and tells developers to download results to their own storage. This covers output delivery, not how long Runway keeps inputs or task records."
+    },
+    {
+      "title": "Model licensing",
+      "url": "https://runway.com/model-licensing",
+      "role": "catalog",
+      "fetchMethod": "html",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Undated marketing page. Offers Runway model weights under an annual licence for fine-tuning and self-hosting, and says weights and data stay in the customer's environment. No licence text is published."
+    }
+  ],
+  "matrix": [
+    {
+      "label": "Developer API on a self-serve Runway Dev account (the surface rated High Risk)",
+      "processor": "Runway AI, Inc., with the model relays and infrastructure vendors named in the subprocessor list",
+      "training": "On by contract: section 4.4 says Inputs and Outputs may be used by the Company to train and improve its AI models and grants a perpetual, irrevocable licence for that purpose. The Terms of Use state no opt-out, and the privacy policy offers no training toggle.",
+      "retention": "No period stated. Section 3.3 says the Company has no obligation to store Your Content. Output URLs expire within 24 to 48 hours, which governs delivery rather than deletion of Runway's own records. The privacy policy keeps information only as long as necessary, with face scans and voiceprints capped at three years.",
+      "zdr": "Not offered. Runway says zero data retention is supported on Enterprise agreements.",
+      "hipaa": "Not addressed. The Terms of Use and the DPA contain no HIPAA clause, and the DPA is written for the Enterprise contract.",
+      "notes": "This is the default contract for anyone who signs up at the developer portal and creates an API key. Section 1 lets every account use the APIs, and the commercial-use guide describes every Dev account as pay as you go under the Terms of Use.",
+      "sourceUrl": "https://runway.com/terms-of-use"
+    },
+    {
+      "label": "Runway Dev under an Enterprise agreement",
+      "processor": "Runway AI, Inc., with the DPA's subprocessors",
+      "training": "Off by contract: Runway may not use Customer Content as training data for the Services, and may use Customer Content only to provide, maintain and optimise the Services, address problems or support, comply with law, or enforce the agreement.",
+      "retention": "No fixed period for live data. After termination Runway offers a 30-day export window, then has no obligation to maintain Customer Content and deletes it under its retention and deletion policies. ZDR is offered with custom deletion windows, and any account can delete a task and its outputs through the API.",
+      "zdr": "Offered on Enterprise agreements, with custom deletion windows or configurations as needed. The contract does not define a ZDR setting, so the terms are agreed per deal.",
+      "hipaa": "Not addressed in the fetched Enterprise terms or DPA.",
+      "notes": "The Enterprise Services Terms apply to organisations that buy Runway Enterprise Services through an Order, and their Services definition includes Runway APIs. The public Enterprise page and the third-party model FAQ extend the no-training commitment to models hosted from other labs. No fetched source says a self-serve API key can be converted to Enterprise coverage without an Order.",
+      "sourceUrl": "https://runway.com/enterprise-terms"
+    },
+    {
+      "label": "Runway web app and other consumer services",
+      "processor": "Runway AI, Inc.",
+      "training": "On by contract on the same section 4.4 terms as the API.",
+      "retention": "No obligation to store content and no fixed period. The privacy policy sets the three-year biometric limit.",
+      "zdr": "Not offered.",
+      "hipaa": "Not addressed.",
+      "notes": "The same Terms of Use govern the website, hosted services, apps, agents and APIs. The Enterprise terms say that an individual, or an organisation not on an Enterprise Services plan, stays under the Terms of Use.",
+      "sourceUrl": "https://runway.com/terms-of-use"
+    },
+    {
+      "label": "Self-hosted Runway model weights",
+      "processor": "The customer, on its own cloud or on-premises systems",
+      "training": "Not applicable to customer data: Runway says weights and data stay in the customer's environment. The licence text itself is not published, so no contractual training clause can be quoted for this path.",
+      "retention": "Controlled by the operator.",
+      "zdr": "Not a hosted Runway guarantee; the data boundary is the customer's infrastructure.",
+      "hipaa": "Not addressed.",
+      "notes": "Runway sells weights under an annual licence with a training script and hands-on support. The page is marketing only, so the terms are tier-dependent until the licence is read.",
+      "sourceUrl": "https://runway.com/model-licensing"
+    }
+  ],
+  "contractGaps": [
+    {
+      "topic": "The API contract trains on content and the Enterprise contract does not",
+      "severity": "conflict",
+      "summary": "The Terms of Use, which govern the APIs, let Runway train on Inputs and Outputs under a perpetual licence and state no opt-out. The Enterprise Services Terms forbid using Customer Content as training data and cover Runway APIs bought under an Order. The two documents do not mention each other's training rule, so which one applies depends entirely on whether an Order exists.",
+      "quote": "Runway may not use Customer Content as training data for the Services.",
+      "contractSource": "https://runway.com/terms-of-use",
+      "docSource": "https://runway.com/enterprise-terms"
+    },
+    {
+      "topic": "Zero data retention is an Enterprise promise with no public contract terms",
+      "severity": "gap",
+      "summary": "Runway says it supports zero data retention on Enterprise agreements with custom deletion windows, but neither the Enterprise Services Terms nor the DPA defines a ZDR setting or its exceptions. The self-serve API has no retention period at all, so a customer cannot tell how long prompts, inputs or task records are kept on the ordinary API.",
+      "quote": "Yes, on Enterprise agreements. Runway supports zero data retention, with custom deletion windows or configurations as needed.",
+      "contractSource": "https://runway.com/enterprise-terms",
+      "docSource": "https://dev.runway.com/enterprise"
+    },
+    {
+      "topic": "The training clause does not yield to account settings",
+      "severity": "carve-out",
+      "summary": "Section 4.3 makes the content licence subject to account settings, but section 4.4 makes the training licence irrevocable and perpetual without that qualifier. A developer who reads the first clause could reasonably believe a privacy setting limits training, and the second clause says it does not.",
+      "quote": "Subject to any applicable account settings that you select, you grant Company a fully paid, royalty-free, perpetual, irrevocable, worldwide, non-exclusive and fully sublicensable right",
+      "contractSource": "https://runway.com/terms-of-use"
+    },
+    {
+      "topic": "Third-party model commitments rest on an FAQ rather than the contract",
+      "severity": "gap",
+      "summary": "The Enterprise page and the Enterprise FAQ say the no-training commitment reaches models hosted from other labs. The Enterprise Services Terms themselves promise only that Runway may not use Customer Content as training data, and say nothing about the providers behind the relayed models. A customer must read a help-centre FAQ to find the wider commitment.",
+      "quote": "Runway has secured contractual commitments from all third party model providers that they will not train on Customer Content, including inputs and outputs.",
+      "contractSource": "https://runway.com/enterprise-terms",
+      "docSource": "https://help.runwayml.com/hc/en-us/articles/51248305153683-Enterprise-FAQ-Third-Party-Models-in-Runway"
+    },
+    {
+      "topic": "Two dispute regimes and two data regimes for one product",
+      "severity": "conflict",
+      "summary": "The Terms of Use send disputes to JAMS arbitration and offer a 30-day opt-out by mail, while the Enterprise terms send them to New York courts with no arbitration. The Enterprise terms also incorporate a DPA that the Terms of Use never mention. Moving from self-serve to Enterprise therefore changes the forum and the data-protection contract at the same time.",
+      "quote": "This Agreement, and any disputes arising out of or related hereto, will be governed exclusively by the internal laws of the State of New York, without regard to its conflicts of laws rules or the United Nations Convention on the International Sale of Goods.",
+      "contractSource": "https://runway.com/terms-of-use",
+      "docSource": "https://runway.com/enterprise-terms"
+    },
+    {
+      "topic": "Output links expire but the storage rule is open-ended",
+      "severity": "gap",
+      "summary": "The developer documentation says output links expire within 24 to 48 hours and tells developers to keep their own copies. The Terms of Use say Runway has no obligation to store content, and the privacy policy keeps information only as long as necessary. None of these says how long Runway keeps inputs, prompts or task records on the self-serve API.",
+      "quote": "It's important to note that these URLs are ephemeral: they will expire within 24-48 hours of accessing the API.",
+      "contractSource": "https://runway.com/terms-of-use",
+      "docSource": "https://docs.dev.runwayml.com/assets/outputs.md"
+    }
+  ],
+  "subprocessors": {
+    "listType": "public",
+    "url": "https://runway.com/customer-subprocessors",
+    "noticeDays": 15,
+    "count": 30,
+    "summary": "Runway publishes 30 subprocessors with a processing activity and location for each, and the DPA sets a 15-day objection window. Ten are located outside the United States: three in the United Kingdom, two in Canada, three in Singapore, one in Spain and one in Germany. The page also says the providers for Seedance and Kling models will not process customer data in China. Runway's own Enterprise FAQ says the no-training commitment reaches these third-party model providers.",
+    "namedVendors": [
+      "Amazon Web Services",
+      "Google LLC (Google Cloud)",
+      "Castle Global (Hive)",
+      "Anthropic",
+      "Eleven Labs",
+      "Cartesia AI",
+      "Modal Labs",
+      "LiveKit",
+      "OpenAI",
+      "Black Forest Labs",
+      "Runware Ltd",
+      "Freepik",
+      "Byteplus",
+      "Kling AI",
+      "fal",
+      "Oracle America",
+      "CoreWeave",
+      "X.AI",
+      "Alibaba Cloud US",
+      "Databricks",
+      "Nanonoble",
+      "Ideogram AI",
+      "LTX",
+      "VEED",
+      "Meta Platforms",
+      "Hanabi AI",
+      "Recraft",
+      "Merge API",
+      "Mirelo AI",
+      "QuiverAI"
+    ]
+  },
+  "relays": [
+    {
+      "model": "Models hosted from other labs, for example ByteDance Seedance and Kling",
+      "mode": "Relayed through the Runway platform and APIs; the developer picks the model per request",
+      "operator": "Runway AI, Inc., with the third-party provider as subprocessor",
+      "jurisdiction": "Singapore for Byteplus, Kling AI and Nanonoble; Canada for Ideogram AI and QuiverAI; elsewhere as listed. Runway's FAQ says its Seedance and Kling providers will not process customer data in China.",
+      "notes": "The Enterprise FAQ says enterprise terms and DPAs cover these models and that each provider committed not to train on Customer Content. The Terms of Use say nothing about third-party providers.",
+      "sourceUrl": "https://help.runwayml.com/hc/en-us/articles/51248305153683-Enterprise-FAQ-Third-party-Models-in-Runway"
+    }
+  ],
+  "changelog": [
+    {
+      "date": "2026-12-10",
+      "title": "Terms re-dated with the same training clause; Enterprise now carries ZDR and a wider relay promise",
+      "summary": "Against the providers.json source date of 2026-09-30, the Terms of Use moved from September 15 to October 23 2026 and section 4.4 still lets the Company train on Inputs and Outputs with no opt-out. Section 1 now lets any account use the APIs without a purchase condition, and the Services definition explicitly includes the APIs. The Enterprise Services Terms are unchanged at June 1 2026 and still forbid training on Customer Content, and they cover Runway APIs bought under an Order. The public Enterprise API page and a new commercial-use guide now promise zero data retention on Enterprise agreements and extend the no-training commitment to models from other labs, which the row does not record. The privacy policy was re-dated to October 23 2026 with the same retention rules. Runway publishes 30 subprocessors, including vendors in the United Kingdom, Canada, Singapore, Spain and Germany, which replaces the row's United States-only processing picture. The rating stays High Risk for the self-serve API, and a separate Enterprise page is now warranted.",
+      "sourceUrl": "https://runway.com/terms-of-use",
+      "comparedTo": "2026-09-30",
+      "quotes": [
+        {
+          "label": "Terms of Use training clause (unchanged)",
+          "text": "You acknowledge that Inputs and Outputs may be used by the Company to train and improve its AI models, algorithms and related technology, products and services (including for labeling, classification, content moderation and model training purposes)."
+        },
+        {
+          "label": "API scope (reworded)",
+          "text": "you may use the Services, including the APIs, to build your own applications, products, and services (“Your Applications”)"
+        },
+        {
+          "label": "Enterprise no-training",
+          "text": "Runway may not use Customer Content as training data for the Services."
+        },
+        {
+          "label": "Enterprise ZDR (new on the public page)",
+          "text": "Yes, on Enterprise agreements. Runway supports zero data retention, with custom deletion windows or configurations as needed."
+        },
+        {
+          "label": "Third-party model commitment",
+          "text": "Runway has secured contractual commitments from all third party model providers that they will not train on Customer Content, including inputs and outputs."
+        },
+        {
+          "label": "Subprocessor locations",
+          "text": "Kling AI Pte. Ltd. | Processing for generation of outputs (only if certain features used) | Singapore"
+        }
+      ]
+    }
+  ]
+}

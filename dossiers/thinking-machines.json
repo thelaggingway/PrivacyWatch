@@ -1,0 +1,260 @@
+{
+  "providerId": "thinking-machines",
+  "lastUpdated": "2026-12-10",
+  "summary": "Thinking Machines runs two contracts that point in opposite directions. The Free Research API tier, the route to the Company Models through OpenRouter and OpenCode, keeps a perpetual, irrevocable licence to retain and exploit Customer Content, and the licence expressly reaches training: “including to train, fine-tune, evaluate, and improve the Company Models and other AI models.” The tier may also retain that content during and after the Term, with no end date. Tinker, the paid training and inference product, commits the other way. The Service Terms say Customer Content, including Customer Datasets, will not be used to train or fine-tune Thinking Machines’ models, and Tinker Serving’s documentation says prompts, outputs and checkpoints are not used for training and are not stored after a request apart from safety-classifier hits kept for 30 days. The free tier’s terms state that they, and not the Service Terms, apply when the models are reached through an API platform, so the surface decides which promise governs. No zero-retention option exists on the free tier, the tier has no data processing addendum, and the Enterprise Agreement that Tinker points to is not published.",
+  "corporate": {
+    "entity": "Thinking Machines Lab, Inc.",
+    "jurisdiction": "United States (California)",
+    "governingLaw": "California, without giving effect to conflict-of-laws principles, for both the Free Research API Terms and the Service Terms of Use",
+    "disputeResolution": "Confidential JAMS arbitration in San Francisco, individual claims only, with class, consolidated and jury waivers; court claims go to the federal and state courts of San Francisco",
+    "privacyContact": "privacy@thinkingmachines.ai; legal notices to support@thinkingmachines.ai"
+  },
+  "sources": [
+    {
+      "title": "TML Free Research API Tier Terms of Service (PDF)",
+      "url": "https://thinkingmachines.ai/legal/tml-free-research-api-tier-terms-of-service.pdf",
+      "role": "terms",
+      "fetchMethod": "html",
+      "effectiveDate": "2026-11-06",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "The URL cited in providers.json still serves a PDF, but it was re-dated November 6, 2026. Section 3(b) carries the perpetual licence; section 4(a) excludes Customer Content from Confidential Information; section 1(e) separates the service from the API Platform; Exhibit B names OpenRouter and OpenCode."
+    },
+    {
+      "title": "TML Free Research API Tier Privacy Notice (PDF)",
+      "url": "https://thinkingmachines.ai/legal/tml-free-research-api-tier-privacy-notice.pdf",
+      "role": "privacy",
+      "fetchMethod": "html",
+      "effectiveDate": "2026-08-20",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "The notice the terms incorporate by reference. It is not linked from the legal index or the site navigation; only its title appears in the terms. It names training and fine-tuning as a purpose and sets retention at as long as reasonably necessary, including to develop and improve the services."
+    },
+    {
+      "title": "Thinking Machines Service Terms of Use",
+      "url": "https://thinkingmachines.ai/legal/terms/",
+      "role": "terms",
+      "fetchMethod": "html",
+      "effectiveDate": "2026-01-10",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Last updated January 10, 2026. Section 1(c) defines the Purpose, section 3(c) makes the no-training commitment for Customer Content and Customer Datasets, section 6(d) sets a 30-day wind-down, and the preamble lets an Enterprise Agreement supersede the terms. Exhibit B is the Data Processing Agreement."
+    },
+    {
+      "title": "Tinker Serving Addendum (Beta)",
+      "url": "https://thinkingmachines.ai/legal/tinker-serving-addendum/",
+      "role": "terms",
+      "fetchMethod": "html",
+      "effectiveDate": "2026-12-08",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Last updated December 8, 2026. It controls over the Service Terms for Tinker Serving, restates the no-training commitment in section 5, keeps serving in beta, and adds AI Act responsibilities for customer applications."
+    },
+    {
+      "title": "Thinking Machines Privacy Notice",
+      "url": "https://thinkingmachines.ai/legal/privacy/",
+      "role": "privacy",
+      "fetchMethod": "html",
+      "effectiveDate": "2026-05-19",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Last updated May 19, 2026. Covers the website, Tinker and the services generally. Retention is as long as reasonably necessary; data may be transferred to and processed in the United States or other countries."
+    },
+    {
+      "title": "Tinker Serving overview: Data handling",
+      "url": "https://tinker-docs.thinkingmachines.ai/tinker/serving/overview/",
+      "role": "retention",
+      "fetchMethod": "html",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "The Data handling section states no training on prompts, outputs or checkpoints, no storage after a request, a 30-day hold for safety-flagged requests, subprocessors as listed in the terms, and US regions. It also points enterprise customers to an email inquiry for opting out of safety retention."
+    },
+    {
+      "title": "Tinker Serving: Public Beta",
+      "url": "https://thinkingmachines.ai/news/tinker-serving/",
+      "role": "other",
+      "fetchMethod": "html",
+      "effectiveDate": "2026-12-09",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Dated December 9, 2026. Announces the public beta, lists the served models, and states plainly that Thinking Machines does not train on prompts or outputs. A launch statement, not a contract."
+    },
+    {
+      "title": "Checkpoint Storage",
+      "url": "https://tinker-docs.thinkingmachines.ai/administration/checkpoint-storage-pricing/",
+      "role": "retention",
+      "fetchMethod": "html",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Free storage runs to 100 GB or 100 checkpoints per organization; beyond that a paid plan applies. Checkpoints persist until the customer sets a time-to-live or deletes them, so no provider-side expiry period is published."
+    },
+    {
+      "title": "Tinker Data Model & Permissions",
+      "url": "https://tinker-docs.thinkingmachines.ai/tinker/data-model/",
+      "role": "retention",
+      "fetchMethod": "html",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Sets out project roles and checkpoint control. It states that deleting a checkpoint is permanent, that admins can restore one from backup while backups are retained and paid for, and that checkpoint time-to-live is set by the customer."
+    },
+    {
+      "title": "OpenRouter model list (thinkingmachines entries)",
+      "url": "https://openrouter.ai/api/v1/models",
+      "role": "catalog",
+      "fetchMethod": "html",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "The public list includes thinkingmachines/inkling, inkling-small, inkling-2-mini and inkling-2-small, which confirms the API Platform named in Exhibit B is live. OpenRouter's own terms govern the platform layer."
+    }
+  ],
+  "matrix": [
+    {
+      "label": "Free Research API tier (OpenRouter, OpenCode)",
+      "processor": "Thinking Machines Lab, Inc.",
+      "training": "On by contract. The licence covers retention, use and derivative works of Customer Content “including to train, fine-tune, evaluate, and improve the Company Models and other AI models.” No opt-out appears in the agreement.",
+      "retention": "During and after the Term, with no end date and no fixed window. The tier's privacy notice keeps personal information for as long as reasonably necessary, including to develop and improve the services.",
+      "zdr": "Not documented. The tier offers no no-training and no no-storage option.",
+      "hipaa": "Not supported. The tier bars personal data, sensitive or special-category information, health information and financial or payment card information.",
+      "notes": "This is the surface rated High Risk. Customer Content is expressly excluded from Confidential Information, and the tier has no data processing addendum. The terms say the platform's own agreement governs the platform, so a request also passes through OpenRouter or OpenCode terms.",
+      "sourceUrl": "https://thinkingmachines.ai/legal/tml-free-research-api-tier-terms-of-service.pdf"
+    },
+    {
+      "label": "Tinker Training (fine-tuning service)",
+      "processor": "Thinking Machines Lab, Inc.",
+      "training": "Off by contract. The Service Terms commit that Customer Content, including Customer Datasets, will not be used to develop or improve Thinking Machines' technologies, including for model training or fine-tuning.",
+      "retention": "Customer Content only to the extent necessary for the Purpose. Uploaded datasets have no published period. Checkpoints persist until the customer deletes them or sets a time-to-live, deletion is permanent, and a 30-day export window follows termination.",
+      "zdr": "No zero-retention option is published. The no-training commitment is not a no-storage commitment.",
+      "hipaa": "Not supported. The Acceptable Use Policy bars health information and other sensitive data from the services.",
+      "notes": "The Purpose is defined in section 1(c) as providing the services and complying with law. The Data Processing Agreement in Exhibit B covers Personal Data in Customer Content and lists four subcontractors.",
+      "sourceUrl": "https://thinkingmachines.ai/legal/terms/"
+    },
+    {
+      "label": "Tinker Serving (public beta inference API)",
+      "processor": "Thinking Machines Lab, Inc.",
+      "training": "Off by contract. The Addendum says prompts and outputs are not used to develop or improve Thinking Machines' technologies, and the documentation says prompts, outputs and checkpoints are not used to train or fine-tune models.",
+      "retention": "Not stored once a request completes, except requests flagged by safety classifiers, which are kept for 30 days and longer where law requires. Serving regions are the United States.",
+      "zdr": "The closest the provider comes to zero retention, but flagged requests are held for 30 days. Opting out of that safety retention is an enterprise-contract inquiry by email, not a self-serve control.",
+      "hipaa": "Not supported. The Acceptable Use Policy bars health information.",
+      "notes": "Public beta from December 9, 2026, on dedicated endpoints with no service-level commitment. The Addendum of December 8, 2026 controls over the Service Terms for serving traffic.",
+      "sourceUrl": "https://thinkingmachines.ai/legal/tinker-serving-addendum/"
+    },
+    {
+      "label": "Tinker playground (Inkling chat)",
+      "processor": "Thinking Machines Lab, Inc.",
+      "training": "Off under the Service Terms. Customer Content is used only for the Purpose, and the Terms commit that it is not used for model training or fine-tuning.",
+      "retention": "Covered by the Purpose limitation and by the Privacy Notice standard of as long as reasonably necessary. No playground-specific period is published.",
+      "zdr": "Not documented.",
+      "hipaa": "Not supported. The Acceptable Use Policy bars health information.",
+      "notes": "Inkling models are tried through a playground on the Tinker domain, which redirects to the Thinking Machines sign-in. No separate playground terms were found, and the signed-in screens were not read.",
+      "sourceUrl": "https://thinkingmachines.ai/legal/terms/"
+    },
+    {
+      "label": "Enterprise Agreement (not published)",
+      "processor": "Thinking Machines Lab, Inc.",
+      "training": "Tier-dependent and not public. An Enterprise Agreement supersedes the Service Terms, so the published no-training commitment can be varied on paper.",
+      "retention": "Not published. The serving documentation directs enterprise customers to a contract inquiry to opt out of safety retention.",
+      "zdr": "Enterprise-only, arranged by contract.",
+      "hipaa": "Not published.",
+      "notes": "The Service Terms say the Enterprise Agreement and its order forms control over conflicting terms. Nothing in the fetched documents sets out its training or retention position.",
+      "sourceUrl": "https://thinkingmachines.ai/legal/terms/"
+    }
+  ],
+  "contractGaps": [
+    {
+      "topic": "The free tier trains on Customer Content while Tinker promises it never will",
+      "severity": "conflict",
+      "summary": "Two live Thinking Machines agreements describe opposite defaults. The Free Research API Terms grant a perpetual licence that reaches model training; the Service Terms commit that Customer Content is never used for training or fine-tuning. The free tier's preamble is what settles it: that agreement, and not the Service Terms, applies when the Company Models are used through an API platform. A reader who checks only the main terms page would conclude Thinking Machines never trains on prompts, which is true for Tinker and not for the free tier.",
+      "quote": "For clarity, this Agreement, and not the Service Terms of Use available at https://thinkingmachines.ai/legal/terms/, applies when you are using the Model API Services through API Platforms.",
+      "contractSource": "https://thinkingmachines.ai/legal/tml-free-research-api-tier-terms-of-service.pdf",
+      "docSource": "https://thinkingmachines.ai/legal/terms/"
+    },
+    {
+      "topic": "The free tier's privacy notice is incorporated but not linked",
+      "severity": "gap",
+      "summary": "The terms make the Free Research API Tier Privacy Notice part of the agreement, and that notice is where the training purpose and the retention standard actually appear. The notice sits at a PDF address that is absent from the legal index and the site navigation, which list only the Service Terms, the Privacy Notice and the Tinker Serving Addendum. A customer reading the legal page will not find the document that governs their prompts.",
+      "quote": "TML Free Research API Tier Privacy Notice shall apply to such personal information.",
+      "contractSource": "https://thinkingmachines.ai/legal/tml-free-research-api-tier-terms-of-service.pdf",
+      "docSource": "https://thinkingmachines.ai/legal/"
+    },
+    {
+      "topic": "Free-tier content is excluded from confidentiality",
+      "severity": "carve-out",
+      "summary": "The free tier removes Customer Content from Confidential Information, so the confidentiality chapter does not protect prompts or outputs even though the licence reaches them. Tinker takes the opposite approach and treats confidential Customer Datasets as Confidential Information, which makes the two tiers differ on a point most readers assume is uniform.",
+      "quote": "Customer Content is not Confidential Information.",
+      "contractSource": "https://thinkingmachines.ai/legal/tml-free-research-api-tier-terms-of-service.pdf",
+      "docSource": "https://thinkingmachines.ai/legal/terms/"
+    },
+    {
+      "topic": "The free tier forbids the personal data its licence covers",
+      "severity": "carve-out",
+      "summary": "The licence is broad, but the same clause bars personal data, sensitive and health information and financial data from the service. For personal data the contract therefore forbids the input rather than limiting the use, and the privacy notice still describes training on prompts as a legitimate-interest purpose for anything that is submitted.",
+      "quote": "You must not submit to the Services any personal data, information that you know or reasonably should know is from or about children under the age of 13 or other age of online minority in the applicable jurisdiction, sensitive or special-category information, health information, financial or payment card information, or any other information subject to heightened legal safeguards.",
+      "contractSource": "https://thinkingmachines.ai/legal/tml-free-research-api-tier-terms-of-service.pdf",
+      "docSource": "https://thinkingmachines.ai/legal/tml-free-research-api-tier-privacy-notice.pdf"
+    },
+    {
+      "topic": "Safety retention opt-out exists only inside an enterprise contract",
+      "severity": "gap",
+      "summary": "Tinker Serving does not store requests after they complete, with one exception: a sample is checked by safety classifiers and flagged requests are kept for 30 days. The only route to change that is an email inquiry about an enterprise contract. There is no setting, no API parameter and no published contractual wording for the opt-out.",
+      "quote": "If flagged, we keep it for 30 days and, if necessary, as long as the law requires.",
+      "contractSource": "https://tinker-docs.thinkingmachines.ai/tinker/serving/overview/",
+      "docSource": "https://thinkingmachines.ai/legal/tinker-serving-addendum/"
+    },
+    {
+      "topic": "Tinker Serving is a beta with no service-level commitment",
+      "severity": "carve-out",
+      "summary": "The no-training and no-storage commitments for serving arrive attached to a beta product. The Addendum says the beta lasts until Thinking Machines designates general availability, publishes no uptime commitment, and lets the company replace the addendum or offer separate terms at that point. The privacy position for serving traffic is therefore documented but provisional.",
+      "quote": "We provide Tinker Serving in beta until we designate it generally available.",
+      "contractSource": "https://thinkingmachines.ai/legal/tinker-serving-addendum/",
+      "docSource": "https://thinkingmachines.ai/legal/terms/"
+    },
+    {
+      "topic": "The enterprise agreement that overrides everything is unpublished",
+      "severity": "gap",
+      "summary": "The Service Terms let an Enterprise Agreement and its order forms supersede the published terms wherever they conflict. The agreement itself is not on the site, so a reader cannot tell whether an enterprise customer keeps the no-training commitment, gets a different retention period, or signs a data processing addendum with more than the four listed subcontractors.",
+      "quote": "such Enterprise Agreement (and its relevant order forms) will supersede and control over any conflicting terms in this Agreement.",
+      "contractSource": "https://thinkingmachines.ai/legal/terms/",
+      "docSource": "https://thinkingmachines.ai/legal/tinker-serving-addendum/"
+    }
+  ],
+  "subprocessors": {
+    "listType": "public",
+    "url": "https://thinkingmachines.ai/legal/terms/",
+    "noticeDays": 14,
+    "count": 4,
+    "summary": "Annex 2 of the Data Processing Agreement lists four subcontractors for the paid services: Google Cloud for cloud computing, Cloudflare for content delivery, WorkOS for authentication and OpenAI for moderation, with processing in global locations and the United States. A new or replacement subcontractor needs 14 days' prior written notice, during which the customer can object on documented confidentiality or security grounds. The list does not cover the free research tier, whose privacy notice names only vendors and service providers in categories.",
+    "namedVendors": [
+      "Google Cloud (cloud computing, global)",
+      "Cloudflare (content delivery network, global)",
+      "WorkOS (authentication, USA)",
+      "OpenAI (moderation API, global)"
+    ]
+  },
+  "changelog": [
+    {
+      "date": "2026-12-10",
+      "title": "Free tier still trains; Tinker now commits the other way",
+      "summary": "Against the September 30 2026 row, the Free Research API Terms were re-dated November 6 2026 and keep the perpetual licence and retention during and after the term, so the High Risk basis for that surface is unchanged. What is new is the rest of the account. The Service Terms, last updated January 10 2026, commit that Customer Content and Customer Datasets are never used for training or fine-tuning. Tinker Serving launched in public beta on December 9 2026 under an addendum dated December 8 2026, with documentation that adds a concrete retention position: nothing stored after a request, flagged requests kept 30 days, US regions, and four named subprocessors with 14-day notice. The free tier's privacy notice, dated August 20 2026, independently describes training on prompts as a legitimate-interest purpose, which is the clearest statement that the two tiers differ. No rating change is warranted, because the row describes the free research tier and that tier still trains on inputs and outputs with no opt-out.",
+      "sourceUrl": "https://thinkingmachines.ai/legal/tml-free-research-api-tier-terms-of-service.pdf",
+      "comparedTo": "2026-09-30",
+      "quotes": [
+        {
+          "label": "Free tier licence (live, Nov 6 2026)",
+          "text": "including to train, fine-tune, evaluate, and improve the Company Models and other AI models."
+        },
+        {
+          "label": "Free tier retention (live, Nov 6 2026)",
+          "text": "We may retain and use the Customer Content for these purposes during and after the Term."
+        },
+        {
+          "label": "Tinker no-training commitment (live, Jan 10 2026)",
+          "text": "we will not use, copy or share any of your Customer Content (including your Customer Datasets) to develop or improve our technologies."
+        },
+        {
+          "label": "Tinker Serving data handling (live, Dec 2026)",
+          "text": "We do not store your prompts or outputs once a request completes in any of the OpenAI-compatible API, the Anthropic-compatible API or the Inference SDK, except to provide the service and as discussed in the Trust and Safety section immediately below."
+        }
+      ]
+    }
+  ]
+}
