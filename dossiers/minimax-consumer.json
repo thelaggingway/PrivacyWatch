@@ -1,0 +1,189 @@
+{
+  "providerId": "minimax-consumer",
+  "lastUpdated": "2026-12-10",
+  "summary": "Hailuo AI is operated by Nanonoble Pte. Ltd. (Singapore) under a privacy policy last revised December 9, 2025 and a Terms of Service last modified August 19, 2026; neither changed in this review. The privacy policy never mentions model training or using prompts to improve models, and it lists only generic website purposes. The ToS grants a perpetual, irrevocable licence over user content that survives termination. The one firm no-retention commitment covers face data in uploaded photos. The unified MiniMax account also carries products with different terms (Audio, Agent), and a separate China product now sits at hailuo.ai.",
+  "corporate": {
+    "entity": "Nanonoble Pte. Ltd.",
+    "jurisdiction": "Singapore",
+    "address": "152 Beach Road, #14-02 Gateway East, Singapore (189721)",
+    "parentEntity": "Shanghai MiniMax (上海稀宇极智科技有限公司) operates the separate China products; the Hailuo policies name no parent or ownership link.",
+    "governingLaw": "Internal laws of Singapore (without giving effect to conflict of law rules)",
+    "disputeResolution": "Exclusive courts of Singapore; at the Company's sole discretion, SIAC arbitration under Singapore law",
+    "euUkRep": "None stated for Hailuo (the API policy names Mars as EU representative, mars@nanonoble.com)",
+    "privacyContact": "contact.nanonoble@minimax.io (policy) / service@hailuoai.com (support)"
+  },
+  "sources": [
+    {
+      "title": "Hailuo AI Privacy Policy for Video and Image Tools",
+      "url": "https://hailuoai.com/doc/privacy-policy.html",
+      "role": "privacy",
+      "fetchMethod": "html",
+      "effectiveDate": "2025-12-09",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Static HTML, updated December 9, 2025; identical text served at hailuoai.video/doc/privacy-policy.html. Silent on training and on fixed retention."
+    },
+    {
+      "title": "Hailuo AI Terms of Service for Video and Image Tools",
+      "url": "https://hailuoai.video/doc/terms-of-service.html",
+      "role": "terms",
+      "fetchMethod": "html",
+      "effectiveDate": "2026-08-19",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Last Modified 08/19/2026; byte-identical at hailuoai.com/doc/terms-of-service.html. Version history lists only Aug 2026 and 2024 revisions."
+    },
+    {
+      "title": "MiniMax unified Terms of Service (framework, routes Hailuo Video Terms)",
+      "url": "https://minimax.io/terms-of-service-v2.html",
+      "role": "terms",
+      "fetchMethod": "html",
+      "effectiveDate": "2026-04-15",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Unified account framework; incorporates product terms by reference, and product terms control on conflict. Adds no data-handling commitments."
+    },
+    {
+      "title": "MiniMax Privacy Policy overview (router for product policies)",
+      "url": "https://minimax.io/privacy-policy-v2.html",
+      "role": "privacy",
+      "fetchMethod": "html",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "States it is informational only, 'does not constitute a contract' and does not form part of the Terms."
+    },
+    {
+      "title": "MiniMax Agent Terms of Service (China product)",
+      "url": "https://code.minimax.io/doc/en/terms-of-service.html",
+      "role": "terms",
+      "fetchMethod": "html",
+      "effectiveDate": "2026-01-19",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Nanonoble Pte. Ltd. entity, Singapore law and SIAC arbitration; product terms routed from the unified MiniMax ToS."
+    },
+    {
+      "title": "hailuo.ai (redirect)",
+      "url": "https://hailuo.ai/",
+      "role": "other",
+      "fetchMethod": "html",
+      "retrieved": "2026-12-10",
+      "status": "dead",
+      "notes": "Now redirects to agent.minimax.cn, a China-hosted MiniMax product; no longer a Hailuo surface."
+    }
+  ],
+  "matrix": [
+    {
+      "label": "Hailuo AI video (hailuoai.video / hailuoai.com)",
+      "processor": "Nanonoble Pte. Ltd. (Controller)",
+      "training": "Not addressed — policy silent; ToS grants a perpetual licence over User Contributions and generated content",
+      "retention": "Vague: as long as necessary or permitted by law; no fixed period or post-deletion window",
+      "zdr": "Not available",
+      "hipaa": "Not offered",
+      "notes": "Paid plans (subscription tiers, coins) are sold on the same site; the ToS contains no payment or subscription section.",
+      "sourceUrl": "https://hailuoai.com/doc/privacy-policy.html"
+    },
+    {
+      "label": "Face data in uploaded photos (mobile video features)",
+      "processor": "Nanonoble Pte. Ltd.",
+      "training": "Used only for the generation task; not stated whether the resulting video is retained",
+      "retention": "Uploaded photos and derived facial data permanently deleted once video generation completes",
+      "zdr": "Face data only (processing task)",
+      "hipaa": "Not offered",
+      "notes": "The clearest no-retention commitment on the surface, and the only one.",
+      "sourceUrl": "https://hailuoai.com/doc/privacy-policy.html"
+    },
+    {
+      "label": "MiniMax Audio (separate product terms)",
+      "processor": "Nanonoble Pte. Ltd.",
+      "training": "Governed by the Audio terms, not the Hailuo Video terms",
+      "retention": "Governed by the Audio privacy policy",
+      "zdr": "Not stated",
+      "hipaa": "Not offered",
+      "notes": "Routed from the unified MiniMax ToS as a separate product; not reviewed for this dossier.",
+      "sourceUrl": "https://minimax.io/terms-of-service-v2.html"
+    },
+    {
+      "label": "MiniMax Agent (China, agent.minimax.cn)",
+      "processor": "Nanonoble Pte. Ltd. (per Agent Terms) serving a China-hosted product",
+      "training": "Governed by the Agent terms",
+      "retention": "Governed by the Agent terms",
+      "zdr": "Not stated",
+      "hipaa": "Not offered",
+      "notes": "hailuo.ai now redirects here; it is a different product from the Hailuo video site.",
+      "sourceUrl": "https://code.minimax.io/doc/en/terms-of-service.html"
+    }
+  ],
+  "contractGaps": [
+    {
+      "topic": "Training on prompts and uploads is never addressed",
+      "severity": "gap",
+      "summary": "The privacy policy lists only generic purposes for collected information and never mentions model training or improving models. The ToS grants a broad licence over user content but does not say what the content is used for. A reasonable reader cannot tell whether prompts, uploads or generated videos train models.",
+      "quote": "We use information that we collect about you or that you provide to us, including any personal information:",
+      "contractSource": "https://hailuoai.video/doc/terms-of-service.html",
+      "docSource": "https://hailuoai.com/doc/privacy-policy.html"
+    },
+    {
+      "topic": "Perpetual, irrevocable licence over user content that survives termination",
+      "severity": "carve-out",
+      "summary": "The ToS grants a royalty-free, perpetual, irrevocable licence to use, reproduce, modify, distribute and derive revenue from User Contributions and generated content, and the licence survives termination. The privacy policy does not describe any matching retention limit or deletion right for that content.",
+      "quote": "grant to us, our affiliates, successors, and assigns a royalty-free, perpetual, irrevocable, worldwide, non-exclusive right (including any moral rights) and license to use, license, reproduce, modify, adapt, publish, translate, create derivative works from, distribute, derive revenue or other remuneration from, and communicate to the public, perform and display your User Contributions and User Generated Content",
+      "contractSource": "https://hailuoai.video/doc/terms-of-service.html"
+    },
+    {
+      "topic": "Retention has no fixed period",
+      "severity": "gap",
+      "summary": "The policy keeps personal data as long as necessary or permitted by law and gives no fixed period, no post-deletion purge window and no list of what is deleted when an account closes. Only face data carries a stated deletion point.",
+      "quote": "We may retain and use your personal data for as long as it is necessary or permitted by law or to fulfil the purpose for which it was collected.",
+      "contractSource": "https://hailuoai.video/doc/terms-of-service.html",
+      "docSource": "https://hailuoai.com/doc/privacy-policy.html"
+    },
+    {
+      "topic": "No EU/UK representative, DPA or subprocessor list for consumers",
+      "severity": "gap",
+      "summary": "The Hailuo policy has no EU/UK representative and no DPA. It allows sharing with affiliates, contractors and service providers and with a buyer in an asset sale, but names none. The separate API policy names an EU representative (Mars) and SCCs, and does not say whether they cover Hailuo.",
+      "quote": "While we generally do not transfer your personal data to countries outside Singapore, if we need to transfer your personal data to our affiliates and/or third parties outside Singapore",
+      "contractSource": "https://hailuoai.video/doc/terms-of-service.html",
+      "docSource": "https://hailuoai.com/doc/privacy-policy.html"
+    },
+    {
+      "topic": "Paid plans sold without matching payment terms",
+      "severity": "gap",
+      "summary": "Hailuo sells subscription tiers and coins, and the ToS refers to amounts paid for the Services, yet it has no payment, refund, renewal or cancellation section. Paid users rely on the site flow rather than the contract for billing terms.",
+      "quote": "EXCEED THE GREATER OF (A) THE AMOUNT YOU PAID TO THE COMPANY FOR THE SERVICES DURING THE TWELVE (12) MONTHS BEFORE THE EVENT GIVING RISE TO THE CLAIM AND (B) US$100.",
+      "contractSource": "https://hailuoai.video/doc/terms-of-service.html"
+    },
+    {
+      "topic": "Unified account mixes products with different privacy terms",
+      "severity": "carve-out",
+      "summary": "The MiniMax unified account lets one login reach Hailuo Video, Audio and Agent products, each governed by its own product terms and privacy policy. The Hailuo policy applies only to the Hailuo video site, so behaviour in sibling products is outside this dossier.",
+      "quote": "If you register for or use one Service, your account may enable access to some or all of the Services using a single set of credentials.",
+      "contractSource": "https://minimax.io/terms-of-service-v2.html",
+      "docSource": "https://hailuoai.com/doc/privacy-policy.html"
+    }
+  ],
+  "subprocessors": {
+    "listType": "silent",
+    "count": 0,
+    "summary": "The policy allows disclosure to subsidiaries, affiliates, contractors and service providers, to a buyer in a merger or asset sale, and to comply with court orders or government requests. No vendor is named and no subprocessor page exists. Face data is stated not to be shared with third parties."
+  },
+  "changelog": [
+    {
+      "date": "2026-08-19",
+      "title": "Hailuo ToS updated for AI-generated content responsibility; privacy policy unchanged since Dec 2025",
+      "summary": "The August 19, 2026 revision clarified responsibility for AI-generated content, authenticity and downstream use, and added disclaimers, indemnity and liability provisions. The perpetual user-content licence and the Singapore jurisdiction are unchanged. The privacy policy remains at its December 9, 2025 revision, which keeps the face-data no-retention commitment and stays silent on training.",
+      "sourceUrl": "https://hailuoai.video/doc/terms-of-service.html",
+      "comparedTo": "2026-09-30",
+      "quotes": [
+        {
+          "label": "Version history (Aug 2026)",
+          "text": "August 19, 2026 update: Clarified responsibility for AI-generated content, including authenticity, disclosure, and downstream personal, business, and commercial uses; added related disclaimer, indemnity, and liability provisions; corrected certain drafting inconsistencies."
+        },
+        {
+          "label": "Privacy policy revision date",
+          "text": "Updated: December 9, 2025"
+        }
+      ]
+    }
+  ]
+}

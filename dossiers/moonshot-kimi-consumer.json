@@ -1,0 +1,242 @@
+{
+  "providerId": "moonshot-kimi-consumer",
+  "lastUpdated": "2026-12-10",
+  "summary": "Mainland-China users sit under Beijing Moonshot's policy effective 12 November 2026: input and output are used to optimise models once encrypted and de-identified, the only opt-out is a customer-service request after identity verification, data stays in the PRC, and retention is 'only for the period necessary'. Users outside the mainland are on a separate regime run by NOVASCENT PRIVATE LIMITED (formerly MOONSHOT AI, Singapore), whose 5 November 2026 terms train by default with an e-mail opt-out, whose privacy policy names no storage country, and whose terms add SIAC arbitration, a class-action waiver, and a one-year claim deadline.",
+  "corporate": {
+    "entity": "Beijing Moonshot Technology Co., Ltd. (kimi.com, mainland China); NOVASCENT PRIVATE LIMITED (kimi.ai, outside mainland China)",
+    "jurisdiction": "PRC (Beijing) / Singapore",
+    "address": "13/F, Building 1, JD Technology Building, No. 76 Zhichun Road, Haidian District, Beijing (kimi.com policy §11.3); 91 Bencoolen Street, #12-03 Sunshine Plaza, Singapore 189652 (Novascent, ACRA UEN 202326494K)",
+    "parentEntity": "Beijing Moonshot Technology Co., Ltd. and affiliates; the Singapore entity is registered as NOVASCENT PRIVATE LIMITED with the former name MOONSHOT AI",
+    "governingLaw": "PRC law for the mainland platform; Singapore law for the kimi.ai consumer Terms",
+    "disputeResolution": "SIAC arbitration in Singapore with class-action and jury-trial waivers for kimi.ai; no publicly readable dispute clause for kimi.com consumer accounts",
+    "euUkRep": "European Data Protection Office (EDPO), Dublin, named as the EU GDPR representative in the international policy; no UK representative is named",
+    "privacyContact": "support@moonshot.cn (mainland China); governance@moonshot.ai (international Data Protection Officer)"
+  },
+  "sources": [
+    {
+      "title": "Kimi 隐私政策 (mainland China)",
+      "url": "https://www.kimi.com/user/agreement/userPrivacy?version=v2",
+      "role": "privacy",
+      "fetchMethod": "browser",
+      "effectiveDate": "2026-11-12",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Version updated 2026-11-05, effective 2026-11-12. JS-rendered; served Chinese with Accept-Language zh-CN and English otherwise. Both versions have equal effect and the Chinese text prevails."
+    },
+    {
+      "title": "第三方信息共享清单 (Third-Party Information Sharing List)",
+      "url": "https://www.kimi.com/user/agreement/SDKSharing?version=v2",
+      "role": "subprocessors",
+      "fetchMethod": "browser",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "23 SDK entries naming 20 distinct PRC entities, each with purpose, data categories, and the vendor's own privacy policy."
+    },
+    {
+      "title": "帮助中心：数据使用与共享说明",
+      "url": "https://www.kimi.com/help/others/data-usage",
+      "role": "faq",
+      "fetchMethod": "browser",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "States the training opt-out is account-level only, takes 1-5 business days after identity verification, and covers both historical and future conversations."
+    },
+    {
+      "title": "Kimi Terms of Service (outside mainland China)",
+      "url": "https://www.kimi.ai/user/agreement/modelUse?version=v2",
+      "role": "terms",
+      "fetchMethod": "browser",
+      "effectiveDate": "2026-11-05",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Contracting party NOVASCENT PRIVATE LIMITED, a company registered in Singapore; §3 training licence with e-mail opt-out; §12 SIAC arbitration, class waiver, one-year limit."
+    },
+    {
+      "title": "Kimi Privacy Policy (outside mainland China)",
+      "url": "https://www.kimi.ai/user/agreement/userPrivacy?version=v2",
+      "role": "privacy",
+      "fetchMethod": "browser",
+      "effectiveDate": "2026-11-25",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Last Updated 2026-11-25; same text as the Open Platform privacy page. Names no storage country and routes the training opt-out through the general contact section."
+    },
+    {
+      "title": "Kimi Business 常见问题",
+      "url": "https://www.kimi.com/help/kimi-business/kimi-business-faq",
+      "role": "faq",
+      "fetchMethod": "browser",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Enterprise seats carry a data-security commitment; enterprise data is not used for model training."
+    },
+    {
+      "title": "Kimi 用户服务协议 (PRC app terms URL)",
+      "url": "https://www.kimi.com/user/agreement/userAgreement?version=v2",
+      "role": "terms",
+      "fetchMethod": "browser",
+      "retrieved": "2026-12-10",
+      "status": "dead",
+      "notes": "Redirects to the kimi.com homepage and serves no agreement text, so the mainland consumer terms are not publicly readable."
+    }
+  ],
+  "matrix": [
+    {
+      "label": "Kimi app and kimi.com (mainland China)",
+      "processor": "Beijing Moonshot Technology Co., Ltd. (controller)",
+      "training": "On: input and output used to optimise models after encryption and strict de-identification; opt-out only by customer-service request after identity verification",
+      "retention": "Only for the period necessary to achieve the service purpose; no fixed period; history and account deletion in-app",
+      "zdr": "Not available",
+      "hipaa": "Not available",
+      "notes": "Personal information stored in the PRC; no cross-border transfer without separate consent. Chinese text prevails over English.",
+      "sourceUrl": "https://www.kimi.com/user/agreement/userPrivacy?version=v2"
+    },
+    {
+      "label": "Kimi app and kimi.ai (outside mainland China)",
+      "processor": "NOVASCENT PRIVATE LIMITED, Singapore (controller)",
+      "training": "On by default; opt-out by e-mail to membership@moonshot.ai, prospective only",
+      "retention": "As long as necessary for the stated purposes; no fixed period; may retain as required or permitted by law after termination",
+      "zdr": "Not available",
+      "hipaa": "Not available",
+      "notes": "Policy permits storage outside the user's country and names none; ad-network sharing is disclosed as a 'sale' for US state law purposes.",
+      "sourceUrl": "https://www.kimi.ai/user/agreement/modelUse?version=v2"
+    },
+    {
+      "label": "Kimi Work, Kimi Code, Kimi Claw (consumer logins)",
+      "processor": "Beijing Moonshot Technology Co., Ltd. / NOVASCENT PRIVATE LIMITED",
+      "training": "Same consumer defaults as the app; covered by the 12 November 2026 scope list",
+      "retention": "Same consumer policy; no separate commitment",
+      "zdr": "Not available",
+      "hipaa": "Not available",
+      "notes": "Kimi Code used with a consumer login gets consumer terms, not the Open Platform API terms.",
+      "sourceUrl": "https://www.kimi.com/user/agreement/userPrivacy?version=v2"
+    },
+    {
+      "label": "Kimi Business (enterprise seats)",
+      "processor": "Beijing Moonshot Technology Co., Ltd. / NOVASCENT PRIVATE LIMITED",
+      "training": "Enterprise data not used for model training; personal and enterprise spaces isolated",
+      "retention": "Not published",
+      "zdr": "Not stated",
+      "hipaa": "Not available",
+      "notes": "Commitment appears in the help-centre FAQ and requires an enterprise contract; the consumer privacy policy does not mention Business workspaces.",
+      "sourceUrl": "https://www.kimi.com/help/kimi-business/kimi-business-faq"
+    }
+  ],
+  "contractGaps": [
+    {
+      "topic": "Two consumer regimes with different data rules, chosen by location",
+      "severity": "gap",
+      "summary": "The same Kimi app is governed by Beijing Moonshot inside mainland China and by Novascent in Singapore everywhere else. Storage location, opt-out channel, arbitration terms, and the governing language all differ, and a user who travels or uses a VPN can fall under terms they never read.",
+      "quote": "This Privacy Policy applies to users located within the mainland of the People's Republic of China. Users located outside the mainland of the People's Republic of China should visit kimi.ai and review the applicable privacy policy.",
+      "contractSource": "https://www.kimi.com/user/agreement/userPrivacy?version=v2",
+      "docSource": "https://www.kimi.ai/user/agreement/modelUse?version=v2"
+    },
+    {
+      "topic": "International training opt-out address differs between the Terms and the Privacy Policy",
+      "severity": "conflict",
+      "summary": "The kimi.ai Terms tell users to opt out of training by e-mailing membership@moonshot.ai. The kimi.ai Privacy Policy offers no address of its own and routes the same request through the Contact Us section, which points to the DPO at governance@moonshot.ai. Two documents in the same agreement name different recipients for the one control that limits training.",
+      "quote": "You can opt out of allowing your Content to be used to train the Services by contacting us at membership@moonshot.ai.",
+      "contractSource": "https://www.kimi.ai/user/agreement/modelUse?version=v2",
+      "docSource": "https://www.kimi.ai/user/agreement/userPrivacy?version=v2"
+    },
+    {
+      "topic": "Opt-out is prospective and training data already used is kept",
+      "severity": "carve-out",
+      "summary": "The international Terms make the opt-out forward-looking and explicitly refuse to remove content already used in earlier training cycles, so opting out does not reach models that already learned from the data. The mainland policy offers no equivalent clarification either way.",
+      "quote": "Opt-out applies prospectively only and does not require us to delete or remove Content already used in prior training cycles.",
+      "contractSource": "https://www.kimi.ai/user/agreement/modelUse?version=v2"
+    },
+    {
+      "topic": "Mainland training is on by default with no in-product switch",
+      "severity": "carve-out",
+      "summary": "The mainland policy says Moonshot will use input and output to optimise models once the data is encrypted and de-identified. The only exit is a request to customer service after identity verification, which the help centre says takes 1-5 business days and is account-wide only, with no per-conversation or per-file choice. The help centre's own wording is weaker than the policy's, saying the platform 'may' use conversations for training.",
+      "quote": "在经安全加密技术处理、严格去标识化且无法重新识别特定个人的前提下，我们会将您输入输出的内容用来优化模型",
+      "contractSource": "https://www.kimi.com/user/agreement/userPrivacy?version=v2",
+      "docSource": "https://www.kimi.com/help/others/data-usage"
+    },
+    {
+      "topic": "Mainland retention has no fixed period",
+      "severity": "gap",
+      "summary": "Both consumer policies retain data only as long as needed for stated purposes and give no maximum period, no deletion SLA for chat history, and no commitment that safety-flagged or backup copies are deleted on the same schedule as visible conversations.",
+      "quote": "除国家法律法规另有规定外，我们仅在为实现服务目的所必需的时间内保留您的个人信息。",
+      "contractSource": "https://www.kimi.com/user/agreement/userPrivacy?version=v2",
+      "docSource": "https://www.kimi.ai/user/agreement/userPrivacy?version=v2"
+    },
+    {
+      "topic": "International policy treats ad-partner sharing as a sale of personal information",
+      "severity": "carve-out",
+      "summary": "The international policy discloses data to ad networks and advertising partners and states that this qualifies as a sale or sharing for targeted advertising under some US state laws. The same policy says conversation content is not among what it gives advertisers, but the disclosure puts the ad-tech relationship inside the privacy perimeter of a chatbot account.",
+      "quote": "Our disclosure of personal information to Ad Networks and Advertising Partners qualifies as the sale of personal information",
+      "docSource": "https://www.kimi.ai/user/agreement/userPrivacy?version=v2"
+    },
+    {
+      "topic": "Mainland consumer terms are not publicly readable",
+      "severity": "gap",
+      "summary": "The kimi.com agreement URL for the user terms redirects to the homepage, so the contract that sits above the mainland privacy policy cannot be checked. The privacy policy is the only public mainland document, and it does not state governing law, dispute resolution, or the contractual training licence.",
+      "contractSource": "https://www.kimi.com/user/agreement/userAgreement?version=v2"
+    }
+  ],
+  "subprocessors": {
+    "listType": "public",
+    "url": "https://www.kimi.com/user/agreement/SDKSharing?version=v2",
+    "count": 20,
+    "summary": "The mainland app publishes a third-party information sharing list covering 23 SDK integrations from 20 distinct Chinese entities, each with purpose, data categories, collection method, and a link to the vendor's own privacy policy. Tencent-related entities fill four entries (login and sharing, a second SDK entry, WeChat Pay, and Tencent Cloud) and ByteDance's Volcano Engine three; the rest are handset push, carrier one-click login, analytics, speech, and payment providers. The international policy names no vendors at all, only categories of processor, and offers no notice or objection mechanism in either regime.",
+    "namedVendors": [
+      "Shenzhen Tencent Computer Systems Co., Ltd.",
+      "Xingyin Information Technology (Shanghai) Co., Ltd.",
+      "Shenzhen Hexun Huagu Information Technology Co., Ltd.",
+      "Huawei Device Co., Ltd.",
+      "Honor Device Co., Ltd.",
+      "Guangdong OPPO Mobile Communications Co., Ltd.",
+      "Vivo Mobile Communications Co., Ltd.",
+      "Xiaomi Mobile Software Co., Ltd.",
+      "China Mobile Internet Co., Ltd.",
+      "China United Network Communications Co., Ltd.",
+      "Tianyi Digital Life Technology Co., Ltd.",
+      "Beijing Volcano Engine Technology Co., Ltd.",
+      "Beijing Ocean Engine Network Technology Co., Ltd.",
+      "Hangzhou NetEase Zhiqi Technology Co., Ltd.",
+      "Wuhan Jiyi Network Technology Co., Ltd.",
+      "Tenpay Payment Technology Co., Ltd.",
+      "Tencent Cloud Computing (Beijing) Co., Ltd.",
+      "Alipay Payment Technology Co., Ltd.",
+      "Zhejiang Xiaodun Future Technology Co., Ltd.",
+      "Tongyi Yunqi (Hangzhou) Information Technology Co., Ltd."
+    ]
+  },
+  "changelog": [
+    {
+      "date": "2026-11-12",
+      "title": "Mainland consumer policy revised and extended to Kimi Work, Kimi Code, and Kimi Claw",
+      "summary": "The kimi.com policy moved from the 31 August 2026 version to one updated 5 November 2026 and effective 12 November 2026. It now names Kimi Claw, Kimi Work, and Kimi Code as covered channels alongside kimi.com, the Kimi app, mini-programs, and the browser extension. The training sentence, the customer-service opt-out, PRC-only storage, and the open-ended retention period are unchanged.",
+      "sourceUrl": "https://www.kimi.com/user/agreement/userPrivacy?version=v2",
+      "comparedTo": "2026-09-30",
+      "quotes": [
+        {
+          "label": "Live scope (Dec 2026)",
+          "text": "应用程序（Kimi APP端及其PC端；Kimi Claw APP端；Kimi Work；Kimi Code）"
+        },
+        {
+          "label": "Live training clause (Dec 2026)",
+          "text": "在经安全加密技术处理、严格去标识化且无法重新识别特定个人的前提下，我们会将您输入输出的内容用来优化模型"
+        }
+      ]
+    },
+    {
+      "date": "2026-11-05",
+      "title": "International consumer surface moved to NOVASCENT PRIVATE LIMITED",
+      "summary": "Outside mainland China the terms are now dated 5 November 2026 and the privacy policy 25 November 2026, both issued by NOVASCENT PRIVATE LIMITED, the Singapore entity whose ACRA record carries the former name MOONSHOT AI. The pair trains on content by default with an e-mail opt-out, names no storage country, and adds SIAC arbitration with class-action, jury-trial, and one-year limitation terms.",
+      "sourceUrl": "https://www.kimi.ai/user/agreement/modelUse?version=v2",
+      "quotes": [
+        {
+          "label": "Terms, effective 2026-11-05",
+          "text": "NOVASCENT PRIVATE LIMITED, a company registered in Singapore"
+        },
+        {
+          "label": "Terms, §12 (eff. 2026-11-05)",
+          "text": "shall be governed by and construed in accordance with the laws of Singapore"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,306 @@
+{
+  "providerId": "zhipu-bigmodel",
+  "lastUpdated": "2026-12-10",
+  "summary": "BigModel (bigmodel.cn) is the PRC surface: Beijing Zhipu Huazhang Technology Co., Ltd. contracts under mainland Chinese law, stores data in China with no outbound transfer, and publishes no DPA or zero-retention option. API data is not used for training without separate consent, except legal compulsion and service necessity, and the User Agreement adds two explicit optimisation carve-outs (safety review, and troubleshooting or feedback you submit). Outside the Batch API (30 days) and stored Responses (7 days), retention has no day limit. Z.ai is a different contract with a Singapore entity under Singapore law.",
+  "corporate": {
+    "entity": "北京智谱华章科技股份有限公司 (Beijing Zhipu Huazhang Technology Co., Ltd.)",
+    "jurisdiction": "China (mainland)",
+    "address": "Not published in the reviewed legal documents; disputes are heard by the people's court with jurisdiction over the company's location in Beijing (User Agreement §14).",
+    "parentEntity": "None named. The same company operates the Z.AI unified account used by BigModel, while Z.ai international services are contracted with JINGSHENG HENGXING TECHNOLOGY PTE.LTD (Singapore).",
+    "governingLaw": "Laws of the People's Republic of China in the mainland; the Privacy Policy excludes the law of Hong Kong, Macao and Taiwan.",
+    "disputeResolution": "Negotiation first, then suit in the people's court with jurisdiction over Zhipu's location. The User Agreement picks mainland China law and 智谱所在地 courts; the Privacy Policy names Beijing Zhipu Huazhang's location.",
+    "euUkRep": "None. The service is PRC-only, the policies are published in Chinese only, and users accessing it from outside the PRC must meet their own local law, including export control, data-protection and AI-governance rules (User Agreement §5(7)).",
+    "privacyContact": "service@zhipuai.cn (personal information protection officer, 15-day reply); service@aminer.cn for legal notices"
+  },
+  "sources": [
+    {
+      "title": "大模型开放平台隐私政策 (BigModel Privacy Policy)",
+      "url": "https://docs.bigmodel.cn/cn/terms/privacy-policy",
+      "role": "privacy",
+      "fetchMethod": "native-md",
+      "effectiveDate": "2026-11-27",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "更新日期 2026 年 11 月 27 日. Defines the operator and data processor as 北京智谱华章科技股份有限公司, states China-only storage with no current cross-border transfer, and sets retention at the shortest necessary period. No anonymised-training clause remains after the 2026-11-27 reissue."
+    },
+    {
+      "title": "大模型开放平台用户协议 (BigModel User Agreement)",
+      "url": "https://docs.bigmodel.cn/cn/terms/user-agreement",
+      "role": "terms",
+      "fetchMethod": "native-md",
+      "effectiveDate": "2026-11-27",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "更新日期 2026 年 11 月 27 日. §7.2 is the operative training clause and enumerates two optimisation scenarios; §9 covers uploaded-data use, export and deletion; §14 sets mainland China law and 智谱所在地 courts."
+    },
+    {
+      "title": "服务协议 (BigModel Service Agreement)",
+      "url": "https://docs.bigmodel.cn/cn/terms/service-agreement",
+      "role": "terms",
+      "fetchMethod": "native-md",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "No 更新日期 in the document body; page metadata dateModified reads 2026-10-14, re-checked 2026-12-10. §4.5 limits use and disclosure to what the service requires, subject to lawful authority requests; §4.6 promises storage only in the minimum necessary scope with anonymisation and encryption."
+    },
+    {
+      "title": "Z.AI 账号服务须知 (Z.AI Account Service Notice)",
+      "url": "https://docs.bigmodel.cn/cn/terms/account-service",
+      "role": "terms",
+      "fetchMethod": "native-md",
+      "effectiveDate": "2026-11-27",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "更新日期 2026 年 11 月 27 日. One unified account spans BigModel, Z.AI web, ZCode and AutoClaw, is operated by 北京智谱华章科技股份有限公司, and settles disputes under PRC law. Cross-product data is not synced by default."
+    },
+    {
+      "title": "第三方信息共享清单 (Third-Party Information Sharing List)",
+      "url": "https://docs.bigmodel.cn/cn/terms/information-sharing",
+      "role": "subprocessors",
+      "fetchMethod": "native-md",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Undated. Names 12 SDK, payment, support and marketing partners, including Alipay face verification, WeChat Pay, Sensors, NetEase Qiyu and WPS document conversion. No cloud infrastructure or inference provider is named, and there is no notice period or objection right."
+    },
+    {
+      "title": "批量处理 (Batch API guide)",
+      "url": "https://docs.bigmodel.cn/cn/guide/tools/batch",
+      "role": "retention",
+      "fetchMethod": "native-md",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Uploaded batch data is kept 30 days and then deleted automatically; input files are deleted by default once the job runs (auto_delete_input_file defaults to True)."
+    },
+    {
+      "title": "Response API 兼容 (Responses API guide)",
+      "url": "https://docs.bigmodel.cn/cn/guide/develop/responses/introduction",
+      "role": "retention",
+      "fetchMethod": "native-md",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Default store=false, so responses are not persisted; store=true plus previous_response_id keeps a response usable for 7 days. Endpoint behaviour, not a contractual retention promise."
+    },
+    {
+      "title": "Managed Agents 文件 (Managed Agents files)",
+      "url": "https://docs.bigmodel.cn/cn/managed-agents/files",
+      "role": "retention",
+      "fetchMethod": "native-md",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Files returned by the new protocol are returned with expires_at set to no value (no expiry timestamp) and have no automatic expiry; deletion is manual through the Files API."
+    },
+    {
+      "title": "GLM Coding Plan 团队版 (Team plan entitlements)",
+      "url": "https://docs.bigmodel.cn/cn/coding-plan/team",
+      "role": "faq",
+      "fetchMethod": "native-md",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "The only BigModel product page that promises no training: 数据默认不用于模型训练, with submitted code, prompts and conversations named as excluded."
+    },
+    {
+      "title": "GLM Coding Plan 团队套餐购买协议 (Team subscription agreement)",
+      "url": "https://docs.bigmodel.cn/cn/terms/subscription-agreement-team",
+      "role": "terms",
+      "fetchMethod": "native-md",
+      "effectiveDate": "2026-07-06",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "最新版本生效日期 2026 年 7 月 6 日. Lists 数据默认不用于模型训练 as a subscription feature and sets a 180-day grace period before business data is deleted after non-renewal."
+    },
+    {
+      "title": "English BigModel privacy policy path",
+      "url": "https://docs.bigmodel.cn/en/terms/privacy-policy",
+      "role": "privacy",
+      "fetchMethod": "html",
+      "retrieved": "2026-12-10",
+      "status": "dead",
+      "notes": "HTTP 404 from curl, as does the /en/terms/* tree and /en/guide/*; the platform publishes its legal terms in Chinese only."
+    },
+    {
+      "title": "Legacy English agreement at open.bigmodel.cn/dev/howuse/useragreement",
+      "url": "https://open.bigmodel.cn/dev/howuse/useragreement",
+      "role": "terms",
+      "fetchMethod": "html",
+      "retrieved": "2026-12-10",
+      "status": "dead",
+      "notes": "Now returns the documentation SPA shell and redirects into docs.bigmodel.cn; the May 30, 2025 English text is no longer served, so it is not used as evidence for any current value."
+    }
+  ],
+  "matrix": [
+    {
+      "label": "Chat Completions API (GLM models)",
+      "processor": "北京智谱华章科技股份有限公司 (PRC)",
+      "training": "Off without separate consent. Policy: 「除法律法规另有规定、为您提供本服务所必需，未经您的单独同意，大模型开放平台原则上不会将您的数据用于模型训练或优化。」 User Agreement §7.2 repeats the rule and then allows processing for safety review, including 「并视审核情况完善平台的防护机制、优化产品与平台服务」, and for troubleshooting or feedback, where 「大模型开放平台可在处理您请求所必需的范围内使用您的相关数据优化我们的产品及服务」.",
+      "retention": "No day limit. Only 「我们只会在达成本政策所述目的所需的最短必要期限内保留您的个人信息，除非法律法规另有强制的留存时间要求」, judged by the longer of several unspecified criteria. The Service Agreement adds 「智谱仅在为您提供服务和满足合规要求所需的最小必要范围内存储您的数据」.",
+      "zdr": "Not offered. No zero-retention tier, API parameter or contract is documented, and no DPA is published.",
+      "hipaa": "No BAA. The policy advises against entering personal or sensitive information at all.",
+      "notes": "API-key access can trigger real-name verification; ID documents go to a third-party verifier and 「我们不对您的上述信息进行存储等其他处理」. Operator is on the US Entity List, per the provider row (not re-verified from BIS sources here).",
+      "sourceUrl": "https://docs.bigmodel.cn/cn/terms/privacy-policy"
+    },
+    {
+      "label": "Batch API uploads",
+      "processor": "北京智谱华章科技股份有限公司 (PRC)",
+      "training": "Same rule as the API: no training without separate consent outside legal compulsion and service necessity.",
+      "retention": "30 days, then automatic deletion: 「系统只保留您的数据 30 天。请及时下载和备份您的数据，过期后文件将自动删除，无法恢复。」 Input files are deleted by default after the job runs.",
+      "zdr": "None. The 30-day window is a product limit, not a retention contract, and result files stay downloadable with the API key until deletion.",
+      "hipaa": "No BAA.",
+      "notes": "Batch is the only API surface with a published day count for input data.",
+      "sourceUrl": "https://docs.bigmodel.cn/cn/guide/tools/batch"
+    },
+    {
+      "label": "Responses API and Managed Agents server-side state",
+      "processor": "北京智谱华章科技股份有限公司 (PRC)",
+      "training": "Same rule as the API.",
+      "retention": "Responses are not persisted by default: 「默认 `store=false`，响应不会落库」, and a stored response 「响应 id 有效期 7 天，过期后无法续写」. Managed Agents files are returned with expires_at set to no value (no expiry timestamp) and 「当前无自动过期」 until deleted through the Files API.",
+      "zdr": "The store=false default is the closest thing to zero retention, but it is endpoint behaviour, not a zero-retention commitment, and it does not cover account, billing or abuse-review records.",
+      "hipaa": "No BAA.",
+      "notes": "Files persist until deleted through the Files API; the docs publish no lifecycle rule, TTL or storage region beyond the platform-wide China-only statement.",
+      "sourceUrl": "https://docs.bigmodel.cn/cn/guide/develop/responses/introduction"
+    },
+    {
+      "label": "GLM Coding Plan 团队版 (team subscription)",
+      "processor": "北京智谱华章科技股份有限公司 (PRC)",
+      "training": "Off by default, as a product commitment: 「数据默认不用于模型训练：提交的代码、提示词、对话内容等不会用于模型训练」, also listed as a subscription feature in the team agreement.",
+      "retention": "Account information and configuration survive expiry; business data is deleted after a 180-day grace period: 「若您在宽限期（180 个自然日）内仍未续费，宽限期届满后，智谱有权终止提供服务，并删除您在服务期间产生的所有用户业务数据」.",
+      "zdr": "Not offered.",
+      "hipaa": "No BAA.",
+      "notes": "This promise covers the team subscription only. Pay-as-you-go API traffic stays on the general terms, so the same account can be on different data rules per product.",
+      "sourceUrl": "https://docs.bigmodel.cn/cn/terms/subscription-agreement-team"
+    },
+    {
+      "label": "Z.ai international API (contrast: separate contract)",
+      "processor": "JINGSHENG HENGXING TECHNOLOGY PTE.LTD (Singapore)",
+      "training": "Off by default with a safety, abuse, security and troubleshooting carve-out in the Z.ai Terms IV.7 (2026-12-05).",
+      "retention": "Retained solely as necessary for service delivery, abuse or security handling, legal process, or troubleshooting you ask for; no day limit.",
+      "zdr": "Only by separate written agreement, which prevails over the standard retention clause.",
+      "hipaa": "PHI prohibited for US use.",
+      "notes": "Different entity, Singapore law and Singapore processing. BigModel's PRC terms do not apply there, and BigModel says China-collected data is not transferred cross-border, so the two surfaces cannot be read as one data flow.",
+      "sourceUrl": "https://docs.z.ai/legal-agreement/terms-of-use"
+    }
+  ],
+  "contractGaps": [
+    {
+      "topic": "No published DPA, ZDR, or enterprise data terms",
+      "severity": "gap",
+      "summary": "The published set is a Privacy Policy, a User Agreement, an undated Service Agreement, a subscription agreement and a third-party sharing list. Nothing functions as a data-processing agreement, a subprocessor-notice commitment or a zero-retention option. Bespoke terms exist only if a customer signs a commercial contract, and the User Agreement says that contract wins.",
+      "quote": "如您与智谱已就您使用智谱大模型开放平台服务事宜另行签订商务合同、订单或其他法律文件，则就该等文件所涵盖的产品与服务而言，双方的权利义务以该等商务合同、订单或其他法律文件的约定为准。",
+      "contractSource": "https://docs.bigmodel.cn/cn/terms/user-agreement"
+    },
+    {
+      "topic": "Safety-review and troubleshooting carve-outs permit optimisation, not just service delivery",
+      "severity": "carve-out",
+      "summary": "User Agreement §7.2 keeps the no-training default but names two situations where data may be used to improve the platform: a safety review triggered by your content, and troubleshooting, feedback or support you ask for. The safety branch allows 「优化产品与平台服务」 beyond fixing the reported problem, and neither branch defines what counts as a trigger or how long the resulting data is kept.",
+      "quote": "（1）合规与安全：为履行法律法规及监管要求，在您的对话内容或应用操作等行为触发了我们的安全审核机制时，大模型开放平台可对您使用本服务的行为及相关内容开展必要的安全审核与风险管控，并视审核情况完善平台的防护机制、优化产品与平台服务；",
+      "contractSource": "https://docs.bigmodel.cn/cn/terms/user-agreement"
+    },
+    {
+      "topic": "\"Necessary to provide this service\" is never defined and does double duty",
+      "severity": "undefined-term",
+      "summary": "The same phrase is both the training exception and the outer limit on use and disclosure in the User Agreement and Service Agreement. No document defines it, so an enterprise cannot tell whether cache construction, abuse review, evaluation runs or product analytics count as service necessity. The Privacy Policy adds only that aggregate statistics stay unlinked to identity.",
+      "quote": "就您的数据，除为您提供服务所必需外，智谱不会进行任何未获授权的使用及披露；但以下情形除外：",
+      "contractSource": "https://docs.bigmodel.cn/cn/terms/service-agreement"
+    },
+    {
+      "topic": "Retention day counts live in product docs, not in the contracts",
+      "severity": "undefined-term",
+      "summary": "No contract states a retention period for API inputs. The 30-day Batch window, the 7-day stored Response and the absence of expiry on Managed Agents files come from developer guides, which the platform can change without amending the agreements. The Service Agreement adds only a minimum-necessary storage scope with anonymisation and encryption.",
+      "quote": "智谱仅在为您提供服务和满足合规要求所需的最小必要范围内存储您的数据，且会进行必要的匿名化和加密处理。",
+      "contractSource": "https://docs.bigmodel.cn/cn/terms/service-agreement",
+      "docSource": "https://docs.bigmodel.cn/cn/guide/tools/batch"
+    },
+    {
+      "topic": "Cloud infrastructure is unnamed while document conversion goes to WPS",
+      "severity": "gap",
+      "summary": "The Privacy Policy says storage is delegated to a 基础云服务商 on public cloud without naming it, and the public sharing list covers SDKs, payments and support rather than inference infrastructure. That list does show uploaded documents leaving Zhipu's systems for WPS (Kingsoft) when conversion or preview is needed, which matters for anyone sending files through file parsing or multimodal endpoints.",
+      "quote": "待转换的文档文件（文件内容及文件链接）",
+      "contractSource": "https://docs.bigmodel.cn/cn/terms/privacy-policy",
+      "docSource": "https://docs.bigmodel.cn/cn/terms/information-sharing"
+    }
+  ],
+  "subprocessors": {
+    "listType": "public",
+    "url": "https://docs.bigmodel.cn/cn/terms/information-sharing",
+    "count": 12,
+    "summary": "A public 第三方信息共享清单 names 12 SDK, payment, support and marketing partners. It does not name the 基础云服务商 that stores personal data, it is not an API inference subprocessor list, and it carries no notice period or objection right. The list also shows documented document files passed to WPS for conversion.",
+    "namedVendors": [
+      "蚂蚁云创数字科技（北京）有限公司 (Alipay face verification)",
+      "支付宝（杭州）信息技术有限公司 (Alipay payments)",
+      "财付通支付科技有限公司 (WeChat Pay)",
+      "神策网络科技（北京）有限公司 (Sensors analytics)",
+      "杭州网易质云科技有限公司 (NetEase Qiyu customer support)",
+      "阿里云计算有限公司 (Alibaba Cloud SMS and email)",
+      "北京金山办公软件股份有限公司 (WPS document conversion)",
+      "腾讯云计算（北京）有限责任公司 (Tencent Cloud captcha and risk control)"
+    ]
+  },
+  "changelog": [
+    {
+      "date": "2026-12-10",
+      "title": "User Agreement §7.2 is the operative training clause and carries two optimisation carve-outs",
+      "summary": "No version change since the 2026-11-27 reissue, but the provider row quotes only the Privacy Policy and §9. §7.2 keeps the no-training default and then permits safety-review and troubleshooting processing that can optimise the products, which is narrower for the user than the policy sentence alone suggests.",
+      "sourceUrl": "https://docs.bigmodel.cn/cn/terms/user-agreement",
+      "comparedTo": "2026-12-04",
+      "quotes": [
+        {
+          "label": "§7.2 default",
+          "text": "除法律法规另有规定、为您提供本服务所必需，未经您的单独同意，大模型开放平台原则上不会将您的数据用于模型训练或优化。仅在下列场景中，大模型开放平台可能依法依约对您的数据进行相应处理："
+        },
+        {
+          "label": "§7.2 safety carve-out",
+          "text": "并视审核情况完善平台的防护机制、优化产品与平台服务"
+        },
+        {
+          "label": "§7.2 troubleshooting carve-out",
+          "text": "大模型开放平台可在处理您请求所必需的范围内使用您的相关数据优化我们的产品及服务"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-10",
+      "title": "Responses API does not persist by default; stored responses expire after 7 days",
+      "summary": "The Responses guide documents store=false as the default and a 7-day life for a stored response id. That is the first concrete short-retention behaviour on the pay-as-you-go API, but it comes from a developer guide and sits outside the retention clause, so it is not a zero-retention commitment.",
+      "sourceUrl": "https://docs.bigmodel.cn/cn/guide/develop/responses/introduction",
+      "comparedTo": "2026-12-04",
+      "quotes": [
+        {
+          "label": "Default storage behaviour",
+          "text": "默认 `store=false`，响应不会落库"
+        },
+        {
+          "label": "Stored response life",
+          "text": "响应 id 有效期 7 天，过期后无法续写"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-10",
+      "title": "Public sharing list names WPS for document conversion but no cloud provider",
+      "summary": "The 第三方信息共享清单 adds vendor-level detail the Privacy Policy does not: uploaded documents are passed to WPS (Kingsoft) for format conversion, alongside payment, SMS, captcha, analytics and support vendors. The cloud infrastructure that stores personal data remains unnamed and no inference subprocessor list exists.",
+      "sourceUrl": "https://docs.bigmodel.cn/cn/terms/information-sharing",
+      "comparedTo": "2026-12-04",
+      "quotes": [
+        {
+          "label": "WPS data received",
+          "text": "待转换的文档文件（文件内容及文件链接）"
+        },
+        {
+          "label": "Scope of the list",
+          "text": "为确保大模型开放平台产品功能的正常运行和服务质量的持续优化，我们的应用中集成了部分第三方提供的技术服务，包括软件开发工具包（SDK）和应用程序接口（API）。"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-10",
+      "title": "Team Coding Plan is the only product with a published no-training promise",
+      "summary": "The GLM Coding Plan team page and the 2026-07-06 team agreement state that submitted code, prompts and conversations are not used for model training, and that business data is deleted after a 180-day grace period. Pay-as-you-go API traffic keeps the general terms, so the promise is product-specific rather than a platform policy.",
+      "sourceUrl": "https://docs.bigmodel.cn/cn/coding-plan/team",
+      "comparedTo": "2026-12-04",
+      "quotes": [
+        {
+          "label": "Team plan training",
+          "text": "数据默认不用于模型训练：提交的代码、提示词、对话内容等不会用于模型训练"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,287 @@
+{
+  "providerId": "moonshot-kimi-api",
+  "lastUpdated": "2026-12-10",
+  "summary": "The Open Platform ToS (30 July 2026) still lets Moonshot use Customer Content to develop and improve the Services, including training, unless a separate written agreement says otherwise; the help-centre FAQ and the ZDR page say API data is not trained on, but neither is incorporated into the contract. Since 25 November 2026 the privacy policy the ToS incorporates is Novascent Private Limited's international policy, which excludes Open Platform processing and no longer states where API data is stored or how long it is kept, so default API retention is now undocumented; the only published expiry is the prompt cache's 5-minute or 1-hour inactivity TTL.",
+  "corporate": {
+    "entity": "Moonshot AI PTE. LTD. (contracting party); NOVASCENT PRIVATE LIMITED (privacy-policy controller)",
+    "jurisdiction": "Singapore; PRC parent Beijing Moonshot Technology Co., Ltd.",
+    "address": "91 Bencoolen Street, #12-03 Sunshine Plaza, Singapore 189652 (ACRA registered office of Novascent Private Limited, UEN 202326494K)",
+    "parentEntity": "Beijing Moonshot Technology Co., Ltd. (北京月之暗面科技股份有限公司)",
+    "governingLaw": "Singapore law",
+    "disputeResolution": "SIAC arbitration with the seat in Singapore, after a mandatory 60-day negotiation; claims must be brought within one year of the underlying event",
+    "euUkRep": "European Data Protection Office (EDPO), Dublin, named as the EU GDPR Article 27 representative; no UK representative is named",
+    "privacyContact": "governance@moonshot.ai (Data Protection Officer); api-service@moonshot.ai (contract notices)"
+  },
+  "sources": [
+    {
+      "title": "Terms of Service for Kimi OpenPlatform",
+      "url": "https://platform.kimi.ai/docs/agreement/modeluse",
+      "role": "terms",
+      "fetchMethod": "native-md",
+      "effectiveDate": "2026-07-30",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Raw .md endpoint. §4 permits use of Content for training absent a written agreement; §6 deems Customer Content confidential; Singapore law and SIAC in §12."
+    },
+    {
+      "title": "Kimi OpenPlatform Privacy Policy (Novascent)",
+      "url": "https://platform.kimi.ai/docs/agreement/userprivacy",
+      "role": "privacy",
+      "fetchMethod": "native-md",
+      "effectiveDate": "2026-11-25",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Last Updated 2026-11-25; byte-identical at platform.moonshot.ai and platform.kimi.ai, and the same text as the kimi.ai consumer policy. Names NOVASCENT PRIVATE LIMITED and disclaims coverage of Kimi Open Platform enterprise processing."
+    },
+    {
+      "title": "What is Zero Data Retention (ZDR)?",
+      "url": "https://platform.kimi.ai/docs/guide/zero-data-retention",
+      "role": "zdr",
+      "fetchMethod": "native-md",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "ZDR on request for enterprise customers; carve-outs for Batch, direct file uploads, Kimi Hosted Agents, operational data, and third-party models/connectors/plugins."
+    },
+    {
+      "title": "Context caching (prompt cache TTL)",
+      "url": "https://platform.kimi.ai/docs/guide/context-caching",
+      "role": "retention",
+      "fetchMethod": "native-md",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Only published expiry on the platform: cached prefixes last 5 minutes (default) or 1 hour of inactivity, isolated per organisation, no manual clearing."
+    },
+    {
+      "title": "Help Center: Kimi API data processing & security",
+      "url": "https://www.kimi.ai/help/kimi-api/api-data-security",
+      "role": "faq",
+      "fetchMethod": "browser",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "JS-rendered help centre. States API input and output are not used for training and claims unnamed security certifications."
+    },
+    {
+      "title": "帮助中心：数据处理与安全 (Kimi API, PRC)",
+      "url": "https://www.kimi.com/help/kimi-api/api-data-security",
+      "role": "faq",
+      "fetchMethod": "browser",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Chinese counterpart of the API security FAQ, served at api.moonshot.cn endpoints; same no-training claim."
+    },
+    {
+      "title": "Kimi 开放平台服务协议 (PRC)",
+      "url": "https://platform.moonshot.cn/docs/agreement/modeluse",
+      "role": "terms",
+      "fetchMethod": "native-md",
+      "effectiveDate": "2026-08-31",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Separate PRC contract with 北京月之暗面科技股份有限公司; §5 frames Moonshot as a processor acting on instructions, §六.3 grants a free licence to use input/output for model optimisation; PRC law and Beijing courts."
+    },
+    {
+      "title": "Kimi 开放平台隐私政策 (PRC)",
+      "url": "https://platform.moonshot.cn/docs/agreement/userprivacy",
+      "role": "privacy",
+      "fetchMethod": "native-md",
+      "effectiveDate": "2026-08-31",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "PRC storage; personal information kept only as long as necessary for the service purpose."
+    },
+    {
+      "title": "什么是零数据保留（ZDR）？ (PRC)",
+      "url": "https://platform.moonshot.cn/docs/guide/zero-data-retention",
+      "role": "zdr",
+      "fetchMethod": "native-md",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Same ZDR terms and carve-outs as the international page, in Chinese."
+    },
+    {
+      "title": "Kimi 用户服务协议 (PRC)",
+      "url": "https://platform.kimi.com/docs/agreement/userservice",
+      "role": "terms",
+      "fetchMethod": "native-md",
+      "effectiveDate": "2026-08-31",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Incorporated by the PRC platform ToS; §五.3 grants the same free licence for model optimisation and offers a contact-based training opt-out."
+    },
+    {
+      "title": "Kimi Business 常见问题",
+      "url": "https://www.kimi.com/help/kimi-business/kimi-business-faq",
+      "role": "faq",
+      "fetchMethod": "browser",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "States the enterprise edition carries a data-security commitment and enterprise data is not used for model training."
+    },
+    {
+      "title": "ACRA corporate registry: NOVASCENT PRIVATE LIMITED",
+      "url": "https://data.gov.sg/datasets/d_67e99e6eabc4aad9b5d48663b579746a/view",
+      "role": "other",
+      "fetchMethod": "html",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "ACRA open-data JSON queried through the data.gov.sg datastore API: UEN 202326494K, incorporated 2023-07-06, status Live Company, former entity name MOONSHOT AI."
+    }
+  ],
+  "matrix": [
+    {
+      "label": "International Kimi Open Platform (platform.kimi.ai / platform.moonshot.ai)",
+      "processor": "Moonshot AI PTE. LTD. (contract); NOVASCENT PRIVATE LIMITED (controller for account data)",
+      "training": "Permitted by ToS §4 unless a written agreement says otherwise; help-centre FAQ and ZDR page say no",
+      "retention": "No published default period; ToS only promises deletion after termination under applicable law",
+      "zdr": "Enterprise only, on request",
+      "hipaa": "Prohibited by ToS §3 (no PHI)",
+      "notes": "The incorporated privacy policy does not apply to Open Platform enterprise processing, so neither storage location nor retention is stated for Customer Content.",
+      "sourceUrl": "https://platform.kimi.ai/docs/agreement/modeluse"
+    },
+    {
+      "label": "ZDR mode (enterprise, on request)",
+      "processor": "Moonshot AI PTE. LTD.",
+      "training": "Enterprise customer data not used to train models",
+      "retention": "Prompts and responses deleted once the response is returned",
+      "zdr": "Active (approved per enterprise account)",
+      "hipaa": "Not available",
+      "notes": "Not self-serve; requires a sales evaluation. Does not change content-safety review of traffic.",
+      "sourceUrl": "https://platform.kimi.ai/docs/guide/zero-data-retention"
+    },
+    {
+      "label": "Batch API",
+      "processor": "Moonshot AI PTE. LTD.",
+      "training": "Platform default (no-training claim only in docs)",
+      "retention": "No published period; excluded from ZDR",
+      "zdr": "Not supported for batch jobs",
+      "hipaa": "Not available",
+      "notes": "ZDR customers must keep batch workloads outside the ZDR commitment.",
+      "sourceUrl": "https://platform.kimi.ai/docs/guide/zero-data-retention"
+    },
+    {
+      "label": "Context caching (prompt_cache_options)",
+      "processor": "Moonshot AI PTE. LTD.",
+      "training": "Not used for training per the API FAQ; cache is an inference-path store",
+      "retention": "Cached prefixes expire after 5 minutes (default) or 1 hour of inactivity",
+      "zdr": "Not addressed in the ZDR policy",
+      "hipaa": "Not available",
+      "notes": "Cache is isolated per organisation, cannot be cleared manually, and renews on hits under the TTL locked at first write.",
+      "sourceUrl": "https://platform.kimi.ai/docs/guide/context-caching"
+    },
+    {
+      "label": "Kimi Hosted Agents",
+      "processor": "Moonshot AI PTE. LTD. (plus connectors and third-party models the agent calls)",
+      "training": "Platform default",
+      "retention": "No published period; ZDR cannot be guaranteed",
+      "zdr": "Not guaranteed",
+      "hipaa": "Not available",
+      "notes": "Data processed by third-party models, connectors, or plugins is outside the ZDR policy entirely.",
+      "sourceUrl": "https://platform.kimi.ai/docs/guide/zero-data-retention"
+    },
+    {
+      "label": "PRC Kimi 开放平台 (platform.moonshot.cn / platform.kimi.com)",
+      "processor": "Beijing Moonshot Technology Co., Ltd.",
+      "training": "Free licence to use input, output, and feedback for model optimisation (§六.3); §5 separately promises processor-only handling",
+      "retention": "Customer data stored at the customer's discretion; personal information kept only as long as necessary",
+      "zdr": "Enterprise only, on request",
+      "hipaa": "Not addressed; PRC law and Beijing courts",
+      "notes": "Separate contract from the Singapore ToS; requires real-name verification and prepayment.",
+      "sourceUrl": "https://platform.moonshot.cn/docs/agreement/modeluse"
+    },
+    {
+      "label": "Kimi Business (enterprise seats)",
+      "processor": "Beijing Moonshot Technology Co., Ltd. / Moonshot AI PTE. LTD.",
+      "training": "Enterprise data not used for model training (help-centre commitment)",
+      "retention": "Not published",
+      "zdr": "Not stated for Business seats",
+      "hipaa": "Not available",
+      "notes": "Commitment appears only in the help-centre FAQ, not in the Open Platform ToS.",
+      "sourceUrl": "https://www.kimi.com/help/kimi-business/kimi-business-faq"
+    }
+  ],
+  "contractGaps": [
+    {
+      "topic": "ToS permits training while the help centre and ZDR page promise none",
+      "severity": "gap",
+      "summary": "ToS §4 allows Moonshot to use Customer Content to develop and improve the Services and says that absent a written agreement the content may be used for those purposes. The no-training promise exists only in the help-centre FAQ and the ZDR page, neither of which the ToS incorporates, so a customer without a signed restriction has no contractual no-training right.",
+      "quote": "Unless otherwise expressly agreed in writing, Customer Content may be used for the foregoing purposes.",
+      "contractSource": "https://platform.kimi.ai/docs/agreement/modeluse",
+      "docSource": "https://www.kimi.ai/help/kimi-api/api-data-security"
+    },
+    {
+      "topic": "The privacy policy the ToS incorporates disclaims the processing it should cover",
+      "severity": "gap",
+      "summary": "The ToS incorporates the Kimi OpenPlatform Privacy Policy, but the version now published there is Novascent's international policy and expressly excludes information processed on behalf of Kimi Open Platform enterprise customers. The result is that the API's customer content has no applicable privacy policy, and therefore no stated storage location or retention period.",
+      "quote": "this Privacy Policy does not apply to the extent we process information on behalf of enterprise customers of our products and services, including those under Kimi Business and Kimi Open Platform.",
+      "contractSource": "https://platform.kimi.ai/docs/agreement/modeluse",
+      "docSource": "https://platform.kimi.ai/docs/agreement/userprivacy"
+    },
+    {
+      "topic": "Customer Content is simultaneously trainable and contractually confidential",
+      "severity": "conflict",
+      "summary": "§4 lets Moonshot use Customer Content to improve the Services and train models, while §6 deems that same content the customer's Confidential Information and limits its use to what is necessary to perform the agreement. The two clauses are not reconciled, and no clause states which prevails.",
+      "quote": "Customer Content shall be deemed Customer's Confidential Information.",
+      "contractSource": "https://platform.kimi.ai/docs/agreement/modeluse"
+    },
+    {
+      "topic": "Contracting entity in the ToS no longer matches the privacy-policy controller",
+      "severity": "undefined-term",
+      "summary": "The ToS, last updated 30 July 2026, still names Moonshot AI PTE. LTD. as the contracting party. The privacy policy now names NOVASCENT PRIVATE LIMITED, whose ACRA record lists the former name MOONSHOT AI. A search of Singapore's ACRA open data for MOONSHOT returns only that entity, so the two names most likely refer to the same company, but the contract never says so and the ToS was not reissued after the June 2026 rename.",
+      "quote": "NOVASCENT PRIVATE LIMITED operates Kimi’s services offered through our website (kimi.ai), applications, and browser extensions",
+      "contractSource": "https://platform.kimi.ai/docs/agreement/modeluse",
+      "docSource": "https://platform.kimi.ai/docs/agreement/userprivacy"
+    },
+    {
+      "topic": "ZDR carve-outs exclude Batch, Hosted Agents, uploads, and third-party tooling",
+      "severity": "carve-out",
+      "summary": "Even for approved ZDR accounts, batch jobs, directly uploaded images and videos, Kimi Hosted Agents, security logs and billing records, and anything processed by third-party models, connectors, or plugins fall outside the zero-retention commitment. The ToS itself contains no retention commitment at all, so these carve-outs define the whole default.",
+      "quote": "The Batch API does not support ZDR for batch jobs.",
+      "contractSource": "https://platform.kimi.ai/docs/agreement/modeluse",
+      "docSource": "https://platform.kimi.ai/docs/guide/zero-data-retention"
+    },
+    {
+      "topic": "No DPA, no subprocessor list, and certification claims without names",
+      "severity": "gap",
+      "summary": "Neither the ToS, the privacy policy, nor the docs publish a data processing agreement, a subprocessor list, or a subprocessor notice and objection mechanism. The help centre asserts that the platform has obtained security certifications without naming any certificate, auditor, or scope.",
+      "quote": "Platform has obtained relevant security certifications",
+      "docSource": "https://www.kimi.ai/help/kimi-api/api-data-security"
+    },
+    {
+      "topic": "PRC platform contract contradicts itself on use of customer data",
+      "severity": "conflict",
+      "summary": "The PRC platform ToS §5 describes Moonshot as a neutral technical service provider that processes customer data only on the customer's instructions and makes no unauthorised use of it. §六.3 then grants Moonshot a free licence to use the customer's input, output, and feedback for model-service optimisation, which is a use for Moonshot's own benefit.",
+      "quote": "为了提升您使用本服务的体验，您授予我们一项免费的使用权，以在法律允许的范围内将您输入输出之内容及反馈用于模型服务优化。",
+      "contractSource": "https://platform.moonshot.cn/docs/agreement/modeluse",
+      "docSource": "https://platform.moonshot.cn/docs/agreement/userprivacy"
+    }
+  ],
+  "subprocessors": {
+    "listType": "silent",
+    "summary": "No subprocessor list is published for the API. The international privacy policy names categories only (hosting and cloud infrastructure, support and moderation tools, payment processors, analytics, security and anti-fraud partners) and prohibits them from using data for their own purposes, without naming vendors, countries, or offering notice and objection. The PRC platform documents are equally silent. Stripe, Apple Pay, Google Pay, Google Analytics, and Google sign-in are the only vendors named anywhere in the policy.",
+    "namedVendors": [
+      "Stripe",
+      "Apple Pay",
+      "Google Pay",
+      "Google Analytics"
+    ]
+  },
+  "changelog": [
+    {
+      "date": "2026-11-25",
+      "title": "Platform privacy policy replaced by Novascent's international policy; storage and retention statements dropped",
+      "summary": "The policy published at the Open Platform privacy URL is now dated 25 November 2026 and issued by NOVASCENT PRIVATE LIMITED (formerly MOONSHOT AI, Singapore). It applies only outside mainland China, expressly excludes Open Platform enterprise processing, and replaces the earlier Singapore-server and account-lifetime retention statements with a generic 'as long as necessary' period. The ToS still names Moonshot AI PTE. LTD. and was not reissued.",
+      "sourceUrl": "https://platform.kimi.ai/docs/agreement/userprivacy",
+      "comparedTo": "2026-09-30",
+      "quotes": [
+        {
+          "label": "Live (Dec 2026)",
+          "text": "Your information may be transferred to and stored on servers located outside of your country of residence."
+        },
+        {
+          "label": "Live (Dec 2026)",
+          "text": "We retain your personal information only for as long as necessary to fulfill the purposes outlined in this Privacy Policy"
+        }
+      ]
+    }
+  ]
+}

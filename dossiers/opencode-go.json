@@ -1,0 +1,386 @@
+{
+  "providerId": "opencode-go",
+  "lastUpdated": "2026-12-10",
+  "summary": "OpenCode Go is Anomaly Innovations' paid model relay: it forwards coding-agent traffic to third-party model labs under a per-model retention table and an API catalog that exposes training and ZDR flags. The December 2026 docs block training-capable paid endpoints and non-US regions by default, yet retention still ranges from 0 days to 30 and 55 days, and DeepSeek's ZDR agreement is renewed monthly through December 31, 2026. Those commitments live in product documentation and an NDA-gated DPA, while the Terms only say Anomaly does not control third-party model retention; the existing Guarded rating remains appropriate.",
+  "corporate": {
+    "entity": "Anomaly Innovations, Inc. (OpenCode)",
+    "jurisdiction": "United States; Delaware governing law, San Francisco contact address",
+    "address": "2443 Fillmore St #380-6343, San Francisco, CA 94115, United States",
+    "governingLaw": "Federal Arbitration Act, applicable federal law, and Delaware law",
+    "disputeResolution": "Binding individual JAMS Streamlined Arbitration in New Castle County, Delaware; 30-day written opt-out; small-claims and injunctive-relief exceptions",
+    "privacyContact": "help@anoma.ly; +1 415 794-0209"
+  },
+  "sources": [
+    {
+      "title": "OpenCode Terms of Use",
+      "url": "https://opencode.ai/legal/terms-of-service",
+      "role": "terms",
+      "fetchMethod": "native-md",
+      "effectiveDate": "2026-11-25",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Fetched via /legal/terms-of-service.md. Governs the hosted inference product; defines Third Party Models and the unpaid-account Content clause; Delaware JAMS arbitration."
+    },
+    {
+      "title": "OpenCode Privacy Policy",
+      "url": "https://opencode.ai/legal/privacy-policy",
+      "role": "privacy",
+      "fetchMethod": "native-md",
+      "effectiveDate": "2026-12-01",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Text last changed Nov 30, 2026. Prompt pass-through, hosted-agent retention, analytics retention, service-provider categories, and contact details."
+    },
+    {
+      "title": "OpenCode Go documentation",
+      "url": "https://opencode.ai/docs/console/go",
+      "role": "catalog",
+      "fetchMethod": "native-md",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Fetched via /docs/console/go.md. Default workspace privacy settings, per-model retention table, region gates, training carve-outs, and DeepSeek ZDR renewal."
+    },
+    {
+      "title": "OpenCode Go model catalog API",
+      "url": "https://opencode.ai/inference/go/v1/models",
+      "role": "catalog",
+      "fetchMethod": "html",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Public JSON catalog. Each Go model carries canonical_id plus go.training, go.zdr, and go.limited_regions flags; Jev 1.14 is zdr true but absent from the markdown privacy table."
+    },
+    {
+      "title": "Batch API documentation",
+      "url": "https://opencode.ai/docs/console/api/batches",
+      "role": "retention",
+      "fetchMethod": "native-md",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Fetched via /docs/console/api/batches.md. Provider-side batch retention, 403 for compliance workspaces, and batch deletion behavior."
+    },
+    {
+      "title": "OpenCode enterprise and data-handling documentation",
+      "url": "https://opencode.ai/console/enterprise",
+      "role": "other",
+      "fetchMethod": "native-md",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Fetched via /console/enterprise.md. Points security review to the Trust Center and says workspace owners choose whether models may train on requests."
+    },
+    {
+      "title": "Anomaly Innovations Trust Center",
+      "url": "https://trust.opencode.ai/",
+      "role": "subprocessors",
+      "fetchMethod": "browser",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Rendered the Subprocessors tab in Chromium. Four vendors are public; SOC 2 Type 2, pentest summary, and DPA documents are NDA-gated."
+    },
+    {
+      "title": "OpenAI data controls and retention",
+      "url": "https://developers.openai.com/api/docs/guides/your-data",
+      "role": "retention",
+      "fetchMethod": "native-md",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Fetched via /api/docs/guides/your-data.md. Default 30-day abuse-monitoring logs; OpenAI ZDR requires approval and changes endpoint behavior."
+    },
+    {
+      "title": "Anthropic API and data retention",
+      "url": "https://platform.claude.com/docs/en/manage-claude/api-and-data-retention",
+      "role": "retention",
+      "fetchMethod": "native-md",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Fetched via .md endpoint. Legacy ZDR, HIPAA readiness, EFS ZDR beta, Covered Models, and 29-day batch retention."
+    },
+    {
+      "title": "Google Gemini API abuse monitoring",
+      "url": "https://aistudio.google.com/docs/usage-policies",
+      "role": "retention",
+      "fetchMethod": "native-md",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Fetched via /docs/usage-policies.md. Confirms 55-day retention of prompts, context, and output for abuse monitoring."
+    },
+    {
+      "title": "xAI security FAQ and ZDR",
+      "url": "https://docs.grok.com/developers/faq/security",
+      "role": "zdr",
+      "fetchMethod": "native-md",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Fetched via .md endpoint. Current xAI text calls the operator SpaceXSI; ZDR is team-wide, self-serve where available, and disables stored-data features."
+    },
+    {
+      "title": "Meta Model API pricing and Contributor mode",
+      "url": "https://dev.meta.ai/docs/pricing-rate-limits",
+      "role": "terms",
+      "fetchMethod": "native-md",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Fetched via .md endpoint. Contributor mode trades discounted pricing for permission to train future Meta models; Standard mode does not train."
+    },
+    {
+      "title": "Reflection commercial terms of service",
+      "url": "https://reflection.ai/legal/commercial-terms-of-service",
+      "role": "terms",
+      "fetchMethod": "html",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Standard Services do not train; Discounted or Contributor Services do. Content retained up to 30 days and flagged content up to two years."
+    },
+    {
+      "title": "NVIDIA API Trial Terms of Service",
+      "url": "https://assets.ngc.nvidia.com/products/api-catalog/legal/NVIDIA%20API%20Trial%20Terms%20of%20Service.pdf",
+      "role": "terms",
+      "fetchMethod": "keenable",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "PDF fetched through Executor Keenable. Section 3.3 collects session metrics, logs, and User Content to improve NVIDIA products and models."
+    }
+  ],
+  "matrix": [
+    {
+      "label": "Go default workspace privacy settings",
+      "processor": "Anomaly Innovations with the selected upstream model lab",
+      "training": "Paid endpoints that train on request data are blocked until an owner or admin opts in",
+      "retention": "Per model: 0 days for most open-weight models, 30 days for Grok, GPT Luna, Claude, Beam, and Muse Ember, 55 days for Gemini 4 Argon, and no stated period for several free or Contributor endpoints",
+      "zdr": "Partial and model-specific; the Go API publishes a go.zdr boolean, not a workspace-wide ZDR agreement",
+      "hipaa": "No Go BAA documented; batch requests from compliance workspaces return 403",
+      "notes": "Default allowed regions are Europe and United States. Global is required to enable DeepSeek and LongCat, which OpenCode says is hosted in China.",
+      "sourceUrl": "https://opencode.ai/docs/console/go"
+    },
+    {
+      "label": "Go ZDR-flagged open-weight models",
+      "processor": "Z.ai, Moonshot AI, Xiaomi, MiniMax, Alibaba, Tencent, Meituan, and other model labs named by canonical IDs",
+      "training": "No training flag in the public Go catalog; training-capable endpoints are blocked by default",
+      "retention": "0 days in the Go privacy table for GLM, Kimi, MiMo, MiniMax, Qwen, Hy4, Step 5, and Jev decision models",
+      "zdr": "go.zdr is true in the catalog API; DeepSeek's agreement is separately renewed monthly",
+      "hipaa": "Not documented",
+      "notes": "The catalog's per-model flag and the markdown retention table disagree for Jev 1.14, which carries go.zdr true but is not in the table.",
+      "sourceUrl": "https://opencode.ai/inference/go/v1/models"
+    },
+    {
+      "label": "DeepSeek V4.1 Flash and V4 Pro",
+      "processor": "DeepSeek",
+      "training": "No training flag in the Go catalog",
+      "retention": "Listed as 0 days with an asterisk tied to the ZDR agreement",
+      "zdr": "go.zdr true; agreement expires December 31, 2026 unless renewed",
+      "hipaa": "Not documented",
+      "notes": "Requires the Global region setting in Settings › Privacy, outside Go's Europe and United States default.",
+      "sourceUrl": "https://opencode.ai/docs/console/go"
+    },
+    {
+      "label": "Grok 4.7, GPT Luna, Claude Haiku 5.5, and Gemini 4 Argon",
+      "processor": "xAI, OpenAI, Anthropic, and Google",
+      "training": "Not marked as training-enabled by Go; OpenAI and Anthropic separately state API content is not used for training",
+      "retention": "30 days for Grok, GPT Luna, Claude, and xAI; 55 days for Gemini abuse monitoring",
+      "zdr": "Not ZDR through Go's standard configuration; upstream ZDR is a separate account control",
+      "hipaa": "Upstream programs exist but are not offered as a Go-wide BAA",
+      "notes": "OpenAI ZDR needs approval and disables some stateful features; xAI ZDR is team-wide; Google retains prompt, context, and output for 55 days.",
+      "sourceUrl": "https://opencode.ai/docs/console/go"
+    },
+    {
+      "label": "Muse Spark Contributor models",
+      "processor": "Meta",
+      "training": "Yes; discounted Contributor pricing is exchanged for permission to train future Meta models",
+      "retention": "Not ZDR; no duration stated in Go's table",
+      "zdr": "go.training true and go.zdr false; explicit workspace opt-in required",
+      "hipaa": "Not documented",
+      "notes": "Availability follows Meta's geographic use policy; Meta's own pricing page confirms Contributor-mode training.",
+      "sourceUrl": "https://dev.meta.ai/docs/pricing-rate-limits"
+    },
+    {
+      "label": "Beam Contributor, Iceman Contributor Free, SubQ Savant 1.4 Free, and Muse Ember 1.1 Free",
+      "processor": "Reflection, an unnamed provider, SubQuadratic, and Meta",
+      "training": "Beam and Iceman permit training or improvement; SubQ and Muse Ember are not used for training",
+      "retention": "Beam and Muse Ember 30 days; Iceman and SubQ marked Not ZDR, with SubQ requests reviewable for misuse",
+      "zdr": "No ZDR flag for these models in the Go catalog",
+      "hipaa": "Not documented",
+      "notes": "Reflection's terms allow two-year retention for flagged content; OpenCode keeps these free and Contributor endpoints available to workspaces that opt in.",
+      "sourceUrl": "https://opencode.ai/docs/console/go"
+    },
+    {
+      "label": "Batch API on OpenCode models",
+      "processor": "Anthropic, OpenAI, xAI, or Google depending on the batch model",
+      "training": "No training stated for the batch path",
+      "retention": "Anthropic 29 days; OpenAI, xAI, and Gemini about 30 days",
+      "zdr": "Never ZDR at the provider, even for models whose ordinary requests are ZDR",
+      "hipaa": "Requests from workspaces with compliance obligations return 403",
+      "notes": "OpenCode does not store batch inputs or results; the provider does, and xAI keeps its copy until expiry even after deletion is requested.",
+      "sourceUrl": "https://opencode.ai/docs/console/api/batches"
+    }
+  ],
+  "contractGaps": [
+    {
+      "topic": "Retention and ZDR live in docs and a gated DPA, not the public Terms",
+      "severity": "gap",
+      "summary": "The Terms promise only that Anomaly itself will not retain Third Party Model Content and disclaim control over provider retention. The model table, catalog flags, and batch rules carry the actual retention commitments; the Trust Center's DPA and SOC 2 documents require NDA access.",
+      "quote": "If you use OpenCode with Third Party Models, then your Content will be subject to the data retention policies of the providers of such Third Party Models. Although we will not retain your Content, we cannot and do not control the retention practices of Third Party Model providers.",
+      "contractSource": "https://opencode.ai/legal/terms-of-service",
+      "docSource": "https://trust.opencode.ai/"
+    },
+    {
+      "topic": "Workspace-level privacy settings are documentation, not a contractual ZDR control",
+      "severity": "gap",
+      "summary": "Go's default region and training restrictions are product settings described in docs. The Terms incorporate the Privacy Policy but do not define ZDR, promise a 0-day window, or commit to the Europe and United States default.",
+      "quote": "allowed regions are **Europe & United States**.",
+      "contractSource": "https://opencode.ai/legal/terms-of-service",
+      "docSource": "https://opencode.ai/docs/console/go"
+    },
+    {
+      "topic": "DeepSeek ZDR has a fixed December 2026 expiry",
+      "severity": "carve-out",
+      "summary": "Go's 0-day asterisk for DeepSeek is backed by an agreement that OpenCode says is renewed monthly and currently ends December 31, 2026. The Terms contain no corresponding long-term commitment.",
+      "quote": "ZDR agreement is renewed monthly. The current agreement is valid through December 31, 2026.",
+      "contractSource": "https://opencode.ai/legal/terms-of-service",
+      "docSource": "https://opencode.ai/docs/console/go"
+    },
+    {
+      "topic": "Global access wording coexists with narrower default model regions",
+      "severity": "undefined-term",
+      "summary": "Go still markets stable global access while its privacy settings default to Europe and United States and require an explicit Global setting for DeepSeek and the China-hosted LongCat 2.5. The docs do not define which data a Global request exposes or where it is processed.",
+      "quote": "The service is designed primarily for international users and provides stable global access.",
+      "contractSource": "https://opencode.ai/legal/terms-of-service",
+      "docSource": "https://opencode.ai/docs/console/go"
+    },
+    {
+      "topic": "Batch processing sits outside ZDR and compliance workflows",
+      "severity": "carve-out",
+      "summary": "OpenCode does not store batches, but the selected provider keeps them for about a month. Compliance-tagged workspaces are refused with 403, and the public Terms do not set out either restriction.",
+      "quote": "Batches are never zero data retention at the provider, even for models whose regular requests are.",
+      "contractSource": "https://opencode.ai/legal/terms-of-service",
+      "docSource": "https://opencode.ai/docs/console/api/batches"
+    },
+    {
+      "topic": "Public subprocessor list omits the model labs receiving prompts",
+      "severity": "gap",
+      "summary": "The Trust Center names four vendors and gates the DPA behind NDA. OpenAI, Anthropic, Google, xAI, Meta, DeepSeek, and the other upstream labs are named in the Go catalog but are not on that public subprocessor page.",
+      "quote": "Third-party services that process data on our behalf.",
+      "contractSource": "https://opencode.ai/legal/terms-of-service",
+      "docSource": "https://trust.opencode.ai/"
+    }
+  ],
+  "subprocessors": {
+    "listType": "public",
+    "url": "https://trust.opencode.ai/",
+    "count": 4,
+    "summary": "The rendered Subprocessors tab lists Amazon Web Services, GitHub, Google Workspace, and Slack. The DPA, SOC 2 Type 2 report, and pentest summary are marked NDA. Model laboratories that receive Go prompts are not listed as subprocessors there; they are contractual counterparties under their own terms.",
+    "namedVendors": [
+      "Amazon Web Services",
+      "GitHub",
+      "Google Workspace",
+      "Slack"
+    ]
+  },
+  "relays": [
+    {
+      "model": "Grok 4.7",
+      "mode": "Paid Go model",
+      "operator": "xAI; current xAI docs name the operator SpaceXSI",
+      "jurisdiction": "Default API endpoint does not guarantee a processing region; a US-only endpoint serves grok-4.7",
+      "notes": "Go reports 30 days. xAI ZDR is team-wide, self-serve where available, and disables stored-data features.",
+      "sourceUrl": "https://docs.grok.com/developers/faq/security"
+    },
+    {
+      "model": "GPT 6 Luna and GPT 5.6 Luna",
+      "mode": "Paid Go model",
+      "operator": "OpenAI",
+      "jurisdiction": "OpenAI-configured regions; not specified by OpenCode",
+      "notes": "Go reports 30 days. OpenAI's default abuse-monitoring logs last up to 30 days; OpenAI ZDR requires approval.",
+      "sourceUrl": "https://developers.openai.com/api/docs/guides/your-data"
+    },
+    {
+      "model": "Claude Haiku 5.5",
+      "mode": "Paid Go model",
+      "operator": "Anthropic",
+      "jurisdiction": "Anthropic API regions; not specified by OpenCode",
+      "notes": "Go reports 30 days. Anthropic documents Legacy ZDR, HIPAA readiness, and EFS ZDR as separate arrangements.",
+      "sourceUrl": "https://platform.claude.com/docs/en/manage-claude/api-and-data-retention"
+    },
+    {
+      "model": "Gemini 4 Argon",
+      "mode": "Paid Go model",
+      "operator": "Google",
+      "jurisdiction": "Global; Google states abuse logs may be stored in any country where Google or its agents maintain facilities",
+      "notes": "Go reports up to 55 days; Google's abuse-monitoring documentation confirms the 55-day period.",
+      "sourceUrl": "https://aistudio.google.com/docs/usage-policies"
+    },
+    {
+      "model": "Muse Spark 1.3 and 1.2 Contributor",
+      "mode": "Paid Go model, opt-in required",
+      "operator": "Meta",
+      "jurisdiction": "Regions permitted by Meta's Model API geographic use policy",
+      "notes": "Go flags training true and ZDR false; Meta standard mode does not train, while Contributor mode explicitly licenses training.",
+      "sourceUrl": "https://dev.meta.ai/docs/pricing-rate-limits"
+    },
+    {
+      "model": "DeepSeek V4.1 Flash and V4 Pro",
+      "mode": "Paid Go model, Global region required",
+      "operator": "DeepSeek",
+      "jurisdiction": "Not disclosed by OpenCode beyond the Global region requirement",
+      "notes": "Catalog go.zdr is true; the docs tie the 0-day claim to a monthly agreement ending December 31, 2026.",
+      "sourceUrl": "https://opencode.ai/docs/console/go"
+    },
+    {
+      "model": "Beam Contributor",
+      "mode": "Paid Go model, opt-in required",
+      "operator": "Reflection",
+      "jurisdiction": "Not disclosed by OpenCode",
+      "notes": "Go reports training and 30-day retention; Reflection's terms permit training on discounted services and two-year retention for flagged content.",
+      "sourceUrl": "https://reflection.ai/legal/commercial-terms-of-service"
+    },
+    {
+      "model": "Muse Ember 1.1 Free, Iceman Contributor Free, and SubQ Savant 1.4 Free",
+      "mode": "Free endpoints available through Go workspaces",
+      "operator": "Meta, an unnamed provider, and SubQuadratic",
+      "jurisdiction": "Not disclosed by OpenCode",
+      "notes": "Muse Ember and Iceman allow improvement or training; SubQ is not trained but requests may be reviewed for misuse.",
+      "sourceUrl": "https://opencode.ai/docs/console/go"
+    },
+    {
+      "model": "GLM, Kimi, MiMo, MiniMax, Qwen, Hy4, and LongCat 2.5",
+      "mode": "Paid Go open-weight models",
+      "operator": "Z.ai, Moonshot AI, Xiaomi, MiniMax, Alibaba, Tencent, and Meituan per catalog canonical IDs",
+      "jurisdiction": "Default Europe and United States settings; LongCat 2.5 is hosted in China and requires Global",
+      "notes": "Go's table lists 0 days, and the catalog sets go.zdr true for these models.",
+      "sourceUrl": "https://opencode.ai/inference/go/v1/models"
+    },
+    {
+      "model": "Jev 1.14 decision model",
+      "mode": "Paid Go decision endpoint",
+      "operator": "Typesafe per catalog canonical ID",
+      "jurisdiction": "Not disclosed by OpenCode",
+      "notes": "Catalog reports go.zdr true, but the markdown privacy table does not list Jev 1.14.",
+      "sourceUrl": "https://opencode.ai/inference/go/v1/models"
+    }
+  ],
+  "changelog": [
+    {
+      "date": "2026-12-10",
+      "title": "Go adds default privacy settings, per-model flags, and longer exception list since September 2026",
+      "summary": "Against the 2026-09-30 provider row, the live Go documentation now describes owner-controlled region and training defaults, a longer retention table that includes Gemini 4 Argon at 55 days and several Contributor endpoints, a machine-readable training and ZDR flag set, explicit DeepSeek ZDR expiry, and batch-specific non-ZDR retention. The documented changes make the Guarded rating more defensible, not less.",
+      "sourceUrl": "https://opencode.ai/docs/console/go",
+      "comparedTo": "2026-09-30",
+      "quotes": [
+        {
+          "label": "Go defaults",
+          "text": "paid endpoints that train on request data are blocked"
+        },
+        {
+          "label": "DeepSeek ZDR",
+          "text": "ZDR agreement is renewed monthly. The current agreement is valid through December 31, 2026."
+        },
+        {
+          "label": "Meta Contributor",
+          "text": "Heavily discounted token pricing in exchange for permission to use your prompts and completions to train future Meta models."
+        },
+        {
+          "label": "Batches",
+          "text": "Batches are never zero data retention at the provider, even for models whose regular requests are."
+        }
+      ]
+    }
+  ]
+}
