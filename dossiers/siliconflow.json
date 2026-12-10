@@ -1,0 +1,222 @@
+{
+  "providerId": "siliconflow",
+  "lastUpdated": "2026-12-10",
+  "summary": "SiliconFlow's international API is contracted with SILICONFLOW LABS PTE. LTD. in Singapore under Singapore law, and the 9 September 2026 Terms close the loop the Privacy Policy leaves open: Interaction Data is used 'solely for the purpose of providing Services to you', is not accessed, and is not stored as a matter of obligation. Training is never named, so the row reads off-by-implication rather than by promise. Retention has no day count in either document, there is no DPA, no subprocessor list, no zero-retention option and no named processing region; the Privacy Policy allows transfer 'whether within or outside Singapore'. The mainland service is a separate contract and entity: the siliconflow.cn Privacy Policy updated 30 July 2026 states outright that API inputs and outputs are processed only for the duration of the inference, are never stored long-term, are never used for pre-training or fine-tuning, and are destroyed on the compute node when the call completes, with personal information stored only in the PRC. That contrast is the strongest statement either SiliconFlow surface publishes, and it does not transfer to the .com API.",
+  "corporate": {
+    "entity": "SILICONFLOW LABS PTE. LTD.",
+    "jurisdiction": "Singapore",
+    "address": "Not printed in the reviewed legal pages. The entity is named as SILICONFLOW LABS PTE. LTD., a Singapore private company, in the Terms of Use preamble and the Privacy Policy, and no registered office or postal address is given. The mainland operator, 北京硅基流动科技股份有限公司, is named in the .cn policy.",
+    "parentEntity": "None named. The mainland platform is operated by a separate company, 北京硅基流动科技股份有限公司, under a different agreement and a different privacy policy.",
+    "governingLaw": "Laws of the Republic of Singapore (Terms of Use §14.1)",
+    "disputeResolution": "Arbitration in Singapore administered by the Singapore International Arbitration Centre, one arbitrator, English, seat Singapore (§14.2); no third-party beneficiaries (§15.1)",
+    "privacyContact": "contact@siliconflow.com; the same address handles access, correction and consent-withdrawal requests, with a 30-day response target (Privacy Policy §8)"
+  },
+  "sources": [
+    {
+      "title": "Terms of Use (.com)",
+      "url": "https://docs.siliconflow.com/en/legals/terms-of-service",
+      "role": "terms",
+      "fetchMethod": "native-md",
+      "effectiveDate": "2026-09-09",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Update Date Sep. 09th, 2026. Fetched as Mintlify markdown from the .md path advertised in llms.txt with curl. §7.4 is the operative Interaction Data clause; §14 sets Singapore law and SIAC arbitration; the preamble excludes mainland China users and points them to siliconflow.cn."
+    },
+    {
+      "title": "Privacy Policy (.com)",
+      "url": "https://docs.siliconflow.com/en/legals/privacy-policy",
+      "role": "privacy",
+      "fetchMethod": "native-md",
+      "effectiveDate": "2026-09-09",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Update Date Sep. 09th, 2026. Written to the Singapore PDPA. §3 repeats the no-obligation-to-store sentence, §5.1 permits transfer within or outside Singapore, §7 sets retention at 'as long as it is necessary' and §8 sets the contact and withdrawal route. Model training is not mentioned anywhere in the policy."
+    },
+    {
+      "title": "平台使用协议 (.cn User Agreement)",
+      "url": "https://docs.siliconflow.cn/docs/legals/terms-of-service",
+      "role": "terms",
+      "fetchMethod": "html",
+      "effectiveDate": "2026-05-22",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "更新日期：2026 年 5 月 22 日. Mainland contract with 北京硅基流动科技股份有限公司, Beijing Arbitration Commission seated in Beijing, Chinese-language arbitration. The docs site is a Next.js app that returns 404 on the .md path, so the page was fetched with curl and converted from HTML."
+    },
+    {
+      "title": "隐私政策 (.cn Privacy Policy)",
+      "url": "https://docs.siliconflow.cn/docs/legals/privacy-policy",
+      "role": "privacy",
+      "fetchMethod": "html",
+      "effectiveDate": "2026-07-30",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "更新日期：2026 年 7 月 30 日. §1(四) contains the only explicit API data promise on either surface: per-call processing, no long-term storage, no pre-training or fine-tuning, destruction on the compute node. §1(五) covers mandatory content-safety review and says the reviewed prompts and outputs are not used for training. §7 limits personal information storage to the PRC."
+    },
+    {
+      "title": "Create image (API reference)",
+      "url": "https://docs.siliconflow.com/en/api-reference/images/images-generations.md",
+      "role": "other",
+      "fetchMethod": "native-md",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Native markdown. The generated image URL is valid for one hour. A product-level artefact lifetime, not a contractual retention term."
+    },
+    {
+      "title": "Create video (API reference)",
+      "url": "https://docs.siliconflow.com/en/api-reference/videos/videos_submit.md",
+      "role": "other",
+      "fetchMethod": "native-md",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Native markdown. The generated result is valid for 10 minutes and the returned video URL for one hour."
+    },
+    {
+      "title": "Documentation index (llms.txt)",
+      "url": "https://docs.siliconflow.com/llms.txt",
+      "role": "catalog",
+      "fetchMethod": "native-md",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Lists both update dates (Terms and Privacy Policy, 2026-09-09) and confirms there is no security, trust, DPA or subprocessor page in the documentation set. /dpa, /trust, /security, /compliance and /subprocessors on siliconflow.com all return 404."
+    }
+  ],
+  "matrix": [
+    {
+      "label": "Chat Completions, embeddings, rerank and completion APIs (.com)",
+      "processor": "SILICONFLOW LABS PTE. LTD. (Singapore)",
+      "training": "Not granted and not named. Terms §7.4 says SiliconFlow will not access Interaction Data, is under no obligation to store it, will not use or disclose it without authorisation, and 'will only use your Interaction Data ... solely for the purpose of providing Services to you'. No sentence in the Terms or the Privacy Policy mentions model training, so the row records training as off by implication rather than by promise.",
+      "retention": "No day count. The Terms disclaim any storage obligation; the Privacy Policy keeps personal data 'for as long as it is necessary to fulfil the purpose for which it was collected'. Neither document says what is retained from a completed inference call.",
+      "zdr": "Not offered. No zero-retention tier, parameter or contract is documented, and the Privacy Policy disclaims a storage obligation rather than committing to immediate deletion.",
+      "hipaa": "No BAA or health-data addendum. The Privacy Policy names no sector and the Terms require users to warrant that their Interaction Data is lawful and authorised.",
+      "notes": "The clause limits use to service provision; it is a use restriction, not the word-for-word no-training commitment that Guarded rows carry. Terms §7.4 also carves out troubleshooting at your request and specific product rules.",
+      "sourceUrl": "https://docs.siliconflow.com/en/legals/terms-of-service"
+    },
+    {
+      "label": "Image and video generation",
+      "processor": "SILICONFLOW LABS PTE. LTD. (Singapore)",
+      "training": "Same Terms §7.4 rule as the text APIs; training is not named.",
+      "retention": "Generated artefacts are short-lived by design: an image URL is valid for one hour, and a generated video is valid for 10 minutes with a one-hour download link. The pages state lifetimes for the URL, not for the underlying record.",
+      "zdr": "None documented. The short URL lifetime is a delivery detail and does not cover the request payload.",
+      "hipaa": "No BAA.",
+      "notes": "These are the only published day or hour counts on the .com surface, and they are product behaviour rather than contractual retention.",
+      "sourceUrl": "https://docs.siliconflow.com/en/api-reference/images/images-generations.md"
+    },
+    {
+      "label": "Custom voice upload (text-to-speech)",
+      "processor": "SILICONFLOW LABS PTE. LTD. (Singapore)",
+      "training": "Not addressed separately; falls under the Terms §7.4 service-provision rule.",
+      "retention": "Stored until deleted: the API exposes a voice list and a delete-voice call, so an uploaded reference voice persists beyond the request that created it. No expiry is published.",
+      "zdr": "None.",
+      "hipaa": "No BAA.",
+      "notes": "Uploaded voices are the clearest case on this surface where user content outlives the inference call, and the retention text in the Privacy Policy does not mention them.",
+      "sourceUrl": "https://docs.siliconflow.com/en/api-reference/audio/upload-voice"
+    },
+    {
+      "label": "Account, billing, security and analytics data",
+      "processor": "SILICONFLOW LABS PTE. LTD. (Singapore), with Stripe for payments and unnamed analytics and support providers",
+      "training": "Not addressed. The Privacy Policy's 'Service Improvement' purpose covers network logs, usage frequency, crash data and performance data, and says this information is used 'to optimize the service experience and improve product quality'. It does not mention Interaction Data or training.",
+      "retention": "No fixed period. Personal data is kept while necessary for the purpose, for legal or business reasons, and for as long as an account exists; withdrawal of consent is possible by email.",
+      "zdr": "Not applicable to account records; no deletion-on-request guarantee beyond the statutory route.",
+      "hipaa": "No BAA.",
+      "notes": "The improvement wording sits in the policy and applies to automatically collected service data. Interaction Data is governed by the Terms instead, and neither document cross-references the other.",
+      "sourceUrl": "https://docs.siliconflow.com/en/legals/privacy-policy"
+    },
+    {
+      "label": "Mainland service siliconflow.cn (contrast: separate contract and entity)",
+      "processor": "北京硅基流动科技股份有限公司 (PRC)",
+      "training": "Off, explicitly, for API inference: 「不会将您的业务数据用于任何大模型的预训练、微调或其他商业用途」, and the mandatory content-safety review of prompts and outputs 「仅用于履行法定合规义务，我们不会将其用于模型训练或其他商业目的」.",
+      "retention": "Per call only: 「我们仅在提供当次推理计算的必要且短暂的时间内进行处理。我们不会长期存储您的任何业务输入与输出数据」, and 「推理计算完成后，相关业务数据将立即从我们的计算节点中销毁或不可恢复」. Personal information is stored in the PRC under the shortest-necessary rule.",
+      "zdr": "Closest to zero retention of any SiliconFlow surface, but stated as processing behaviour for the inference service, not as a contractual ZDR product, and it does not cover the mandatory safety-review records.",
+      "hipaa": "No BAA.",
+      "notes": "The .com Terms say the Services are not available to users in mainland China and point them to siliconflow.cn, so the two are separate contracts. China-only storage is why this surface would not be Clean even with an explicit no-training promise.",
+      "sourceUrl": "https://docs.siliconflow.cn/docs/legals/privacy-policy"
+    }
+  ],
+  "contractGaps": [
+    {
+      "topic": "No DPA, subprocessor list or zero-retention option on the international surface",
+      "severity": "gap",
+      "summary": "The published set is a Terms of Use, a Privacy Policy and product documentation. Nothing functions as a data-processing agreement, there is no subprocessor list with notice or objection rights, and no zero-retention tier or parameter is documented. /dpa, /trust, /security, /compliance and /subprocessors on siliconflow.com all return 404. An enterprise that needs any of these has to negotiate a bespoke contract, and no document says that such a contract exists or prevails.",
+      "quote": "We engage third-party service providers to operate and maintain our Services, store data, and offer related services.",
+      "contractSource": "https://docs.siliconflow.com/en/legals/privacy-policy"
+    },
+    {
+      "topic": "'Under no obligation to store' is a disclaimer, not a retention commitment",
+      "severity": "gap",
+      "summary": "The sentence that reads like a retention promise is framed as a liability shield: SiliconFlow says it has no obligation to store Interaction Data and accepts no responsibility for the user's storage outcomes. The Privacy Policy then sets retention by purpose with no day count. Together they leave open whether a completed request is kept, for how long, and on what basis, which is the Caution condition for vague retention.",
+      "quote": "we have no obligation to store your Interaction Data, and we will not assume any responsibility for your data storage efforts or outcomes.",
+      "contractSource": "https://docs.siliconflow.com/en/legals/privacy-policy",
+      "docSource": "https://docs.siliconflow.com/en/legals/terms-of-service"
+    },
+    {
+      "topic": "Training is addressed by implication only, and the strongest sentence lives in a different document",
+      "severity": "undefined-term",
+      "summary": "The Terms limit use of Interaction Data to providing the Services, which is narrower than 'improve the Services' wording, but no sentence says the models are not trained on API data. The Privacy Policy's improvement language applies to automatically collected service data, not to prompts. A reader who wants a training statement has to infer it from a use limitation that also carries troubleshooting and product-rule carve-outs.",
+      "quote": "Additionally, we will only use your Interaction Data in compliance with applicable laws and solely for the purpose of providing Services to you.",
+      "contractSource": "https://docs.siliconflow.com/en/legals/terms-of-service"
+    },
+    {
+      "topic": "Two entities, two contracts, and no bridge between them",
+      "severity": "carve-out",
+      "summary": "The .com Terms exclude mainland China users and route them to siliconflow.cn, which is contracted with a different company under PRC law. Neither document says what happens to data a mainland user sends to the .com endpoint anyway, and the .com Privacy Policy's China-friendly statement is only that transfer may occur 'within or outside Singapore'. A team operating across both has to treat them as two vendors with two different evidence records.",
+      "quote": "The Services are not available for users located in the territory of mainland China",
+      "contractSource": "https://docs.siliconflow.com/en/legals/terms-of-service",
+      "docSource": "https://docs.siliconflow.cn/docs/legals/privacy-policy"
+    }
+  ],
+  "subprocessors": {
+    "listType": "silent",
+    "summary": "No subprocessor list is published on either the .com or the .cn surface. The international Privacy Policy names Stripe as the payment example and describes customer-service, analytics and hosting providers by category, with transfer permitted within or outside Singapore. The .cn policy names 支付宝, 易签宝, 网易易盾 and 微信支付 for identity, payments and risk control, and publishes a separate third-party sharing list for the mainland app. None of these is an API inference subprocessor list, and no notice period or objection right is offered.",
+    "namedVendors": [
+      "Stripe",
+      "支付宝（中国）网络技术有限公司",
+      "杭州天谷信息科技有限公司 (E签宝)",
+      "网易易盾"
+    ]
+  },
+  "changelog": [
+    {
+      "date": "2026-12-10",
+      "title": "Contracting entity changed to SILICONFLOW LABS PTE. LTD.",
+      "summary": "The Terms and Privacy Policy are both dated 9 September 2026. The archived 27 May 2026 Privacy Policy in policies/ names SILICONFLOW TECHNOLOGY PTE. LTD.; the live documents name SILICONFLOW LABS PTE. LTD. Nothing else in the two documents changes the data terms: the same no-storage disclaimer and the same purpose-based retention remain, and training is still unnamed.",
+      "sourceUrl": "https://docs.siliconflow.com/en/legals/terms-of-service",
+      "comparedTo": "2026-05-27",
+      "quotes": [
+        {
+          "label": "Entity in the live Terms",
+          "text": "These Terms of Use (this “Agreement”) form a binding agreement between SILICONFLOW LABS PTE. LTD."
+        }
+      ]
+    },
+    {
+      "date": "2026-12-10",
+      "title": "Mainland policy, updated 30 July 2026, carries the explicit API promise the .com policy lacks",
+      "summary": "The .cn Privacy Policy sets out, for API inference only, per-call processing, no long-term storage of inputs or outputs, no pre-training or fine-tuning use, and destruction on the compute node after the call. It also states that mandatory content-safety review is not used for training. Nothing equivalent appears on the .com surface, and the .cn terms do not apply to the .com API.",
+      "sourceUrl": "https://docs.siliconflow.cn/docs/legals/privacy-policy",
+      "comparedTo": "2026-09-30",
+      "quotes": [
+        {
+          "label": "API inference processing",
+          "text": "我们不会长期存储您的任何业务输入与输出数据；不会将您的业务数据用于任何大模型的预训练、微调或其他商业用途"
+        },
+        {
+          "label": "Storage location",
+          "text": "我们依照法律法规的规定，仅会将收集到的有关您的个人信息存储于中华人民共和国境内"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-10",
+      "title": "Generated media lifetimes are the only published counts on the .com surface",
+      "summary": "The image and video API references give URL lifetimes of one hour and a generated-video life of ten minutes. These are delivery details for artefacts, not retention terms for prompts, and they are the only time values published for the international API.",
+      "sourceUrl": "https://docs.siliconflow.com/en/api-reference/videos/videos_submit.md",
+      "comparedTo": "2026-09-30",
+      "quotes": [
+        {
+          "label": "Video result lifetime",
+          "text": "The generated result is valid for 10 minutes, so please retrieve the video link promptly."
+        }
+      ]
+    }
+  ]
+}

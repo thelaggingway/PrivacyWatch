@@ -1,0 +1,220 @@
+{
+  "providerId": "stepfun",
+  "lastUpdated": "2026-12-10",
+  "summary": "The international StepFun Open Platform is contracted with STEPFUN TECHNOLOGY (HK) LIMITED under Hong Kong law with HKIAC arbitration, but it serves the same 上海阶跃星辰智能科技股份有限公司 (Shanghai Jieyue Xingchen) models and its Privacy Policy says its servers are in the United States. The Terms of Service (effective 2026-08-07) grant StepFun a perpetual, irrevocable licence over Output, Prompts and API call logs \"for any purpose\", and name model training and fine-tuning explicitly for the Startup Program, Builder Program and other early-access programs, with the only choice being not to join. Section 8.1 then says the Services \"may be improved through the use of Usage Data for model training and fine-tuning\" without limiting that to programs. No document states a retention period for ordinary API content or offers zero data retention; the DPA covers only post-termination deletion within 30 days and names no subprocessors. The standard tier is therefore recorded as conflicting rather than silent: the documents address training but disagree on whether it applies. The mainland platform at platform.stepfun.com is a different contract with the Shanghai company, stores data in China with no outbound transfer, and never names training. The rating stays Caution: the training wording is now explicit, but the standard tier is not documented as training by default, so the High Risk criterion (training on with a weak opt-out) is not met on the documents alone.",
+  "corporate": {
+    "entity": "STEPFUN TECHNOLOGY (HK) LIMITED",
+    "jurisdiction": "Hong Kong (contracting entity for platform.stepfun.ai); the models and the China-mainland platform are operated by 上海阶跃星辰智能科技股份有限公司, registered at 上海市徐汇区云锦路701号30层",
+    "address": "Not published for the Hong Kong entity in the reviewed documents. The mainland operator's registered address is 上海市徐汇区云锦路701号30层, per the mainland Privacy Policy.",
+    "parentEntity": "None named. The Hong Kong entity and the Shanghai operator are presented as the same StepFun group; no shareholding or control statement appears in the reviewed documents.",
+    "governingLaw": "Hong Kong (Terms of Service §9.1: \"shall be governed by the laws of Hong Kong\"). The mainland platform uses mainland Chinese law.",
+    "disputeResolution": "Hong Kong International Arbitration Centre arbitration, individual basis only, with class and jury trial waivers (§9.1–9.2). The mainland platform uses the Shanghai company's local court.",
+    "euUkRep": "None published. The DPA relies on SCC Modules Two and Three, the UK Addendum and a Swiss Addendum but names no EU or UK representative.",
+    "privacyContact": "platform@stepfun.com (Privacy Team); feedback@api.stepfun.com for mainland complaints"
+  },
+  "sources": [
+    {
+      "title": "Terms of Service (StepFun Open Platform, international)",
+      "url": "https://platform.stepfun.ai/docs/en/agreement/userservice",
+      "role": "terms",
+      "fetchMethod": "native-md",
+      "effectiveDate": "2026-08-07",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Fetched as native Markdown via the .md suffix. §1.4 names training and fine-tuning for early-access programs; §4.1(ii) grants the perpetual \"any purpose\" licence and repeats training and fine-tuning for Startup/early-access; §4.4 addresses programs; §8.1 says the Services may be improved through Usage Data for training and fine-tuning without the program qualifier; §9.1 is Hong Kong law and HKIAC."
+    },
+    {
+      "title": "User Privacy (StepFun Open Platform privacy policy, international)",
+      "url": "https://platform.stepfun.ai/docs/en/agreement/userprivacy",
+      "role": "privacy",
+      "fetchMethod": "native-md",
+      "effectiveDate": "2026-08-07",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Fetched as native Markdown. §1.3 says Startup/early-access data may be used and retained \"including for issue analysis, training, and fine-tuning where permitted by applicable law and program terms\"; §2 lists \"To evaluate and improve our models, products, and services\" as a purpose; §5 places servers in the United States; §7 gives IP addresses 3 years and no period for API content."
+    },
+    {
+      "title": "Data Processing Agreement (StepFun Open Platform)",
+      "url": "https://platform.stepfun.ai/docs/en/agreement/dataprocess",
+      "role": "dpa",
+      "fetchMethod": "native-md",
+      "effectiveDate": "2025-11-28",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Fetched as native Markdown. Incorporated into the Terms; §2 limits processing to the Services and Schedule 1 Part B business purposes; §3 gives general subprocessor authorisation with no list or notice; §7 sets return and deletion within 30 days of termination; §8 incorporates SCC Module Two/Three with Irish law, the UK Addendum and a Swiss Addendum."
+    },
+    {
+      "title": "StepFun 开放平台用户协议 (mainland User Agreement)",
+      "url": "https://platform.stepfun.com/docs/zh/agreement/userservice",
+      "role": "terms",
+      "fetchMethod": "native-md",
+      "effectiveDate": "2026-09-28",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "最新版本生效日期 2026年9月28日. Contracting entity is 上海阶跃星辰智能科技股份有限公司; §5.3 grants a licence to use uploaded content to improve the model-service experience; §6.5 permits use of platform data to provide, diagnose, improve, optimise and upgrade the service; §9 picks mainland Chinese law and the Shanghai company's local court. Training is never named."
+    },
+    {
+      "title": "StepFun 开放平台隐私政策 (mainland Privacy Policy)",
+      "url": "https://platform.stepfun.com/docs/zh/agreement/userprivacy",
+      "role": "privacy",
+      "fetchMethod": "native-md",
+      "effectiveDate": "2026-09-28",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "最新版本生效日期 2026年9月28日. §四.1 stores data in mainland China with no outbound transfer for now; §四.2 keeps data only for the period necessary to provide the service; §一.11 allows anonymised commercial use; §三.2 delegates server deployment, database storage, SMS, content moderation and identity verification to unnamed partners."
+    },
+    {
+      "title": "Step Code: Data paths",
+      "url": "https://platform.stepfun.ai/docs/en/step-code/configuration/data-paths",
+      "role": "other",
+      "fetchMethod": "native-md",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "The Step Code CLI keeps configuration, credentials, sessions and logs locally under ~/.stepcode/ by default and includes a telemetry directory; the page does not describe what the telemetry sends. Recorded for context only; the row covers the API."
+    }
+  ],
+  "matrix": [
+    {
+      "label": "Open Platform API (standard, non-program use)",
+      "processor": "STEPFUN TECHNOLOGY (HK) LIMITED (Hong Kong), servers in the United States",
+      "training": "Not documented as on or off. §4.4 names training for \"certain programs\"; §8.1 says the Services \"may be improved through the use of Usage Data for model training and fine-tuning\" with no program qualifier; the Privacy Policy says evaluation and improvement are purposes and that early-access data may be used for \"training, and fine-tuning where permitted by applicable law and program terms\". No standard-tier opt-out exists.",
+      "retention": "No period for API content. Only IP addresses (3 years) and phone numbers have a stated life; account deletion deletes personal information, subject to legal and dispute exceptions. The DPA adds deletion of Customer Data within 30 days after termination or expiration.",
+      "zdr": "Not offered. No zero-retention tier, parameter or contract; the DPA's only deletion deadline follows termination.",
+      "hipaa": "No BAA. The Terms treat the provider as a neutral technology service and put compliance duties on the Customer.",
+      "notes": "The 2026-08-07 Terms replaced the earlier edition; the perpetual licence and \"for any purpose\" wording remain.",
+      "sourceUrl": "https://platform.stepfun.ai/docs/en/agreement/userservice"
+    },
+    {
+      "label": "Startup Program, Builder Program and other early-access programs",
+      "processor": "STEPFUN TECHNOLOGY (HK) LIMITED (Hong Kong)",
+      "training": "On. §1.4(b) and §4.1(ii) allow Usage Data to be used for model evaluation, issue analysis, product enhancement, and \"model training or fine-tuning\", and the Privacy Policy §1.3 says such data \"may use and retain\" it for training and fine-tuning. Declining means not joining the program (\"you should not participate in that program\").",
+      "retention": "No period stated for program data beyond the general retention rule.",
+      "zdr": "Not offered.",
+      "hipaa": "No BAA.",
+      "notes": "Program terms or notifications can extend the training scope, and StepFun says it may access and review Content at any time.",
+      "sourceUrl": "https://platform.stepfun.ai/docs/en/agreement/userservice"
+    },
+    {
+      "label": "StepFun 开放平台 (China mainland, platform.stepfun.com)",
+      "processor": "上海阶跃星辰智能科技股份有限公司 (PRC)",
+      "training": "Never named. §6.5 permits using platform data \"为提供、诊断、改善、优化、升级本服务之目的\" (to provide, diagnose, improve, optimise and upgrade the service), and §5.3 grants a licence to use uploaded content to improve the model-service experience. Both stop short of naming training, so the \"improve\" precedent applies.",
+      "retention": "No day limit: data kept \"为提供本平台相关服务之目的所必需的期间内\" (for the period necessary to provide the service). Non-payment lets StepFun delete all non-legally-required data without notice (§1.1.4).",
+      "zdr": "Not offered.",
+      "hipaa": "No BAA.",
+      "notes": "Different contract, entity, law and storage from the international platform. Real-name verification is required for some services and sends name and ID number to a partner for face verification.",
+      "sourceUrl": "https://platform.stepfun.com/docs/zh/agreement/userprivacy"
+    }
+  ],
+  "contractGaps": [
+    {
+      "topic": "Section 8.1 generalises training beyond the early-access programs",
+      "severity": "conflict",
+      "summary": "§4.4 confines training to \"certain programs\", but the warranty disclaimer in §8.1 tells every user that the Services \"may be improved through the use of Usage Data for model training and fine-tuning\" with no program qualifier. Read literally, the standard tier has no no-training promise at all; read narrowly, the sentence only explains why output changes. Either way the documents address training without stating a standard-tier default, so the row records a conflict, not silence. The Privacy Policy's evaluation-and-improvement purpose covers all users.",
+      "quote": "YOU FURTHER ACKNOWLEDGE AND AGREE THAT THE SERVICES, INCLUDING ANY OUTPUT GENERATED THEREBY, ARE CONTINUOUSLY EVOLVING AND MAY BE IMPROVED THROUGH THE USE OF USAGE DATA FOR MODEL TRAINING AND FINE-TUNING.",
+      "contractSource": "https://platform.stepfun.ai/docs/en/agreement/userservice"
+    },
+    {
+      "topic": "The only training choice is to leave the program",
+      "severity": "gap",
+      "summary": "For program participants the Terms offer no toggle or objection process: a user who does not consent is told not to take part or to ask about \"alternative arrangements\", which are not described. The perpetual licence in §4.1(ii) is not withdrawn on leaving a program.",
+      "quote": "If you do not consent to the use of your Usage Data for AI training purposes, you should not participate in that program or should contact us to discuss alternative arrangements.",
+      "contractSource": "https://platform.stepfun.ai/docs/en/agreement/userservice"
+    },
+    {
+      "topic": "No retention period for API content, and no zero-retention option",
+      "severity": "gap",
+      "summary": "Neither the Terms, the Privacy Policy nor the DPA states how long prompts and outputs are kept while the contract runs. The DPA sets only a 30-day post-termination deletion deadline, with exceptions for law, disputes and harmful use. Nothing offers zero data retention.",
+      "quote": "We adhere to retention policies for the personal information we collect to ensure that it is not retained longer than necessary for the intended purpose",
+      "contractSource": "https://platform.stepfun.ai/docs/en/agreement/userprivacy",
+      "docSource": "https://platform.stepfun.ai/docs/en/agreement/dataprocess"
+    },
+    {
+      "topic": "Subprocessors are authorised without a list, notice or objection right",
+      "severity": "gap",
+      "summary": "The DPA grants general written authorisation for subprocessors and requires protective contracts, but StepFun publishes no subprocessor list, no change notice and no objection process. The Privacy Policy says storage and databases are handled by \"third-party service providers\" without naming them.",
+      "quote": "Customer grants StepFun general authorization to engage subprocessors.",
+      "contractSource": "https://platform.stepfun.ai/docs/en/agreement/dataprocess"
+    },
+    {
+      "topic": "United States servers with unnamed affiliate and partner access",
+      "severity": "undefined-term",
+      "summary": "The Privacy Policy states the servers are in the United States and that affiliates and third-party service providers in other, unnamed jurisdictions may access personal information. The Hong Kong contracting entity, the US hosting and the Shanghai model developer are three jurisdictions in one flow, and no transfer impact assessment or region map is published.",
+      "quote": "Our servers are located in the United States. Meanwhile, due to the international nature of our business, your personal information may also be accessed by our affiliates or be transferred to third-party service providers and business partners",
+      "contractSource": "https://platform.stepfun.ai/docs/en/agreement/userprivacy"
+    },
+    {
+      "topic": "The mainland platform is a separate contract that never names training",
+      "severity": "undefined-term",
+      "summary": "The mainland User Agreement allows data use to improve, optimise and upgrade the service and grants a licence over uploaded content, but never says whether inputs train models. A reader cannot tell whether the mainland surface trains by default, and its privacy policy is Chinese-only.",
+      "quote": "您特此授权我们在为您提供服务期间或者为提供、诊断、改善、优化、升级本服务之目的使用、处理您使用本平台服务产生的相关数据（如涉及）",
+      "contractSource": "https://platform.stepfun.com/docs/zh/agreement/userservice"
+    }
+  ],
+  "subprocessors": {
+    "listType": "silent",
+    "summary": "No subprocessor list is published for either platform. The DPA allows general authorisation without notice or objection; the Privacy Policy names categories only (server deployment and database storage, SMS, and, on the mainland, content moderation and identity verification). The mainland real-name flow sends name and ID number to an unnamed verification partner.",
+    "namedVendors": []
+  },
+  "changelog": [
+    {
+      "date": "2026-12-10",
+      "title": "Terms reissued 2026-08-07: training and fine-tuning named, licence kept, no standard-tier opt-out",
+      "summary": "Against the 2026-09-30 row, the licence sentence and \"any purpose\" wording survive, but the Terms now name training and fine-tuning in §1.4, §4.1(ii) and §4.4 for early-access programs and in §8.1 for the Services generally. The row's training label said \"training explicit for programs\"; §8.1 is broader than that. The row's evidence quote used curly quotes where the live page has straight quotes around \"Usage Data\" and is replaced with the verbatim text.",
+      "sourceUrl": "https://platform.stepfun.ai/docs/en/agreement/userservice",
+      "comparedTo": "providers.json sourceDate 2026-09-30",
+      "quotes": [
+        {
+          "label": "§4.4 program training",
+          "text": "StepFun may use Usage Data, including personal data contained in Prompts and Outputs, to train, fine-tune, and improve its artificial intelligence models and systems."
+        },
+        {
+          "label": "§8.1 general training",
+          "text": "MAY BE IMPROVED THROUGH THE USE OF USAGE DATA FOR MODEL TRAINING AND FINE-TUNING."
+        },
+        {
+          "label": "§4.1(ii) licence",
+          "text": "otherwise use all Output, Prompts and associated API call logs (\"Usage Data\") elicited by you for any purpose in any form, medium or technology now known or later developed"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-10",
+      "title": "Mainland platform compared: China-only storage, improvement wording, no training named",
+      "summary": "The mainland User Agreement and Privacy Policy (2026-09-28) are contracted with 上海阶跃星辰智能科技股份有限公司, store data in China with no outbound transfer for now, and never name training. They allow data use to improve and optimise the service. Both surfaces keep a no-day-limit retention rule and no ZDR, so the rating does not differ and a separate China page is not justified; the comparison sits in the matrix.",
+      "sourceUrl": "https://platform.stepfun.com/docs/zh/agreement/userprivacy",
+      "comparedTo": "providers.json sourceDate 2026-09-30",
+      "quotes": [
+        {
+          "label": "Storage location",
+          "text": "我们依照法律法规的规定，将在境内运营过程中收集和产生的您的个人信息存储于中华人民共和国境内。"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-10",
+      "title": "Mainland User Agreement licenses uploaded content to improve the service without naming training",
+      "summary": "§5.3 grants a licence over content you upload or transmit to use it to improve the model-service experience, and §6.5 lets StepFun use platform data to provide, diagnose, improve, optimise and upgrade the service. Neither sentence says whether inputs train models, which keeps the mainland surface on the \"improve\" precedent.",
+      "sourceUrl": "https://platform.stepfun.com/docs/zh/agreement/userservice",
+      "comparedTo": "providers.json sourceDate 2026-09-30",
+      "quotes": [
+        {
+          "label": "§6.5 data use",
+          "text": "您特此授权我们在为您提供服务期间或者为提供、诊断、改善、优化、升级本服务之目的使用、处理您使用本平台服务产生的相关数据（如涉及）"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-10",
+      "title": "CISA advisory re-checked and kept as a note",
+      "summary": "AA26-251A (released 2026-09-08) names StepFun, through 上海阶跃星辰智能科技有限公司, as one of the China-based companies that distilled US frontier-model outputs. The row's quote reproduces verbatim. This is a government allegation about model development, not a breach or exposure of customer data, so it stays in notes and does not set the rating or the incident flag.",
+      "sourceUrl": "https://www.cisa.gov/news-events/cybersecurity-advisories/aa26-251a",
+      "comparedTo": "providers.json sourceDate 2026-09-30",
+      "quotes": [
+        {
+          "label": "StepFun finding",
+          "text": "StepFun distilled data from Claude Opus 4.1 and 4.5, Claude Sonnet 4.5, Claude Haiku 4.5, GPT-5 Mini, GPT-5 Pro, GPT-5.1, GPT-5.1 Codex, and GPT-5.2 to improve its Step 4 model’s coding and agentic functions."
+        }
+      ]
+    }
+  ]
+}

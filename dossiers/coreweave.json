@@ -1,0 +1,280 @@
+{
+  "providerId": "coreweave",
+  "lastUpdated": "2026-12-10",
+  "summary": "CoreWeave now runs two different data contracts under one brand. The GPU infrastructure service (CKS, reserved and on-demand GPUs) is governed by the CoreWeave Terms of Service last modified June 30, 2022, a Privacy Policy last updated February 24, 2026, and a DPA revised November 25, 2024; the Terms licence Customer Data solely to provide the services, while the Privacy Policy separately lists customer inputs and outputs and permits their use to develop, improve and optimise the products, and neither names model training. The Forge Serverless Inference path sits under the W&B Master Service Agreement last updated September 30, 2026, which grants W&B the right to use Customer Data to provide and improve the W&B Assets and AI Features, even though the Serverless Inference privacy page says CoreWeave does not train on Inference Content and runs zero data retention by default. Deletion is bounded by a 180-day deadline after a customer instruction, with a 30-day recovery period on termination; Serverless Inference adds a default ZDR path, operational-metadata retention and 14-day diagnostic logs on errors. Compute runs in named availability zones in the United States, Canada, Sweden, Norway, Denmark, Spain and the UK, while Forge runs in Google Cloud's North America regions. Caution stands because the binding Forge contract permits improvement use and the GPU service has no ZDR.",
+  "corporate": {
+    "entity": "CoreWeave, Inc.",
+    "jurisdiction": "United States (New York governing law; the reviewed documents do not state the state of incorporation)",
+    "address": "Not published in the reviewed legal documents; privacy requests go to privacy@coreweave.com and DPA notices to support@coreweave.com.",
+    "parentEntity": "None named. CoreWeave, Inc. is the public parent (Nasdaq: CRWV) and Weights & Biases, LLC is its subsidiary and the contracting entity for Forge.",
+    "governingLaw": "New York law, without regard to conflict-of-law principles, under the CoreWeave Terms of Service and under the W&B Master Service Agreement.",
+    "disputeResolution": "Exclusive jurisdiction of the state and federal courts in New York County, New York under the CoreWeave Terms of Service; the W&B Master Service Agreement also chooses New York County courts and waives jury trial.",
+    "euUkRep": "None named. The DPA relies on the EU and UK Standard Contractual Clauses rather than appointing a representative.",
+    "privacyContact": "privacy@coreweave.com; 1-888-349-5038 for US consumer requests; support@coreweave.com for DPA notices"
+  },
+  "sources": [
+    {
+      "title": "CoreWeave Terms of Service",
+      "url": "https://docs.coreweave.com/policies/terms-of-service",
+      "role": "terms",
+      "fetchMethod": "native-md",
+      "effectiveDate": "2022-06-30",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Native markdown, last modified June 30, 2022. Section 'Use of Customer Data' limits the licence to providing the services; 'Deletion by Customer' and 'Deletion on Termination' set the 180-day deadline and 30-day recovery period; 'Governing Law and Jurisdiction' chooses New York."
+    },
+    {
+      "title": "CoreWeave Privacy Policy",
+      "url": "https://docs.coreweave.com/policies/terms-of-service/privacy-policy",
+      "role": "privacy",
+      "fetchMethod": "native-md",
+      "effectiveDate": "2026-02-24",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Native markdown, last updated February 24, 2026. Scope paragraph says it applies to personal data processed as controller and not to Customer Data processed solely as processor; the 'Content You Submit as a Customer' row names inputs and outputs and permits develop, improve and optimise use; section 7 covers AI and ML; section 8 covers global transfers."
+    },
+    {
+      "title": "CoreWeave Data Processing Agreement",
+      "url": "https://docs.coreweave.com/policies/terms-of-service/data-processing-agreement",
+      "role": "dpa",
+      "fetchMethod": "native-md",
+      "effectiveDate": "2024-11-25",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Native markdown, revised as of November 25, 2024. Section 4 requires at least 30 days' notice of a new subprocessor and gives a 15-day objection window; section 8 says Processed Customer Data is deleted under CoreWeave's retention and deletion policies; Annex I carries the SCCs."
+    },
+    {
+      "title": "CoreWeave Sub-processors",
+      "url": "https://docs.coreweave.com/policies/terms-of-service/sub-processors",
+      "role": "subprocessors",
+      "fetchMethod": "native-md",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Native markdown, page metadata 2026-10-27, no date printed. Applies to CoreWeave Infrastructure only and names Backblaze and Microsoft, both in the United States. A separate note sends Forge customers to the W&B list."
+    },
+    {
+      "title": "Serverless Inference privacy and security",
+      "url": "https://docs.coreweave.com/products/inference/serverless/privacy-and-security",
+      "role": "zdr",
+      "fetchMethod": "native-md",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Native markdown, page metadata 2026-11-19, no effective date printed. States zero data retention by default for models hosted and served directly by CoreWeave, no training on Inference Content, operational-metadata retention, 14-day diagnostic logs on errors, and optional services such as Agent Lens outside the commitment."
+    },
+    {
+      "title": "W&B Master Service Agreement",
+      "url": "https://wandb.ai/site/terms",
+      "role": "terms",
+      "fetchMethod": "keenable",
+      "effectiveDate": "2026-09-30",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Keenable fetch, last updated September 30, 2026. Governs the W&B Assets, which include Forge and Serverless Inference. Section 2(a) grants W&B the right to use Customer Data to provide and improve the W&B Assets, develop new product offerings, and provide and improve AI Features; section 9 treats Input and Output as Customer Data."
+    },
+    {
+      "title": "W&B Data Processing Addendum",
+      "url": "https://wandb.ai/site/dpa/",
+      "role": "dpa",
+      "fetchMethod": "keenable",
+      "effectiveDate": "2026-04-22",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Keenable fetch, last updated April 22, 2026. Forms part of the W&B Master Service Agreement. Section 3 requires W&B to post new subprocessors on the Subprocessor Site; it does not set a fixed notice period or an objection window."
+    },
+    {
+      "title": "Forge hosting options",
+      "url": "https://docs.coreweave.com/products/wandb/platform/hosting/hosting-options/multi_tenant_cloud",
+      "role": "other",
+      "fetchMethod": "native-md",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Native markdown. Says Forge is deployed in CoreWeave's Google Cloud account in Google Cloud's North America regions, meets SOC 2 Type 2, and that SOC 2 reports are requested through the W&B security portal."
+    },
+    {
+      "title": "About Regions and Availability Zones",
+      "url": "https://docs.coreweave.com/platform/regions/about-regions-and-azs",
+      "role": "other",
+      "fetchMethod": "native-md",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Native markdown. Describes the Geo, Super Region, Region and AZ hierarchy and says Regions are placed to meet data-residency requirements."
+    },
+    {
+      "title": "All Availability Zones",
+      "url": "https://docs.coreweave.com/platform/regions/all-availability-zones",
+      "role": "other",
+      "fetchMethod": "native-md",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Native markdown table. Lists General Access and Dedicated Access AZs in Ontario, Sweden, Norway, Denmark, Spain, the UK and multiple US states."
+    },
+    {
+      "title": "W&B security and subprocessors",
+      "url": "https://wandb.ai/site/security/",
+      "role": "subprocessors",
+      "fetchMethod": "keenable",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Keenable fetch. Lists 11 Forge subprocessors, including AWS, Azure, GCP, CoreWeave as an affiliate, ClickHouse, Datadog, Hex, Anthropic, OpenAI and Modal Labs; states ISO 27001, ISO 27017, ISO 27018, SOC 2 Type 2 and HIPAA compliance."
+    },
+    {
+      "title": "CoreWeave Trust Center",
+      "url": "https://coreweave.com/trust",
+      "role": "other",
+      "fetchMethod": "keenable",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Keenable fetch. Marketing-level trust page; says customers retain ownership and control of their data and that CoreWeave processes data only to operate and support the platform. Certification details sit behind the trust portal."
+    }
+  ],
+  "matrix": [
+    {
+      "label": "GPU infrastructure (CKS, reserved and on-demand GPUs)",
+      "processor": "CoreWeave, Inc.",
+      "training": "No training by CoreWeave is named; the Terms licence limits use of Customer Data to providing the services, while the Privacy Policy permits develop, improve and optimise use of customer inputs and outputs",
+      "retention": "No default period stated; a customer deletion instruction is completed within 180 days, and termination allows a recovery period of up to 30 days before the same 180-day deadline",
+      "zdr": "No ZDR documented for GPU infrastructure",
+      "hipaa": "Not addressed in the reviewed Infrastructure documents",
+      "notes": "This is the tier the providers.json row has described. Customer Data is defined as data uploaded to or created on CoreWeave infrastructure, and the customer is responsible for exporting it before termination.",
+      "sourceUrl": "https://docs.coreweave.com/policies/terms-of-service"
+    },
+    {
+      "label": "Serverless Inference, models hosted and served directly by CoreWeave",
+      "processor": "CoreWeave, Inc. through CoreWeave Forge",
+      "training": "No training: CoreWeave does not use Inference Content to train models",
+      "retention": "Zero data retention by default for normal requests; operational metadata is retained to operate and bill the service; diagnostic logs may contain fragments of Inference Content for up to 14 days on errors",
+      "zdr": "Default, as stated on the privacy and security page",
+      "hipaa": "Not separately addressed for Serverless Inference",
+      "notes": "The commitment covers models hosted and served directly by CoreWeave. Optional services such as Agent Lens that log or store Inference Content are excluded and follow their own practices.",
+      "sourceUrl": "https://docs.coreweave.com/products/inference/serverless/privacy-and-security"
+    },
+    {
+      "label": "CoreWeave Forge platform and W&B Assets",
+      "processor": "Weights & Biases, LLC, a CoreWeave subsidiary",
+      "training": "The W&B Master Service Agreement grants a right to use Customer Data to provide and improve the W&B Assets, develop new product offerings, and provide and improve AI Features; it does not name model training or exclude it",
+      "retention": "Deletion follows W&B's policies after termination; no fixed retention period is stated in the Master Service Agreement",
+      "zdr": "No ZDR commitment in the W&B Master Service Agreement or DPA",
+      "hipaa": "HIPAA compliance is claimed on the W&B security page; a BAA is available only to Enterprise customers whose Order Form includes it",
+      "notes": "Forge is hosted in CoreWeave's Google Cloud account in North America. The Forge subprocessor list is separate from the Infrastructure list and includes Anthropic, OpenAI and Modal Labs for generative AI services.",
+      "sourceUrl": "https://wandb.ai/site/terms"
+    },
+    {
+      "label": "Agent Lens and other optional Forge services",
+      "processor": "CoreWeave Forge",
+      "training": "No separate training promise; the Serverless Inference page excludes services that log or store Inference Content from its no-training and ZDR commitments",
+      "retention": "Governed by the optional service; Agent Lens stores spans and conversation content, and its activity view defaults to the last 30 days. The Serverless page states no deletion period for it",
+      "zdr": "Not covered by the Serverless Inference ZDR commitment",
+      "hipaa": "Not separately addressed",
+      "notes": "The Claude Code and OpenClaw plugins state that prompt, response and tool content can be sent to Agent Lens and that PII scrubbing and redaction are not implemented.",
+      "sourceUrl": "https://docs.coreweave.com/products/inference/serverless/privacy-and-security"
+    },
+    {
+      "label": "CoreWeave AI Object Storage and customer-controlled storage",
+      "processor": "CoreWeave, Inc.",
+      "training": "No training use is described for stored objects; objects are model input only if the customer sends them",
+      "retention": "Governed by the customer's storage configuration; deletion instructions are subject to the 180-day deadline",
+      "zdr": "Storage is customer-directed and outside any ZDR commitment",
+      "hipaa": "Not separately addressed",
+      "notes": "The DPA defines Customer Data to include data uploaded to and created on CoreWeave infrastructure, so object storage is within the same deletion framework.",
+      "sourceUrl": "https://docs.coreweave.com/policies/terms-of-service/data-processing-agreement"
+    },
+    {
+      "label": "Operational metadata and service logs",
+      "processor": "CoreWeave, Inc. and Weights & Biases, LLC",
+      "training": "No training use is described for operational metadata",
+      "retention": "Serverless Inference retains token counts and latency to operate and bill the service; no period is stated for metadata. Diagnostic logs on errors are kept up to 14 days",
+      "zdr": "Outside the Inference Content ZDR commitment",
+      "hipaa": "Not separately addressed",
+      "notes": "The page lists token counts and request latency as examples, and says diagnostic logs may contain fragments of Inference Content only in exceptional error conditions.",
+      "sourceUrl": "https://docs.coreweave.com/products/inference/serverless/privacy-and-security"
+    }
+  ],
+  "contractGaps": [
+    {
+      "topic": "The Forge contract permits improvement use while the inference page promises no training",
+      "severity": "conflict",
+      "summary": "Serverless Inference is billed through Forge, whose platform agreement is the W&B Master Service Agreement, not the CoreWeave Infrastructure Terms. The Master Service Agreement grants W&B the right to use Customer Data to provide and improve the W&B Assets, develop new product offerings, and provide and improve AI Features. The Serverless Inference page says CoreWeave does not use Inference Content to train models. The page is product documentation; the Master Service Agreement is the contract, and it does not carve training out.",
+      "quote": "Customer grants W&B the right to use Customer Data to (i) provide and improve the W&B Assets, (ii) develop new product offerings, and (iii) for the purposes of providing and improving AI Features.",
+      "contractSource": "https://wandb.ai/site/terms",
+      "docSource": "https://docs.coreweave.com/products/inference/serverless/privacy-and-security"
+    },
+    {
+      "topic": "The Privacy Policy covers customer inputs and outputs but says it does not cover processor data",
+      "severity": "conflict",
+      "summary": "The Privacy Policy opens by saying it applies to personal data CoreWeave processes as a controller and does not apply when CoreWeave processes personal data solely as a processor. It then includes a row for 'Content You Submit as a Customer' that names inputs and outputs from service tools and permits their use to develop, improve and optimise the products. The Terms separately limit the Customer Data licence to providing the services. A customer cannot tell from the documents whether the improvement sentence reaches Customer Data or only controller-side personal data.",
+      "quote": "This Privacy Policy applies to personal data that CoreWeave processes as a controller. It does not apply to the extent CoreWeave processes personal data solely as a processor or service provider on behalf of its customers.",
+      "contractSource": "https://docs.coreweave.com/policies/terms-of-service/privacy-policy",
+      "docSource": "https://docs.coreweave.com/policies/terms-of-service"
+    },
+    {
+      "topic": "Deletion has a deadline but retention has no default period",
+      "severity": "gap",
+      "summary": "The Terms gives a customer a 180-day maximum to have a deletion instruction carried out, and on termination allows CoreWeave to take a 30-day recovery period first. Neither the Terms nor the Privacy Policy states how long Customer Data is kept before a deletion instruction, so the 180 days is a deletion SLA rather than a retention period.",
+      "quote": "CoreWeave will, after a recovery period of up to thirty (30) days following such expiry, comply with this instruction as soon as reasonably practicable and within a maximum period of one hundred eighty (180) days.",
+      "contractSource": "https://docs.coreweave.com/policies/terms-of-service",
+      "docSource": "https://docs.coreweave.com/policies/terms-of-service/privacy-policy"
+    },
+    {
+      "topic": "ZDR covers one inference tier and excludes optional services and error logs",
+      "severity": "carve-out",
+      "summary": "The zero-retention commitment applies to models hosted and served directly by CoreWeave and excludes optional services that log or store Inference Content, such as Agent Lens. Diagnostic logs may contain fragments of Inference Content for up to 14 days in exceptional error conditions, and operational metadata is retained without a stated period. A customer who adds Agent Lens or another logging service leaves the ZDR path.",
+      "quote": "If a customer enables optional services, such as Agent Lens, that log or store Inference Content, such Inference Content is subject to the retention and data use practices of those services.",
+      "contractSource": "https://docs.coreweave.com/products/inference/serverless/privacy-and-security",
+      "docSource": "https://docs.coreweave.com/products/inference/serverless/privacy-and-security"
+    },
+    {
+      "topic": "Forge uses a different subprocessor list and a weaker notice process",
+      "severity": "gap",
+      "summary": "The Infrastructure subprocessor page names two vendors and applies only to CoreWeave Infrastructure. It sends Forge customers to the W&B list, which names 11 vendors including Anthropic, OpenAI and Modal Labs. The Infrastructure DPA gives 30 days' notice and a 15-day objection window; the W&B DPA only requires posting new subprocessors to the Subprocessor Site and does not set a fixed notice period or an objection right.",
+      "quote": "This list applies to CoreWeave Infrastructure only. Forge products, including Weights & Biases, use a different set of sub-processors. See the Forge sub-processor list.",
+      "contractSource": "https://docs.coreweave.com/policies/terms-of-service/sub-processors",
+      "docSource": "https://wandb.ai/site/security/"
+    },
+    {
+      "topic": "The Infrastructure regional map does not describe the inference path",
+      "severity": "gap",
+      "summary": "CoreWeave publishes named GPU availability zones in the US, Canada and Europe, and Forge is hosted in Google Cloud's North America regions. The Serverless Inference page does not say where inference runs, and the usage page says only that requests from unsupported locations are blocked. A customer who needs a specific inference region cannot find one.",
+      "quote": "CoreWeave Forge is a fully managed platform deployed in CoreWeave's Google Cloud account in Google Cloud's North America regions.",
+      "contractSource": "https://docs.coreweave.com/products/wandb/platform/hosting/hosting-options/multi_tenant_cloud",
+      "docSource": "https://docs.coreweave.com/products/inference/serverless/usage-limits"
+    }
+  ],
+  "subprocessors": {
+    "listType": "public",
+    "url": "https://docs.coreweave.com/policies/terms-of-service/sub-processors",
+    "noticeDays": 30,
+    "count": 2,
+    "summary": "The Infrastructure list names two subprocessors, both in the United States, and CoreWeave says it will update the page at least 30 days before engaging a new one. The DPA adds a 15-day objection window. Forge is on a separate list of 11 vendors at wandb.ai/site/security: AWS, Azure and GCP as cloud hosts, CoreWeave as an affiliate, ClickHouse for data hosting, Datadog, Hex, Anthropic and OpenAI for generative AI services, and Modal Labs for agent sandboxes. The W&B DPA does not set a fixed notice period or an objection right.",
+    "namedVendors": [
+      "Backblaze, Inc.",
+      "Microsoft Corporation"
+    ]
+  },
+  "changelog": [
+    {
+      "date": "2026-12-10",
+      "title": "Serverless Inference documents ZDR and no training, but the Forge contract still permits improvement use",
+      "summary": "Against the 2026-09-30 row, CoreWeave has published a Serverless Inference privacy page that states zero data retention by default and no training on Inference Content, and the regional map now lists availability zones in Canada and five European countries alongside the United States. The row's training answer was 'on by default' on the strength of a Privacy Policy sentence that permits develop, improve and optimise use but never names training; that overstates the GPU contract, which limits the Customer Data licence to providing the services, and understates the new Serverless Inference promise. The two are now recorded as conflicting, with the Forge Master Service Agreement quoted beside the inference page. The rating stays Caution because the binding Forge contract grants improvement rights and the GPU service has no ZDR; if the inference docs were treated as the controlling promise, the Serverless tier alone would qualify for Guarded.",
+      "sourceUrl": "https://docs.coreweave.com/products/inference/serverless/privacy-and-security",
+      "comparedTo": "2026-09-30",
+      "quotes": [
+        {
+          "label": "Serverless Inference retention and training",
+          "text": "CoreWeave Serverless Inference for models hosted and served directly by CoreWeave uses a zero data retention (ZDR) architecture by default. Customer prompts and model responses (\"Inference Content\") are processed to fulfill inference requests and are not stored or logged to persistent memory during normal service operations. CoreWeave does not use Inference Content to train models."
+        },
+        {
+          "label": "Forge contract improvement right",
+          "text": "Customer grants W&B the right to use Customer Data to (i) provide and improve the W&B Assets, (ii) develop new product offerings, and (iii) for the purposes of providing and improving AI Features."
+        },
+        {
+          "label": "Infrastructure licence limit",
+          "text": "Customer grants CoreWeave a license to host, store, transfer, display, perform, reproduce, modify for the purpose of formatting for display, and distribute Customer Data solely and exclusively for the purpose of providing the CoreWeave services to Customer."
+        },
+        {
+          "label": "Deletion deadline",
+          "text": "CoreWeave will, after a recovery period of up to thirty (30) days following such expiry, comply with this instruction as soon as reasonably practicable and within a maximum period of one hundred eighty (180) days."
+        }
+      ]
+    }
+  ]
+}

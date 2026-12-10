@@ -169,7 +169,7 @@ export function plainEnglish(row) {
   } else {
     for (const inc of incidents) {
       const type = say(PLAIN['incidents.type'][inc.type], row);
-      const status = inc.confirmed ? 'Confirmed' : 'Alleged';
+      const status = inc.confirmed ? 'Confirmed' : inc.type === 'allegation' ? 'Unconfirmed' : 'Alleged';
       out.push(`${status} ${type} (${formatMonth(inc.date)})`);
     }
   }
@@ -244,7 +244,7 @@ function incidentsSection(row) {
   const items = incidents.map((inc) => {
     const type = PLAIN['incidents.type'][inc.type];
     const typeText = typeof type === 'function' ? type(row) : inc.type;
-    const status = inc.confirmed ? 'Confirmed' : 'Alleged';
+    const status = inc.confirmed ? 'Confirmed' : inc.type === 'allegation' ? 'Unconfirmed' : 'Alleged';
     return `<li class="incident-item">
         <div class="incident-head">
           <span class="incident-date">${escapeHtml(formatMonth(inc.date))}</span>

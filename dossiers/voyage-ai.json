@@ -1,0 +1,198 @@
+{
+  "providerId": "voyage-ai",
+  "lastUpdated": "2026-12-10",
+  "summary": "Voyage AI's Terms were reissued on October 29, 2026. The default licence still covers use of Customer Content to train, improve and develop the Service, and the opt-out applies only to content submitted after the switch is flipped. The FAQ requires an organization Admin with a payment method on file and warns that free credits may be void; once opted out, the dashboard cannot turn training back on. For content submitted after opt-out, the Terms promise immediate deletion after processing and the FAQ calls the result zero-day retention on Voyage-hosted endpoints. No document gives a default request retention period, and the DPA's prompt deletion applies at termination rather than to an ordinary call. Payment-data processing and privacy statements still root in the US, with AWS, Google, Baseten and Modal named as subprocessors in the DPA and 30 days' notice of additions. The Terms now include Annex A, a BAA that applies automatically to covered entities handling PHI. Caution remains: training is on until the customer opts out and the opt-out has a payment gate, so neither the default Guarded bar nor the High Risk threshold for an unusable opt-out is met.",
+  "corporate": {
+    "entity": "Voyage AI Innovations, Inc. (the contract uses both 'Voyage AI Innovations, Inc.' and 'Voyage AI Innovations Inc.')",
+    "jurisdiction": "United States (California law; arbitration in San Francisco)",
+    "address": "No notice street address is printed in the reviewed Terms, Privacy Policy or DPA; legal notices go to legal@voyageai.com.",
+    "parentEntity": "MongoDB, Inc. The FAQ says 'Voyage AI is a MongoDB company' and the live site footer reads © 2026 MongoDB, Inc.; the contract remains with Voyage AI Innovations.",
+    "governingLaw": "Laws of the State of California, as if made and performed within California by two residents (Terms §22); the BAA annex separately uses New York law.",
+    "disputeResolution": "Thirty-day informal attempt, then binding AAA arbitration with one arbitrator in San Francisco, with documents-only arbitration for claims up to $10,000. Small-claims and injunctive-relief exceptions survive; class and representative actions are waived.",
+    "euUkRep": "None named in the reviewed documents. The DPA incorporates EU Standard Contractual Clauses and a UK Addendum for restricted transfers.",
+    "privacyContact": "legal@voyageai.com for legal and privacy inquiries, contact@voyageai.com for general support."
+  },
+  "sources": [
+    {
+      "title": "Voyage AI Terms of Service",
+      "url": "https://www.voyageai.com/tos",
+      "role": "terms",
+      "fetchMethod": "html",
+      "effectiveDate": "2026-10-29",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Tool: curl with local HTML-to-text extraction. The page says 'Last Updated: October 29, 2026'. §3 holds the Customer Content licence, prospective opt-out and immediate deletion promise; §4 defines Platform Data; §6 incorporates the public DPA; Annex A contains a BAA; §19 sets California law and AAA arbitration in San Francisco."
+    },
+    {
+      "title": "Voyage AI Privacy Policy",
+      "url": "https://www.voyageai.com/privacy",
+      "role": "privacy",
+      "fetchMethod": "html",
+      "effectiveDate": "2025-02-20",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Tool: curl with local HTML-to-text extraction. The page says 'Last Updated: February 20, 2025' and is older than the Terms. §4 repeats the training licence and opt-out, §8 describes US transfers, and the footer now names MongoDB, Inc."
+    },
+    {
+      "title": "FAQ",
+      "url": "https://docs.voyageai.com/docs/faq",
+      "role": "faq",
+      "fetchMethod": "native-md",
+      "effectiveDate": "2026-11-19",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Tool: curl on the .md endpoint from docs.voyageai.com/llms.txt; front matter says updatedAt 2026-11-19. The source of the zero-day retention wording, the payment-method and Admin requirements, the one-way dashboard toggle, and the MongoDB company statement."
+    },
+    {
+      "title": "Data Processing Addendum",
+      "url": "https://www.voyageai.com/dpa",
+      "role": "dpa",
+      "fetchMethod": "html",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Tool: curl with local HTML-to-text extraction. No effective date on the page; it takes effect with the Agreement. §11 names four subprocessors and requires 30 days' notice of additions, §17 deletes copies at termination, and Appendix C points to MongoDB's security-measures URL."
+    }
+  ],
+  "matrix": [
+    {
+      "label": "Voyage-hosted embedding and rerank API, default",
+      "processor": "Voyage AI Innovations, Inc., with infrastructure from AWS, Google, Baseten and Modal",
+      "training": "On. 'Unless you \"opt out\" as described below, you grant Voyage AI ... (iii) to train, improve, and otherwise further develop the Service (such as by training the artificial intelligence models we use).'",
+      "retention": "No default request lifetime is stated. At termination the DPA says Voyage AI 'will promptly delete and procure the deletion of all copies of Customer Personal Data', subject only to legal retention.",
+      "zdr": "No on the default path; zero-day retention follows the opt-out.",
+      "hipaa": "Annex A applies a BAA automatically while Voyage handles PHI for a covered entity or business associate.",
+      "notes": "The FAQ calls the result zero-day retention only after opt-out, so the row's retention.kind stays silent for default traffic.",
+      "sourceUrl": "https://www.voyageai.com/tos"
+    },
+    {
+      "label": "Voyage-hosted API after dashboard opt-out",
+      "processor": "Voyage AI Innovations, Inc.",
+      "training": "Off for content submitted after the toggle: 'If you choose to opt out, it will apply only to Customer Content you submit after the time at which you opt out.'",
+      "retention": "'If you opt out, your Customer Content provided after such opt out will be immediately deleted by Voyage AI after it is processed for you.' The FAQ: 'For Voyage-hosted model API endpoints, customers can opt-out from Voyage storing and using their data for future model training so that there is a zero-day retention of the data.'",
+      "zdr": "Yes for content, self-serve through the organization dashboard once a payment method is on file.",
+      "hipaa": "The BAA criteria are unchanged.",
+      "notes": "The switch is one-way in the dashboard: 'You won’t be able to opt-in again in the dashboard after you opt out.' Prior content may continue under the training licence.",
+      "sourceUrl": "https://docs.voyageai.com/docs/faq"
+    },
+    {
+      "label": "Platform Data and usage metadata",
+      "processor": "Voyage AI Innovations, Inc.",
+      "training": "Platform Data is expressly outside Customer Content and may be used for any internal business purpose.",
+      "retention": "No period stated; instrumentation and logging produce statistics, analytics and meta-data about service operation.",
+      "zdr": "Not covered by the zero-day promise, which is about Customer Content.",
+      "hipaa": "Not separately addressed.",
+      "notes": "Terms §4 says 'Platform Data will not include any Customer Content', which keeps billing and telemetry outside the deletion promise even on the opted-out path.",
+      "sourceUrl": "https://www.voyageai.com/tos"
+    },
+    {
+      "label": "Fine-tuned models",
+      "processor": "Voyage AI Innovations, Inc.",
+      "training": "The Customer Content licence still applies; Voyage owns fine-tuned models unless the parties agree otherwise in writing and says it will not sell or otherwise share them with third parties, though it may share them as appropriate for service and enforcement rights.",
+      "retention": "No model-artifact deletion period is given; the DPA termination-deletion clause covers personal data.",
+      "zdr": "No specific ZDR statement for fine-tuning, and the FAQ opt-out mentions training 'other future models (except finetuned models for yourself)'.",
+      "hipaa": "Not separately addressed.",
+      "notes": "Fine-tuning is a named carve-out from the plain wording of the dashboard opt-out notice, so it should not be read as fully training-off.",
+      "sourceUrl": "https://www.voyageai.com/tos"
+    },
+    {
+      "label": "DPA-governed personal data and subprocessors",
+      "processor": "Voyage AI Innovations, Inc.; AWS, Google, Baseten Labs and Modal Labs",
+      "training": "The DPA applies to personal data processed on the customer's behalf; it does not replace the ToS training licence for Customer Content.",
+      "retention": "Prompt deletion at termination, with a carve-out for data required by applicable law.",
+      "zdr": "No standing zero-retention clause.",
+      "hipaa": "The BAA is annexed to the Terms; the DPA controls where it conflicts on personal data.",
+      "notes": "Thirty days' advance notice is required before adding a subprocessor, with objection leading either to exclusion of that vendor or termination as the sole remedy.",
+      "sourceUrl": "https://www.voyageai.com/dpa"
+    }
+  ],
+  "contractGaps": [
+    {
+      "topic": "The opt-out never reaches content already submitted",
+      "severity": "carve-out",
+      "summary": "Section 3 says the opt-out applies only after the toggle and expressly leaves earlier content under the training licence. A customer cannot use the switch to undo past training use, and no removal process is described.",
+      "quote": "For clarity, any data provided prior to your opt out may continue to be subject to Section 3(iii).",
+      "contractSource": "https://www.voyageai.com/tos",
+      "docSource": "https://docs.voyageai.com/docs/faq"
+    },
+    {
+      "topic": "Free credits may be forfeited for opting out",
+      "severity": "carve-out",
+      "summary": "The toggle requires a payment method on file and organization Admin rights. Voyage reserves discretion to void free usage credits when a customer opts out, so a free-tier user cannot reach the documented zero-day state without a billing relationship.",
+      "quote": "If you opt out, any credits or tokens for free usage of the Service may be automatically void (as determined by Voyage AI in its sole discretion).",
+      "contractSource": "https://www.voyageai.com/tos",
+      "docSource": "https://docs.voyageai.com/docs/faq"
+    },
+    {
+      "topic": "No default request retention period",
+      "severity": "undefined-term",
+      "summary": "Privacy Policy §4 and Terms §3 grant broad content rights but never say how long ordinary training-on content is kept. The only deletion commitments are immediate deletion after opt-out and prompt deletion when the agreement ends. The DPA's retention annex simply refers back to §17.",
+      "quote": "If you opt out, your Customer Content provided after such opt out will be immediately deleted by Voyage AI after it is processed for you.",
+      "contractSource": "https://www.voyageai.com/tos",
+      "docSource": "https://www.voyageai.com/dpa"
+    },
+    {
+      "topic": "The dashboard opt-out cannot be reversed there",
+      "severity": "gap",
+      "summary": "The FAQ says a customer cannot opt back in through the dashboard and must contact legal@voyageai.com. The process, timeline and whether previously deleted content can be restored are not documented.",
+      "quote": "You won’t be able to opt-in again in the dashboard after you opt out.",
+      "contractSource": "https://www.voyageai.com/tos",
+      "docSource": "https://docs.voyageai.com/docs/faq"
+    },
+    {
+      "topic": "BAA is automatic only for covered entities handling PHI",
+      "severity": "carve-out",
+      "summary": "Annex A is part of the public Terms, but it applies only while the customer is a covered entity or business associate and Voyage actually receives, creates, maintains or transmits PHI. The Terms and Privacy Policy separately warn that generative features must not be used for decisions about personal injury or illegality.",
+      "quote": "This BAA shall apply only if and for so long as: (i) Company is a Covered Entity or a Business Associate; and (ii) Voyage AI creates, receives, maintains or transmits PHI on behalf of Company through the Services.",
+      "contractSource": "https://www.voyageai.com/tos",
+      "docSource": "https://www.voyageai.com/privacy"
+    },
+    {
+      "topic": "Parent-company identity is disclosed in a FAQ and a footer, not the contract",
+      "severity": "undefined-term",
+      "summary": "The contracting party is Voyage AI Innovations, Inc. The FAQ and the site footer identify MongoDB as the parent, while the Terms do not name it and the DPA links MongoDB security measures. A buyer has to read several layers to understand the corporate relationship; nothing in the reviewed sources changes which entity signs the contract.",
+      "quote": "Voyage AI is a MongoDB company.",
+      "contractSource": "https://www.voyageai.com/tos",
+      "docSource": "https://docs.voyageai.com/docs/faq"
+    }
+  ],
+  "subprocessors": {
+    "listType": "public",
+    "url": "https://www.voyageai.com/dpa",
+    "noticeDays": 30,
+    "count": 4,
+    "summary": "DPA §11 names Amazon Web Services, Google, Baseten Labs and Modal Labs. At least 30 days' notice precedes an addition; a reasonable objection leads either to excluding the new subprocessor or, if that is impossible, terminating the agreement. The DPA remains responsible for subprocessor acts that cause a breach.",
+    "namedVendors": [
+      "Amazon Web Services, Inc.",
+      "Google LLC",
+      "Baseten Labs, Inc.",
+      "Modal Labs, Inc."
+    ]
+  },
+  "changelog": [
+    {
+      "date": "2026-12-10",
+      "title": "Terms reissued October 29; BAA added as Annex A, zero-day path unchanged",
+      "summary": "The 2026-09-30 row already recorded training-on with a dashboard opt-out and zero-day retention. The reissued Terms keep the same content licence and prospective opt-out but add Annex A, a BAA for covered entities, and clearer statements about free-credit forfeiture and fine-tuned models. The FAQ, updated 2026-11-19, identifies MongoDB as parent and keeps the payment-method and one-way toggle rules. The empty retention evidence quote in the old row is replaced with the live immediate-deletion sentence. No rating change: the opt-out is usable once a customer has a payment method, so the High Risk line is not crossed, but the default stays training-on and undocumented in retention, which holds Caution.",
+      "sourceUrl": "https://www.voyageai.com/tos",
+      "comparedTo": "providers.json sourceDate 2026-09-30",
+      "quotes": [
+        {
+          "label": "Training default and opt-out",
+          "text": "You may opt out of our use rights in Section 3(iii) above via the opt-out functionality on the Website."
+        },
+        {
+          "label": "Replacement retention evidence",
+          "text": "If you opt out, your Customer Content provided after such opt out will be immediately deleted by Voyage AI after it is processed for you."
+        },
+        {
+          "label": "Payment gate",
+          "text": "To opt out, you must have a payment method on file and be an organization Admin."
+        },
+        {
+          "label": "New BAA annex",
+          "text": "This Business Associate Agreement (\"BAA\") is incorporated into and forms part of the Agreement."
+        }
+      ]
+    }
+  ]
+}
