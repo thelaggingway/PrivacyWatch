@@ -1,12 +1,12 @@
 {
   "providerId": "minimax-api",
   "lastUpdated": "2026-12-10",
-  "summary": "Nanonoble Pte. Ltd. replaced both the Open Platform Terms of Service and the API Privacy Policy on December 2, 2026. Training terms are unchanged in substance: the ToS lets MiniMax use inputs and outputs to \"develop, and improve our Services\", while the Privacy Policy only rules out consumer profiling and targeting. What did change is that the ToS now names its grounds for reading customer data (maintenance, troubleshooting, support, legal compliance) and that it explicitly says improving algorithms is not a confidentiality breach. Retention is still set only by a vague Privacy Policy formula plus per-endpoint API windows, and there is no public DPA, subprocessor list, ZDR option or SOC 2/ISO statement.",
+  "summary": "Nanonoble Pte. Ltd. replaced both the Open Platform Terms of Service and the API Privacy Policy on December 2, 2026. Training terms are unchanged in substance: the ToS lets MiniMax use inputs and outputs to \"develop, and improve our Services\", while the Privacy Policy only rules out consumer profiling and targeting. What did change is that the ToS now names its grounds for reading customer data (maintenance, troubleshooting, support, legal compliance) and that it explicitly says improving algorithms is not a confidentiality breach. Retention is still set only by a vague Privacy Policy formula plus per-endpoint API windows, and there is no public DPA, subprocessor list, ZDR option or SOC 2/ISO statement. The China-mainland platform (上海稀宇极智科技有限公司, effective 2026-11-13) stores data only in the PRC, limits reuse of prompts and outputs to de-identified service optimisation without naming training, requires real-name verification, and references a data privacy and security agreement it never publishes. Both versions rate Caution.",
   "corporate": {
     "entity": "Nanonoble Pte. Ltd.",
     "jurisdiction": "Singapore",
     "address": "8 Kaki Bukit Road 2 #01-31 Ruby Warehouse Complex Singapore 417841",
-    "parentEntity": "Shanghai MiniMax (上海稀宇极智科技有限公司) operates the separate China platform at platform.minimax.cn under PRC terms; no corporate ownership link is stated in either document.",
+    "parentEntity": "No parent or ownership link is stated in either document. The China-mainland open platform (platform.minimax.cn / platform.minimaxi.com) is operated separately by 上海稀宇极智科技有限公司 under PRC law, with disputes in the Shanghai Xuhui District People's Court.",
     "governingLaw": "Laws of Singapore (excluding conflict of law principles)",
     "disputeResolution": "SIAC arbitration seated in Singapore",
     "euUkRep": "Mars (EU representative) — mars@nanonoble.com",
@@ -106,6 +106,26 @@
       "retrieved": "2026-12-10",
       "status": "dead",
       "notes": "Returns nginx '503 Service Temporarily Unavailable' to curl, agent-browser and Keenable; live copy now served from platform.minimax.io."
+    },
+    {
+      "title": "MiniMax开放平台隐私政策 (China platform privacy policy)",
+      "url": "https://platform.minimax.cn/protocol/privacy-policy",
+      "role": "privacy",
+      "fetchMethod": "html",
+      "effectiveDate": "2026-11-13",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Updated 2026-11-06, effective 2026-11-13. Page is a Next.js shell whose policy HTML is embedded in the RSC payload; identical content is served on platform.minimaxi.com. Operator 上海稀宇极智科技有限公司."
+    },
+    {
+      "title": "MiniMax开放平台用户协议 (China platform user agreement)",
+      "url": "https://platform.minimax.cn/protocol/user-agreement",
+      "role": "terms",
+      "fetchMethod": "html",
+      "effectiveDate": "2026-11-13",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Published 2026-11-06, effective 2026-11-13. Includes the CAC algorithm and model filing annex (MiniMax filing Shanghai-MiniMax-202505230046). No public service-agreement path exists on the host; /protocol/service-agreement returns 404."
     }
   ],
   "matrix": [
@@ -178,6 +198,26 @@
       "hipaa": "Not applicable",
       "notes": "Separate entity, contract and privacy policy; not interchangeable with the Singapore API.",
       "sourceUrl": "https://platform.minimaxi.com/protocol/privacy-policy"
+    },
+    {
+      "label": "API (China mainland, platform.minimaxi.com)",
+      "processor": "上海稀宇极智科技有限公司 (PRC)",
+      "training": "De-identified input and output only — used for service optimisation, statistics, troubleshooting and security risk control; no model-training clause",
+      "retention": "Unbounded 'period necessary to provide the service'; deleted or anonymised on account cancellation, expiry or service termination",
+      "zdr": "Not documented",
+      "hipaa": "Not addressed in either China document",
+      "notes": "Agreement 6.3 limits reuse of input and output to encrypted, de-identified data that cannot be re-linked to a person. Agreement 5.4 separately grants a sublicensable licence to access, copy and use customer data to provide the service and 'improve algorithm services'.",
+      "sourceUrl": "https://platform.minimax.cn/protocol/user-agreement"
+    },
+    {
+      "label": "China platform account verification",
+      "processor": "上海稀宇极智科技有限公司 (PRC)",
+      "training": "Not applicable — identity data only",
+      "retention": "Deleted with the account or when the legal retention basis expires",
+      "zdr": "Not applicable",
+      "hipaa": "Not addressed",
+      "notes": "Registration requires a mainland mobile number for real-name rules; enterprise verification adds company name, unified social credit code and corporate bank account; personal verification adds legal name, ID number, bank card, and optionally face verification through a third-party platform such as Alipay.",
+      "sourceUrl": "https://platform.minimax.cn/protocol/privacy-policy"
     }
   ],
   "contractGaps": [
@@ -233,6 +273,43 @@
       "summary": "Section 2(6) of the Privacy Policy says MiniMax may de-identify or anonymize collected data into a user database and then mine, analyze and exploit it commercially. De-identified data falls outside the training limits above.",
       "quote": "we have the right to mine, analyze and utilize the database commercially",
       "contractSource": "https://platform.minimax.io/protocol/privacy-policy"
+    },
+    {
+      "topic": "Training scope inverted between the two agreements",
+      "severity": "conflict",
+      "summary": "The international Terms let MiniMax use input and generated content to 'develop, and improve our Services' with no de-identification condition and no opt-out, which the project treats as training use. The China agreement limits the same reuse to encrypted, de-identified data that cannot be re-linked to a person, for service optimisation, statistics, troubleshooting and security risk control, and never names model training. A customer moving between the two platforms is agreeing to materially different reuse rights over the same prompts.",
+      "quote": "在经安全加密技术处理、去标识化且无法重新识别特定个人的前提下，我们可能会将服务所收集的输入及对应输出，用于本协议下服务的优化以及统计分析、问题排查、安全风控等目的。",
+      "contractSource": "https://platform.minimax.cn/protocol/user-agreement",
+      "docSource": "https://platform.minimax.io/protocol/terms-of-service"
+    },
+    {
+      "topic": "Data location is PRC-only in China, US data centers internationally",
+      "severity": "carve-out",
+      "summary": "The China privacy policy localises all personal information collected in the mainland to the PRC. The international policy (Dec 2, 2026) stores personal data in a US data center. Neither document offers the customer a region choice.",
+      "quote": "我们依照法律法规的规定，将在境内运营过程中收集和产生的您的个人信息存储于中华人民共和国境内。",
+      "contractSource": "https://platform.minimax.cn/protocol/privacy-policy",
+      "docSource": "https://platform.minimax.io/protocol/privacy-policy"
+    },
+    {
+      "topic": "Referenced China data-processing agreement is not published",
+      "severity": "gap",
+      "summary": "The China user agreement lists a 数据隐私和安全协议 (data privacy and security agreement) among the binding service rules but publishes no such document, and the platform sitemap lists only the user agreement, privacy policy, paid agreement and auto-renewal terms. International customers likewise get no standalone DPA. Anyone needing contractual processor terms has only the privacy policy and the agreement's processor clause.",
+      "quote": "适用于具体服务的服务内容、服务等级、技术规范、操作文档、计费标准、隐私政策、数据隐私和安全协议、服务使用规则、版权政策等内容的服务条款、规则、说明、标准等（统称为“服务规则”）",
+      "contractSource": "https://platform.minimax.cn/protocol/user-agreement"
+    },
+    {
+      "topic": "Commercial exploitation of de-identified data sits outside the training clause",
+      "severity": "carve-out",
+      "summary": "Both privacy policies let MiniMax build and commercially exploit a de-identified user database, and the China version adds that no further notice or consent is needed once data is anonymised. This reuse is described as outside personal information processing, so the training limits in either agreement do not constrain it.",
+      "quote": "在此情况下我们有权使用已经去标识化的信息；在不透露您个人信息的前提下，我们有权对用户数据库进行分析并予以商业化的利用。",
+      "contractSource": "https://platform.minimax.cn/protocol/privacy-policy"
+    },
+    {
+      "topic": "Sensitive identity data collected only under the China flow",
+      "severity": "gap",
+      "summary": "The China policy collects ID numbers, bank card details and optional face data for real-name verification, and treats ID and bank details as sensitive personal information. The international policy has no equivalent verification section, so the same API product collects far less identity data outside the mainland.",
+      "quote": "身份证号和银行卡相关信息是个人敏感信息，也是支付功能所必需的信息",
+      "contractSource": "https://platform.minimax.cn/protocol/privacy-policy"
     }
   ],
   "subprocessors": {
@@ -255,6 +332,22 @@
         {
           "label": "Live Privacy Policy (Dec 2026)",
           "text": "This Privacy Policy was updated on December 2, 2026 and became effective on the date of release."
+        }
+      ]
+    },
+    {
+      "date": "2026-11-13",
+      "title": "China platform agreement and privacy policy take effect",
+      "summary": "The China open platform publishes a matching user agreement and privacy policy, both effective 2026-11-13 under 上海稀宇极智科技有限公司. The pair localises storage to the PRC, adds real-name verification, and limits reuse of prompts and outputs to de-identified service optimisation.",
+      "sourceUrl": "https://platform.minimax.cn/protocol/user-agreement",
+      "quotes": [
+        {
+          "label": "Agreement 6.3",
+          "text": "在经安全加密技术处理、去标识化且无法重新识别特定个人的前提下，我们可能会将服务所收集的输入及对应输出，用于本协议下服务的优化以及统计分析、问题排查、安全风控等目的。"
+        },
+        {
+          "label": "Agreement 13.1",
+          "text": "本协议的成立、生效、履行、解释及纠纷解决等，均适用中国法律（不包括冲突法）。"
         }
       ]
     }

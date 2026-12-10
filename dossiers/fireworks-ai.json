@@ -1,0 +1,401 @@
+{
+  "providerId": "fireworks-ai",
+  "lastUpdated": "2026-12-10",
+  "summary": "Fireworks keeps its Clean rating. The July 2026 Terms now contractually promise no training on Content and no retention beyond delivering an inference response, and the public DPA prohibits using Covered Data to train shared or foundational models. ZDR remains the default for open-model inference, with explicit documentation for in-memory prompt caching, 30-day stored Responses API history, a paused Batch API, and training artifacts. A separate December 2026 Nexus product is ZDR on every plan, but closed-model calls using a customer's own keys follow that provider's terms and region, so the API rating should not be read as covering those calls.",
+  "corporate": {
+    "entity": "Fireworks.ai, Inc.",
+    "jurisdiction": "United States; Delaware governing law, San Mateo, California contact address",
+    "address": "900 Concar Drive, Floor 5, San Mateo, CA 94402, United States",
+    "governingLaw": "Internal substantive laws of Delaware; Federal Arbitration Act governs interpretation and enforcement of arbitration",
+    "disputeResolution": "Sixty-day informal resolution, then binding individual JAMS arbitration; 30-day arbitration opt-out; Delaware is the exclusive forum for specified court proceedings",
+    "euUkRep": "GDPR Local and its local partners, https://fireworksaiinc.gdprlocal.com/eu",
+    "privacyContact": "privacy@fireworks.ai; security@fireworks.ai"
+  },
+  "sources": [
+    {
+      "title": "Fireworks Terms of Service",
+      "url": "https://fireworks.ai/terms-of-service",
+      "role": "terms",
+      "fetchMethod": "html",
+      "effectiveDate": "2026-07-10",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Canonical URL serves a PDF. Section 3.6 contractually defines ZDR for inference and carves out stateful features; Section 16 covers Delaware law and JAMS arbitration."
+    },
+    {
+      "title": "Fireworks Privacy Notice",
+      "url": "https://fireworks.ai/privacy-policy",
+      "role": "privacy",
+      "fetchMethod": "html",
+      "effectiveDate": "2026-09-16",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "States no AI training without explicit opt-in, ZDR for open models with a documentation link, privacy contact, EU and UK representative, and a 30-day account-deletion aim."
+    },
+    {
+      "title": "Fireworks Data Processing Addendum",
+      "url": "https://fireworks.ai/dpa",
+      "role": "dpa",
+      "fetchMethod": "html",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Public PDF labeled v3.4 in search metadata. Clauses 4.3, 4.5, 6.4, 10.1, and 11.2 cover training, ZDR configuration, 30-day subprocessor notice, 10-day objection, 48-hour incident notice, and a 30-day return period."
+    },
+    {
+      "title": "Zero Data Retention documentation",
+      "url": "https://docs.fireworks.ai/guides/security_compliance/data_handling",
+      "role": "retention",
+      "fetchMethod": "native-md",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Native markdown fetched from the .md endpoint. Covers open-model baseline, volatile-memory prompt caching, metadata, Batch API, and Responses API retention."
+    },
+    {
+      "title": "Zero Data Retention policy",
+      "url": "https://docs.fireworks.ai/accounts/zero-data-retention",
+      "role": "zdr",
+      "fetchMethod": "native-md",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Enterprise account-wide enforcement, admin-only, with separate Inference and Training scopes that reject persistent features."
+    },
+    {
+      "title": "Responses API documentation and API reference",
+      "url": "https://docs.fireworks.ai/guides/response-api",
+      "role": "retention",
+      "fetchMethod": "native-md",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Native markdown for the guide and post-responses reference. store defaults to true, responses can be evicted before 30 days, and DELETE removes a stored response."
+    },
+    {
+      "title": "Batch inference documentation",
+      "url": "https://docs.fireworks.ai/guides/batch-inference",
+      "role": "retention",
+      "fetchMethod": "native-md",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Live page marks Batch paused, stops new jobs and dataset uploads, and says stored inputs and outputs will be permanently deleted."
+    },
+    {
+      "title": "Secure Training documentation",
+      "url": "https://docs.fireworks.ai/guides/security_compliance/secure_training",
+      "role": "retention",
+      "fetchMethod": "native-md",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Explains batch queues, retry buffers, checkpoint and adapter retention, 30-day object lifecycle for standard checkpoints and logs, and no training of shared models."
+    },
+    {
+      "title": "Data security documentation",
+      "url": "https://docs.fireworks.ai/guides/security_compliance/data_security",
+      "role": "other",
+      "fetchMethod": "native-md",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Encryption, BYOB and BYOK options, workload isolation, HIPAA support, SOC 2 Type II, and ISO 27001, 27701, and 42001 certifications."
+    },
+    {
+      "title": "Regions documentation",
+      "url": "https://docs.fireworks.ai/deployments/regions",
+      "role": "other",
+      "fetchMethod": "native-md",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Multi-region groupings GLOBAL, US, CANADA, EUROPE, and APAC; new accounts have GLOBAL quota only and all other placements require granted quota."
+    },
+    {
+      "title": "Inference and Dedicated Training Location",
+      "url": "https://docs.fireworks.ai/accounts/inference-and-dedicated-training-location",
+      "role": "other",
+      "fetchMethod": "native-md",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Enterprise, admin-only account-wide compute restriction. Unrestricted and US are the listed settings; storage location is explicitly outside the guarantee."
+    },
+    {
+      "title": "Prompt caching documentation",
+      "url": "https://docs.fireworks.ai/guides/prompt-caching",
+      "role": "other",
+      "fetchMethod": "native-md",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Caching is enabled by default. Serverless caches are per account; dedicated deployments share a cache unless an isolation key is sent. Cached prompts remain in volatile memory from minutes to hours."
+    },
+    {
+      "title": "US-only Serverless",
+      "url": "https://docs.fireworks.ai/serverless/us-only-serverless",
+      "role": "other",
+      "fetchMethod": "native-md",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "US inference endpoint and seven US-scoped model routers; EU-only Serverless requires contacting sales."
+    },
+    {
+      "title": "Fireworks Nexus data security",
+      "url": "https://docs.fireworks.ai/nexus/data-security",
+      "role": "other",
+      "fetchMethod": "native-md",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Nexus is ZDR on every plan. Open models, subprocessors, customer-owned provider accounts, and routing metadata have separate descriptions."
+    },
+    {
+      "title": "Fireworks Nexus Enterprise Controls",
+      "url": "https://docs.fireworks.ai/nexus/enterprise-controls",
+      "role": "other",
+      "fetchMethod": "native-md",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "US is the only Nexus location setting; closed-model calls follow the region configured with the customer's provider."
+    },
+    {
+      "title": "Fireworks Nexus Terms of Service",
+      "url": "https://fireworks.ai/terms-of-service-nexus",
+      "role": "terms",
+      "fetchMethod": "html",
+      "effectiveDate": "2026-12-02",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Canonical URL serves a separate PDF for Nexus Pro and Teams. Sections 3.2, 5.1, 6.2 to 6.4, and 10 cover provider keys, Model Terms, content handling, routing metadata, and Delaware arbitration."
+    },
+    {
+      "title": "Fireworks Nexus Data Processing Addendum",
+      "url": "https://fireworks.ai/data-processing-addendum-nexus",
+      "role": "dpa",
+      "fetchMethod": "html",
+      "effectiveDate": "2026-12-02",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Separate public PDF for Nexus. Sections 4.1 to 4.4, 5.1, and 8.1 state content retention, scoring and search disclosures, 10-day subprocessor notice, and detailed retention periods."
+    },
+    {
+      "title": "Fireworks Trust Center subprocessors",
+      "url": "https://trust.fireworks.ai/subprocessors",
+      "role": "subprocessors",
+      "fetchMethod": "keenable",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Rendered with live Keenable fetch. The public table reports 21 subprocessors, including cloud infrastructure, CDN, support, collaboration, and Exa for Nexus web search."
+    }
+  ],
+  "matrix": [
+    {
+      "label": "Serverless open-model inference",
+      "processor": "Fireworks",
+      "training": "Terms section 3.6 bars using Content to train Fireworks models or improve the Service; the DPA forbids training shared or foundational models",
+      "retention": "Prompts and generations exist only in volatile memory for the request; token-count metadata is logged; prompt caching can hold prompts and KV caches in volatile memory for minutes to hours",
+      "zdr": "Default for open models; Enterprise can enforce an account-wide policy that rejects persistent features",
+      "hipaa": "Documentation says Fireworks is HIPAA compliant; public review found no BAA text",
+      "notes": "Safety screening may run on Content. The account-wide policy does not delete data stored before enforcement and does not govern third-party MCP servers or web-search destinations.",
+      "sourceUrl": "https://docs.fireworks.ai/guides/security_compliance/data_handling"
+    },
+    {
+      "label": "Responses API",
+      "processor": "Fireworks",
+      "training": "The Terms training ban is stated separately from the inference retention carve-out",
+      "retention": "store defaults to true; prompts, model responses, and tool calls are kept for up to 30 days and may be evicted sooner; DELETE removes a stored response; store=false avoids storage",
+      "zdr": "Not ZDR by default on this endpoint; store=false or the Enterprise enforcement policy is required",
+      "hipaa": "No endpoint-specific BAA was found",
+      "notes": "The DPA conditions its no-retention promise on Fireworks ZDR configuration, which includes setting store=false for this endpoint.",
+      "sourceUrl": "https://docs.fireworks.ai/guides/response-api"
+    },
+    {
+      "label": "Batch API",
+      "processor": "Fireworks",
+      "training": "No training use is stated for batch jobs",
+      "retention": "Live docs say Batch is paused, new jobs and dataset uploads are refused, and all stored input datasets and job outputs will be permanently deleted",
+      "zdr": "Explicitly outside ZDR when available; the account enforcement policy rejects batch jobs",
+      "hipaa": "No batch-specific BAA was found",
+      "notes": "The standard DPA retention carve-out names the Responses API and prompt caching but does not name batch datasets.",
+      "sourceUrl": "https://docs.fireworks.ai/guides/batch-inference"
+    },
+    {
+      "label": "Dedicated deployments and custom models",
+      "processor": "Fireworks dedicated GPU deployments or customer uploaded and imported models",
+      "training": "No training of Fireworks shared models is stated for deployment inference",
+      "retention": "Prompt and generation handling follows the open-model baseline; shared prompt caches can reveal cached-prefix timing unless an isolation key is used; model artifacts follow their own lifecycle",
+      "zdr": "Prompts follow baseline ZDR, while the account policy rejects custom model uploads, imports, and quantization when enforced",
+      "hipaa": "Fireworks describes HIPAA support, with no public deployment-specific BAA",
+      "notes": "Deployments can use GLOBAL, US, CANADA, EUROPE, or APAC multi-region placement, but new accounts only have GLOBAL quota. The newer account-wide location control permits unrestricted or US and governs compute, not storage.",
+      "sourceUrl": "https://docs.fireworks.ai/deployments/regions"
+    },
+    {
+      "label": "Training and fine-tuning",
+      "processor": "Fireworks Training API with serverless or dedicated training",
+      "training": "Customer fine-tuning updates the selected model; docs say Fireworks does not use training data to train Fireworks-owned or shared models and the DPA bans training shared or foundational models",
+      "retention": "Batches and results pass through queues and retry buffers; standard checkpoints and customer-visible logs and metrics use a 30-day object lifecycle, which is not a cap on all records, profiles, exported models, or backups",
+      "zdr": "Enterprise ZDR enforcement can reject supervised fine-tuning, DPO, reinforcement fine-tuning, forward and backward passes, optimizer steps, sampling, and checkpoints; off by default",
+      "hipaa": "No training-specific BAA was found",
+      "notes": "Serverless training is blocked while an account location restriction is set; dedicated training is supported with an explicit region inside the restriction.",
+      "sourceUrl": "https://docs.fireworks.ai/guides/security_compliance/secure_training"
+    },
+    {
+      "label": "Nexus with Fireworks open models",
+      "processor": "Fireworks through the Nexus coding router",
+      "training": "Nexus Terms section 6.3 and Nexus DPA section 4.1 say Fireworks does not use Content to train or improve any model",
+      "retention": "Nexus does not store prompts, responses, code, tool calls, or traces; routing metadata is de-identified after 30 days; security data lasts 13 months under the Nexus DPA",
+      "zdr": "ZDR on every Nexus plan, including Pro, Team, and Enterprise",
+      "hipaa": "Nexus DPA section 3.4 says customers may not submit protected health information unless the parties agree in writing",
+      "notes": "Nexus has separate Terms and DPA from the API. Model access controls apply only to Fireworks open models and do not yet cover Anthropic or OpenAI models.",
+      "sourceUrl": "https://docs.fireworks.ai/nexus/data-security"
+    },
+    {
+      "label": "Nexus closed models with a customer's own keys",
+      "processor": "Anthropic, OpenAI, Amazon Bedrock, or another provider under customer credentials",
+      "training": "Follows the model provider's terms; Fireworks assigns Output rights subject to applicable Model Terms",
+      "retention": "Fireworks does not control how long the provider keeps Content; stored provider keys are deleted on removal or within 30 days after account closure",
+      "zdr": "Nexus stays ZDR on the Fireworks side, but the provider's own settings determine practical retention",
+      "hipaa": "Not established for third-party provider-key traffic",
+      "notes": "With a US location restriction, calls follow the region configured in the customer's provider account and may be processed outside the US; the provider is the customer's vendor, not a Fireworks subprocessor.",
+      "sourceUrl": "https://fireworks.ai/terms-of-service-nexus"
+    },
+    {
+      "label": "Nexus models reached through Fireworks accounts",
+      "processor": "Third-party model providers, a scoring model, and a web-search provider under Fireworks accounts",
+      "training": "Applicable Model Terms still bind the customer; Fireworks says it uses routing metadata to improve routing only after de-identification",
+      "retention": "Provider retention is governed by subprocessor terms; Nexus routing metadata is de-identified after 30 days",
+      "zdr": "Fireworks does not store Content itself, but third-party provider retention is separate",
+      "hipaa": "No combined third-party BAA is documented",
+      "notes": "Nexus DPA section 4.3 permits limited request portions to reach a scoring model and web-search queries to reach a search provider. The public list names Exa for Nexus web search.",
+      "sourceUrl": "https://fireworks.ai/data-processing-addendum-nexus"
+    }
+  ],
+  "contractGaps": [
+    {
+      "topic": "Contractual ZDR expressly excludes stateful features",
+      "severity": "carve-out",
+      "summary": "Terms section 3.6 promises no training and no retention past response delivery for inference, but the same clause puts the Response API, training, fine-tuning, and agent features outside that commitment. The live docs set a 30-day maximum only for stored Responses API history.",
+      "quote": "For clarity, our Zero Data Retention commitment applies to your use of the Service for inference. It does not apply to any feature of the Service that, by design, requires the retention or further processing of data beyond the time needed to generate and deliver Output — including, among other things, the Response API and any training, fine-tuning, or agent features.",
+      "contractSource": "https://fireworks.ai/terms-of-service",
+      "docSource": "https://docs.fireworks.ai/guides/response-api"
+    },
+    {
+      "topic": "DPA retention promise depends on customer configuration",
+      "severity": "gap",
+      "summary": "The DPA states the no-retention duty only when the customer uses the documented ZDR configuration. Configuration errors can remove the contractual protection, and Response API storage plus prompt caching are named exceptions.",
+      "quote": "Except as described below, Company shall not retain Customer's prompt inputs or model outputs beyond the lifecycle of the applicable request.",
+      "contractSource": "https://fireworks.ai/dpa",
+      "docSource": "https://docs.fireworks.ai/guides/response-api"
+    },
+    {
+      "topic": "Batch storage sits outside the ZDR definition",
+      "severity": "gap",
+      "summary": "Batch datasets and outputs required storage on the old path, but the public DPA carve-out does not name batch. The live docs now say the product is paused and stored data will be deleted, which is a product notice rather than an ongoing contract term.",
+      "quote": "Zero Data Retention does not apply to Batch API, which requires dataset storage",
+      "contractSource": "https://fireworks.ai/dpa",
+      "docSource": "https://docs.fireworks.ai/guides/batch-inference"
+    },
+    {
+      "topic": "Location restriction governs compute but not stored data",
+      "severity": "undefined-term",
+      "summary": "Enterprise admins can pin inference and dedicated training to the US, but the documentation states that storage location is not part of the guarantee. Nexus closed-model calls with the customer's keys follow the customer's own provider region.",
+      "quote": "The setting governs where inference and dedicated training run, not where data is stored.",
+      "contractSource": "https://fireworks.ai/terms-of-service",
+      "docSource": "https://docs.fireworks.ai/accounts/inference-and-dedicated-training-location"
+    },
+    {
+      "topic": "Provider-key retention is outside Fireworks control",
+      "severity": "carve-out",
+      "summary": "Nexus sends Content to a customer's model provider under that customer's key. Fireworks provides routing and ZDR for its own systems but explicitly does not control the provider's retention.",
+      "quote": "Fireworks does not control how long a provider retains Your Content when a request is sent under your Provider Key.",
+      "contractSource": "https://fireworks.ai/terms-of-service-nexus",
+      "docSource": "https://docs.fireworks.ai/nexus/data-security"
+    },
+    {
+      "topic": "Limited request excerpts can reach scoring and search subprocessors",
+      "severity": "carve-out",
+      "summary": "Nexus DPA section 4.3 authorizes limited portions of a request to a scoring model and web-search queries to a search provider. Those parties are listed as subprocessors, but the contract does not define the maximum excerpt or search-query scope.",
+      "quote": "To select a model, the Services may send limited portions of a request to a Sub-processor scoring model, and web search queries to a Sub-processor search provider.",
+      "contractSource": "https://fireworks.ai/data-processing-addendum-nexus",
+      "docSource": "https://trust.fireworks.ai/subprocessors"
+    }
+  ],
+  "subprocessors": {
+    "listType": "public",
+    "url": "https://trust.fireworks.ai/subprocessors",
+    "noticeDays": 30,
+    "count": 21,
+    "summary": "The public Trust Center table lists 21 subprocessors across cloud infrastructure, CDN, hosting, support, collaboration, and web search. Standard DPA clause 6.4 gives 30 days' notice and a 10-day objection window. The separate Nexus DPA shortens new-subprocessor notice to 10 days and includes model providers reached through Fireworks accounts.",
+    "namedVendors": [
+      "Amazon Web Services",
+      "Google Cloud Platform",
+      "Oracle Cloud Infrastructure",
+      "CloudFlare",
+      "Vercel",
+      "Pylon",
+      "Linear",
+      "Discord Inc.",
+      "Slack",
+      "Lambda Labs",
+      "Crusoe",
+      "Vultr",
+      "CoreWeave",
+      "DigitalOcean",
+      "Fluidstack",
+      "TensorWave",
+      "IREN",
+      "GMI",
+      "Era4",
+      "Alibaba Cloud",
+      "Exa"
+    ]
+  },
+  "relays": [
+    {
+      "model": "Nexus Auto and directly selected Fireworks open models",
+      "mode": "Fireworks-hosted open-weight inference",
+      "operator": "Fireworks",
+      "jurisdiction": "GLOBAL deployment default; US-only serverless routers available; no storage-location guarantee",
+      "notes": "Baseline ZDR applies to prompts and generations; Nexus adds a no-storage promise across all plans.",
+      "sourceUrl": "https://docs.fireworks.ai/nexus/data-security"
+    },
+    {
+      "model": "Anthropic, OpenAI, and Amazon Bedrock models routed with a Provider Key",
+      "mode": "Nexus closed-model routing under the customer's credentials",
+      "operator": "The selected third-party provider",
+      "jurisdiction": "Region configured by the customer with that provider; Fireworks picks no region and calls may be processed outside the US",
+      "notes": "The provider is the customer's vendor rather than a Fireworks subprocessor, and Fireworks does not control provider retention.",
+      "sourceUrl": "https://fireworks.ai/terms-of-service-nexus"
+    },
+    {
+      "model": "Third-party models and scoring or search services reached through Fireworks accounts",
+      "mode": "Nexus routing through Fireworks-owned provider accounts",
+      "operator": "Third-party model, scoring, and web-search providers",
+      "jurisdiction": "Not uniformly disclosed; individual Trust Center entries list countries such as the United States and European Union locations",
+      "notes": "These providers act as Fireworks subprocessors under the Nexus DPA; Exa is named for Nexus web search.",
+      "sourceUrl": "https://fireworks.ai/data-processing-addendum-nexus"
+    }
+  ],
+  "changelog": [
+    {
+      "date": "2026-12-10",
+      "title": "Account ZDR enforcement, batch retirement, and split Nexus terms since September 2026",
+      "summary": "Against the 2026-09-30 provider row, the Live Terms now contractually bar training on Content and define inference ZDR, the DPA carries the no-training and configuration-based no-retention clauses, a new Enterprise account ZDR policy can reject persistent features, Batch is paused with stored data scheduled for deletion, and Nexus has its own December 2026 Terms and DPA with ZDR on every plan. These changes strengthen the Clean rating but add explicit product carve-outs and third-party provider paths.",
+      "sourceUrl": "https://docs.fireworks.ai/guides/security_compliance/data_handling",
+      "comparedTo": "2026-09-30",
+      "quotes": [
+        {
+          "label": "Enterprise enforcement",
+          "text": "A few features do store customer content, such as stored responses, batch jobs, and training."
+        },
+        {
+          "label": "Batch status",
+          "text": "Batch is paused."
+        },
+        {
+          "label": "Response retention",
+          "text": "Stored conversation data is kept for up to 30 days and is automatically deleted no later than that."
+        },
+        {
+          "label": "Nexus baseline",
+          "text": "Nexus is Zero Data Retention (ZDR) on every account and every plan: Pro, Team, and Enterprise."
+        },
+        {
+          "label": "Contract clause",
+          "text": "We will not use your Content to train our own models or to improve the Service."
+        }
+      ]
+    }
+  ]
+}

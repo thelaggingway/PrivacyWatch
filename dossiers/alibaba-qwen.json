@@ -1,0 +1,331 @@
+{
+  "providerId": "alibaba-qwen",
+  "lastUpdated": "2026-12-10",
+  "summary": "Qwen ships on two separate contracts. Alibaba Cloud International (Model Studio, DashScope international domains, regions in Singapore, Frankfurt, Tokyo, Hong Kong, US Virginia and Beijing) is governed by the Product Terms last updated 20 November 2026 and the Membership Agreement updated 10 September 2026: contracting entity Alibaba Cloud (Singapore) Private Limited for customers outside the EU, UK, Switzerland, US and Malaysia, Singapore law, and a §4.48 Model Studio clause that bars training on Member Content without separate consent. Aliyun Bailian (百炼 / Model Studio on the China site, DashScope China domains) is a different contract with 通义云启（杭州）信息技术有限公司 effective 2 September 2026, governed by mainland Chinese law with disputes at the Hangzhou Xihu court, and it is the only side with a written promise to keep dialogue data for the shortest period necessary to provide the service. Neither side publishes a zero-retention option for Model Studio, a China-side data processing agreement, or a China-side subprocessor notice mechanism. The international privacy policy still names China as a transfer destination.",
+  "corporate": {
+    "entity": "Alibaba Cloud (Singapore) Private Limited (international Model Studio contract for customers outside the EU, UK, Switzerland, US and Malaysia); 通义云启（杭州）信息技术有限公司 (Tongyi Yunqi (Hangzhou) Information Technology Co., Ltd.) for Aliyun Bailian in mainland China",
+    "jurisdiction": "Singapore for the international contract; China (mainland) for Aliyun Bailian",
+    "address": "51 Bras Basah Road, #03-06 Lazada One, Singapore 189554 (Data Protection Officer address in the international Privacy Policy); no street address is published in the Bailian agreement, which names the Hangzhou Xihu District People's Court as the forum",
+    "parentEntity": "Alibaba Group. Bailian operates on the same Alibaba Cloud China account system, but the Bailian agreement is signed with 通义云启, not with 阿里云计算有限公司",
+    "governingLaw": "International: laws of Singapore (Product Terms §5.8, Membership Agreement §13.9), with England and Wales law substituted for some European customers by addendum. Bailian: 中华人民共和国大陆法律 (mainland PRC law, Bailian agreement §12.1)",
+    "disputeResolution": "International: exclusive jurisdiction of the Singapore courts under Product Terms §5.8, but Membership Agreement §13.9 sends disputes to SIAC arbitration seated in Singapore with three arbitrators. Bailian: negotiation first, then suit at 杭州市西湖区人民法院 (the People's Court of Xihu District, Hangzhou).",
+    "euUkRep": "International: EEA customers contract with Alibaba (Netherlands) B.V. and UK and Swiss customers with Alibaba Cloud (Europe) Limited under the Membership Agreement; Alibaba Cloud US LLC and Alibaba Cloud LLC rely on the EU-U.S. Data Privacy Framework, its UK extension and the Swiss-U.S. DPF. Bailian: none published.",
+    "privacyContact": "DPO_Intl@alibabacloud.com (international); modelstudio@service.aliyun.com, 15-day reply (Bailian)"
+  },
+  "sources": [
+    {
+      "title": "Alibaba Cloud International Website Product Terms of Service",
+      "url": "https://www.alibabacloud.com/help/en/legal/latest/alibaba-cloud-international-website-product-terms-of-service-v-3-8-0",
+      "role": "terms",
+      "fetchMethod": "html",
+      "effectiveDate": "2026-11-20",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Page header reads Last Updated:Nov 20, 2026; an earlier crawl of the same URL shows Oct 19, 2026. §4.48 covers Model Studio, including the no-training clause, the cross-border transfer clause, and the third-party model marketplace carve-out. §5.8 sets Singapore law and Singapore courts."
+    },
+    {
+      "title": "Alibaba Cloud International Website Membership Agreement",
+      "url": "https://www.alibabacloud.com/help/en/legal/latest/alibaba-cloud-international-website-membership-agreement",
+      "role": "terms",
+      "fetchMethod": "html",
+      "effectiveDate": "2026-09-10",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Last Updated:Sep 10, 2026. Opening paragraph allocates the contracting entity by billing address; §13.9 sets Singapore law and SIAC arbitration; §2.12 allows transfer of non-personal data to affiliates and sub-contractors in other jurisdictions."
+    },
+    {
+      "title": "Data Processing Addendum to Alibaba Cloud Membership Agreement",
+      "url": "https://www.alibabacloud.com/help/en/legal/latest/fe2cxg",
+      "role": "dpa",
+      "fetchMethod": "html",
+      "effectiveDate": "2023-11-29",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Last Updated:Nov 29, 2023. Forms part of the international Membership Agreement and applies only where GDPR or UK GDPR binds the customer. Clause 4(d) grants general authorisation for subcontractors with a list behind Alibaba Cloud login, at least 10 working days' notice of changes, and a reasoned objection right."
+    },
+    {
+      "title": "Alibaba Cloud International Website Privacy Policy",
+      "url": "https://www.alibabacloud.com/help/en/legal/latest/alibaba-cloud-international-website-privacy-policy",
+      "role": "privacy",
+      "fetchMethod": "html",
+      "effectiveDate": "2026-09-04",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Last Updated:Sep 04, 2026. Covers account and personal data rather than Member Content. Names China among overseas transfer destinations, gives account-lifetime retention for most data, and puts deletion within 30 days of termination in the South Korea transfer table."
+    },
+    {
+      "title": "Model Studio: Region and service deployment scope",
+      "url": "https://www.alibabacloud.com/help/en/model-studio/regions",
+      "role": "catalog",
+      "fetchMethod": "html",
+      "effectiveDate": "2026-12-10",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Last Updated:Dec 10, 2026. Six regions with per-region access domains; the DashScope domain no longer supports new features from 30 September 2026; each region's workspace selects a service deployment scope such as International/Global or EU."
+    },
+    {
+      "title": "Model Studio: Security certifications and privacy notice",
+      "url": "https://www.alibabacloud.com/help/en/model-studio/privacy-notice",
+      "role": "privacy",
+      "fetchMethod": "html",
+      "effectiveDate": "2026-10-11",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Last Updated:Oct 11, 2026. SOC 2 with an unqualified opinion; 'never use your data for model training'; and the statement that Model Studio stores data generated from model and application calls."
+    },
+    {
+      "title": "Model Studio FAQ (international site)",
+      "url": "https://www.alibabacloud.com/help/en/model-studio/faq-about-alibaba-cloud-model-studio",
+      "role": "faq",
+      "fetchMethod": "html",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "The answer on whether Model Studio saves call data now repeats the no-training line and defers to the Product Terms instead of giving a retention period; the console Experience Center keeps up to 100 conversations with no time limit."
+    },
+    {
+      "title": "Qwen & Wan Training Data Transparency and Governance",
+      "url": "https://www.alibabacloud.com/help/en/model-studio/qwen-and-wan-training-data-disclosure",
+      "role": "faq",
+      "fetchMethod": "html",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Undated product page stating that Model Studio does not use customer business data to develop or improve models without explicit consent."
+    },
+    {
+      "title": "阿里云百炼服务协议 (Aliyun Bailian Service Agreement)",
+      "url": "https://terms.alicdn.com/legal-agreement/terms/common_platform_service/20230728213935489/20230728213935489.html",
+      "role": "terms",
+      "fetchMethod": "html",
+      "effectiveDate": "2026-09-02",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "生效日期：2026年09月02日. §1.1 names 通义云启（杭州）信息技术有限公司 as the signing party; §6.2.4 bars unauthorised use of customer business data; §6.2.5 promises the shortest necessary retention for dialogue data and no training without authorisation; §6.2.7 sets a buffer period before deletion; §12 sets mainland law and the Xihu court."
+    },
+    {
+      "title": "阿里云百炼隐私政策 (Aliyun Bailian Privacy Policy)",
+      "url": "https://terms.alicdn.com/legal-agreement/terms/privacy_policy_full/20230801173543354/20230801173543354.html",
+      "role": "privacy",
+      "fetchMethod": "html",
+      "effectiveDate": "2024-04-30",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "生效日期：2024年4月30日, 更新日期：2024年4月23日. Covers account and personal information; states that data generated in mainland operations is stored in the PRC; contact modelstudio@service.aliyun.com with a 15-day reply."
+    },
+    {
+      "title": "合规资质与隐私说明 (Bailian compliance and privacy notice)",
+      "url": "https://help.aliyun.com/zh/model-studio/privacy-notice",
+      "role": "privacy",
+      "fetchMethod": "html",
+      "effectiveDate": "2026-10-11",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Chinese counterpart of the international notice, same SOC 2 and no-training text, and the same statement that Bailian stores data generated from model and application calls."
+    },
+    {
+      "title": "地域和服务部署范围 (Bailian regions, Chinese)",
+      "url": "https://help.aliyun.com/zh/model-studio/regions",
+      "role": "catalog",
+      "fetchMethod": "html",
+      "effectiveDate": "2026-12-07",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "更新时间：Dec 07, 2026. Same six regions and scopes as the English page; adds the US DashScope domain (dashscope-us.aliyuncs.com) that the English page marks as not supported for DashScope."
+    },
+    {
+      "title": "百炼 FAQ (Bailian FAQ, Chinese)",
+      "url": "https://help.aliyun.com/zh/model-studio/faq-about-alibaba-cloud-model-studio",
+      "role": "faq",
+      "fetchMethod": "html",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Answers the question of whether Bailian saves call data by repeating the no-training line and pointing to the Bailian Service Agreement rather than to an international page."
+    },
+    {
+      "title": "阿里云法律声明及隐私权政策 (Alibaba Cloud China Legal Notice and Privacy Policy)",
+      "url": "https://terms.aliyun.com/legal-agreement/terms/suit_bu1_ali_cloud/suit_bu1_ali_cloud202107091605_49213.html",
+      "role": "privacy",
+      "fetchMethod": "html",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Account-level policy incorporated by Bailian §2.2.1; read for context only, since Bailian's own privacy policy and agreement govern the service data."
+    },
+    {
+      "title": "Bailian data processing agreement path",
+      "url": "https://help.aliyun.com/zh/model-studio/data-processing-agreement",
+      "role": "dpa",
+      "fetchMethod": "html",
+      "retrieved": "2026-12-10",
+      "status": "dead",
+      "notes": "HTTP 200 with a 404 error page body. The 相关协议 page lists only the service agreement, the SLA, the trial-features notice, an AOQ SDK privacy policy, the open-source model terms and the third-party model terms, so no China DPA is published."
+    },
+    {
+      "title": "Public subprocessor list path (international)",
+      "url": "https://www.alibabacloud.com/help/en/legal/latest/sub-processor-list",
+      "role": "subprocessors",
+      "fetchMethod": "html",
+      "retrieved": "2026-12-10",
+      "status": "dead",
+      "notes": "404. The DPA points to a subcontractor list 'accessible when You login to Your Alibaba Cloud account', so the public site hosts no list."
+    }
+  ],
+  "matrix": [
+    {
+      "label": "International Model Studio, outside the EU, UK, Switzerland, US and Malaysia (dashscope-intl, Singapore and other regions)",
+      "processor": "Alibaba Cloud (Singapore) Private Limited",
+      "training": "Off without separate consent. Product Terms §4.48.1(e): the provider will not use Member Content to develop or improve Model Studio models unless the customer consents separately. Model Studio docs add 「阿里云严格保护数据隐私，绝不会将您的数据用于模型训练」 in Chinese, and the English page says 'will never use your data for model training'.",
+      "retention": "No period in the contract. Model Studio stores data generated from model and application calls, and the docs say request data is stored in the selected region. The Product Terms only require deletion after termination under applicable law; the privacy policy's account-lifetime rule covers account data, not Member Content.",
+      "zdr": "Not offered for Model Studio. No zero-retention tier, API parameter or contract clause is published; the international DPA grants delete-or-return on termination only.",
+      "hipaa": "No BAA published; HIPAA is not addressed in the Product Terms or the DPA.",
+      "notes": "DashScope domain (dashscope-intl.aliyuncs.com) stops receiving new features from 30 September 2026; the dedicated workspace domain is the recommended access point. Third-party models bought through the Model Studio marketplace fall outside §4.48 and are governed by the vendor's own terms.",
+      "sourceUrl": "https://www.alibabacloud.com/help/en/legal/latest/alibaba-cloud-international-website-product-terms-of-service-v-3-8-0"
+    },
+    {
+      "label": "International Model Studio, EU, UK and Switzerland (Alibaba (Netherlands) B.V. / Alibaba Cloud (Europe) Limited)",
+      "processor": "Alibaba (Netherlands) B.V. or Alibaba Cloud (Europe) Limited",
+      "training": "Same no-training rule as the rest of the international Product Terms.",
+      "retention": "No period in the contract; the GDPR-oriented DPA adds delete-or-return at termination and at the customer's choice, with a backup carve-out.",
+      "zdr": "Not offered. The DPA is a processor contract, not a retention limit.",
+      "hipaa": "No BAA published.",
+      "notes": "This is the only slice of the international service with a contractual subprocessor notice mechanism: at least 10 working days' notice, an objection right, and full liability for subcontractors.",
+      "sourceUrl": "https://www.alibabacloud.com/help/en/legal/latest/fe2cxg"
+    },
+    {
+      "label": "International Model Studio in the China (Beijing) region",
+      "processor": "Alibaba Cloud (Singapore) Private Limited",
+      "training": "Same no-training rule.",
+      "retention": "Data stays in Beijing under the region rule; no period is published.",
+      "zdr": "Not offered.",
+      "hipaa": "No BAA published.",
+      "notes": "China-based customers on the international site can choose Beijing, so a Singapore contract can still place data in the PRC. This is the one place where the two contracts touch the same data-residency ground.",
+      "sourceUrl": "https://www.alibabacloud.com/help/en/model-studio/regions"
+    },
+    {
+      "label": "Aliyun Bailian, mainland China (dashscope.aliyuncs.com, Bailian console)",
+      "processor": "通义云启（杭州）信息技术有限公司",
+      "training": "Off without authorisation, with narrower wording than the international contract. Bailian §6.2.5: 「我们不会在未获您授权的情况下使用您的对话数据训练我们的模型。」 The subject is dialogue data (对话数据), not all business data, and the trigger is authorisation rather than separate consent.",
+      "retention": "The only written day-free retention promise on either side: §6.2.5 says dialogue data is kept for 「提供服务所必需的最短时间」 (the shortest time necessary to provide the service). §6.2.7 adds a buffer period after expiry or termination, set by each product's own terms, before all customer business data is deleted.",
+      "zdr": "Not offered. No zero-retention option is published in the agreement, the privacy policy or the docs.",
+      "hipaa": "No BAA published.",
+      "notes": "Data stays in the selected country or region under §6.2.8; choosing a region outside mainland China moves the data offshore and puts the export-compliance duty on the customer. The 2024 privacy policy still governs account personal information and predates the 2026 agreement.",
+      "sourceUrl": "https://terms.alicdn.com/legal-agreement/terms/common_platform_service/20230728213935489/20230728213935489.html"
+    },
+    {
+      "label": "Bailian third-party model APIs (云市场 三方模型API服务)",
+      "processor": "The third-party model vendor named in the marketplace terms; 通义云启 is not responsible",
+      "training": "Not set by Bailian: the vendor's own agreement governs.",
+      "retention": "Not set by Bailian: storage, deletion and content filtering follow the vendor's agreement under §6.2.9.",
+      "zdr": "Not set by Bailian.",
+      "hipaa": "No BAA published.",
+      "notes": "Bailian §5.3.2 and the marketplace agreement apply, and the vendor is the invoicing party. A Bailian customer can therefore be on a different contract for the same account.",
+      "sourceUrl": "https://terms.alicdn.com/legal-agreement/terms/common_platform_service/20230728213935489/20230728213935489.html"
+    }
+  ],
+  "contractGaps": [
+    {
+      "topic": "No retention period for API data on either side; the China FAQ points at the wrong contract",
+      "severity": "gap",
+      "summary": "Both docs pages say Model Studio stores data generated from calls, and neither contract states how long. The Chinese FAQ sends readers to the Bailian Service Agreement for data handling, but the Chinese-language copy of the international FAQ on alibabacloud.com/help/zh still cites the international Product Terms for the same question. A mainland customer therefore has no reliable pointer to which retention rule applies.",
+      "quote": "根据相关法律法规要求，阿里云百炼将存储模型与应用调用时产生的数据。",
+      "contractSource": "https://terms.alicdn.com/legal-agreement/terms/common_platform_service/20230728213935489/20230728213935489.html",
+      "docSource": "https://help.aliyun.com/zh/model-studio/privacy-notice"
+    },
+    {
+      "topic": "The international Product Terms still allow broad cross-border transfer of Member Content",
+      "severity": "carve-out",
+      "summary": "The region page promises that user static data stays in the chosen region, but Product Terms §4.48.1(g)(viii) separately says Member Content will be transferred to, stored and processed wherever Alibaba Cloud, its affiliates or sub-contractors run Model Studio facilities. The transfer clause does not defer to the region choice, so a Frankfurt or EU-scope customer has a contract sentence that permits movement beyond the region.",
+      "quote": "the Member Content you provide to Alibaba Cloud will be transferred to, stored, and processed in the country where Alibaba Cloud, its affiliates, or its sub-contractors maintain facilities for Model Studio Service.",
+      "contractSource": "https://www.alibabacloud.com/help/en/legal/latest/alibaba-cloud-international-website-product-terms-of-service-v-3-8-0",
+      "docSource": "https://www.alibabacloud.com/help/en/model-studio/regions"
+    },
+    {
+      "topic": "China training ban covers dialogue data only and runs on authorisation, not separate consent",
+      "severity": "carve-out",
+      "summary": "Bailian §6.2.5 protects 对话数据, the narrower Chinese term for dialogue or chat data, while §6.2.4's no-unauthorised-use rule and the docs' blanket 「绝不会将您的数据用于模型训练」 cover customer business data generally. Neither clause defines dialogue data, and the Chinese clause has no 'separate' consent qualifier, so an authorisation given in the general terms could be read as enough. The promise sits in the agreement, not in the 2024 privacy policy, which has no training clause. The retention half of the same clause is quoted in the matrix.",
+      "quote": "我们不会在未获您授权的情况下使用您的对话数据训练我们的模型。",
+      "contractSource": "https://terms.alicdn.com/legal-agreement/terms/common_platform_service/20230728213935489/20230728213935489.html",
+      "docSource": "https://help.aliyun.com/zh/model-studio/privacy-notice"
+    },
+    {
+      "topic": "Marketplace models on the international site sit outside the Model Studio training and transfer terms",
+      "severity": "carve-out",
+      "summary": "§4.48.2 puts third-party Model Service on the Alibaba Cloud Marketplace Supplemental and the vendor's own terms, and Bailian §6.2.9 does the same in China. The no-training and region promises in §4.48.1 and §6.2.5 do not reach those models, so a customer mixing Qwen with a marketplace model is on two data regimes in one console.",
+      "quote": "If you choose to use an AI model, application or service provided by a third party (“ Third-party Service ”) listed on Model Studio, you should review, accept and abide by the applicable third-party service or licensing terms",
+      "contractSource": "https://www.alibabacloud.com/help/en/legal/latest/alibaba-cloud-international-website-product-terms-of-service-v-3-8-0"
+    },
+    {
+      "topic": "No public subprocessor list and no China-side DPA",
+      "severity": "gap",
+      "summary": "The international DPA gives EEA and UK customers at least 10 working days' notice of subcontractor changes and an objection right, but the list itself is behind the Alibaba Cloud console and the public site returns 404 for it. Bailian publishes neither a DPA nor a subprocessor list, so mainland customers have no notice or objection mechanism at all. The provider row's earlier China-based subprocessors could not be re-verified from primary sources.",
+      "quote": "shall maintain an up-to-date list of such subcontractors here (accessible when You login to Your Alibaba Cloud account), which it shall update with details of any change in such subcontractors at least 10 working days before any such change",
+      "contractSource": "https://www.alibabacloud.com/help/en/legal/latest/fe2cxg"
+    },
+    {
+      "topic": "Two dispute forums in the international contract",
+      "severity": "conflict",
+      "summary": "The Product Terms give the Singapore courts exclusive jurisdiction, while the Membership Agreement that the Product Terms sit under sends disputes to SIAC arbitration with three arbitrators. No clause states which controls when both apply to a Model Studio dispute.",
+      "quote": "The parties to the Terms hereby submit to the exclusive jurisdiction of the courts of Singapore.",
+      "contractSource": "https://www.alibabacloud.com/help/en/legal/latest/alibaba-cloud-international-website-product-terms-of-service-v-3-8-0",
+      "docSource": "https://www.alibabacloud.com/help/en/legal/latest/alibaba-cloud-international-website-membership-agreement"
+    }
+  ],
+  "subprocessors": {
+    "listType": "on-request",
+    "url": "https://www.alibabacloud.com/help/en/legal/latest/fe2cxg",
+    "noticeDays": 10,
+    "summary": "The international DPA grants general authorisation for subcontractors, requires full liability for them, and says the list is kept up to date behind the Alibaba Cloud login with at least 10 working days' notice of changes and a reasoned objection right; that right is tied to the DPA, which applies only where GDPR or UK GDPR binds the customer. No vendor is named on a public page, and the public list path returns 404. The international privacy policy names China among overseas transfer destinations. Bailian publishes no DPA, no list and no notice period.",
+    "namedVendors": []
+  },
+  "changelog": [
+    {
+      "date": "2026-11-20",
+      "title": "International Product Terms reissued; Model Studio training and transfer clauses unchanged",
+      "summary": "The international Product Terms moved from the Oct 19, 2026 version to Nov 20, 2026. §4.48.1(e) keeps the separate-consent no-training rule and §4.48.1(g)(viii) keeps the broad cross-border transfer clause, so the values in the provider row still hold.",
+      "sourceUrl": "https://www.alibabacloud.com/help/en/legal/latest/alibaba-cloud-international-website-product-terms-of-service-v-3-8-0",
+      "comparedTo": "2026-09-30",
+      "quotes": [
+        {
+          "label": "§4.48.1(e), live Dec 2026",
+          "text": "Alibaba Cloud will not use your Member Content to develop or improve the models on Model Studio, unless you separately provide your consent."
+        },
+        {
+          "label": "§4.48.1(g)(viii), live Dec 2026",
+          "text": "This may be a jurisdiction different from your location, and as such, the Content may need to be transferred across borders."
+        }
+      ]
+    },
+    {
+      "date": "2026-12-10",
+      "title": "Bailian agreement effective September 2, 2026 adds the shortest-necessary retention promise",
+      "summary": "The current Bailian Service Agreement, signed with 通义云启（杭州）信息技术有限公司, promises the shortest necessary retention for dialogue data and no training without authorisation, under mainland Chinese law with the Xihu court as forum. The provider row covers the international site only, so the China contract is new information for this row.",
+      "sourceUrl": "https://terms.alicdn.com/legal-agreement/terms/common_platform_service/20230728213935489/20230728213935489.html",
+      "comparedTo": "2026-09-30",
+      "quotes": [
+        {
+          "label": "§6.2.5, training half",
+          "text": "我们不会在未获您授权的情况下使用您的对话数据训练我们的模型。"
+        },
+        {
+          "label": "§12.1",
+          "text": "本协议之订立、生效、解释、修订、补充、终止、执行与争议解决均适用中华人民共和国大陆法律。"
+        },
+        {
+          "label": "§6.2.5, retention half",
+          "text": "在遵循相关法律法规的基础上，我们承诺仅在提供服务所必需的最短时间内保留您的对话数据。"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-10",
+      "title": "International FAQ no longer describes a retention behaviour for call data",
+      "summary": "The international FAQ answer on whether Model Studio saves call data now repeats the no-training sentence and points to the Product Terms; a March 2026 crawl of the same page said direct API calls were not saved and the assistant API kept history with no expiry. The docs page on the same subject (Last Updated Oct 11, 2026) says data from calls is stored. The provider row's retention label stands.",
+      "sourceUrl": "https://www.alibabacloud.com/help/en/model-studio/faq-about-alibaba-cloud-model-studio",
+      "comparedTo": "2026-09-30",
+      "quotes": [
+        {
+          "label": "Docs page (Oct 11, 2026)",
+          "text": "In compliance with relevant laws and regulations, Alibaba Cloud Model Studio stores data generated from model and application calls."
+        }
+      ]
+    }
+  ]
+}

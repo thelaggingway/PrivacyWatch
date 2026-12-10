@@ -1,0 +1,300 @@
+{
+  "providerId": "amazon-bedrock",
+  "lastUpdated": "2026-12-10",
+  "summary": "Bedrock gives customers the tightest retention control of any hyperscaler host we track: retention is a per-Region mode (none, default, aws_review), AWS states that no current mode shares content with model providers, and the abuse review that remains runs inside the AWS boundary. The December 2026 picture is more fragmented by model family than the row alone shows. Anthropic and OpenAI services on Bedrock are sold by those companies under their own terms while AWS still stores and reviews the content, Claude Fable 5/5.1/5.2 and OpenAI GPT-6 Cyber cannot be called at all unless the account accepts 30-day retention, and ZDR for those models now runs through the EFS/EDC and PSP previews rather than a self-serve switch. Training stays off and the rating stays Clean.",
+  "corporate": {
+    "entity": "Amazon Web Services, Inc.; AWS EMEA SARL for EMEA billing addresses",
+    "jurisdiction": "United States (Washington); AWS EMEA SARL is established in the Grand Duchy of Luxembourg",
+    "address": "410 Terry Avenue North, Seattle, Washington 98109, United States",
+    "parentEntity": "Amazon.com, Inc.",
+    "governingLaw": "Washington state law with state or federal courts in King County, Washington, when the AWS Contracting Party is Amazon Web Services, Inc.; Luxembourg law and the courts of Luxembourg City for AWS EMEA SARL",
+    "disputeResolution": "Binding arbitration before the Governing Courts for Amazon Web Services, Inc. customers, with an arbitration carve-out for injunctive relief (AWS Customer Agreement Section 11.5)",
+    "privacyContact": "AWS Support or the account team; ZDR, EFS/EDC and PSP enrolment all run through the AWS account team"
+  },
+  "sources": [
+    {
+      "title": "AWS Service Terms (Section 50.12 Amazon Bedrock; Section 1.14 Data Protection)",
+      "url": "https://aws.amazon.com/service-terms/",
+      "role": "terms",
+      "fetchMethod": "html",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Section 50.12.2 still describes up-to-30-day storage of inputs and outputs for 'certain models' as part of providing the Service; 50.12.1 routes models sold by third parties to Section 20 (AWS Marketplace)."
+    },
+    {
+      "title": "AWS Data Processing Addendum",
+      "url": "https://d1.awsstatic.com/legal/aws-dpa/aws-dpa.pdf",
+      "role": "dpa",
+      "fetchMethod": "html",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "PDF linked from Service Terms 1.14.1; text extracted with pypdf. Defines Customer Data as the Personal Data uploaded to the Services, which leaves non-personal prompt content outside the DPA."
+    },
+    {
+      "title": "Amazon Bedrock data retention",
+      "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/data-retention.html",
+      "role": "retention",
+      "fetchMethod": "native-md",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Native .md endpoint. Modes none / default / aws_review plus legacy provider_data_share and inherit; per-Region, enforced across Messages, Chat Completions, Responses, InvokeModel and Converse."
+    },
+    {
+      "title": "Amazon Bedrock abuse detection",
+      "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/abuse-detection.html",
+      "role": "retention",
+      "fetchMethod": "native-md",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Rewritten since the 2026-09-30 row: the sentence 'by default, Amazon Bedrock does not store model inputs or outputs' no longer appears. Now lists per-model retention for OpenAI and Claude Fable 5/5.1/5.2 plus the CSAM carve-out."
+    },
+    {
+      "title": "Automated review and human review in Amazon Bedrock",
+      "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/automated-review-human-review.html",
+      "role": "zdr",
+      "fetchMethod": "native-md",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "States review geography (US or global CRIS to the US, EU to the EU), who reviews under EFS/EDC/PSP, and that CSAM detection applies to every account regardless of retention settings."
+    },
+    {
+      "title": "Enterprise Frontier Safeguards (EFS) and Enterprise Data Controls (EDC) for Anthropic models",
+      "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/anthropic-efs-enterprise-data-controls.html",
+      "role": "zdr",
+      "fetchMethod": "native-md",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Preview. EFS keeps retained content in the customer's own S3 bucket and KMS key in the source Region even under cross-Region inference; EDC keeps it in Amazon-managed storage. Joining turns ZDR off for the enrolled scope."
+    },
+    {
+      "title": "Private Safety Processing (PSP) for OpenAI models",
+      "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/openai-private-safety-processing.html",
+      "role": "zdr",
+      "fetchMethod": "native-md",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Preview. Automated review only, no human review by AWS or OpenAI, 30-day deletion, optional customer S3 bucket; OpenAI receives safety labels and identifiers rather than content."
+    },
+    {
+      "title": "Serverless Third-Party Models on Amazon Bedrock: End User License Agreements and Terms of Use",
+      "url": "https://aws.amazon.com/legal/bedrock/third-party-models/",
+      "role": "terms",
+      "fetchMethod": "html",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Per-provider seller and terms page. Anthropic (Aug 18, 2025 Commercial Terms) and OpenAI (June 2026 Services Agreement) are sold by the model provider; Cohere, Stability, Writer and Luma ship their own EULAs; Meta, Mistral, Alibaba, DeepSeek, Google, MiniMax, Moonshot, NVIDIA and Zai are sold by AWS with model-card terms."
+    },
+    {
+      "title": "Cross-Region inference in Amazon Bedrock",
+      "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/cross-region-inference.html",
+      "role": "other",
+      "fetchMethod": "native-md",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Geographic profiles route within a geography (US, EU, APAC); global profiles route to any supported commercial Region. Requests traverse the AWS network only."
+    },
+    {
+      "title": "Amazon Bedrock Security and Privacy",
+      "url": "https://aws.amazon.com/bedrock/security-compliance/",
+      "role": "privacy",
+      "fetchMethod": "html",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Retains the fine-tuning privacy statement that customer data is not shared with model providers, plus ISO, SOC, CSA STAR Level 2 and HIPAA eligibility."
+    },
+    {
+      "title": "AWS Sub-processors",
+      "url": "https://aws.amazon.com/compliance/sub-processors/",
+      "role": "subprocessors",
+      "fetchMethod": "html",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Public list split into AWS infrastructure entities, AWS service providers, third-party service providers (A2P messaging, Amazon Location) and European Sovereign Cloud entities. No AI-specific section."
+    },
+    {
+      "title": "AWS Customer Agreement",
+      "url": "https://aws.amazon.com/agreement/",
+      "role": "terms",
+      "fetchMethod": "html",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Section 11.4 governing law and 11.5 dispute resolution; Governing Laws and Governing Courts table per AWS Contracting Party."
+    }
+  ],
+  "matrix": [
+    {
+      "label": "Amazon's own models (Nova, Titan)",
+      "processor": "Amazon Web Services, Inc. (processor under the AWS DPA for personal data)",
+      "training": "Off. Customer content is not used to improve the base models, and providers never receive it.",
+      "retention": "Per-Region mode; nothing written in none, model default under default, up to 30 days under aws_review",
+      "zdr": "Yes, self-serve when the model lists none in allowed_modes",
+      "hipaa": "Bedrock is HIPAA eligible; BAA available through AWS",
+      "notes": "Customised models are exclusive to the customer and third-party providers cannot access them. AWS sells and operates these models directly.",
+      "sourceUrl": "https://docs.aws.amazon.com/bedrock/latest/userguide/data-retention.html"
+    },
+    {
+      "label": "AWS-sold third-party models (Meta Llama, Mistral, Qwen, DeepSeek, Google, MiniMax, Moonshot, NVIDIA, Zai, AI21)",
+      "processor": "Amazon Web Services, Inc.; the model provider receives account and usage information but not content",
+      "training": "Off. AWS states it does not share content with model providers, so no provider-side training is possible.",
+      "retention": "Follows the account or project retention mode for the Region; none is available wherever the model lists it",
+      "zdr": "Yes, subject to the model's allowed_modes",
+      "hipaa": "Bedrock is HIPAA eligible",
+      "notes": "Mistral's addendum is explicit that AWS may share account and usage information with Mistral but not Your Content. Seller terms vary: Meta and Mistral are AWS-sold, Cohere and Writer are not.",
+      "sourceUrl": "https://aws.amazon.com/legal/bedrock/third-party-models/"
+    },
+    {
+      "label": "Anthropic Claude on Bedrock, standard models (Opus, Sonnet and earlier)",
+      "processor": "Anthropic is the seller of the service; AWS stores and processes inference data inside the AWS boundary",
+      "training": "Off. Anthropic's Commercial Terms bar training on Customer Content.",
+      "retention": "Customer retention mode governs; nothing is retained when the model permits none",
+      "zdr": "Yes, per account and model",
+      "hipaa": "Bedrock HIPAA eligibility applies to the AWS service; Anthropic's own terms govern the model service",
+      "notes": "AWS confirms there is no retention change for Claude models released before Claude Fable 5, so the pre-Fable Claude line stays ZDR-friendly.",
+      "sourceUrl": "https://www.anthropic.com/legal/commercial-terms"
+    },
+    {
+      "label": "Anthropic Claude Fable 5, Fable 5.1, Fable 5.2 (and CVP models)",
+      "processor": "Anthropic sells the model; AWS retains and reviews the content",
+      "training": "Off (Anthropic terms)",
+      "retention": "All traffic retained for up to 30 days for automated offline abuse detection; flagged traffic may get human review by AWS",
+      "zdr": "Only through Anthropic EFS ZDR, or the EFS/EDC preview; otherwise aws_review is mandatory before the model can be called",
+      "hipaa": "EFS/EDC preview is not a HIPAA pathway on its own; Bedrock HIPAA eligibility otherwise applies",
+      "notes": "Requests with an effective mode of none or default return a ValidationException, or show the model as unavailable on the bedrock-mantle endpoint.",
+      "sourceUrl": "https://docs.aws.amazon.com/bedrock/latest/userguide/abuse-detection.html"
+    },
+    {
+      "label": "OpenAI models on Bedrock (GPT-6 Cyber, gpt-oss and Safeguard variants)",
+      "processor": "OpenAI is the seller for OpenAI Services; open-weight OpenAI models are sold by AWS",
+      "training": "Off in practice: AWS does not share content with model providers, and the Bedrock agreement permits processing only to provide the Services, comply with law and enforce OpenAI policies. It carries no express no-training clause.",
+      "retention": "GPT-6 Cyber: 30 days, no ZDR. Other OpenAI models: classifier-flagged traffic up to 30 days unless the account is approved for ZDR.",
+      "zdr": "Approved accounts only; PSP preview keeps retained content in a customer bucket with automated review only",
+      "hipaa": "Not documented as an OpenAI-on-Bedrock pathway; Bedrock HIPAA eligibility applies to AWS processing",
+      "notes": "PSP follows OpenAI retention policy across serving platforms and gives OpenAI safety labels and identifiers, never prompts. Approval for PSP on the OpenAI API does not carry over to Bedrock.",
+      "sourceUrl": "https://docs.aws.amazon.com/bedrock/latest/userguide/openai-private-safety-processing.html"
+    },
+    {
+      "label": "Provider-sold EULA models (Cohere, Stability AI, Writer, Luma AI, x.AI)",
+      "processor": "The model provider sells under its own EULA; AWS is the invoicing party through AWS Marketplace Section 20",
+      "training": "Per EULA. Writer, for example, states it will not train on inputs or outputs.",
+      "retention": "AWS retention modes still apply to the Bedrock processing layer; the EULA adds contractual terms on top",
+      "zdr": "Depends on the model's allowed_modes; the EULA does not override the AWS retention mode",
+      "hipaa": "Bedrock HIPAA eligibility applies to the AWS service, not to the provider's obligations",
+      "notes": "x.AI is described as sold by AWS and still ships a separate Enterprise User License Agreement, so the seller statement and the contracting document pull in different directions.",
+      "sourceUrl": "https://aws.amazon.com/legal/bedrock/third-party-models/"
+    },
+    {
+      "label": "Cross-Region inference (geographic vs global profiles)",
+      "processor": "Amazon Web Services, Inc.",
+      "training": "Off",
+      "retention": "Retained content follows the configured Region; EFS writes to the source Region bucket even when another Region processes the request",
+      "zdr": "Mode none is enforced per Region, so set it in every Region the profile can reach",
+      "hipaa": "Bedrock is HIPAA eligible",
+      "notes": "Global profiles may process in any supported commercial Region, roughly 10% cheaper. Flagged content processed in the US or under a global profile is reviewed in the US.",
+      "sourceUrl": "https://docs.aws.amazon.com/bedrock/latest/userguide/cross-region-inference.html"
+    }
+  ],
+  "contractGaps": [
+    {
+      "topic": "Service Terms still promise 30-day abuse storage that the docs describe as model-conditional",
+      "severity": "gap",
+      "summary": "Section 50.12.2 reads as a general commitment to store inputs and outputs for up to 30 days for 'certain models' as part of providing the Service. The data-retention page instead makes retention a customer-set mode where none writes nothing and default only retains where a model requires it. The older plain statement that Bedrock does not store inputs or outputs by default has been removed from the abuse-detection page, so the contract now reads stricter than the documentation.",
+      "quote": "as part of providing the Service, Amazon Bedrock stores Service inputs and outputs for up to 30 days (unless otherwise required by law) solely to detect activity that violates our, or third-party model providers’, terms of service or use policies.",
+      "contractSource": "https://aws.amazon.com/service-terms/",
+      "docSource": "https://docs.aws.amazon.com/bedrock/latest/userguide/data-retention.html"
+    },
+    {
+      "topic": "Model provider is the seller while AWS stores and reviews the content",
+      "severity": "conflict",
+      "summary": "Anthropic and OpenAI services are sold by those companies, and the OpenAI agreement says AWS is not a party with no liability, yet AWS is the entity that retains prompts, runs the review and bills the account. A customer who negotiates retention or liability with Anthropic or OpenAI is relying on a counterparty that does not control the storage layer, and the AWS DPA runs to AWS.",
+      "quote": "OpenAI is responsible for the OpenAI models and related OpenAI technology made available as Services under this Agreement, but OpenAI does not control AWS services, AWS infrastructure, AWS accounts, AWS security controls, AWS support processes, AWS billing systems, or other Third-Party Services.",
+      "contractSource": "https://aws.amazon.com/legal/bedrock/third-party-models/",
+      "docSource": "https://docs.aws.amazon.com/bedrock/latest/userguide/abuse-detection.html"
+    },
+    {
+      "topic": "AWS DPA covers personal data only, so prompt confidentiality sits outside it",
+      "severity": "gap",
+      "summary": "The AWS DPA defines Customer Data as the Personal Data uploaded to the Services. Non-personal prompt and output content therefore falls under the Customer Agreement and Service Terms rather than the DPA's processor, transfer and audit commitments. Retention promises in the documentation have no DPA hook for that content.",
+      "quote": "“Customer Data” means the Personal Data that is uploaded to the Services under Customer’s AWS accounts.",
+      "contractSource": "https://d1.awsstatic.com/legal/aws-dpa/aws-dpa.pdf",
+      "docSource": "https://docs.aws.amazon.com/bedrock/latest/userguide/data-retention.html"
+    },
+    {
+      "topic": "OpenAI-on-Bedrock agreement has no express no-training clause",
+      "severity": "gap",
+      "summary": "Anthropic's Bedrock terms say plainly that Anthropic may not train on Customer Content. OpenAI's Bedrock agreement only permits processing to provide the Services, comply with applicable law and enforce the OpenAI Policies, and leaves training to policies it references. A customer that needs a contractual no-training commitment is relying on the referenced policy rather than on the agreement that governs the Bedrock service.",
+      "quote": "The Services will process Customer Content as necessary to provide Customer with the Services, comply with applicable law, and enforce the OpenAI Policies.",
+      "contractSource": "https://aws.amazon.com/legal/bedrock/third-party-models/",
+      "docSource": "https://aws.amazon.com/bedrock/security-compliance/"
+    },
+    {
+      "topic": "Legacy provider_data_share grants a permission AWS no longer exercises",
+      "severity": "gap",
+      "summary": "The mode named for sharing content with model providers no longer shares anything. AWS keeps it only so existing configurations continue to satisfy models that need human review, and recommends aws_review instead. A customer that selected the sharing mode for its own reasons now gets AWS-side retention and review.",
+      "quote": "Setting this mode does not cause your inputs or outputs to be shared with a model provider.",
+      "contractSource": "https://docs.aws.amazon.com/bedrock/latest/userguide/data-retention.html",
+      "docSource": "https://aws.amazon.com/service-terms/"
+    },
+    {
+      "topic": "Global cross-Region inference moves review to the United States",
+      "severity": "carve-out",
+      "summary": "A global inference profile can route a request to any supported commercial Region, and flagged content from those requests is reviewed in the US regardless of where the customer's data-residency choice pointed. The DPA allows transfer as necessary to provide the Services, so this is a permitted carve-out rather than a breach, but it defeats a residency expectation built on Region selection.",
+      "quote": "Flagged inputs and outputs processed in the US or under a global Cross-Region Inference Profile (CRIS) will be reviewed in the US. Flagged inputs and outputs processed in the EU will be reviewed in the EU.",
+      "contractSource": "https://d1.awsstatic.com/legal/aws-dpa/aws-dpa.pdf",
+      "docSource": "https://docs.aws.amazon.com/bedrock/latest/userguide/automated-review-human-review.html"
+    },
+    {
+      "topic": "Provider-sold models bring their own EULAs under the AWS Marketplace section",
+      "severity": "carve-out",
+      "summary": "For models sold by third parties the Service Terms switch to the AWS Marketplace section, and the third-party page layers provider EULAs on top. Cohere, Stability, Writer, Luma and x.AI each define their own use restrictions, indemnity and liability caps, so two customers on the same Bedrock endpoint can be under different contracts. x.AI is labelled AWS-sold while its EULA says the provider is the contracting party for the models.",
+      "quote": "x.AI LLC serverless models on Amazon Bedrock are sold by AWS. If you use any of these models on Amazon Bedrock, you agree to the seller’s end user license agreement below.",
+      "contractSource": "https://aws.amazon.com/legal/bedrock/third-party-models/",
+      "docSource": "https://aws.amazon.com/service-terms/"
+    }
+  ],
+  "subprocessors": {
+    "listType": "public",
+    "url": "https://aws.amazon.com/compliance/sub-processors/",
+    "noticeDays": 30,
+    "summary": "The DPA grants general authorisation, requires at least 30 days' notice before a new subprocessor is engaged, and gives three objection routes: terminate, stop using the affected service, or move data to a Region where the subprocessor is not engaged. The public list covers AWS infrastructure entities, AWS service providers, third-party A2P messaging and location providers, and European Sovereign Cloud entities. It has no AI-specific section and no named model providers.",
+    "namedVendors": [
+      "A100 ROW GmbH (Germany)",
+      "A100 ROW, Inc. (USA)",
+      "Amazon Data Services Canada, Inc.",
+      "Amazon Asia-Pacific Resources Private Limited",
+      "Twilio, Inc.",
+      "Infobip Ltd.",
+      "Sinch Americas Inc.",
+      "TeleSign Corporation",
+      "250ok Inc.",
+      "Meta Platforms, Inc.",
+      "Meta Platforms Ireland Ltd."
+    ]
+  },
+  "changelog": [
+    {
+      "date": "2026-12-10",
+      "title": "Retention is now a per-Region mode; Fable 5.2 and GPT-6 Cyber require 30 days",
+      "summary": "Against the 2026-09-30 row: data retention moved from a simple on or off choice to the modes none, default, aws_review and inherit, with aws_review replacing provider_data_share, which no longer shares anything. Claude Fable 5.2 joined Fable 5 and 5.1 as a model that requires 30-day retention before it can be called, OpenAI GPT-6 Cyber was added with no ZDR path, and the EFS/EDC and PSP previews became the routes to ZDR for those models. The abuse-detection page also dropped the sentence the row quotes for its retention claim. Training stays off and the rating stays Clean.",
+      "sourceUrl": "https://docs.aws.amazon.com/bedrock/latest/userguide/data-retention.html",
+      "comparedTo": "providers.json sourceDate 2026-09-30",
+      "quotes": [
+        {
+          "label": "Pre-Fable Claude unchanged",
+          "text": "There is no data retention change to Claude models released before Claude Fable 5."
+        },
+        {
+          "label": "Live retention default",
+          "text": "A Region you have not configured remains at `inherit` and falls back to each model's default."
+        },
+        {
+          "label": "Fable 5.2 retention",
+          "text": "For Anthropic Claude Fable 5, Claude Fable 5.1, and Claude Fable 5.2, Amazon Bedrock retains all traffic for up to 30 days for automated offline abuse detection."
+        },
+        {
+          "label": "Legacy mode",
+          "text": "Setting this mode does not cause your inputs or outputs to be shared with a model provider."
+        }
+      ]
+    }
+  ]
+}

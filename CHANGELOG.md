@@ -3,6 +3,23 @@
 All policy changes, new providers, and corrections are logged here.
 Format: `[YYYY-MM-DD] Provider — what changed — source`
 
+## v1.20.0 — 2026-12-10
+
+**Wave 4: 8 more deep dossiers** (Amazon Bedrock, Azure, Alibaba Qwen, Xiaomi MiMo, Mistral, Cohere, Fireworks AI, Together AI), **China-mainland research for MiniMax**, **one new surface** (`minimax-code-cn`, 98 → 99 rows) and **one rating change** (Mistral Clean → Caution). 31 deep dossiers in total.
+
+- **New row `minimax-code-cn` — MiniMax Code (China mainland), High Risk.** hailuo.ai now redirects to agent.minimax.cn, operated by 上海稀宇科技有限公司. Its Privacy Policy (effective 2026-12-10) trains on de-identified input, output and behaviour data by default with email-only withdrawal, stores data only in the PRC, and sets no retention limit for agent files, shell commands and logs. The existing `minimax-consumer` row is relabelled "Hailuo AI (international)" and stays Caution. Both MiniMax dossiers now compare the international and China versions; the China API (上海稀宇极智科技有限公司, effective 2026-11-13) also rates Caution, so it has no separate row.
+- **Mistral — Clean → Caution.** The docs sentence "API data isn't used for model training" is gone (the page now redirects to the ZDR guide); DPA §2.3 lets Mistral train "unless Customer is or has opted-out of training" and no document says whether the API is opt-in or opt-out by default. `training.default` `off` → `tier-dependent`. EU and US regional endpoints now exist (`location.regions` → `EU, US, GLOBAL`); ZDR narrowed to pay-as-you-go stateless endpoints; DPA retention ("duration of the Agreement") conflicts with the 30-day policy. Le Chat is now Vibe.
+- **Cohere — Caution, unchanged.** A public DPA and a Commercial SaaS Agreement (both 2026-11-30) now govern paid accounts (`compliance.dpa` `on-request` → `public`); default SaaS still trains unless opted out. HIPAA BAAs cover custom model development only (`hipaaBaa` `enterprise` → `none`). Hosted SaaS is US-only; Model Vault adds EU and Canada.
+- **Amazon Bedrock — Clean, unchanged.** Retention is now a per-Region mode (none / default / aws_review / inherit); the old "does not store model inputs or outputs" quote is gone. Claude Fable 5.x retains all traffic 30 days; GPT-6 Cyber has no ZDR path. Retained cross-region content stays in the source Region (corrected).
+- **Azure — Clean, unchanged.** Modified abuse monitoring, the only ZDR path, will not be available for models released on or after 2026-11-01 and has no published replacement. Claude can run on Anthropic infrastructure outside the chosen geography; new DPA adds 30-day AI-subprocessor notice.
+- **Fireworks AI — Clean, unchanged.** No-training and inference ZDR are now contractual (Terms 2026-07-10), with explicit exceptions for the Response API, Batch (paused), training and agents; account-wide ZDR enforcement for Enterprise.
+- **Together AI — Caution, unchanged.** New organizations default to ZDR with prompt storage off (`retention.kind` `until-deleted` → `none`, `zdr.access` → `default`), but this is documentation, not contract; passthrough models forward prompts to third parties; US-only processing on `us-api.together.ai` for seven models.
+- **Alibaba Qwen and Xiaomi MiMo — Guarded, unchanged.** Dossiers compare the international and China versions; both versions rate Guarded, so no separate China rows. Alibaba Product Terms now 2026-11-20; the China Bailian agreement holds the only written retention promise (shortest time necessary). MiMo's mainland policy is effective 2026-11-04.
+
+Version 1.19.0 → 1.20.0.
+
+---
+
 ## v1.19.0 — 2026-12-10
 
 **Waves 2 and 3: 11 more deep dossiers** (Moonshot AI / Kimi, Zhipu BigModel, MiniMax, Cursor, OpenCode, Wafer AI), so every multi-surface family now has a dossier for each surface (23 in total), plus **Dec 2026 policy-drift updates** in `providers.json`. No ratings changed. Chinese-provider dossiers compare the international (Singapore) and China-mainland versions side by side; a separate page is added only where the two would rate differently.

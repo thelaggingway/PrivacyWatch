@@ -1,0 +1,369 @@
+{
+  "providerId": "together-ai",
+  "lastUpdated": "2026-12-10",
+  "summary": "Together AI changes materially since the 2026-09-30 row: new organizations start with ZDR and prompt storage off, training remains a separate opt-in, and standard Responses requests are stateless. The Caution rating still fits. Prompt storage, when enabled, permits product-improvement use with no stated automatic cut-off; passthrough models deliberately forward content to third-party providers, batch and fine-tuning uploads persist even under ZDR, the DPA is request-only, and standard serverless inference still has no processing-region guarantee.",
+  "corporate": {
+    "entity": "Together Computer, Inc. (Together AI)",
+    "jurisdiction": "United States; Delaware corporation, California governing law",
+    "address": "251 Rhode Island Street, Suite 200, San Francisco, CA 94103, United States",
+    "governingLaw": "Laws of the State of California, without conflict-of-laws rules",
+    "privacyContact": "privacy@together.ai; security@together.ai"
+  },
+  "sources": [
+    {
+      "title": "Together AI Terms of Service",
+      "url": "https://www.together.ai/terms-of-service",
+      "role": "terms",
+      "fetchMethod": "html",
+      "effectiveDate": "2026-05-19",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Defines ZDR in section 3, says Third-Party Model terms govern conflicts in section 2, and includes the 251 Rhode Island Street address and California governing law."
+    },
+    {
+      "title": "Together AI Privacy Policy",
+      "url": "https://www.together.ai/privacy",
+      "role": "privacy",
+      "fetchMethod": "html",
+      "effectiveDate": "2025-12-17",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Training requires explicit opt-in and consent; ZDR is described as a setting; retention of personal data is tied to purpose, legal obligations, disputes, and agreements without a fixed timetable."
+    },
+    {
+      "title": "Data Processing Addendum access page",
+      "url": "https://trust.together.ai/resources",
+      "role": "dpa",
+      "fetchMethod": "keenable",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Live-rendered Trust Center shows the DPA as request-access only, so its clauses were not read and no DPA-specific notice period is asserted."
+    },
+    {
+      "title": "Privacy and security",
+      "url": "https://docs.together.ai/docs/privacy-and-security",
+      "role": "privacy",
+      "fetchMethod": "native-md",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Native markdown. New organizations start with ZDR; three admin-only toggles cover prompt storage, passthrough models, and model training."
+    },
+    {
+      "title": "Zero data retention",
+      "url": "https://docs.together.ai/docs/zero-data-retention",
+      "role": "zdr",
+      "fetchMethod": "native-md",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Native markdown. Covers default behavior, request metadata, account data, and explicitly uploaded fine-tuning and batch files that remain stored until deletion."
+    },
+    {
+      "title": "Serverless model catalog and passthrough list",
+      "url": "https://docs.together.ai/docs/serverless/models",
+      "role": "catalog",
+      "fetchMethod": "native-md",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Native markdown. Lists passthrough chat, image, and video models and explains the third-party data-sharing block."
+    },
+    {
+      "title": "Geo-specific inference",
+      "url": "https://docs.together.ai/docs/serverless/geo-specific-inference",
+      "role": "other",
+      "fetchMethod": "native-md",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Native markdown. US-only processing is available for seven named serverless models through us-api.together.ai; standard API does not guarantee US processing."
+    },
+    {
+      "title": "Batch inference overview",
+      "url": "https://docs.together.ai/docs/inference/batch/overview",
+      "role": "retention",
+      "fetchMethod": "native-md",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Native markdown. Input, output, and error files are retained for seven days."
+    },
+    {
+      "title": "Responses API documentation and reference",
+      "url": "https://docs.together.ai/docs/inference/responses-api",
+      "role": "retention",
+      "fetchMethod": "native-md",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Native markdown for the guide and reference. Requests are stateless and the store flag does not create server-side persistence."
+    },
+    {
+      "title": "Post-training overview and checkpoints",
+      "url": "https://docs.together.ai/docs/post-training/overview",
+      "role": "retention",
+      "fetchMethod": "native-md",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Native markdown. Standard fine-tuning and session-based post-training are distinct; jobs and generated artifacts are deleted by explicit user action."
+    },
+    {
+      "title": "Monitor a fine-tuning job",
+      "url": "https://docs.together.ai/docs/fine-tuning/monitoring",
+      "role": "retention",
+      "fetchMethod": "native-md",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Native markdown. Deleting a finished job removes generated files, including intermediate and final checkpoints."
+    },
+    {
+      "title": "Together AI Trust Center subprocessors",
+      "url": "https://trust.together.ai/subprocessors",
+      "role": "subprocessors",
+      "fetchMethod": "keenable",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Live-rendered Vanta Trust Center reports 34 subprocessors and a 2026-10-23 subprocessor update. Model-related entries include Anthropic, OpenAI, OpenRouter, Perplexity AI, and Krea AI."
+    }
+  ],
+  "matrix": [
+    {
+      "label": "New-organization serverless inference",
+      "processor": "Together AI",
+      "training": "Model training is a separate opt-in and off by default; the privacy policy says no data is used to train Together models without explicit opt-in and consent",
+      "retention": "Prompts and outputs are not stored under ZDR; volatile memory and temporary caches may be used while serving a request; metadata such as token counts, model IDs, and timestamps remains",
+      "zdr": "Enabled by default for new organizations with prompt storage turned off; standard API does not guarantee US processing",
+      "hipaa": "No public BAA or HIPAA program was read in the reviewed primary sources",
+      "notes": "Passthrough models are unavailable under the default because turning off prompt storage also disables them.",
+      "sourceUrl": "https://docs.together.ai/docs/zero-data-retention"
+    },
+    {
+      "label": "Prompt storage enabled",
+      "processor": "Together AI",
+      "training": "Model training remains a separate opt-in, but stored prompts and responses may be used for product improvements",
+      "retention": "Together stores prompts and model responses, does not share them with third parties, and lets users delete them; no automatic retention period is stated for that stored content",
+      "zdr": "Turning prompt storage off enables ZDR only for requests sent after the change; earlier stored data is unaffected",
+      "hipaa": "No storage-specific BAA was found",
+      "notes": "The org setting governs all traffic under that organization's projects and API keys; an account-level toggle applies only to personal traffic outside an organization.",
+      "sourceUrl": "https://docs.together.ai/docs/privacy-and-security"
+    },
+    {
+      "label": "Passthrough third-party models",
+      "processor": "Third-party infrastructure selected through Together, including Qwen chat, Black Forest Labs, ByteDance, Google, Ideogram, OpenAI, Pruna AI, Qwen image, and RunDiffusion models",
+      "training": "The third-party provider handles prompts and inputs under its own data policy; Together's training toggle does not replace those provider terms",
+      "retention": "Together must keep prompt storage on for these models, so content can be stored and used for product improvements before it is forwarded",
+      "zdr": "Requests return 403 with third_party_data_sharing_blocked while ZDR is enabled; an admin must enable Prompt storage and Passthrough models",
+      "hipaa": "No combined BAA is documented for passthrough traffic",
+      "notes": "Terms section 2 says Third-Party Model terms govern in any conflict with Together's Agreement.",
+      "sourceUrl": "https://docs.together.ai/docs/serverless/models"
+    },
+    {
+      "label": "Together-hosted third-party open models",
+      "processor": "Together AI on its own infrastructure",
+      "training": "Model authors do not receive requests; Together says the version called is the version the author published",
+      "retention": "Non-passthrough models remain covered by Together's request-level ZDR or prompt-storage setting",
+      "zdr": "ZDR continues to work for non-passthrough Qwen, DeepSeek, Mistral, and other hosted models",
+      "hipaa": "No model-specific BAA was found",
+      "notes": "Docs give DeepSeek as an example hosted in Together's North America data centers with no user traffic sent to DeepSeek itself; this differs from passthrough models.",
+      "sourceUrl": "https://docs.together.ai/docs/privacy-and-security"
+    },
+    {
+      "label": "Fine-tuning and post-training",
+      "processor": "Together AI",
+      "training": "Training only proceeds with explicit opt-in; fine-tuning creates a private model in the customer's project",
+      "retention": "Uploaded files are stored even under ZDR so jobs can run and remain until deleted through API, CLI, or console; deleting a finished job destroys intermediate and final checkpoints",
+      "zdr": "ZDR covers inference content, not data the customer explicitly uploads for fine-tuning and batch jobs",
+      "hipaa": "No training-specific BAA was found",
+      "notes": "The docs distinguish standard job-based fine-tuning from session-based post-training, which gives the customer control of the loop and uses remote GPUs.",
+      "sourceUrl": "https://docs.together.ai/docs/zero-data-retention"
+    },
+    {
+      "label": "Batch API",
+      "processor": "Together AI",
+      "training": "No training use is stated for batch files",
+      "retention": "Uploaded input plus output and error files are retained for seven days, after which they are no longer accessible",
+      "zdr": "Explicitly outside request-level ZDR because the files are stored so the job can run",
+      "hipaa": "No batch-specific BAA was found",
+      "notes": "A single input file can back multiple jobs while it remains inside the retention window.",
+      "sourceUrl": "https://docs.together.ai/docs/inference/batch/overview"
+    },
+    {
+      "label": "Responses API",
+      "processor": "Together AI",
+      "training": "No training use is stated for Responses requests",
+      "retention": "Requests are stateless; Together does not persist responses or conversation state even when store is set to true",
+      "zdr": "Consistent with ZDR, but no server-side conversation history is available either way",
+      "hipaa": "No endpoint-specific BAA was found",
+      "notes": "previous_response_id and the Conversations API are unavailable; callers resend full history.",
+      "sourceUrl": "https://docs.together.ai/reference/responses"
+    },
+    {
+      "label": "Dedicated endpoints, private networking, and data residency",
+      "processor": "Together AI, with customer-selected cloud and VPC configuration",
+      "training": "No change to the opt-in training control is stated for dedicated endpoints",
+      "retention": "Request content follows the organization's ZDR or prompt-storage setting; logs and uploaded model artifacts have separate operational handling",
+      "zdr": "ZDR remains available; uploaded fine-tuned models and explicit uploads are outside its request-content scope",
+      "hipaa": "Not established in the reviewed sources",
+      "notes": "EU regions are available through private networking and VPC deployments, while seven select serverless models offer US-only processing. The US guarantee covers inference processing only, not storage, logs, or routing.",
+      "sourceUrl": "https://docs.together.ai/docs/privacy-and-security"
+    }
+  ],
+  "contractGaps": [
+    {
+      "topic": "Contractual ZDR is opt-in language while docs make it a new-organization default",
+      "severity": "gap",
+      "summary": "Terms section 3 describes ZDR as the result of choosing No in Privacy and Security settings. Live docs now say new organizations begin with ZDR and prompt storage off. The favorable default is documentation and product behavior, not a change to the incorporation-by-reference Terms.",
+      "quote": "By choosing “No”, you are enabling Zero Data Retention (“ZDR”) for your use of the Services.",
+      "contractSource": "https://www.together.ai/terms-of-service",
+      "docSource": "https://docs.together.ai/docs/zero-data-retention"
+    },
+    {
+      "topic": "Product-improvement use has no stated storage duration",
+      "severity": "undefined-term",
+      "summary": "When prompt storage is enabled, Together says stored prompts and responses may be used for product improvements. Neither the docs nor the privacy policy gives a fixed cut-off, and the privacy policy uses broad Service-improvement language.",
+      "quote": "When prompt storage is on, Together stores your prompts and model responses and may use them for product improvements.",
+      "contractSource": "https://www.together.ai/privacy",
+      "docSource": "https://docs.together.ai/docs/privacy-and-security"
+    },
+    {
+      "topic": "Passthrough models override the Together-only data path",
+      "severity": "carve-out",
+      "summary": "Using passthrough models requires disabling ZDR and enabling a separate toggle. Content then goes to a third-party provider under that provider's policy, and the Terms make provider model terms prevail in a conflict.",
+      "quote": "Together forwards your request to the provider, which handles your prompts and other inputs under its own data policy.",
+      "contractSource": "https://www.together.ai/terms-of-service",
+      "docSource": "https://docs.together.ai/docs/serverless/models"
+    },
+    {
+      "topic": "ZDR does not cover batch or fine-tuning uploads",
+      "severity": "carve-out",
+      "summary": "Request-level ZDR still coexists with persisted files for batch and fine-tuning jobs. Batch files have a seven-day window; fine-tuning files remain until the customer deletes them.",
+      "quote": "Together retains the file you upload for a batch job, along with the output and error files the job produces, for 7 days.",
+      "contractSource": "https://www.together.ai/privacy",
+      "docSource": "https://docs.together.ai/docs/inference/batch/overview"
+    },
+    {
+      "topic": "Standard serverless region is not guaranteed",
+      "severity": "gap",
+      "summary": "US geo-specific inference exists for seven serverless models, and EU placement requires dedicated networking. The standard api.together.ai endpoint carries no US processing guarantee, and the geo docs exclude storage and log location.",
+      "quote": "Requests to `us-api.together.ai` keep inference processing in the United States. Requests to `api.together.ai` do not guarantee US processing.",
+      "contractSource": "https://www.together.ai/terms-of-service",
+      "docSource": "https://docs.together.ai/docs/serverless/geo-specific-inference"
+    },
+    {
+      "topic": "DPA and retention policy are request-only",
+      "severity": "gap",
+      "summary": "The public Trust Center lists a DPA and a Data Retention and Disposal Policy behind request access. The review could establish the public docs and Trust Center vendor list but not the contractual DPA terms, so no notice period or audit right is asserted here.",
+      "docSource": "https://trust.together.ai/resources"
+    }
+  ],
+  "subprocessors": {
+    "listType": "public",
+    "url": "https://trust.together.ai/subprocessors",
+    "count": 34,
+    "summary": "A live-rendered Vanta page lists 34 subprocessors, updated on 2026-10-23 according to the page's update feed. The list spans hosting, identity, payments, analytics, support, and model services. No DPA notice period was verified because the DPA is request-access only.",
+    "namedVendors": [
+      "Amazon Web Services",
+      "Google Workspace",
+      "Okta",
+      "Stripe",
+      "5C AI Group Inc.",
+      "Applied Digital",
+      "ClusterPower",
+      "Crusoe Cloud",
+      "Hypertec",
+      "IREN",
+      "Massed Compute",
+      "Northern Data Group",
+      "Oracle Cloud",
+      "Ori Industries",
+      "Vultr",
+      "Pylon",
+      "Salesforce",
+      "Slack",
+      "Zoom",
+      "Amplitude",
+      "Anthropic",
+      "Calendly",
+      "Cloudflare",
+      "DocuSign",
+      "Dropbox",
+      "Gong",
+      "MongoDB",
+      "OpenAI",
+      "OpenRouter",
+      "Perplexity AI",
+      "Snowflake",
+      "Twilio",
+      "Krea AI, Inc.",
+      "International Business Machines (IBM)"
+    ]
+  },
+  "relays": [
+    {
+      "model": "Qwen3.6 Plus, Qwen3.7 Max, Qwen3.7 Plus, Qwen3.8 Flash, and Qwen4 Max",
+      "mode": "Passthrough serverless chat",
+      "operator": "Qwen third-party provider",
+      "jurisdiction": "Not disclosed in the Together catalog",
+      "notes": "Requires prompt storage and passthrough models to be enabled; blocked with 403 third_party_data_sharing_blocked under ZDR.",
+      "sourceUrl": "https://docs.together.ai/docs/serverless/models"
+    },
+    {
+      "model": "Flux, FLUX.2, Seedream, Gemini Image, GPT Image, Ideogram, P-Image-Ideogram, Qwen Image, and Juggernaut image models",
+      "mode": "Passthrough serverless image models",
+      "operator": "Black Forest Labs, ByteDance, Google, Ideogram, OpenAI, Pruna AI, Qwen, and RunDiffusion",
+      "jurisdiction": "Not uniformly disclosed in the Together catalog",
+      "notes": "All are on the catalog's passthrough list, so the third-party provider's data policy applies and ZDR blocks the request.",
+      "sourceUrl": "https://docs.together.ai/docs/serverless/models"
+    },
+    {
+      "model": "MiniMax video models and other video passthrough models",
+      "mode": "Passthrough asynchronous video generation",
+      "operator": "The model operators named in the serverless catalog",
+      "jurisdiction": "Not disclosed by Together for the passthrough path",
+      "notes": "The video docs state that passthrough video models do not work under ZDR, which is the default for new organizations.",
+      "sourceUrl": "https://docs.together.ai/docs/inference/videos/overview"
+    },
+    {
+      "model": "DeepSeek, Qwen, Mistral, and other hosted open models",
+      "mode": "Together-hosted serverless or dedicated inference, not passthrough",
+      "operator": "Together AI",
+      "jurisdiction": "Together's own infrastructure; DeepSeek is documented as hosted in North America data centers",
+      "notes": "The model authors receive no requests or API traffic from these deployments, and non-passthrough models keep working under ZDR.",
+      "sourceUrl": "https://docs.together.ai/docs/privacy-and-security"
+    },
+    {
+      "model": "Models routed through Anthropic, OpenAI, OpenRouter, Perplexity AI, and Krea AI subprocessor relationships",
+      "mode": "Model-related vendor dependencies listed on the Trust Center",
+      "operator": "The named subprocessors",
+      "jurisdiction": "Listed as USA or Global depending on the vendor",
+      "notes": "The public list establishes the relationships but not each vendor's retention period; the DPA behind request access was not read.",
+      "sourceUrl": "https://trust.together.ai/subprocessors"
+    }
+  ],
+  "changelog": [
+    {
+      "date": "2026-12-10",
+      "title": "New-organization ZDR default and passthrough carve-out since September 2026",
+      "summary": "Against the 2026-09-30 provider row, live docs now state that new organizations start with ZDR enabled and prompt storage off, making passthrough models unavailable by default. They also publish the passthrough list, a seven-day batch file window, stateless Responses requests, and US-only processing for seven serverless models. The training opt-in is unchanged, and the product-improvement use of stored content, gated DPA, and standard serverless region gap keep Caution in place.",
+      "sourceUrl": "https://docs.together.ai/docs/zero-data-retention",
+      "comparedTo": "2026-09-30",
+      "quotes": [
+        {
+          "label": "Default behavior",
+          "text": "Together AI enables zero data retention (ZDR) by default for new organizations."
+        },
+        {
+          "label": "Passthrough block",
+          "text": "Requests return a `403` error with the code `third_party_data_sharing_blocked`."
+        },
+        {
+          "label": "Batch retention",
+          "text": "Together retains the file you upload for a batch job, along with the output and error files the job produces, for 7 days."
+        },
+        {
+          "label": "Responses API",
+          "text": "Together doesn't store responses, even when you set `store` to `true`."
+        },
+        {
+          "label": "Training consent",
+          "text": "We do not use any data collected from you to train our models without your explicit opt-in and consent."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,281 @@
+{
+  "providerId": "mistral",
+  "lastUpdated": "2026-12-10",
+  "summary": "Mistral's Commercial Terms stop short of a blanket no-training promise: they bar training on Customer Data except for opt-in products, Feedback and Labs models, while the DPA separately authorises Mistral to train as controller unless the customer has opted out. Mistral does not publish which products are opt-in or opt-out by default, so the API default itself is unverified: neither the old no-training statement nor an on-by-default reading can be confirmed from a live source. The 30-day API retention figure sits in the Privacy Policy and the ZDR guide, not in the contract, and the docs page that once stated API data is not used for training now renders the ZDR page. The single API row also hides a consumer split: Vibe is governed by separate consumer terms that exclude the API and Studio and bar training only where the user has opted out, and Mistral's own help centre says the Vibe and API opt-out toggles are independent. New since the June snapshot: EU and US regional endpoints at a 10% upcharge, and Le Chat and Mistral Code renamed into Vibe and Vibe Code.",
+  "corporate": {
+    "entity": "Mistral AI (French société par actions simplifiée)",
+    "jurisdiction": "France",
+    "address": "15 rue des Halles, 75001 Paris, France",
+    "governingLaw": "California for customers headquartered in the Americas; Singapore for APAC; France for everyone else (Commercial Terms §14.10)",
+    "disputeResolution": "Exclusive courts of Santa Clara County, California (Americas), the Republic of Singapore (APAC), or Paris (rest of world); no arbitration clause and no class-action waiver",
+    "privacyContact": "privacy@mistral.ai"
+  },
+  "sources": [
+    {
+      "title": "Commercial Terms of Service",
+      "url": "https://legal.mistral.ai/terms/commercial-terms-of-service",
+      "role": "terms",
+      "fetchMethod": "html",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Section 4.2 sets the training permission and 4.3 the Labs carve-out; section 12 routes processor duties to the DPA; section 14.10 splits governing law three ways."
+    },
+    {
+      "title": "Privacy Policy",
+      "url": "https://legal.mistral.ai/terms/privacy-policy",
+      "role": "privacy",
+      "fetchMethod": "html",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Section 5 holds the retention table: API input and output for 30 rolling days, Agents until account termination, fine-tuning data until deleted. Page carries no visible effective date."
+    },
+    {
+      "title": "Data Processing Addendum",
+      "url": "https://legal.mistral.ai/terms/data-processing-addendum",
+      "role": "dpa",
+      "fetchMethod": "html",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Section 2.3 makes Mistral a controller for training unless the customer opts out; section 7.2 gives a 10-day subprocessor objection window; section 10.1 makes data inaccessible 30 days after termination."
+    },
+    {
+      "title": "Terms of Service for consumers in the European Economic Area",
+      "url": "https://legal.mistral.ai/terms/eu-consumers-terms-of-service",
+      "role": "terms",
+      "fetchMethod": "html",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Governs Vibe for EEA consumers and expressly excludes Mistral AI Studio and API access, which are limited to business customers. Mirrored by a separate rest-of-world consumer document."
+    },
+    {
+      "title": "Zero data retention",
+      "url": "https://docs.mistral.ai/admin/monitor-comply/zero-data-retention",
+      "role": "zdr",
+      "fetchMethod": "native-md",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Raw .md endpoint available. Lists the ten stateless endpoints ZDR covers, the stateful services it excludes, and the pay-as-you-go eligibility rule."
+    },
+    {
+      "title": "Regional inference",
+      "url": "https://docs.mistral.ai/inference/regional-inference",
+      "role": "other",
+      "fetchMethod": "native-md",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Documents api.eu.mistral.ai and api.us.mistral.ai, the 1.1x upcharge, the stateful-feature exclusions, and that the control plane stays non-regional."
+    },
+    {
+      "title": "Mistral Trust Center subprocessors",
+      "url": "https://trust.mistral.ai/subprocessors",
+      "role": "subprocessors",
+      "fetchMethod": "browser",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Vanta trust centre; the list is rendered client-side and paginated 10 at a time. 26 entries, several scoped to Vibe Code Web only."
+    },
+    {
+      "title": "Help Center: opt out of training",
+      "url": "https://help.mistral.ai/en/articles/455207-can-i-opt-out-of-my-input-or-output-data-being-used-for-training",
+      "role": "faq",
+      "fetchMethod": "html",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Documents the Admin panel toggle under Anonymous improvement data and states that the Vibe and API toggles are separate."
+    },
+    {
+      "title": "Pricing (Vibe plans and API)",
+      "url": "https://mistral.ai/pricing",
+      "role": "catalog",
+      "fetchMethod": "html",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Lists Vibe Free, Pro at $14.99 a month and Team at $24.99 per user a month, with Enterprise sold as a private deployment."
+    },
+    {
+      "title": "Vibe Code documentation",
+      "url": "https://docs.mistral.ai/vibe/code",
+      "role": "other",
+      "fetchMethod": "native-md",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "The coding product now ships as Vibe Code across CLI, VS Code, web sessions and Desktop; the old mistral.ai/products/mistral-code page serves the Vibe page."
+    }
+  ],
+  "matrix": [
+    {
+      "label": "Mistral API, global endpoint (api.mistral.ai)",
+      "processor": "Mistral AI",
+      "training": "Default not published; the DPA permits training unless the account opts out",
+      "retention": "Input and output kept 30 rolling days after the response",
+      "zdr": "Request and approval; stateless endpoints only",
+      "notes": "Mistral commits to no particular inference location on this endpoint.",
+      "sourceUrl": "https://legal.mistral.ai/terms/privacy-policy"
+    },
+    {
+      "label": "EU regional endpoint (api.eu.mistral.ai)",
+      "processor": "Mistral AI",
+      "training": "Same unpublished default as the global endpoint",
+      "retention": "30 rolling days for the request and response",
+      "zdr": "Separate control from regional routing",
+      "notes": "1.1x list price. Regional endpoints do not serve Agents, Batch or the Files API, and the control plane stays outside the region.",
+      "sourceUrl": "https://docs.mistral.ai/inference/regional-inference"
+    },
+    {
+      "label": "US regional endpoint (api.us.mistral.ai)",
+      "processor": "Mistral AI",
+      "training": "Same unpublished default as the global endpoint",
+      "retention": "30 rolling days for the request and response",
+      "zdr": "Separate control from regional routing",
+      "notes": "Same upcharge and stateful-feature exclusions as the EU endpoint; model availability differs by region.",
+      "sourceUrl": "https://docs.mistral.ai/inference/regional-inference"
+    },
+    {
+      "label": "Stateful APIs (Agents, Batch, Files, Conversations, Libraries, Observability)",
+      "processor": "Mistral AI",
+      "training": "Same unpublished default as the global endpoint",
+      "retention": "Agents until account termination; Files until deleted; traces until Observability is disabled",
+      "zdr": "Not available",
+      "notes": "ZDR is limited to ten stateless endpoints and does not reach any of these services.",
+      "sourceUrl": "https://docs.mistral.ai/admin/monitor-comply/zero-data-retention"
+    },
+    {
+      "label": "Labs and Public Preview models",
+      "processor": "Mistral AI",
+      "training": "Always used for training, whatever the plan or opt-out",
+      "retention": "Follows the endpoint; neither the opt-out nor ZDR applies",
+      "zdr": "Not available",
+      "notes": "The Commercial Terms tell customers not to use these models if they do not want their data or outputs used for training.",
+      "sourceUrl": "https://legal.mistral.ai/terms/commercial-terms-of-service"
+    },
+    {
+      "label": "Vibe Free, Pro and Team",
+      "processor": "Mistral AI",
+      "training": "Barred only where the user has opted out, per the consumer terms",
+      "retention": "Until the account or the individual conversation is deleted",
+      "zdr": "Not offered on consumer plans",
+      "notes": "Consumer terms exclude Mistral AI Studio and API access. Team adds a shared workspace, 30 GB per user and domain verification.",
+      "sourceUrl": "https://legal.mistral.ai/terms/eu-consumers-terms-of-service"
+    },
+    {
+      "label": "Vibe Enterprise and private deployments",
+      "processor": "Mistral AI, or the customer's own infrastructure",
+      "training": "Governed by the negotiated agreement; public documents add no plan-specific terms",
+      "retention": "Set by the order form and the customer's own deployment",
+      "zdr": "Negotiated",
+      "notes": "Sold as private deployments with custom models, audit logs, SAML SSO and white labelling. Mistral publishes no separate data-handling page for this tier.",
+      "sourceUrl": "https://mistral.ai/pricing"
+    },
+    {
+      "label": "Vibe Code (formerly Mistral Code)",
+      "processor": "Mistral AI; web sessions run on Scaleway, OVHcloud, Backblaze, Vultr and Latitude.sh",
+      "training": "Follows the training setting of the API endpoint it calls",
+      "retention": "Follows the endpoint; web session data sits with the sandbox provider",
+      "zdr": "Applies when the underlying call is a supported stateless endpoint",
+      "notes": "CLI and IDE sessions call the stateless API from the customer machine; web sessions run in a remote sandbox.",
+      "sourceUrl": "https://docs.mistral.ai/vibe/code"
+    }
+  ],
+  "contractGaps": [
+    {
+      "topic": "Two retention periods for the same API data",
+      "severity": "conflict",
+      "summary": "The Privacy Policy keeps API input and output for 30 rolling days, while the DPA's description of processing gives the retention period as the duration of the Agreement. Neither document reconciles the two, so the 30-day window rests on policy rather than on the signed schedule.",
+      "quote": "The period for which the personal data will be retained, or, if that is not possible, the criteria used to determine that period: the duration of the Agreement.",
+      "contractSource": "https://legal.mistral.ai/terms/data-processing-addendum",
+      "docSource": "https://legal.mistral.ai/terms/privacy-policy"
+    },
+    {
+      "topic": "Training default is set per product and never published",
+      "severity": "gap",
+      "summary": "The Commercial Terms permit training when a customer opts in on an opt-out-by-default product, or fails to opt out on an opt-in-by-default product, but no document says which products sit in which class. The DPA reads as default-on by authorising Mistral to train unless the customer has opted out. Because the class is unpublished, neither the dataset's off default nor an on default can be confirmed from a primary source.",
+      "quote": "unless Customer is or has opted-out of training",
+      "contractSource": "https://legal.mistral.ai/terms/data-processing-addendum",
+      "docSource": "https://help.mistral.ai/en/articles/455207-can-i-opt-out-of-my-input-or-output-data-being-used-for-training"
+    },
+    {
+      "topic": "Labs and Public Preview models override both opt-out and ZDR",
+      "severity": "carve-out",
+      "summary": "Commercial Terms §4.3 puts Labs and Public Preview models outside every retention and training control a customer has configured, including zero data retention.",
+      "quote": "the opt-out preferences you selected for other Mistral AI Products (including through zero data retention) does not apply to Labs or Preview Models",
+      "contractSource": "https://legal.mistral.ai/terms/commercial-terms-of-service",
+      "docSource": "https://docs.mistral.ai/admin/monitor-comply/zero-data-retention"
+    },
+    {
+      "topic": "Feedback leaves the confidentiality regime",
+      "severity": "carve-out",
+      "summary": "Thumbs up or down trains the models and strips the associated input and output of confidential-information protection, on top of the ordinary training permission.",
+      "quote": "By providing Feedback, Customer acknowledges and agrees that Mistral AI may use, copy, disclose, license, distribute, and exploit such Feedback",
+      "contractSource": "https://legal.mistral.ai/terms/commercial-terms-of-service"
+    },
+    {
+      "topic": "Consumer and API opt-outs are independent switches",
+      "severity": "carve-out",
+      "summary": "A customer who opts Vibe out of training has not opted the API out. The help centre says the two toggles are separate, and the consumer terms exclude Studio and the API from their scope entirely.",
+      "quote": "Vibe and API opt-out toggles are separate.",
+      "docSource": "https://help.mistral.ai/en/articles/455207-can-i-opt-out-of-my-input-or-output-data-being-used-for-training"
+    }
+  ],
+  "subprocessors": {
+    "listType": "public",
+    "url": "https://trust.mistral.ai/subprocessors",
+    "noticeDays": 10,
+    "count": 26,
+    "summary": "Published in the Vanta trust centre with a product column and processing locations. The DPA grants general authorisation, requires a written contract with each subprocessor, keeps Mistral liable for their acts, and allows a written objection within 10 days on data-protection grounds. Most infrastructure is inside the EEA, with the US appearing for Stripe, Brave, Blackforest Labs and the US API endpoint.",
+    "namedVendors": [
+      "Microsoft Inc.",
+      "Google LLC",
+      "Mistral Compute",
+      "CoreWeave Inc.",
+      "Ory Corp.",
+      "Get Lago Corp.",
+      "Stripe Inc.",
+      "Blackforest Labs Inc.",
+      "Pruna AI GmbH",
+      "Brave Software, Inc.",
+      "Foundrylabs, Inc.",
+      "Plus Five Five, Inc. (Resend)",
+      "Twilio Inc.",
+      "Intercom Inc.",
+      "Scaleway SAS",
+      "Megaport Inc.",
+      "OVH Cloud SAS",
+      "Backblaze Inc.",
+      "The Constant Company, LLC",
+      "Kong Inc.",
+      "Functional Software, Inc. (Sentry)",
+      "Mistral AI Affiliates",
+      "Cloudflare Inc.",
+      "CrowdStrike Inc.",
+      "Wiz Inc.",
+      "Gradual Inc."
+    ]
+  },
+  "changelog": [
+    {
+      "date": "2026-12-10",
+      "title": "Consumer rebrand, regional endpoints, and the loss of the no-training statement",
+      "summary": "Against the June 2026 research, Le Chat and Mistral Code now ship as Vibe and Vibe Code, and Vibe is priced as Free, Pro and Team with Enterprise sold as a private deployment. Regional inference added EU and US endpoints at a 10% upcharge, which the dataset still records as an undisclosed location. The ZDR guide now enumerates ten eligible endpoints and excludes Labs and Public Preview models, Agents, Batch, Files, Conversations, Libraries, Vibe Work and Observability. The docs page that said API data is not used for training no longer serves that text, and the help centre now describes an opt-out toggle instead.",
+      "sourceUrl": "https://docs.mistral.ai/admin/monitor-comply/zero-data-retention",
+      "comparedTo": "2026-09-30",
+      "quotes": [
+        {
+          "label": "Live (Dec 2026)",
+          "text": "ZDR is available on pay-as-you-go for supported stateless API calls."
+        },
+        {
+          "label": "Live (Dec 2026)",
+          "text": "ZDR applies to supported endpoints across models, except Labs and Public Preview models."
+        },
+        {
+          "label": "Live (Dec 2026)",
+          "text": "Vibe and API opt-out toggles are separate."
+        },
+        {
+          "label": "Live (Dec 2026)",
+          "text": "Regional inference does not make the Mistral control plane regional."
+        }
+      ]
+    }
+  ]
+}

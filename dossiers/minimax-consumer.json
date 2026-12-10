@@ -1,12 +1,12 @@
 {
   "providerId": "minimax-consumer",
   "lastUpdated": "2026-12-10",
-  "summary": "Hailuo AI is operated by Nanonoble Pte. Ltd. (Singapore) under a privacy policy last revised December 9, 2025 and a Terms of Service last modified August 19, 2026; neither changed in this review. The privacy policy never mentions model training or using prompts to improve models, and it lists only generic website purposes. The ToS grants a perpetual, irrevocable licence over user content that survives termination. The one firm no-retention commitment covers face data in uploaded photos. The unified MiniMax account also carries products with different terms (Audio, Agent), and a separate China product now sits at hailuo.ai.",
+  "summary": "Hailuo AI is operated by Nanonoble Pte. Ltd. (Singapore) under a privacy policy last revised December 9, 2025 and a Terms of Service last modified August 19, 2026; neither changed in this review. The privacy policy never mentions model training or using prompts to improve models, and it lists only generic website purposes. The ToS grants a perpetual, irrevocable licence over user content that survives termination. The one firm no-retention commitment covers face data in uploaded photos. The unified MiniMax account also carries products with different terms (Audio, Agent), and a separate China product now sits at hailuo.ai. hailuo.ai now redirects to MiniMax Code (agent.minimax.cn, 上海稀宇科技有限公司), whose policy effective 2026-12-10 trains on de-identified inputs, outputs and behaviour by default with email-only withdrawal, stores data only in the PRC, and collects agent files, shell commands and logs with no retention limit.",
   "corporate": {
     "entity": "Nanonoble Pte. Ltd.",
     "jurisdiction": "Singapore",
     "address": "152 Beach Road, #14-02 Gateway East, Singapore (189721)",
-    "parentEntity": "Shanghai MiniMax (上海稀宇极智科技有限公司) operates the separate China products; the Hailuo policies name no parent or ownership link.",
+    "parentEntity": "The Hailuo policies name no parent or ownership link. hailuo.ai now redirects to the China-mainland product MiniMax Code (agent.minimax.cn), operated separately by 上海稀宇科技有限公司 under PRC law, with disputes in the Shanghai Xuhui District People's Court.",
     "governingLaw": "Internal laws of Singapore (without giving effect to conflict of law rules)",
     "disputeResolution": "Exclusive courts of Singapore; at the Company's sole discretion, SIAC arbitration under Singapore law",
     "euUkRep": "None stated for Hailuo (the API policy names Mars as EU representative, mars@nanonoble.com)",
@@ -70,6 +70,35 @@
       "retrieved": "2026-12-10",
       "status": "dead",
       "notes": "Now redirects to agent.minimax.cn, a China-hosted MiniMax product; no longer a Hailuo surface."
+    },
+    {
+      "title": "MiniMax Code隐私政策 (China consumer privacy policy)",
+      "url": "https://agent.minimax.cn/doc/privacy-policy.html",
+      "role": "privacy",
+      "fetchMethod": "html",
+      "effectiveDate": "2026-12-10",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Updated 2026-12-03, effective 2026-12-10. Operator 上海稀宇科技有限公司, 上海市徐汇区虹漕路25-1号2楼. hailuo.ai now redirects here."
+    },
+    {
+      "title": "MiniMax Code用户协议 (China consumer terms with embedded DPA)",
+      "url": "https://agent.minimax.cn/doc/terms-of-service.html",
+      "role": "terms",
+      "fetchMethod": "html",
+      "effectiveDate": "2026-11-13",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Updated 2026-11-06, effective 2026-11-13. Section 4 ('Agent服务使用规则') embeds the 数据处理 clause that the privacy policy calls the DPA."
+    },
+    {
+      "title": "MiniMax Code sign-in entry point (hailuo.ai redirect target)",
+      "url": "https://agent.minimax.cn/",
+      "role": "catalog",
+      "fetchMethod": "html",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "hailuo.ai and hailuo.ai/audio redirect to agent.minimax.cn, which now presents MiniMax Code. The China 海螺 video and 星野 companion apps are separate store apps; their policies were not retrievable in this pass."
     }
   ],
   "matrix": [
@@ -112,6 +141,26 @@
       "hipaa": "Not offered",
       "notes": "hailuo.ai now redirects here; it is a different product from the Hailuo video site.",
       "sourceUrl": "https://code.minimax.io/doc/en/terms-of-service.html"
+    },
+    {
+      "label": "MiniMax Code (China mainland, agent.minimax.cn)",
+      "processor": "上海稀宇科技有限公司 (PRC)",
+      "training": "On by default — de-identified input, output and behaviour data used for model training; withdrawal only by email",
+      "retention": "Unbounded 'period necessary to provide the service'; all account data deleted or anonymised on account closure",
+      "zdr": "Not available",
+      "hipaa": "Not addressed",
+      "notes": "Policy 1.7.2 covers training; 1.7.4 routes withdrawal through the contact channel. Storage is localised to the PRC. Agent runs collect uploaded files, shell commands and their output, generated code, and execution logs.",
+      "sourceUrl": "https://agent.minimax.cn/doc/privacy-policy.html"
+    },
+    {
+      "label": "MiniMax Code Agent tasks (China, embedded DPA)",
+      "processor": "上海稀宇科技有限公司 as processor for the user's task data",
+      "training": "Not addressed in the DPA — the processor clause covers task data, while the privacy policy's training clause sits outside it",
+      "retention": "Per the user's instructions; security incidents notified to the user, who carries onward notification duties",
+      "zdr": "Not available",
+      "hipaa": "Not addressed",
+      "notes": "The user is controller and MiniMax is commissioned processor for task data, including files, code and derived configuration data. No audit, subprocessor list or deletion window is specified.",
+      "sourceUrl": "https://agent.minimax.cn/doc/terms-of-service.html"
     }
   ],
   "contractGaps": [
@@ -160,6 +209,46 @@
       "quote": "If you register for or use one Service, your account may enable access to some or all of the Services using a single set of credentials.",
       "contractSource": "https://minimax.io/terms-of-service-v2.html",
       "docSource": "https://hailuoai.com/doc/privacy-policy.html"
+    },
+    {
+      "topic": "Training is silent internationally and explicit in China",
+      "severity": "conflict",
+      "summary": "The international Hailuo policy never says whether prompts or generated media train models, so the project records it as silent. The China policy states outright that de-identified input, output and behaviour data is analysed and used for model training, with withdrawal only through a general contact channel. The same brand therefore trains by default on one side of the redirect and leaves the question open on the other.",
+      "quote": "在经安全加密技术处理、去标识化且无法重新识别特定个人的前提下，我们可能会将输入内容、输出内容、行为信息进行分析和用于模型训练，以不断调整优化模型效果和产品体验。",
+      "contractSource": "https://agent.minimax.cn/doc/privacy-policy.html",
+      "docSource": "https://hailuoai.com/doc/privacy-policy.html"
+    },
+    {
+      "topic": "Content licence shrinks from perpetual to promotional use in China",
+      "severity": "carve-out",
+      "summary": "Hailuo's terms take a royalty-free, perpetual, irrevocable worldwide licence covering derivative works and revenue. MiniMax Code keeps output ownership with the user and grants only a free, non-attributed worldwide right to use inputs and outputs for product improvement and brand promotion. The China terms are narrower on paper.",
+      "quote": "您同意授予我们和/或关联方一项免费的、无需标注您个人身份的、全球范围内的使用权，在法律允许的范围内使用该等内容，例如用于产品和服务的提升和优化、品牌推广和宣传。",
+      "contractSource": "https://agent.minimax.cn/doc/terms-of-service.html",
+      "docSource": "https://hailuoai.video/doc/terms-of-service.html"
+    },
+    {
+      "topic": "Face-data deletion promise has no China counterpart",
+      "severity": "gap",
+      "summary": "Hailuo commits to permanently deleting uploaded photos and all derived facial data once video generation completes. The China policy describes analysing face and portrait feature points and says the data is not used to identify anyone, but makes no deletion commitment for the source images or the derived features.",
+      "quote": "Once the video generation process is completed, both the uploaded photos and all derived facial data are permanently deleted from our systems.",
+      "contractSource": "https://hailuoai.com/doc/privacy-policy.html",
+      "docSource": "https://agent.minimax.cn/doc/privacy-policy.html"
+    },
+    {
+      "topic": "Cross-border posture differs between the two consumer policies",
+      "severity": "gap",
+      "summary": "Hailuo says it generally keeps data in Singapore but allows transfers to affiliates and third parties abroad under PDPA-comparable safeguards, and never mentions China. MiniMax Code localises mainland data to the PRC. A user who follows the hailuo.ai redirect crosses from a policy that is silent on China to one that forbids leaving it.",
+      "quote": "While we generally do not transfer your personal data to countries outside Singapore, if we need to transfer your personal data to our affiliates and/or third parties outside Singapore",
+      "contractSource": "https://hailuoai.com/doc/privacy-policy.html",
+      "docSource": "https://agent.minimax.cn/doc/privacy-policy.html"
+    },
+    {
+      "topic": "Agent sandbox collects code and shell output with no retention limit",
+      "severity": "gap",
+      "summary": "MiniMax Code says the agent may collect uploaded files, files it creates, executed shell commands and their output, user and generated code, and debugging and security logs. Neither the policy nor the DPA sets a retention period for that task data, and the DPA leaves onward notification and controller duties with the user.",
+      "quote": "我们可能会收集：(i) 您上传的文件或 Agent 在任务执行期间创建的文件；(ii) 执行的 shell 命令及其输出；(iii) 您提供的代码或 Agent生成的代码；以及 (iv) 用于调试和安全目的的任务执行日志。",
+      "contractSource": "https://agent.minimax.cn/doc/privacy-policy.html",
+      "docSource": "https://agent.minimax.cn/doc/terms-of-service.html"
     }
   ],
   "subprocessors": {
@@ -182,6 +271,26 @@
         {
           "label": "Privacy policy revision date",
           "text": "Updated: December 9, 2025"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-10",
+      "title": "China MiniMax Code policy names model training and localises data",
+      "summary": "The MiniMax Code privacy policy effective 2026-12-10 states that de-identified inputs, outputs and behaviour data are used for model training by default, with withdrawal through the listed contact channel. It also localises mainland personal data to the PRC and sets the operator as 上海稀宇科技有限公司, the entity that now receives hailuo.ai traffic.",
+      "sourceUrl": "https://agent.minimax.cn/doc/privacy-policy.html",
+      "quotes": [
+        {
+          "label": "Training clause 1.7.2",
+          "text": "在经安全加密技术处理、去标识化且无法重新识别特定个人的前提下，我们可能会将输入内容、输出内容、行为信息进行分析和用于模型训练，以不断调整优化模型效果和产品体验。"
+        },
+        {
+          "label": "Withdrawal clause 1.7.4",
+          "text": "如您不同意前述授权使用,您可以通过第七条约定的联系方式向我们撤回授权。"
+        },
+        {
+          "label": "Storage clause 3.1.1",
+          "text": "我们依照法律法规的规定，将在境内运营过程中收集和产生的您的个人信息存储于中华人民共和国境内。"
         }
       ]
     }

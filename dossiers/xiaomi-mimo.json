@@ -1,0 +1,260 @@
+{
+  "providerId": "xiaomi-mimo",
+  "lastUpdated": "2026-12-10",
+  "summary": "MiMo runs two legally separate platforms behind one Xiaomi account. International service (mimo.mi.com, Base URL api.xiaomimimo.com) is operated by Xiaomi Technologies Singapore Pte. Ltd. under the Service Agreement updated 7 July 2026: Singapore law, SIAC arbitration, data stored in Europe and Singapore, and a privacy policy that says the content you provide is not used for training 'or any other purposes'. Mainland service (platform in China, China Base URLs) is contracted with 北京小米移动软件有限公司 under a separate Chinese agreement published on the Alibaba Cloud marketplace, governed by PRC law with the Beijing courts, storing data in mainland China with no cross-border transfer; its privacy policy (effective 4 November 2026) bans training only on text content without prior consent. The international platform publishes no subprocessor list; the mainland one publishes a two-vendor sharing list. Neither side offers zero retention, and the mainland agreement has no training clause at all.",
+  "corporate": {
+    "entity": "Xiaomi Technologies Singapore Pte. Ltd. (international operator; with Xiaomi Technology Netherlands B.V. as EEA, UK and Swiss controller); 北京小米移动软件有限公司 (Beijing Xiaomi Mobile Software Co., Ltd.) for mainland China",
+    "jurisdiction": "Singapore for the international contract; China (mainland) for the mainland contract; the Netherlands for EEA, UK and Swiss data",
+    "address": "International: 1 Fusionopolis Link #04-02/03 Nexus@one-north, Singapore 138542 (Xiaomi Technologies Singapore); Prinses Margrietplantsoen 39, 2595 AM, The Hague, the Netherlands (Xiaomi Technology Netherlands B.V.). Mainland: no street address published; disputes go to the court with jurisdiction over 北京小米移动软件有限公司's domicile.",
+    "parentEntity": "Xiaomi Corporation. The same Xiaomi account is used on both platforms, but Base URLs, keys and usage are separate.",
+    "governingLaw": "International: laws of Singapore, excluding conflict-of-law principles (Service Agreement §8.1). Mainland: 中华人民共和国法律 (PRC law, mainland agreement §8.1)",
+    "disputeResolution": "International: SIAC arbitration under the SIAC Rules in force. Mainland: negotiation first, then suit at the People's Court with jurisdiction over 北京小米移动软件有限公司's domicile (Beijing).",
+    "euUkRep": "EEA, UK and Swiss users are told to contact Xiaomi Technology Netherlands B.V., Prinses Margrietplantsoen 39, 2595 AM, The Hague, whose data centres store their data. No separate Article 27 representative is named.",
+    "privacyContact": "privacy.mi.com/support (both policies); support-mimo@xiaomi.com (service and operations)"
+  },
+  "sources": [
+    {
+      "title": "Xiaomi MiMo Service Agreement (international)",
+      "url": "https://mimo.mi.com/docs/quick-start/terms/user-agreement",
+      "role": "terms",
+      "fetchMethod": "native-md",
+      "effectiveDate": "2026-07-07",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Fetched from the native .md endpoint at /docs/en-US/quick-start/terms/user-agreement.md; page data stamps the update at 2026-09-20, while the text says it was updated on July 7, 2026. §1.1 names the Singapore operator and says mainland use is governed by separate in-PRC terms; Appendix 4.4 sets Europe and Singapore storage; §8.1 sets Singapore law and SIAC."
+    },
+    {
+      "title": "Xiaomi MiMo 服务协议 (Chinese rendering of the international agreement)",
+      "url": "https://mimo.mi.com/docs/zh-CN/quick-start/terms/user-agreement",
+      "role": "terms",
+      "fetchMethod": "native-md",
+      "effectiveDate": "2026-07-07",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Native .md endpoint. This is a Chinese translation of the international agreement (小米技术（新加坡）私人有限公司 operator), not the mainland contract; used here for the verbatim Chinese wording of the international terms."
+    },
+    {
+      "title": "Xiaomi MiMo Privacy Policy (international)",
+      "url": "https://privacy.mi.com/XiaomiMiMoPlatformos/en_GB/",
+      "role": "privacy",
+      "fetchMethod": "html",
+      "effectiveDate": "2026-06-25",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Updated June 25, 2026. Names Xiaomi Technology Netherlands B.V. and Xiaomi Technologies Singapore Pte. Ltd.; EEA, UK and Swiss data in the Netherlands, others in Singapore, with cross-transfer between the two; no third-party sharing list is linked from this page."
+    },
+    {
+      "title": "Xiaomi MiMo 平台隐私条款 (international, Chinese)",
+      "url": "https://privacy.mi.com/XiaomiMiMoPlatformos/zh_CN/",
+      "role": "privacy",
+      "fetchMethod": "html",
+      "effectiveDate": "2026-06-25",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "版本号 v20260804; Chinese rendering of the international policy."
+    },
+    {
+      "title": "Xiaomi MiMo 隐私政策 (mainland)",
+      "url": "https://privacy.mi.com/XiaomiMiMoPlatform/zh_CN/",
+      "role": "privacy",
+      "fetchMethod": "html",
+      "effectiveDate": "2026-11-04",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "发布生效 2026年11月4日 (the page title previously showed 版本号 v20260806). Names 北京小米移动软件有限公司; limits the training ban to 文本内容 without prior consent; states data is stored within the PRC; links a two-vendor third-party sharing list."
+    },
+    {
+      "title": "Xiaomi MiMo Privacy Policy (mainland, English)",
+      "url": "https://privacy.mi.com/XiaomiMiMoPlatform/en_GB/",
+      "role": "privacy",
+      "fetchMethod": "html",
+      "effectiveDate": "2026-10-10",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Effective 10 October 2026 per its own text; still carries the PRC-specific Personal Information Protection Law carve-outs, so it is the mainland policy rendered in English."
+    },
+    {
+      "title": "Xiaomi MiMo开放平台服务协议 (mainland, published on Alibaba Cloud marketplace)",
+      "url": "https://market.aliyun.com/product/protocol.htm?code=cmgjllm00073952",
+      "role": "terms",
+      "fetchMethod": "html",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Undated. Names 北京小米移动软件有限公司 as platform operator, applies within the PRC, stores mainland data on mainland servers with no offshore transfer (Appendix 4.4), and sets PRC law and Beijing-domicile courts (§8.1). No training or optimisation clause found. The platform's own in-PRC terms page is not linked from the docs site, so this marketplace copy is the only served version found."
+    },
+    {
+      "title": "Xiaomi MiMo 第三方数据共享说明 (mainland sharing list)",
+      "url": "https://privacy.mi.com/XiaomiMiMoPlatform-s/zh_CN/",
+      "role": "subprocessors",
+      "fetchMethod": "html",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Undated. Names two recipients: 捷付睿通（内蒙古）支付股份有限公司 for real-name verification and payment, and 上海小宿科技有限公司 for the web-search feature. No cloud or inference provider is named."
+    },
+    {
+      "title": "Xiaomi MiMo international third-party sharing path",
+      "url": "https://privacy.mi.com/XiaomiMiMoPlatformos-s/en_GB/",
+      "role": "subprocessors",
+      "fetchMethod": "html",
+      "retrieved": "2026-12-10",
+      "status": "dead",
+      "notes": "Returns Xiaomi's general privacy policy rather than a MiMo sharing list, so the international platform publishes no vendor-level list."
+    },
+    {
+      "title": "批量推理（Batch API） (Batch API guide, Chinese)",
+      "url": "https://mimo.mi.com/docs/zh-CN/quick-start/usage-guide/text-generation/batch-api",
+      "role": "retention",
+      "fetchMethod": "native-md",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Native .md endpoint. States that files are kept 30 days by default and deleted automatically, and that real-name verification is required for batch jobs. The English page is served from the same site, so the 30-day rule reads as platform-wide rather than mainland-only."
+    },
+    {
+      "title": "Account and Authentication FAQ (domestic versus overseas)",
+      "url": "https://mimo.mi.com/docs/en-US/quick-start/faq/account",
+      "role": "faq",
+      "fetchMethod": "native-md",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Native .md endpoint. Confirms separate Base URLs and keys per region, separate usage billing, and that mainland recharge requires personal or corporate real-name authentication."
+    },
+    {
+      "title": "First API Call (Base URL cards)",
+      "url": "https://mimo.mi.com/docs/en-US/quick-start/summary/first-api-call",
+      "role": "catalog",
+      "fetchMethod": "native-md",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Native .md endpoint. Lists api.xiaomimimo.com for pay-as-you-go and batch-api-cn.xiaomimimo.com for batch inference on the international documentation site."
+    }
+  ],
+  "matrix": [
+    {
+      "label": "International platform, users outside the EEA, UK and Switzerland (api.xiaomimimo.com)",
+      "processor": "Xiaomi Technologies Singapore Pte. Ltd. (operator and controller)",
+      "training": "Off with no carve-out in the privacy policy: 'Xiaomi will not use the content you provide for model training or any other purposes.' The Service Agreement itself has no training clause, and the only related sentence describes improving the service as a research goal without granting a licence to use customer content.",
+      "retention": "No period. Data is kept for the period necessary for the purposes in the policy or as required by law; service data is deleted within a reasonable period after expiry, the agreed purpose or your request (Appendix 4.4). Batch files are kept 30 days by default.",
+      "zdr": "Not offered. No zero-retention tier, API parameter or contract clause is published.",
+      "hipaa": "No BAA published; PHI is not addressed in the agreement or the policy.",
+      "notes": "The privacy policy is the stronger document here: the contract never repeats the no-training promise, so a customer relies on the policy rather than on the agreement.",
+      "sourceUrl": "https://privacy.mi.com/XiaomiMiMoPlatformos/en_GB/"
+    },
+    {
+      "label": "International platform, EEA, UK and Switzerland",
+      "processor": "Xiaomi Technology Netherlands B.V. (controller)",
+      "training": "Same no-training sentence as the rest of the international policy.",
+      "retention": "Same rule: necessary period plus deletion after purpose, erasure request or service termination; personal information may go to Singapore to support the service.",
+      "zdr": "Not offered.",
+      "hipaa": "No BAA published.",
+      "notes": "Data centres are in the Netherlands; transfers to Singapore rely on 'relevant legal mechanisms' without naming SCCs or another instrument.",
+      "sourceUrl": "https://privacy.mi.com/XiaomiMiMoPlatformos/en_GB/"
+    },
+    {
+      "label": "Mainland China (北京小米移动软件有限公司 platform)",
+      "processor": "北京小米移动软件有限公司",
+      "training": "Off only for text, and only without prior consent: 「未经您的事先同意，小米不会将您提供的文本内容用于模型训练或者其他用途。」 The agreement has no training or optimisation clause, so the promise rests on the privacy policy alone, and images, audio and video fall outside its wording.",
+      "retention": "No period. Personal information is kept for the necessary period and deleted or anonymised once the purpose is met, an erasure request is confirmed or the service ends. The agreement's data appendix adds deletion within a reasonable time and states data is stored on mainland servers with no offshore transfer. Batch files are kept 30 days by default.",
+      "zdr": "Not offered.",
+      "hipaa": "No BAA published.",
+      "notes": "Mainland users must complete real-name authentication to recharge; face verification may be delegated to a third party under the policy. The mainland agreement is served from an Alibaba Cloud marketplace page, not from the MiMo docs site.",
+      "sourceUrl": "https://privacy.mi.com/XiaomiMiMoPlatform/zh_CN/"
+    },
+    {
+      "label": "Batch API (both platforms)",
+      "processor": "Xiaomi Technologies Singapore Pte. Ltd. or 北京小米移动软件有限公司 by region",
+      "training": "Same as the platform the account belongs to.",
+      "retention": "30 days by default, then automatic deletion: 「默认保留 30 天，过期自动清理」. Mainland batch jobs also require real-name verification.",
+      "zdr": "Not offered.",
+      "hipaa": "No BAA published.",
+      "notes": "A product limit in a developer guide, not a contractual retention term, and the platform can change it without amending the agreement. The 30-day figure is bold in the source text.",
+      "sourceUrl": "https://mimo.mi.com/docs/zh-CN/quick-start/usage-guide/text-generation/batch-api"
+    }
+  ],
+  "contractGaps": [
+    {
+      "topic": "The no-training promise lives in the privacy policy, not the contract",
+      "severity": "gap",
+      "summary": "Neither the international Service Agreement nor the mainland agreement contains a training clause; the international agreement only says Xiaomi keeps improving the service. The no-training sentence appears in the privacy policies, which the international agreement incorporates only through Xiaomi's general privacy policy and the mainland agreement incorporates through 《小米隐私政策》 and its product policy. A customer cannot point to the signed agreement for the promise.",
+      "quote": "Xiaomi will not use the content you provide for model training or any other purposes.",
+      "contractSource": "https://mimo.mi.com/docs/quick-start/terms/user-agreement",
+      "docSource": "https://privacy.mi.com/XiaomiMiMoPlatformos/en_GB/"
+    },
+    {
+      "topic": "The mainland training ban covers text only and turns on prior consent",
+      "severity": "carve-out",
+      "summary": "The mainland policy promises no training on 文本内容 (text content) without prior consent. Voice cloning, image and video inputs are collected by the same policy but are not covered by that sentence, and the consent framing means an authorisation given elsewhere could permit training. The international policy, by contrast, covers 'the content you provide' with no consent qualifier.",
+      "quote": "未经您的事先同意，小米不会将您提供的文本内容用于模型训练或者其他用途。",
+      "contractSource": "https://market.aliyun.com/product/protocol.htm?code=cmgjllm00073952",
+      "docSource": "https://privacy.mi.com/XiaomiMiMoPlatform/zh_CN/"
+    },
+    {
+      "topic": "The international agreement names three Xiaomi entities and lets the operator change",
+      "severity": "undefined-term",
+      "summary": "The opening paragraph lists Xiaomi Technology Netherlands B.V., Xiaomi Technologies Singapore Pte. Ltd. and their affiliates as 'Xiaomi', §1.1 names the Singapore entity as operator, and §1.1 also says the operator may change with the business and the new operator will jointly perform the agreement. The contract does not say which entity is the controller for a given customer, which the privacy policy settles separately by residence.",
+      "quote": "Under this Agreement, the operating entity of the Xiaomi MiMo may change according to the adjustment of the platform business, and the changed Xiaomi MiMo Operator will jointly perform this Agreement and provide you with services.",
+      "contractSource": "https://mimo.mi.com/docs/quick-start/terms/user-agreement"
+    },
+    {
+      "topic": "The mainland agreement is served only from an Alibaba Cloud marketplace page",
+      "severity": "gap",
+      "summary": "The international agreement tells mainland users that separate in-PRC terms apply and are published on the Open Platform, but the MiMo docs site links no such page. The only served copy found is the Alibaba Cloud marketplace protocol page, which is undated, so a mainland customer cannot confirm the version they accepted from the platform itself.",
+      "quote": "本协议适用于您在中华人民共和国境内使用Xiaomi MiMo开放平台服务。",
+      "contractSource": "https://market.aliyun.com/product/protocol.htm?code=cmgjllm00073952",
+      "docSource": "https://mimo.mi.com/docs/quick-start/terms/user-agreement"
+    },
+    {
+      "topic": "No subprocessor list on the international platform",
+      "severity": "gap",
+      "summary": "The international policy says some services are provided by third-party service providers and offers a 'Click to view' list, but the linked address returns Xiaomi's general policy rather than a MiMo list, and no notice period or objection right is offered. The mainland list names two vendors and also offers no notice or objection mechanism.",
+      "quote": "本业务中部分服务内容由第三方服务提供商提供，为此我们需要向第三方服务提供商提供您的部分个人信息，我们向关联方、合作伙伴及第三方共享您的个人信息的情形可 点击查看 。",
+      "contractSource": "https://privacy.mi.com/XiaomiMiMoPlatform/zh_CN/",
+      "docSource": "https://privacy.mi.com/XiaomiMiMoPlatform-s/zh_CN/"
+    }
+  ],
+  "subprocessors": {
+    "listType": "public",
+    "url": "https://privacy.mi.com/XiaomiMiMoPlatform-s/zh_CN/",
+    "count": 2,
+    "summary": "The mainland sharing list names two recipients: 捷付睿通（内蒙古）支付股份有限公司 for real-name verification status, ID verification and payment, and 上海小宿科技有限公司 (Cloudsway) for the web-search feature, receiving keywords generated from user input. No cloud host or inference provider is named. The international platform has no equivalent list: the address it links returns Xiaomi's general policy. Neither list offers notice of changes or an objection right.",
+    "namedVendors": [
+      "捷付睿通（内蒙古）支付股份有限公司 (real-name verification and payments)",
+      "上海小宿科技有限公司 (web search)"
+    ]
+  },
+  "changelog": [
+    {
+      "date": "2026-11-04",
+      "title": "Mainland privacy policy reissued; training ban narrowed to text content",
+      "summary": "The mainland policy now carries an effective date of 4 November 2026 and the sentence 「未经您的事先同意，小米不会将您提供的文本内容用于模型训练或者其他用途。」 The provider row's evidence quote has the same meaning but adds 'or any other purposes'; the text-only scope is the same as before.",
+      "sourceUrl": "https://privacy.mi.com/XiaomiMiMoPlatform/zh_CN/",
+      "comparedTo": "2026-09-30",
+      "quotes": [
+        {
+          "label": "Mainland policy (Nov 2026)",
+          "text": "未经您的事先同意，小米不会将您提供的文本内容用于模型训练或者其他用途。"
+        },
+        {
+          "label": "Mainland policy (Nov 2026)",
+          "text": "本协议适用于您在中华人民共和国境内使用Xiaomi MiMo服务，为此您的信息将会保存至中华人民共和国境内。"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-10",
+      "title": "Mainland agreement confirms China-only storage and PRC law",
+      "summary": "The mainland agreement with 北京小米移动软件有限公司 states in its data appendix that mainland data is stored on mainland servers and not transferred offshore, and §8.1 sets PRC law and Beijing-domicile courts. The provider row's location note covers this only in passing; the dossier records it as a separate contract.",
+      "sourceUrl": "https://market.aliyun.com/product/protocol.htm?code=cmgjllm00073952",
+      "comparedTo": "2026-09-30",
+      "quotes": [
+        {
+          "label": "Appendix 4.4",
+          "text": "在向中国大陆提供服务时，小米会将相关数据存储在中国大陆的服务器上，不会将此类信息传输至境外。"
+        },
+        {
+          "label": "§8.1",
+          "text": "本协议应适用中华人民共和国法律。"
+        }
+      ]
+    }
+  ]
+}
