@@ -1,7 +1,7 @@
 {
   "meta": {
-    "lastUpdated": "2026-12-04",
-    "version": "1.16.1",
+    "lastUpdated": "2026-12-10",
+    "version": "1.17.0",
     "description": "PrivacyWatch — LLM data privacy, retention, and model training tracker",
     "maintainer": "WyrdWerk (github.com/thelaggingway/PrivacyWatch)",
     "license": "CC-BY-4.0",
@@ -259,26 +259,26 @@
       "incident": false,
       "training": {
         "label": "Off by default",
-        "detail": "No training on commercial API data. Opt-in via feedback submission only. 'By default, we will not use your inputs or outputs to train our models.'",
+        "detail": "Commercial Terms §B bar training on API inputs/outputs. Opt-in via Development Partner Mode, fine-tuning, or feedback submission (retained up to 5 years, de-linked).",
         "default": "off",
         "optOut": "not-needed"
       },
       "retention": {
         "label": "30 days auto-delete",
-        "detail": "Inputs/outputs auto-deleted within 30 days. ZDR = immediate post-response. Policy violations: up to 2 years.",
+        "detail": "Inputs/outputs auto-deleted within 30 days (no ad hoc deletion for paid API). Automated trust-and-safety flags retained up to 2 years; feedback up to 5 years; classifier scores up to 7 years. Covered Models (Fable 5.x, Mythos 5.x) require mandatory 30-day retention under Service Specific Terms §F.",
         "kind": "fixed",
         "days": 30
       },
       "zdr": {
-        "label": "Yes — enterprise approval",
-        "detail": "ZDR available for enterprise API customers. Requires Anthropic account team + per-org enablement. Eligible: Messages API, Token Counting, Prompt Caching. Not eligible: Batch, Files API.",
-        "status": "full",
+        "label": "Partial — enterprise approval",
+        "detail": "Three data-handling arrangements: Legacy ZDR (per-org account-team approval), self-serve HIPAA readiness (permanent once enabled), and EFS ZDR (beta, customer-owned Sealed Safety Data, not HIPAA-eligible). Covered Models (Fable 5.x, Mythos 5.x) contractually override ZDR via SST §F; Batch, Files, Code Execution, and dynamic-filtering web_fetch_20260209+ are excluded. User Safety classifier results are still retained under ZDR.",
+        "status": "partial",
         "access": "approval"
       },
       "location": {
         "label": "US storage; global inference",
         "flag": "🇺🇸🌐",
-        "detail": "Data stored in the US. Inference may run in any geography by default; US-only inference available at 1.1x pricing. Via AWS Bedrock or Google Cloud, those providers' policies apply; Anthropic remains processor for Microsoft Foundry and Claude Platform on AWS.",
+        "detail": "Data stored in the US (`workspace_geo` US-only). Inference may run in any geography by default; US-only inference available at 1.1x pricing on Claude 4.6+ models. Via AWS Bedrock or Google Cloud (Google-managed), the cloud provider is processor; Anthropic is processor for Claude Platform on AWS, Google Cloud (Anthropic-managed), and Microsoft Foundry.",
         "regions": [
           "GLOBAL",
           "US"
@@ -286,10 +286,12 @@
       },
       "sourceUrl": "https://www.anthropic.com/legal/commercial-terms",
       "privacyUrl": "https://www.anthropic.com/legal/data-processing-addendum",
-      "sourceDate": "2026-09-30",
-      "notes": "Via AWS Bedrock or Google Cloud Vertex, the cloud provider's policies apply. Anthropic is the data processor for Microsoft Foundry and Claude Platform on AWS. HIPAA BAA is self-serve in the Console for most organizations. Re-verified 2026-09-30.",
+      "sourceDate": "2026-12-10",
+      "notes": "Re-verified 2026-12-10. Neither Commercial Terms nor the DPA states the 30-day API auto-delete or defines ZDR — both live in docs and Privacy Center articles. Service Specific Terms §F mandates 30-day retention for Covered Models (Fable 5.x, Mythos 5.x) and supersedes ZDR. HIPAA BAA is self-serve in the Console (permanent once enabled); EFS ZDR is not HIPAA-eligible. 22 subprocessors published at trust.anthropic.com/subprocessors with 15-day objection notice.",
       "relatedUrls": [
-        "https://www.anthropic.com/legal/commercial-terms"
+        "https://www.anthropic.com/legal/service-specific-terms",
+        "https://platform.claude.com/docs/en/manage-claude/api-and-data-retention",
+        "https://platform.claude.com/docs/en/manage-claude/data-residency"
       ],
       "compliance": {
         "dpa": "public",
@@ -300,39 +302,39 @@
       "evidence": [
         {
           "field": "training",
-          "url": "https://privacy.claude.com/en/articles/7996868",
-          "quote": "By default, we will not use your inputs or outputs from our commercial products (e.g. Claude for Work, Anthropic API, Claude Gov, etc.) to train our models.",
-          "retrieved": "2026-09-30"
+          "url": "https://www.anthropic.com/legal/commercial-terms",
+          "quote": "Anthropic may not train models on Customer Content from Services.",
+          "retrieved": "2026-12-10"
         },
         {
           "field": "retention",
-          "url": "https://privacy.claude.com/en/articles/7996866",
+          "url": "https://privacy.claude.com/en/articles/7996866-how-long-do-you-store-my-organization-s-data",
           "quote": "For Anthropic API users, we automatically delete inputs and outputs on our backend within 30 days of receipt or generation, except:",
-          "retrieved": "2026-09-30"
+          "retrieved": "2026-12-10"
         },
         {
           "field": "zdr",
           "url": "https://platform.claude.com/docs/en/manage-claude/api-and-data-retention",
-          "quote": "ZDR is enabled per organization; each new organization requires ZDR to be enabled separately by your account team",
-          "retrieved": "2026-09-30"
+          "quote": "Anthropic now offers three data handling arrangements for the Claude API: legacy zero data retention (Legacy ZDR), HIPAA readiness, and Enterprise Frontier Safeguards (EFS ZDR).",
+          "retrieved": "2026-12-10"
+        },
+        {
+          "field": "zdr",
+          "url": "https://www.anthropic.com/legal/service-specific-terms",
+          "quote": "this supersedes any modified retention commitments (e.g., ZDR) provided by Anthropic that may otherwise apply to Customer’s use of the Services.",
+          "retrieved": "2026-12-10"
         },
         {
           "field": "location",
           "url": "https://platform.claude.com/docs/en/manage-claude/data-residency",
           "quote": "Default. Inference may run in any available geography for optimal performance and availability.",
-          "retrieved": "2026-09-30"
-        },
-        {
-          "field": "location",
-          "url": "https://platform.claude.com/docs/en/manage-claude/data-residency",
-          "quote": "Currently, `\"us\"` is the only available workspace geo.",
-          "retrieved": "2026-09-30"
+          "retrieved": "2026-12-10"
         },
         {
           "field": "compliance",
           "url": "https://www.anthropic.com/legal/data-processing-addendum",
           "quote": "This Data Processing Addendum (“DPA”) is incorporated into and forms part of the Anthropic Commercial Terms of Service",
-          "retrieved": "2026-09-30"
+          "retrieved": "2026-12-10"
         },
         {
           "field": "compliance",
@@ -343,8 +345,8 @@
         {
           "field": "compliance",
           "url": "https://platform.claude.com/docs/en/manage-claude/api-and-data-retention",
-          "quote": "Most organizations can enable it directly in the Claude Console with Anthropic's standard BAA; organizations that require a negotiated BAA should work with their account team.",
-          "retrieved": "2026-09-30"
+          "quote": "Eligible organizations can review and execute the BAA and enable HIPAA readiness directly from the Claude Console",
+          "retrieved": "2026-12-10"
         }
       ]
     },
@@ -359,18 +361,18 @@
       "incident": false,
       "training": {
         "label": "On unless opted out",
-        "detail": "Privacy Policy (effective 2026-09-10): \"We may use your Inputs and Outputs to train and improve Anthropic AI models, unless you opt out through your account settings.\" New users choose a preference at signup; toggle in Privacy Settings. Chats flagged for safety review are used even if you opt out.",
+        "detail": "Privacy Policy (effective 2026-09-10): \"We may use your Inputs and Outputs to train and improve Anthropic AI models, unless you opt out through your account settings.\" New users choose a preference at signup; toggle in Privacy Settings. Consumer Terms §4 override the opt-out both for safety-flagged chats and whenever you submit Feedback (including thumbs up/down).",
         "default": "on",
         "optOut": "setting"
       },
       "retention": {
         "label": "30 days after deletion",
-        "detail": "Deleted chats removed within 30 days. Chats flagged for safety review retained up to 2 years; safety classification scores up to 7 years.",
+        "detail": "Deleted chats removed within 30 days. Opted-in training data and Feedback submissions retained up to 5 years (de-linked). Chats flagged for safety review retained up to 2 years; safety classification scores up to 7 years.",
         "kind": "until-deleted"
       },
       "zdr": {
         "label": "Not available",
-        "detail": "ZDR not available for Claude.ai Free/Pro/Max. Incognito mode is available (auto-deleted 30 days, never trained on).",
+        "detail": "ZDR not available for Claude.ai Free, Pro, Max, or Ultra (including consumer Claude Code logins). Incognito mode is available (auto-deleted 30 days, never trained on per help-center policy).",
         "status": "none",
         "access": "none"
       },
@@ -384,8 +386,8 @@
       },
       "sourceUrl": "https://privacy.claude.com/en/articles/10023580",
       "privacyUrl": "https://www.anthropic.com/legal/privacy",
-      "sourceDate": "2026-09-30",
-      "notes": "Since the Aug/Sep 2025 consumer terms update, Claude.ai is no longer opt-in-only for training. Re-verified 2026-09-30.",
+      "sourceDate": "2026-12-10",
+      "notes": "Since the Oct 8, 2025 consumer terms update, Claude.ai (Free, Pro, Max, Ultra, and consumer Claude Code) is opt-out for training, and Feedback (thumbs up/down) or safety flags override the opt-out. Re-verified 2026-12-10.",
       "compliance": {
         "dpa": "none",
         "soc2": "silent",
@@ -397,7 +399,13 @@
           "field": "training",
           "url": "https://www.anthropic.com/legal/privacy",
           "quote": "We may use your Inputs and Outputs to train and improve Anthropic AI models, unless you opt out through your account settings.",
-          "retrieved": "2026-09-30"
+          "retrieved": "2026-12-10"
+        },
+        {
+          "field": "training",
+          "url": "https://www.anthropic.com/legal/consumer-terms",
+          "quote": "Even if you opt out, we will use Materials for model training when: (1) you provide Feedback to us regarding any Materials, or (2) your Materials are flagged for safety review to improve our ability to detect harmful content, enforce our policies, or advance our safety research.",
+          "retrieved": "2026-12-10"
         },
         {
           "field": "training",
@@ -1446,42 +1454,40 @@
       "surfaceType": "api",
       "category": "chinese",
       "categoryLabel": "Chinese",
-      "rating": "guarded",
+      "rating": "caution",
       "incident": false,
       "training": {
-        "label": "Off by default",
-        "detail": "Z.ai API (Singapore entity): 'We will not use your User Content for developing or improving Services unless you explicitly agree.' Privacy Policy (Sept 29, 2025) explicitly states: 'The Company do not store any of the content the Customer or its End Users provide or generate while using our Services...processed in real-time...not saved on our servers.' API users governed by DPA, not consumer policy.",
+        "label": "Off by default (safety carve-out)",
+        "detail": "Dec 5, 2026 Terms IV.7 bar general model training on Business User API content, with a carve-out 'as necessary to prevent abuse, maintain the safety and security of the Services, improve our safety mechanisms, or address feedback and troubleshooting requests you submit.' Consumer Chat users are on by default with settings/email opt-out.",
         "default": "off",
         "optOut": "not-needed"
       },
       "retention": {
-        "label": "Real-time only (no storage)",
-        "detail": "DPA (embedded in the Privacy Policy, Sep 29, 2025): API content 'is processed in real-time ... and is not saved on our servers.' Other Customer Data is stored temporarily and deleted after termination of the Terms. The individual-user policy is weaker: input is retained 'as long as you have an account'.",
-        "kind": "none"
+        "label": "Vague — 'as necessary'; implicit caching",
+        "detail": "Dec 5, 2026 Terms and embedded DPA removed the prior 'processed in real-time … not saved on our servers' promise. API inputs and outputs may now be retained 'solely as necessary' for service delivery, abuse/fraud/security, legal compliance, or submitted troubleshooting, with no stated day limit. Automatic implicit context caching (open beta) stores part of request content on Z.ai's cloud platform with no announced TTL.",
+        "kind": "indefinite"
       },
       "zdr": {
-        "label": "Yes — legally operative",
-        "detail": "DPA explicitly confirms real-time processing with no storage. This is a legally operative commitment (embedded in Privacy Policy, Additional Terms for API Services prevail in conflict). Not marketed as 'ZDR' but functionally and legally equivalent.",
-        "status": "full",
-        "access": "default"
+        "label": "Separate written agreement only",
+        "detail": "Zero data retention is no longer the default. Additional Terms §2 and the embedded DPA state that a separate written agreement specifying different storage or retention terms (including zero data retention) prevails over the standard retention clause. Eligibility, process, and whether implicit caching is excluded are undocumented.",
+        "status": "partial",
+        "access": "approval"
       },
       "location": {
         "label": "Singapore",
         "flag": "🇸🇬",
-        "detail": "Z.ai: JINGSHENG HENGXING TECHNOLOGY PTE. LTD., Singapore. Data processed in Singapore. Separate from BigModel China entity.",
+        "detail": "JINGSHENG HENGXING TECHNOLOGY PTE.LTD, 10 Anson Road, #26-03, International Plaza, Singapore 079903. Services are generally provided from Singapore; whether Singapore-processed API data is accessible to PRC group entities remains silent.",
         "regions": [
           "SG"
         ]
       },
-      "sourceUrl": "https://chat.z.ai/legal-agreement/terms-of-service",
-      "privacyUrl": "https://chat.z.ai/legal-agreement/privacy-policy",
-      "sourceDate": "2026-09-30",
-      "notes": "DPA in the Privacy Policy explicitly states no storage of API content, and it is legally operative. API and individual users are explicitly separated; individual users grant a perpetual licence and consent to training on non-personal content. The Terms of Use (Apr 14, 2026) prohibit HIPAA PHI for US use. The Z.ai docs describe automatic implicit context caching, which the DPA does not reconcile. Parent Zhipu (Beijing) has been on the US Entity List since Jan 2025; the Singapore operator is not itself listed. BigModel China has a perpetual licence clause: a different entity, same underlying models.",
+      "sourceUrl": "https://docs.z.ai/legal-agreement/terms-of-use",
+      "privacyUrl": "https://docs.z.ai/legal-agreement/privacy-policy",
+      "sourceDate": "2026-12-10",
+      "notes": "Re-verified 2026-12-10 after Dec 5, 2026 rewrite of both Z.ai legal docs (chat.z.ai/legal-agreement/* now renders 404; canonical docs moved to docs.z.ai). Downgraded Guarded → Caution because the DPA removed the real-time no-storage commitment, leaving retention duration unspecified alongside open-beta implicit context caching with an unannounced TTL. Consumer perpetual license was removed; Managed Agents and Alibaba Cloud website-hosting clauses were added. HIPAA PHI remains prohibited for US use. Parent Beijing Zhipu Huazhang (BigModel China) is a separate entity on the US Entity List; BigModel's Nov 27, 2026 policy states China-collected data is not transferred cross-border, while Singapore-to-China affiliate access stays silent.",
       "relatedUrls": [
-        "https://docs.z.ai/legal-agreement/privacy-policy",
-        "https://docs.z.ai/legal-agreement/dpa",
-        "https://docs.z.ai/legal-agreement/terms-of-use",
-        "https://chat.z.ai/legal-agreement/terms-of-service"
+        "https://docs.z.ai/guides/capabilities/cache",
+        "https://docs.z.ai/help/faq"
       ],
       "compliance": {
         "dpa": "public",
@@ -1493,44 +1499,44 @@
         {
           "field": "training",
           "url": "https://docs.z.ai/legal-agreement/terms-of-use",
-          "quote": "b) We will only use End User Content as necessary to provide you with the API Services, comply with applicable law, enforce our policies, and prevent abuse. [We will not use End User Content to develop or improve Services, unless you explicitly agree to such use.]",
-          "retrieved": "2026-09-30"
-        },
-        {
-          "field": "training",
-          "url": "https://docs.z.ai/legal-agreement/terms-of-use",
-          "quote": "For enterprises and developers using API Services, we will not use your User Content for developing or improving Services unless you explicitly agree to such use.",
-          "retrieved": "2026-09-30"
+          "quote": "We will not train models on such User Content, except as necessary to prevent abuse, maintain the safety and security of the Services, improve our safety mechanisms, or address feedback and troubleshooting requests you submit.",
+          "retrieved": "2026-12-10"
         },
         {
           "field": "retention",
-          "url": "https://docs.z.ai/legal-agreement/privacy-policy",
-          "quote": "This information is processed in real-time to provide the Customer and End Users with the API Service and is not saved on our servers.",
-          "retrieved": "2026-09-30"
+          "url": "https://docs.z.ai/legal-agreement/terms-of-use",
+          "quote": "Unless you have entered into a separate written agreement with us that provides otherwise, we may retain such Inputs and Outputs solely as necessary to provide the API Services, to detect, prevent, and address abuse, fraud, security incidents, and violations of our policies, to comply with applicable law or a valid legal process, or to address feedback or troubleshooting requests you submit.",
+          "retrieved": "2026-12-10"
+        },
+        {
+          "field": "retention",
+          "url": "https://docs.z.ai/help/faq",
+          "quote": "The caching mechanism is currently undergoing open beta testing. Therefore, the underlying logic of the caching mechanism (including but not limited to: how cache hits are triggered, how long cached content is retained, etc.) has not yet been announced. A part of your request content may be cached on our cloud platform, and the storage of cached content is currently completely free.",
+          "retrieved": "2026-12-10"
         },
         {
           "field": "zdr",
-          "url": "https://docs.z.ai/legal-agreement/privacy-policy",
-          "quote": "The Company do not store any of the content the Customer or its End Users provide or generate while using our Services.",
-          "retrieved": "2026-09-30"
+          "url": "https://docs.z.ai/legal-agreement/terms-of-use",
+          "quote": "If you have entered into a separate written agreement with us that sets out different storage or retention terms (including zero data retention), that agreement prevails over this Section 2.",
+          "retrieved": "2026-12-10"
         },
         {
           "field": "location",
           "url": "https://docs.z.ai/legal-agreement/privacy-policy",
-          "quote": "Company generally provide the Services from Singapore, and our group companies and their designated service providers are typically located in Singapore. As a result, Customer Data is generally processed in Singapore.",
-          "retrieved": "2026-09-30"
+          "quote": "The Company generally provide the Services from Singapore, and our group companies and their designated service providers are typically located in Singapore. As a result, Business User Data is generally processed in Singapore.",
+          "retrieved": "2026-12-10"
         },
         {
           "field": "compliance",
           "url": "https://docs.z.ai/legal-agreement/privacy-policy",
-          "quote": "This Data Processing Addendum (“DPA”) governs the processing of the data provided by business and enterprises users (“Customers”) through API Services offered by JINGSHENG HENGXING TECHNOLOGY PTE.LTD",
-          "retrieved": "2026-09-30"
+          "quote": "The Company retains Business User Data in API inputs and outputs only to the extent necessary to provide the API Services, detect, prevent, or address abuse, fraud, security incidents, or violations of its policies, comply with applicable law or valid legal process, or address feedback or troubleshooting requests submitted by the Business User.",
+          "retrieved": "2026-12-10"
         },
         {
           "field": "compliance",
           "url": "https://docs.z.ai/legal-agreement/terms-of-use",
           "quote": "process, store, or transmit any Protected Health Information (PHI) or other data regulated under the Health Insurance Portability and Accountability Act （HIPAA）",
-          "retrieved": "2026-09-30"
+          "retrieved": "2026-12-10"
         }
       ]
     },
@@ -8266,7 +8272,7 @@
       "location": {
         "label": "US (California)",
         "flag": "🇺🇸",
-        "detail": "Inco AI, Inc., 1881 Page Mill Road, Palo Alto, California. Inco-served inference runs in several regions that \"may include North America, Europe, and the Asia-Pacific region\", never in the PRC, Taiwan or Hong Kong; account, billing and usage metadata is stored in the United States. The standard-tier GLM 5.3 and DeepSeek V4.1 Flash ids are relayed to Z.ai (Singapore) and DeepSeek (PRC) and processed there.",
+        "detail": "Inco AI, Inc., 1881 Page Mill Road, Palo Alto, California (EU/UK rep: Euverify). Inco-served inference runs in North America, Europe, and Asia-Pacific, never in the PRC, Taiwan, or Hong Kong; account, billing, and usage metadata is stored in the US. Two of eight catalog IDs — standard-tier glm-5.3-flash and deepseek-v4.1-flash — are relayed to Z.ai (Singapore) and DeepSeek (PRC). Privacy Policy §3.7/§7.7 also still names MiniMax as a relay provider while the live Models UI marks both MiniMax IDs as Inco-served.",
         "regions": [
           "US",
           "EU",
@@ -8276,10 +8282,11 @@
       "sourceUrl": "https://inco.ai/legal/terms/",
       "privacyUrl": "https://inco.ai/legal/privacy/",
       "relatedUrls": [
-        "https://inco.ai/legal/dpa/"
+        "https://inco.ai/legal/dpa/",
+        "https://platform.inco.ai/models"
       ],
-      "sourceDate": "2026-11-15",
-      "notes": "Policies reviewed 2026-11-15 (terms effective 2026-10-15). Three account settings govern everything: Store & Improve (on by default outside European accounts), Training (off by default) and Passthrough (on by default; relayed models). Under the Passthrough setting three of the ten catalog ids — the standard-tier GLM 5.3, GLM 5.3 Flash and DeepSeek V4.1 Flash — are relayed to Z.ai or DeepSeek, the latter processing in the PRC; every :fast id and both MiniMax and Kimi ids are Inco-served. No public status page. No BAA published: PHI needs prior written agreement (Terms §6.1). Rated Caution for unbounded non-EU retention and the default-on relay path, not for training.",
+      "sourceDate": "2026-12-10",
+      "notes": "Re-verified 2026-12-10 (Privacy Policy updated 2026-12-07 to add HubSpot tracking on the marketing Site only, not Platform; Terms/DPA effective 2026-10-15). Three account settings govern data handling: Store & Improve (on by default outside Europe), Training (off by default), and Passthrough (on by default). Live catalog shrank from 10 to 8 IDs (GLM 5.3 and GLM 5.3:fast removed), leaving 2 relayed IDs (glm-5.3-flash → Z.ai Singapore; deepseek-v4.1-flash → DeepSeek PRC); :fast modes, MiniMax, and Kimi K3.1 Pro show as Inco-served. Policy-vs-catalog conflict: Privacy §3.7/§7.7 still lists MiniMax as a relay provider. DPA Annex 5 names only Clerk and Stripe; compute and support subprocessors are confidential/available on request. No public status page; PHI needs prior written agreement (Terms §6.1). Rated Caution for unbounded non-EU retention and default-on relay path.",
       "compliance": {
         "dpa": "public",
         "soc2": "silent",

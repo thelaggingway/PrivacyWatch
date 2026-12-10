@@ -3,6 +3,8 @@
 // Free-plan budgets enforced in code: SOFT_SUBREQUEST_LIMIT aborts-and-defers
 // before the 50-subrequest hard cap; hashing uses a byte-capped slice.
 
+import { archiveMarkdownBatch, archiveDirectMarkdown, pruneSnapshots, sidecarKeys } from './archive.js';
+
 const SOFT_SUBREQUEST_LIMIT = 44;
 const HASH_SLICE_BYTES = 65536;
 const FETCH_TIMEOUT_MS = 15000;
@@ -641,6 +643,7 @@ export default {
         trackedUrls: entries.length,
         pendingEvents: (state?.events ?? []).filter((e) => !e.reported).length,
         needsIndexing: entries.filter((e) => e.seen && e.hash && e.indexedHash !== e.hash).length,
+        needsMarkdownArchive: entries.filter((e) => e.seen && e.hash && e.lastSnapshotKey && e.archivedMdHash !== e.hash && sidecarKeys(e.lastSnapshotKey)).length,
         indexErrors: entries.filter((e) => e.indexError).length,
         lastManifestHash: state?.manifestHash ?? null,
       });
@@ -653,6 +656,43 @@ export default {
       let limit = 5;
       try { limit = Math.max(1, Math.min(8, parseInt((await request.json()).limit ?? '5', 10) || 5)); } catch { /* default */ }
       const result = await runBackfill(env, limit);
+      return json({ ok: true, ...result });
+    }
+    if (url.pathname === '/__ops/archive-markdown' && request.method === 'POST') {
+      if (!env.OPS_TOKEN) return json({ error: 'OPS_TOKEN not provisioned yet' }, 503);
+      if (request.headers.get('x-ops-token') !== env.OPS_TOKEN) return json({ error: 'unauthorized' }, 401);
+      let body = {};
+      try { body = (await request.json()) ?? {}; } catch { /* default */ }
+      if (body && typeof body.url === 'string' && typeof body.markdown === 'string') {
+        try {
+          const stored = await archiveDirectMarkdown(env, {
+            url: body.url,
+            markdown: body.markdown,
+            contentHash: body.contentHash ?? null,
+            fetchMethod: typeof body.fetchMethod === 'string' ? body.fetchMethod : 'external',
+            effectiveDate: typeof body.effectiveDate === 'string' ? body.effectiveDate : null,
+          });
+          return json({ ok: true, mode: 'direct', ...stored });
+        } catch (err) {
+          return json({ error: String(err.message ?? err) }, 400);
+        }
+      }
+      const limit = Math.max(1, Math.min(8, parseInt(body?.limit ?? '8', 10) || 8));
+      const result = await archiveMarkdownBatch(env, { limit });
+      return json({ ok: true, mode: 'batch', ...result });
+    }
+    if (url.pathname === '/__ops/prune' && request.method === 'POST') {
+      if (!env.OPS_TOKEN) return json({ error: 'OPS_TOKEN not provisioned yet' }, 503);
+      if (request.headers.get('x-ops-token') !== env.OPS_TOKEN) return json({ error: 'unauthorized' }, 401);
+      let body = {};
+      try { body = (await request.json()) ?? {}; } catch { /* default */ }
+      const result = await pruneSnapshots(env, {
+        keep: body?.keep,
+        staleDays: body?.staleDays,
+        limit: body?.limit,
+        cursor: body?.cursor,
+        dryRun: Boolean(body?.dryRun),
+      });
       return json({ ok: true, ...result });
     }
     return json({ error: 'not found' }, 404);

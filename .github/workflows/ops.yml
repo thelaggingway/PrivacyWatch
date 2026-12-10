@@ -12,10 +12,12 @@ on:
           - secret-put
           - d1-migrate
           - backfill
-  # Daily semantic-index backfill: scheduled runs execute the backfill job only.
-  # Consumption is bounded by the Worker's 20-URL/day cap (~100 AI invocations/day).
+          - archive-markdown
+          - prune-snapshots
+  # Daily semantic-index backfill (04:17 UTC) + weekly R2 Markdown archive & 2-version prune (Sun 05:37 UTC).
   schedule:
     - cron: '17 4 * * *'
+    - cron: '37 5 * * 0'
 
 permissions:
   contents: read
@@ -102,7 +104,7 @@ jobs:
           fi
 
   backfill:
-    if: github.event.inputs.task == 'backfill' || github.event_name == 'schedule'
+    if: github.event.inputs.task == 'backfill' || (github.event_name == 'schedule' && github.event.schedule == '17 4 * * *')
     runs-on: ubuntu-latest
     environment: production
     steps:
@@ -121,6 +123,50 @@ jobs:
             -H "x-ops-token: $OPS_TOKEN" \
             -H 'content-type: application/json' \
             -d '{"limit":20}'
+
+  archive-markdown:
+    if: github.event.inputs.task == 'archive-markdown' || (github.event_name == 'schedule' && github.event.schedule == '37 5 * * 0')
+    runs-on: ubuntu-latest
+    environment: production
+    steps:
+      - name: Generate R2 Markdown sidecars from HTML snapshots (bounded batches)
+        env:
+          WATCHER_URL: ${{ vars.WATCHER_URL }}
+          OPS_TOKEN: ${{ secrets.OPS_TOKEN }}
+        run: |
+          for i in $(seq 1 25); do
+            res=$(curl -fsS -X POST "$WATCHER_URL/__ops/archive-markdown" \
+              -H "x-ops-token: $OPS_TOKEN" \
+              -H 'content-type: application/json' \
+              -d '{"limit":8}')
+            echo "batch $i: $res"
+            rem=$(echo "$res" | node -e 'const d = JSON.parse(require("fs").readFileSync(0,"utf8")); console.log(d.remaining ?? 0);')
+            proc=$(echo "$res" | node -e 'const d = JSON.parse(require("fs").readFileSync(0,"utf8")); console.log(d.processed ?? 0);')
+            if [ "$rem" -eq 0 ] || [ "$proc" -eq 0 ]; then break; fi
+          done
+
+  prune-snapshots:
+    needs: [archive-markdown]
+    if: always() && (github.event.inputs.task == 'prune-snapshots' || (github.event_name == 'schedule' && github.event.schedule == '37 5 * * 0'))
+    runs-on: ubuntu-latest
+    environment: production
+    steps:
+      - name: Prune R2 snapshots to current + previous (2 versions per URL)
+        env:
+          WATCHER_URL: ${{ vars.WATCHER_URL }}
+          OPS_TOKEN: ${{ secrets.OPS_TOKEN }}
+        run: |
+          cursor=0
+          for i in $(seq 1 25); do
+            res=$(curl -fsS -X POST "$WATCHER_URL/__ops/prune" \
+              -H "x-ops-token: $OPS_TOKEN" \
+              -H 'content-type: application/json' \
+              -d "{\"keep\":2,\"staleDays\":90,\"limit\":15,\"cursor\":$cursor}")
+            echo "page $i (cursor $cursor): $res"
+            done_flag=$(echo "$res" | node -e 'const d = JSON.parse(require("fs").readFileSync(0,"utf8")); console.log(d.done ? "true" : "false");')
+            cursor=$(echo "$res" | node -e 'const d = JSON.parse(require("fs").readFileSync(0,"utf8")); console.log(d.nextCursor ?? 0);')
+            if [ "$done_flag" = "true" ]; then break; fi
+          done
 
   d1-migrate:
     if: github.event.inputs.task == 'd1-migrate'

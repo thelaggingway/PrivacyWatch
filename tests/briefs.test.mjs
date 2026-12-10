@@ -153,3 +153,19 @@ test('long incident histories collapse to one at-a-glance line', () => {
   assert.equal(lines.length, 1);
   assert.match(lines[0], /^\d+ confirmed incidents \(.+ – .+\); see Incidents below$/);
 });
+
+test('sibling-surface switcher renders for multi-surface families and hides for single-surface rows', () => {
+  const api = rows.find((x) => x.id === 'anthropic-api');
+  const consumer = rows.find((x) => x.id === 'anthropic-claude');
+  const siblings = [
+    { id: api.id, surface: api.surface, surfaceType: api.surfaceType, rating: api.rating },
+    { id: consumer.id, surface: consumer.surface, surfaceType: consumer.surfaceType, rating: consumer.rating },
+  ];
+  const html = renderBrief(api, { ...meta, siblings });
+  assert.ok(html.includes('Surfaces for Anthropic:'), 'missing switcher label');
+  assert.ok(html.includes('aria-current="page"'), 'current surface not marked active');
+  assert.ok(html.includes('href="/p/anthropic-claude"'), 'missing link to sibling surface');
+
+  const solo = renderBrief(rows.find((x) => x.id === 'inco-api'), { ...meta, siblings: [{ id: 'inco-api', surface: 'API', surfaceType: 'api', rating: 'caution' }] });
+  assert.ok(!solo.includes('class="sibling-bar"'), 'switcher should not render for single-surface rows');
+});

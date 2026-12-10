@@ -1,0 +1,160 @@
+{
+  "providerId": "inco-api",
+  "lastUpdated": "2026-12-10",
+  "summary": "Inco's privacy posture is controlled by three interacting account settings (Store & Improve, Training, and Passthrough) crossed with EU vs. non-EU account status. Two of eight catalog models relay prompts to third-party operators (Z.ai in Singapore and DeepSeek in the PRC), and a live conflict exists between Privacy Policy §3.7/§7.7 (naming MiniMax as a relay) and the Models UI (marking MiniMax as Inco-served).",
+  "corporate": {
+    "entity": "Inco AI, Inc. (Delaware corporation)",
+    "jurisdiction": "United States (California)",
+    "address": "1881 Page Mill Road, Palo Alto, California",
+    "governingLaw": "Laws of California",
+    "disputeResolution": "JAMS arbitration in Santa Clara County, California",
+    "euUkRep": "Euverify (EU and UK statutory representatives)"
+  },
+  "sources": [
+    {
+      "title": "Terms of Service",
+      "url": "https://inco.ai/legal/terms/",
+      "role": "terms",
+      "fetchMethod": "keenable",
+      "effectiveDate": "2026-10-15",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Governs Store & Improve (§5), Training (§5.3), Passthrough (§4.12), and metadata retention (§12). Version history published at /legal/terms/versions/."
+    },
+    {
+      "title": "Privacy Policy",
+      "url": "https://inco.ai/legal/privacy/",
+      "role": "privacy",
+      "fetchMethod": "keenable",
+      "effectiveDate": "2026-12-07",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Updated Dec 7, 2026 (/legal/privacy/versions/20261207/) to add HubSpot tracking on marketing Site only."
+    },
+    {
+      "title": "Data Processing Addendum (DPA)",
+      "url": "https://inco.ai/legal/dpa/",
+      "role": "dpa",
+      "fetchMethod": "keenable",
+      "effectiveDate": "2026-10-15",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Includes EU SCCs, §4A independent-controller basis for Improvement Purposes, and Annex 5 subprocessor table."
+    },
+    {
+      "title": "Models Catalog (Interactive UI)",
+      "url": "https://platform.inco.ai/models",
+      "role": "catalog",
+      "fetchMethod": "browser",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Operator and relay fields live in Next.js RSC payload / click-to-open drawers; /v1/models omits operator data."
+    }
+  ],
+  "matrix": [
+    {
+      "label": "Non-EU Account — Store & Improve ON (Default)",
+      "processor": "Inco AI, Inc. (independent controller for Improvement Purposes per DPA §4A)",
+      "training": "Released-model training off by default; content logs feed internal serving models (routing/cache/draft) under Improvement Purposes",
+      "retention": "Indefinite ('as long as necessary for Improvement Purposes', reviewed at least every 12 months)",
+      "zdr": "Not active while Store & Improve is ON",
+      "hipaa": "PHI requires prior written agreement (Terms §6.1)",
+      "notes": "Turning Store & Improve OFF deletes existing logs within 30 days.",
+      "sourceUrl": "https://inco.ai/legal/terms/"
+    },
+    {
+      "label": "European Account — Default (Store & Improve OFF)",
+      "processor": "Inco AI, Inc.",
+      "training": "Training Setting unavailable for European accounts; Store & Improve opt-in only",
+      "retention": "Request processing window only when OFF; capped at 30 days if opted into Store & Improve",
+      "zdr": "Active by default for Inco-served models (metadata & fingerprints still kept)",
+      "hipaa": "PHI requires prior written agreement",
+      "notes": "Relayed/Passthrough models are unavailable to European accounts.",
+      "sourceUrl": "https://inco.ai/legal/terms/"
+    },
+    {
+      "label": "Any Account — Store & Improve OFF (Self-Serve ZDR)",
+      "processor": "Inco AI, Inc.",
+      "training": "Off (Training requires Store & Improve ON)",
+      "retention": "Prompt/output bodies not kept past processing window; IP/UA 90 days; request metadata life+6 yrs; billing 10 yrs",
+      "zdr": "Self-serve, partial (does not cover relayed models or metadata/fingerprints)",
+      "hipaa": "PHI requires prior written agreement",
+      "notes": "One-way part fingerprints and token counts are retained regardless.",
+      "sourceUrl": "https://inco.ai/legal/terms/"
+    },
+    {
+      "label": "Passthrough / Relayed Models (Default ON outside EU)",
+      "processor": "Third-party operator (Z.ai Singapore or DeepSeek PRC)",
+      "training": "Governed by downstream operator's terms",
+      "retention": "Governed by downstream operator's terms",
+      "zdr": "No Inco ZDR guarantee on relayed traffic",
+      "hipaa": "Not eligible",
+      "notes": "Applies to standard-tier glm-5.3-flash and deepseek-v4.1-flash; :fast modes are Inco-served.",
+      "sourceUrl": "https://platform.inco.ai/models"
+    }
+  ],
+  "contractGaps": [
+    {
+      "topic": "MiniMax relay conflict between Privacy Policy and live Models UI",
+      "severity": "conflict",
+      "summary": "Privacy Policy §3.7 and §7.7 still name MiniMax as a current relay provider, whereas the live platform.inco.ai/models drawer states 'Served by Inco / Available to every account' for both MiniMax catalog IDs. Unresolved from public sources.",
+      "contractSource": "https://inco.ai/legal/privacy/",
+      "docSource": "https://platform.inco.ai/models"
+    },
+    {
+      "topic": "Undefined 'processing window' carries the ZDR promise",
+      "severity": "undefined-term",
+      "summary": "Terms §5.4 and cache non-persistence rely on the phrase 'processing window' (used 8 times across ToS, Privacy Policy, and DPA) without defining a maximum duration in seconds or minutes.",
+      "contractSource": "https://inco.ai/legal/terms/"
+    },
+    {
+      "topic": "Manual country-selection step in docs absent from Terms §2.17",
+      "severity": "gap",
+      "summary": "Platform docs describe a manual country-selection step for EU account classification that does not appear in Terms §2.17.",
+      "contractSource": "https://inco.ai/legal/terms/",
+      "docSource": "https://platform.inco.ai/docs"
+    }
+  ],
+  "subprocessors": {
+    "listType": "on-request",
+    "url": "https://inco.ai/legal/dpa/",
+    "summary": "DPA Annex 5 names only Clerk (authentication) and Stripe (billing). Compute infrastructure and email/support/chat subprocessors are marked 'list available on request' and treated as confidential.",
+    "namedVendors": [
+      "Clerk",
+      "Stripe"
+    ]
+  },
+  "relays": [
+    {
+      "model": "glm-5.3-flash",
+      "mode": "standard",
+      "operator": "Z.ai",
+      "jurisdiction": "Singapore",
+      "notes": "Relayed under Passthrough setting; glm-5.3-flash:fast is Inco-served.",
+      "sourceUrl": "https://platform.inco.ai/models"
+    },
+    {
+      "model": "deepseek-v4.1-flash",
+      "mode": "standard",
+      "operator": "DeepSeek",
+      "jurisdiction": "PRC (China)",
+      "notes": "Relayed under Passthrough setting; deepseek-v4.1-flash:fast is Inco-served.",
+      "sourceUrl": "https://platform.inco.ai/models"
+    }
+  ],
+  "changelog": [
+    {
+      "date": "2026-12-07",
+      "title": "Privacy Policy updated for marketing-site HubSpot tracking; catalog trimmed to 8 models",
+      "summary": "Compared against the 2026-10-15 Privacy Policy and 2026-11-15 review, Inco added HubSpot marketing analytics on the marketing Site only (explicitly excluded from the Platform). Retention, training, relay, and location clauses stayed unchanged. Separately, the live catalog shrank from 10 to 8 IDs (GLM 5.3 and GLM 5.3:fast removed), reducing relayed models from 3 to 2.",
+      "sourceUrl": "https://inco.ai/legal/privacy/",
+      "comparedTo": "2026-11-15",
+      "quotes": [
+        {
+          "label": "Dec 7, 2026 Privacy Policy",
+          "text": "whose tracking code runs on the Site only, not on the Platform"
+        }
+      ]
+    }
+  ]
+}

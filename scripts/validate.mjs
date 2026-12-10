@@ -4,6 +4,7 @@ import path from 'path';
 import { fileURLToPath } from 'url';
 import { logoMap } from './lib/logos.mjs';
 import { validateV2, coverage } from './lib/v2-fields.mjs';
+import { loadDossiers, validateDossier } from './lib/dossiers.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const root = path.join(__dirname, '..');
@@ -65,8 +66,13 @@ for (const p of providers) {
   if (!fs.existsSync(png)) errors.push(`${p.name}: missing assets/logos/${slug}.png`);
 }
 
+const dossiers = loadDossiers(root);
+for (const [filenameId, dossier] of dossiers.entries()) {
+  errors.push(...validateDossier(dossier, { providerIds: ids, filenameId }));
+}
+
 if (errors.length) {
-  console.error(`❌ providers.json validation failed (${errors.length} issue(s)):`);
+  console.error(`❌ validation failed (${errors.length} issue(s)):`);
   for (const err of errors) console.error(' -', err);
   process.exit(1);
 }
@@ -74,3 +80,4 @@ if (errors.length) {
 const cov = coverage(providers);
 console.log(`✅ providers.json — ${providers.length} providers, version ${data.meta.version}, last updated ${data.meta.lastUpdated}`);
 console.log(`   structured: ${cov.complete}/${cov.total} rows complete — ` + Object.entries(cov.fields).map(([f, n]) => `${f} ${n}`).join(', '));
+console.log(`   dossiers: ${dossiers.size}/${providers.length} deep dossiers valid`);
