@@ -1,7 +1,7 @@
 {
   "meta": {
     "lastUpdated": "2026-12-10",
-    "version": "1.25.0",
+    "version": "1.26.0",
     "description": "PrivacyWatch — LLM data privacy, retention, and model training tracker",
     "maintainer": "WyrdWerk (github.com/thelaggingway/PrivacyWatch)",
     "license": "CC-BY-4.0",
@@ -7423,56 +7423,77 @@
       "incident": false,
       "training": {
         "label": "On by default — self-serve opt-out",
-        "detail": "\"we may use User Submissions to provide and maintain our Services, comply with applicable law, enforce our terms and policies, and train our models. If you do not want us to use your User Submissions to train our models, you can opt-out by setting the 'Improve the model for everyone' option under User [Settings].\"",
+        "detail": "Terms of Use: \"we may use User Submissions to provide and maintain our Services, comply with applicable law, enforce our terms and policies, and train our models.\" The Privacy Policy lists improvement \"including training and refining our models\" as a purpose. The opt-out is the platform toggle: \"you can opt-out by setting the ‘Improve the model for everyone’ option under User Settings in the API Platform to OFF\". The documents do not say whether data already used can be withdrawn.",
         "default": "on",
         "optOut": "setting"
       },
       "retention": {
-        "label": "As long as necessary",
-        "detail": "The Privacy Policy says personal data is retained “for as long as necessary” for services or business purposes, but it does not specify a period for API prompts and outputs.",
-        "kind": "silent"
+        "label": "No fixed period",
+        "detail": "Privacy Policy: \"We retain Personal Data about you for as long as necessary to provide you with our Services or to perform our business or commercial purposes for collecting your Personal Data\", plus legal and dispute exceptions and worked examples only for device/IP and account data. The API FAQ says the prompt cache has no documented TTL, and the wind-down notice sets an access cut-off rather than a deletion deadline.",
+        "kind": "indefinite"
       },
       "zdr": {
-        "label": "ZDR not documented",
-        "detail": "The “Improve the model for everyone” setting is a training opt-out, not a zero-retention commitment. The reviewed Terms and Privacy Policy do not specify a ZDR option.",
+        "label": "ZDR on request — case by case",
+        "detail": "The API FAQ says \"Custom data-handling arrangements, including zero-retention configurations for regulated workloads, are handled case by case\". No ZDR tier, request parameter, price or addendum is published, and the \"Improve the model for everyone\" toggle is a training opt-out rather than a retention commitment.",
         "status": "partial",
-        "access": "silent"
+        "access": "approval"
       },
       "location": {
-        "label": "Processing location unspecified",
-        "flag": "❓",
-        "detail": "The reviewed Terms and Privacy Policy do not specify where API prompts and outputs are processed or stored.",
-        "regions": []
+        "label": "United States (subprocessor list)",
+        "flag": "🇺🇸",
+        "detail": "The Terms and Privacy Policy give no processing location. Inception's trust center subprocessor list gives United States as the location for all ten vendors, including Amazon Web Services for \"the training and serving of large language models\" and Nebius for the same role.",
+        "regions": [
+          "US"
+        ]
       },
       "sourceUrl": "https://www.inceptionlabs.ai/terms-of-use",
       "privacyUrl": "https://www.inceptionlabs.ai/docs/privacy-policy",
       "relatedUrls": [
         "https://www.inceptionlabs.ai/docs/privacy-policy"
       ],
-      "sourceDate": "2026-09-30",
-      "notes": "Re-verified 2026-09-30. The live Terms provide a self-serve model-training opt-out. The privacy notice gives purpose-based retention language for personal data but no API-content period; the reviewed documents do not specify processing location or ZDR.",
+      "sourceDate": "2026-12-10",
+      "notes": "Training is on by default behind the API Platform's \"Improve the model for everyone\" toggle; the Privacy Policy lists training and refining models as an improvement purpose. The API FAQ says zero-retention configurations for regulated workloads are handled case by case through support. The trust center lists ten subprocessors, all United States, and offers SOC 2 Type I and Type II reports on request, while no DPA is published and the Terms' choice-of-law clause leaves the state name blank. Retention has no published period. The Mercury API is winding down: Inception's documentation says the service stays fully available through December 28, 2026, after which users lose access to the platform and to any data submitted to it. Re-verified 2026-12-10.",
+      "compliance": {
+        "dpa": "silent",
+        "soc2": "type2"
+      },
       "incidents": [],
       "evidence": [
         {
           "field": "training",
           "url": "https://www.inceptionlabs.ai/terms-of-use",
           "quote": "we may use User Submissions to provide and maintain our Services, comply with applicable law, enforce our terms and policies, and train our models.",
-          "retrieved": "2026-09-30"
+          "retrieved": "2026-12-10"
+        },
+        {
+          "field": "training",
+          "url": "https://www.inceptionlabs.ai/docs/privacy-policy",
+          "quote": "including training and refining our models",
+          "retrieved": "2026-12-10"
         },
         {
           "field": "retention",
           "url": "https://www.inceptionlabs.ai/docs/privacy-policy",
-          "retrieved": "2026-09-30"
+          "quote": "We retain Personal Data about you for as long as necessary to provide you with our Services or to perform our business or commercial purposes for collecting your Personal Data.",
+          "retrieved": "2026-12-10"
         },
         {
           "field": "zdr",
-          "url": "https://www.inceptionlabs.ai/terms-of-use",
-          "retrieved": "2026-09-30"
+          "url": "https://docs.inceptionlabs.ai/resources/faq",
+          "quote": "Custom data-handling arrangements, including zero-retention configurations for regulated workloads, are handled case by case",
+          "retrieved": "2026-12-10"
         },
         {
           "field": "location",
-          "url": "https://www.inceptionlabs.ai/docs/privacy-policy",
-          "retrieved": "2026-09-30"
+          "url": "https://trust.inceptionlabs.ai/subprocessors",
+          "quote": "Amazon Web Services • Cloud provider United States Cloud infrastructure provider used to support secure data storage, networking, compute resources, and the training and serving of large language models.",
+          "retrieved": "2026-12-10"
+        },
+        {
+          "field": "compliance",
+          "url": "https://trust.inceptionlabs.ai/resources",
+          "quote": "SOC 2 Type II Report",
+          "retrieved": "2026-12-10"
         }
       ]
     },
@@ -7564,88 +7585,6 @@
           "url": "https://console.sakana.ai/privacy-policy",
           "quote": "These providers are located in Japan and the United States of America.",
           "retrieved": "2026-12-10"
-        }
-      ]
-    },
-    {
-      "id": "poolside",
-      "name": "Poolside",
-      "surface": "API (Code Models)",
-      "surfaceType": "api",
-      "category": "inference",
-      "categoryLabel": "Inference",
-      "rating": "caution",
-      "incident": false,
-      "training": {
-        "label": "On by default — settings opt-out",
-        "detail": "Poolside Terms of Use (last updated July 21, 2026) §4: \"We may use your Content to provide, maintain, improve, and develop the Products and other Poolside offerings, including training our models, unless you opt-out.\" Direct Site users can select Training Opt-Out under User Settings; third-party platforms may use their own opt-out. Opt-out does not cover Feedback or content flagged for safety review.",
-        "default": "on",
-        "optOut": "setting"
-      },
-      "retention": {
-        "label": "No fixed period",
-        "detail": "Privacy policy: Personal Data is retained \"for as long as necessary to provide you with our Services or to perform our business or commercial purposes.\" The DPA says Customer Personal Data is typically retained for the duration of the Agreement and, on termination, returned or deleted at the customer's choice. No fixed prompt-retention window is published.",
-        "kind": "silent"
-      },
-      "zdr": {
-        "label": "Not documented",
-        "detail": "Training Opt-Out is a self-serve setting for Site access, not a zero-retention or no-log option. The DPA retains Customer Personal Data for the Agreement term unless the customer specifies otherwise; no ZDR tier is published.",
-        "status": "none",
-        "access": "none"
-      },
-      "location": {
-        "label": "US + other hosting countries",
-        "flag": "🌐",
-        "detail": "Privacy policy: Services are \"hosted and operated using infrastructure located in multiple jurisdictions, including the United States and other countries where our hosting and other service providers maintain data centers,\" and the jurisdiction \"may vary and may not be fixed to a single country or region.\"",
-        "regions": [
-          "US",
-          "GLOBAL"
-        ]
-      },
-      "sourceUrl": "https://www.poolside.ai/legal/eula",
-      "privacyUrl": "https://www.poolside.ai/legal/privacy",
-      "relatedUrls": [
-        "https://www.poolside.ai/legal/privacy",
-        "https://www.poolside.ai/legal/dpa",
-        "https://www.poolside.ai/legal/acceptable-use-policy"
-      ],
-      "sourceDate": "2026-09-30",
-      "notes": "Operative ToS is Poolside Terms of Use at /legal/eula (July 21, 2026), DPA at /legal/dpa (April 27, 2026; public; claims SOC II Type II). Training opt-out is self-serve for direct Site access only. Re-verified 2026-09-30.",
-      "compliance": {
-        "dpa": "public",
-        "soc2": "type2"
-      },
-      "incidents": [],
-      "evidence": [
-        {
-          "field": "training",
-          "url": "https://www.poolside.ai/legal/eula",
-          "quote": "We may use your Content to provide, maintain, improve, and develop the Products and other Poolside offerings, including training our models, unless you opt-out.",
-          "retrieved": "2026-09-30"
-        },
-        {
-          "field": "retention",
-          "url": "https://www.poolside.ai/legal/privacy",
-          "quote": "We retain Personal Data about you for as long as necessary to provide you with our Services or to perform our business or commercial purposes for collecting your Personal Data.",
-          "retrieved": "2026-09-30"
-        },
-        {
-          "field": "zdr",
-          "url": "https://www.poolside.ai/legal/dpa",
-          "quote": "Customer Personal Data is typically retained for the duration of the Agreement, unless otherwise specified by the Customer or by applicable law.",
-          "retrieved": "2026-09-30"
-        },
-        {
-          "field": "location",
-          "url": "https://www.poolside.ai/legal/privacy",
-          "quote": "The Services are hosted and operated using infrastructure located in multiple jurisdictions, including the United States and other countries where our hosting and other service providers maintain data centers.",
-          "retrieved": "2026-09-30"
-        },
-        {
-          "field": "compliance",
-          "url": "https://www.poolside.ai/legal/dpa",
-          "quote": "Data Importer maintains SOC II Type II certification.",
-          "retrieved": "2026-09-30"
         }
       ]
     },
@@ -8263,26 +8202,26 @@
       "rating": "caution",
       "incident": false,
       "training": {
-        "label": "Broad rights; training not named",
-        "detail": "The Terms define uploads and generated content as User Submissions and grant Krea a perpetual, transferable license to “otherwise fully exploit” them in connection with its business. Model training is not expressly named; “on” reflects the broad rights over submitted content, not an explicit training statement.",
-        "default": "on",
-        "optOut": "none"
+        "label": "Off on enterprise terms; silent on self-serve",
+        "detail": "The Terms licence User Submissions — defined to include content you \"provide or generate through the Services\" — on a perpetual, sublicensable and transferable basis and never name training. Two other first-party pages say Krea does not train: the enterprise FAQ (\"We never use customer data to train or improve our models, and we never will\") and the Bots documentation (\"Krea does not use customer data to train or improve models\"). Neither statement appears in the Terms, and no self-serve opt-out exists.",
+        "default": "tier-dependent",
+        "optOut": "contract"
       },
       "retention": {
         "label": "Unspecified",
-        "detail": "Privacy policy: \"We retain Personal Data about you for as long as necessary to provide you with our Services or to perform our business or commercial purposes\"; account termination \"may result in destruction of any Content associated with your account.\"",
-        "kind": "silent"
+        "detail": "Privacy policy: \"We retain Personal Data about you for as long as necessary to provide you with our Services or to perform our business or commercial purposes\"; account termination \"may result in destruction of any Content associated with your account\". No period is given for prompts, uploads or outputs.",
+        "kind": "indefinite"
       },
       "zdr": {
-        "label": "Enterprise ZDR — supported models",
-        "detail": "The API documents ZDR for Krea 2 Medium, Krea 2 Large, and Krea 2 Medium Turbo. Enterprises must contact sales to enable it.",
-        "status": "none",
+        "label": "Enterprise ZDR — four API models",
+        "detail": "Krea allows enterprises to enable Zero Data Retention for Krea 2 Medium, Krea 2 Large, Krea 2 Medium Turbo and Krea 3. Sales must turn it on for the workspace; each request then sends X-Api-Zero-Data-Retention: 1. Under ZDR, Krea 3 accepts base64 inputs only, drops ultra thinking mode and 4K output, and caps references at eight.",
+        "status": "partial",
         "access": "enterprise"
       },
       "location": {
         "label": "United States (AWS)",
         "flag": "🇺🇸",
-        "detail": "Krea’s Trust Center lists AWS with data location US; it does not give more specific locations for individual API models.",
+        "detail": "Privacy Policy: data \"will be hosted on U.S. servers\". The security page says primary application databases run on \"managed Amazon Web Services (AWS) infrastructure in the United States\", and the trust center gives data location US for all eight listed subprocessors.",
         "regions": [
           "US"
         ]
@@ -8293,8 +8232,8 @@
         "https://www.krea.ai/privacy",
         "https://trust.krea.ai/"
       ],
-      "sourceDate": "2026-09-30",
-      "notes": "Re-verified 2026-09-30. The API documents enterprise ZDR for three Krea 2 models. The Terms retain broad perpetual rights over User Submissions but do not expressly name model training.",
+      "sourceDate": "2026-12-10",
+      "notes": "The API documents enterprise ZDR for Krea 2 Medium, Krea 2 Large, Krea 2 Medium Turbo and Krea 3, enabled by sales per workspace and then per request. The Terms and Privacy Policy (both May 20, 2024) retain perpetual rights over User Submissions, which include generated content, and never name training; the enterprise page and the Bots documentation state that Krea does not train on customer data, which the Terms do not repeat. The app and the API share the same Terms and Privacy Policy, with enterprise ZDR as the API-specific control. Eight subprocessors are listed with data location US, SOC 2 Type 1 is available on request, and the DPA is on request. Re-verified 2026-12-10.",
       "compliance": {
         "dpa": "on-request",
         "soc2": "type1",
@@ -8306,37 +8245,43 @@
           "field": "training",
           "url": "https://www.krea.ai/terms",
           "quote": "perpetual, royalty-free, fully paid, sublicensable and transferable license to use, edit, modify, truncate, aggregate, reproduce, distribute, prepare derivative works of, display, perform, and otherwise fully exploit such User Submissions",
-          "retrieved": "2026-09-30"
+          "retrieved": "2026-12-10"
+        },
+        {
+          "field": "training",
+          "url": "https://www.krea.ai/enterprise",
+          "quote": "We never use customer data to train or improve our models, and we never will.",
+          "retrieved": "2026-12-10"
         },
         {
           "field": "retention",
           "url": "https://www.krea.ai/privacy",
           "quote": "We retain Personal Data about you for as long as necessary to provide you with our Services or to perform our business or commercial purposes",
-          "retrieved": "2026-09-30"
+          "retrieved": "2026-12-10"
         },
         {
           "field": "zdr",
           "url": "https://www.krea.ai/docs/developers/zdr",
-          "quote": "Krea allows enterprises to enable Zero Data Retention. Currently Krea 2 Medium, Krea 2 Large and Krea 2 Medium Turbo on the API are supported.",
-          "retrieved": "2026-09-30"
+          "quote": "Krea allows enterprises to enable Zero Data Retention. Currently Krea 2 Medium, Krea 2 Large, Krea 2 Medium Turbo and Krea 3 on the API are supported.",
+          "retrieved": "2026-12-10"
         },
         {
           "field": "location",
           "url": "https://trust.krea.ai/",
           "quote": "Data location: US",
-          "retrieved": "2026-09-30"
-        },
-        {
-          "field": "compliance",
-          "url": "https://trust.krea.ai/",
-          "quote": "To receive the full register, request access to our DPA through this Trust Center or contact [email protected].",
-          "retrieved": "2026-09-30"
+          "retrieved": "2026-12-10"
         },
         {
           "field": "compliance",
           "url": "https://trust.krea.ai/",
           "quote": "SOC 2 Type 1",
-          "retrieved": "2026-09-30"
+          "retrieved": "2026-12-10"
+        },
+        {
+          "field": "compliance",
+          "url": "https://www.krea.ai/docs/user-guide/bots/enterprise.md",
+          "quote": "Enterprise customers can sign a data processing agreement (DPA). Contact your account team.",
+          "retrieved": "2026-12-10"
         }
       ]
     },
@@ -8350,29 +8295,30 @@
       "rating": "caution",
       "incident": false,
       "training": {
-        "label": "Tier-dependent — enterprise excluded",
-        "detail": "HeyGen’s Security page says Enterprise customers’ data is excluded from model training by default; non-enterprise customers may opt out by contacting HeyGen. The Terms also license submitted content for model training, and the Privacy Policy describes training as a controller purpose.",
+        "label": "On by default outside Enterprise — email opt-out",
+        "detail": "The Terms license Your Content to “train or otherwise improve or modify our artificial intelligence and machine learning models”, and the Privacy Policy lists training as a controller purpose that any user may opt out of by email. The Security page and the Trust Center FAQ say Enterprise customers’ data is excluded from training by default, so the default is tier-dependent. The Biometric Notice adds explicit consent for avatar face data outside Enterprise. The Voice Terms grant no extra training permission.",
         "default": "tier-dependent",
         "optOut": "email"
       },
       "retention": {
-        "label": "60-day backup purge",
-        "detail": "After account or information deletion, backups are kept for disaster recovery for 60 days and then erased. The current policy also says deletion requests are processed within 72 hours, subject to legal exceptions.",
+        "label": "60-day backup purge; 24h–100-day API ZDR window",
+        "detail": "After account or information deletion, backups are kept for 60 days for disaster recovery and then erased, and deletion requests are handled within 72 hours subject to law. Under the ZDR addendum, covered API content is deleted after a window agreed with the account team (24 hours to 100 days), counted from its last use; reusable avatars and voice clones sit outside that window.",
         "kind": "fixed",
         "days": 60
       },
       "zdr": {
-        "label": "No API ZDR documented",
-        "detail": "The Security page documents Enterprise training exclusion, not zero-retention processing. The public materials reviewed do not describe an API ZDR option.",
+        "label": "ZDR addendum — 24h to 100 days",
+        "detail": "HeyGen offers configurable automatic deletion for API content under a signed ZDR addendum, for designated workspaces or subspaces, with windows from 24 hours to 100 days agreed with the account team. Reusing an asset restarts its window, reusable assets and logs are excluded, and it covers only API content created after activation.",
         "status": "partial",
-        "access": "silent"
+        "access": "enterprise"
       },
       "location": {
-        "label": "United States (AWS)",
+        "label": "United States (AWS; BytePlus in Singapore)",
         "flag": "🇺🇸",
-        "detail": "HeyGen says customer data is stored in the United States on AWS. Its DPF/SCC statements concern transfers, not EU-hosted storage.",
+        "detail": "HeyGen says services are hosted on AWS in the United States. The Trust Center lists every subprocessor location as the United States except BytePlus, which handles Video Agent generation from Singapore. EU, UK and Swiss transfers rely on the Data Privacy Framework.",
         "regions": [
-          "US"
+          "US",
+          "SG"
         ]
       },
       "sourceUrl": "https://www.heygen.com/terms",
@@ -8382,50 +8328,98 @@
         "https://www.heygen.com/data-processing-addendum",
         "https://www.heygen.com/security"
       ],
-      "sourceDate": "2026-09-30",
-      "notes": "Re-verified 2026-09-30. The Security page distinguishes Enterprise training exclusion from non-enterprise email opt-out, and states US AWS storage and SOC 2 Type II certification. The DPA is publicly accessible.",
+      "sourceDate": "2026-12-10",
+      "notes": "Re-verified 2026-12-10. Stays Caution: Enterprise data is excluded from training by default and the ZDR addendum now gives covered API content a deletion window of 24 hours to 100 days, but self-serve accounts, the default for this API row, stay training-on with an email-only opt-out and no fixed storage limit for live content. The Terms (last updated October 16, 2026) still license Your Content to “train or otherwise improve or modify our artificial intelligence and machine learning models”. The Trust Center lists 20 subprocessors with locations and answers both training questions. A Keepnet Labs account-takeover report describes one customer’s compromised account; HeyGen has not confirmed it as a breach, so no incident is recorded.",
       "compliance": {
         "dpa": "public",
         "soc2": "type2",
-        "hipaaBaa": "silent"
+        "hipaaBaa": "enterprise"
       },
       "incidents": [],
       "evidence": [
         {
           "field": "training",
+          "url": "https://www.heygen.com/terms",
+          "quote": "including to train or otherwise improve or modify our artificial intelligence and machine learning models",
+          "retrieved": "2026-12-10"
+        },
+        {
+          "field": "training",
+          "url": "https://www.heygen.com/privacy",
+          "quote": "To train and enhance the models that power our products and services, including to make our avatar creation models more accurate. It is necessary for our legitimate interest and subject to appropriate safeguards. You may request to opt-out of this training and enhancement by contacting us at",
+          "retrieved": "2026-12-10"
+        },
+        {
+          "field": "training",
           "url": "https://www.heygen.com/security",
           "quote": "Enterprise customers' data is excluded from AI model training by default.",
-          "retrieved": "2026-09-30"
+          "retrieved": "2026-12-10"
+        },
+        {
+          "field": "training",
+          "url": "https://security.heygen.com/",
+          "quote": "We ensure that our enterprise customers' data is not used to train our AI systems, nor is it combined with any other data for this purpose. Non-enterprise customer may be used to train and enhance the models that power our Services.",
+          "retrieved": "2026-12-10"
         },
         {
           "field": "retention",
           "url": "https://www.heygen.com/privacy",
           "quote": "After you delete the information or the account, it is kept in the backups for the purpose of disaster recovery for 60 days and then automatically and permanently erased.",
-          "retrieved": "2026-09-30"
+          "retrieved": "2026-12-10"
+        },
+        {
+          "field": "retention",
+          "url": "https://www.heygen.com/privacy",
+          "quote": "we strive to take steps to delete that information within 72 hours of your request",
+          "retrieved": "2026-12-10"
+        },
+        {
+          "field": "retention",
+          "url": "https://www.heygen.com/enterprise/compliance",
+          "quote": "Retention windows from 24 hours to 100 days, agreed with your account team.",
+          "retrieved": "2026-12-10"
         },
         {
           "field": "zdr",
-          "url": "https://www.heygen.com/security",
-          "quote": "",
-          "retrieved": "2026-09-30"
+          "url": "https://www.heygen.com/enterprise/compliance",
+          "quote": "Enabled for designated workspaces or subspaces under a ZDR addendum.",
+          "retrieved": "2026-12-10"
+        },
+        {
+          "field": "zdr",
+          "url": "https://www.heygen.com/enterprise/compliance",
+          "quote": "ZDR applies to covered API content created after activation.",
+          "retrieved": "2026-12-10"
         },
         {
           "field": "location",
           "url": "https://www.heygen.com/security",
-          "quote": "All HeyGen customer data is stored in the United States on AWS infrastructure.",
-          "retrieved": "2026-09-30"
+          "quote": "HeyGen's services are hosted on Amazon Web Services (AWS) in the United States.",
+          "retrieved": "2026-12-10"
+        },
+        {
+          "field": "location",
+          "url": "https://security.heygen.com/",
+          "quote": "No. We ensure that our enterprise customers' data is not used to train our AI systems, nor is it combined with any other data for this purpose. Non-enterprise customer may be used to train and enhance the models that power our Services.",
+          "retrieved": "2026-12-10"
         },
         {
           "field": "compliance",
           "url": "https://www.heygen.com/data-processing-addendum",
-          "quote": "This Data Processing Addendum (the “Addendum”), including its Exhibits, forms a part of the Order Form and Terms of Service, Enterprise SaaS Agreement or other written agreement entered into by the Parties",
-          "retrieved": "2026-09-30"
+          "quote": "This Data Processing Addendum (the “Addendum”), including its Exhibits, forms a part of the Order Form and Terms of Service",
+          "retrieved": "2026-12-10"
         },
         {
           "field": "compliance",
           "url": "https://www.heygen.com/security",
           "quote": "We are SOC 2 Type II certified",
-          "retrieved": "2026-09-30"
+          "retrieved": "2026-12-10"
+        },
+        {
+          "field": "compliance",
+          "url": "https://www.heygen.com/enterprise/compliance",
+          "quote": "Available to Enterprise customers under a signed Business Associate Agreement (BAA).",
+          "retrieved": "2026-12-10"
         }
       ]
     },
@@ -8670,7 +8664,7 @@
     {
       "id": "sourceful",
       "name": "Sourceful",
-      "surface": "API (Image Generation)",
+      "surface": "API (Riverflow image generation)",
       "surfaceType": "api",
       "category": "inference",
       "categoryLabel": "Inference",
@@ -8678,39 +8672,44 @@
       "incident": false,
       "training": {
         "label": "Off — Riverflow terms",
-        "detail": "The current Riverflow Terms say User Materials and Results will not be used to train generative AI components. They allow statistical and anonymised use to improve Riverflow; this is distinct from training. The previous paid-only commitment was in older Spring terms.",
+        "detail": "The Riverflow Terms (last updated November 30, 2026) say User Materials and Results will not be used to train generative AI components of Riverflow or enter its public image index, except that Sourceful may use them on a statistical and anonymised basis to improve Riverflow. That exception is improvement, not training. The platform terms add the same no-training promise for Paid Subscriptions. The help-centre FAQ’s statement that free users’ inputs may train is older and contradicts the current terms.",
         "default": "off",
         "optOut": "not-needed"
       },
       "retention": {
         "label": "As long as needed",
-        "detail": "\"We will only retain your personal information for as long as we need it unless we are required to keep it for longer to comply with our legal, accounting or regulatory requirements.\"",
+        "detail": "“We will only retain your personal information for as long as we need it unless we are required to keep it for longer to comply with our legal, accounting or regulatory requirements.” Personal data found in a Riverflow prompt is flagged for deletion and excluded from analytics as soon as reasonably practicable; other data may be anonymised and kept indefinitely.",
         "kind": "silent"
       },
       "zdr": {
         "label": "ZDR not documented",
-        "detail": "The current Riverflow Terms prohibit training on User Materials and Results, but do not document zero-retention processing.",
+        "detail": "Neither the Riverflow Terms nor the privacy policies document zero-retention processing. The Riverflow Terms prohibit training on User Materials and Results and cap the licence at providing, operating, debugging and improving Riverflow; the Enterprise page says “Riverflow does zero training on customer data” without a retention commitment.",
         "status": "partial",
         "access": "silent"
       },
       "location": {
-        "label": "UK/EU (Google Cloud)",
+        "label": "UK/EU/US (Google Cloud)",
         "flag": "🇬🇧",
-        "detail": "Privacy policy: systems are \"hosted by Google Cloud on their UK and/or European Servers\"; England and Wales governing law (Sourceful Ltd, Manchester).",
+        "detail": "Privacy policy: data is “hosted by Google Cloud on their UK and/ or European and/ or US Servers”, and may be transferred outside the UK and EU to third parties. Third-party AI models receive prompt data; their locations are not named. England and Wales governing law (Sourceful Ltd, Manchester).",
         "regions": [
           "GB",
-          "EU"
+          "EU",
+          "US"
         ]
       },
-      "sourceUrl": "https://www.sourceful.com/legal/riverflow-terms-of-use",
+      "sourceUrl": "https://www.riverflow.ai/legal/riverflow-terms-of-use",
       "privacyUrl": "https://www.sourceful.com/legal/privacy-policy",
       "relatedUrls": [
         "https://www.sourceful.com/legal/privacy-policy",
-        "https://www.sourceful.com/legal/vulnerability-disclosure-policy"
+        "https://www.riverflow.ai/legal/riverflow-terms-of-use",
+        "https://www.riverflow.ai/legal/privacy-policy",
+        "https://www.sourceful.com/legal/platform-terms-of-use",
+        "https://trust.sourceful.com/"
       ],
-      "sourceDate": "2026-09-30",
-      "notes": "Re-verified 2026-09-30. Current Riverflow Terms (August 1, 2026) say User Materials and Results are not used to train its generative AI components. The Privacy Policy (January 1, 2026) names Google Cloud UK and/or European servers; the Trust Center lists SOC 2 Type 2.",
+      "sourceDate": "2026-12-10",
+      "notes": "Re-verified 2026-12-10. Rated Caution, unchanged. Riverflow now runs on riverflow.ai with its own Terms of Use (November 30, 2026) and Privacy Policy (November 27, 2026), both contracted with Sourceful Ltd. §4.10 says User Materials and Results will not train generative AI components of Riverflow or enter its public image index, with a statistical and anonymised improvement exception; §5 discloses unnamed third-party AI providers; the privacy policy adds US Google Cloud servers and deletes prompt personal data “as soon as reasonably practicable”. Retention stays open-ended. The help-centre FAQ saying free users’ inputs may train is older and contradicts the current Terms. Riverflow is for business and professional use only; the same documents cover the app and the API, so no separate consumer page applies.",
       "compliance": {
+        "dpa": "silent",
         "soc2": "type2",
         "hipaaBaa": "silent"
       },
@@ -8718,33 +8717,57 @@
       "evidence": [
         {
           "field": "training",
-          "url": "https://www.sourceful.com/legal/riverflow-terms-of-use",
-          "quote": "All User Materials uploaded by you and any and all Results generated by you will not be used by Sourceful to train generative AI components of Riverflow",
-          "retrieved": "2026-09-30"
+          "url": "https://www.riverflow.ai/legal/riverflow-terms-of-use",
+          "quote": "All User Materials uploaded by you and any and all Results generated by you will not be used by Sourceful to train generative AI components of Riverflow or in our public index of images, save that Sourceful may use such data on a statistical and anonymised basis for the purposes of improving Riverflow.",
+          "retrieved": "2026-12-10"
+        },
+        {
+          "field": "training",
+          "url": "https://www.sourceful.com/legal/platform-terms-of-use",
+          "quote": "If you have a Paid Subscription, any and all User Materials uploaded by you and any and all Results generated by you will not be used by Sourceful: (i) to train generative AI components of Sourceful Platform; (ii) in our public index of images.",
+          "retrieved": "2026-12-10"
         },
         {
           "field": "retention",
           "url": "https://www.sourceful.com/legal/privacy-policy",
           "quote": "We will only retain your personal information for as long as we need it unless we are required to keep it for longer to comply with our legal, accounting or regulatory requirements.",
-          "retrieved": "2026-09-30"
+          "retrieved": "2026-12-10"
+        },
+        {
+          "field": "retention",
+          "url": "https://www.riverflow.ai/legal/privacy-policy",
+          "quote": "Where we identify personal data within a prompt to Riverflow, we flag that data for deletion and exclude it from our analytics as soon as reasonably practicable.",
+          "retrieved": "2026-12-10"
         },
         {
           "field": "zdr",
-          "url": "https://www.sourceful.com/legal/riverflow-terms-of-use",
-          "quote": "",
-          "retrieved": "2026-09-30"
+          "url": "https://www.riverflow.ai/legal/riverflow-terms-of-use",
+          "quote": "(ii) operate, maintain, troubleshoot, debug, and improve Riverflow;",
+          "retrieved": "2026-12-10"
+        },
+        {
+          "field": "zdr",
+          "url": "https://www.riverflow.ai/enterprise",
+          "quote": "Riverflow does zero training on customer data.",
+          "retrieved": "2026-12-10"
         },
         {
           "field": "location",
           "url": "https://www.sourceful.com/legal/privacy-policy",
-          "quote": "We store your data on our proprietary systems which are hosted by Google Cloud on their UK and/ or European Servers.",
-          "retrieved": "2026-09-30"
+          "quote": "hosted by Google Cloud on their UK and/ or European and/ or US Servers.",
+          "retrieved": "2026-12-10"
+        },
+        {
+          "field": "location",
+          "url": "https://www.riverflow.ai/legal/riverflow-terms-of-use",
+          "quote": "Riverflow may utilise AI technologies provided by third-party AI providers",
+          "retrieved": "2026-12-10"
         },
         {
           "field": "compliance",
           "url": "https://trust.sourceful.com/",
           "quote": "SOC 2 Type 2",
-          "retrieved": "2026-09-30"
+          "retrieved": "2026-12-10"
         }
       ]
     },
@@ -8940,26 +8963,26 @@
       "rating": "caution",
       "incident": false,
       "training": {
-        "label": "On by default — platform opt-out",
-        "detail": "ToS Customer Content: \"We may also use Customer Content to provide, maintain, develop, and improve our Services.\" Explicit opt-out: \"If you do not want us to use the Customer Content to train our models, or to provide third parties with access to the Customer Content for such third parties' business purposes, you can opt out by following the instructions you will find on the Platform.\"",
+        "label": "On by default — Platform opt-out",
+        "detail": "ToS Customer Content: “We may also use Customer Content to provide, maintain, develop, and improve the Company Services.” Training is named directly in the opt-out paragraph: “If you do not want us to use the Customer Content to train our models, or to provide third parties with access to the Customer Content for such third parties’ business purposes, you can opt out by following the instructions you will find on the Platform.” No document explains where that setting is, and the same clause lets Mancer share content with third parties for their own business purposes.",
         "default": "on",
         "optOut": "setting"
       },
       "retention": {
-        "label": "Stored per privacy policy",
-        "detail": "ToS: \"We will process and store Customer Content in accordance with our privacy commitments.\" Delinquent accounts may be archived or purged after 30 days. No auto-deletion period for in-good-standing API content.",
+        "label": "As long as necessary — no limit",
+        "detail": "ToS: “We will process and store Customer Content in accordance with our privacy commitments.” The Privacy Policy keeps personal information while the account is open and afterwards “for as long as is necessary” for claims, fairness and legal records. Delinquent accounts may be archived or purged after 30 days. No deletion period is stated for live API content.",
         "kind": "silent"
       },
       "zdr": {
         "label": "Not documented",
-        "detail": "No zero-retention tier. Training opt-out is offered on the Platform; it may \"limit the ability of the Company Services to better address your needs.\"",
+        "detail": "No zero-retention tier or API parameter. The training opt-out is a Platform setting, and Mancer warns it “may limit the ability of the Company Services to better address your specific use case.”",
         "status": "none",
         "access": "none"
       },
       "location": {
         "label": "US hosting",
         "flag": "🇺🇸",
-        "detail": "PP: \"Our Platform is hosted in the United States of America\" (Sunlit Software Inc. dba Mancer AI).",
+        "detail": "PP: “Our Platform is hosted in the United States of America and is subject to U.S. state and federal law.” Operator: Sunlit Software Inc. dba Mancer AI; Maryland law and Baltimore County courts.",
         "regions": [
           "US"
         ]
@@ -8967,8 +8990,8 @@
       "sourceUrl": "https://mancer.tech/terms",
       "privacyUrl": "https://mancer.tech/privacy",
       "relatedUrls": [],
-      "sourceDate": "2026-09-30",
-      "notes": "Re-verified 2026-09-30. ToS (updated June 6, 2024) still defines Input/Output as Customer Content and documents training-on with a self-serve Platform opt-out — rated Caution. No public DPA, SOC 2, or BAA found. No confirmed incidents found.",
+      "sourceDate": "2026-12-10",
+      "notes": "Re-verified 2026-12-10. Stays Caution, matching other training-on rows with an in-product opt-out: the ToS names training and third-party sharing of Customer Content, the only opt-out is a setting on the Platform, and retention has no limit. The ToS (updated June 6, 2024) and Privacy Policy (June 6, 2024) are unchanged since 2026-09-30; the evidence quotes are replaced with the full sentences and the API is served from neuro.mancer.tech. No public DPA, SOC 2, or BAA found. No confirmed breach, regulatory action or ban found.",
       "compliance": {
         "dpa": "silent",
         "soc2": "silent",
@@ -8979,44 +9002,44 @@
         {
           "field": "training",
           "url": "https://mancer.tech/terms",
-          "quote": "We may also use Customer Content to provide,",
-          "retrieved": "2026-09-30"
+          "quote": "We may also use Customer Content to provide, maintain, develop, and improve the Company Services, comply with applicable law, enforce our terms and policies, and keep the Company Services safe.",
+          "retrieved": "2026-12-10"
         },
         {
           "field": "training",
           "url": "https://mancer.tech/terms",
-          "quote": "If you do not want us to use the Customer Content to train our models,",
-          "retrieved": "2026-09-30"
+          "quote": "If you do not want us to use the Customer Content to train our models, or to provide third parties with access to the Customer Content for such third parties’ business purposes, you can opt out by following the instructions you will find on the Platform.",
+          "retrieved": "2026-12-10"
         },
         {
           "field": "retention",
           "url": "https://mancer.tech/terms",
-          "quote": "We will process and store Customer Content in",
-          "retrieved": "2026-09-30"
+          "quote": "We will process and store Customer Content in accordance with our privacy commitments.",
+          "retrieved": "2026-12-10"
         },
         {
           "field": "retention",
           "url": "https://mancer.tech/privacy",
-          "quote": "We will keep your personal information while you have an account with us",
-          "retrieved": "2026-09-30"
+          "quote": "We will keep your personal information while you have an account with us or while we are providing services to you.",
+          "retrieved": "2026-12-10"
         },
         {
           "field": "zdr",
           "url": "https://mancer.tech/terms",
-          "quote": "We will process and store Customer Content in",
-          "retrieved": "2026-09-30"
+          "quote": "Please note that in some cases this may limit the ability of the Company Services to better address your specific use case.",
+          "retrieved": "2026-12-10"
         },
         {
           "field": "location",
           "url": "https://mancer.tech/privacy",
           "quote": "Our Platform is hosted in the United States of America and is subject to U.S. state and federal law.",
-          "retrieved": "2026-09-30"
+          "retrieved": "2026-12-10"
         },
         {
           "field": "compliance",
           "url": "https://mancer.tech/privacy",
-          "quote": "",
-          "retrieved": "2026-09-30"
+          "quote": "We may routinely share personal information with:",
+          "retrieved": "2026-12-10"
         }
       ]
     },
@@ -9207,25 +9230,25 @@
       "incident": false,
       "training": {
         "label": "Improvement rights; DPA no-train for personal data",
-        "detail": "ToS §19: “We may use Content to provide, maintain, develop, and improve our Services.” Content is Input + Output; no consumer opt-out. The public DPA separately forbids using Personal Data for model training unless the controller authorizes it in writing.",
+        "detail": "The public DPA, part of the Terms, says the Processor must not use Personal Data for model training without the Controller's written authorisation. Terms §19 separately lets RedPill use Input and Output to maintain, develop and improve the Services; that sentence never names training and has no opt-out. TEE-mode prompts are not collected or logged, and upstream training is not covered by a blanket promise.",
         "default": "on",
         "optOut": "none"
       },
       "retention": {
-        "label": "Gateway: no body logs; upstream varies",
-        "detail": "DPA: operational logs “do not contain customer prompts, outputs, or model content” and are kept ≤24 hours. ToS/PP: TEE-mode prompts are not collected or logged. Upstream retention is unconstrained unless the caller sets provider.zdr=true.",
+        "label": "TEE prompts not collected; logs limited to 24 hours",
+        "detail": "Terms §14 and the Privacy Policy (last updated December 4, 2026) say prompts sent to models in TEE production mode are not collected, logged or stored. DPA §10 limits operational logs to 24 hours and says they contain no prompts, outputs or model content; Annex I allows up to 30 days after termination. The gateway holds no request or response bodies, but upstream retention depends on the route unless provider.zdr=true.",
         "kind": "transient"
       },
       "zdr": {
-        "label": "Self-serve via provider.zdr / tee host",
-        "detail": "Docs: omitting provider.zdr “applies no retention constraint.” Callers can set provider: {\"zdr\": true} (fail-closed) or use tee.redpill.ai for confidential models. Gateway itself does not store request/response bodies.",
+        "label": "Self-serve; must set provider.zdr=true",
+        "detail": "The ZDR guide says provider.zdr=true restricts routing to upstreams that do not keep the prompt or completion, fails closed with 404 when none qualifies, and keeps failover inside the ZDR set. Omitting the field, or setting false, applies no retention constraint. Documentation separates ZDR from TEE attestation: a TEE constrains execution, not storage, and the attestation receipt does not prove upstream retention.",
         "status": "partial",
         "access": "self-serve"
       },
       "location": {
         "label": "US, India, France / EEA",
         "flag": "🌐",
-        "detail": "Public DPA Annex I: Personal Data is processed in data centers in the United States, India, France, and other EEA jurisdictions depending on infrastructure availability.",
+        "detail": "DPA Annex I says Personal Data is processed in data centres in the United States, India, France and other EEA jurisdictions, depending on infrastructure availability and operational requirements. Annex III also places Google Cloud across US and EU and Attio in the UK.",
         "regions": [
           "US",
           "IN",
@@ -9238,10 +9261,12 @@
       "relatedUrls": [
         "https://redpill.ai/data-processing-agreement",
         "https://docs.redpill.ai/guides/zero-data-retention",
-        "https://docs.redpill.ai/confidential-ai/compliance"
+        "https://docs.redpill.ai/confidential-ai/compliance",
+        "https://docs.redpill.ai/confidential-ai/trust-boundary",
+        "https://docs.redpill.ai/confidential-ai/providers"
       ],
-      "sourceDate": "2026-09-30",
-      "notes": "Re-verified 2026-09-30. Public DPA (effective 1 Jan 2026, Hashforest Technology LLC, California) plus docs.redpill.ai compliance page (DPA public; BAA for healthcare on request; SOC 2/HIPAA status “changes over time”). ToS improvement rights over Input/Output remain; training default is not off for a new account. No confirmed incidents found.",
+      "sourceDate": "2026-12-10",
+      "notes": "Stays Caution: the evidence matches the 2026-09-30 row. The public DPA bars training on Personal Data without written authorisation and caps operational logs at 24 hours, while the December 4, 2026 Privacy Policy says TEE-production prompts are not collected or stored. The Terms still allow Content to be used to improve the Services without naming training, and a documented self-serve ZDR filter fails closed; upstream retention remains unconstrained when the field is omitted. The Privacy Policy claims to supersede underlying third-party provider policies, while the guides say ZDR rests on each provider's contract or published policy and is not proven by attestation. Confidential-computing claims are taken from the Terms, DPA and trust-boundary documentation, not from marketing copy. No separate consumer page is warranted: the same Terms and Privacy Policy cover the API and other surfaces, and no different consumer rating is documented. Re-verified 2026-12-10.",
       "compliance": {
         "dpa": "public",
         "soc2": "silent",
@@ -9253,55 +9278,91 @@
           "field": "training",
           "url": "https://redpill.ai/terms",
           "quote": "We may use Content to provide, maintain, develop, and improve our Services, comply with applicable law, enforce our terms and policies, and keep our Services safe.",
-          "retrieved": "2026-09-30"
+          "retrieved": "2026-12-10"
         },
         {
           "field": "training",
           "url": "https://redpill.ai/data-processing-agreement",
           "quote": "Not access, use, or process Personal Data for advertising, profiling, model training, analytics, benchmarking, or product improvement purposes, unless expressly authorized in writing by the Controller.",
-          "retrieved": "2026-09-30"
+          "retrieved": "2026-12-10"
         },
         {
           "field": "retention",
           "url": "https://redpill.ai/terms",
           "quote": "When using models deployed in TEE (Trusted Execution Environment) mode, we do not collect or log user prompts or request data.",
-          "retrieved": "2026-09-30"
+          "retrieved": "2026-12-10"
+        },
+        {
+          "field": "retention",
+          "url": "https://redpill.ai/privacy",
+          "quote": "When using LLMs via RedPill in TEE production mode, we do not collect or store any user prompt or request data.",
+          "retrieved": "2026-12-10"
         },
         {
           "field": "retention",
           "url": "https://redpill.ai/data-processing-agreement",
-          "quote": "Logs do not contain customer prompts, outputs, or model content; Logs are retained for no longer than 24 hours, unless extended retention is required for active security investigations or legal obligations",
-          "retrieved": "2026-09-30"
+          "quote": "Logs do not contain customer prompts, outputs, or model content;",
+          "retrieved": "2026-12-10"
+        },
+        {
+          "field": "retention",
+          "url": "https://redpill.ai/data-processing-agreement",
+          "quote": "Logs are retained for no longer than 24 hours, unless extended retention is required for active security investigations or legal obligations;",
+          "retrieved": "2026-12-10"
+        },
+        {
+          "field": "retention",
+          "url": "https://redpill.ai/data-processing-agreement",
+          "quote": "Duration: For the term of the Agreement and up to 30 days post-termination.",
+          "retrieved": "2026-12-10"
         },
         {
           "field": "zdr",
           "url": "https://docs.redpill.ai/guides/zero-data-retention",
-          "quote": "Setting \"zdr\": false , or omitting the field, applies no retention constraint and behaves exactly as a request with no provider block.",
-          "retrieved": "2026-09-30"
+          "quote": "Setting \"zdr\": false or omitting the field applies no retention constraint.",
+          "retrieved": "2026-12-10"
         },
         {
           "field": "zdr",
           "url": "https://docs.redpill.ai/guides/zero-data-retention",
           "quote": "The gateway does not store request or response bodies at any point, for ZDR and non-ZDR requests alike.",
-          "retrieved": "2026-09-30"
+          "retrieved": "2026-12-10"
+        },
+        {
+          "field": "zdr",
+          "url": "https://docs.redpill.ai/guides/zero-data-retention",
+          "quote": "The distinction matters because a TEE constrains execution, not storage.",
+          "retrieved": "2026-12-10"
+        },
+        {
+          "field": "zdr",
+          "url": "https://docs.redpill.ai/guides/zero-data-retention",
+          "quote": "Zero data retention is a property of the upstream provider, backed by its contract or published policy.",
+          "retrieved": "2026-12-10"
         },
         {
           "field": "location",
           "url": "https://redpill.ai/data-processing-agreement",
-          "quote": "Personal Data is processed in data centers located in the United States , India , France , and other jurisdictions within the European Economic Area (EEA) , depending on infrastructure availability and operational requirements.",
-          "retrieved": "2026-09-30"
+          "quote": "Personal Data is processed in data centers located in the United States, India, France, and other jurisdictions within the European Economic Area (EEA), depending on infrastructure availability and operational requirements.",
+          "retrieved": "2026-12-10"
         },
         {
           "field": "compliance",
           "url": "https://redpill.ai/data-processing-agreement",
           "quote": "This Data Processing Agreement (\"DPA\") forms part of the Terms of Service or other written or electronic agreement between the Controller and Processor",
-          "retrieved": "2026-09-30"
+          "retrieved": "2026-12-10"
         },
         {
           "field": "compliance",
           "url": "https://docs.redpill.ai/confidential-ai/compliance",
-          "quote": "The platform supports Data Processing Agreements (DPA) and, for healthcare workloads, Business Associate",
-          "retrieved": "2026-09-30"
+          "quote": "The platform supports Data Processing Agreements (DPA) and, for healthcare workloads, Business Associate Agreements (BAA).",
+          "retrieved": "2026-12-10"
+        },
+        {
+          "field": "compliance",
+          "url": "https://docs.redpill.ai/confidential-ai/compliance",
+          "quote": "Certification status (for example SOC 2 and HIPAA) changes over time",
+          "retrieved": "2026-12-10"
         }
       ]
     },
@@ -9312,37 +9373,44 @@
       "surfaceType": "api",
       "category": "inference",
       "categoryLabel": "Inference",
-      "rating": "caution",
+      "rating": "guarded",
       "incident": false,
       "training": {
-        "label": "Off by default",
-        "detail": "Privacy Policy: “We do not use your data to train AI models.” API documentation also says request data is not used for model training by default.",
+        "label": "Off — no training on request data",
+        "detail": "Privacy Policy §4: \"We do not use your data to train AI models.\" The Zero Data Retention Policy, incorporated into the Terms, separately says covered Customer Content is not used to train, fine-tune, evaluate or benchmark any model, and the data-retention guide says request data is not used for model training by default. The Terms' broad User Content licence does not name training and is overridden by the ZDR Policy for covered requests.",
         "default": "off",
         "optOut": "not-needed"
       },
       "retention": {
-        "label": "Endpoint-dependent; not fully specified",
-        "detail": "API documentation says asynchronous and batch requests/results are stored until delivery; it does not specify a general retention period for synchronous requests or observability data. Teams can disable retention, but that also disables async/batch and file-upload workflows.",
-        "kind": "silent"
+        "label": "ZDR default; bounded async delivery window",
+        "detail": "New teams start with ZDR on, so request and response contents are purged after processing; operational metadata and 30 days of OpenTelemetry traces remain. Under ZDR, async results are held only until webhook delivery or retries finish and are purged within about five days at the latest. With ZDR off, synchronous and batch results can be kept, and third-party-hosted routes follow their provider's terms.",
+        "kind": "transient"
       },
       "zdr": {
-        "label": "Self-serve retention control; workflow limits",
-        "detail": "Teams can disable retention; the docs warn that async/batch and file-upload requests then return 403. The synchronous API is the documented alternative; no separate ZDR program or standard retention duration is published.",
-        "status": "none",
-        "access": "self-serve"
+        "label": "Yes — on by default; third-party and ad-supported exceptions",
+        "detail": "The October 16, 2026 ZDR Policy applies to teams whose API-key-authenticated requests run with the setting on. It is fail-closed for its own storage and logs, and ZDR restrictions control over conflicting Terms or Privacy Policy content licences. Exclusions include third-party-hosted models, BYOK passthrough, stored files and fine-tuning data, requests outside the API, and ad-supported models: full prompts and responses go to Gravity for a sample of those calls whether or not ZDR is on.",
+        "status": "partial",
+        "access": "default"
       },
       "location": {
-        "label": "Not disclosed",
-        "flag": "❓",
-        "detail": "Current Privacy Policy and API data-retention documentation do not name processing or storage regions.",
-        "regions": []
+        "label": "US processing; US-only endpoint option",
+        "flag": "🇺🇸",
+        "detail": "Terms §9 says personal information may be transferred to or processed in the United States. The enterprise page documents a US-only regional endpoint at us.api.inference.net for eligible models; outside that endpoint the docs do not publish a complete per-model region map.",
+        "regions": [
+          "US"
+        ]
       },
       "sourceUrl": "https://inference.net/terms-of-service/",
       "privacyUrl": "https://inference.net/privacy-policy/",
-      "relatedUrls": [],
-      "sourceDate": "2026-09-30",
-      "notes": "Current API documentation distinguishes direct API and Gateway data handling; async/batch retention depends on teams having inference-results retention enabled. Vague/unspecified general retention remains the caution. Re-verified 2026-09-30.",
+      "relatedUrls": [
+        "https://inference.net/zero-data-retention/",
+        "https://inference.net/docs/data-retention/",
+        "https://inference.net/solutions/enterprise-zdr"
+      ],
+      "sourceDate": "2026-12-10",
+      "notes": "Rated Guarded (was Caution until 2026-12-10): the Privacy Policy states no training, the ZDR Policy incorporated into the Terms makes no-training and transient processing binding for covered requests, and new teams start with ZDR on. Async results have a roughly five-day outer limit and request metadata has no content. The documented exceptions are third-party-hosted and BYOK routes, plus ad-supported models that send full request and response content to Gravity regardless of the ZDR setting. A DPA is available on request and SOC 2 Type II is documented. No separate consumer page is warranted: the same Terms, Privacy Policy and ZDR Policy cover the API and the Playground, with no separate consumer training regime. Re-verified 2026-12-10.",
       "compliance": {
+        "dpa": "on-request",
         "soc2": "type2"
       },
       "incidents": [],
@@ -9351,31 +9419,91 @@
           "field": "training",
           "url": "https://inference.net/privacy-policy/",
           "quote": "We do not use your data to train AI models.",
-          "retrieved": "2026-09-30"
+          "retrieved": "2026-12-10"
+        },
+        {
+          "field": "training",
+          "url": "https://inference.net/zero-data-retention/",
+          "quote": "Customer Content is not used to train, fine-tune, evaluate or benchmark any model.",
+          "retrieved": "2026-12-10"
+        },
+        {
+          "field": "training",
+          "url": "https://inference.net/docs/data-retention/",
+          "quote": "Request data is not used for model training by default.",
+          "retrieved": "2026-12-10"
         },
         {
           "field": "retention",
-          "url": "https://docs.inference.net/api/data-retention",
-          "quote": "Retention should match the operational need of the workflow",
-          "retrieved": "2026-09-30"
+          "url": "https://inference.net/zero-data-retention/",
+          "quote": "\"Zero Data Retention\" or \"ZDR\" means that Customer Content is processed transiently, only as needed to fulfill the request, is not logged, and is not retained after processing of the request is complete, except as described in this ZDR Policy.",
+          "retrieved": "2026-12-10"
+        },
+        {
+          "field": "retention",
+          "url": "https://inference.net/docs/data-retention/",
+          "quote": "If delivery is never recorded, the content is deleted about 5 days after the request finishes.",
+          "retrieved": "2026-12-10"
+        },
+        {
+          "field": "retention",
+          "url": "https://inference.net/docs/data-retention/",
+          "quote": "Traces, spans, and sessions captured by Inference Tracing are retained and viewable for 30 days.",
+          "retrieved": "2026-12-10"
         },
         {
           "field": "zdr",
-          "url": "https://docs.inference.net/api/data-retention",
-          "quote": "Teams that have disabled retention",
-          "retrieved": "2026-09-30"
+          "url": "https://inference.net/zero-data-retention/",
+          "quote": "Any team account on the Inference.net platform can enable ZDR by turning on the Zero Data Retention (ZDR) setting in its team settings. No separate agreement is required.",
+          "retrieved": "2026-12-10"
+        },
+        {
+          "field": "zdr",
+          "url": "https://inference.net/docs/data-retention/",
+          "quote": "New teams start with the Zero Data Retention (ZDR) setting on, so Inference.net does not retain request and response content.",
+          "retrieved": "2026-12-10"
+        },
+        {
+          "field": "zdr",
+          "url": "https://inference.net/zero-data-retention/",
+          "quote": "For requests covered by this ZDR Policy, its restrictions on Customer Content control over any conflicting provisions of our Terms of Service or Privacy Policy, including content licenses.",
+          "retrieved": "2026-12-10"
+        },
+        {
+          "field": "zdr",
+          "url": "https://inference.net/docs/data-retention/",
+          "quote": "Explicitly calling third-party-hosted models that have no Inference.net-hosted or ZDR-verified route, or routing to your own provider account through gateway passthrough",
+          "retrieved": "2026-12-10"
+        },
+        {
+          "field": "zdr",
+          "url": "https://inference.net/docs/data-retention/",
+          "quote": "This happens whether or not ZDR is on for your team: it is a term of using an ad-supported model.",
+          "retrieved": "2026-12-10"
         },
         {
           "field": "location",
-          "url": "https://inference.net/privacy-policy/",
-          "quote": "",
-          "retrieved": "2026-09-30"
+          "url": "https://inference.net/terms-of-service/",
+          "quote": "your personal information may be transferred to, and/or processed in, the United States.",
+          "retrieved": "2026-12-10"
+        },
+        {
+          "field": "location",
+          "url": "https://inference.net/solutions/enterprise-zdr",
+          "quote": "US-only pinned regional endpoint at https://us.api.inference.net/v1",
+          "retrieved": "2026-12-10"
         },
         {
           "field": "compliance",
-          "url": "https://inference.net/privacy-policy/",
-          "quote": "SOC 2 Type II Certified",
-          "retrieved": "2026-09-30"
+          "url": "https://inference.net/zero-data-retention/",
+          "quote": "Customers who want contractual terms may request a data processing agreement by contacting us.",
+          "retrieved": "2026-12-10"
+        },
+        {
+          "field": "compliance",
+          "url": "https://inference.net/solutions/enterprise-zdr",
+          "quote": "SOC 2 Type II certified with encryption in transit and at rest",
+          "retrieved": "2026-12-10"
         }
       ]
     },
@@ -9484,37 +9612,43 @@
       "rating": "caution",
       "incident": false,
       "training": {
-        "label": "Free tier on; paid inputs excluded",
-        "detail": "Terms Exhibit 1 permits free-of-charge service materials to be used “for the purpose of improving, developing, enhancing, and providing” FriendliAI products/services; the separate improvement grant excludes Customer Inputs and Outputs. Paid/API treatment therefore differs from free services.",
+        "label": "Free tier improvement licence; paid Inputs/Outputs excluded",
+        "detail": "Terms Exhibit 1 §1.1(c) (last updated September 21, 2026) still grants a licence over Customer Materials supplied to services provided free of charge for improving, developing, enhancing and providing FriendliAI products. §1.1(d) excludes Customer Inputs, Customer Outputs and proprietary checkpoints from the separate inference-technology licence. The data-handling guide says request and response contents are not used to train models by default; neither document names paid-tier training, and no opt-out is published for the free-tier grant.",
         "default": "tier-dependent",
         "optOut": "none"
       },
       "retention": {
-        "label": "ZDR default — console opt-in",
-        "detail": "For FriendliAI-controlled API processing, inputs/outputs are not persisted beyond request processing and response delivery, except for free-of-charge service activities permitted by Exhibit 1 §1.1(c) and customer console opt-ins. Third-party inference providers set their own retention.",
+        "label": "ZDR for Friendli-controlled API processing",
+        "detail": "Exhibit 1 says FriendliAI will not store, log or persist Customer Inputs or Outputs beyond processing except for §1.1(c) free-service activities and a console opt-in. DPA Schedule 3 sets a retention period ending at account deletion or contract end, and §11 allows 90 days to delete after termination. The Privacy Policy lists AI inference information retained up to one day after organisations and projects are deleted; third-party providers control their own retention.",
         "kind": "transient"
       },
       "zdr": {
-        "label": "Yes — default, with carve-outs",
-        "detail": "ZDR is the default for FriendliAI-controlled API processing, but not for free-of-charge activities allowed by §1.1(c) or broader customer opt-ins. FriendliAI does not control retention by third-party inference providers.",
+        "label": "Yes — default for hosted models, with free-tier carve-out",
+        "detail": "The provider catalogue lists every current hosted model as Zero Data Retention and says no externally served models are currently offered. The Terms' default still has two carve-outs: §1.1(c) free-of-charge activities and a customer opt-in through the Product Management Console. FriendliAI does not control retention by third-party inference providers.",
         "status": "full",
         "access": "default"
       },
       "location": {
-        "label": "US-listed subprocessors",
+        "label": "US default; vendors also list Europe and South Korea",
         "flag": "🇺🇸",
-        "detail": "FriendliAI’s Trust Center lists AWS as a US cloud provider and other listed subprocessors in the US; this identifies published vendors, not an exclusive hosting-residency guarantee.",
+        "detail": "The Privacy Policy says information from the Site is maintained on servers and systems in the United States. The September 21, 2026 DPA points to a 15-vendor subprocessor list, where AWS is listed for the United States, Europe and South Korea and Nebius for the United States and Europe. These are published vendor locations, not an exclusive hosting-residency guarantee.",
         "regions": [
-          "US"
+          "US",
+          "EU",
+          "KR"
         ]
       },
       "sourceUrl": "https://friendli.ai/terms-of-service",
       "privacyUrl": "https://friendli.ai/privacypolicy",
       "relatedUrls": [
-        "https://friendli.ai/dpa"
+        "https://friendli.ai/dpa",
+        "https://friendli.ai/docs/guides/data-handling.md",
+        "https://friendli.ai/providers",
+        "https://friendli.ai/subprocessors",
+        "https://trust.friendli.ai/"
       ],
-      "sourceDate": "2026-09-30",
-      "notes": "Free-of-charge services may use Customer Materials for improvement; Customer Inputs/Outputs are otherwise excluded from the improvement grant, and ZDR has the §1.1(c) and console-opt-in carve-outs. Public DPA; Trust Center lists SOC 2 Type II and HIPAA compliance. Re-verified 2026-09-30.",
+      "sourceDate": "2026-12-10",
+      "notes": "The rating stays Caution: the reissued Terms and DPA (both September 21, 2026) keep the free-of-charge Customer Materials improvement licence with no opt-out, and that wording never names model training, so the statement supports Caution rather than a higher rating. The data-handling guide now says request and response contents are not trained on by default, and the provider catalogue lists only Friendli-hosted ZDR models with no external providers at present. Server-side ZDR remains subject to the §1.1(c) free-service exception and console opt-ins. The public subprocessor list has 15 vendors as of October 23, 2026; the Trust Center lists SOC 2 Type II 2025 and HIPAA, with BAAs governed by a separate agreement. No separate consumer page is warranted: all documented services sit under the same Terms and Privacy Policy, with no distinct consumer training regime. Re-verified 2026-12-10.",
       "compliance": {
         "dpa": "public",
         "soc2": "type2",
@@ -9526,49 +9660,85 @@
           "field": "training",
           "url": "https://friendli.ai/terms-of-service",
           "quote": "any Customer Materials submitted to or for Friendli Services that are provided free of charge for the purpose of improving, developing, enhancing, and providing FriendliAI’s and its Affiliates’ products and services",
-          "retrieved": "2026-09-30"
+          "retrieved": "2026-12-10"
         },
         {
           "field": "training",
           "url": "https://friendli.ai/terms-of-service",
-          "quote": "Customer Inputs, Customer Outputs, and proprietary Customer-Provided Model Checkpoints",
-          "retrieved": "2026-09-30"
+          "quote": "any Customer Materials (excluding Customer Inputs, Customer Outputs, and proprietary Customer-Provided Model Checkpoints) to improve, develop, enhance, and provide FriendliAI’s and its Affiliates’ inference technology.",
+          "retrieved": "2026-12-10"
+        },
+        {
+          "field": "training",
+          "url": "https://friendli.ai/docs/guides/data-handling.md",
+          "quote": "By default, FriendliAI does not use request or response contents to train models.",
+          "retrieved": "2026-12-10"
         },
         {
           "field": "retention",
           "url": "https://friendli.ai/terms-of-service",
           "quote": "FriendliAI will not store, log, or otherwise persist any Customer Inputs or Customer Outputs beyond the duration strictly necessary to process the applicable API request and return a response",
-          "retrieved": "2026-09-30"
+          "retrieved": "2026-12-10"
+        },
+        {
+          "field": "retention",
+          "url": "https://friendli.ai/privacypolicy",
+          "quote": "AI inference information: retained for up to one (1) day after the organizations and projects had been deleted.",
+          "retrieved": "2026-12-10"
+        },
+        {
+          "field": "retention",
+          "url": "https://friendli.ai/dpa",
+          "quote": "FriendliAI shall delete such Personal Data within 90 days or shorter as required by applicable Data Protection Laws",
+          "retrieved": "2026-12-10"
         },
         {
           "field": "zdr",
           "url": "https://friendli.ai/terms-of-service",
           "quote": "Except to engage in the activities authorized pursuant Section 1.1(c) above",
-          "retrieved": "2026-09-30"
+          "retrieved": "2026-12-10"
+        },
+        {
+          "field": "zdr",
+          "url": "https://friendli.ai/providers",
+          "quote": "No externally served models are currently offered.",
+          "retrieved": "2026-12-10"
+        },
+        {
+          "field": "zdr",
+          "url": "https://friendli.ai/providers",
+          "quote": "Zero Data Retention",
+          "retrieved": "2026-12-10"
         },
         {
           "field": "location",
-          "url": "https://trust.friendli.ai/subprocessors",
-          "quote": "Amazon Web Services\n\n•\n\nCloud provider\n\nUnited States",
-          "retrieved": "2026-09-30"
+          "url": "https://friendli.ai/privacypolicy",
+          "quote": "all information you provide will be maintained on web servers and systems located within the U.S.",
+          "retrieved": "2026-12-10"
+        },
+        {
+          "field": "location",
+          "url": "https://friendli.ai/subprocessors",
+          "quote": "United States, Europe, South Korea",
+          "retrieved": "2026-12-10"
         },
         {
           "field": "compliance",
           "url": "https://friendli.ai/dpa",
           "quote": "forms part of the Customer Terms of Service",
-          "retrieved": "2026-09-30"
+          "retrieved": "2026-12-10"
         },
         {
           "field": "compliance",
           "url": "https://trust.friendli.ai/",
           "quote": "SOC 2 Type II 2025",
-          "retrieved": "2026-09-30"
+          "retrieved": "2026-12-10"
         },
         {
           "field": "compliance",
           "url": "https://friendli.ai/dpa",
           "quote": "the separate FriendliAI Business Associate Agreement that shall be entered into between Customer and FriendliAI",
-          "retrieved": "2026-09-30"
+          "retrieved": "2026-12-10"
         }
       ]
     },
@@ -9674,26 +9844,26 @@
       "rating": "caution",
       "incident": false,
       "training": {
-        "label": "Conflicting — ToS opt-out vs PP prohibition",
-        "detail": "ToS: \"If you do not want us to use your Customer Content to train our models, or to share it with third parties for their business purposes, you may opt out by following the instructions on the Platform.\" PP: \"we do not use it to train or improve any model.\"",
+        "label": "Conflicting — ToS training opt-out vs PP no-training",
+        "detail": "ToS §8: \"We may also use Customer Content to provide, maintain, develop, and improve the Services\" and \"If you do not want us to use your Customer Content to train our models, or to share it with third parties for their business purposes, you may opt out by following the instructions on the Platform.\" The Privacy Policy of the same date says the opposite: \"we do not use it to train or improve any model\" and \"we never share Customer Content with third parties for their own purposes.\" The same ToS section adds that Customer Content is processed and stored under the Privacy Policy.",
         "default": "conflicting",
         "optOut": "setting"
       },
       "retention": {
         "label": "Zero retention (PP)",
-        "detail": "PP: \"We operate the Services on a zero-data-retention basis with respect to the contents of your prompts and the responses generated from them.\"",
+        "detail": "PP: \"We operate the Services on a zero-data-retention basis with respect to the contents of your prompts and the responses generated from them (\"Customer Content\").\" Account, billing and usage metadata are kept \"while you have an account or while we provide the Services to you\" and afterwards only as long as needed for questions, claims, tax or security; \"Retention periods vary by the type of information and the purpose for which it is held.\"",
         "kind": "transient"
       },
       "zdr": {
         "label": "Yes — per privacy policy",
-        "detail": "\"We process your inputs only transiently, solely to generate and return your output, and we do not store Customer Content after the response is delivered.\"",
+        "detail": "\"We process your inputs only transiently, solely to generate and return your output, and we do not store Customer Content after the response is delivered, do not use it to train or improve any model, and do not sell it or share it with third parties for their own purposes.\" Available by default; no setting or contract is needed.",
         "status": "full",
         "access": "default"
       },
       "location": {
         "label": "US hosting",
         "flag": "🇺🇸",
-        "detail": "PP: \"Our Platform is hosted in the United States and is subject to U.S. law.\"",
+        "detail": "PP: \"Our Platform is hosted in the United States and is subject to U.S. state and federal law.\" Hosting and compute run on Google Cloud Platform.",
         "regions": [
           "US"
         ]
@@ -9701,8 +9871,8 @@
       "sourceUrl": "https://www.openinference.ai/terms",
       "privacyUrl": "https://www.openinference.ai/privacy",
       "relatedUrls": [],
-      "sourceDate": "2026-09-30",
-      "notes": "ToS implies training with self-serve opt-out while the privacy policy states flat no-training ZDR; rated caution until the documents reconcile. Delinquent accounts may be \"suspended, archived, or purged\" after 30 days. Re-verified 2026-09-30.",
+      "sourceDate": "2026-12-10",
+      "notes": "Open Inference publishes a June 8, 2026 Privacy Policy that promises zero data retention for prompts and outputs and no training or third-party sharing, while its Terms of Service of the same date still offer a training opt-out \"by following the instructions on the Platform\", so the documents conflict and the row stays Caution rather than Guarded. No opt-out instructions are published on the site. The Platform runs on Google Cloud Platform in the United States, payments run through Stripe, no DPA or subprocessor list is published, and the Terms exclude HIPAA and FISMA workloads. The contracting entity is Open Research, Inc., a Delaware corporation, with California law and Alameda County courts. Re-verified 2026-12-10.",
       "compliance": {
         "dpa": "silent",
         "hipaaBaa": "none"
@@ -9712,38 +9882,38 @@
         {
           "field": "training",
           "url": "https://www.openinference.ai/terms",
-          "quote": "If you do not want us to use your Customer Content to train our models, or to share it with third parties for their business purposes, you may opt out by following the instructions on the Platform.",
-          "retrieved": "2026-09-30"
+          "quote": "Training opt-out. If you do not want us to use your Customer Content to train our models, or to share it with third parties for their business purposes, you may opt out by following the instructions on the Platform.",
+          "retrieved": "2026-12-10"
         },
         {
           "field": "training",
           "url": "https://www.openinference.ai/privacy",
-          "quote": "do not use it to train or improve any model",
-          "retrieved": "2026-09-30"
+          "quote": "We do not use Customer Content for any purpose beyond transiently generating your Output, and we do not use it to train or improve any model.",
+          "retrieved": "2026-12-10"
         },
         {
           "field": "retention",
           "url": "https://www.openinference.ai/privacy",
           "quote": "We operate the Services on a zero-data-retention basis with respect to the contents of your prompts and the responses generated from them (\"Customer Content\").",
-          "retrieved": "2026-09-30"
+          "retrieved": "2026-12-10"
         },
         {
           "field": "zdr",
           "url": "https://www.openinference.ai/privacy",
-          "quote": "We process your inputs only transiently, solely to generate and return your output, and we do not store Customer Content after the response is delivered",
-          "retrieved": "2026-09-30"
+          "quote": "We process your inputs only transiently, solely to generate and return your output, and we do not store Customer Content after the response is delivered, do not use it to train or improve any model, and do not sell it or share it with third parties for their own purposes.",
+          "retrieved": "2026-12-10"
         },
         {
           "field": "location",
           "url": "https://www.openinference.ai/privacy",
           "quote": "Our Platform is hosted in the United States and is subject to U.S. state and federal law.",
-          "retrieved": "2026-09-30"
+          "retrieved": "2026-12-10"
         },
         {
           "field": "compliance",
           "url": "https://www.openinference.ai/terms",
           "quote": "The Platform is not designed to meet the requirements of industry-specific regulations such as HIPAA or FISMA, and you should not use it to process data subject to those regimes.",
-          "retrieved": "2026-09-30"
+          "retrieved": "2026-12-10"
         }
       ]
     },
@@ -10084,68 +10254,96 @@
       "surfaceType": "api",
       "category": "inference",
       "categoryLabel": "Inference",
-      "rating": "caution",
+      "rating": "high-risk",
       "incident": false,
       "training": {
-        "label": "Conflicting — consumer; enterprise opt-in",
-        "detail": "The consumer-use Terms grant a broad license to train on Customer Data and Inputs, while the Privacy Policy limits consumer training use to aggregated and anonymized data. Enterprise Evaluation and Production licenses prohibit foundation/customer-facing model training without prior consent. No consumer opt-out is stated.",
-        "default": "conflicting",
+        "label": "On by default — no opt-out outside enterprise licences",
+        "detail": "The Consumer Use License governs all use unless Perceptron designates an enterprise licence. ToS: \"For Customers using a Consumer Use License, Customer grants Perceptron a perpetual, irrevocable, worldwide, royalty-free license to use Customer Data and Customer Inputs to develop, train, test, validate, improve, and operate the AI and the Perceptron Services.\" The Privacy Policy narrows that: \"the Provider may process and use data submitted by users to train, test, and improve its AI models, provided such data is handled only in aggregated and anonymized form.\" Enterprise Evaluation and Production licenses prohibit training \"without Customer's prior consent\". No consumer opt-out is stated. Both documents permit training; the Privacy Policy only conditions how, so the row records training as on rather than conflicting.",
+        "default": "on",
         "optOut": "none"
       },
       "retention": {
-        "label": "≤ 30 days",
-        "detail": "\"such data will be retained for no longer than thirty (30) days and will thereafter be deleted or de-identified\" (unless law/disputes require longer).",
+        "label": "≤ 30 days; uploads until deleted",
+        "detail": "PP: \"Unless a longer retention period is required by law, necessary to resolve disputes, enforce our agreements, investigate security incidents, or otherwise disclosed in our documentation, such data is retained for no longer than thirty (30) days and is thereafter deleted.\" The ToS sets the same limit for Customer Data, inputs, outputs and logs. Media uploaded to the Files API has no stated expiry and remains until the customer deletes it; Egocentric batch results expire 30 days after the job finishes.",
         "kind": "fixed",
         "days": 30
       },
       "zdr": {
         "label": "Partial — on request, approval required",
-        "detail": "\"customers may request reduced or zero-retention options for certain services or endpoints, subject to technical, security, and compliance requirements.\"",
+        "detail": "PP: \"Where available, we may offer customers reduced-retention or zero-retention options for certain services or features. Such options may be subject to eligibility requirements, technical limitations, and separate approval processes.\" The ToS adds that the option is \"approved by us\" and covers \"certain services or endpoints\".",
         "status": "partial",
         "access": "approval"
       },
       "location": {
         "label": "Processing regions undisclosed",
         "flag": "❓",
-        "detail": "No processing regions are named. The Privacy Policy says some employees and contractors may be outside the user’s home country, but does not identify where service data is processed.",
+        "detail": "No processing region is named. The Privacy Policy says \"Some of those employees, and contractors may be located outside of your home country; by using the services you consent to the transfer of such information to them.\" Payments run through Stripe.",
         "regions": []
       },
       "sourceUrl": "https://www.perceptron.inc/terms-of-use",
       "privacyUrl": "https://www.perceptron.inc/privacy-policy",
       "relatedUrls": [],
-      "sourceDate": "2026-09-30",
-      "notes": "Consumer-use Terms grant training rights that conflict with the Privacy Policy’s aggregated/anonymized limitation; enterprise licenses require prior consent for training. Re-verified 2026-09-30.",
+      "sourceDate": "2026-12-10",
+      "notes": "Rated High Risk (was Caution until 2026-12-10): the default Consumer Use License grants a perpetual, irrevocable licence to train on Customer Data and Customer Inputs, and no opt-out exists short of a negotiated enterprise licence. Perceptron's Terms of Use and Privacy Policy were both updated on July 10, 2026. The Consumer Use License is the default, and under it Perceptron takes a perpetual licence to train on Customer Data and Customer Inputs while the Privacy Policy limits that training to aggregated and anonymized data; enterprise licences prohibit training without written consent, and no consumer opt-out is documented. Service Data is kept no longer than 30 days with discretionary zero retention on request, but media uploaded to the Files API has no stated expiry. No DPA, subprocessor list, trust centre or certification is published, the ToS names Perceptron AI Inc. while the Privacy Policy says Perceptron, Inc. and the site footer reads © Perceptron Inc., and the documents choose Washington law with AAA arbitration in King County. Re-verified 2026-12-10.",
+      "compliance": {
+        "dpa": "silent",
+        "hipaaBaa": "none"
+      },
       "incidents": [],
       "evidence": [
         {
           "field": "training",
           "url": "https://www.perceptron.inc/terms-of-use",
           "quote": "For Customers using a Consumer Use License, Customer grants Perceptron a perpetual, irrevocable, worldwide, royalty-free license to use Customer Data and Customer Inputs to develop, train, test, validate, improve, and operate the AI and the Perceptron Services.",
-          "retrieved": "2026-09-30"
+          "retrieved": "2026-12-10"
         },
         {
           "field": "training",
           "url": "https://www.perceptron.inc/privacy-policy",
           "quote": "When the Service is accessed under a Consumer Use License, the Provider may process and use data submitted by users to train, test, and improve its AI models, provided such data is handled only in aggregated and anonymized form.",
-          "retrieved": "2026-09-30"
+          "retrieved": "2026-12-10"
+        },
+        {
+          "field": "training",
+          "url": "https://www.perceptron.inc/terms-of-use",
+          "quote": "For Customers using an Enterprise Evaluation License or Enterprise Production License, Perceptron shall not use Customer Data or Customer Inputs to train foundation models or customer-facing AI models without Customer's prior consent.",
+          "retrieved": "2026-12-10"
+        },
+        {
+          "field": "retention",
+          "url": "https://www.perceptron.inc/privacy-policy",
+          "quote": "Unless a longer retention period is required by law, necessary to resolve disputes, enforce our agreements, investigate security incidents, or otherwise disclosed in our documentation, such data is retained for no longer than thirty (30) days and is thereafter deleted.",
+          "retrieved": "2026-12-10"
         },
         {
           "field": "retention",
           "url": "https://www.perceptron.inc/terms-of-use",
           "quote": "Unless otherwise specified in our documentation or required by applicable law, such data will be retained for no longer than thirty (30) days and will thereafter be deleted or de-identified.",
-          "retrieved": "2026-09-30"
+          "retrieved": "2026-12-10"
+        },
+        {
+          "field": "zdr",
+          "url": "https://www.perceptron.inc/privacy-policy",
+          "quote": "Where available, we may offer customers reduced-retention or zero-retention options for certain services or features. Such options may be subject to eligibility requirements, technical limitations, and separate approval processes.",
+          "retrieved": "2026-12-10"
         },
         {
           "field": "zdr",
           "url": "https://www.perceptron.inc/terms-of-use",
           "quote": "Where available and approved by us, customers may request reduced or zero-retention options for certain services or endpoints, subject to technical, security, and compliance requirements.",
-          "retrieved": "2026-09-30"
+          "retrieved": "2026-12-10"
         },
         {
           "field": "location",
           "url": "https://www.perceptron.inc/privacy-policy",
           "quote": "Some of those employees, and contractors may be located outside of your home country; by using the services you consent to the transfer of such information to them.",
-          "retrieved": "2026-09-30"
+          "retrieved": "2026-12-10"
+        },
+        {
+          "field": "compliance",
+          "url": "https://www.perceptron.inc/terms-of-use",
+          "quote": "upload, transmit, or store any Protected Health Information (as defined under HIPAA) or other categories of sensitive personal information prohibited by the applicable Order Form",
+          "retrieved": "2026-12-10"
         }
       ]
     },
@@ -10875,25 +11073,25 @@
       "incident": false,
       "training": {
         "label": "On — improvement grant over prompts/UGC",
-        "detail": "ToS (last modified Jul 27, 2026) §3.2 grants a \"non-exclusive, perpetual, irrevocable, royalty-free, worldwide license\" to User Generated Content \"incorporated within the Derivative Data\"; §3.5: \"Modular may compile Derivative Data based on User Generated Content input into, and transmitted via, the Modular Platform\" and may use it \"for any lawful purpose\". Prompts submitted to the Image Generation Service are UGC for \"moderation and service improvement\". Model training is not named.",
+        "detail": "ToS §3.5: \"Modular may compile Derivative Data based on User Generated Content input into, and transmitted via, the Modular Platform\", and it \"may use and disclose Derivative Data for any lawful purpose\". §4.2 grants a perpetual licence over User Generated Content \"incorporated within the Derivative Data\" and says prompts and uploaded reference images for the Image Generation Service are UGC for \"moderation and service improvement\". Neither the Terms (last modified August 17, 2026) nor the Privacy Policy (last updated August 15, 2026) names model training; Derivative Data is defined as data \"aggregated and/or anonymized by Modular\".",
         "default": "on",
         "optOut": "silent"
       },
       "retention": {
         "label": "Account lifetime (personal data); UGC silent",
-        "detail": "PP: \"We retain Personal Data about you for as long as you have an open account with us or as otherwise necessary to provide you with our Services or to perform our business or commercial purposes.\" No retention period is published for User Generated Content (prompts/Code) itself; Derivative Data is owned by Modular and usable \"for any lawful purpose\".",
+        "detail": "PP: \"We retain Personal Data about you for as long as you have an open account with us or as otherwise necessary to provide you with our Services or to perform our business or commercial purposes for collecting your Personal Data.\" No retention period is published for prompts, outputs or Code. Derivative Data is owned by Modular and usable \"for any lawful purpose\".",
         "kind": "until-deleted"
       },
       "zdr": {
         "label": "Not documented",
-        "detail": "No ZDR tier. Derivative Data (aggregated/anonymized metrics, feedback, ratings on Code) is owned by Modular “for any lawful purpose.”",
+        "detail": "No zero-retention tier or setting. Derivative Data (aggregated or anonymized metrics, feedback and ratings on Code) is owned by Modular and usable \"for any lawful purpose\".",
         "status": "none",
         "access": "none"
       },
       "location": {
         "label": "US",
         "flag": "🇺🇸",
-        "detail": "PP: \"The Services are hosted and operated in the United States\" through Modular and its service providers; SCCs for EU/UK/Swiss transfers. Trust-center subprocessors all list \"Data location: United States\". Modular Inc, 199 1st Street, Los Altos, CA.",
+        "detail": "PP: \"The Services are hosted and operated in the United States (“U.S.”) through Modular and its service providers\". The trust centre lists eight subprocessors, each with \"Data location: United States\". Modular Inc, 199 1st Street, Los Altos, CA 94022.",
         "regions": [
           "US"
         ]
@@ -10901,8 +11099,8 @@
       "sourceUrl": "https://www.modular.com/legal/terms",
       "privacyUrl": "https://www.modular.com/legal/privacy",
       "relatedUrls": [],
-      "sourceDate": "2026-09-30",
-      "notes": "Re-verified 2026-09-30 on ToS (§§3.2/3.5/4.5, last modified 2026-07-27) and Privacy Policy. Unverified was wrong: the perpetual/irrevocable Derivative Data license and prompt-as-UGC improvement grant are explicit. New since 2026-09-15: §3.5 states Derivative Data may be compiled from UGC input into the Platform; trust center publishes a 2025 SOC 2 Type 2 report; ToS §4.5 prohibits submitting HIPAA PHI. Rated Caution (not High Risk) because the clauses cover service improvement / Derivative Data, not foundation-model training.",
+      "sourceDate": "2026-12-10",
+      "notes": "Modular's Terms (last modified 2026-08-17) and Privacy Policy (last updated 2026-08-15, though its closing line says 2026-08-14) give Modular a perpetual licence over User Generated Content incorporated in aggregated or anonymized Derivative Data, which Modular may use and disclose for any lawful purpose. Neither document names model training, and no prompt-specific retention period or ZDR option exists, so the improvement precedent keeps the row at Caution. Modular Cloud, which served OpenRouter traffic under the name ModelRun, runs on US infrastructure; the trust centre lists eight subprocessors at US data locations and a 2026 SOC 2 Type 2 report on request, and the Terms prohibit HIPAA and PCI-DSS data. Qualcomm completed its acquisition of Modular on 2026-07-29. Re-verified 2026-12-10.",
       "compliance": {
         "dpa": "silent",
         "soc2": "type2",
@@ -10914,43 +11112,43 @@
           "field": "training",
           "url": "https://www.modular.com/legal/terms",
           "quote": "Modular may compile Derivative Data based on User Generated Content input into, and transmitted via, the Modular Platform",
-          "retrieved": "2026-09-30"
+          "retrieved": "2026-12-10"
         },
         {
           "field": "training",
           "url": "https://www.modular.com/legal/terms",
           "quote": "Prompts and uploaded reference images submitted to the Image Generation Service are considered User Generated Content and are subject to the same terms, including the license grant to Modular for moderation and service improvement.",
-          "retrieved": "2026-09-30"
+          "retrieved": "2026-12-10"
         },
         {
           "field": "retention",
           "url": "https://www.modular.com/legal/privacy",
-          "quote": "We retain Personal Data about you for as long as you have an open account with us or as otherwise necessary to provide you with our Services or to perform our business or commercial purposes",
-          "retrieved": "2026-09-30"
+          "quote": "We retain Personal Data about you for as long as you have an open account with us or as otherwise necessary to provide you with our Services or to perform our business or commercial purposes for collecting your Personal Data.",
+          "retrieved": "2026-12-10"
         },
         {
           "field": "zdr",
           "url": "https://www.modular.com/legal/terms",
           "quote": "Modular may use and disclose Derivative Data for any lawful purpose",
-          "retrieved": "2026-09-30"
+          "retrieved": "2026-12-10"
         },
         {
           "field": "location",
           "url": "https://www.modular.com/legal/privacy",
-          "quote": "The Services are hosted and operated in the United States",
-          "retrieved": "2026-09-30"
+          "quote": "The Services are hosted and operated in the United States (“U.S.”) through Modular and its service providers",
+          "retrieved": "2026-12-10"
         },
         {
           "field": "compliance",
           "url": "https://trust.modular.com/",
-          "quote": "Modular's SOC2 Type 2 report for 2025",
-          "retrieved": "2026-09-30"
+          "quote": "Modular's SOC2 Type 2 report for 2026",
+          "retrieved": "2026-12-10"
         },
         {
           "field": "compliance",
           "url": "https://www.modular.com/legal/terms",
           "quote": "you will not submit to the Modular Platform: (a) protected health information regulated by the Health Insurance Portability and Accountability Act",
-          "retrieved": "2026-09-30"
+          "retrieved": "2026-12-10"
         }
       ]
     },

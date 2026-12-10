@@ -1,0 +1,208 @@
+{
+  "providerId": "inception-labs",
+  "lastUpdated": "2026-12-10",
+  "summary": "The Mercury API is being wound down. Inception's own documentation says the service stays fully available through December 28, 2026, and that after that date users lose access to the platform and to any data submitted to it. Until then the governing documents are the Terms of Use effective September 1, 2025 and the Privacy Policy effective April 4, 2025. The Terms licence User Submissions and say Inception may use them to \"train our models\", with a self-serve opt-out that is a single \"Improve the model for everyone\" toggle in the API Platform; the Privacy Policy lists \"including training and refining our models\" as an improvement purpose. No document gives a retention period for prompts or outputs: the Privacy Policy keeps personal data \"as long as necessary\", the FAQ says the prompt cache has no documented TTL, and account termination \"may result in destruction\" of content. Zero retention is not a published tier: the FAQ says zero-retention configurations for regulated workloads are handled case by case through support. The trust center names ten subprocessors, all in the United States, and offers SOC 2 Type I and Type II reports on request, while no DPA is published and the Terms' choice-of-law clause leaves the state blank. Caution: training is on by default behind a settings opt-out and retention has no published period.",
+  "corporate": {
+    "entity": "INCEPTION AI, INC.",
+    "jurisdiction": "United States (California)",
+    "address": "2317 Broadway Ave, 2nd Floor, Redwood City, CA 94063",
+    "parentEntity": "None named.",
+    "governingLaw": "The Federal Arbitration Act, applicable federal law, and the law of a state the Terms leave blank (the clause reads \"the laws of the ,\"), without regard to conflict-of-law provisions.",
+    "disputeResolution": "Binding JAMS Streamlined arbitration in San Francisco County, California, on an individual basis with class-action and jury-trial waivers; a 30-day postal opt-out is offered.",
+    "euUkRep": "None named.",
+    "privacyContact": "privacy@inceptionlabs.ai for privacy requests; legal@inceptionlabs.ai in the Privacy Policy contact section; support@inceptionlabs.ai for account support"
+  },
+  "sources": [
+    {
+      "title": "Terms of Use",
+      "url": "https://www.inceptionlabs.ai/terms-of-use",
+      "role": "terms",
+      "fetchMethod": "html",
+      "effectiveDate": "2025-09-01",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Fetched with curl as HTML and rendered with agent-browser to confirm the text. Mintlify serves the same document as native Markdown at https://docs.inceptionlabs.ai/support/tou.md (published November 18, 2026), which was used for quote checks; the two read the same. The licence paragraph names training and the platform toggle; the choice-of-law clause leaves the state name blank on the live page."
+    },
+    {
+      "title": "Privacy Policy",
+      "url": "https://www.inceptionlabs.ai/docs/privacy-policy",
+      "role": "privacy",
+      "fetchMethod": "html",
+      "effectiveDate": "2025-04-04",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Fetched with curl as HTML; the Markdown mirror at https://docs.inceptionlabs.ai/support/privacy.md (published November 18, 2026) was used for quote checks. Retention section, the training-and-refining purpose, and the named categories of service providers are here. No DPA, HIPAA statement or processing location appears in it."
+    },
+    {
+      "title": "Frequently Asked Questions (Inception API docs)",
+      "url": "https://docs.inceptionlabs.ai/resources/faq",
+      "role": "faq",
+      "fetchMethod": "native-md",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Native Markdown via the .md suffix. Two answers matter: data handling defers to the Privacy Policy and Terms but says zero-retention configurations for regulated workloads are handled case by case through support, and the cached prompt prefix has no documented TTL. Also says fine-tuning is not offered through the public API."
+    },
+    {
+      "title": "Mercury API wind-down",
+      "url": "https://docs.inceptionlabs.ai/support/wind-down",
+      "role": "other",
+      "fetchMethod": "native-md",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Native Markdown. Announces that the Mercury API and the Inception Platform dashboard stay fully available through December 28, 2026, after which API requests stop and users lose access to the platform and to any data submitted to it. Advises downloading request logs and invoices before the cut-off."
+    },
+    {
+      "title": "Inception Trust Center - Subprocessors",
+      "url": "https://trust.inceptionlabs.ai/subprocessors",
+      "role": "subprocessors",
+      "fetchMethod": "browser",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Vanta trust center rendered with agent-browser and read through document.body.innerText; headless Chromium was not challenged on this host. Lists ten vendors with a category and a location, every one of them the United States: Amazon Web Services, Baseten, ClickHouse, Grafana Cloud, Microsoft Azure, Modal, Nebius, Neon, Stripe and Vercel. No change-notice or objection process is described."
+    },
+    {
+      "title": "Inception Trust Center - Resources",
+      "url": "https://trust.inceptionlabs.ai/resources",
+      "role": "other",
+      "fetchMethod": "browser",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Rendered with agent-browser. Offers a SOC 2 Type I Report, a SOC 2 Type II Report and a Pentest Executive Summary, each behind a request-access button. No DPA, subprocessor notice or HIPAA document is listed."
+    }
+  ],
+  "matrix": [
+    {
+      "label": "Mercury API, standard self-serve access (until the December 28, 2026 cut-off)",
+      "processor": "INCEPTION AI, INC. (United States); subprocessors listed as United States",
+      "training": "On by default. The Terms of Use licence User Submissions and state that Inception \"may use User Submissions to provide and maintain our Services, comply with applicable law, enforce our terms and policies, and train our models\"; the Privacy Policy lists \"including training and refining our models\" as an improvement purpose. The only control is the self-serve \"Improve the model for everyone\" toggle set to OFF in the API Platform, and the documents do not say whether data already used for training can be withdrawn or deleted.",
+      "retention": "No published period. Personal data is kept \"for as long as necessary\" plus legal and dispute exceptions; the FAQ says the prompt cache has no documented TTL, and account termination \"may result in destruction\" of content. The wind-down notice sets an access cut-off, not a deletion deadline.",
+      "zdr": "Case by case only. The FAQ says custom data-handling arrangements, including zero-retention configurations for regulated workloads, are handled case by case through support; no parameter, addendum or standard ZDR tier is published.",
+      "hipaa": "No BAA and no HIPAA statement in the reviewed documents.",
+      "notes": "The training opt-out is a platform setting, not an API parameter, so a request-level guarantee is not available.",
+      "sourceUrl": "https://www.inceptionlabs.ai/terms-of-use"
+    },
+    {
+      "label": "After the December 28, 2026 wind-down",
+      "processor": "INCEPTION AI, INC. (United States)",
+      "training": "No new processing, because the API stops serving requests. Data already collected remains governed by the same Terms and Privacy Policy.",
+      "retention": "Users \"lose access to the platform and to any data submitted to it\" after the cut-off; no deletion date, export format or certificate is promised beyond downloading dashboard logs and invoices beforehand.",
+      "zdr": "Not applicable after the cut-off.",
+      "hipaa": "Not applicable after the cut-off.",
+      "notes": "Recorded because the notice changes what a customer can do with their data rather than what Inception may do with it.",
+      "sourceUrl": "https://docs.inceptionlabs.ai/support/wind-down"
+    }
+  ],
+  "contractGaps": [
+    {
+      "topic": "No retention period for prompts, outputs or logs",
+      "severity": "gap",
+      "summary": "The Privacy Policy states an open-ended rule and two worked examples only for device/IP data and account data. Nothing bounds API content while the account is live, and the wind-down notice gives an access cut-off rather than a deletion deadline.",
+      "quote": "We retain Personal Data about you for as long as necessary to provide you with our Services or to perform our business or commercial purposes for collecting your Personal Data.",
+      "contractSource": "https://www.inceptionlabs.ai/docs/privacy-policy"
+    },
+    {
+      "topic": "Zero retention is an uncommitted, case-by-case arrangement",
+      "severity": "gap",
+      "summary": "The FAQ points regulated customers to support instead of describing a ZDR tier, addendum, parameter or price. A customer cannot tell from the published documents whether zero retention will be granted, on what terms, or for which models.",
+      "quote": "Custom data-handling arrangements, including zero-retention configurations for regulated workloads, are handled case by case",
+      "contractSource": "https://docs.inceptionlabs.ai/resources/faq"
+    },
+    {
+      "topic": "Training opt-out covers only future use",
+      "severity": "gap",
+      "summary": "The licence is perpetual and the opt-out is a platform toggle. Neither document says whether turning the toggle off stops use of data already submitted, whether trained artefacts can be removed, or how the setting interacts with data already in a training run.",
+      "quote": "you can opt-out by setting the ‘Improve the model for everyone’ option under User Settings in the API Platform to OFF",
+      "contractSource": "https://www.inceptionlabs.ai/terms-of-use"
+    },
+    {
+      "topic": "Choice of law names no state",
+      "severity": "undefined-term",
+      "summary": "The clause reads \"the laws of the ,\" on the live page and in the documentation mirror, so the governing state law is left blank. Federal arbitration law and California venues carry the rest of the dispute terms.",
+      "quote": "These Terms are governed by and will be construed under the Federal Arbitration Act, applicable federal law, and the laws of the , without regard to the conflicts of laws provisions thereof.",
+      "contractSource": "https://www.inceptionlabs.ai/terms-of-use"
+    },
+    {
+      "topic": "No DPA and no subprocessor change notice",
+      "severity": "gap",
+      "summary": "The trust center publishes a subprocessor list and SOC 2 reports but no data processing addendum, and neither the Terms nor the list describes notice of new subprocessors or a right to object. Enterprise customers have to negotiate the processing terms separately.",
+      "contractSource": "https://trust.inceptionlabs.ai/resources",
+      "docSource": "https://trust.inceptionlabs.ai/subprocessors"
+    }
+  ],
+  "subprocessors": {
+    "listType": "public",
+    "url": "https://trust.inceptionlabs.ai/subprocessors",
+    "count": 10,
+    "summary": "Ten vendors are listed with a category and a location, all United States: Amazon Web Services (storage, networking, compute, and training and serving of models), Baseten and Modal (serving), Nebius (training and serving), Microsoft Azure (hosting), ClickHouse and Neon (data storage), Grafana Cloud (analytics and monitoring), Vercel (web hosting) and Stripe (payments). The list carries no version date, change notice or objection process.",
+    "namedVendors": [
+      "Amazon Web Services",
+      "Baseten",
+      "ClickHouse",
+      "Grafana Cloud",
+      "Microsoft Azure",
+      "Modal",
+      "Nebius",
+      "Neon",
+      "Stripe",
+      "Vercel"
+    ]
+  },
+  "changelog": [
+    {
+      "date": "2026-12-10",
+      "title": "Zero-retention path found in the API FAQ",
+      "summary": "Against the 2026-09-30 row, which recorded ZDR as undocumented, the API FAQ says zero-retention configurations for regulated workloads are handled case by case through support. The row now records an approval path instead of silence; no tier, parameter or addendum is published, so the rating does not move.",
+      "sourceUrl": "https://docs.inceptionlabs.ai/resources/faq",
+      "comparedTo": "providers.json sourceDate 2026-09-30",
+      "quotes": [
+        {
+          "label": "ZDR on request",
+          "text": "Custom data-handling arrangements, including zero-retention configurations for regulated workloads, are handled case by case"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-10",
+      "title": "Subprocessors and SOC 2 reports published on the trust center",
+      "summary": "The trust center lists ten subprocessors, each located in the United States, including AWS for compute and training infrastructure and Nebius for training and serving. It also offers SOC 2 Type I and Type II reports and a penetration-test summary on request. Neither the Terms nor the Privacy Policy states a processing location, so the row's location moves from unspecified to the United States on the strength of this list.",
+      "sourceUrl": "https://trust.inceptionlabs.ai/subprocessors",
+      "comparedTo": "providers.json sourceDate 2026-09-30",
+      "quotes": [
+        {
+          "label": "AWS role and location",
+          "text": "Cloud infrastructure provider used to support secure data storage, networking, compute resources, and the training and serving of large language models."
+        }
+      ]
+    },
+    {
+      "date": "2026-12-10",
+      "title": "Mercury API wind-down announced for December 28, 2026",
+      "summary": "Inception's documentation says the API and dashboard stay fully available through December 28, 2026, after which requests stop and users lose access to the platform and to any data submitted to it. This changes what customers can retrieve, not what Inception may do with data, so it is recorded in the row's notes and the second matrix tier rather than as an incident.",
+      "sourceUrl": "https://docs.inceptionlabs.ai/support/wind-down",
+      "comparedTo": "providers.json sourceDate 2026-09-30",
+      "quotes": [
+        {
+          "label": "Data access after the cut-off",
+          "text": "After this date you will no longer have access to the service or to any data submitted to the platform."
+        }
+      ]
+    },
+    {
+      "date": "2026-12-10",
+      "title": "Training, retention and opt-out quotes re-checked; choice-of-law blank found",
+      "summary": "The training sentence and the platform toggle quote reproduce on the live Terms, and the Privacy Policy still lists training and refining as a purpose. The choice-of-law sentence leaves the state name blank on the live page, which the row did not previously record.",
+      "sourceUrl": "https://www.inceptionlabs.ai/terms-of-use",
+      "comparedTo": "providers.json sourceDate 2026-09-30",
+      "quotes": [
+        {
+          "label": "Training",
+          "text": "we may use User Submissions to provide and maintain our Services, comply with applicable law, enforce our terms and policies, and train our models."
+        },
+        {
+          "label": "Choice of law",
+          "text": "These Terms are governed by and will be construed under the Federal Arbitration Act, applicable federal law, and the laws of the , without regard to the conflicts of laws provisions thereof."
+        }
+      ]
+    }
+  ]
+}

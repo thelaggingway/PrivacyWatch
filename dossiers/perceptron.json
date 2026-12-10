@@ -1,0 +1,195 @@
+{
+  "providerId": "perceptron",
+  "lastUpdated": "2026-12-10",
+  "summary": "Perceptron sells vision-language models for physical AI through one chat completions API at api.perceptron.inc, plus services for object detection and first-person video annotation. Its Terms of Use and Privacy Policy were both updated on July 10, 2026. The Consumer Use License governs every customer unless Perceptron designates an Enterprise Evaluation or Enterprise Production License, and under it the customer grants Perceptron \"a perpetual, irrevocable, worldwide, royalty-free license to use Customer Data and Customer Inputs to develop, train, test, validate, improve, and operate the AI\". The Privacy Policy limits that consumer training to data \"handled only in aggregated and anonymized form\", and the enterprise licences prohibit training foundation or customer-facing models without the customer's prior consent in writing. No consumer opt-out is stated: the only route to a no-training commitment is an enterprise licence. Service Data, including inputs, outputs and logs, is kept no longer than 30 days unless law, disputes, agreements, a security investigation or their own documentation require longer, and reduced or zero retention is available on request subject to approval. Media uploaded to the Files API has no published expiry. The row is High Risk: training is named and on by default under the consumer licence, and the only way out is a negotiated enterprise licence. The aggregated-and-anonymized condition limits how data is used, not whether it is used for training.",
+  "corporate": {
+    "entity": "Perceptron AI Inc. in the Terms of Use; the Privacy Policy says Perceptron, Inc. and the site footer reads © Perceptron Inc.",
+    "jurisdiction": "United States. Washington law is chosen and no incorporation state or street address is published.",
+    "address": "Not published on the site or in either document.",
+    "parentEntity": "None named.",
+    "governingLaw": "Washington, without regard to conflict-of-law principles (Terms, Governing Law).",
+    "disputeResolution": "Binding American Arbitration Association arbitration under its Commercial Arbitration Rules, before a single arbitrator in King County, Washington; either party may seek injunctive relief in King County courts; jury trial and class, collective and representative actions are waived.",
+    "euUkRep": "None named.",
+    "privacyContact": "support@perceptron.inc for privacy requests and privacy questions."
+  },
+  "sources": [
+    {
+      "title": "Terms of Use",
+      "url": "https://www.perceptron.inc/terms-of-use",
+      "role": "terms",
+      "fetchMethod": "html",
+      "effectiveDate": "2026-07-10",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Last updated July 10, 2026. Fetched with curl as HTML and re-read in a rendered Chromium page via agent-browser. Defines the Consumer, Enterprise Evaluation and Enterprise Production licences; the Data Retention and Abuse Monitoring clause sets 30 days and the approved-on-request ZDR option; the Customer Data clauses split training rights by licence; the Acceptable Use Policy prohibits protected health information."
+    },
+    {
+      "title": "Privacy Policy",
+      "url": "https://www.perceptron.inc/privacy-policy",
+      "role": "privacy",
+      "fetchMethod": "html",
+      "effectiveDate": "2026-07-10",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Last updated July 10, 2026. Fetched with curl as HTML and re-read in a rendered Chromium page via agent-browser. The AI Training and Development purpose splits consumer and enterprise use; the Service Data, Logging, and Abuse Prevention section holds the 30-day rule and the ZDR sentence; the transfer sentence is the only statement about processing location."
+    },
+    {
+      "title": "Security best practices",
+      "url": "https://docs.perceptron.inc/perceptron-mk1.5/best-practices/security",
+      "role": "other",
+      "fetchMethod": "native-md",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Fetched from the native .md endpoint listed in docs.perceptron.inc/llms.txt. Covers key handling, media access and use of the file delete endpoint; it describes customer-side controls and does not state a provider retention period."
+    },
+    {
+      "title": "Egocentric video annotation service",
+      "url": "https://docs.perceptron.inc/services/egocentric",
+      "role": "other",
+      "fetchMethod": "native-md",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Native .md. Sets a 72-hour execution deadline from creation and says each job's result expires 30 days after it finishes, returning 410 result_expired afterwards."
+    },
+    {
+      "title": "Files guide",
+      "url": "https://docs.perceptron.inc/perceptron-mk1.5/guides/files",
+      "role": "other",
+      "fetchMethod": "native-md",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Native .md. Media uploaded to the Files API is reused by file ID, capped at 128 MiB per file and 100 GiB per organisation, and removed only when the customer calls the delete endpoint. No expiry is documented for stored files."
+    }
+  ],
+  "matrix": [
+    {
+      "label": "Consumer Use License (default API tier)",
+      "processor": "Perceptron AI Inc.",
+      "training": "On, with a de-identification limit in one document. The ToS grants a perpetual, irrevocable licence to use Customer Data and Customer Inputs to develop, train, test, validate, improve and operate the AI; the Privacy Policy says consumer data may be used to train, test and improve models \"provided such data is handled only in aggregated and anonymized form\". No opt-out is offered.",
+      "retention": "Service Data, including inputs, outputs, logs, usage information and metadata, is kept no longer than 30 days and then deleted, unless a longer period is required by law, needed to resolve disputes, enforce agreements, investigate security incidents, or disclosed in documentation.",
+      "zdr": "Reduced-retention or zero-retention options may be offered \"where available\" and \"approved by us\" for certain services or endpoints, subject to eligibility, technical limits and a separate approval process.",
+      "hipaa": "Not offered. The Acceptable Use Policy prohibits storing protected health information unless an Order Form allows it.",
+      "notes": "The Consumer License applies to all use of the Services unless Perceptron designates an enterprise licence, and it permits personal, business and commercial use, including serving customers. The Privacy Policy says input and output data is processed \"in a way that is not associated with your personal identity\", so statutory privacy requests do not reach it.",
+      "sourceUrl": "https://www.perceptron.inc/terms-of-use"
+    },
+    {
+      "label": "Enterprise Evaluation and Enterprise Production licenses",
+      "processor": "Perceptron AI Inc. under an Order Form",
+      "training": "Off without written consent: Perceptron shall not use Customer Data or Customer Inputs to train foundation or customer-facing models without the customer's prior consent, and compliance, security, fraud, abuse, troubleshooting, legal and support use is not treated as training.",
+      "retention": "The same 30-day Service Data rule applies; the enterprise terms add no separate period and no automatic deletion on termination.",
+      "zdr": "Available on the same request-and-approval basis; no enterprise ZDR term or addendum is published.",
+      "hipaa": "Protected health information is prohibited unless the applicable Order Form allows it; no BAA is published.",
+      "notes": "Enterprise Evaluation is non-commercial and time-limited; Enterprise Production adds commercial deployment, model weights and on-premises rights. Both sit under the same Terms, so the retention and ZDR language is shared with the consumer tier.",
+      "sourceUrl": "https://www.perceptron.inc/terms-of-use"
+    },
+    {
+      "label": "Files API uploads",
+      "processor": "Perceptron AI Inc.",
+      "training": "No separate statement. Stored files are Customer Data and fall under the licence that applies to the customer's tier.",
+      "retention": "No expiry is published. Uploaded media stays until the customer calls the delete endpoint, which removes it from retrieval, download and future requests; the limit is 128 MiB per file and 100 GiB per organisation.",
+      "zdr": "Not described for stored files; the 30-day Service Data rule and the ZDR options are written for request traffic, not for the file store.",
+      "hipaa": "Protected health information prohibited.",
+      "notes": "Useful for repeat media across requests, which makes the lack of an expiry the main retention difference from the 30-day request rule.",
+      "sourceUrl": "https://docs.perceptron.inc/perceptron-mk1.5/guides/files"
+    },
+    {
+      "label": "Egocentric video annotation (asynchronous batches)",
+      "processor": "Perceptron AI Inc.",
+      "training": "No separate statement; the service terms are the same Customer Data terms.",
+      "retention": "Jobs have a 72-hour execution deadline from creation and results expire 30 days after the job finishes; the result endpoint returns 410 result_expired after that.",
+      "zdr": "Not described for batch results.",
+      "hipaa": "Protected health information prohibited.",
+      "notes": "The 30-day result expiry matches the Service Data rule rather than extending it.",
+      "sourceUrl": "https://docs.perceptron.inc/services/egocentric"
+    }
+  ],
+  "contractGaps": [
+    {
+      "topic": "The ToS licences consumer data for training; the Privacy Policy limits it to aggregated, anonymized data",
+      "severity": "conflict",
+      "summary": "The Consumer Use License grants a perpetual, irrevocable licence to use Customer Data and Customer Inputs to train and improve the AI, with no aggregation condition. The Privacy Policy describes the same consumer use but adds that data must be \"handled only in aggregated and anonymized form\". Both documents address training and they disagree about the form the training data may take, so the row records a conflict instead of an on-by-default rating. The licence is the broader instrument and is the one a customer agrees to.",
+      "quote": "For Customers using a Consumer Use License, Customer grants Perceptron a perpetual, irrevocable, worldwide, royalty-free license to use Customer Data and Customer Inputs to develop, train, test, validate, improve, and operate the AI and the Perceptron Services.",
+      "contractSource": "https://www.perceptron.inc/terms-of-use",
+      "docSource": "https://www.perceptron.inc/privacy-policy"
+    },
+    {
+      "topic": "No consumer training opt-out; the only exit is an enterprise licence",
+      "severity": "gap",
+      "summary": "The Terms give a consumer-licence customer no setting, form or email route to stop training. The no-training commitment exists only for Enterprise Evaluation and Production licences, which require an Order Form and prior written consent as the exception. A developer who wants to keep prompts out of training has to change contract tier rather than change a setting.",
+      "quote": "For Customers using an Enterprise Evaluation License or Enterprise Production License, Perceptron shall not use Customer Data or Customer Inputs to train foundation models or customer-facing AI models without Customer's prior consent.",
+      "contractSource": "https://www.perceptron.inc/terms-of-use",
+      "docSource": "https://www.perceptron.inc/privacy-policy"
+    },
+    {
+      "topic": "ZDR details are delegated to service documentation that does not describe them",
+      "severity": "gap",
+      "summary": "The Privacy Policy says reduced-retention and zero-retention options may exist and that \"Additional information regarding retention settings and data handling practices is available in our service documentation\". The documentation index has no retention, privacy or data-handling page: it covers models, capabilities, SDK guides, services and the API reference. A customer is told the details exist without being told where.",
+      "quote": "Where available, we may offer customers reduced-retention or zero-retention options for certain services or features. Such options may be subject to eligibility requirements, technical limitations, and separate approval processes.",
+      "contractSource": "https://www.perceptron.inc/privacy-policy",
+      "docSource": "https://docs.perceptron.inc/llms.txt"
+    },
+    {
+      "topic": "Uploaded media has no retention period",
+      "severity": "gap",
+      "summary": "The 30-day rule covers Service Data collected for abuse detection, security monitoring and operations. Files uploaded through the Files API are stored so they can be reused by ID, and nothing states an expiry or a maximum life. Deletion happens only when the customer calls the delete endpoint, so a customer that stops using the account leaves media behind.",
+      "quote": "Permanently deletes a file. Once deleted, the file can no longer be retrieved, downloaded, or referenced in requests.",
+      "contractSource": "https://docs.perceptron.inc/api-reference/files/delete-a-file",
+      "docSource": "https://www.perceptron.inc/privacy-policy"
+    },
+    {
+      "topic": "Statutory privacy requests do not reach prompts and outputs",
+      "severity": "carve-out",
+      "summary": "The Privacy Policy extends CCPA rights to all users but limits them to account-profile personal information, because input and output data is described as processed without association to personal identity. Access, deletion and correction requests therefore cannot be used to retrieve or remove submitted media or generated results, and the only deletion route is the file delete endpoint.",
+      "quote": "Please note that input and output data generated through the Perceptron Services are processed in a way that is not associated with your personal identity.",
+      "contractSource": "https://www.perceptron.inc/privacy-policy",
+      "docSource": "https://docs.perceptron.inc/perceptron-mk1.5/best-practices/security"
+    },
+    {
+      "topic": "Two company names appear across the contracting documents",
+      "severity": "undefined-term",
+      "summary": "The Terms bind \"Perceptron AI Inc.\"; the Privacy Policy describes \"Perceptron, Inc.\" and the site footer reads \"© Perceptron Inc.\". No document reconciles the names, states an incorporation jurisdiction or gives a registered address, so a customer cannot tell from the papers which legal person is the counterparty and controller.",
+      "quote": "These Terms constitute a legally binding agreement between you (\"Customer\") and Perceptron AI Inc. (\"Perceptron\" or “Provider”).",
+      "contractSource": "https://www.perceptron.inc/terms-of-use",
+      "docSource": "https://www.perceptron.inc/privacy-policy"
+    },
+    {
+      "topic": "Protected health information is prohibited",
+      "severity": "carve-out",
+      "summary": "The Acceptable Use Policy prohibits uploading, transmitting or storing protected health information, subject to an Order Form exception. No BAA is published and no healthcare compliance claim is made, so the 30-day retention limit cannot be relied on for clinical data.",
+      "quote": "upload, transmit, or store any Protected Health Information (as defined under HIPAA) or other categories of sensitive personal information prohibited by the applicable Order Form",
+      "contractSource": "https://www.perceptron.inc/terms-of-use",
+      "docSource": "https://www.perceptron.inc/privacy-policy"
+    }
+  ],
+  "subprocessors": {
+    "listType": "on-request",
+    "summary": "No subprocessor list is published. The Privacy Policy names Stripe for payments and Google Analytics among the third-party tools, and describes the rest only by category: vendors, service providers, help desk, payment processors, analytics providers, consultants, auditors and legal counsel. The rights section says a user may ask for the list of processors, so the list is available on request rather than on the site, with no notice period or objection right.",
+    "namedVendors": [
+      "Stripe",
+      "Google Analytics"
+    ]
+  },
+  "changelog": [
+    {
+      "date": "2026-12-10",
+      "title": "Terms and Privacy Policy reissued July 10, 2026; retention and ZDR wording replaced",
+      "summary": "Against the 2026-09-30 row, both documents now carry the date July 10, 2026. The training position is unchanged: the Consumer Use License is the default and licences consumer data for training, the Privacy Policy adds an aggregated-and-anonymized condition, and enterprise licences require prior written consent. The row's retention and ZDR quotes come from the Terms and are still verbatim there. The Privacy Policy states the same 30-day limit in its own words (\"is thereafter deleted\") and describes the ZDR option as something Perceptron may offer rather than something a customer may request, so the row now cites both documents for each value. It also adds the enterprise no-training clause as evidence, records that Files API uploads have no expiry and that Egocentric results expire 30 days after finishing, and adds compliance values: no DPA is published and PHI is prohibited. The rating moves from Caution to High Risk: training is named with no opt-out on the default licence.",
+      "sourceUrl": "https://www.perceptron.inc/privacy-policy",
+      "comparedTo": "providers.json sourceDate 2026-09-30",
+      "quotes": [
+        {
+          "label": "Consumer training licence",
+          "text": "For Customers using a Consumer Use License, Customer grants Perceptron a perpetual, irrevocable, worldwide, royalty-free license to use Customer Data and Customer Inputs to develop, train, test, validate, improve, and operate the AI and the Perceptron Services."
+        },
+        {
+          "label": "Aggregated-only limit",
+          "text": "When the Service is accessed under a Consumer Use License, the Provider may process and use data submitted by users to train, test, and improve its AI models, provided such data is handled only in aggregated and anonymized form."
+        },
+        {
+          "label": "Retention, as now written",
+          "text": "Unless a longer retention period is required by law, necessary to resolve disputes, enforce our agreements, investigate security incidents, or otherwise disclosed in our documentation, such data is retained for no longer than thirty (30) days and is thereafter deleted."
+        }
+      ]
+    }
+  ]
+}

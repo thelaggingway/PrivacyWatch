@@ -1,0 +1,242 @@
+{
+  "providerId": "krea",
+  "lastUpdated": "2026-12-10",
+  "summary": "Krea runs one legal set for the app and the API. The Terms of Use and Privacy Policy are both dated May 20, 2024, and the Terms define anything you upload or generate as a User Submission and licence it to Krea on a perpetual, transferable basis \"in connection with this site, the Services and our (and our successors' and assigns') businesses\", including after termination. Neither document names model training, and neither offers a self-serve training control. The no-training statements sit outside the Terms: the enterprise page says \"We never use customer data to train or improve our models, and we never will\", the Bots documentation says \"Krea does not use customer data to train or improve models\", and the site's agent index describes a never-train commitment as an Enterprise feature. The API has a real data control the app does not: Zero Data Retention, enabled by sales per workspace and then per request with X-Api-Zero-Data-Retention: 1, covering Krea 2 Medium, Krea 2 Large, Krea 2 Medium Turbo and Krea 3. Krea 3 under ZDR accepts only base64 inputs, drops ultra thinking mode and 4K output, and caps references at eight. Retention is unbounded in the published policy, the DPA is available only on request, and the trust center lists eight subprocessors, all in the United States, plus a SOC 2 Type 1 report. Caution: the self-serve Terms impose no training limit and retention has no published period, even though enterprise and Bots documentation promise no training.",
+  "corporate": {
+    "entity": "KREA.AI, INC.",
+    "jurisdiction": "United States (San Francisco, California address; state of incorporation not stated)",
+    "address": "2637 Buchanan Street, San Francisco, CA 94115 (DMCA agent address in the Terms)",
+    "parentEntity": "None named.",
+    "governingLaw": "The Federal Arbitration Act, applicable federal law, and California law, without regard to conflict-of-law provisions.",
+    "disputeResolution": "Binding JAMS Streamlined arbitration in San Francisco County, California, on an individual basis with class and jury-trial waivers, a 30-day postal opt-out, and small-claims and injunctive-relief carve-outs.",
+    "euUkRep": "None named. The Privacy Policy offers EU and UK data subject rights and mentions Data Privacy Framework transfers without naming a representative.",
+    "privacyContact": "support@krea.ai; security@krea.ai for security reports; sales@krea.ai to enable Zero Data Retention"
+  },
+  "sources": [
+    {
+      "title": "Terms of Use",
+      "url": "https://www.krea.ai/terms",
+      "role": "terms",
+      "fetchMethod": "html",
+      "effectiveDate": "2024-05-20",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Fetched with curl and read as HTML. One set of Terms covers the app and the API; there are no separate API terms in the documentation index or site footer. Section 8 defines User Submissions to include content you generate, grants the perpetual licence, and names no model training."
+    },
+    {
+      "title": "Privacy Policy",
+      "url": "https://www.krea.ai/privacy",
+      "role": "privacy",
+      "fetchMethod": "html",
+      "effectiveDate": "2024-05-20",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Fetched with curl, last updated May 20, 2024. Retention rule with two worked examples (profile and payment data), improvement purpose with no training named, and a transfers section stating the services are hosted on US servers. Predates Krea 2, Krea 3, Bots and the enterprise ZDR documentation."
+    },
+    {
+      "title": "Zero Data Retention (API docs)",
+      "url": "https://www.krea.ai/docs/developers/zdr",
+      "role": "zdr",
+      "fetchMethod": "native-md",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Native Markdown via the .md suffix; page last modified October 17, 2026. Names the four supported models, the sales@krea.ai enablement step, the X-Api-Zero-Data-Retention request header and the base64-only input rule. The earlier three-model sentence is gone."
+    },
+    {
+      "title": "Krea 3 API overview",
+      "url": "https://www.krea.ai/docs/developers/krea-3/overview",
+      "role": "other",
+      "fetchMethod": "native-md",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Native Markdown. Its Zero Data Retention section sets the Krea 3 limits: base64 data URI inputs only, fast or high thinking mode with ultra returning 422, 1K or 2K resolution with 4K returning 422, and up to eight image references."
+    },
+    {
+      "title": "Krea Bots for enterprise: data, security and admin controls",
+      "url": "https://www.krea.ai/docs/user-guide/bots/enterprise.md",
+      "role": "other",
+      "fetchMethod": "native-md",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Native Markdown. Says Krea does not use data to train models, that requests to OpenAI are sent with storage off, and that enterprise customers can sign a DPA. Also lists the processors Bots sends data to: Anthropic, OpenAI, Google, xAI, E2B, Modal, Serper, Firecrawl, Decodo, Hyperbrowser, PostHog and Raindrop."
+    },
+    {
+      "title": "Krea for enterprise",
+      "url": "https://www.krea.ai/enterprise",
+      "role": "faq",
+      "fetchMethod": "html",
+      "effectiveDate": "2026-12-10",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Fetched with curl and read as HTML. The page is a sales page, not a contract, and carries the FAQ answer that Krea never uses customer data to train or improve models. The 'Your data stays yours' panel says 'Never used to train Krea's models'. No effective date is printed; it was read live on 2026-12-10."
+    },
+    {
+      "title": "Security and trust at Krea",
+      "url": "https://www.krea.ai/security",
+      "role": "other",
+      "fetchMethod": "html",
+      "effectiveDate": "2026-08-25",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Fetched with curl, last updated August 25, 2026. States SOC 2 compliance with the report under NDA, annual penetration testing, AWS hosting and that primary application databases sit on AWS infrastructure in the United States."
+    },
+    {
+      "title": "Krea Trust Center - resources and subprocessors",
+      "url": "https://trust.krea.ai/",
+      "role": "subprocessors",
+      "fetchMethod": "html",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Fetched with curl; trust.krea.ai and krea.ai/legal/subprocessors serve the same Secureframe-hosted page. Lists requestable resources (DPA, Enterprise MSA, SOC 2 Type 1, SOC 2 bridge letter, 2025 pen test, CAIQ) and eight subprocessors, each with data location US. The page says the full register with legal entities and transfer details is part of the DPA."
+    }
+  ],
+  "matrix": [
+    {
+      "label": "Krea API, self-serve (no ZDR add-on)",
+      "processor": "Krea.ai, Inc. (United States); AWS hosting",
+      "training": "Not stated in the Terms. The Terms grant a perpetual licence over User Submissions, which include anything you generate, and never name model training; the Privacy Policy lists improvement as a purpose without naming training either. The no-training statements appear on the enterprise page and in the Bots documentation, not in the self-serve contract, and no self-serve opt-out exists.",
+      "retention": "No published period. The Privacy Policy keeps personal data \"as long as necessary\" plus legal and dispute exceptions and gives examples only for profile and payment data.",
+      "zdr": "Enterprise only. Sales must enable ZDR for the workspace, after which a request sends X-Api-Zero-Data-Retention: 1. Supported on Krea 2 Medium, Krea 2 Large, Krea 2 Medium Turbo and Krea 3.",
+      "hipaa": "No BAA and no HIPAA statement in the reviewed documents.",
+      "notes": "No training toggle or retention setting exists for self-serve API keys.",
+      "sourceUrl": "https://www.krea.ai/terms"
+    },
+    {
+      "label": "Krea API with enterprise Zero Data Retention",
+      "processor": "Krea.ai, Inc. (United States) under an enterprise arrangement",
+      "training": "Same Terms. ZDR limits storage, not the licence, and the enterprise no-training commitment is published on the enterprise page rather than in the Terms.",
+      "retention": "No storage after the request completes for supported models, per the ZDR documentation; Krea 3 adds input and parameter limits.",
+      "zdr": "On, per request, after workspace enablement. Krea 3 requires base64 data URI inputs, permits fast or high thinking mode only, caps resolution at 2K and allows up to eight references.",
+      "hipaa": "No BAA.",
+      "notes": "Krea 3 in ultra thinking mode does not support ZDR, and external asset URLs return 422 under ZDR.",
+      "sourceUrl": "https://www.krea.ai/docs/developers/zdr"
+    },
+    {
+      "label": "Krea web app (consumer and team plans)",
+      "processor": "Krea.ai, Inc. (United States); AWS hosting",
+      "training": "Same Terms and Privacy Policy as the API, so the same silence on training. The enterprise page's never-train answer is written for enterprise buyers; the public Terms impose no such limit and offer no toggle.",
+      "retention": "Same open-ended rule: the Privacy Policy keeps profile information and credentials for as long as you have an account, and the Terms say account termination may result in destruction of content without a deadline. Content becomes viewable to other users unless the subscription tier includes private mode.",
+      "zdr": "Not offered in the app; the ZDR documentation covers API requests only.",
+      "hipaa": "No BAA.",
+      "notes": "The app adds public sharing surfaces, LoRA style training on your own images and Krea Agent/Bots, whose data flows are documented separately.",
+      "sourceUrl": "https://www.krea.ai/privacy"
+    }
+  ],
+  "contractGaps": [
+    {
+      "topic": "Perpetual licence over inputs and outputs, with no training limit",
+      "severity": "gap",
+      "summary": "The licence covers User Submissions, which the Terms define to include content generated through the Services, and it runs in connection with Krea's business and successors, including after termination. It never says whether that includes model training, and no self-serve control narrows it.",
+      "quote": "perpetual, royalty-free, fully paid, sublicensable and transferable license to use, edit, modify, truncate, aggregate, reproduce, distribute, prepare derivative works of, display, perform, and otherwise fully exploit such User Submissions",
+      "contractSource": "https://www.krea.ai/terms"
+    },
+    {
+      "topic": "The no-training promise is outside the contract",
+      "severity": "gap",
+      "summary": "The enterprise page states a blanket never-train promise, and the Bots documentation repeats it. The Terms that a self-serve API or app user accepts contain no such promise and grant rights broad enough to cover training. A reader cannot tell from the contract which statement governs a free or Pro account.",
+      "quote": "We never use customer data to train or improve our models, and we never will.",
+      "contractSource": "https://www.krea.ai/terms",
+      "docSource": "https://www.krea.ai/enterprise"
+    },
+    {
+      "topic": "No retention period for prompts, uploads or outputs",
+      "severity": "gap",
+      "summary": "The Privacy Policy gives an open-ended rule and two examples that do not cover generated media. Nothing states how long prompts, reference images or outputs stay on Krea's storage, and deletion on account closure is discretionary (\"may result\").",
+      "quote": "We retain Personal Data about you for as long as necessary to provide you with our Services or to perform our business or commercial purposes for collecting your Personal Data",
+      "contractSource": "https://www.krea.ai/privacy"
+    },
+    {
+      "topic": "Zero Data Retention is gated, model-limited and lossy",
+      "severity": "carve-out",
+      "summary": "ZDR needs sales to enable it for the workspace and then a header on every request. Krea 3 loses ultra thinking mode, 4K output and external reference URLs under ZDR, so the strongest privacy setting changes what the model can do rather than only what is stored.",
+      "quote": "Krea 3 supports Zero Data Retention for enterprise workspaces.",
+      "contractSource": "https://www.krea.ai/docs/developers/krea-3/overview",
+      "docSource": "https://www.krea.ai/docs/developers/zdr"
+    },
+    {
+      "topic": "The privacy policy predates the current product set",
+      "severity": "undefined-term",
+      "summary": "Both core documents are dated May 20, 2024, before Krea 2, Krea 3, Krea Agent and Bots, and before the enterprise ZDR and DPA programme. The policy does not describe agent or bot data flows, subprocessors such as Anthropic, OpenAI or E2B, or model training.",
+      "quote": "Improving the Services, including testing, research, internal analytics and product",
+      "contractSource": "https://www.krea.ai/privacy"
+    }
+  ],
+  "subprocessors": {
+    "listType": "public",
+    "url": "https://trust.krea.ai/",
+    "count": 8,
+    "summary": "Eight vendors are listed with data location US: Amazon Web Services (cloud), Stripe (payments), GitHub (version control), Grafana (logging and monitoring), PostHog (product analytics), Cloudflare (security, performance and reliability), Retool (customer provisioning and administration) and Linear (incident tracking). The page calls itself an abbreviated summary and says legal entity names, processing locations, data categories and transfer details sit in the DPA, which is available on request. The Bots documentation names further processors for that product: Anthropic, OpenAI, Google, xAI, E2B, Modal, Serper, Firecrawl, Decodo, Hyperbrowser, PostHog and Raindrop.",
+    "namedVendors": [
+      "Amazon Web Services",
+      "Stripe",
+      "GitHub",
+      "Grafana",
+      "PostHog",
+      "Cloudflare",
+      "Retool",
+      "Linear"
+    ]
+  },
+  "changelog": [
+    {
+      "date": "2026-12-10",
+      "title": "Zero Data Retention extended to Krea 3",
+      "summary": "Against the 2026-09-30 row, which named three Krea 2 models, the ZDR page now also covers Krea 3 and documents its limits. The row's quote is replaced because the earlier three-model sentence no longer exists on the page.",
+      "sourceUrl": "https://www.krea.ai/docs/developers/zdr",
+      "comparedTo": "providers.json sourceDate 2026-09-30",
+      "quotes": [
+        {
+          "label": "Supported models",
+          "text": "Krea allows enterprises to enable Zero Data Retention. Currently Krea 2 Medium, Krea 2 Large, Krea 2 Medium Turbo and Krea 3 on the API are supported."
+        },
+        {
+          "label": "Krea 3 limits",
+          "text": "Krea 3 supports Zero Data Retention for enterprise workspaces."
+        }
+      ]
+    },
+    {
+      "date": "2026-12-10",
+      "title": "No-training statements found on the enterprise page and in the Bots documentation",
+      "summary": "The Terms still name no training and grant a perpetual licence. Two other first-party pages state the opposite of a training default: the enterprise FAQ says Krea never uses customer data to train or improve models, and the Bots documentation answers the training question the same way. Because the promise is written for enterprise buyers and Bots users while the self-serve Terms stay silent, the row records training as tier-dependent rather than on or off.",
+      "sourceUrl": "https://www.krea.ai/enterprise",
+      "comparedTo": "providers.json sourceDate 2026-09-30",
+      "quotes": [
+        {
+          "label": "Enterprise never-train answer",
+          "text": "We never use customer data to train or improve our models, and we never will."
+        }
+      ]
+    },
+    {
+      "date": "2026-12-10",
+      "title": "Subprocessor list, SOC 2 Type 1 and AWS hosting recorded",
+      "summary": "The trust center lists eight subprocessors, all with data location US, and offers a SOC 2 Type 1 report and a DPA on request. The security page adds that primary application databases run on AWS infrastructure in the United States. The row's location quote is replaced with the trust center's data-location line and the compliance evidence now names the DPA request path.",
+      "sourceUrl": "https://trust.krea.ai/",
+      "comparedTo": "providers.json sourceDate 2026-09-30",
+      "quotes": [
+        {
+          "label": "Subprocessor location",
+          "text": "Data location: US"
+        },
+        {
+          "label": "DPA path",
+          "text": "Data Processing Addendum (DPA)"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-10",
+      "title": "App and API share one Terms and one Privacy Policy",
+      "summary": "The documentation index, the site footer and the API pages all point to krea.ai/terms and krea.ai/privacy, and no API-specific agreement exists. The app and API therefore sit in one row with the differences recorded as matrix tiers rather than as a separate consumer page.",
+      "sourceUrl": "https://www.krea.ai/terms",
+      "comparedTo": "providers.json sourceDate 2026-09-30",
+      "quotes": [
+        {
+          "label": "Single services definition",
+          "text": "These Terms of Use (the “Terms”) are a binding contract between you and KREA.AI, INC."
+        }
+      ]
+    }
+  ]
+}

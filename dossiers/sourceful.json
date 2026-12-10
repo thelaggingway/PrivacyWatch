@@ -1,0 +1,220 @@
+{
+  "providerId": "sourceful",
+  "lastUpdated": "2026-12-10",
+  "summary": "Sourceful Ltd of Manchester operates Riverflow, its image, ad and video generation tool, which now runs on riverflow.ai with its own Terms of Use (November 30, 2026) and Privacy Policy (November 27, 2026). Both documents are contracted with the same Sourceful Ltd entity under England and Wales law. §4.10 says User Materials and Results will not be used to train generative AI components of Riverflow or enter its public image index, with an exception for statistical and anonymised use to improve Riverflow; the platform terms carry the same promise for Paid Subscriptions. Riverflow calls unnamed third-party AI providers for generation and says it may change them without notice. Data is hosted on Google Cloud in the UK, Europe and now the United States, and retention is open-ended (“as long as we need it”), though personal data found in a prompt is flagged for deletion “as soon as reasonably practicable”. No zero-retention option is documented. The rating stays Caution: training is off by contract, but retention has no limit and third-party routes are undisclosed. Riverflow is for business use only and the same documents govern the app and the API, so no separate consumer page is warranted.",
+  "corporate": {
+    "entity": "Sourceful Ltd (company number 11260656)",
+    "jurisdiction": "England and Wales (Manchester)",
+    "address": "Colony, 5 Piccadilly Place, Manchester, England, M1 3BR",
+    "parentEntity": "None named.",
+    "governingLaw": "The law of England and Wales (Riverflow Terms §11.10; Platform Terms §11).",
+    "disputeResolution": "Exclusive jurisdiction of the courts of England and Wales (Riverflow Terms §11.11).",
+    "euUkRep": "None named; complaints go to the Information Commissioner’s Office.",
+    "privacyContact": "privacy@sourceful.com"
+  },
+  "sources": [
+    {
+      "title": "Riverflow Terms of Use",
+      "url": "https://www.riverflow.ai/legal/riverflow-terms-of-use",
+      "role": "terms",
+      "fetchMethod": "html",
+      "effectiveDate": "2026-11-30",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Last updated November 30, 2026, on riverflow.ai. Business and professional use only (§2.1). §4.10 is the no-training promise; §4.11 the licence to provide, operate, debug and improve Riverflow; §5 third-party models; §11 England and Wales law and courts. No retention period."
+    },
+    {
+      "title": "Riverflow Privacy Policy",
+      "url": "https://www.riverflow.ai/legal/privacy-policy",
+      "role": "privacy",
+      "fetchMethod": "html",
+      "effectiveDate": "2026-11-27",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Last updated November 27, 2026. Covers Riverflow on riverflow.ai. Google Cloud UK, Europe and US servers; prompt personal data flagged for deletion; anonymised data kept indefinitely; unnamed third-party AI models."
+    },
+    {
+      "title": "Privacy Policy (sourceful.com)",
+      "url": "https://www.sourceful.com/legal/privacy-policy",
+      "role": "privacy",
+      "fetchMethod": "html",
+      "effectiveDate": "2026-11-10",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Last updated November 10, 2026. Covers the Sourceful packaging and brand design services and Riverflow; same storage, retention and third-party model language as the Riverflow notice."
+    },
+    {
+      "title": "Platform Terms of Use",
+      "url": "https://www.sourceful.com/legal/platform-terms-of-use",
+      "role": "terms",
+      "fetchMethod": "html",
+      "effectiveDate": "2025-05-27",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Last updated May 27, 2025; the spring-terms-of-use URL now serves the same page. §5.7 gives the no-training and public-index promise for Paid Subscriptions only. Free users’ Results may be shown publicly and used in marketing with an email opt-out."
+    },
+    {
+      "title": "FAQ (Sourceful Help Center)",
+      "url": "https://help.sourceful.com/en/articles/10706189-faq",
+      "role": "faq",
+      "fetchMethod": "html",
+      "effectiveDate": "2025-12-05",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Older help-centre page (December 5, 2025) that says free users’ inputs and outputs may be used for training and marketing, paid users’ are not. It predates the Riverflow terms and contradicts the current §4.10; the terms govern."
+    },
+    {
+      "title": "Sourceful Trust Center (SafeBase)",
+      "url": "https://trust.sourceful.com/",
+      "role": "other",
+      "fetchMethod": "browser",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Lists SOC 2, SOC 2 Type 2, ISO/IEC 27001 and ISO/IEC 42001:2023. The subprocessors entry is a PDF behind “Get access”; opened in agent-browser and confirmed gated, so no vendor list is public."
+    },
+    {
+      "title": "Riverflow Platform API developer docs",
+      "url": "https://www.riverflow.ai/developers/api",
+      "role": "catalog",
+      "fetchMethod": "html",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Developer docs at riverflow.ai/developers/api. API keys are team-scoped; no separate API privacy or retention terms are published, and the Riverflow Terms apply to the API."
+    },
+    {
+      "title": "Riverflow Enterprise",
+      "url": "https://www.riverflow.ai/enterprise",
+      "role": "faq",
+      "fetchMethod": "html",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Enterprise page: SSO, admin controls, scoped API keys and “Riverflow does zero training on customer data”. No retention or ZDR terms."
+    }
+  ],
+  "matrix": [
+    {
+      "label": "Riverflow app and API (paid or free)",
+      "processor": "Sourceful Ltd; Google Cloud UK, Europe and US; unnamed third-party AI providers",
+      "training": "Off by contract. §4.10 bars training generative AI components of Riverflow on User Materials and Results and bars their use in the public image index, with an exception for statistical and anonymised use to improve Riverflow.",
+      "retention": "No fixed period; kept as long as needed. Personal data found in prompts is flagged for deletion “as soon as reasonably practicable”; anonymised usage data may be kept indefinitely.",
+      "zdr": "Not offered.",
+      "hipaa": "Not addressed; no BAA found.",
+      "notes": "Business and professional use only. Unnamed third-party providers can be swapped without notice.",
+      "sourceUrl": "https://www.riverflow.ai/legal/riverflow-terms-of-use"
+    },
+    {
+      "label": "Free Riverflow users",
+      "processor": "Sourceful Ltd",
+      "training": "The Terms do not single out free users for training; §4.10 applies to all User Materials. Free Results and User Materials may be shown on the website and used in marketing unless the user emails an opt-out (§4.4.2–4.4.4).",
+      "retention": "Same open-ended rule; marketing copies of Results are not covered by the opt-out.",
+      "zdr": "Not offered.",
+      "hipaa": "Not addressed.",
+      "notes": "The help-centre FAQ’s free-tier training statement predates the Riverflow Terms.",
+      "sourceUrl": "https://www.riverflow.ai/legal/riverflow-terms-of-use"
+    },
+    {
+      "label": "Sourceful packaging and brand design platform (Paid Subscription)",
+      "processor": "Sourceful Ltd; Google Cloud UK, Europe and US",
+      "training": "Off for Paid Subscriptions (§5.7). Free users’ Results may be shown publicly and used in marketing, and the FAQ says free inputs may train.",
+      "retention": "No fixed period.",
+      "zdr": "Not offered.",
+      "hipaa": "Not addressed.",
+      "notes": "Covered by the sourceful.com Privacy Policy (November 10, 2026).",
+      "sourceUrl": "https://www.sourceful.com/legal/platform-terms-of-use"
+    }
+  ],
+  "contractGaps": [
+    {
+      "topic": "Third-party AI providers are unnamed and can change without notice",
+      "severity": "gap",
+      "summary": "Riverflow passes prompt data to third-party diffusion and language models and may swap providers without notice. The Terms disclaim warranties for those models and say Sourceful cannot audit them. No provider list is public: the Trust Center subprocessor document is gated behind “Get access”.",
+      "quote": "Sourceful may change such AI Service Providers at any time without notice to you.",
+      "contractSource": "https://www.riverflow.ai/legal/riverflow-terms-of-use",
+      "docSource": "https://trust.sourceful.com/"
+    },
+    {
+      "topic": "Statistical and anonymised improvement sits beside the no-training promise",
+      "severity": "carve-out",
+      "summary": "§4.10 permits use of User Materials and Results “on a statistical and anonymised basis” to improve Riverflow, and the privacy policy says anonymised usage data may be kept indefinitely. That is not model training on the user’s content, but it is broader than a flat no-use promise and has no opt-out.",
+      "quote": "save that Sourceful may use such data on a statistical and anonymised basis for the purposes of improving Riverflow.",
+      "contractSource": "https://www.riverflow.ai/legal/riverflow-terms-of-use"
+    },
+    {
+      "topic": "Retention has no limit and no zero-retention option",
+      "severity": "gap",
+      "summary": "Both privacy policies retain personal data for as long as needed, with no period for prompts, outputs or account content. Prompt personal data is flagged for deletion but no timeframe is given. Nothing offers zero retention.",
+      "quote": "We will only retain your personal information for as long as we need it unless we are required to keep it for longer to comply with our legal, accounting or regulatory requirements.",
+      "contractSource": "https://www.sourceful.com/legal/privacy-policy"
+    },
+    {
+      "topic": "Help-centre FAQ contradicts the Riverflow Terms on free-tier training",
+      "severity": "conflict",
+      "summary": "The FAQ (December 5, 2025) says free users’ inputs and outputs may be used for training, while §4.10 of the Riverflow Terms (November 30, 2026) says User Materials and Results will not train Riverflow’s components, with no tier split. The Terms govern, but the older page is still live.",
+      "quote": "For free users, Sourceful has the right to use inputs and outputs for training and marketing purposes.",
+      "contractSource": "https://help.sourceful.com/en/articles/10706189-faq",
+      "docSource": "https://www.riverflow.ai/legal/riverflow-terms-of-use"
+    },
+    {
+      "topic": "No public DPA or subprocessor list",
+      "severity": "gap",
+      "summary": "No DPA is linked from the legal pages, and the Trust Center’s subprocessor PDF requires access approval. Enterprise buyers must rely on the Trust Center documents, which are gated.",
+      "quote": "Sourceful Riverflow subprocessors_v071226.pdf",
+      "contractSource": "https://trust.sourceful.com/"
+    }
+  ],
+  "subprocessors": {
+    "listType": "on-request",
+    "url": "https://trust.sourceful.com/",
+    "summary": "The Trust Center has a “Subprocessors” entry, but its PDF is behind “Get access”. The privacy policies name Google Cloud (UK, Europe and US), Stripe for payments, and delivery partners for the sourcing business, without naming the AI providers or giving a count.",
+    "namedVendors": [
+      "Google Cloud",
+      "Stripe",
+      "Royal Mail",
+      "DPD",
+      "Parcel2go",
+      "Hermes",
+      "Transglobal Express"
+    ]
+  },
+  "changelog": [
+    {
+      "date": "2026-12-10",
+      "title": "Riverflow moved to riverflow.ai with new Terms and Privacy Policy",
+      "summary": "The row’s sourceUrl pointed at sourceful.com/legal/riverflow-terms-of-use (August 1, 2026). The live Riverflow Terms are dated November 30, 2026 and the Privacy Policy November 27, 2026. §4.10 keeps the no-training promise; the older page and the new one both allow statistical and anonymised improvement.",
+      "sourceUrl": "https://www.riverflow.ai/legal/riverflow-terms-of-use",
+      "comparedTo": "providers.json sourceDate 2026-09-30",
+      "quotes": [
+        {
+          "label": "§4.10",
+          "text": "will not be used by Sourceful to train generative AI components of Riverflow or in our public index of images"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-10",
+      "title": "Location now includes US Google Cloud servers",
+      "summary": "The privacy policies now read “UK and/ or European and/ or US Servers”, where the 2026-09-30 row recorded UK and EU only. The row’s location evidence is replaced with the current sentence and regions become GB, EU and US.",
+      "sourceUrl": "https://www.sourceful.com/legal/privacy-policy",
+      "comparedTo": "providers.json sourceDate 2026-09-30",
+      "quotes": [
+        {
+          "label": "Storage",
+          "text": "hosted by Google Cloud on their UK and/ or European and/ or US Servers"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-10",
+      "title": "Prompt personal data now flagged for deletion; help-centre FAQ conflicts",
+      "summary": "The Riverflow Privacy Policy adds that personal data identified in a prompt is flagged for deletion and excluded from analytics as soon as reasonably practicable. The help-centre FAQ still says free users’ inputs may train; it is older than the Terms and recorded as a conflict.",
+      "sourceUrl": "https://www.riverflow.ai/legal/privacy-policy",
+      "comparedTo": "providers.json sourceDate 2026-09-30",
+      "quotes": [
+        {
+          "label": "Deletion",
+          "text": "we flag that data for deletion and exclude it from our analytics as soon as reasonably practicable"
+        }
+      ]
+    }
+  ]
+}

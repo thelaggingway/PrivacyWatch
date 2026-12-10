@@ -1,0 +1,151 @@
+{
+  "providerId": "openinference",
+  "lastUpdated": "2026-12-10",
+  "summary": "Open Inference is Open Research, Inc.'s API for open models reshaped to run on non-GPU accelerators, and the company publishes engineering notes on making gpt-oss-120b TPU-native. Both documents are dated June 8, 2026, and they disagree about training. The Privacy Policy promises a zero-data-retention practice for prompts and the outputs generated from them, says Customer Content is not used to train or improve any model and is never shared with third parties for their own purposes, and names Google Cloud Platform as the host and Stripe as the payment processor, both in the United States. Section 8 of the Terms still tells users how to opt out of having Customer Content used to train Open Inference's models, grants a licence to use Customer Content to \"provide, maintain, develop, and improve the Services\", and allows Open Inference to access, preserve and disclose Customer Content for legal process. The opt-out instructions the Terms point to are not published anywhere on the site. The rating stays Caution: the privacy policy alone would support Guarded, but the corporate terms leave training and third-party sharing open and allow preservation of Customer Content for legal process, which the no-storage promise does not mention. No DPA, subprocessor list, trust centre or certification is published, and the Terms exclude HIPAA and FISMA workloads.",
+  "corporate": {
+    "entity": "Open Research, Inc., a Delaware corporation doing business as Open Inference",
+    "jurisdiction": "United States (Delaware corporation; the Platform is hosted in the United States)",
+    "address": "No street address is published. The site's contact line reads San Francisco, CA.",
+    "parentEntity": "None named.",
+    "governingLaw": "California, excluding conflict-of-law rules (Terms §21).",
+    "disputeResolution": "Legal action must be brought in the federal or state courts located in or with jurisdiction over Alameda County, California, with personal jurisdiction and venue consented to; Open Inference may seek injunctive relief in any court of competent jurisdiction (Terms §21). Claims must be brought within two years.",
+    "euUkRep": "None named. The Privacy Policy applies the EU and UK GDPR and relies on the Standard Contractual Clauses and the UK Addendum for transfers out of the EEA or UK, but names no representative.",
+    "privacyContact": "markian@openinference.ai, listed as the Privacy contact in section 1 of the Privacy Policy. The site contact line gives comms[at]openinference[dot]ai, written that way on the page."
+  },
+  "sources": [
+    {
+      "title": "Terms of Service",
+      "url": "https://www.openinference.ai/terms",
+      "role": "terms",
+      "fetchMethod": "html",
+      "effectiveDate": "2026-06-08",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Last updated June 8, 2026. Fetched with curl as static HTML and re-read in a rendered Chromium page via agent-browser. Section 8 defines Customer Content, grants the service licence and carries the \"Training opt-out\" paragraph; section 10 allows access, preservation and disclosure for legal process; section 21 is California law and Alameda County courts; section 2 says each third-party model carries its own licence."
+    },
+    {
+      "title": "Privacy Policy",
+      "url": "https://www.openinference.ai/privacy",
+      "role": "privacy",
+      "fetchMethod": "html",
+      "effectiveDate": "2026-06-08",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Updated June 8, 2026. Fetched with curl as static HTML; the privacy contact address was read from the rendered page, where the obfuscated mailto decodes to markian@openinference.ai. The \"Zero data retention\" paragraph and sections 2, 4, 6, 9, 13 and 14 are the basis for the training, retention, ZDR and location entries."
+    },
+    {
+      "title": "Open Inference home page",
+      "url": "https://www.openinference.ai/",
+      "role": "catalog",
+      "fetchMethod": "html",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Fetched with curl. Single-page site: contact line (San Francisco, CA), the product description (models reshaped to fit any accelerator, with a TPU-native gpt-oss-120b write-up), and a link to the OpenRouter provider listing. No trust centre, docs portal, DPA page or status page exists on the domain; /security, /legal, /dpa, /docs and /pricing all return 404."
+    }
+  ],
+  "matrix": [
+    {
+      "label": "API, standard tier",
+      "processor": "Open Research, Inc. dba Open Inference, on Google Cloud Platform in the United States",
+      "training": "Conflicting. The Privacy Policy says Customer Content is not used \"to train or improve any model\"; Terms §8 offers a way to opt out of having Customer Content used \"to train our models\", which presumes training happens by default. No default-tier training opt-out is actually reachable.",
+      "retention": "None for prompt and response content: inputs are processed transiently and not stored after the response is delivered. Separate account, billing and usage metadata is kept while the account is open and afterwards only as long as needed for questions, claims, tax or security.",
+      "zdr": "Default for prompt and response content under the Privacy Policy; no setting, contract or approval is described.",
+      "hipaa": "Not offered. The Terms say the Platform is not designed for HIPAA or FISMA and must not be used to process data subject to those regimes.",
+      "notes": "Google Cloud Platform is named as the host and the compute the Services run on; Stripe handles payments. The Privacy Policy says Customer Content is \"not stored at rest on our systems\". The Terms separately allow Open Inference to access, preserve and disclose Customer Content for legal process.",
+      "sourceUrl": "https://www.openinference.ai/privacy"
+    },
+    {
+      "label": "Account, billing and usage metadata",
+      "processor": "Open Research, Inc. dba Open Inference",
+      "training": "No training use is described for metadata.",
+      "retention": "Kept while the account is open and afterwards only as long as necessary to answer questions, complaints or claims, meet billing, tax and other legal obligations, or protect the security of the Services. The policy says \"Retention periods vary by the type of information and the purpose for which it is held.\"",
+      "zdr": "Outside the zero-retention promise, which covers only Customer Content.",
+      "hipaa": "Not covered.",
+      "notes": "Records include request timestamps, token or request counts and the model invoked; the policy says the metadata excludes the contents of inputs and outputs. Under Terms §4, accounts delinquent for more than 30 days may be suspended, archived or purged.",
+      "sourceUrl": "https://www.openinference.ai/privacy"
+    },
+    {
+      "label": "Third-party models reached through the Platform",
+      "processor": "The model owner named in the model's own licence; Open Inference hosts and serves the request",
+      "training": "No separate statement. The Privacy Policy's no-training promise describes Open Inference's handling of Customer Content and does not extend to a model owner's terms.",
+      "retention": "Not stated for model owners. No data-sharing route to a third-party model owner is described: the Privacy Policy lists only Stripe and Google Cloud Platform as recipients.",
+      "zdr": "Not addressed for model owners.",
+      "hipaa": "Not covered.",
+      "notes": "Terms §2 says each model \"is subject to its own license and may carry its own restrictions\", which Open Inference will make available before access. The company describes its own architecture work on the models, and OpenRouter lists it as the serving provider.",
+      "sourceUrl": "https://www.openinference.ai/terms"
+    }
+  ],
+  "contractGaps": [
+    {
+      "topic": "The Terms offer a training opt-out the Privacy Policy says is unnecessary",
+      "severity": "conflict",
+      "summary": "Terms §8 tells every customer that they can stop Open Inference from using Customer Content \"to train our models\" and from sharing it with third parties \"for their business purposes\". The Privacy Policy of the same date says Customer Content is not used to train or improve any model, is not shared with third parties for their own purposes, and is not stored after the response. Both statements describe training, and they cannot both be the operative rule: one describes a default that needs opting out of, the other denies the default exists. The row records a conflict rather than a no-training promise.",
+      "quote": "Training opt-out. If you do not want us to use your Customer Content to train our models, or to share it with third parties for their business purposes, you may opt out by following the instructions on the Platform.",
+      "contractSource": "https://www.openinference.ai/terms",
+      "docSource": "https://www.openinference.ai/privacy"
+    },
+    {
+      "topic": "The opt-out instructions the Terms point to are not published",
+      "severity": "gap",
+      "summary": "The Terms send users to \"the instructions on the Platform\" to opt out of training and third-party sharing. The site has a home page, a terms page and a privacy page; there is no account settings documentation, opt-out form or support article describing the route. A customer who wants to exercise the right the Terms grant has no published way to do it, and the Privacy Policy implies there is nothing to opt out of.",
+      "quote": "you may opt out by following the instructions on the Platform",
+      "contractSource": "https://www.openinference.ai/terms",
+      "docSource": "https://www.openinference.ai/privacy"
+    },
+    {
+      "topic": "\"Preserve\" gives Open Inference a retention power the policy denies",
+      "severity": "carve-out",
+      "summary": "The Privacy Policy says Customer Content is not stored after the response and is not stored at rest. The Terms let Open Inference \"access, preserve, and disclose\" account information and Customer Content for legal process, enforcement, security or fraud. Preservation is retention, so the absolute no-storage statement is subject to an unstated legal-process exception with no period attached.",
+      "quote": "we may access, preserve, and disclose your account information and Customer Content to law enforcement, government officials, or third parties where we believe in good faith it is reasonably necessary to comply with legal process",
+      "contractSource": "https://www.openinference.ai/terms",
+      "docSource": "https://www.openinference.ai/privacy"
+    },
+    {
+      "topic": "No DPA, no subprocessor list, no change notice",
+      "severity": "gap",
+      "summary": "The Privacy Policy names two service providers, Stripe for payments and Google Cloud Platform for hosting and compute, and says they must protect personal information and use it only to provide services. No DPA, subprocessor page, notice period or objection right is published, and no certificate or audit report is referenced. An enterprise buyer has to negotiate terms that are not on the site.",
+      "quote": "Service providers, namely Stripe (payment processing) and Google Cloud Platform (cloud hosting and the compute on which the Services run). Customer Content is processed transiently on this infrastructure to generate your Output and is not retained.",
+      "contractSource": "https://www.openinference.ai/privacy",
+      "docSource": "https://www.openinference.ai/terms"
+    },
+    {
+      "topic": "HIPAA and FISMA workloads are excluded",
+      "severity": "carve-out",
+      "summary": "The Terms exclude healthcare and federal workloads outright and put the compliance duty on the customer. No BAA is offered, so the zero-retention practice cannot be used for protected health information.",
+      "quote": "The Platform is not designed to meet the requirements of industry-specific regulations such as HIPAA or FISMA, and you should not use it to process data subject to those regimes.",
+      "contractSource": "https://www.openinference.ai/terms",
+      "docSource": "https://www.openinference.ai/privacy"
+    }
+  ],
+  "subprocessors": {
+    "listType": "public",
+    "summary": "The Privacy Policy names its two service providers inline: Stripe for payment processing and Google Cloud Platform for hosting and compute, both in the United States. That is a vendor mention rather than a maintained list: there is no subprocessor page, no change notice and no objection process, and no DPA to attach them to.",
+    "namedVendors": [
+      "Stripe",
+      "Google Cloud Platform"
+    ]
+  },
+  "changelog": [
+    {
+      "date": "2026-12-10",
+      "title": "Both documents reissued June 8, 2026; zero retention kept, training conflict kept",
+      "summary": "Against the 2026-09-30 row, the Privacy Policy and Terms now carry the date June 8, 2026 and the company is named as Open Research, Inc., a Delaware corporation. The zero-retention and no-training paragraphs are unchanged in substance, and Terms §8 still offers a training opt-out and a licence to use Customer Content to develop and improve the Services. The row's quotes all reproduce verbatim; the training, retention, ZDR, location and compliance evidence entries were re-retrieved. The row now records that the opt-out route is unpublished, that Google Cloud Platform and Stripe are the only named recipients, and that the Terms allow preservation of Customer Content for legal process. Caution stands because the documents conflict on training; the privacy policy alone would put the row at Guarded.",
+      "sourceUrl": "https://www.openinference.ai/terms",
+      "comparedTo": "providers.json sourceDate 2026-09-30",
+      "quotes": [
+        {
+          "label": "Terms §8 training opt-out",
+          "text": "If you do not want us to use your Customer Content to train our models, or to share it with third parties for their business purposes, you may opt out by following the instructions on the Platform."
+        },
+        {
+          "label": "Privacy Policy no-training",
+          "text": "We do not use Customer Content for any purpose beyond transiently generating your Output, and we do not use it to train or improve any model."
+        },
+        {
+          "label": "Privacy Policy zero retention",
+          "text": "We operate the Services on a zero-data-retention basis with respect to the contents of your prompts and the responses generated from them (\"Customer Content\")."
+        }
+      ]
+    }
+  ]
+}

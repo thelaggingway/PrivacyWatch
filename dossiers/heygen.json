@@ -1,0 +1,249 @@
+{
+  "providerId": "heygen",
+  "lastUpdated": "2026-12-10",
+  "summary": "HeyGen sells synthetic video through one set of Terms that covers the app and the API, contracted with HeyGen Technology Inc. in Los Angeles under California law. Outside Enterprise, the Terms license Your Content to “train or otherwise improve or modify our artificial intelligence and machine learning models”, and the Privacy Policy lists training as a controller purpose with an email-only opt-out. Enterprise accounts are the exception: the Security page and the Trust Center FAQ say their data is excluded from training by default. The Trust Center (SafeBase, read in the browser) lists 20 subprocessors, all in the United States except BytePlus in Singapore, and answers both training questions. The Enterprise compliance page now documents a ZDR addendum: covered API content in designated workspaces is deleted after a window of 24 hours to 100 days agreed with the account team, counted from its last use, with reusable avatars, voice clones, brand kits and templates excluded. Live content outside a ZDR workspace has no fixed storage limit beyond the 60-day backup purge after deletion. The rating stays Caution: the Enterprise path has documented no-training and a bounded retention window, but self-serve customers are trained on by default with an email-only opt-out. The consumer app uses the same documents, so a separate consumer page is not warranted.",
+  "corporate": {
+    "entity": "HeyGen Technology Inc. (the Privacy Policy also writes “HeyGen, Inc.” in one passage)",
+    "jurisdiction": "United States (California); “We are a domestic corporation established in the United States.”",
+    "address": "12130 Millennium Drive, Suite 300, Los Angeles, CA 90094",
+    "parentEntity": "None named.",
+    "governingLaw": "California law, without regard to choice-of-law rules (Terms §13).",
+    "disputeResolution": "American Arbitration Association arbitration under its Consumer Arbitration Rules, with an opt-out by written notice within 30 days of first access; otherwise courts in Los Angeles County.",
+    "euUkRep": "None named. A Data Protection Officer “based in Europe” is named on the compliance page, without an address. EU, UK and Swiss transfers rely on the Data Privacy Framework.",
+    "privacyContact": "privacy@heygen.com"
+  },
+  "sources": [
+    {
+      "title": "Terms of Service",
+      "url": "https://www.heygen.com/terms",
+      "role": "terms",
+      "fetchMethod": "html",
+      "effectiveDate": "2025-03-06",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Effective March 6, 2025; last updated October 16, 2026. Fetched with curl and converted to text. §3 (Creator, Pro and Business Plans) grants a licence over Your Content “including to train or otherwise improve or modify our artificial intelligence and machine learning models”. §13 is California law and Los Angeles County courts. No API-specific terms: the API is part of the Services."
+    },
+    {
+      "title": "Privacy Policy",
+      "url": "https://www.heygen.com/privacy",
+      "role": "privacy",
+      "fetchMethod": "html",
+      "effectiveDate": "2024-10-22",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Effective October 22, 2024; last updated October 15, 2026. Training is a controller purpose with an email opt-out; Section 8 covers retention (60-day backup purge, 72-hour deletion requests); Section 18 covers DPF transfers."
+    },
+    {
+      "title": "Data Processing Addendum",
+      "url": "https://www.heygen.com/data-processing-addendum",
+      "role": "dpa",
+      "fetchMethod": "html",
+      "effectiveDate": "2024-10",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Effective October 2024. Incorporated into the Terms and Enterprise agreements. §9 says HeyGen stores personal data only as necessary to perform the Services and deletes it after termination, with a deletion certificate on request."
+    },
+    {
+      "title": "Security Practices",
+      "url": "https://www.heygen.com/security",
+      "role": "other",
+      "fetchMethod": "html",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "AWS US hosting, SOC 2 Type II, and the AI Model Training statement that Enterprise data is excluded from training by default and non-enterprise users can opt out by email."
+    },
+    {
+      "title": "Enterprise Compliance (SOC 2, HIPAA, GDPR & Zero Data Retention)",
+      "url": "https://www.heygen.com/enterprise/compliance",
+      "role": "retention",
+      "fetchMethod": "html",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "The ZDR overview: addendum-based activation, 24-hour to 100-day windows, reuse restarts the window, reusable assets and logs excluded, API content created after activation only. Also HIPAA under a signed BAA and SOC 2 Type II."
+    },
+    {
+      "title": "HeyGen Trust Center (SafeBase)",
+      "url": "https://security.heygen.com/",
+      "role": "subprocessors",
+      "fetchMethod": "browser",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Read in agent-browser because the table and FAQ render client-side. Lists 20 subprocessors and their locations; the Knowledge Base has two training answers."
+    },
+    {
+      "title": "Biometric Information Privacy Notice",
+      "url": "https://www.heygen.com/biometric-privacy-notice",
+      "role": "privacy",
+      "fetchMethod": "html",
+      "effectiveDate": "2024-06-20",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Last updated May 5, 2026. Outside Enterprise, videos and face geometry may train models where the user has consented, and consent can be withdrawn by email. Biometric data has its own retention rules."
+    },
+    {
+      "title": "HeyGen Voice Supplemental Terms",
+      "url": "https://www.heygen.com/voice-terms",
+      "role": "terms",
+      "fetchMethod": "html",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Referred to from the Terms for voice features. Say the Voice Terms “grant no additional permission for general model training” and do not override an enterprise agreement’s restrictions."
+    }
+  ],
+  "matrix": [
+    {
+      "label": "Enterprise plans (API or app)",
+      "processor": "HeyGen Technology Inc.; AWS in the United States",
+      "training": "Excluded by default, per the Security page and the Trust Center FAQ. Voice and biometric terms say an enterprise agreement’s training restrictions are not overridden.",
+      "retention": "ZDR addendum optional: covered API content deleted after a window of 24 hours to 100 days agreed with the account team, counted from its last use. Reusable assets and logs are outside the window. The 60-day backup purge applies after deletion.",
+      "zdr": "ZDR addendum, activated per workspace or subspace after confirming eligibility with the account team.",
+      "hipaa": "Available under a signed BAA for Enterprise customers.",
+      "notes": "The compliance page lists the 2025 SOC 2 Type II report with a 2026 bridge letter and confirmation letter.",
+      "sourceUrl": "https://www.heygen.com/security"
+    },
+    {
+      "label": "Creator, Pro and Business plans (app and API)",
+      "processor": "HeyGen Technology Inc.; AWS in the United States; BytePlus in Singapore for Video Agent",
+      "training": "On by default. The Terms license Your Content to train or improve HeyGen’s models; the Privacy Policy treats training as a controller purpose with a legitimate-interest basis and an email opt-out; the Trust Center says non-enterprise data “may be used to train”.",
+      "retention": "No fixed period while the account is live. Deletion requests are handled within 72 hours subject to law; backups clear after 60 days.",
+      "zdr": "Not offered outside the ZDR addendum, which is sold through the account team.",
+      "hipaa": "No. BAA is Enterprise-only.",
+      "notes": "The 30-day arbitration opt-out is separate from the training opt-out.",
+      "sourceUrl": "https://www.heygen.com/privacy"
+    },
+    {
+      "label": "Biometric and voice data",
+      "processor": "HeyGen Technology Inc.",
+      "training": "Face geometry may train models where the user consented, except for Enterprise customers; consent can be withdrawn by email. Voice Terms grant no extra training permission.",
+      "retention": "Verification face geometry is deleted after the comparison; avatar face geometry is kept while the avatar is active and destroyed on avatar or account deletion; training data is kept for the training cycle and removed on withdrawal.",
+      "zdr": "Not addressed for biometric data.",
+      "hipaa": "No separate statement.",
+      "notes": "Illinois BIPA destruction rules are stated separately.",
+      "sourceUrl": "https://www.heygen.com/biometric-privacy-notice"
+    }
+  ],
+  "contractGaps": [
+    {
+      "topic": "Terms license training for all plans; Enterprise exclusion sits on a security page",
+      "severity": "conflict",
+      "summary": "The binding Terms grant a royalty-free, irrevocable licence to train on Your Content without a plan carve-out. The Enterprise exclusion appears on the Security page, the compliance page and the Trust Center FAQ, not in the Terms. A non-enterprise user reading only the Terms would not know the exclusion does not apply to them.",
+      "quote": "You agree that these rights and licenses are royalty-free, transferable, sublicensable, worldwide and irrevocable.",
+      "contractSource": "https://www.heygen.com/terms",
+      "docSource": "https://www.heygen.com/security"
+    },
+    {
+      "topic": "Training opt-out is email only and sits on a legitimate-interest basis",
+      "severity": "gap",
+      "summary": "Both training purposes are offered an opt-out only by writing to privacy@heygen.com; there is no account setting or API parameter. The Privacy Policy’s legitimate-interest basis means the opt-out is an objection right rather than a consent switch, and nothing says what happens to data already used.",
+      "quote": "You may opt-out from such processing by contacting us at",
+      "contractSource": "https://www.heygen.com/privacy"
+    },
+    {
+      "topic": "No retention limit for live content outside a ZDR workspace",
+      "severity": "gap",
+      "summary": "Outside the ZDR addendum, content is kept “for as long as we need to provide our products and services”; the only fixed clock is the 60-day backup purge after deletion and the 72-hour target for deletion requests. ZDR windows are agreed with sales and are not published per plan.",
+      "quote": "We only keep your personal information for as long as we need to provide our products and services as described in this Privacy Policy",
+      "contractSource": "https://www.heygen.com/privacy"
+    },
+    {
+      "topic": "ZDR excludes reusable assets and logs and covers only content created after activation",
+      "severity": "carve-out",
+      "summary": "Avatars, voice clones, brand kits and templates are kept until deleted, and operational logs are kept outside the window. Content that exists when ZDR is switched on keeps its earlier treatment, and each reuse restarts the deletion clock, so the window can be extended indefinitely by use.",
+      "quote": "Avatars, voice clones, brand kits and templates sit outside the ZDR window and are kept until you delete them.",
+      "contractSource": "https://www.heygen.com/enterprise/compliance"
+    },
+    {
+      "topic": "Training restriction for Enterprise is described only by reference to the signed agreement",
+      "severity": "undefined-term",
+      "summary": "The ZDR FAQ says training restrictions “are set out in your customer agreement” without repeating them, and the Voice Terms defer to an enterprise agreement’s restrictions. Neither the Terms nor the public DPA carries the Enterprise no-training clause, so a customer must check the order form.",
+      "quote": "Restrictions on using customer content for model training are set out in your customer agreement.",
+      "contractSource": "https://www.heygen.com/enterprise/compliance"
+    }
+  ],
+  "subprocessors": {
+    "listType": "public",
+    "url": "https://security.heygen.com/",
+    "count": 20,
+    "summary": "The Trust Center lists 20 subprocessors with purpose and location. Nineteen are in the United States; BytePlus handles Video Agent generation from Singapore. They include Anthropic, xAI, OpenAI, Google, Microsoft Azure, ElevenLabs, Cartesia, AssemblyAI, Fal, LiveKit, AWS, Cloudflare, Datadog, Snowflake and PostHog.",
+    "namedVendors": [
+      "Anthropic",
+      "Fal",
+      "xAI",
+      "Cartesia",
+      "AssemblyAI",
+      "OpenAI",
+      "Datadog",
+      "Amazon Web Services",
+      "ElevenLabs",
+      "Cloudflare",
+      "Customer.io",
+      "Google",
+      "Microsoft Azure",
+      "Intercom",
+      "LiveKit",
+      "Retool",
+      "PostHog",
+      "Hex",
+      "Snowflake",
+      "BytePlus"
+    ]
+  },
+  "changelog": [
+    {
+      "date": "2026-12-10",
+      "title": "Terms, Security page and Trust Center now name training and its tiers",
+      "summary": "The 2026-09-30 row already described tier-dependent training; the live Terms (October 16, 2026), Privacy Policy (October 15, 2026) and Trust Center now name it directly. The row’s evidence is replaced with the verbatim sentences, and the Trust Center FAQ is cited for the non-enterprise side.",
+      "sourceUrl": "https://www.heygen.com/terms",
+      "comparedTo": "providers.json sourceDate 2026-09-30",
+      "quotes": [
+        {
+          "label": "Terms licence",
+          "text": "including to train or otherwise improve or modify our artificial intelligence and machine learning models"
+        },
+        {
+          "label": "Trust Center FAQ",
+          "text": "Non-enterprise customer may be used to train and enhance the models that power our Services."
+        }
+      ]
+    },
+    {
+      "date": "2026-12-10",
+      "title": "Enterprise ZDR documented: 24-hour to 100-day window",
+      "summary": "The compliance page (ZDR “In place”) describes an addendum for designated workspaces with retention windows of 24 hours to 100 days agreed with the account team, reusable assets and logs excluded. The row records zdr.access as enterprise and partial status, and keeps 60 days as the backup-purge retention figure.",
+      "sourceUrl": "https://www.heygen.com/enterprise/compliance",
+      "comparedTo": "providers.json sourceDate 2026-09-30",
+      "quotes": [
+        {
+          "label": "Window",
+          "text": "Retention windows from 24 hours to 100 days, agreed with your account team."
+        }
+      ]
+    },
+    {
+      "date": "2026-12-10",
+      "title": "Subprocessor table read from the Trust Center; Singapore entry for BytePlus",
+      "summary": "The row previously gave US AWS storage without listing subprocessors. The Trust Center lists 20, all in the United States except BytePlus in Singapore, so location.regions becomes US and SG. HIPAA BAA is now recorded as enterprise-only.",
+      "sourceUrl": "https://security.heygen.com/",
+      "comparedTo": "providers.json sourceDate 2026-09-30",
+      "quotes": [
+        {
+          "label": "BytePlus row",
+          "text": "BytePlus Video generation for Video Agent Singapore"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-10",
+      "title": "Keepnet Labs account-takeover report checked; no incident recorded",
+      "summary": "Keepnet Labs describes its own MFA-protected HeyGen account being taken over in 2026 through sessions that survived password and MFA changes and an email change without verification. The report concerns one customer account, and HeyGen has not confirmed a breach, so it stays out of incidents.",
+      "sourceUrl": "https://keepnetlabs.com/blog/how-hackers-exploit-vulnerabilities-in-mfa-protected-accounts-a-real-life-heygen-account-takeover-story",
+      "comparedTo": "providers.json sourceDate 2026-09-30",
+      "quotes": [
+        {
+          "label": "Report",
+          "text": "this breach wasn’t due to weak passwords or phishing"
+        }
+      ]
+    }
+  ]
+}

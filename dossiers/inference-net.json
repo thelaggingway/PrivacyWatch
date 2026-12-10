@@ -1,0 +1,292 @@
+{
+  "providerId": "inference-net",
+  "lastUpdated": "2026-12-10",
+  "summary": "Inference.net rates Guarded. Privacy Policy §4 says \"We do not use your data to train AI models.\" The Zero Data Retention Policy last modified October 16, 2026 is incorporated into the Terms and defines ZDR as transient processing with no logging or retention after the request; for covered requests it also bans training, fine-tuning, evaluation and benchmarking. The data-retention guide says new teams start with ZDR on, so the older row's unspecified general retention no longer describes the default. Synchronous request and response content is purged after processing, asynchronous content is held until webhook delivery and deleted within about five days at the outside, and observability traces are viewable for 30 days. Exceptions are explicit: third-party-hosted and BYOK passthrough routes follow the upstream provider's retention terms; ad-supported models send the full request and response to Gravity for a sample of calls even when team ZDR is on; batch and file endpoints return 403 under ZDR. The Terms retain a broad perpetual licence over User Content and Output, but the ZDR Policy says its restrictions control over conflicting Terms or Privacy Policy content licences for covered requests. The Terms place processing in the United States and an enterprise page documents a US-only endpoint. A DPA is available on request and SOC 2 Type II is documented.",
+  "corporate": {
+    "entity": "Inference R&D, Inc., doing business as Inference.net",
+    "jurisdiction": "United States (Delaware)",
+    "parentEntity": "Affiliates and subsidiaries are named as possible sharing recipients; no parent entity is named.",
+    "governingLaw": "Delaware internal substantive law under Terms §15.1, with the Federal Arbitration Act governing the arbitration agreement.",
+    "disputeResolution": "Terms §15.2 requires 60 days of informal notice, then JAMS arbitration before one arbitrator in the user's US county or Sussex County, Delaware, with a 30-day email opt-out and a class and jury waiver.",
+    "euUkRep": "None named.",
+    "privacyContact": "help@inference.net in the Privacy Policy; legal@inference.net for legal notices and ZDR questions."
+  },
+  "sources": [
+    {
+      "title": "Terms of Service",
+      "url": "https://inference.net/terms-of-service/",
+      "role": "terms",
+      "fetchMethod": "html",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Fetched with curl and parsed locally on 2026-12-10. Contains the broad User Content licence in §3.2, the copyright restriction in §2(b), §9 privacy and US-processing statement, and §15 Delaware law and JAMS arbitration."
+    },
+    {
+      "title": "Privacy Policy",
+      "url": "https://inference.net/privacy-policy/",
+      "role": "privacy",
+      "fetchMethod": "html",
+      "effectiveDate": "2026-01-21",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Fetched with curl and parsed locally on 2026-12-10; Keenable live fetch also succeeded. Last updated 01/21/2026. §4 states no AI training on user data. Section 2 says User Content is stored and collected; no general retention period is given."
+    },
+    {
+      "title": "Zero Data Retention Policy",
+      "url": "https://inference.net/zero-data-retention/",
+      "role": "retention",
+      "fetchMethod": "html",
+      "effectiveDate": "2026-10-16",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Fetched with curl and parsed locally on 2026-12-10, and cross-checked with Amp web_search. The policy is incorporated into the Terms. It defines ZDR, allows any team to enable it without an agreement, states the no-training commitment, lists retained metadata and exclusions, and gives its restrictions precedence over conflicting Terms or Privacy Policy content licences."
+    },
+    {
+      "title": "Data retention",
+      "url": "https://inference.net/docs/data-retention/",
+      "role": "retention",
+      "fetchMethod": "native-md",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "The docs.inference.net/api/data-retention URL redirects here; native markdown was fetched with curl and a Keenable live fetch returned the same content. Covers new-team ZDR default, 30-day observability, async and group delivery, ad-supported models, Inference Pass and per-model route exceptions."
+    },
+    {
+      "title": "Enterprise Zero Data Retention Inference",
+      "url": "https://inference.net/solutions/enterprise-zdr",
+      "role": "other",
+      "fetchMethod": "html",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Fetched with curl and parsed locally on 2026-12-10. Documents default ZDR for new teams, SOC 2 Type II certification, DPA availability and a US-only regional endpoint for eligible models. This is a product page, so the row's legal claims use the Terms, Privacy Policy and ZDR Policy instead."
+    }
+  ],
+  "matrix": [
+    {
+      "label": "Synchronous API requests on a new team",
+      "processor": "Inference R&D, Inc.",
+      "training": "No training, fine-tuning, evaluation or benchmarking for Customer Content covered by the ZDR Policy",
+      "retention": "Content is processed transiently and purged after processing; model, usage and timing metadata remain",
+      "zdr": "Yes, on by default for new teams and changeable in team settings",
+      "hipaa": "No BAA published; a DPA is available on request",
+      "notes": "This is the path the row rates. Prompt caches may hold intermediate computations rather than readable text and are overwritten as the cache is reused.",
+      "sourceUrl": "https://inference.net/zero-data-retention/"
+    },
+    {
+      "label": "Asynchronous /v1/slow and group requests under ZDR",
+      "processor": "Inference R&D, Inc.",
+      "training": "No training for content submitted while ZDR is on; purged content cannot later be inspected",
+      "retention": "Content is held only until webhook delivery succeeds, retries fail or the webhook becomes undeliverable; about five days is the stated outside limit",
+      "zdr": "Partial: content exists during delivery, but message bodies are replaced with [purged] in GET responses",
+      "hipaa": "Not separately addressed",
+      "notes": "A webhook is required when ZDR is on. The caller must retain the result at the webhook because a missed delivery cannot be recovered from the API.",
+      "sourceUrl": "https://inference.net/docs/data-retention/"
+    },
+    {
+      "label": "Batch API, file uploads and stored playground artifacts",
+      "processor": "Inference R&D, Inc.",
+      "training": "No training statement for content deliberately stored by the customer",
+      "retention": "Batch and file endpoints return 403 while ZDR is on; with ZDR off, results and files persist and the docs give no general expiry",
+      "zdr": "No while those features are in use",
+      "hipaa": "Not separately addressed",
+      "notes": "Server-side playground presets and permalink snapshots also require ZDR off; snapshots default to 30-day expiry with 7- and 90-day options.",
+      "sourceUrl": "https://inference.net/docs/data-retention/"
+    },
+    {
+      "label": "OpenTelemetry traces, spans and sessions",
+      "processor": "Inference R&D, Inc.",
+      "training": "No training use is described for observability data",
+      "retention": "Retained and viewable for 30 days",
+      "zdr": "Outside the request-content ZDR commitment",
+      "hipaa": "Not separately addressed",
+      "notes": "The 30-day window is independent of request and response retention, so it survives a team's ZDR setting.",
+      "sourceUrl": "https://inference.net/docs/data-retention/"
+    },
+    {
+      "label": "Third-party-hosted, OpenRouter-backed and BYOK routes",
+      "processor": "The selected third-party provider or the user's own provider account",
+      "training": "Follows the upstream provider's terms; ZDR does not impose an upstream training ban on explicitly selected non-eligible routes",
+      "retention": "Follows the upstream provider's retention terms; Inference.net still applies ZDR to its own storage and logs",
+      "zdr": "Excluded from the ZDR Policy for third-party-hosted and BYOK requests",
+      "hipaa": "Not covered by an Inference.net BAA",
+      "notes": "OpenRouter-backed ZDR calls receive provider.data_collection: \"deny\" and provider.zdr: true, with caller attempts to weaken those values rejected. Hosted and ZDR-verified routes are preferred when available.",
+      "sourceUrl": "https://inference.net/zero-data-retention/"
+    },
+    {
+      "label": "Ad-supported model IDs",
+      "processor": "Inference R&D, Inc. and its advertising partner Gravity",
+      "training": "The docs do not state a training use for the disclosed content, but the sharing is independent of training permissions",
+      "retention": "Full request and response are sent to Gravity for a sample of requests whether or not team ZDR is on",
+      "zdr": "No for those calls; callers needing ZDR must use the standard model ID",
+      "hipaa": "Not suitable for regulated content under the published ZDR terms",
+      "notes": "Disclosed fields include chat messages and images, tools and temperature, generated reasoning and tool calls, a SHA-256 hash of the user's email, IP address, end-user id, conversation id and token cost.",
+      "sourceUrl": "https://inference.net/docs/data-retention/"
+    },
+    {
+      "label": "Account, billing and support data",
+      "processor": "Inference R&D, Inc. as controller",
+      "training": "No training use is described for account or billing records",
+      "retention": "Operational metadata including key identifiers, model, timestamps, token counts, latency, status, error codes and billing records; no period stated",
+      "zdr": "Outside the Customer Content ZDR commitment",
+      "hipaa": "Not separately addressed",
+      "notes": "Support requests and account, project or API-key names are expressly outside the ZDR Policy."
+    }
+  ],
+  "contractGaps": [
+    {
+      "topic": "The Terms keep a broad User Content licence",
+      "severity": "conflict",
+      "summary": "Terms §3.2 grants a perpetual, transferable, sublicensable licence to User Content and Output for use in connection with the Service and Inference.net's business. The ZDR Policy says its restrictions control over conflicting provisions of the Terms or Privacy Policy, including content licences, but only for requests covered by that policy. A customer who disables ZDR or uses an excluded route remains under the general licence.",
+      "quote": "For requests covered by this ZDR Policy, its restrictions on Customer Content control over any conflicting provisions of our Terms of Service or Privacy Policy, including content licenses.",
+      "contractSource": "https://inference.net/zero-data-retention/",
+      "docSource": "https://inference.net/terms-of-service/"
+    },
+    {
+      "topic": "Third-party-hosted and BYOK routes leave the ZDR promise",
+      "severity": "carve-out",
+      "summary": "The ZDR Policy excludes requests served by third-party-hosted models. The retention guide adds that explicitly calling such models, or passing through to a user's own provider account, follows the upstream retention terms even though Inference.net still applies ZDR to its own logs. The default opening state therefore cannot be expressed as zero retention for the entire catalog.",
+      "quote": "requests served by models hosted by third-party providers, which are subject to that provider's data handling terms;",
+      "contractSource": "https://inference.net/zero-data-retention/",
+      "docSource": "https://inference.net/docs/data-retention/"
+    },
+    {
+      "topic": "Ad-supported models disclose full payloads regardless of ZDR",
+      "severity": "conflict",
+      "summary": "For a sample of calls to ad-supported model IDs, Inference.net sends the full request, full response and identifying metadata to Gravity. The guide says this happens whether or not team ZDR is on. A customer who enables ZDR at team level has not kept all traffic under ZDR unless those model IDs are excluded from the application.",
+      "quote": "This happens whether or not ZDR is on for your team: it is a term of using an ad-supported model.",
+      "contractSource": "https://inference.net/docs/data-retention/",
+      "docSource": "https://inference.net/zero-data-retention/"
+    },
+    {
+      "topic": "The API guide says \"by default\" while the Privacy Policy says no training",
+      "severity": "undefined-term",
+      "summary": "The Privacy Policy states an unqualified no-training rule, the ZDR Policy states one for covered requests, and the data-retention guide says request data is not used for training by default. The last wording leaves an unstated alternative, and neither the guide nor the Terms defines an opt-in. The row uses the stronger policy statements but preserves the guide's qualification in the notes.",
+      "quote": "Request data is not used for model training by default.",
+      "contractSource": "https://inference.net/docs/data-retention/",
+      "docSource": "https://inference.net/privacy-policy/"
+    },
+    {
+      "topic": "Observability history has its own 30-day window",
+      "severity": "gap",
+      "summary": "The data-retention guide keeps traces, spans and sessions for 30 days and says that window is independent of request-content retention and ZDR. The ZDR Policy says covered Customer Content is not logged, so a reader has to know which fields enter an OTel trace before treating ZDR as covering every derived record.",
+      "quote": "This 30-day window applies only to OpenTelemetry observability data (traces, spans, and sessions).",
+      "contractSource": "https://inference.net/docs/data-retention/",
+      "docSource": "https://inference.net/zero-data-retention/"
+    },
+    {
+      "topic": "DPA is available only on request",
+      "severity": "gap",
+      "summary": "The ZDR Policy says a team can enable ZDR without a separate agreement, while a customer wanting contractual terms must request a DPA. No signed DPA text is published, so the no-training and retention promise is documentary rather than a customer-specific contract until one is requested.",
+      "quote": "Customers who want contractual terms may request a data processing agreement by contacting us.",
+      "contractSource": "https://inference.net/zero-data-retention/",
+      "docSource": "https://inference.net/privacy-policy/"
+    },
+    {
+      "topic": "Changing ZDR is prospective and backups persist",
+      "severity": "gap",
+      "summary": "The ZDR Policy says the setting applies only to requests received after it takes effect and does not remove earlier data. Deleted data can remain in backups for a limited period until overwritten in the normal cycle, with no maximum duration stated. Existing teams that have never enabled ZDR therefore do not acquire the default retrospectively.",
+      "quote": "ZDR applies to requests received after the setting takes effect, which may take a short period. It does not remove data recorded before it took effect.",
+      "contractSource": "https://inference.net/zero-data-retention/",
+      "docSource": "https://inference.net/docs/data-retention/"
+    },
+    {
+      "topic": "US-only residency applies to eligible models on a separate host",
+      "severity": "carve-out",
+      "summary": "Terms §9 says personal information may be transferred to or processed in the United States. The enterprise page documents a US-only endpoint for eligible models, but the standard endpoint has no published per-model region map. The US-only guarantee is therefore conditional on using that host and on model eligibility.",
+      "quote": "US-only pinned regional endpoint at https://us.api.inference.net/v1",
+      "contractSource": "https://inference.net/solutions/enterprise-zdr",
+      "docSource": "https://inference.net/terms-of-service/"
+    }
+  ],
+  "subprocessors": {
+    "listType": "silent",
+    "summary": "No public subprocessor list or count is published. ZDR Policy §6 says third-party infrastructure providers process Customer Content only to provide services and are bound by written confidentiality, security and data-protection obligations. The DPA can be requested from the company.",
+    "namedVendors": []
+  },
+  "relays": [
+    {
+      "model": "Inference.net-hosted and ZDR-verified routes",
+      "mode": "Serverless inference on Inference.net-hosted capacity",
+      "operator": "Inference R&D, Inc.",
+      "jurisdiction": "United States under Terms §9; eligible models can be pinned to the US-only endpoint",
+      "notes": "These routes enforce ZDR for teams with the setting on, and non-ZDR external fallbacks are filtered for those teams.",
+      "sourceUrl": "https://inference.net/docs/data-retention/"
+    },
+    {
+      "model": "OpenRouter-backed routes",
+      "mode": "Gateway dispatch to an OpenRouter-backed upstream",
+      "operator": "The selected upstream provider",
+      "jurisdiction": "Not published in the Inference.net documents",
+      "notes": "On ZDR requests the gateway sets provider.data_collection to deny and provider.zdr to true, and rejects caller values that would weaken those fields.",
+      "sourceUrl": "https://inference.net/docs/data-retention/"
+    },
+    {
+      "model": "Explicit third-party-hosted models and BYOK passthrough",
+      "mode": "Inference.net forwards to a third-party provider or the user's own provider account",
+      "operator": "The third-party or user-controlled provider",
+      "jurisdiction": "Governed by that provider's terms",
+      "notes": "Excluded from the Inference.net ZDR Policy, although Inference.net still applies ZDR to its own storage and logs.",
+      "sourceUrl": "https://inference.net/zero-data-retention/"
+    },
+    {
+      "model": "Ad-supported aliases with -with-ads",
+      "mode": "Standard model call with sponsor disclose to Gravity",
+      "operator": "Gravity is the advertising partner; Inference.net operates the model call",
+      "jurisdiction": "Gravity's jurisdiction is not named in the published documents",
+      "notes": "A sample of requests discloses full request and response content and end-user identifiers regardless of the team's ZDR setting.",
+      "sourceUrl": "https://inference.net/docs/data-retention/"
+    }
+  ],
+  "changelog": [
+    {
+      "date": "2026-12-10",
+      "title": "Zero Data Retention is now the starting setting for new teams",
+      "summary": "Against the 2026-09-30 row, the data-retention guide states that new teams start with ZDR on rather than describing teams as able to disable an unspecified general retention period. The row's retention answer changes from silent to transient and its ZDR status from none to partial, with third-party and ad-supported routes excluded. The old zdr quote about teams that had disabled retention no longer appears and is replaced.",
+      "sourceUrl": "https://inference.net/docs/data-retention/",
+      "comparedTo": "providers.json sourceDate 2026-09-30",
+      "quotes": [
+        {
+          "label": "New-team default",
+          "text": "New teams start with the **Zero Data Retention (ZDR)** setting on, so\nInference.net does not retain request and response content."
+        },
+        {
+          "label": "Async outer limit",
+          "text": "If delivery is never recorded, the content is deleted about 5 days after the\nrequest finishes."
+        }
+      ]
+    },
+    {
+      "date": "2026-12-10",
+      "title": "Dedicated ZDR Policy is incorporated into the Terms",
+      "summary": "The October 16, 2026 policy defines covered Customer Content, permits any team to enable ZDR without an agreement, bans training and logging on covered requests, and expressly overrides conflicting Terms or Privacy Policy content licences. The row's zdr access changes from self-serve to default because the documented starting position is on for new teams.",
+      "sourceUrl": "https://inference.net/zero-data-retention/",
+      "comparedTo": "providers.json sourceDate 2026-09-30",
+      "quotes": [
+        {
+          "label": "Definition",
+          "text": "\"Zero Data Retention\" or \"ZDR\" means that Customer Content is processed transiently, only as needed to fulfill the request, is not logged, and is not retained after processing of the request is complete, except as described in this ZDR Policy."
+        },
+        {
+          "label": "Precedence",
+          "text": "For requests covered by this ZDR Policy, its restrictions on Customer Content control over any conflicting provisions of our Terms of Service or Privacy Policy, including content licenses."
+        }
+      ]
+    },
+    {
+      "date": "2026-12-10",
+      "title": "Ad-supported and third-party exceptions recorded against the new default",
+      "summary": "The current guide adds a section on ad-supported models that send full request and response content to Gravity for a sample of calls regardless of ZDR, and explains hosted, OpenRouter-backed and BYOK route behaviour. Those carve-outs keep the rating at Guarded rather than Clean and are named in the row's retention and ZDR detail.",
+      "sourceUrl": "https://inference.net/docs/data-retention/",
+      "comparedTo": "providers.json sourceDate 2026-09-30",
+      "quotes": [
+        {
+          "label": "Advertising disclosure",
+          "text": "This happens whether or not ZDR is on for your team: it is a term of using an ad-supported model."
+        },
+        {
+          "label": "Third-party routes",
+          "text": "Explicitly calling third-party-hosted models that have no Inference.net-hosted or ZDR-verified route, or routing to your own provider account through gateway passthrough"
+        }
+      ]
+    }
+  ]
+}
