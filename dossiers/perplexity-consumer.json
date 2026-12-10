@@ -1,0 +1,315 @@
+{
+  "providerId": "perplexity-consumer",
+  "lastUpdated": "2026-12-10",
+  "summary": "Perplexity's consumer product runs the reverse of its API. AI Data Retention is on by default for Free, Pro and Max, the toggle collects data for AI training, and opting out reaches only data collected afterwards. Perplexity says previously collected training data cannot be deleted, gives no retention period beyond \"as long as necessary\" and 30 days after account deletion, and publishes no human-review statement in the consumer documents we read and no consumer zero-retention control. Comet is covered by the same Privacy Notice under separate Browser Terms. The Privacy Notice names the United States among processing countries and offers no residency commitment. Enterprise Pro and Enterprise Max sit under separate Enterprise Terms and are not part of this consumer page. The rating is Caution: training is on by default, but the opt-out is a real self-serve setting and no High Risk trigger is documented.",
+  "corporate": {
+    "entity": "Perplexity AI, Inc.",
+    "jurisdiction": "United States (California)",
+    "address": "2261 Market Street, Ste. 14441, San Francisco, CA 94114, USA",
+    "governingLaw": "California, without regard to conflict of laws rules",
+    "disputeResolution": "JAMS arbitration with a class-action waiver and a stated right to opt out; court claims go to state or federal courts in San Francisco, California",
+    "euUkRep": "VeraSafe Ireland Ltd. for the EU and VeraSafe United Kingdom Ltd. for the UK; VeraSafe also acts as Perplexity's data protection officer",
+    "privacyContact": "Perplexity Help Center and Data Request Form; grc@perplexity.ai on the Trust Center"
+  },
+  "sources": [
+    {
+      "title": "Data Collection at Perplexity",
+      "url": "https://www.perplexity.ai/help-center/en/articles/11564572-data-collection-at-perplexity",
+      "role": "faq",
+      "fetchMethod": "firecrawl",
+      "effectiveDate": "2026-11-20",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Last modified November 20, 2026. States the consumer default, the toggle path, the forward-looking limit, the inability to delete earlier training data, and the Enterprise contrast."
+    },
+    {
+      "title": "Perplexity Privacy Notice",
+      "url": "https://www.perplexity.ai/hub/legal/privacy-notice",
+      "role": "privacy",
+      "fetchMethod": "firecrawl",
+      "effectiveDate": "2026-10-23",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Last updated October 23, 2026. Covers the websites, app and Comet; excludes Enterprise and API data; lists model improvement as a purpose, targeted-advertising recipients, a necessity-based retention rule, and US-inclusive transfers."
+    },
+    {
+      "title": "Perplexity Terms of Service (version last updated January 23, 2026)",
+      "url": "https://www.perplexity.ai/hub/legal/terms-of-service-prior-2026-01-23",
+      "role": "terms",
+      "fetchMethod": "firecrawl",
+      "effectiveDate": "2026-01-23",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "The version binding on 2026-12-10. Excludes the API and Perplexity Pro for Enterprise. The content licence says operate, improve, promote and provide, and never names model training."
+    },
+    {
+      "title": "Perplexity Terms of Service (effective January 1, 2027)",
+      "url": "https://www.perplexity.ai/hub/legal/terms-of-service",
+      "role": "terms",
+      "fetchMethod": "firecrawl",
+      "effectiveDate": "2027-01-01",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "The live Terms page now carries this version and links to the current January 23, 2026 text. Still excludes the API and Perplexity Enterprise. The content licence is unchanged."
+    },
+    {
+      "title": "Comet Terms of Service",
+      "url": "https://www.perplexity.ai/hub/legal/comet-terms-of-service",
+      "role": "terms",
+      "fetchMethod": "firecrawl",
+      "effectiveDate": "2025-07-08",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Last updated July 8, 2025. Separate Browser Terms that incorporate the consumer Terms except as modified, exclude the websites, account data, API and Enterprise Pro, and point to a dedicated Comet privacy notice."
+    },
+    {
+      "title": "Self-Serve Data Options",
+      "url": "https://www.perplexity.ai/hub/legal/self-serve-data-options",
+      "role": "retention",
+      "fetchMethod": "firecrawl",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Undated. Sets out export and deletion, the 30-day account erasure window, 30-day default file retention, and local Comet browsing-data deletion."
+    },
+    {
+      "title": "How long Perplexity retains your search and personal data",
+      "url": "https://www.perplexity.ai/help-center/en/articles/10354873-how-long-does-perplexity-retain-my-search-history-profile-data-and-personal-information",
+      "role": "retention",
+      "fetchMethod": "keenable",
+      "effectiveDate": "2026-08-25",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Published August 25, 2026. Says personal information is retained while the account is active and removed from servers within 30 days of account deletion."
+    },
+    {
+      "title": "Where did my sessions go?",
+      "url": "https://www.perplexity.ai/help-center/en/articles/12637451-where-did-my-threads-go",
+      "role": "other",
+      "fetchMethod": "firecrawl",
+      "effectiveDate": "2026-11-23",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Last modified November 23, 2026. Sets the 24-hour life of Incognito sessions, the 14-day life of logged-out sessions, and temporary-session behaviour when personal context is attached."
+    },
+    {
+      "title": "Are third-party model providers training on my data?",
+      "url": "https://www.perplexity.ai/help-center/en/articles/10354963-are-third-party-model-providers-training-on-my-data",
+      "role": "faq",
+      "fetchMethod": "firecrawl",
+      "effectiveDate": "2026-09-14",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Last modified September 14, 2026. Says Perplexity's agreements with providers such as OpenAI and Anthropic bar training on Perplexity data and bar retention for that purpose."
+    },
+    {
+      "title": "What data does Perplexity collect about me?",
+      "url": "https://www.perplexity.ai/help-center/en/articles/10354855-what-data-does-perplexity-collect-about-me",
+      "role": "faq",
+      "fetchMethod": "firecrawl",
+      "effectiveDate": "2026-11-20",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Last modified November 20, 2026. Repeats the AI learning opt-out path and says personal information is shared with service providers, subject to the Privacy Notice."
+    },
+    {
+      "title": "Perplexity Trust Center subprocessors",
+      "url": "https://trust.perplexity.ai/subprocessors",
+      "role": "subprocessors",
+      "fetchMethod": "keenable",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "23 entries, every one listed in the United States. Includes OpenAI, Anthropic, xAI, Google Cloud, Amazon Bedrock and Microsoft Azure as model or cloud subprocessors."
+    }
+  ],
+  "matrix": [
+    {
+      "label": "Perplexity Free",
+      "processor": "Perplexity AI, Inc. (controller)",
+      "training": "On by default; the AI data retention toggle stops future collection only",
+      "retention": "While the account is active; 30 days after account deletion; uploaded files 30 days; earlier training data cannot be removed",
+      "zdr": "Not offered",
+      "hipaa": "No consumer BAA published",
+      "notes": "Governed by the consumer Terms and Privacy Notice. The consumer Terms exclude the API and Enterprise.",
+      "sourceUrl": "https://www.perplexity.ai/help-center/en/articles/11564572-data-collection-at-perplexity"
+    },
+    {
+      "label": "Perplexity Pro",
+      "processor": "Perplexity AI, Inc. (controller)",
+      "training": "Same default as Free; paying does not change the training setting",
+      "retention": "Same as Free",
+      "zdr": "Not offered",
+      "hipaa": "No consumer BAA published",
+      "notes": "The help centre names Pro explicitly in the on-by-default statement.",
+      "sourceUrl": "https://www.perplexity.ai/help-center/en/articles/11564572-data-collection-at-perplexity"
+    },
+    {
+      "label": "Perplexity Max",
+      "processor": "Perplexity AI, Inc. (controller)",
+      "training": "Same default as Free; paying does not change the training setting",
+      "retention": "Same as Free",
+      "zdr": "Not offered",
+      "hipaa": "No consumer BAA published",
+      "notes": "The help centre names Max explicitly in the on-by-default statement.",
+      "sourceUrl": "https://www.perplexity.ai/help-center/en/articles/11564572-data-collection-at-perplexity"
+    },
+    {
+      "label": "Comet browser",
+      "processor": "Perplexity AI, Inc. (controller)",
+      "training": "Not stated separately for browsing data; the Privacy Notice lists model improvement as a purpose",
+      "retention": "Local browsing data until cleared; synced history and account data follow the Privacy Notice and the 30-day account erasure window",
+      "zdr": "Not offered",
+      "notes": "Separate Browser Terms incorporate the consumer Terms except as modified and exclude the websites, account data, API and Enterprise Pro. The notice records browsing history when Comet is used with a synced account and stores some data locally.",
+      "sourceUrl": "https://www.perplexity.ai/hub/legal/comet-terms-of-service"
+    },
+    {
+      "label": "Incognito sessions (app and website)",
+      "processor": "Perplexity AI, Inc.",
+      "training": "Not stated for Incognito content",
+      "retention": "Expire after 24 hours and are not saved across sessions",
+      "zdr": "Not offered",
+      "notes": "Incognito hides activity from the account history and library, but it is not a zero-retention or no-training promise.",
+      "sourceUrl": "https://www.perplexity.ai/help-center/en/articles/12637451-where-did-my-threads-go"
+    },
+    {
+      "label": "Logged-out sessions",
+      "processor": "Perplexity AI, Inc.",
+      "training": "Not stated; there is no account toggle to turn off",
+      "retention": "Expire after 14 days and are not recoverable",
+      "zdr": "Not offered",
+      "notes": "Included because signed-out use has no AI data retention setting to change.",
+      "sourceUrl": "https://www.perplexity.ai/help-center/en/articles/12637451-where-did-my-threads-go"
+    },
+    {
+      "label": "Enterprise Pro and Enterprise Max (business tiers, for contrast)",
+      "processor": "Perplexity AI, Inc. under the Enterprise Terms",
+      "training": "Never used for training Perplexity's models",
+      "retention": "Uploaded files 7 days; custom session retention for organisations with 50 or more Enterprise Pro seats or one Enterprise Max seat",
+      "zdr": "Contractual zero-retention and zero-training terms with model providers",
+      "hipaa": "Not stated in the consumer help article",
+      "notes": "A separate business contract, not part of this consumer row. If an organisation downgrades to Free, the help centre says its data follows the consumer default.",
+      "sourceUrl": "https://www.perplexity.ai/help-center/en/articles/11564572-data-collection-at-perplexity"
+    },
+    {
+      "label": "Third-party models used by Perplexity",
+      "processor": "Perplexity AI, with the named model provider",
+      "training": "Perplexity's agreements bar providers from training on Perplexity data",
+      "retention": "Provider retention terms still apply",
+      "zdr": "Not a consumer control",
+      "notes": "The help centre says agreements with providers such as OpenAI and Anthropic prohibit training on Perplexity data and bar retention for that purpose.",
+      "sourceUrl": "https://www.perplexity.ai/help-center/en/articles/10354963-are-third-party-model-providers-training-on-my-data"
+    }
+  ],
+  "contractGaps": [
+    {
+      "topic": "The live Terms page is the 2027 version, not the text binding today",
+      "severity": "gap",
+      "summary": "The URL most readers reach now serves a version effective January 1, 2027 and describes the January 23, 2026 text as the current Terms. Until the new version takes effect, the January 23, 2026 text is the binding consumer contract. Perplexity does not reconcile the two on the page beyond that link.",
+      "quote": "Effective: January 1, 2027",
+      "contractSource": "https://www.perplexity.ai/hub/legal/terms-of-service",
+      "docSource": "https://www.perplexity.ai/hub/legal/terms-of-service-prior-2026-01-23"
+    },
+    {
+      "topic": "Help centre limits sharing to service providers; the Privacy Notice lists advertising partners",
+      "severity": "conflict",
+      "summary": "The data collection article says information is only shared with trusted service providers or when required by law. The Privacy Notice lists advertising partners as recipients for targeted advertising and says Perplexity may share data with third parties to measure advertising performance. The Privacy Notice is the operative privacy disclosure and its recipient table is specific, so it governs how the data is actually shared.",
+      "quote": "Information is only shared with trusted service providers (payment processors, customer support) or when required by law.",
+      "contractSource": "https://www.perplexity.ai/hub/legal/privacy-notice",
+      "docSource": "https://www.perplexity.ai/help-center/en/articles/11564572-data-collection-at-perplexity"
+    },
+    {
+      "topic": "The training opt-out cannot reach data already collected",
+      "severity": "carve-out",
+      "summary": "Turning off AI data retention stops future collection only. Perplexity says previously collected training data cannot be deleted or removed, so the account deletion route does not clear the training copy even though it removes the account within 30 days.",
+      "quote": "Previously collected training data cannot be deleted or removed",
+      "contractSource": "https://www.perplexity.ai/hub/legal/privacy-notice",
+      "docSource": "https://www.perplexity.ai/help-center/en/articles/11564572-data-collection-at-perplexity"
+    },
+    {
+      "topic": "The consumer Terms licence never names model training",
+      "severity": "gap",
+      "summary": "The content licence covers operating, improving, promoting and providing the service. It does not mention training, so the training permission rests on the Privacy Notice's model-improvement purpose and the help centre's description of the toggle. A reader of the Terms alone would not find a training clause.",
+      "quote": "you grant us a license to access, use, host, cache, store, reproduce, transmit, display, publish, distribute, and modify Your Content to operate, improve, promote and provide the Services",
+      "contractSource": "https://www.perplexity.ai/hub/legal/terms-of-service-prior-2026-01-23",
+      "docSource": "https://www.perplexity.ai/hub/legal/privacy-notice"
+    },
+    {
+      "topic": "Comet's dedicated privacy notice address resolves to the general notice",
+      "severity": "gap",
+      "summary": "The Browser Terms say a Comet privacy notice describes information collected in the browser. The link text names a Comet notice but the destination is the general Privacy Notice, which also covers Comet. The Browser Terms themselves exclude the Perplexity websites and account data, so three documents have to be read together.",
+      "quote": "the Privacy Notice located at https://www.perplexity.ai/hub/legal/comet-privacy-notice describes how we handle information collected about you when you use Comet.",
+      "contractSource": "https://www.perplexity.ai/hub/legal/comet-terms-of-service",
+      "docSource": "https://www.perplexity.ai/hub/legal/privacy-notice"
+    },
+    {
+      "topic": "No human-review statement in the consumer documents",
+      "severity": "gap",
+      "summary": "The consumer Privacy Notice, Terms, Comet Terms and the help articles we read do not say whether Perplexity staff or contractors can read consumer conversations, or under what safeguards. The notice describes service-provider access and legal disclosure but names no reviewer. Silence is not a promise that no one reads a chat.",
+      "docSource": "https://www.perplexity.ai/hub/legal/privacy-notice"
+    },
+    {
+      "topic": "No consumer retention period and no consumer zero-retention option",
+      "severity": "gap",
+      "summary": "The Privacy Notice keeps personal data only as long as necessary without stating a period. Contractual zero data retention is offered to Enterprise and API customers under written agreements, not to Free, Pro or Max users. A consumer cannot derive a maximum retention period from the contract.",
+      "quote": "We keep your personal data for only as long as necessary to fulfil the purposes in this Notice unless a longer retention period is required or permitted by law.",
+      "contractSource": "https://www.perplexity.ai/hub/legal/privacy-notice",
+      "docSource": "https://www.perplexity.ai/help-center/en/articles/11564572-data-collection-at-perplexity"
+    }
+  ],
+  "subprocessors": {
+    "listType": "public",
+    "url": "https://trust.perplexity.ai/subprocessors",
+    "count": 23,
+    "summary": "23 subprocessors, every one listed at a United States location. The list mixes model providers, cloud hosts, analytics, payments, integration and marketing tools. It is published for the Trust Center as a whole; the consumer Privacy Notice does not say which entries process consumer data.",
+    "namedVendors": [
+      "Airbyte",
+      "Amazon Bedrock",
+      "Amazon Web Services",
+      "Anthropic",
+      "Cloudflare",
+      "Datafold",
+      "ElevenLabs",
+      "Fivetran",
+      "Google Cloud",
+      "Hex",
+      "Loops.so",
+      "Merge",
+      "Metronome",
+      "Microsoft Azure",
+      "OpenAI",
+      "Omni Analytics",
+      "Pipedream",
+      "Polytomic",
+      "Stripe",
+      "xAI",
+      "Snowflake",
+      "Datadog",
+      "ClickHouse"
+    ]
+  },
+  "changelog": [
+    {
+      "date": "2026-12-10",
+      "title": "Consumer surface separated from the API row",
+      "summary": "This is the first consumer dossier for Perplexity. The consumer default is the reverse of the API: AI Data Retention is on by default for Free, Pro and Max and the toggle collects data for training, while the API Terms bar training on Customer Content. The opt-out is prospective, earlier training data cannot be removed, retention is necessity-based, and no consumer zero-retention or human-review commitment is published. Comet is covered by the same Privacy Notice under separate Browser Terms. The live Terms page now serves a January 1, 2027 version, so the January 23, 2026 text remains the binding contract until then.",
+      "sourceUrl": "https://www.perplexity.ai/help-center/en/articles/11564572-data-collection-at-perplexity",
+      "quotes": [
+        {
+          "label": "Consumer default",
+          "text": "For Free, Perplexity Pro and Perplexity Max users, AI Data Retention is enabled by default."
+        },
+        {
+          "label": "What the toggle does",
+          "text": "If the toggle is enabled, your data is being collected for AI training"
+        },
+        {
+          "label": "Forward-looking only",
+          "text": "Opt-outs only apply to data collected after the opt-out date"
+        },
+        {
+          "label": "Live Terms page",
+          "text": "Effective: January 1, 2027"
+        }
+      ]
+    }
+  ]
+}

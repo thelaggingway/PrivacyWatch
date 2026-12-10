@@ -1,0 +1,249 @@
+{
+  "providerId": "fish-audio",
+  "lastUpdated": "2026-12-10",
+  "summary": "Fish Audio has a documented contract split that the 2026-09-30 row does not capture. The public Terms of Use still authorize training on Usage Data and Content with no opt-out, and that remains the basis for the public API's High Risk rating. The Customer Agreement last updated August 10, 2026 does not expressly name model training on Customer Materials. It licenses those materials to provide or improve the Services, allows Aggregated Data to improve its Models, and adds opt-in Zero Data Retention for eligible services under which no training or model improvement is allowed. Section 4.4 expressly controls over the agreement's general improvement licences while ZDR is enabled. The enterprise FAQ, a marketing page rather than a contract, says data stays in the United States by default and inference runs from U.S. and Asia-Pacific edge regions including Tokyo. No primary source reviewed states a China processing, storage, or ownership link. Public retention remains purpose-based; the Customer Agreement gives request-only retention and deletion under ZDR, excludes several data classes, and offers self-hosted deployment where the customer sets its own retention policy.",
+  "corporate": {
+    "entity": "Hanabi AI Inc. (doing business as Fish Audio)",
+    "jurisdiction": "Delaware, United States",
+    "address": "1111B S Governors Ave STE 48109 Dover, DE 19904, United States",
+    "parentEntity": "No parent company or ownership link is stated in the Terms of Use, Privacy Policy, Customer Agreement, Enterprise FAQ, or developer guides reviewed.",
+    "governingLaw": "The Customer Agreement specifies the laws of the State of Delaware, excluding conflict-of-laws rules that would send the matter elsewhere.",
+    "disputeResolution": "The Customer Agreement consent clause names the Federal and state courts located in New Castle County, Delaware.",
+    "privacyContact": "support@fish.audio; Customer Agreement notices go to business@fish.audio",
+    "euUkRep": "No EU or UK representative is named in the documents reviewed."
+  },
+  "sources": [
+    {
+      "title": "Terms of Use",
+      "url": "https://fish.audio/terms/",
+      "role": "terms",
+      "fetchMethod": "html",
+      "effectiveDate": "2024-08-18",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "The providers.json source URL https://fish.audio/terms now redirects only to this trailing-slash URL. Body text is embedded in the server-rendered HTML. These are the general public terms, not the enterprise agreement."
+    },
+    {
+      "title": "Privacy Policy",
+      "url": "https://fish.audio/privacy/",
+      "role": "privacy",
+      "fetchMethod": "html",
+      "effectiveDate": "2024-08-28",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Server-rendered HTML. It describes purposes and categories but names no fixed API retention period and no processing country."
+    },
+    {
+      "title": "Customer Agreement",
+      "url": "https://fish.audio/enterprise-terms/",
+      "role": "terms",
+      "fetchMethod": "html",
+      "effectiveDate": "2026-08-10",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "A separate agreement for customers, paid accounts, subscriptions, and Order Forms. It defines APIs, Customer Materials, Aggregated Data, and opt-in ZDR. The providers.json URL https://fish.audio/terms does not point to this document."
+    },
+    {
+      "title": "Enterprise FAQ",
+      "url": "https://fish.audio/enterprise/",
+      "role": "faq",
+      "fetchMethod": "html",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Marketing page with the only live primary-source statement of default storage location, edge inference regions, ZDR availability, SOC 2 status, and BAA availability. It is not itself a contract."
+    },
+    {
+      "title": "Voice Cloning (native Markdown)",
+      "url": "https://docs.fish.audio/features/voice-cloning",
+      "role": "catalog",
+      "fetchMethod": "native-md",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Native .md endpoint. Documents private-by-default API voice models, instant clones, and publishing behaviour. It contains no retention period or model-training opt-out."
+    },
+    {
+      "title": "Professional Voice Clone (native Markdown)",
+      "url": "https://docs.fish.audio/overview/platform/create-voice/professional-voice-clone",
+      "role": "catalog",
+      "fetchMethod": "native-md",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Web-app-only professional cloning flow. It requires speaker-permission confirmation before release and says training takes 10 to 30 minutes. It publishes no separate voice-cloning legal terms."
+    },
+    {
+      "title": "Self-hosting introduction (native Markdown)",
+      "url": "https://docs.fish.audio/developer-guide/self-hosting/introduction",
+      "role": "catalog",
+      "fetchMethod": "native-md",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "States that enterprise self-hosting puts the cluster, network boundary, and data under customer control, including an air-gapped mode. This is documentation rather than a signed agreement."
+    },
+    {
+      "title": "Dropline Privacy Policy",
+      "url": "https://dropline.fish.audio/privacy",
+      "role": "privacy",
+      "fetchMethod": "html",
+      "effectiveDate": "2026-10-10",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Separate product privacy policy, included only because it is another provider-owned statement about company location and processing. It does not govern the hosted TTS API."
+    }
+  ],
+  "matrix": [
+    {
+      "label": "Public pay-as-you-go cloud API (Terms of Use)",
+      "processor": "Hanabi AI Inc.",
+      "training": "On — the public Terms authorize use of Usage Data and Content to develop, train, or enhance models, and publish no training opt-out",
+      "retention": "Purpose-based — no fixed API or Content deletion period is published",
+      "zdr": "Not documented in the public Terms or Privacy Policy",
+      "hipaa": "Not addressed in the public Terms",
+      "notes": "This is the tier represented by the existing providers.json row. The enterprise Customer Agreement is not incorporated into the quoted public-authorization sentence.",
+      "sourceUrl": "https://fish.audio/terms/"
+    },
+    {
+      "label": "Enterprise Customer Agreement API, ZDR not enabled",
+      "processor": "Hanabi AI Inc.",
+      "training": "Unspecified for model training — the agreement licenses Customer Materials to provide or improve the Services and lets Fish Audio use Aggregated Data, including to improve its Models; it never expressly says Customer Materials train a model",
+      "retention": "No fixed period — the customer controls exports and backups, and Fish Audio performs routine backups",
+      "zdr": "Available only when the customer enables it for ZDR-eligible services",
+      "hipaa": "Enterprise marketing says a BAA can be signed for qualifying workloads",
+      "notes": "Section 4.4 changes these defaults only while ZDR is enabled. Customer Materials remain the customer's property under Section 4.2.",
+      "sourceUrl": "https://fish.audio/enterprise-terms/"
+    },
+    {
+      "label": "Enterprise Customer Agreement API, ZDR enabled",
+      "processor": "Hanabi AI Inc.",
+      "training": "Off while enabled — the agreement bars training, fine-tuning, development, testing, or other improvement of any model from Customer Materials",
+      "retention": "Request-only — deletion follows in the ordinary course, with narrow transient, cache, hash, and routine-backup allowances",
+      "zdr": "Opt-in, enterprise, and limited to designated eligible services; change applies prospectively",
+      "hipaa": "Enterprise marketing says qualifying workloads can receive a BAA",
+      "notes": "ZDR excludes earlier derived data, Feedback, legally required retention, non-content metadata, and third-party tools or integrations the customer elects to use. Features that require retention can disable ZDR coverage.",
+      "sourceUrl": "https://fish.audio/enterprise-terms/"
+    },
+    {
+      "label": "Voice cloning through the API",
+      "processor": "Hanabi AI Inc.",
+      "training": "A persistent clone is trained from the submitted samples by design; the hosted-platform training terms otherwise depend on which contract applies",
+      "retention": "No published deletion period for voice models; visibility is private by default",
+      "zdr": "Eligibility for a voice-cloning feature under ZDR is not documented",
+      "hipaa": "Not addressed for voice cloning",
+      "notes": "Instant clones pass reference audio with each generation. Professional Voice Clone is web-app only and requires the creator to confirm speaker permission before release.",
+      "sourceUrl": "https://docs.fish.audio/features/voice-cloning"
+    },
+    {
+      "label": "Enterprise self-hosted speech stack",
+      "processor": "Customer-operated infrastructure",
+      "training": "Determined by the customer inside its own boundary",
+      "retention": "Customer's own retention policy",
+      "zdr": "Not applicable because the hosted request path is removed",
+      "hipaa": "Customer-controlled environment; enterprise marketing mentions HIPAA-aligned configurations",
+      "notes": "Deployment is enabled under an enterprise agreement. Online and Networked Ledger billing modes still make outbound connections to Fish Audio; the air-gapped mode needs no outbound access at runtime.",
+      "sourceUrl": "https://docs.fish.audio/developer-guide/self-hosting/introduction"
+    }
+  ],
+  "contractGaps": [
+    {
+      "topic": "The public Terms expressly allow training while the Customer Agreement leaves model training on Customer Materials unspecified",
+      "severity": "gap",
+      "summary": "The public Terms authorize training on Usage Data and Content with no opt-out. The Customer Agreement does not expressly say that Customer Materials train a model: it licenses them to provide or improve the Services, allows Aggregated Data to improve Models, and then gives opt-in ZDR precedence over those clauses. Each document binds the users who accept it. The Customer Agreement becomes effective when a customer accepts it, creates or renews a paid account, or signs an Order Form; users who only accept the public Terms remain on the public training grant.",
+      "quote": "In the event of any conflict between this Section 4.4 and Sections 4.2 or 4.3, this Section 4.4 will control for so long as ZDR is enabled.",
+      "contractSource": "https://fish.audio/enterprise-terms/",
+      "docSource": "https://fish.audio/terms/"
+    },
+    {
+      "topic": "ZDR is opt-in and does not cover everything processed around a request",
+      "severity": "carve-out",
+      "summary": "ZDR applies only while enabled, only to ZDR-eligible services, and only prospectively. Data derived before activation, Feedback, legally required retention, billing and security metadata, and third-party tools remain outside it. Enabling a feature that needs retention removes ZDR coverage for the materials that feature handles.",
+      "quote": "ZDR applies only to Customer Materials processed through the Services while ZDR is enabled for Customer. ZDR does not apply to:",
+      "contractSource": "https://fish.audio/enterprise-terms/"
+    },
+    {
+      "topic": "Aggregated Data can feed models even under the Customer Agreement",
+      "severity": "carve-out",
+      "summary": "When ZDR is off, the Customer Agreement lets Fish Audio build Aggregated Data from Customer Materials and use it to improve its Models, subject to a de-identification condition. This is an improvement right distinct from the public terms' training authorization.",
+      "quote": "otherwise use Aggregated Data for its lawful business purposes and as permitted under the Agreement, including to improve its Models; provided that such Aggregated Data does not identify Customer or Customer’s Confidential Information.",
+      "contractSource": "https://fish.audio/enterprise-terms/"
+    },
+    {
+      "topic": "No fixed retention period in the public privacy documents",
+      "severity": "gap",
+      "summary": "The Privacy Policy uses a purpose-based formula and retains Content as long as needed for systems to work. The Customer Agreement's ZDR section supplies the only concrete hosted deletion promise, and it applies only while the setting is active.",
+      "quote": "We retain Content as long as we need it to ensure that our systems are working appropriately, effectively and efficiently.",
+      "contractSource": "https://fish.audio/privacy/",
+      "docSource": "https://fish.audio/enterprise-terms/"
+    },
+    {
+      "topic": "Processing location appears only in enterprise marketing, not in the legal terms",
+      "severity": "gap",
+      "summary": "The public Terms and Privacy Policy name a Delaware entity and a Dover address but do not identify where hosted API data is stored. The Enterprise FAQ says data stays in the United States by default and inference also runs from Asia-Pacific edge regions including Tokyo. No primary source reviewed states a China data-centre, China processing, or Chinese parent relationship, so no China connection is recorded here.",
+      "quote": "By default your data stays in the United States, hosted on Google Cloud with Cloudflare R2 storage, and inference runs from edge regions in the U.S. and Asia-Pacific (Tokyo) so your users get low latency wherever they are.",
+      "contractSource": "https://fish.audio/enterprise/",
+      "docSource": "https://fish.audio/privacy/"
+    },
+    {
+      "topic": "Compliance statements sit outside the contract",
+      "severity": "gap",
+      "summary": "The Enterprise FAQ says the SOC 2 Type II audit is underway and that the report will only be available under NDA after completion. The same page offers a BAA for qualifying healthcare workloads. Neither statement appears in the Terms of Use or Customer Agreement, and no public subprocessor list is published.",
+      "quote": "Our SOC 2 Type II audit is currently underway, and the report will be available to customers under NDA once it is complete.",
+      "contractSource": "https://fish.audio/enterprise/",
+      "docSource": "https://fish.audio/enterprise-terms/"
+    },
+    {
+      "topic": "Voice cloning has a permission warning but no separate legal terms",
+      "severity": "undefined-term",
+      "summary": "The Professional Voice Clone guide tells creators to confirm that they own the voice or have the speaker's consent, but the guide is not a contract and no separate voice-cloning terms are published. The API voice-cloning guide describes private-by-default visibility, which controls access rather than retention or model-training use.",
+      "quote": "You must have permission to clone the voice: you own it, or you have the speaker's consent. You confirm this before you release the voice.",
+      "contractSource": "https://docs.fish.audio/overview/platform/create-voice/professional-voice-clone"
+    }
+  ],
+  "subprocessors": {
+    "listType": "silent",
+    "summary": "No subprocessor list or trust centre is published. The Enterprise FAQ names Google Cloud hosting and Cloudflare R2 storage; the Privacy Policy names Stripe as the payment-processing partner. The Privacy Policy otherwise refers to service providers, advertising partners, analytics partners, and business partners without naming them, and does not give an advance-notice period for changes.",
+    "namedVendors": [
+      "Google Cloud",
+      "Cloudflare R2",
+      "Stripe, Inc."
+    ]
+  },
+  "changelog": [
+    {
+      "date": "2026-08-10",
+      "title": "Customer Agreement supplies the first documented training and retention opt-out",
+      "summary": "The live Customer Agreement carries an August 10, 2026 update date and materially changes the picture recorded on 2026-09-30. Section 4.4 defines opt-in ZDR for eligible services, bars training and other model improvement on covered Customer Materials, and expressly overrides the agreement's general improvement licences while enabled. The public Terms of Use and Privacy Policy have kept their 2024 dates and still contain the default training grant and purpose-based retention formula.",
+      "sourceUrl": "https://fish.audio/enterprise-terms/",
+      "comparedTo": "2026-09-30",
+      "quotes": [
+        {
+          "label": "Customer Agreement update date",
+          "text": "Last updated August 10, 2026"
+        },
+        {
+          "label": "Section 4.4(b)(ii) — ZDR and training",
+          "text": "Fish Audio will not use Customer Materials to train, fine-tune, develop, test, or otherwise improve any Model, artificial intelligence or machine-learning model, or the Services; and"
+        },
+        {
+          "label": "Section 4.4(e) — precedence",
+          "text": "In the event of any conflict between this Section 4.4 and Sections 4.2 or 4.3, this Section 4.4 will control for so long as ZDR is enabled."
+        }
+      ]
+    },
+    {
+      "date": "2026-12-10",
+      "title": "Enterprise FAQ provides a hosting-location statement absent from the legal documents",
+      "summary": "A fresh read of the provider-owned enterprise page gives the first explicit default-storage statement found for Fish Audio. It says data stays in the United States by default, names Google Cloud and Cloudflare R2, and describes inference from U.S. and Asia-Pacific edge regions including Tokyo. The same page frames regional residency and ZDR as enterprise-contract options and mentions self-hosting as a way to keep data inside the customer's environment.",
+      "sourceUrl": "https://fish.audio/enterprise/",
+      "comparedTo": "2026-09-30",
+      "quotes": [
+        {
+          "label": "Enterprise FAQ hosting answer",
+          "text": "By default your data stays in the United States, hosted on Google Cloud with Cloudflare R2 storage, and inference runs from edge regions in the U.S. and Asia-Pacific (Tokyo) so your users get low latency wherever they are."
+        },
+        {
+          "label": "Enterprise FAQ self-hosting answer",
+          "text": "if your data has to stay inside a specific country or region, the self-hosted enterprise tier runs fully inside your own infrastructure, so nothing ever leaves your environment."
+        }
+      ]
+    }
+  ]
+}

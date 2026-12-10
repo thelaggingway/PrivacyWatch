@@ -1,0 +1,230 @@
+{
+  "providerId": "liquid-ai",
+  "lastUpdated": "2026-12-10",
+  "summary": "Liquid AI replaced its short 2024 beta terms. The Terms of Service and the Privacy Policy are both dated September 30, 2026, and the training licence survived the rewrite: a customer grants Liquid a worldwide, non-exclusive, royalty-free licence to use Your Content to develop and improve its models, “including through training, fine-tuning, evaluation, and testing.” The 2024 perpetuity wording is gone from the content licence, and retention is now “as reasonably necessary” with no period, but there is still no training opt-out. Liquid publishes no data processing addendum and no subprocessor list: its trust centre returns no subprocessors and the privacy policy names only vendor categories. Two marketing pages offer more than the contract does. The API page advertises zero data retention for enterprise, and the pricing page says custom on-prem deployments never train on customer data, but neither promise is written into the Terms and the custom agreement is unpublished. Open-weight models run under the LFM Open License and the LEAP SDK is deprecated. Those local paths are not documented as sending prompts to Liquid, but the documents say nothing about telemetry, so only the hosted API and playground can be described with confidence.",
+  "corporate": {
+    "entity": "Liquid AI, Inc.",
+    "jurisdiction": "United States (Delaware corporation; Cambridge, Massachusetts)",
+    "address": "314 Main Street, Cambridge, Massachusetts 02142, United States",
+    "governingLaw": "Massachusetts, without giving effect to conflict-of-law principles",
+    "disputeResolution": "Exclusive state or federal courts in Massachusetts, with a jury-trial waiver and a one-year claims period; no arbitration clause",
+    "privacyContact": "legal@liquid.ai; unauthorized-access notices to support@liquid.ai"
+  },
+  "sources": [
+    {
+      "title": "Liquid AI Terms of Service",
+      "url": "https://www.liquid.ai/terms-conditions",
+      "role": "terms",
+      "fetchMethod": "html",
+      "effectiveDate": "2026-09-30",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Last updated September 30, 2026. The URL cited in providers.json still resolves, but the document it served on that date has been replaced: the 2024 text with section 3.3.4 and the perpetuity language is gone. Section 6 now holds the content licence, the retention paragraph and the service-specific data terms sentence."
+    },
+    {
+      "title": "Liquid AI Privacy Policy",
+      "url": "https://www.liquid.ai/privacy-policy",
+      "role": "privacy",
+      "fetchMethod": "html",
+      "effectiveDate": "2026-09-30",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Last updated September 30, 2026, replacing the July 14, 2025 version cited in providers.json. It lists training and fine-tuning on shared inputs and outputs as a purpose under legitimate interests, and sets retention at as long as necessary with variations by service, account configuration, customer agreement or platform."
+    },
+    {
+      "title": "Liquid API page: Your data, in plain terms",
+      "url": "https://www.liquid.ai/api",
+      "role": "other",
+      "fetchMethod": "html",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Product page without a visible date. States zero data retention for enterprise, that storage of prompts and outputs can be switched off for an organization, and that setup is arranged through sales. The claim does not appear in the Terms or the Privacy Policy."
+    },
+    {
+      "title": "Liquid AI pricing page",
+      "url": "https://www.liquid.ai/pricing",
+      "role": "catalog",
+      "fetchMethod": "html",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Describes the open-weight tiers under the LFM Open License and a Custom model tier with on-prem or OEM deployment. The Custom tier bullet says customer data never leaves the environment and is never used to train models. No public agreement for that tier was found."
+    },
+    {
+      "title": "LFM Open License v1.0",
+      "url": "https://www.liquid.ai/lfm-license",
+      "role": "terms",
+      "fetchMethod": "html",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "The licence for downloadable weights. Apache 2.0 based with a commercial threshold: free commercial use under 10 million USD annual revenue, a paid licence above it. Liquid is out of the inference path when the weights run on customer hardware, and the licence makes no telemetry statement."
+    },
+    {
+      "title": "LFM Open License User Guide",
+      "url": "https://docs.liquid.ai/lfm/help/model-license",
+      "role": "other",
+      "fetchMethod": "native-md",
+      "effectiveDate": "2026-10-15",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Last updated October 15, 2026. Explains the revenue threshold, permits proprietary fine-tunes, and confirms no copyleft requirement."
+    },
+    {
+      "title": "LEAP SDK (archived) overview",
+      "url": "https://docs.liquid.ai/deployment/on-device/sdk/overview",
+      "role": "other",
+      "fetchMethod": "native-md",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "States that the LEAP SDK is deprecated and receives no new releases, and directs new projects to llama.cpp. The leap.liquid.ai host now redirects to the marketing site with a leap-deprecation campaign tag, and liquid.ai/leap redirects to the models page."
+    },
+    {
+      "title": "Liquid AI Trust Center: Subprocessors",
+      "url": "https://trust.liquid.ai/subprocessors",
+      "role": "subprocessors",
+      "fetchMethod": "browser",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Rendered in a browser because the page is a client-side application. The subprocessor view returns no entries. The same trust centre publishes SOC 2 Type II and ISO 27001 material, and its data and privacy controls claim retention and disposal procedures and deletion of customer data when customers leave."
+    }
+  ],
+  "matrix": [
+    {
+      "label": "Hosted API and Liquid Console",
+      "processor": "Liquid AI, Inc.",
+      "training": "On by contract. Customers grant a licence to use Your Content to develop and improve Liquid's models, products and services, including through training, fine-tuning, evaluation and testing. No opt-out is published.",
+      "retention": "As reasonably necessary to provide, secure and improve the services, comply with law, resolve disputes and enforce the agreements. No fixed window, and no obligation to store Your Content.",
+      "zdr": "Not in the contract. The API page advertises zero data retention for enterprise and a storage switch-off arranged through sales, but the Terms contain no such clause.",
+      "hipaa": "Not supported. Customers must not submit protected health information, payment-card data, biometric identifiers or other specially regulated data unless a separate written agreement allows it.",
+      "notes": "This is the surface rated High Risk. The licence is non-exclusive and royalty-free rather than perpetual, but it carries no opt-out and the privacy policy lists the same training purpose independently.",
+      "sourceUrl": "https://www.liquid.ai/terms-conditions"
+    },
+    {
+      "label": "Liquid Playground",
+      "processor": "Liquid AI, Inc.",
+      "training": "On under the Terms of Service, which cover any service that links to them. No separate playground terms were found.",
+      "retention": "Follows the hosted API position: as long as necessary, with variations by service or account configuration. No playground-specific period is published.",
+      "zdr": "Not documented for the playground.",
+      "hipaa": "Not supported under the Terms' restricted-data clause.",
+      "notes": "The playground redirects to a sign-in page, so its own notices were not read. Treat it as part of the hosted service until Liquid publishes terms that say otherwise.",
+      "sourceUrl": "https://www.liquid.ai/terms-conditions"
+    },
+    {
+      "label": "Custom model and on-prem deployment",
+      "processor": "Liquid AI, Inc. with deployment on customer infrastructure",
+      "training": "Off by marketing claim only. The pricing page says Liquid never uses customer data to train models for this tier. The Terms say a separate written agreement controls where one covers the service, and that agreement is not published.",
+      "retention": "Data stays in the customer environment according to the pricing page. No contractual retention text was found.",
+      "zdr": "Implied by on-prem deployment, not documented as a contract term.",
+      "hipaa": "Not published for this tier; the hosted Terms bar regulated data unless a separate agreement allows it.",
+      "notes": "The strongest no-training statement Liquid makes, on a page that is not a contract. Anyone relying on it should obtain the custom agreement first.",
+      "sourceUrl": "https://www.liquid.ai/pricing"
+    },
+    {
+      "label": "Open-weight models under the LFM Open License v1.0",
+      "processor": "The customer or hosting provider",
+      "training": "Not documented by Liquid. The weights run on the operator's system, so Liquid sits outside the inference path and cannot train on those prompts, but neither the licence nor the model documentation addresses telemetry, so this holds only for a deployment confirmed to stay local.",
+      "retention": "Controlled by the operator. Liquid makes no retention commitment because it does not host the inference, and no telemetry or phone-home behaviour is documented either way.",
+      "zdr": "Not a Liquid service. The data boundary is the customer's infrastructure, subject to whatever the runtime itself transmits.",
+      "hipaa": "Not addressed by the model licence.",
+      "notes": "Free commercial use below 10 million USD annual revenue, with a paid licence above it. Fine-tunes can stay proprietary, and there is no copyleft requirement. The licence is silent on telemetry and data collection.",
+      "sourceUrl": "https://www.liquid.ai/lfm-license"
+    },
+    {
+      "label": "LEAP SDK deployments (archived)",
+      "processor": "The customer's application",
+      "training": "Not documented by Liquid. Inference runs on the device and the archived SDK routes model downloads through an optional Liquid model service, but no documentation says whether runtime telemetry exists or whether prompts ever leave the device.",
+      "retention": "Controlled by the application and device. Liquid publishes no retention commitment and no telemetry statement for this path.",
+      "zdr": "Not a Liquid service. The boundary is the device, subject to what the SDK or the application transmits.",
+      "hipaa": "Not addressed by the SDK documentation.",
+      "notes": "The SDK is deprecated and gets no new releases. New projects are directed to llama.cpp with GGUF weights from Hugging Face, which removes the Liquid-operated download path.",
+      "sourceUrl": "https://docs.liquid.ai/deployment/on-device/sdk/overview"
+    }
+  ],
+  "contractGaps": [
+    {
+      "topic": "The custom-deployment no-training promise is not in the contract",
+      "severity": "conflict",
+      "summary": "The pricing page says custom deployments never use customer data to train models, while the public Terms grant exactly that licence for hosted services. The Terms resolve the tension by letting any separate written agreement control, but that agreement is not published, so a buyer cannot check whether the marketing promise is enforceable. Until then the two statements describe different products, not one.",
+      "quote": "If a separate written agreement with Liquid AI covers a Service, that agreement controls to the extent of any conflict.",
+      "contractSource": "https://www.liquid.ai/terms-conditions",
+      "docSource": "https://www.liquid.ai/pricing"
+    },
+    {
+      "topic": "Enterprise zero data retention is advertised but absent from the terms",
+      "severity": "gap",
+      "summary": "The API page offers zero data retention for enterprise and says storage of prompts and outputs can be switched off for an organization. The Terms and the Privacy Policy contain no zero-retention clause, no deletion commitment attached to it, and no process beyond asking sales. A customer who needs the guarantee has a marketing statement, not a contractual one.",
+      "quote": "Zero data retention for enterprise.",
+      "contractSource": "https://www.liquid.ai/api",
+      "docSource": "https://www.liquid.ai/terms-conditions"
+    },
+    {
+      "topic": "No data processing addendum is published",
+      "severity": "gap",
+      "summary": "Liquid names the Terms, the Privacy Policy and any order form as the entire agreement. Neither document contains a data processing addendum, and the Privacy Policy refers to standard contractual clauses only as a transfer safeguard available on request, not as an incorporated annex. Processor obligations appear only in a short paragraph about customer end users, so the terms a business customer would rely on sit outside the public record.",
+      "quote": "These Terms, the Privacy Policy, and any applicable order form constitute the entire agreement concerning the Services and supersede prior communications on that subject.",
+      "contractSource": "https://www.liquid.ai/terms-conditions",
+      "docSource": "https://www.liquid.ai/privacy-policy"
+    },
+    {
+      "topic": "No subprocessor list is published",
+      "severity": "gap",
+      "summary": "The trust centre has a subprocessors section and it returns no entries. The Privacy Policy describes service providers only by category, covering hosting, security, support, analytics and payments. A customer cannot tell which companies process prompts, in which countries, or what notice applies when the list changes.",
+      "quote": "No subprocessors found",
+      "contractSource": "https://trust.liquid.ai/subprocessors",
+      "docSource": "https://www.liquid.ai/privacy-policy"
+    },
+    {
+      "topic": "Retention has no ceiling",
+      "severity": "gap",
+      "summary": "The Terms allow retention as reasonably necessary to improve the services, and the Privacy Policy repeats the standard while adding that periods vary by service, account configuration, customer agreement or platform. No category of content gets a stated period, and the Terms add that Liquid has no obligation to store Your Content. The 2024 perpetuity wording is gone, but nothing replaced it with a limit.",
+      "quote": "We may retain Your Content and Usage Data as reasonably necessary to provide, secure, and improve the Services; comply with law; resolve disputes; and enforce our agreements.",
+      "contractSource": "https://www.liquid.ai/terms-conditions",
+      "docSource": "https://www.liquid.ai/privacy-policy"
+    },
+    {
+      "topic": "Service-specific data terms are promised but never published",
+      "severity": "undefined-term",
+      "summary": "The Terms say specific processing, use and retention terms may apply to certain services or to access through a third-party platform, and that Liquid will follow them. No such terms are linked, so the sentence points at documents a customer cannot read. It also means the training and retention position for a given product can differ from the main Terms without notice on the page.",
+      "quote": "Specific terms about how we process, use, and retain Your Content and Usage Data may apply to certain Services or when you access the Services through a third-party platform.",
+      "contractSource": "https://www.liquid.ai/terms-conditions"
+    },
+    {
+      "topic": "Platform access adds a second contract layer",
+      "severity": "carve-out",
+      "summary": "Liquid's services can be reached through third-party platforms and marketplaces. The platform's terms govern that layer while Liquid's terms govern the underlying service, so one request can be covered by two training and retention regimes. The Terms do not say which one wins if they disagree.",
+      "quote": "Those platforms' terms govern your use of them; these Terms govern your use of the underlying Liquid AI Services.",
+      "contractSource": "https://www.liquid.ai/terms-conditions"
+    }
+  ],
+  "subprocessors": {
+    "listType": "silent",
+    "url": "https://trust.liquid.ai/subprocessors",
+    "summary": "No subprocessor list is published. The trust centre devotes a section to subprocessors and it returns no entries, while the Privacy Policy describes service providers only by function: hosting, technology and communication, security, support, analytics and payments. The Terms contain no subprocessor clause and no notice or objection procedure."
+  },
+  "changelog": [
+    {
+      "date": "2026-12-10",
+      "title": "New terms replace the 2024 beta text; the training licence stays",
+      "summary": "Against the September 30 2026 row, Liquid replaced both instruments. The Terms of Service and Privacy Policy are now dated September 30 2026 rather than September 23 2024 and July 14 2025, and the cited section 3.3.4 with its in-perpetuity language is no longer on the page. The replacement keeps a broad training licence over Your Content with no opt-out, but drops the perpetual framing and sets retention at as reasonably necessary, so the retention label needs to move from perpetuity to indefinite. Nothing was added on the protections the row says are missing: no data processing addendum, no subprocessor list, and no published retention period. Two marketing pages now promise more than the contract: zero data retention for enterprise on the API page, and no training on customer data for custom on-prem deployments on the pricing page. The High Risk rating stands, because training on inputs and outputs remains the default with no opt-out.",
+      "sourceUrl": "https://www.liquid.ai/terms-conditions",
+      "comparedTo": "2026-09-30",
+      "quotes": [
+        {
+          "label": "Live Terms, section 6 (Sep 30 2026)",
+          "text": "You also grant Liquid AI and its affiliates a worldwide, non-exclusive, royalty-free license to use Your Content to develop and improve Liquid AI’s models, products, and services, including through training, fine-tuning, evaluation, and testing."
+        },
+        {
+          "label": "Live Terms, retention (Sep 30 2026)",
+          "text": "We have no obligation to store Your Content, and you are responsible for maintaining any required copies."
+        },
+        {
+          "label": "Live Privacy Policy, training purpose (Sep 30 2026)",
+          "text": "Training, fine-tuning or otherwise enhancing AI models and related technologies using inputs and outputs you share, and Personal Data that may be incidentally included in our training datasets, including for the purposes of enhancing AI models and related technologies, developing new products and services, improving model performance and enhancing the safety and reliability of our systems."
+        },
+        {
+          "label": "Enterprise claim, API page (undated)",
+          "text": "We can switch off storage of prompts and outputs for your organization."
+        }
+      ]
+    }
+  ]
+}

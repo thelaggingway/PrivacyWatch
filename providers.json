@@ -1,7 +1,7 @@
 {
   "meta": {
     "lastUpdated": "2026-12-10",
-    "version": "1.21.0",
+    "version": "1.22.0",
     "description": "PrivacyWatch — LLM data privacy, retention, and model training tracker",
     "maintainer": "WyrdWerk (github.com/thelaggingway/PrivacyWatch)",
     "license": "CC-BY-4.0",
@@ -4008,6 +4008,143 @@
       ]
     },
     {
+      "id": "perplexity-consumer",
+      "name": "Perplexity",
+      "surface": "Perplexity app / Comet",
+      "surfaceType": "consumer",
+      "category": "us-frontier",
+      "categoryLabel": "US Frontier",
+      "rating": "caution",
+      "incident": false,
+      "training": {
+        "label": "On by default",
+        "detail": "Help centre (last modified 2026-11-20): AI Data Retention is on by default for Free, Pro and Max, and \"If the toggle is enabled, your data is being collected for AI training\". The toggle in Settings → Preferences → Artificial Intelligence stops future collection only: \"Opt-outs only apply to data collected after the opt-out date\" and earlier training data cannot be removed. Comet shares the Privacy Notice but has separate Browser Terms. The consumer Terms licence says \"operate, improve, promote\" and never names training.",
+        "default": "on",
+        "optOut": "setting"
+      },
+      "retention": {
+        "label": "Account lifetime; 30 days after deletion",
+        "detail": "Personal information is kept \"as long as your account is active\"; after account deletion it is removed from servers within 30 days, and uploaded files are kept 30 days by default. Training data already collected is the exception: Perplexity says it \"cannot be deleted or removed\". Incognito sessions expire after 24 hours and logged-out sessions after 14 days.",
+        "kind": "until-deleted"
+      },
+      "zdr": {
+        "label": "Not available",
+        "detail": "No consumer zero-retention option. The AI data retention toggle stops future training collection only; Perplexity says data may still be processed for service operation, legal compliance and product improvement. Contractual zero data retention is an Enterprise and API arrangement, not a consumer control.",
+        "status": "none",
+        "access": "none"
+      },
+      "location": {
+        "label": "US named; global otherwise",
+        "flag": "🌐",
+        "detail": "Privacy Notice: data may be transferred, stored and processed in a country other than your residence \"including, but not limited to, the United States\". No consumer residency control and no published residency commitment.",
+        "regions": [
+          "US",
+          "GLOBAL"
+        ]
+      },
+      "sourceUrl": "https://www.perplexity.ai/help-center/en/articles/11564572-data-collection-at-perplexity",
+      "privacyUrl": "https://www.perplexity.ai/hub/legal/privacy-notice",
+      "sourceDate": "2026-12-10",
+      "notes": "Consumer surface only, separate from /p/perplexity-api: the API Terms bar training on Customer Content while the consumer default is on. Enterprise Pro and Enterprise Max are business tiers under Perplexity's Enterprise Terms and are not covered by this row. Comet has separate Browser Terms but the same Privacy Notice. The live consumer Terms page serves a version effective 2027-01-01; the version binding on 2026-12-10 is the 2026-01-23 text. Re-verified 2026-12-10.",
+      "relatedUrls": [
+        "https://www.perplexity.ai/hub/legal/terms-of-service",
+        "https://www.perplexity.ai/hub/legal/terms-of-service-prior-2026-01-23",
+        "https://www.perplexity.ai/hub/legal/comet-terms-of-service",
+        "https://www.perplexity.ai/hub/legal/self-serve-data-options"
+      ],
+      "compliance": {
+        "dpa": "silent",
+        "soc2": "silent",
+        "hipaaBaa": "silent"
+      },
+      "incidents": [],
+      "evidence": [
+        {
+          "field": "training",
+          "url": "https://www.perplexity.ai/help-center/en/articles/11564572-data-collection-at-perplexity",
+          "quote": "For Free, Perplexity Pro and Perplexity Max users, AI Data Retention is enabled by default.",
+          "retrieved": "2026-12-10"
+        },
+        {
+          "field": "training",
+          "url": "https://www.perplexity.ai/help-center/en/articles/11564572-data-collection-at-perplexity",
+          "quote": "If the toggle is enabled, your data is being collected for AI training",
+          "retrieved": "2026-12-10"
+        },
+        {
+          "field": "training",
+          "url": "https://www.perplexity.ai/help-center/en/articles/11564572-data-collection-at-perplexity",
+          "quote": "Opt-outs only apply to data collected after the opt-out date",
+          "retrieved": "2026-12-10"
+        },
+        {
+          "field": "training",
+          "url": "https://www.perplexity.ai/hub/legal/privacy-notice",
+          "quote": "Improve or create services and products, including our AI models.",
+          "retrieved": "2026-12-10"
+        },
+        {
+          "field": "training",
+          "url": "https://www.perplexity.ai/help-center/en/articles/10354963-are-third-party-model-providers-training-on-my-data",
+          "quote": "No, Perplexity’s agreements with third party model providers like OpenAI and Anthropic prohibit using Perplexity data for training their models.",
+          "retrieved": "2026-12-10"
+        },
+        {
+          "field": "training",
+          "url": "https://www.perplexity.ai/hub/legal/terms-of-service-prior-2026-01-23",
+          "quote": "you grant us a license to access, use, host, cache, store, reproduce, transmit, display, publish, distribute, and modify Your Content to operate, improve, promote and provide the Services",
+          "retrieved": "2026-12-10"
+        },
+        {
+          "field": "retention",
+          "url": "https://www.perplexity.ai/help-center/en/articles/10354873-how-long-does-perplexity-retain-my-search-history-profile-data-and-personal-information",
+          "quote": "We retain your personal information as long as your account is active. If you delete your account, your personal information will be removed from our servers within 30 days.",
+          "retrieved": "2026-12-10"
+        },
+        {
+          "field": "retention",
+          "url": "https://www.perplexity.ai/help-center/en/articles/11564572-data-collection-at-perplexity",
+          "quote": "Previously collected training data cannot be deleted or removed",
+          "retrieved": "2026-12-10"
+        },
+        {
+          "field": "retention",
+          "url": "https://www.perplexity.ai/hub/legal/self-serve-data-options",
+          "quote": "Files are kept for 30 days by default.",
+          "retrieved": "2026-12-10"
+        },
+        {
+          "field": "retention",
+          "url": "https://www.perplexity.ai/help-center/en/articles/12637451-where-did-my-threads-go",
+          "quote": "Incognito sessions are private conversations that expire after 24 hours",
+          "retrieved": "2026-12-10"
+        },
+        {
+          "field": "retention",
+          "url": "https://www.perplexity.ai/help-center/en/articles/12637451-where-did-my-threads-go",
+          "quote": "Logged-out sessions are sessions created without signing into an account. These anonymous sessions expire after 14 days and are not recoverable.",
+          "retrieved": "2026-12-10"
+        },
+        {
+          "field": "zdr",
+          "url": "https://www.perplexity.ai/help-center/en/articles/11564572-data-collection-at-perplexity",
+          "quote": "Data may still be processed for service operation, legal compliance, and product improvement",
+          "retrieved": "2026-12-10"
+        },
+        {
+          "field": "location",
+          "url": "https://www.perplexity.ai/hub/legal/privacy-notice",
+          "quote": "By submitting your personal data to us you agree to the transfer, storage, and processing of your data in a country other than your country of residence including, but not limited to, the United States.",
+          "retrieved": "2026-12-10"
+        },
+        {
+          "field": "compliance",
+          "url": "https://www.perplexity.ai/hub/legal/privacy-notice",
+          "retrieved": "2026-12-10"
+        }
+      ]
+    },
+    {
       "id": "cloudflare-r2",
       "name": "Cloudflare",
       "surface": "API (Workers AI)",
@@ -5028,6 +5165,164 @@
       ]
     },
     {
+      "id": "meta-ai-consumer",
+      "name": "Meta",
+      "surface": "Meta AI app / Meta Products",
+      "surfaceType": "consumer",
+      "category": "us-frontier",
+      "categoryLabel": "US Frontier",
+      "rating": "high-risk",
+      "incident": false,
+      "training": {
+        "label": "Training applies; no toggle",
+        "detail": "Meta publishes no training switch. Transparency Center lists \"people’s interactions with AI at Meta features\" among the data used to develop and improve AI at Meta, and says datasets used to train AI at Meta may include details people provide through those interactions. Privacy Center: \"Your interactions with AI features can be used to train AI models.\" The Meta AI help page offers export, public-vibe removal and chat deletion only. EU and UK users can object to future use; elsewhere no equivalent route is published.",
+        "default": "on",
+        "optOut": "none"
+      },
+      "retention": {
+        "label": "No fixed period",
+        "detail": "Meta keeps information \"as long as we need it\" and decides \"on a case-by-case basis\", with no ordinary maximum. The AI Terms warn the AIs \"will sometimes retain and use\" shared information and that deleting messages, threads or even an account \"may not delete our copy\". Account deletion can take up to 90 days, plus up to 90 more for backups.",
+        "kind": "indefinite"
+      },
+      "zdr": {
+        "label": "Not available",
+        "detail": "No consumer zero-retention option or retention control. Private Processing keeps some AI chats unreadable by Meta, but the AI Terms still say information shared with AIs is sometimes retained and used.",
+        "status": "none",
+        "access": "none"
+      },
+      "location": {
+        "label": "US, Ireland, Denmark, Sweden + global",
+        "flag": "🌐",
+        "detail": "Privacy Policy names data centers in \"the United States, Ireland, Denmark and Sweden, among others\", plus countries where Meta products are available and countries where partners and vendors sit. No consumer residency control.",
+        "regions": [
+          "US",
+          "IE",
+          "DK",
+          "SE",
+          "GLOBAL"
+        ]
+      },
+      "sourceUrl": "https://www.facebook.com/legal/ai-terms",
+      "privacyUrl": "https://www.facebook.com/privacy/policy/",
+      "sourceDate": "2026-12-10",
+      "notes": "Consumer surface only, separate from /p/meta-llama-api: the Model API's Standard and Contributor tiers do not govern Meta AI in Meta Products. Meta AI has no training toggle, only export and deletion, and Meta never states a default in words; training applies to interactions with no opt-in step. EU and UK users can file a forward-looking objection; elsewhere no equivalent route is published. Meta AI in WhatsApp can read only messages sent to it or that mention @Meta AI. Re-verified 2026-12-10.",
+      "relatedUrls": [
+        "https://www.facebook.com/legal/eu-ai-terms",
+        "https://www.facebook.com/legal/uk-ai-terms",
+        "https://transparency.meta.com/features/ai-at-meta-training-data",
+        "https://www.meta.com/help/artificial-intelligence/1771195753735844"
+      ],
+      "compliance": {
+        "dpa": "silent",
+        "soc2": "silent",
+        "hipaaBaa": "silent"
+      },
+      "incidents": [],
+      "evidence": [
+        {
+          "field": "training",
+          "url": "https://transparency.meta.com/features/ai-at-meta-training-data",
+          "quote": "The information we use to develop and improve AI at Meta includes a mix of publicly available data, licensed data and information from Meta’s products and services. This includes publicly shared posts from Instagram and Facebook and people’s interactions with AI at Meta features.",
+          "retrieved": "2026-12-10"
+        },
+        {
+          "field": "training",
+          "url": "https://www.facebook.com/privacy/dialog/your-interactions-with-ai-features/",
+          "quote": "Your interactions with AI features can be used to train AI models.",
+          "retrieved": "2026-12-10"
+        },
+        {
+          "field": "training",
+          "url": "https://transparency.meta.com/features/ai-at-meta-training-data",
+          "quote": "Datasets used to train AI at Meta may include information such as names or other details that people share publicly on our products or provide through their interactions with AI at Meta.",
+          "retrieved": "2026-12-10"
+        },
+        {
+          "field": "training",
+          "url": "https://www.meta.com/help/artificial-intelligence/1771195753735844",
+          "quote": "From here, you can export your information, remove all public vibes, or delete all chats and media.",
+          "retrieved": "2026-12-10"
+        },
+        {
+          "field": "training",
+          "url": "https://about.fb.com/news/2025/04/making-ai-work-harder-for-europeans/",
+          "quote": "People’s interactions with Meta AI – like questions and queries – will also be used to train and improve our models.",
+          "retrieved": "2026-12-10"
+        },
+        {
+          "field": "training",
+          "url": "https://faq.whatsapp.com/2257017191175152",
+          "quote": "Meta may use your prompts, the messages you share, and feedback to improve AI quality.",
+          "retrieved": "2026-12-10"
+        },
+        {
+          "field": "training",
+          "url": "https://faq.whatsapp.com/2257017191175152",
+          "quote": "Only messages that mention @Meta AI, or that people choose to share with Meta AI, can be read by Meta.",
+          "retrieved": "2026-12-10"
+        },
+        {
+          "field": "training",
+          "url": "https://about.fb.com/news/2024/09/building-ai-technology-for-the-uk-in-a-responsible-and-transparent-way/",
+          "quote": "including how they can access an objection form at any time to object to their data being used to train our generative AI models",
+          "retrieved": "2026-12-10"
+        },
+        {
+          "field": "retention",
+          "url": "https://www.facebook.com/privacy/policy/",
+          "quote": "We keep information as long as we need it to provide our Products, comply with legal obligations or protect our or other’s interests. We decide how long we need information on a case-by-case basis.",
+          "retrieved": "2026-12-10"
+        },
+        {
+          "field": "retention",
+          "url": "https://www.facebook.com/legal/ai-terms",
+          "quote": "When information is shared with AIs, the AIs will sometimes retain and use that information.",
+          "retrieved": "2026-12-10"
+        },
+        {
+          "field": "retention",
+          "url": "https://www.facebook.com/legal/ai-terms",
+          "quote": "deleting individual messages, entire threads, or even your account may not delete our copy of your personal information",
+          "retrieved": "2026-12-10"
+        },
+        {
+          "field": "retention",
+          "url": "https://www.facebook.com/privacy/policy/",
+          "quote": "it may take up to 90 days to delete your information after we begin the account deletion process or receive a content deletion request.",
+          "retrieved": "2026-12-10"
+        },
+        {
+          "field": "retention",
+          "url": "https://www.facebook.com/privacy/policy/",
+          "quote": "After the information is deleted, it may take us up to another 90 days to remove it from backups and disaster recovery.",
+          "retrieved": "2026-12-10"
+        },
+        {
+          "field": "zdr",
+          "url": "https://www.facebook.com/legal/ai-terms",
+          "quote": "When you interact with AI chats that use Private Processing technology, Meta cannot read or access the messages you have shared, including AI chats with friends and family.",
+          "retrieved": "2026-12-10"
+        },
+        {
+          "field": "location",
+          "url": "https://www.facebook.com/privacy/policy/",
+          "quote": "Places we have infrastructure or data centers, including the United States, Ireland, Denmark and Sweden, among others",
+          "retrieved": "2026-12-10"
+        },
+        {
+          "field": "location",
+          "url": "https://www.facebook.com/privacy/policy/",
+          "quote": "Other countries where our partners, vendors, service providers and other third parties are located outside of the country where you live",
+          "retrieved": "2026-12-10"
+        },
+        {
+          "field": "compliance",
+          "url": "https://www.facebook.com/privacy/policy/",
+          "retrieved": "2026-12-10"
+        }
+      ]
+    },
+    {
       "id": "deepgram",
       "name": "Deepgram",
       "surface": "API (Speech)",
@@ -5244,8 +5539,8 @@
       "rating": "high-risk",
       "incident": false,
       "training": {
-        "label": "On — email opt-out stated in general Terms",
-        "detail": "FLUX API Service Terms say the Company may use Inputs and Outputs to train and improve its models. General Terms allow a prospective email opt-out for training; the API-specific terms do not expressly clarify whether that opt-out applies to API use.",
+        "label": "On; email opt-out does not cover the API",
+        "detail": "FLUX API Service Terms (Aug 4, 2026) let the Company use Inputs and Outputs to train and improve its models, and \"supplement and do not replace the Developer Terms\". The email opt-out sits in the general Terms, which say a separate agreement such as the Developer Terms governs instead, so it does not cover API use. The Privacy Policy separately lets users object by emailing privacy@blackforestlabs.ai with the subject \"Training Opt Out\"; no document says this reaches API traffic.",
         "default": "on",
         "optOut": "email"
       },
@@ -5267,12 +5562,13 @@
         "regions": []
       },
       "sourceUrl": "https://bfl.ai/legal/flux-api-service-terms",
-      "sourceDate": "2026-09-30",
-      "notes": "API-specific terms authorize use of Inputs and Outputs for training. General Terms permit an email opt-out, though its application to API use is not expressly stated. Enterprise pages advertise ZDR dedicated instances, SOC 2 Type II, and DPAs on request. Processing destinations are not identified. Re-verified 2026-09-30.",
+      "sourceDate": "2026-12-10",
+      "notes": "API terms authorize training on Inputs and Outputs, and the general-Terms email opt-out does not govern API use. Enterprise pages advertise ZDR for Managed API and dedicated instances, but no public contract defines it. BFL publishes 10 subprocessors (trust.bfl.ai); Azure is the only cloud provider. Processing destinations are not identified. Re-verified 2026-12-10.",
       "relatedUrls": [
         "https://bfl.ai/legal/privacy-policy",
         "https://bfl.ai/legal/terms-of-service",
-        "https://bfl.ai/legal/developer-terms-of-service"
+        "https://bfl.ai/legal/developer-terms-of-service",
+        "https://trust.bfl.ai/subprocessors"
       ],
       "privacyUrl": "https://bfl.ai/legal/privacy-policy",
       "compliance": {
@@ -5322,6 +5618,12 @@
           "url": "https://bfl.ai/enterprise",
           "quote": "Audited security, availability & confidentiality controls",
           "retrieved": "2026-09-30"
+        },
+        {
+          "field": "training",
+          "url": "https://bfl.ai/legal/flux-api-service-terms",
+          "quote": "These API Terms supplement and do not replace the Developer Terms or the Agreement.",
+          "retrieved": "2026-12-10"
         }
       ]
     },
@@ -5641,30 +5943,30 @@
       "surfaceType": "api",
       "category": "inference",
       "categoryLabel": "Inference",
-      "rating": "caution",
+      "rating": "guarded",
       "incident": true,
       "incidentDetail": "April 2021: a confirmed breach exposed customer billing-profile data (TechCrunch/BleepingComputer). Predates the GenAI platform and is not specific to it — retained as a company-level confirmed incident.",
       "training": {
-        "label": "Vague — usage/improvement, no GenAI terms",
-        "detail": "Platform ToS never names model training on prompts or GenAI outputs. Usage Data may be used “to provide, maintain, and improve our Services.” §4.8 covers AI Features and assigns customers responsibility for prompts/inputs, with no no-training clause. Privacy collects personal information “included in the input, file uploads, or feedback.” Rated Caution for vague improvement language, not Unverified.",
-        "default": "silent",
-        "optOut": "silent"
+        "label": "No training on inference data",
+        "detail": "Inference data-privacy page: DigitalOcean \"does not use this data to train, retrain, or fine-tune any model, and does not share it with any third parties for training or fine-tuning.\" ToS §4.3 limits the content licence to providing the Services.",
+        "default": "off",
+        "optOut": "not-needed"
       },
       "retention": {
-        "label": "90 days after account purge",
-        "detail": "Privacy: “All Account data will be deleted within 90 days of purging.” ToS: DigitalOcean “will delete Services Content upon termination in accordance with its standard Account closure practices,” with no fixed prompt-retention period while the account is open.",
-        "kind": "until-deleted"
+        "label": "Not stored, with exceptions",
+        "detail": "Inputs and outputs are not stored on DigitalOcean infrastructure, except conversation data collected by DigitalOcean Signals once enabled. Exceptions: Claude Fable 5.x keeps prompts and completions 30 days, the Files API stores data, and batch output files are kept 29–30 days. ToS §4.5.2 allows keeping inputs and outputs to investigate abuse. Account data is deleted within 90 days of purging.",
+        "kind": "transient"
       },
       "zdr": {
-        "label": "Not documented",
-        "detail": "Read the platform ToS, privacy policy, and public DPA; none offer a zero-retention or no-logs GenAI tier.",
-        "status": "none",
-        "access": "silent"
+        "label": "Default, with model and feature exceptions",
+        "detail": "Inference does not store inputs or outputs by default. Claude Fable 5.x requires 30-day retention, and the Files API pipeline \"does not qualify for Zero Data Retention (ZDR) frameworks\".",
+        "status": "partial",
+        "access": "default"
       },
       "location": {
         "label": "Region selectable; DO may move data",
         "flag": "❓",
-        "detail": "ToS §4.7: you may specify the geographic region for Services Content, but unless otherwise agreed in writing DigitalOcean “may transfer and store your Services Content in other geographic regions or jurisdictions at its sole discretion.” Named countries are not listed.",
+        "detail": "ToS §4.7: you may specify the geographic region for Services Content, but unless otherwise agreed in writing DigitalOcean “may transfer and store your Services Content in other geographic regions or jurisdictions at its sole discretion.” Named countries are not listed. Dedicated inference runs only in ATL1, NYC2 and TOR1, and the model catalog says EU data residency is not available.",
         "regions": []
       },
       "sourceUrl": "https://www.digitalocean.com/legal/terms-of-service-agreement",
@@ -5674,10 +5976,11 @@
         "https://www.digitalocean.com/legal/data-processing-agreement",
         "https://www.digitalocean.com/trust/certification-reports",
         "https://www.digitalocean.com/trust/hipaa-at-do",
-        "https://techcrunch.com/2021/04/28/digitalocean-customer-billing-data-breach/"
+        "https://techcrunch.com/2021/04/28/digitalocean-customer-billing-data-breach/",
+        "https://docs.digitalocean.com/products/inference/details/data-privacy/"
       ],
-      "sourceDate": "2026-09-30",
-      "notes": "Re-verified 2026-09-30. Public DPA (updated 6 Feb 2026) is incorporated into the ToS. Trust center: SOC 2 Type II / SOC 3 Type II; BAA via Sales/Support. Still no GenAI-specific no-training or ZDR terms. Incident flag kept (April 2021 billing-data breach).",
+      "sourceDate": "2026-12-10",
+      "notes": "Rated Guarded (was Caution until 2026-12-10): a dedicated inference data-privacy page now rules out training and storage, with documented exceptions (Claude Fable 5.x 30-day retention, Files API, batch outputs, abuse investigation). Public DPA (Oct 14, 2026), SOC 2 Type II and BAA re-verified. The subprocessor page names only AWS, Cloudflare and Traversal; model providers are listed generically. Incident flag kept (April 2021 billing-profile exposure, about 1% of billing profiles). Re-verified 2026-12-10.",
       "compliance": {
         "dpa": "public",
         "soc2": "type2",
@@ -5694,12 +5997,6 @@
       ],
       "evidence": [
         {
-          "field": "training",
-          "url": "https://www.digitalocean.com/legal/terms-of-service-agreement",
-          "quote": "",
-          "retrieved": "2026-09-30"
-        },
-        {
           "field": "retention",
           "url": "https://www.digitalocean.com/legal/privacy-policy",
           "quote": "All Account data will be deleted within 90 days of purging.",
@@ -5709,12 +6006,6 @@
           "field": "retention",
           "url": "https://www.digitalocean.com/legal/terms-of-service-agreement",
           "quote": "will delete Services Content upon termination in accordance with its standard Account closure practices.",
-          "retrieved": "2026-09-30"
-        },
-        {
-          "field": "zdr",
-          "url": "https://www.digitalocean.com/legal/terms-of-service-agreement",
-          "quote": "",
           "retrieved": "2026-09-30"
         },
         {
@@ -5746,6 +6037,24 @@
           "url": "https://techcrunch.com/2021/04/28/digitalocean-customer-billing-data-breach/",
           "quote": "it has “confirmed an unauthorized exposure of details associated with the billing profile on your DigitalOcean account.”",
           "retrieved": "2026-09-30"
+        },
+        {
+          "field": "training",
+          "url": "https://docs.digitalocean.com/products/inference/details/data-privacy/",
+          "quote": "DigitalOcean does not use this data to train, retrain, or fine-tune any model, and does not share it with any third parties for training or fine-tuning.",
+          "retrieved": "2026-12-10"
+        },
+        {
+          "field": "retention",
+          "url": "https://docs.digitalocean.com/products/inference/details/data-privacy/",
+          "quote": "We do not store model inputs or outputs on DigitalOcean infrastructure, except for conversation data that DigitalOcean Signals collects after you enable it.",
+          "retrieved": "2026-12-10"
+        },
+        {
+          "field": "zdr",
+          "url": "https://docs.digitalocean.com/products/inference/details/data-privacy/",
+          "quote": "For Claude Fable 5, 5.1, and 5.2, access requires a mandatory 30-day data retention of prompts and completions for trust and safety reviews.",
+          "retrieved": "2026-12-10"
         }
       ]
     },
@@ -5850,14 +6159,14 @@
       "surfaceType": "api",
       "category": "inference",
       "categoryLabel": "Inference",
-      "rating": "high-risk",
+      "rating": "caution",
       "incident": true,
       "incidentDetail": "April 2024: 'GPU metadata attack' — attackers spoofed GPU metadata on the DePIN network through API and authentication flaws; io.net published its own incident report. Hardware and customer workloads remained secure.",
       "training": {
-        "label": "Broad license — content treated as non-confidential",
-        "detail": "ToS §9 User Content: any User Content posted “will be considered non-confidential and non-proprietary.” Combined with a royalty-free, perpetual, sublicensable, irrevocable, worldwide content license. No training prohibition or opt-out. That is a rights grab over customer-submitted content, not silence.",
-        "default": "on",
-        "optOut": "none"
+        "label": "Broad licence; training never named",
+        "detail": "ToS (effective Sep 21, 2026) §9: User Content \"will be considered non-confidential and non-proprietary\", and §9.2 grants an irrevocable, perpetual, sublicensable, worldwide licence to use and exploit it \"in connection with the Services and the Company’s business\". The Terms never mention training or opt-outs. Rated Caution: a broad licence that never names training is not an explicit training statement.",
+        "default": "silent",
+        "optOut": "silent"
       },
       "retention": {
         "label": "While account is active",
@@ -5865,10 +6174,10 @@
         "kind": "until-deleted"
       },
       "zdr": {
-        "label": "Not documented",
-        "detail": "Read the ToS and privacy policy; neither offers a zero-retention product. Privacy retains collected information while the account is active; blockchain records are described as immutable.",
-        "status": "none",
-        "access": "silent"
+        "label": "Confidential inference only",
+        "detail": "io.net docs: \"Confidential compute operates in Zero Data Retention (ZDR) mode\": prompts and responses are not stored and only token counts are kept for billing. Standard inference and the GPU marketplace have no ZDR terms.",
+        "status": "partial",
+        "access": "self-serve"
       },
       "location": {
         "label": "United States (AWS/Auth0)",
@@ -5884,8 +6193,8 @@
         "https://io.net/privacy",
         "https://ionet.medium.com/25th-april-incident-report-176e5fb5c576"
       ],
-      "sourceDate": "2026-09-30",
-      "notes": "Re-verified 2026-09-30. ToS effective 21 Sep 2026 still has §9 User Content (non-confidential / perpetual worldwide license) with no training prohibition or opt-out. Privacy still stores described data in the United States (AWS/Auth0). Footer SOC2 badges were not backed by a readable report, so soc2 is omitted. Incident flag kept (April 2024 GPU metadata attack).",
+      "sourceDate": "2026-12-10",
+      "notes": "Rated Caution (was High Risk until 2026-12-10): the Terms grant a broad content licence but never name model training, matching the README precedent for licences that do not name training. ZDR exists only for confidential inference. Privacy still stores described data in the United States (AWS/Auth0); inference locations are not disclosed. Incident flag kept (April 2024 GPU metadata attack). Re-verified 2026-12-10.",
       "compliance": {
         "hipaaBaa": "silent"
       },
@@ -5918,12 +6227,6 @@
           "retrieved": "2026-09-30"
         },
         {
-          "field": "zdr",
-          "url": "https://io.net/privacy",
-          "quote": "",
-          "retrieved": "2026-09-30"
-        },
-        {
           "field": "location",
           "url": "https://io.net/privacy",
           "quote": "The data mentioned in this document will be stored in the United States. We use Amazon Web Service, which is based in the US.",
@@ -5940,6 +6243,12 @@
           "url": "https://ionet.medium.com/25th-april-incident-report-176e5fb5c576",
           "quote": "The actual hardware of the GPUs remained secure. Malicious users could not access the underlying resources, as running compute jobs on users’ hardware is extremely secured and protected by multiple permission layers.",
           "retrieved": "2026-09-30"
+        },
+        {
+          "field": "zdr",
+          "url": "https://io.net/docs/guides/confidential-inference/overview",
+          "quote": "Confidential compute operates in Zero Data Retention (ZDR) mode",
+          "retrieved": "2026-12-10"
         }
       ]
     },
@@ -6252,7 +6561,7 @@
       "rating": "high-risk",
       "incident": false,
       "training": {
-        "label": "On — no opt-out",
+        "label": "On, no opt-out (free research tier)",
         "detail": "\"You grant us a worldwide, irrevocable, perpetual, royalty-free license to retain, access, use, host, copy, reproduce, process, modify, create derivative works of, and otherwise exploit the Customer Content to operate, provide, maintain, evaluate, develop, and improve the Company's products, services, and technologies, including to train, fine-tune, evaluate, and improve the Company Models and other AI models.\" No opt-out is provided in the terms.",
         "default": "on",
         "optOut": "none"
@@ -6279,10 +6588,12 @@
       "sourceUrl": "https://thinkingmachines.ai/legal/tml-free-research-api-tier-terms-of-service.pdf",
       "privacyUrl": "https://thinkingmachines.ai/legal/privacy/",
       "relatedUrls": [
-        "https://thinkingmachines.ai/legal/privacy/"
+        "https://thinkingmachines.ai/legal/privacy/",
+        "https://thinkingmachines.ai/legal/terms/",
+        "https://thinkingmachines.ai/legal/tml-free-research-api-tier-privacy-notice.pdf"
       ],
-      "sourceDate": "2026-09-30",
-      "notes": "Re-verified 2026-09-30. The live Free Research API Terms authorize training on prompts and outputs and retention during and after the Term. These are free-tier terms; paid or enterprise arrangements may differ.",
+      "sourceDate": "2026-12-10",
+      "notes": "Rating covers the Free Research API tier (terms re-dated Nov 6, 2026), which also governs free use through OpenRouter and OpenCode. Tinker, the paid fine-tuning and serving product, is governed by separate Service Terms that say Thinking Machines \"will not use, copy or share any of your Customer Content\" to improve its technologies, and Tinker Serving does not store prompts or outputs after a request completes (flagged requests kept 30 days). Re-verified 2026-12-10.",
       "incidents": [],
       "evidence": [
         {
@@ -6690,18 +7001,18 @@
       "incident": false,
       "training": {
         "label": "On — no opt-out",
-        "detail": "ToS §3.3.4 (last updated Sep 23, 2024): Liquid may use inputs and outputs \"in perpetuity for our internal business purposes, including to develop new products and services, improve our Services.\" Privacy policy (Jul 14, 2025) names \"Training, fine-tuning or otherwise enhancing AI models ... using inputs and outputs you share.\" No training opt-out is documented.",
+        "detail": "ToS (Sep 30, 2026): \"You also grant Liquid AI and its affiliates a worldwide, non-exclusive, royalty-free license to use Your Content to develop and improve Liquid AI’s models, products, and services, including through training, fine-tuning, evaluation, and testing.\" The Privacy Policy (Sep 30, 2026) lists training on inputs and outputs as a purpose. No training opt-out is documented.",
         "default": "on",
         "optOut": "none"
       },
       "retention": {
-        "label": "In perpetuity / as long as necessary",
-        "detail": "ToS licenses Content use in perpetuity and says Liquid has \"no obligation to store or maintain your Content.\" Privacy policy retains Personal Data \"for as long as necessary\" for the Services and commercial purposes, with longer legal/dispute holds. No fixed deletion window.",
+        "label": "As reasonably necessary",
+        "detail": "ToS: Liquid may retain Your Content and Usage Data \"as reasonably necessary to provide, secure, and improve the Services; comply with law; resolve disputes; and enforce our agreements\", and has no obligation to store it. No fixed deletion window.",
         "kind": "indefinite"
       },
       "zdr": {
         "label": "Not documented",
-        "detail": "No no-training or zero-retention option appears in the ToS or privacy policy. Liquid has no obligation to store Content, which is not a ZDR commitment.",
+        "detail": "No no-training or zero-retention option appears in the ToS or Privacy Policy. Liquid's API and pricing pages advertise enterprise zero data retention and no training on custom-tier data, but no published agreement contains those terms.",
         "status": "none",
         "access": "none"
       },
@@ -6718,33 +7029,39 @@
       "relatedUrls": [
         "https://www.liquid.ai/privacy-policy"
       ],
-      "sourceDate": "2026-09-30",
-      "notes": "Short beta ToS plus privacy policy; still no training opt-out for inputs/outputs. September 2026 Liquid Network exploit reports concern Blockstream's Bitcoin sidechain, not Liquid AI. Re-verified 2026-09-30.",
+      "sourceDate": "2026-12-10",
+      "notes": "ToS and Privacy Policy both replaced on Sep 30, 2026; the old §3.3.4 perpetual licence is gone, and the new licence still covers training with no opt-out. No DPA or subprocessor list is published. September 2026 Liquid Network exploit reports concern Blockstream's Bitcoin sidechain, not Liquid AI. Re-verified 2026-12-10.",
       "incidents": [],
       "evidence": [
-        {
-          "field": "training",
-          "url": "https://www.liquid.ai/privacy-policy",
-          "quote": "Training, fine-tuning or otherwise enhancing AI models and related technologies using inputs and outputs you share, including for the purposes of enhancing AI models and related technologies, developing new products and services, improving model performance and enhancing the safety and reliability o",
-          "retrieved": "2026-09-30"
-        },
-        {
-          "field": "retention",
-          "url": "https://www.liquid.ai/terms-conditions",
-          "quote": "We may use outputs or inputs (collectively, “Content”) in perpetuity for our internal business purposes, including to develop new products and services, improve our Services, operate the Services, and maintain the Services, and otherwise to the extent required or permitted by law.",
-          "retrieved": "2026-09-30"
-        },
-        {
-          "field": "zdr",
-          "url": "https://www.liquid.ai/terms-conditions",
-          "quote": "We have no obligation to store or maintain your Content.",
-          "retrieved": "2026-09-30"
-        },
         {
           "field": "location",
           "url": "https://www.liquid.ai/privacy-policy",
           "quote": "The Services are hosted and operated in the United States (“U.S.”) through Liquid AI and its service providers, and if you do not reside in the U.S., laws in the U.S. may differ from the laws where you reside.",
           "retrieved": "2026-09-30"
+        },
+        {
+          "field": "training",
+          "url": "https://www.liquid.ai/terms-conditions",
+          "quote": "You also grant Liquid AI and its affiliates a worldwide, non-exclusive, royalty-free license to use Your Content to develop and improve Liquid AI’s models, products, and services, including through training, fine-tuning, evaluation, and testing.",
+          "retrieved": "2026-12-10"
+        },
+        {
+          "field": "training",
+          "url": "https://www.liquid.ai/privacy-policy",
+          "quote": "Training, fine-tuning or otherwise enhancing AI models and related technologies using inputs and outputs you share",
+          "retrieved": "2026-12-10"
+        },
+        {
+          "field": "retention",
+          "url": "https://www.liquid.ai/terms-conditions",
+          "quote": "We may retain Your Content and Usage Data as reasonably necessary to provide, secure, and improve the Services; comply with law; resolve disputes; and enforce our agreements.",
+          "retrieved": "2026-12-10"
+        },
+        {
+          "field": "zdr",
+          "url": "https://www.liquid.ai/terms-conditions",
+          "quote": "We have no obligation to store Your Content",
+          "retrieved": "2026-12-10"
         }
       ]
     },
@@ -6759,7 +7076,7 @@
       "incident": false,
       "training": {
         "label": "On for consumer/API; off on Enterprise",
-        "detail": "Consumer/API Terms of Use (last updated Sep 15, 2026): Inputs and Outputs \"may be used by the Company to train and improve its AI models\" under a perpetual license; no consumer opt-out. Enterprise Services Terms (June 1, 2026): \"Runway may not use Customer Content as training data for the Services.\"",
+        "detail": "Consumer/API Terms of Use (last updated Oct 23, 2026; they cover the developer API): Inputs and Outputs \"may be used by the Company to train and improve its AI models\" under a perpetual license; no consumer opt-out. Enterprise Services Terms (June 1, 2026): \"Runway may not use Customer Content as training data for the Services.\"",
         "default": "tier-dependent",
         "optOut": "contract"
       },
@@ -6775,11 +7092,16 @@
         "access": "none"
       },
       "location": {
-        "label": "United States",
+        "label": "US, with subprocessors abroad",
         "flag": "🇺🇸",
-        "detail": "ToS: Services are \"controlled and offered by Company from its facilities in the United States of America.\" Privacy policy: headquartered in the United States with transfers to the US and other countries. DPA importer address is New York, NY.",
+        "detail": "ToS: Services are \"controlled and offered by Company from its facilities in the United States of America.\" The public subprocessor list names 30 vendors, 10 outside the US: 3 in the UK, 3 in Singapore, 2 in Canada, 1 in Spain and 1 in Germany, mostly model providers used only for certain features.",
         "regions": [
-          "US"
+          "US",
+          "GB",
+          "SG",
+          "CA",
+          "ES",
+          "DE"
         ]
       },
       "sourceUrl": "https://runway.com/terms-of-use",
@@ -6788,10 +7110,11 @@
         "https://runway.com/privacy-policy",
         "https://runway.com/enterprise-terms",
         "https://runway.com/customer-data-processing-addendum.pdf",
-        "https://www.reuters.com/legal/government/youtuber-sues-runway-ai-latest-copyright-class-action-over-ai-training-2026-02-24/"
+        "https://www.reuters.com/legal/government/youtuber-sues-runway-ai-latest-copyright-class-action-over-ai-training-2026-02-24/",
+        "https://runway.com/customer-subprocessors"
       ],
-      "sourceDate": "2026-09-30",
-      "notes": "Consumer/API ToS still train on Inputs/Outputs with no opt-out; Enterprise contract forbids using Customer Content as training data. Feb 2026 YouTube copyright class action is an allegation, not a confirmed incident flag. Re-verified 2026-09-30.",
+      "sourceDate": "2026-12-10",
+      "notes": "Consumer/API Terms of Use (Oct 23, 2026) still train on Inputs/Outputs with no opt-out and cover the developer API; Enterprise terms (June 1, 2026) forbid using Customer Content as training data and Enterprise customers can get ZDR. Feb 2026 YouTube copyright class action is an allegation, not a confirmed incident flag. Re-verified 2026-12-10.",
       "compliance": {
         "dpa": "enterprise",
         "soc2": "type2"
@@ -6847,6 +7170,12 @@
           "url": "https://www.reuters.com/legal/government/youtuber-sues-runway-ai-latest-copyright-class-action-over-ai-training-2026-02-24/",
           "quote": "Artificial intelligence video startup Runway AI has been hit with a proposed class action lawsuit in California federal court for allegedly misusing YouTube content to train its video generation platform.",
           "retrieved": "2026-09-30"
+        },
+        {
+          "field": "location",
+          "url": "https://runway.com/customer-subprocessors",
+          "quote": "the subprocessors below may process Runway Customer Personal Data as defined in the Runway Customer Data Processing Addendum, depending on which features are used.",
+          "retrieved": "2026-12-10"
         }
       ],
       "incidentDetail": "Feb 2026: proposed copyright class action in C.D. Cal. alleging Runway scraped YouTube videos to train video models (Reuters). Unadjudicated allegation — not a confirmed breach, fine, or ban."
@@ -7063,10 +7392,11 @@
       "privacyUrl": "https://fish.audio/privacy/",
       "relatedUrls": [
         "https://fish.audio/privacy/",
-        "https://github.com/advisories/GHSA-6w22-457x-2p92"
+        "https://github.com/advisories/GHSA-6w22-457x-2p92",
+        "https://fish.audio/enterprise-terms/"
       ],
-      "sourceDate": "2026-09-30",
-      "notes": "Re-verified 2026-09-30. The live Terms still contain the training grant over Usage Data and Content. The May 2026 CVE-2026-8755 advisory concerns the open-source Bert-VITS2 project, not a confirmed Fish Audio platform breach. Equity publicly alleged unauthorized cloned voices on Fish Audio in June 2026.",
+      "sourceDate": "2026-12-10",
+      "notes": "The live Terms still contain the training grant over Usage Data and Content. The May 2026 CVE-2026-8755 advisory concerns the open-source Bert-VITS2 project, not a confirmed Fish Audio platform breach. Equity publicly alleged unauthorized cloned voices on Fish Audio in June 2026. A separate enterprise Customer Agreement (Aug 10, 2026) offers a ZDR setting under which Fish will not train on Customer Materials; it does not apply to the public API Terms rated here. Re-verified 2026-12-10.",
       "incidents": [
         {
           "date": "2026-06",
@@ -9099,9 +9429,11 @@
       },
       "sourceUrl": "https://api.nex-agi.cn/privacy-policy",
       "privacyUrl": "https://api.nex-agi.cn/privacy-policy",
-      "relatedUrls": [],
-      "sourceDate": "2026-09-30",
-      "notes": "Only opt-outs found: marketing-unsubscribe links and account deletion via api-service@qijizhifeng.com; no training opt-out documented. ToS URL is itself the privacy policy. Re-verified 2026-09-30: live PP (last updated July 2025) now names storage explicitly — servers in Shanghai, China.",
+      "relatedUrls": [
+        "https://api.nex-agi.com/privacy-policy"
+      ],
+      "sourceDate": "2026-12-10",
+      "notes": "Only opt-outs found: marketing-unsubscribe links and account deletion via api-service@qijizhifeng.com; no training opt-out documented. The privacy policy (last updated July 2025) is the only live legal document: api-nex-agi.cn/terms shows a page-not-found message. The .com host serves the same Shanghai-controlled policy, so there is no separate international version. Re-verified 2026-12-10.",
       "compliance": {
         "dpa": "silent",
         "soc2": "silent",

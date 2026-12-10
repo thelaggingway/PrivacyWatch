@@ -3,6 +3,25 @@
 All policy changes, new providers, and corrections are logged here.
 Format: `[YYYY-MM-DD] Provider — what changed — source`
 
+## v1.22.0 — 2026-12-10
+
+**Wave 6: 11 more deep dossiers** (io.net, DigitalOcean, Fish Audio, Nex AGI, Thinking Machines, Liquid AI, Black Forest Labs, Runway, MiniMax Code China, plus the two new consumer pages), **two new surfaces** (99 → 101 rows) and **two rating changes**. Every High Risk and incident-flagged row now has a deep dossier. 50 deep dossiers in total.
+
+- **New row `perplexity-consumer` — Perplexity app and Comet, Caution.** The help centre says "For Free, Perplexity Pro and Perplexity Max users, AI Data Retention is enabled by default" and "If the toggle is enabled, your data is being collected for AI training"; the settings toggle stops future collection only. The API Terms forbid training, so the two surfaces now have separate rows. Enterprise Pro and Max stay out of this row.
+- **New row `meta-ai-consumer` — Meta AI in Meta's apps, High Risk.** Meta's Privacy Center says "Your interactions with AI features can be used to train AI models." Meta publishes no training switch; settings offer export and deletion only, and only EU and UK users can object. Deletion can take up to 90 days plus 90 for backups.
+- **io.net — High Risk → Caution.** The Terms (2026-09-21) never mention training; the rating rested on a broad, non-confidential content licence, which the README maps to Caution. `training.default` `on` → `silent` (opt-out `none` → `silent`). ZDR now exists for confidential inference (`zdr.access` `silent` → `self-serve`). Incident flag kept.
+- **DigitalOcean — Caution → Guarded.** A dedicated inference data-privacy page now says DigitalOcean "does not use this data to train, retrain, or fine-tune any model" and does not store inputs or outputs (`training.default` `silent` → `off`, `retention.kind` → `transient`, `zdr.access` → `default`). Exceptions: Claude Fable 5.x keeps prompts 30 days, the Files API and batch outputs persist, and the ToS allows retention for abuse investigation. The 2021 incident now cites DigitalOcean's customer email.
+- **Liquid AI — High Risk, unchanged.** ToS and Privacy Policy replaced on 2026-09-30; the perpetual §3.3.4 licence is gone, but the new licence still covers training with no opt-out. Evidence re-cited (the old training quote was truncated). Enterprise ZDR appears only on sales pages.
+- **Thinking Machines — High Risk, unchanged.** The rating covers the Free Research API tier (re-dated 2026-11-06). Tinker's Service Terms forbid using Customer Content to improve its technologies; noted, not rated.
+- **Black Forest Labs — High Risk, unchanged.** The general-Terms email opt-out does not govern FLUX API use, because the API Terms supplement the Developer Terms. 10 subprocessors now published.
+- **Runway — High Risk, unchanged.** Terms of Use (2026-10-23) cover the developer API and still allow training. Location now lists subprocessors in the UK, Singapore, Canada, Spain and Germany (`location.regions` `US` → `US, GB, SG, CA, ES, DE`).
+- **Fish Audio, Nex AGI — High Risk, unchanged.** Fish's enterprise Customer Agreement offers ZDR with no training, but the public API Terms rated here do not. Nex AGI has no international policy version; its terms URL now shows a page-not-found message.
+- **MiniMax Code (China) — High Risk, unchanged.** Dossier added; the linked third-party sharing list returns 404.
+
+Version 1.21.0 → 1.22.0.
+
+---
+
 ## v1.21.0 — 2026-12-10
 
 **Wave 5: 8 more deep dossiers** (Groq, Cerebras, DeepInfra, Nebius AI, Perplexity API, Meta Model API, NVIDIA API Catalog, Baseten) and **one rating change** (Nebius AI Guarded → Caution). 39 deep dossiers in total.
