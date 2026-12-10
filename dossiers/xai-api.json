@@ -1,0 +1,230 @@
+{
+  "providerId": "xai-api",
+  "lastUpdated": "2026-12-10",
+  "summary": "The API row still holds: inputs and outputs are deleted within 30 days by default, training is off, and ZDR is a team-wide self-serve toggle. Two things moved since May 2026. The contracting party is now SpaceX Super Intelligence LLC (formerly X.AI LLC), with Texas law and Wichita County venue, and the training bar gained a qualifier — 'subject to disclosures to Customer and Customer-controlled user settings' — which is how xAI sells training permission for free credits. The reissued DPA, effective September 22, 2026, states that same ZDR-only rule for Personal Data as a processing term.",
+  "corporate": {
+    "entity": "SpaceX Super Intelligence LLC (SpaceXSI; formerly X.AI LLC)",
+    "jurisdiction": "United States (Nevada LLC; principal place of business Austin, Texas)",
+    "address": "800 W Cesar Chavez St., Austin, TX 78701, USA",
+    "governingLaw": "Texas (Enterprise Terms §13.3); previously Tennessee under the May 12, 2026 version",
+    "disputeResolution": "Exclusive jurisdiction and venue of the state and federal courts in Wichita County, Texas; jury trial and class-action rights waived (§13.4)",
+    "privacyContact": "https://x.ai/privacy-portal/ (privacy portal; Data Protection Officer reachable there)"
+  },
+  "sources": [
+    {
+      "title": "Terms of Service — Enterprise",
+      "url": "https://spacexsi.com/legal/terms-of-service-enterprise",
+      "role": "terms",
+      "fetchMethod": "keenable",
+      "effectiveDate": "2026-10-27",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "x.ai/legal/terms-of-service-enterprise redirects here. Supersedes the August 14, 2026 and May 12, 2026 versions; renames the party to SpaceX Super Intelligence LLC, moves governing law from Tennessee to Texas, and qualifies the training prohibition."
+    },
+    {
+      "title": "Enterprise FAQs",
+      "url": "https://spacexsi.com/legal/faq-enterprise",
+      "role": "faq",
+      "fetchMethod": "keenable",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Footer still reads 'Last updated: February 25, 2025' although the body now uses SpaceXSI naming and states that free credits may be offered in exchange for training permission."
+    },
+    {
+      "title": "Data Processing Addendum",
+      "url": "https://spacexsi.com/legal/data-processing-addendum",
+      "role": "dpa",
+      "fetchMethod": "html",
+      "effectiveDate": "2026-09-22",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Requires Personal Data to be processed only through the ZDR-Enabled API; 15-day subprocessor notice and objection window; SCCs plus UK Addendum; global processing outside Europe permitted."
+    },
+    {
+      "title": "API FAQ — Security (30-day retention, ZDR, SOC 2, BAA)",
+      "url": "https://docs.grok.com/developers/faq/security",
+      "role": "zdr",
+      "fetchMethod": "native-md",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Every docs page serves markdown by appending .md; docs.x.ai now redirects to docs.grok.com. Lists the features ZDR disables and the Console path to enable it."
+    },
+    {
+      "title": "Regional endpoints",
+      "url": "https://docs.grok.com/developers/advanced-api-usage/regions",
+      "role": "other",
+      "fetchMethod": "native-md",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Global endpoint may route between regions; us.api.x.ai serves grok-4.7 and grok-4.6 only at a 10% premium."
+    },
+    {
+      "title": "Subprocessor list",
+      "url": "https://spacexsi.com/legal/subprocessor-list",
+      "role": "subprocessors",
+      "fetchMethod": "html",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "24 entries. Same vendor set as the 2026-05-28 capture; only 'xAI Affiliates'/'xAI Subsidiary' were renamed to 'SpaceXSI Affiliates'/'SpaceXSI Subsidiary'."
+    },
+    {
+      "title": "Subprocessor list (2026-05-28 archive, drift baseline)",
+      "url": "https://web.archive.org/web/20260528164906/https://x.ai/legal/subprocessor-list",
+      "role": "subprocessors",
+      "fetchMethod": "html",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Used only to confirm the vendor list did not change between May and December 2026."
+    }
+  ],
+  "matrix": [
+    {
+      "label": "Standard Grok API (api.x.ai)",
+      "processor": "SpaceXSI (SpaceX Super Intelligence LLC)",
+      "training": "Off by default; Terms bar training and new-product development 'subject to disclosures to Customer and Customer-controlled user settings'",
+      "retention": "30 days auto-delete; longer or shorter only via Order Form, Documentation, in-product notices, customer self-service settings, law, or safety",
+      "zdr": "Optional team-wide toggle, 'where available', in the Grok Console",
+      "hipaa": "BAA available; PHI must be submitted through the ZDR-Enabled API",
+      "notes": "Free credits are offered case-by-case in exchange for permission to train on business data. The old self-serve $150/month data-sharing credits page no longer exists in the docs.",
+      "sourceUrl": "https://spacexsi.com/legal/terms-of-service-enterprise"
+    },
+    {
+      "label": "ZDR-Enabled API (team-level)",
+      "processor": "SpaceXSI",
+      "training": "Off by default",
+      "retention": "Deleted at the earlier of one hour after inference completes or delivery of the response; no logs, backups, or durable copies",
+      "zdr": "Active for every API key on the team; responses carry an x-zero-data-retention header",
+      "hipaa": "Required path for PHI under a BAA",
+      "notes": "Disables the stateful Responses API, Files and Collections, Batch, deferred completions, stored image/video outputs, and Voice Agent call history.",
+      "sourceUrl": "https://docs.grok.com/developers/faq/security"
+    },
+    {
+      "label": "US regional endpoint (us.api.x.ai)",
+      "processor": "SpaceXSI",
+      "training": "Off by default",
+      "retention": "30-day audit retention inside the US guarantee; ZDR optional",
+      "zdr": "Follows the team ZDR setting",
+      "hipaa": "BAA plus ZDR-Enabled API",
+      "notes": "Serves only grok-4.7 and grok-4.6 at a 10% premium; the guarantee excludes Files, Collections, server-side tools, and the network path.",
+      "sourceUrl": "https://docs.grok.com/developers/advanced-api-usage/regions"
+    },
+    {
+      "label": "Negotiated Enterprise Customer Agreement",
+      "processor": "SpaceXSI",
+      "training": "Per Order Form; the published default is no training",
+      "retention": "Governed separately by the negotiated agreement",
+      "zdr": "Negotiated; the self-serve ZDR row may not appear for these teams",
+      "hipaa": "Per BAA",
+      "notes": "The security FAQ says teams on a negotiated Enterprise Customer Agreement have retention governed separately and should contact sales.",
+      "sourceUrl": "https://docs.grok.com/developers/faq/security"
+    }
+  ],
+  "contractGaps": [
+    {
+      "topic": "Training bar yields to customer-controlled settings",
+      "severity": "carve-out",
+      "summary": "The October 27, 2026 Terms keep the no-training promise but attach a qualifier that did not appear in the May 12, 2026 version. Training and new-product development become permissible once the customer enables the relevant setting, which is the mechanism the Enterprise FAQ pairs with free credits.",
+      "quote": "SpaceXSI will not use any User Content to train any foundation models, large language models, or other artificial intelligence systems or to develop any new products, services, or features, subject to disclosures to Customer and Customer-controlled user settings.",
+      "contractSource": "https://spacexsi.com/legal/terms-of-service-enterprise",
+      "docSource": "https://spacexsi.com/legal/faq-enterprise"
+    },
+    {
+      "topic": "Default 30-day retention can be redefined outside the contract",
+      "severity": "undefined-term",
+      "summary": "The 30-day deletion promise is now escapable through Documentation, conspicuous in-product notices, or any self-service setting, not just an Order Form. Those documents and settings are not part of the signed agreement, so the effective retention period can change without a contract amendment.",
+      "quote": "unless a different retention period is: (a) explicitly agreed in an Order Form, Documentation, or conspicuous notices within the Services or otherwise selected by Customer via self-service tools made available by SpaceXSI",
+      "contractSource": "https://spacexsi.com/legal/terms-of-service-enterprise",
+      "docSource": "https://docs.grok.com/developers/faq/security"
+    },
+    {
+      "topic": "DPA requires ZDR for all Personal Data while the default API retains 30 days",
+      "severity": "conflict",
+      "summary": "The DPA, effective September 22, 2026, makes the ZDR-Enabled API the only compliant path for Personal Data and calls any other use a material breach, yet the product default keeps request data for 30 days. Customers who never enable ZDR are therefore outside their own DPA for any personal data they submit.",
+      "quote": "Customer agrees that it will process Personal Data through the Services only using SpaceXSI’s ZDR-Enabled API",
+      "contractSource": "https://spacexsi.com/legal/data-processing-addendum",
+      "docSource": "https://docs.grok.com/developers/faq/security"
+    },
+    {
+      "topic": "De-identified data usable for any lawful purpose outside ZDR",
+      "severity": "gap",
+      "summary": "Unless the customer is on ZDR, xAI may build and own de-identified or aggregated data from customer usage for any lawful purpose. The clause sets an irreversibility standard but names no audit, no technical method, and no restriction on downstream use, and ZDR is the only stated carve-out.",
+      "quote": "Except when Customer elects to use SpaceXSI’s Zero Data Retention-enabled APIs (“ZDR-Enabled API” or “ZDR”), SpaceXSI may create and use, for any lawful purpose, de-identified and/or aggregated data derived from Customer’s use of the Services",
+      "contractSource": "https://spacexsi.com/legal/terms-of-service-enterprise"
+    },
+    {
+      "topic": "ZDR data cannot be produced under subpoena or audit",
+      "severity": "carve-out",
+      "summary": "ZDR is deletion without an escrow. The Terms put the entire burden of preserving records for litigation, audits, or regulatory demands on the customer and disclaim any ability to retrieve deleted content, which matters for regulated customers choosing ZDR.",
+      "quote": "once deleted, User Content cannot be recovered or produced by SpaceXSI under any circumstances (including subpoenas, regulatory requests, or legal process)",
+      "contractSource": "https://spacexsi.com/legal/terms-of-service-enterprise"
+    }
+  ],
+  "subprocessors": {
+    "listType": "public",
+    "url": "https://spacexsi.com/legal/subprocessor-list",
+    "noticeDays": 15,
+    "count": 24,
+    "summary": "Public list with purpose and location for each vendor; all but one are US-based, with a UK SpaceXSI subsidiary. DPA §3.2 gives 15 days' notice before a change and a 15-day objection window, after which silence counts as approval. The same 24 vendors appeared in the May 2026 capture, renamed to SpaceXSI.",
+    "namedVendors": [
+      "AWS",
+      "Axiom",
+      "Chronosphere",
+      "ClickHouse",
+      "Cloudflare",
+      "Elasticsearch",
+      "Google Cloud",
+      "GrowthBook",
+      "Hive",
+      "Hubspot",
+      "LiveKit",
+      "MongoDB, Inc",
+      "Okta",
+      "Oracle",
+      "Paypal (Braintree)",
+      "Sentry",
+      "Stripe",
+      "Twilio",
+      "Vercel",
+      "Wiz",
+      "WorkOS",
+      "SpaceXSI Affiliates",
+      "SpaceXSI Subsidiary",
+      "Zendesk"
+    ]
+  },
+  "changelog": [
+    {
+      "date": "2026-12-10",
+      "title": "X.AI LLC becomes SpaceX Super Intelligence LLC and the training bar gains a settings carve-out",
+      "summary": "Compared with the 2026-05-27 snapshot, the October 2026 document set renames the contracting entity, moves governing law from Tennessee to Texas, restricts venue to Wichita County, widens the ways retention can be changed, and qualifies the training prohibition with customer-controlled settings. The DPA was reissued effective September 22, 2026 and carries the ZDR-only rule for Personal Data into the processing terms. Ratings are unaffected: training stays off by default, retention stays 30 days, and ZDR stays self-serve.",
+      "sourceUrl": "https://spacexsi.com/legal/terms-of-service-enterprise",
+      "comparedTo": "2026-05-27",
+      "quotes": [
+        {
+          "label": "May 12, 2026 Terms",
+          "text": "This xAI Enterprise Terms of Service (“Agreement”) is entered into by and between the business customer of xAI for xAI business services, including the xAI API and Grok Business, (“Customer”) and X.AI LLC (“xAI”)"
+        },
+        {
+          "label": "October 27, 2026 Terms",
+          "text": "These Terms of Service — Enterprise (this “Agreement”) are entered into between SpaceX Super Intelligence LLC (“SpaceXSI”) and the business customer of SpaceXSI for SpaceXSI business services (“Customer”)"
+        },
+        {
+          "label": "May 12, 2026 Terms",
+          "text": "For clarity, xAI shall not use any User Content to train any foundation models, large language models, or other artificial intelligence systems."
+        },
+        {
+          "label": "October 27, 2026 Terms",
+          "text": "SpaceXSI will not use any User Content to train any foundation models, large language models, or other artificial intelligence systems or to develop any new products, services, or features, subject to disclosures to Customer and Customer-controlled user settings."
+        },
+        {
+          "label": "May 12, 2026 Terms",
+          "text": "This Agreement shall be governed by the laws of the State of Tennessee without regard to conflict of laws principles."
+        },
+        {
+          "label": "October 27, 2026 Terms",
+          "text": "shall be governed by, and construed in accordance with, the laws of the State of Texas without regard to conflict-of-laws principles"
+        }
+      ]
+    }
+  ]
+}

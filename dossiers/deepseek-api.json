@@ -1,0 +1,305 @@
+{
+  "providerId": "deepseek-api",
+  "lastUpdated": "2026-12-10",
+  "summary": "The API is now governed by a China-only open-platform privacy policy (effective 2026-11-11) that expressly allows training on submitted inputs and outputs unless the developer has a separate written agreement. Stateless inference endpoints and 1-hour-to-30-day file expiry narrow server-side storage, but default input training, PRC-only storage, automatic on-disk context caching, no published DPA or ZDR, and a cooperation agreement that grants use of related data keep the API high-risk.",
+  "corporate": {
+    "entity": "Hangzhou DeepSeek Artificial Intelligence Co., Ltd.",
+    "jurisdiction": "China (mainland)",
+    "address": "Registered address in China; no street address published in the English policy",
+    "parentEntity": "No parent entity named in the reviewed primary documents",
+    "governingLaw": "Laws of the People's Republic of China in the mainland",
+    "disputeResolution": "Negotiation first; lawsuit in a court with jurisdiction over the registered office of Hangzhou DeepSeek Artificial Intelligence Co., Ltd.",
+    "privacyContact": "privacy@deepseek.com"
+  },
+  "sources": [
+    {
+      "title": "DeepSeek Terms of Use",
+      "url": "https://cdn.deepseek.com/policies/en-US/deepseek-terms-of-use.html",
+      "role": "terms",
+      "fetchMethod": "keenable",
+      "effectiveDate": "2026-03-27",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Last Update March 27, 2026. Section 4.3 permits minimal de-identified use of Inputs and Outputs and points to the \"Improve the model for everyone\" toggle; section 2.5 preserves post-deletion legal holds."
+    },
+    {
+      "title": "DeepSeek Privacy Policy",
+      "url": "https://cdn.deepseek.com/policies/en-US/deepseek-privacy-policy.html",
+      "role": "privacy",
+      "fetchMethod": "keenable",
+      "effectiveDate": "2026-02-10",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Last Update Feb 10, 2026, unchanged since the 2026-05-27 snapshot. Live text adds search-API keyword sharing, violation-based retention, and the qualifier 'as permitted or required under applicable laws' to data destruction."
+    },
+    {
+      "title": "DeepSeek Open Platform Terms of Service",
+      "url": "https://cdn.deepseek.com/policies/en-US/deepseek-open-platform-terms-of-service.html",
+      "role": "terms",
+      "fetchMethod": "keenable",
+      "effectiveDate": "2026-04-29",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Release date April 22, 2026; effective April 29, 2026. Expressly a specific agreement to the Terms of Use for API and developer tools, with no public no-training carve-out."
+    },
+    {
+      "title": "DeepSeek\u5f00\u653e\u5e73\u53f0\u9690\u79c1\u653f\u7b56 (Open Platform Privacy Policy)",
+      "url": "https://cdn.deepseek.com/policies/zh-CN/deepseek-open-platform-privacy-policy.html",
+      "role": "privacy",
+      "fetchMethod": "keenable",
+      "effectiveDate": "2026-11-11",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Published November 4, 2026; applies to API access in mainland China and explicitly excludes DeepSeek chat and Harness. Sections 7, 9 and 13 cover training, storage/retention and rights. No en-US counterpart is published."
+    },
+    {
+      "title": "Model Mechanism and Training Methods of DeepSeek",
+      "url": "https://cdn.deepseek.com/policies/en-US/model-algorithm-disclosure.html",
+      "role": "other",
+      "fetchMethod": "keenable",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Explains that optimization data may include a small portion based on user input, with encryption, de-identification and anonymization claimed."
+    },
+    {
+      "title": "DeepSeek \u6a21\u578b\u670d\u52a1\u5408\u4f5c\u534f\u8bae (Model Service Cooperation Agreement)",
+      "url": "https://cdn.deepseek.com/agreements/DeepSeek%E6%A8%A1%E5%9E%8B%E6%9C%8D%E5%8A%A1%E5%90%88%E4%BD%9C%E5%8D%8F%E8%AE%AE.pdf",
+      "role": "other",
+      "fetchMethod": "keenable",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Eight-page unsigned template with a blank signature date. It has no DPA, ZDR, retention term or named subprocessor list; article 7.3 grants use of data generated through the API to optimize platform functions."
+    },
+    {
+      "title": "Responses API",
+      "url": "https://api-docs.deepseek.com/api/create-response.md",
+      "role": "catalog",
+      "fetchMethod": "native-md",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Native Markdown served as text/markdown; describes the endpoint as stateless."
+    },
+    {
+      "title": "Messages API",
+      "url": "https://api-docs.deepseek.com/api/create-message.md",
+      "role": "catalog",
+      "fetchMethod": "native-md",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Native Markdown; tells clients to replay messages because the API is stateless."
+    },
+    {
+      "title": "Multi-round Conversation guide",
+      "url": "https://api-docs.deepseek.com/guides/multi_round_chat.md",
+      "role": "faq",
+      "fetchMethod": "native-md",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Native Markdown; /chat/completions does not record request context."
+    },
+    {
+      "title": "Responses API compatibility guide",
+      "url": "https://api-docs.deepseek.com/guides/responses_api.md",
+      "role": "faq",
+      "fetchMethod": "native-md",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "previous_response_id and conversation unsupported; store unsupported and always false."
+    },
+    {
+      "title": "Files API guide",
+      "url": "https://api-docs.deepseek.com/guides/files_api.md",
+      "role": "other",
+      "fetchMethod": "native-md",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Documents expires_after[seconds] from 3600 to 2592000, DELETE /files/{file_id}, and indefinite default file storage when expiry is omitted."
+    },
+    {
+      "title": "Context Caching guide",
+      "url": "https://api-docs.deepseek.com/guides/kv_cache.md",
+      "role": "other",
+      "fetchMethod": "native-md",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Hard-disk context caching is on by default; unused cache is said to clear within a few hours to a few days."
+    },
+    {
+      "title": "API Change Log",
+      "url": "https://api-docs.deepseek.com/updates.md",
+      "role": "catalog",
+      "fetchMethod": "native-md",
+      "effectiveDate": "2026-11-13",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "November 13, 2026 entry announces web search, file input, URL reading, model safety and standalone search/OCR/ASR/TTS APIs."
+    },
+    {
+      "title": "Downloadable Terms of Use link formerly used by provider row",
+      "url": "https://chat.deepseek.com/downloads/DeepSeek%20Terms%20of%20Use.html",
+      "role": "terms",
+      "fetchMethod": "firecrawl",
+      "retrieved": "2026-12-10",
+      "status": "dead",
+      "notes": "HTTP 403 via curl; Keenable reported a different page; Firecrawl followed a redirect to https://chat.deepseek.com/sign_in, which links to the canonical CDN Terms. Not a direct legal document."
+    },
+    {
+      "title": "Unofficial deepseek-en.com privacy mirror",
+      "url": "https://deepseek-en.com/privacy-policy.html",
+      "role": "privacy",
+      "fetchMethod": "html",
+      "retrieved": "2026-12-10",
+      "status": "dead",
+      "notes": "HTTP 404 via curl."
+    },
+    {
+      "title": "English Open Platform Privacy Policy (not published)",
+      "url": "https://cdn.deepseek.com/policies/en-US/deepseek-open-platform-privacy-policy.html",
+      "role": "privacy",
+      "fetchMethod": "keenable",
+      "retrieved": "2026-12-10",
+      "status": "dead",
+      "notes": "HTTP 404 via Keenable and curl; only the zh-CN open-platform privacy policy exists."
+    }
+  ],
+  "matrix": [
+    {
+      "label": "Inference API (chat/completions, Messages, Responses)",
+      "processor": "Hangzhou DeepSeek Artificial Intelligence Co., Ltd.",
+      "training": "On by default. Open-platform policy section 7.2 permits training on submitted inputs and outputs unless a separate written agreement says otherwise; English Open Platform Terms incorporate the ToU without a no-training carve-out. Opt-out is a privacy request or negotiated agreement, not a documented API parameter.",
+      "retention": "Endpoint docs say responses and conversations are not stored and clients replay context, but global policy still keeps account, input and payment Personal Data for the account lifetime. Automatic disk caching adds a separate hours-to-days cache lifetime.",
+      "zdr": "No public ZDR tier or contract. Responses API always reports store:false, which is endpoint behavior rather than a zero-retention agreement.",
+      "hipaa": "No HIPAA BAA published.",
+      "notes": "Stateless does not mean zero storage: on-disk context caching is enabled by default.",
+      "sourceUrl": "https://api-docs.deepseek.com/api/create-response.md"
+    },
+    {
+      "label": "Open Platform files and uploaded content",
+      "processor": "Hangzhou DeepSeek Artificial Intelligence Co., Ltd.",
+      "training": "Customer business data, including Inputs, Outputs, files, images, audio, metadata and context, may be used for model development and training unless separately agreed in writing; encryption and de-identification are claimed.",
+      "retention": "Files can be set to expire after 3600-2592000 seconds (1 hour to 30 days) or deleted through DELETE /files/{file_id}; omitting both expiry fields keeps the file permanently. No default short retention for account or payment data.",
+      "zdr": "None; file expiry is a per-object control, not a ZDR commitment for API traffic.",
+      "hipaa": "No HIPAA BAA published.",
+      "notes": "The published Model Service Cooperation Agreement contains no DPA, no-training clause or retention limit.",
+      "sourceUrl": "https://api-docs.deepseek.com/guides/files_api.md"
+    },
+    {
+      "label": "Developer and billing records",
+      "processor": "Hangzhou DeepSeek Artificial Intelligence Co., Ltd.",
+      "training": "Developer feedback, voluntarily submitted evaluation examples, and usage, diagnostic and performance data may improve models and technology; unrelated personal information is said to be excluded from training.",
+      "retention": "Open-platform policy requires the shortest period needed for the stated purpose, with deletion or anonymization after account closure or expiry, subject to legal retention, a network-log floor of six months, and audit or dispute extensions.",
+      "zdr": "Not available for account records.",
+      "hipaa": "No HIPAA BAA published.",
+      "notes": "Rights requests go to privacy@deepseek.com or the platform feedback page; the policy promises a reply within 15 working days.",
+      "sourceUrl": "https://cdn.deepseek.com/policies/zh-CN/deepseek-open-platform-privacy-policy.html"
+    }
+  ],
+  "contractGaps": [
+    {
+      "topic": "API training carve-out exists only in a separate written agreement",
+      "severity": "carve-out",
+      "summary": "The open-platform privacy policy makes training of API inputs and outputs the default and names a separate written agreement as the only stated exception. The English Open Platform Terms do not themselves supply that carve-out, so enterprise users cannot rely on published terms to disable training.",
+      "quote": "\u9664\u4e0e\u60a8\u53e6\u6709\u4e66\u9762\u7ea6\u5b9a\u5916\uff0c\u5728\u7ecf\u5b89\u5168\u52a0\u5bc6\u6280\u672f\u5904\u7406\u548c\u53bb\u6807\u8bc6\u5316\u524d\u63d0\u4e0b\uff0c\u6211\u4eec\u53ef\u80fd\u5c06\u901a\u8fc7\u5f00\u653e\u5e73\u53f0\u63d0\u4ea4\u7684\u8f93\u5165\u548c\u8f93\u51fa\u7528\u4e8e\u5f00\u53d1\u3001\u8bad\u7ec3\u3001\u8bc4\u4f30\u53ca\u6539\u8fdb\u6a21\u578b\u3001\u7b97\u6cd5\u3001\u5b89\u5168\u7cfb\u7edf\u548c\u76f8\u5173\u6280\u672f\u3002",
+      "contractSource": "https://cdn.deepseek.com/policies/en-US/deepseek-open-platform-terms-of-service.html",
+      "docSource": "https://cdn.deepseek.com/policies/zh-CN/deepseek-open-platform-privacy-policy.html"
+    },
+    {
+      "topic": "Published cooperation agreement has no DPA, ZDR or no-training term",
+      "severity": "gap",
+      "summary": "The signed-template model service cooperation agreement governs paid API use but grants DeepSeek the right to use data generated through the service to optimize platform functions. It names no subprocessor, DPA, retention period or zero-retention option.",
+      "quote": "\u7532\u65b9\u540c\u610f\u4f7f\u7528\u4e59\u65b9\u670d\u52a1\u4ea7\u751f\u7684\u76f8\u5173\u6570\u636e\uff0c\u4e59\u65b9\u6709\u6743\u7528\u4e8e\u4f18\u5316\u5e73\u53f0\u529f\u80fd\u4f7f\u7528\u3002",
+      "contractSource": "https://cdn.deepseek.com/agreements/DeepSeek%E6%A8%A1%E5%9E%8B%E6%9C%8D%E5%8A%A1%E5%90%88%E4%BD%9C%E5%8D%8F%E8%AE%AE.pdf",
+      "docSource": "https://cdn.deepseek.com/policies/zh-CN/deepseek-open-platform-privacy-policy.html"
+    },
+    {
+      "topic": "Stateless endpoint docs vs account-lifetime policy retention",
+      "severity": "conflict",
+      "summary": "The API reference says inference responses and conversations are not stored, while the global Privacy Policy still says account, input and payment Personal Data are kept for the account lifetime. The documents do not define which input records the policy sentence covers after a stateless request.",
+      "quote": "The API is **stateless**: responses and conversations are not stored on the server.",
+      "contractSource": "https://cdn.deepseek.com/policies/en-US/deepseek-privacy-policy.html",
+      "docSource": "https://api-docs.deepseek.com/api/create-response.md"
+    },
+    {
+      "topic": "Cache lifetime and file expiry are documented but not contractual",
+      "severity": "undefined-term",
+      "summary": "Hard-disk context caching is enabled for all users and clears on a best-effort hours-to-days timetable. File expiry is user-configurable, but neither behavior is promised in the Terms, open-platform policy or cooperation agreement, and no ZDR tier is offered.",
+      "quote": "Cache construction takes seconds. Once the cache is no longer in use, it will be automatically cleared, usually within a few hours to a few days.",
+      "contractSource": "https://cdn.deepseek.com/policies/en-US/deepseek-open-platform-terms-of-service.html",
+      "docSource": "https://api-docs.deepseek.com/guides/kv_cache.md"
+    },
+    {
+      "topic": "API-specific privacy policy is Chinese only",
+      "severity": "gap",
+      "summary": "The English Open Platform Terms direct developers to the global DeepSeek Privacy Policy and omit the API-specific training and retention rules. The dedicated open-platform policy exists only at a zh-CN URL; the parallel en-US URL returns 404.",
+      "quote": "We will collect and process the personal information you provide as the data subject in accordance with the \"DeepSeek Privacy Policy\".",
+      "contractSource": "https://cdn.deepseek.com/policies/en-US/deepseek-open-platform-terms-of-service.html",
+      "docSource": "https://cdn.deepseek.com/policies/zh-CN/deepseek-open-platform-privacy-policy.html"
+    }
+  ],
+  "subprocessors": {
+    "listType": "silent",
+    "summary": "No named or versioned public subprocessor list, notice period or objection window was found. The global policy lists vendor categories and says input keywords are shared with third-party search APIs; the zh-CN open-platform policy lists support, communications, analytics, safety and identity-verification categories without vendor names."
+  },
+  "changelog": [
+    {
+      "date": "2026-11-11",
+      "title": "Dedicated open-platform privacy policy took effect",
+      "summary": "Relative to the 2026-09-30 provider row, a China-scoped policy now expressly covers API training, PRC-only storage with conditional outbound transfer, and shortest-necessary retention with six-month network-log and audit exceptions. The default remains train-by-default unless a separate written agreement applies.",
+      "sourceUrl": "https://cdn.deepseek.com/policies/zh-CN/deepseek-open-platform-privacy-policy.html",
+      "comparedTo": "2026-09-30",
+      "quotes": [
+        {
+          "label": "Section 7.2, API training",
+          "text": "\u9664\u4e0e\u60a8\u53e6\u6709\u4e66\u9762\u7ea6\u5b9a\u5916\uff0c\u5728\u7ecf\u5b89\u5168\u52a0\u5bc6\u6280\u672f\u5904\u7406\u548c\u53bb\u6807\u8bc6\u5316\u524d\u63d0\u4e0b\uff0c\u6211\u4eec\u53ef\u80fd\u5c06\u901a\u8fc7\u5f00\u653e\u5e73\u53f0\u63d0\u4ea4\u7684\u8f93\u5165\u548c\u8f93\u51fa\u7528\u4e8e\u5f00\u53d1\u3001\u8bad\u7ec3\u3001\u8bc4\u4f30\u53ca\u6539\u8fdb\u6a21\u578b\u3001\u7b97\u6cd5\u3001\u5b89\u5168\u7cfb\u7edf\u548c\u76f8\u5173\u6280\u672f\u3002"
+        },
+        {
+          "label": "Section 9.1, storage and transfers",
+          "text": "\u6211\u4eec\u4f9d\u7167\u6cd5\u5f8b\u6cd5\u89c4\u7684\u89c4\u5b9a\uff0c\u5c06\u5728\u5883\u5185\u8fd0\u8425\u8fc7\u7a0b\u4e2d\u6536\u96c6\u548c\u4ea7\u751f\u7684\u60a8\u7684\u4e2a\u4eba\u4fe1\u606f\u5b58\u50a8\u4e8e\u4e2d\u534e\u4eba\u6c11\u5171\u548c\u56fd\u5883\u5185\u3002\u76ee\u524d\uff0c\u6211\u4eec\u4e0d\u4f1a\u5c06\u4e0a\u8ff0\u4fe1\u606f\u4f20\u8f93\u81f3\u5883\u5916\uff0c\u5982\u679c\u6211\u4eec\u5411\u5883\u5916\u4f20\u8f93\uff0c\u4f1a\u4e25\u683c\u9075\u5b88\u4e2d\u56fd\u7684\u76f8\u5173\u6cd5\u5f8b\u3001\u76d1\u7ba1\u653f\u7b56\uff0c\u5e76\u4f1a\u9075\u5faa\u76f8\u5173\u56fd\u5bb6\u89c4\u5b9a\u6216\u8005\u5f81\u6c42\u60a8\u7684\u540c\u610f\u3002"
+        },
+        {
+          "label": "Section 9.2, retention",
+          "text": "\u9664\u6cd5\u5f8b\u3001\u884c\u653f\u6cd5\u89c4\u53e6\u6709\u89c4\u5b9a\u5916\uff0c\u6211\u4eec\u4ec5\u5728\u5b9e\u73b0\u672c\u653f\u7b56\u6240\u8ff0\u5904\u7406\u76ee\u7684\u6240\u5fc5\u8981\u7684\u6700\u77ed\u65f6\u95f4\u5185\u4fdd\u5b58\u4e2a\u4eba\u4fe1\u606f\u3002"
+        }
+      ]
+    },
+    {
+      "date": "2026-11-13",
+      "title": "File input and expiry controls added to API suite",
+      "summary": "The change log opened web search, file input, URL reading and safety tools across Messages, Responses and Chat Completions, and the Files API documents configurable file lifetime and deletion. This supersedes the older blanket description of API retention as account lifetime.",
+      "sourceUrl": "https://api-docs.deepseek.com/guides/files_api.md",
+      "comparedTo": "2026-09-30",
+      "quotes": [
+        {
+          "label": "Files API expiry parameter",
+          "text": "Lifetime in seconds, between `3600` and `2592000` (1 hour to 30 days). Omit both `expires_after` fields to keep the file permanently."
+        }
+      ]
+    },
+    {
+      "date": "2026-12-10",
+      "title": "Stateless endpoint behavior documented",
+      "summary": "Current API references say Responses, Messages and Chat Completions do not retain conversational context, but context caching remains on by default and no ZDR contract is published. This is a descriptive correction to the 2026-09-30 retention claim, not a rating reduction.",
+      "sourceUrl": "https://api-docs.deepseek.com/api/create-response.md",
+      "comparedTo": "2026-09-30",
+      "quotes": [
+        {
+          "label": "Responses API",
+          "text": "The API is **stateless**: responses and conversations are not stored on the server."
+        }
+      ]
+    },
+    {
+      "date": "2026-12-10",
+      "title": "Model service agreement template retrieved",
+      "summary": "The undated, unsigned eight-page agreement for paid API access contains a confidentiality clause and a data-use permission, but no DPA, BAA, ZDR, subprocessor list or retention schedule.",
+      "sourceUrl": "https://cdn.deepseek.com/agreements/DeepSeek%E6%A8%A1%E5%9E%8B%E6%9C%8D%E5%8A%A1%E5%90%88%E4%BD%9C%E5%8D%8F%E8%AE%AE.pdf",
+      "comparedTo": "2026-09-30",
+      "quotes": [
+        {
+          "label": "Article 7.3",
+          "text": "\u7532\u65b9\u540c\u610f\u4f7f\u7528\u4e59\u65b9\u670d\u52a1\u4ea7\u751f\u7684\u76f8\u5173\u6570\u636e\uff0c\u4e59\u65b9\u6709\u6743\u7528\u4e8e\u4f18\u5316\u5e73\u53f0\u529f\u80fd\u4f7f\u7528\u3002"
+        }
+      ]
+    }
+  ]
+}

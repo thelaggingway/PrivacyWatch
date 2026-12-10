@@ -1,0 +1,288 @@
+{
+  "providerId": "openai-api",
+  "lastUpdated": "2026-12-10",
+  "summary": "The Services Agreement bars training on Customer Content unless the customer explicitly agrees, and the platform docs still promise 30-day abuse-log retention with ZDR available by approval. Since the May 2026 snapshot OpenAI split the retention-control offer into four named arrangements (ZDR, ZDR with Private Safety Processing, Private Retention with PSP, and Safety Retention), added Decisions, Agents, Audio Voices and GPT-Live session endpoints, and retired the Videos API. The sentence that required a Zero Data Retention amendment before using non-US data residency is gone, and Australia, India, Japan and the UAE now process in-region.",
+  "corporate": {
+    "entity": "OpenAI OpCo, LLC",
+    "jurisdiction": "United States (Delaware; headquarters in California)",
+    "address": "1455 Third Street, San Francisco, California 94158, United States",
+    "parentEntity": "OpenAI Global, LLC (listed as parent of the OpenAI contracting entities on the sub-processor list)",
+    "governingLaw": "California for customers outside the EEA, Switzerland and UK; Ireland for customers in the EEA, Switzerland and UK",
+    "disputeResolution": "Mandatory binding arbitration through National Arbitration and Mediation (NAM) in San Francisco after a 60-day informal resolution window; individual claims only, class and batch rules apply",
+    "euUkRep": "OpenAI Ireland Ltd. is the contracting party and DPA counterparty for the EEA and Switzerland; OpenAI UK Ltd. covers UK operations per the sub-processor list",
+    "privacyContact": "privacy@openai.com"
+  },
+  "sources": [
+    {
+      "title": "OpenAI Services Agreement",
+      "url": "https://openai.com/policies/services-agreement/",
+      "role": "terms",
+      "fetchMethod": "html",
+      "effectiveDate": "2026-01-01",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Page states Updated: December 1, 2025 and Effective: January 1, 2026. Section 4.2 bars training without explicit agreement; Section 5.4 gates PHI behind the Healthcare Addendum; Section 15 mandates NAM arbitration."
+    },
+    {
+      "title": "OpenAI Data Processing Addendum",
+      "url": "https://openai.com/policies/data-processing-addendum/",
+      "role": "dpa",
+      "fetchMethod": "html",
+      "effectiveDate": "2026-01-01",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "General sub-processor authorization with a 30-day objection window; deletion on customer instruction after termination. Names platform.openai.com/subprocessors as the list, which is a JavaScript app shell; the readable list is on openai.com."
+    },
+    {
+      "title": "Data controls in the OpenAI platform",
+      "url": "https://developers.openai.com/api/docs/guides/your-data",
+      "role": "retention",
+      "fetchMethod": "native-md",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Raw .md endpoint available. Per-endpoint table now includes Private Retention with PSP and Safety Retention columns; the old data-residency body was replaced by a link to the residency guide."
+    },
+    {
+      "title": "Data residency guide",
+      "url": "https://developers.openai.com/api/docs/guides/data-residency",
+      "role": "other",
+      "fetchMethod": "native-md",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Ten regions plus Global. Regional processing now covers US, EEA+Switzerland, Australia, Japan, India and the UAE; storage-only in Canada, Singapore, South Korea and the UK. No ZDR-amendment precondition for non-US regions."
+    },
+    {
+      "title": "ZDR with Private Safety Processing",
+      "url": "https://developers.openai.com/api/docs/guides/private-safety-processing",
+      "role": "zdr",
+      "fetchMethod": "native-md",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Customer-controlled storage for automated safety review; gpt-6-cyber requires it under ZDR or Modified Abuse Monitoring. Rolling out in phases since the 2026-09-22 announcement."
+    },
+    {
+      "title": "OpenAI Sub-processor list",
+      "url": "https://openai.com/policies/sub-processor-list/",
+      "role": "subprocessors",
+      "fetchMethod": "html",
+      "effectiveDate": "2026-10-14",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "16 third-party sub-processors plus five OpenAI affiliates. Snowflake and Cinder are marked as not used where ZDR applies."
+    },
+    {
+      "title": "Enterprise privacy at OpenAI",
+      "url": "https://openai.com/enterprise-privacy/",
+      "role": "faq",
+      "fetchMethod": "html",
+      "effectiveDate": "2026-01-08",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "States up to 30 days of API log retention, ZDR on request for eligible endpoints, and that fine-tuning data is kept until the customer deletes the files."
+    },
+    {
+      "title": "How your data is used to improve model performance",
+      "url": "https://help.openai.com/en/articles/5722486",
+      "role": "faq",
+      "fetchMethod": "html",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Only place that states the safety-classifier carve-out for a limited subset of self-serve API customers without modified retention."
+    }
+  ],
+  "matrix": [
+    {
+      "label": "Standard API, Global (api.openai.com)",
+      "processor": "OpenAI",
+      "training": "Off by default since 2023-03-01; opt-in only",
+      "retention": "Abuse logs 30 days; application state per endpoint",
+      "zdr": "Not applied until approved",
+      "hipaa": "BAA via Healthcare Addendum, endpoint-dependent",
+      "notes": "Exception: a limited subset of self-serve API customers without modified retention may have content used for safety-classifier training and safety evaluations.",
+      "sourceUrl": "https://developers.openai.com/api/docs/guides/your-data"
+    },
+    {
+      "label": "Zero Data Retention or Modified Abuse Monitoring (approved orgs)",
+      "processor": "OpenAI",
+      "training": "Off by default; ZDR itself is a retention control, not a training control",
+      "retention": "No customer content in abuse monitoring logs; store forced to false for /v1/responses and /v1/chat/completions",
+      "zdr": "Active per organization or project after approval",
+      "hipaa": "BAA with Private Retention or Safety Retention provisioned",
+      "notes": "Ineligible endpoints keep application state even with ZDR on.",
+      "sourceUrl": "https://developers.openai.com/api/docs/guides/your-data"
+    },
+    {
+      "label": "ZDR with Private Safety Processing",
+      "processor": "OpenAI, with customer-controlled storage",
+      "training": "Off by default",
+      "retention": "No OpenAI-retained prompts or responses; encrypted safety records in customer storage",
+      "zdr": "ZDR preserved through automated safety review",
+      "hipaa": "Customer configures its own storage and keys",
+      "notes": "Required for gpt-6-cyber; storage setup covers AWS, GCP and Azure.",
+      "sourceUrl": "https://developers.openai.com/api/docs/guides/private-safety-processing"
+    },
+    {
+      "label": "Private Retention with PSP (fka Eyes Off) and Safety Retention",
+      "processor": "OpenAI-managed infrastructure",
+      "training": "Off by default",
+      "retention": "Encrypted abuse logs retained; human review only for classifier-flagged content under Safety Retention",
+      "zdr": "Overridden for named models or customers on written notice",
+      "hipaa": "BAA-eligible once the org is provisioned",
+      "notes": "Both arrangements let OpenAI withdraw ZDR or Modified Abuse Monitoring rights for specific models or severe-risk investigations.",
+      "sourceUrl": "https://developers.openai.com/api/docs/guides/your-data"
+    },
+    {
+      "label": "Responses API (/v1/responses)",
+      "processor": "OpenAI",
+      "training": "Off by default",
+      "retention": "30 days application state by default or with store=true; background mode about 10 minutes; audio 1 hour",
+      "zdr": "Eligible with limitations; store treated as false",
+      "hipaa": "Offline web_search only; live search not BAA-covered",
+      "notes": "Hosted shell, code interpreter and Skills containers keep state only while the container is active.",
+      "sourceUrl": "https://developers.openai.com/api/docs/guides/your-data"
+    },
+    {
+      "label": "Assistants, Threads, Vector stores, Conversations, ChatKit",
+      "processor": "OpenAI",
+      "training": "Off by default",
+      "retention": "Until deleted; Assistants objects purged 30 days after deletion, otherwise indefinite",
+      "zdr": "Not eligible",
+      "hipaa": "Endpoint-dependent",
+      "notes": "Unchanged since May 2026 and still the largest structural ZDR gap.",
+      "sourceUrl": "https://developers.openai.com/api/docs/guides/your-data"
+    },
+    {
+      "label": "Files, Batch, Fine-tuning, Evals",
+      "processor": "OpenAI",
+      "training": "Off by default",
+      "retention": "Abuse logs 30 days; application state until deleted or expires_after",
+      "zdr": "Not eligible",
+      "hipaa": "PHI use on retaining endpoints needs Private Retention provisioning",
+      "notes": "Snowflake and Cinder sub-processors are excluded where ZDR applies.",
+      "sourceUrl": "https://developers.openai.com/api/docs/guides/your-data"
+    },
+    {
+      "label": "Images (gpt-image-2.x families)",
+      "processor": "OpenAI",
+      "training": "Off by default",
+      "retention": "Abuse logs 30 days; no application state",
+      "zdr": "Eligible for gpt-image-2.6-sunburst, gpt-image-2.6-flare, the 2.5 sunburst/flare pair and gpt-image-2",
+      "hipaa": "Not listed as BAA-eligible",
+      "notes": "CSAM classifier hits are retained for manual review even under ZDR.",
+      "sourceUrl": "https://developers.openai.com/api/docs/guides/your-data"
+    },
+    {
+      "label": "Audio, Realtime and GPT-Live sessions",
+      "processor": "OpenAI",
+      "training": "Off by default",
+      "retention": "Transcriptions and translations log nothing; speech and realtime 30 days; chat audio 24 hours; stored live sessions 30 days",
+      "zdr": "Eligible; GPT-Live store treated as false",
+      "hipaa": "Not covered by the web search BAA guidance",
+      "notes": "GPT-Live session recording defaults off and cannot be downloaded or forked under ZDR.",
+      "sourceUrl": "https://developers.openai.com/api/docs/guides/data-residency"
+    },
+    {
+      "label": "Decisions API (/v1/decisions)",
+      "processor": "OpenAI",
+      "training": "Off by default",
+      "retention": "Abuse logs 30 days; flagged content may be retained for automated safety review",
+      "zdr": "Eligible, plus Private Retention with PSP and Safety Retention",
+      "hipaa": "Eligible under the Healthcare Addendum",
+      "notes": "New since the May 2026 snapshot; only gpt-6-luna is supported today.",
+      "sourceUrl": "https://developers.openai.com/api/docs/guides/your-data"
+    },
+    {
+      "label": "Data residency (US, EU, AU, CA, JP, IN, SG, KR, GB, AE)",
+      "processor": "OpenAI with Cloudflare Regional Services",
+      "training": "Off by default",
+      "retention": "Stored at rest in the selected region when the endpoint persists data",
+      "zdr": "No longer preconditioned on a ZDR amendment in the docs",
+      "hipaa": "Same endpoint rules as Global",
+      "notes": "10% uplift applies to models released on or after 2026-03-05; region cannot be changed after project creation; UAE needs sales approval.",
+      "sourceUrl": "https://developers.openai.com/api/docs/guides/data-residency"
+    }
+  ],
+  "contractGaps": [
+    {
+      "topic": "Safety-classifier training on API content runs without opt-in",
+      "severity": "carve-out",
+      "summary": "The Services Agreement bars use of Customer Content to develop or improve the Services absent explicit agreement. The help center carves out a limited subset of self-serve API customers without modified retention, whose content may train safety classifiers and feed safety evaluations, framed as abuse prevention rather than foundation-model training.",
+      "quote": "For a limited subset of API customers who do not have modified retention enabled and are not managed by our sales team, we may use API content to train safety classifiers and conduct safety evaluations that help detect and prevent abuse.",
+      "contractSource": "https://openai.com/policies/services-agreement/",
+      "docSource": "https://help.openai.com/en/articles/5722486"
+    },
+    {
+      "topic": "30-day retention and ZDR definitions live in docs, not the contract",
+      "severity": "gap",
+      "summary": "Neither the Services Agreement nor the DPA states the 30-day abuse-log window, defines Zero Data Retention, or names the endpoint exclusions. Those commitments rest on the platform docs and the Enterprise privacy FAQ unless a customer negotiates them into an order form.",
+      "contractSource": "https://openai.com/policies/services-agreement/",
+      "docSource": "https://developers.openai.com/api/docs/guides/your-data"
+    },
+    {
+      "topic": "ZDR does not reach stateful endpoints",
+      "severity": "carve-out",
+      "summary": "Assistants, Threads, Vector stores, Files, Batch, Fine-tuning, Evals, Conversations, ChatKit, audio voices and hosted agents keep application state even when ZDR is enabled, so a ZDR approval does not mean zero storage for an integration that uses those features.",
+      "quote": "Besides those specific behavior changes, the endpoints and capabilities listed as No for Zero Data Retention Eligible in the table below may still store application state, even if Zero Data Retention is enabled.",
+      "docSource": "https://developers.openai.com/api/docs/guides/your-data"
+    },
+    {
+      "topic": "Safety Retention lets OpenAI withdraw ZDR and human-review flagged content",
+      "severity": "carve-out",
+      "summary": "OpenAI reserves the right to declare models ineligible for ZDR or Modified Abuse Monitoring for named customers in severe-risk investigations and to human-review content its classifiers flag, which overrides the no-review promise a ZDR customer expects.",
+      "quote": "we reserve the right to make models ineligible for Zero Data Retention or Modified Abuse Monitoring for specific customers if reasonably necessary to investigate or prevent severe risk activity, as notified in advance to the impacted customers in writing.",
+      "docSource": "https://developers.openai.com/api/docs/guides/your-data"
+    }
+  ],
+  "subprocessors": {
+    "listType": "public",
+    "url": "https://openai.com/policies/sub-processor-list/",
+    "noticeDays": 30,
+    "count": 16,
+    "summary": "Published list dated 2026-10-14 covering API, ChatGPT Business, Enterprise and Edu. The DPA grants general authorization with a 30-day objection window and requires notice by blog post, in-product message or email subscription. Snowflake and Cinder are flagged as excluded where ZDR applies, and Cloudflare Regional Services handles TLS termination inside US, EU, AU, IN and JP processing regions.",
+    "namedVendors": [
+      "Cloudflare, Ltd.",
+      "Microsoft Corporation",
+      "CoreWeave, Inc.",
+      "Oracle Cloud Infrastructure",
+      "Google Cloud Platform",
+      "Amazon Web Services, Inc.",
+      "Cerebras",
+      "Snowflake, Inc.",
+      "TaskUs, LLC",
+      "Salesforce",
+      "Pylon Labs",
+      "Accenture International Limited",
+      "Fivetran, Inc.",
+      "Cinder Technologies, Inc.",
+      "WorkOS, Inc.",
+      "Merge API, Inc."
+    ]
+  },
+  "changelog": [
+    {
+      "date": "2026-12-10",
+      "title": "ZDR split into four arrangements and the non-US residency amendment requirement disappeared",
+      "summary": "Against the 2026-05-27 snapshot, OpenAI now documents ZDR with Private Safety Processing, Private Retention with PSP (the renamed Eyes Off) and Safety Retention beside plain ZDR, added Decisions, Agents, Audio Voices and GPT-Live session endpoints, retired the Videos API on 2026-09-24, and moved the residency tables into a separate guide. The precondition that non-US residency needs abuse-monitoring approval plus a Zero Data Retention amendment is no longer stated, Australia, India, Japan and the UAE now process regionally, and the 10% uplift is tied to models released on or after 2026-03-05.",
+      "sourceUrl": "https://developers.openai.com/api/docs/guides/data-residency",
+      "comparedTo": "2026-05-27",
+      "quotes": [
+        {
+          "label": "May 2026 snapshot",
+          "text": "To use data residency with any region other than the United States, you must be approved for abuse monitoring controls, and execute a Zero Data Retention amendment."
+        },
+        {
+          "label": "Live (Dec 2026)",
+          "text": "Data residency is a project configuration option that lets you choose the location of infrastructure OpenAI uses to provide services."
+        },
+        {
+          "label": "Live (Dec 2026)",
+          "text": "Zero Data Retention with Private Safety Processing (ZDR with PSP) enables offline, automated safety review without OpenAI retaining customer prompts or responses."
+        },
+        {
+          "label": "Live (Dec 2026)",
+          "text": "Before the September 24, 2026 shutdown, the Videos API documentation specified 48 hours for downloading generated videos, followed by 30 days of retention for abuse monitoring."
+        }
+      ]
+    }
+  ]
+}
