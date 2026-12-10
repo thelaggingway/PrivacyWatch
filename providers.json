@@ -1,7 +1,7 @@
 {
   "meta": {
     "lastUpdated": "2026-12-10",
-    "version": "1.18.0",
+    "version": "1.19.0",
     "description": "PrivacyWatch — LLM data privacy, retention, and model training tracker",
     "maintainer": "WyrdWerk (github.com/thelaggingway/PrivacyWatch)",
     "license": "CC-BY-4.0",
@@ -1076,35 +1076,33 @@
       "incident": false,
       "training": {
         "label": "Legal terms allow training; FAQ says no",
-        "detail": "ToS (Jul 30, 2026): 'Unless otherwise expressly agreed in writing, Customer Content may be used for the foregoing purposes'. Those purposes include training, and restrictions require 'enterprise arrangements or separate written agreements'. Privacy Policy (Apr 30, 2025): 'This includes training and refining our underlying technology, such as machine learning models and algorithms.' The Kimi help-center FAQ and the ZDR page say API data is not used for training, but neither is incorporated into the ToS.",
+        "detail": "ToS (Jul 30, 2026, unchanged): 'Unless otherwise expressly agreed in writing, Customer Content may be used for the foregoing purposes', which include training; restrictions require 'enterprise arrangements or separate written agreements'. The same ToS also deems Customer Content the customer's Confidential Information. The help-center FAQ and the ZDR page say API data is not used for training, but neither is incorporated into the ToS. The separate China platform (platform.moonshot.cn) privacy policy grants Moonshot a free licence to use inputs, outputs and feedback for model-service optimisation.",
         "default": "conflicting",
         "optOut": "contract"
       },
       "retention": {
-        "label": "While account is active",
-        "detail": "Privacy Policy: 'account, input, and payment information are retained while your account is active.' No fixed period. ToS: after termination, content is deleted 'in accordance with the requirements of applicable laws and regulations.' Uploaded files can be deleted via the Files API.",
-        "kind": "until-deleted"
+        "label": "Not stated for the international API",
+        "detail": "Since Nov 25, 2026 the privacy policy at the Open Platform URL is NOVASCENT PRIVATE LIMITED's international policy, which 'does not apply to the extent we process information on behalf of enterprise customers', including Kimi Open Platform. The earlier 'retained while your account is active' statement is gone, so no live international document gives a default API retention period; the only published expiry is the prompt cache (5 minutes by default, or 1 hour of inactivity). The separate China platform contract (platform.moonshot.cn) keeps personal information only as long as necessary.",
+        "kind": "silent"
       },
       "zdr": {
         "label": "Enterprise only, on request",
-        "detail": "ZDR 'is available on request to enterprise customers' via sales. Under ZDR, prompts and responses are deleted once the response is returned. It 'cannot be guaranteed for images or videos submitted through direct file uploads' and excludes security logs, billing records and third-party models. Not self-serve.",
+        "detail": "ZDR 'is available on request to enterprise customers' via sales. Under ZDR, prompts and responses are deleted once the response is returned. Exclusions are now explicit: the Batch API, images or videos submitted as direct file uploads, Kimi Hosted Agents, security logs and billing records, and third-party models, connectors or plugins. Not self-serve.",
         "status": "partial",
         "access": "enterprise"
       },
       "location": {
-        "label": "Singapore entity; Beijing parent",
-        "flag": "🇸🇬",
-        "detail": "Contracting entity: Moonshot AI PTE. LTD. (Singapore). Privacy Policy: 'We store the information we collect in secure servers located in Singapore.' Parent company: Beijing Moonshot (北京月之暗面). The Kimi API help pages are published under the Beijing entity.",
-        "regions": [
-          "SG"
-        ]
+        "label": "Not stated (intl); China for the PRC platform",
+        "flag": "❓",
+        "detail": "The ToS names Moonshot AI PTE. LTD. (Singapore); the incorporated privacy policy is now issued by NOVASCENT PRIVATE LIMITED (Singapore, former name MOONSHOT AI) and says only that information 'may be transferred to and stored on servers located outside of your country of residence'. The earlier 'secure servers located in Singapore' statement is gone, and that policy excludes Open Platform processing anyway. The separate China platform (platform.moonshot.cn / platform.kimi.com) stores data in the PRC. Parent company: Beijing Moonshot (北京月之暗面).",
+        "regions": []
       },
       "sourceUrl": "https://platform.moonshot.ai/docs/agreement/modeluse",
       "privacyUrl": "https://platform.kimi.ai/docs/agreement/userprivacy",
-      "sourceDate": "2026-09-30",
-      "notes": "Legally operative documents (ToS Jul 2026 and Privacy Policy) permit training on API content unless a separate written agreement says otherwise. The help-center FAQ and the ZDR page claim no training, but neither is incorporated into the ToS. ToS forbids processing HIPAA PHI. Enterprise ZDR is now offered directly by Moonshot. OpenRouter's 'zero retention, does not train' listing reflects its routing contract, not Moonshot's public terms. Sep 2026: Anthropic alleged Moonshot routed Kimi user requests to Claude, and China's CAC reportedly questioned Moonshot about it (unconfirmed).",
+      "sourceDate": "2026-12-10",
+      "notes": "This row rates the international Kimi Open Platform (platform.kimi.ai / platform.moonshot.ai); the deep dossier compares it with the China platform (platform.moonshot.cn). Re-verified 2026-12-10: ToS unchanged (Jul 30, 2026) and still permits training on API content absent a written agreement; the privacy policy is now Novascent's Nov 25, 2026 international policy, which excludes Open Platform processing, so storage location and default retention for international API content are undocumented. No public DPA, subprocessor list or trust centre. ToS forbids processing HIPAA PHI. OpenRouter's 'zero retention, does not train' listing reflects its routing contract, not Moonshot's public terms. Sep 2026: Anthropic alleged Moonshot routed Kimi user requests to Claude, and China's CAC reportedly questioned Moonshot about it (unconfirmed).",
       "relatedUrls": [
-        "https://platform.moonshot.ai/docs/agreement/modeluse",
+        "https://platform.moonshot.cn/docs/agreement/userprivacy",
         "https://www.kimi.com/help/kimi-api/api-data-security"
       ],
       "compliance": {
@@ -1143,12 +1141,6 @@
         },
         {
           "field": "training",
-          "url": "https://platform.kimi.ai/docs/agreement/userprivacy",
-          "quote": "We analyze how you use the services to identify areas for improvement, develop new features, and enhance the overall user experience. This includes training and refining our underlying technology, such as machine learning models and algorithms.",
-          "retrieved": "2026-09-30"
-        },
-        {
-          "field": "training",
           "url": "https://www.kimi.com/help/kimi-api/api-data-security",
           "quote": "不会。 通过 API 提交的用户数据（包括输入内容和模型输出）不会被用于训练或改进 Kimi 的模型。 [No. User data submitted via the API (including inputs and model outputs) will not be used to train or improve Kimi's models.]",
           "retrieved": "2026-09-30"
@@ -1157,12 +1149,6 @@
           "field": "training",
           "url": "https://platform.kimi.ai/docs/guide/zero-data-retention",
           "quote": "By default, the Kimi Open Platform does not use enterprise customer data to train models.",
-          "retrieved": "2026-09-30"
-        },
-        {
-          "field": "retention",
-          "url": "https://platform.kimi.ai/docs/agreement/userprivacy",
-          "quote": "For example, account, input, and payment information are retained while your account is active.",
           "retrieved": "2026-09-30"
         },
         {
@@ -1175,12 +1161,6 @@
           "field": "zdr",
           "url": "https://platform.kimi.ai/docs/guide/zero-data-retention",
           "quote": "ZDR cannot be guaranteed for images or videos submitted through direct file uploads.",
-          "retrieved": "2026-09-30"
-        },
-        {
-          "field": "location",
-          "url": "https://platform.kimi.ai/docs/agreement/userprivacy",
-          "quote": "We store the information we collect in secure servers located in Singapore.",
           "retrieved": "2026-09-30"
         },
         {
@@ -1200,13 +1180,43 @@
           "url": "https://www.thestandard.com.hk/innovation/article/343563/DeepSeek-and-Moonshot-AI-face-Beijings-probe-over-potential-data-leaks-to-Anthropic",
           "quote": "China's internet regulator has investigated DeepSeek and Kimi chatbot creator Moonshot AI over accusations that the artificial intelligence companies are routing user prompts and data to Anthropic's Claude, according to The Information.",
           "retrieved": "2026-09-30"
+        },
+        {
+          "field": "training",
+          "url": "https://platform.kimi.ai/docs/agreement/modeluse",
+          "quote": "Customer Content shall be deemed Customer's Confidential Information.",
+          "retrieved": "2026-12-10"
+        },
+        {
+          "field": "training",
+          "url": "https://platform.moonshot.cn/docs/agreement/userprivacy",
+          "quote": "为了提升您使用本服务的体验，您授予我们一项免费的使用权，以在法律允许的范围内将您输入输出之内容及反馈用于模型服务优化。",
+          "retrieved": "2026-12-10"
+        },
+        {
+          "field": "retention",
+          "url": "https://platform.kimi.ai/docs/agreement/userprivacy",
+          "quote": "this Privacy Policy does not apply to the extent we process information on behalf of enterprise customers of our products and services, including those under Kimi Business and Kimi Open Platform.",
+          "retrieved": "2026-12-10"
+        },
+        {
+          "field": "zdr",
+          "url": "https://platform.kimi.ai/docs/guide/zero-data-retention",
+          "quote": "The Batch API does not support ZDR for batch jobs.",
+          "retrieved": "2026-12-10"
+        },
+        {
+          "field": "location",
+          "url": "https://platform.kimi.ai/docs/agreement/userprivacy",
+          "quote": "Your information may be transferred to and stored on servers located outside of your country of residence.",
+          "retrieved": "2026-12-10"
         }
       ]
     },
     {
       "id": "moonshot-kimi-consumer",
       "name": "Moonshot AI / Kimi",
-      "surface": "Kimi App",
+      "surface": "Kimi App (China mainland)",
       "surfaceType": "consumer",
       "category": "chinese",
       "categoryLabel": "Chinese",
@@ -1214,7 +1224,7 @@
       "incident": true,
       "training": {
         "label": "On by default",
-        "detail": "Kimi Privacy Policy (effective Aug 31, 2026): '在经安全加密技术处理、严格去标识化且无法重新识别特定个人的前提下，我们会将您输入输出的内容用来优化模型' [after encryption and strict de-identification, we will use your inputs and outputs to optimize models]. Opt-out: contact customer service (Section 11: in-product feedback or email) and pass identity verification. No in-app training toggle.",
+        "detail": "kimi.com Privacy Policy (updated Nov 5, effective Nov 12, 2026; training clause unchanged): '在经安全加密技术处理、严格去标识化且无法重新识别特定个人的前提下，我们会将您输入输出的内容用来优化模型' [after encryption and strict de-identification, we will use your inputs and outputs to optimize models]. Opt-out: contact customer service and pass identity verification; account-level only. No in-app training toggle. Outside mainland China, kimi.ai runs under separate NOVASCENT PRIVATE LIMITED terms that also train by default, with an email opt-out.",
         "default": "on",
         "optOut": "email"
       },
@@ -1232,16 +1242,17 @@
       "location": {
         "label": "China (Beijing entity)",
         "flag": "🇨🇳",
-        "detail": "Controller: 北京月之暗面科技股份有限公司 (Beijing Moonshot). Policy: '我们将您的个人信息存储于中华人民共和国境内' [we store your personal information within the PRC]. No cross-border transfer without separate consent. The English version on kimi.com names the same Beijing entity and PRC storage, and the Chinese text prevails.",
+        "detail": "This row covers kimi.com (mainland China). Controller: 北京月之暗面科技股份有限公司 (Beijing Moonshot). Policy: '我们将您的个人信息存储于中华人民共和国境内' [we store your personal information within the PRC]. No cross-border transfer without separate consent. kimi.ai (outside mainland China) is a separate regime under NOVASCENT PRIVATE LIMITED (Singapore) that names no storage country.",
         "regions": [
           "CN"
         ]
       },
       "sourceUrl": "https://www.kimi.com/user/agreement/userPrivacy?version=v2",
       "privacyUrl": "https://www.kimi.com/user/agreement/userPrivacy?version=v2",
-      "sourceDate": "2026-09-30",
-      "notes": "Current policy is the v2 Kimi Privacy Policy (effective Aug 31, 2026) linked from the kimi.com app menu. The legacy URL without ?version=v2 still serves the Dec 2024 text. Training opt-out requires contacting customer service and identity verification. May 2025: Kimi app named by a Chinese regulator for collecting personal data unrelated to its functions. Sep 2026: alleged routing of user requests to Claude (Anthropic report) and reported CAC questioning.",
+      "sourceDate": "2026-12-10",
+      "notes": "This row rates kimi.com (mainland China); the deep dossier compares it with kimi.ai (international). Re-verified 2026-12-10: the kimi.com policy is now effective Nov 12, 2026 and extends to Kimi Claw, Kimi Work and Kimi Code; training, PRC storage and open-ended retention text are unchanged. The kimi.com user-terms URL now redirects to the homepage. kimi.ai is a separate regime under NOVASCENT PRIVATE LIMITED (Terms effective Nov 5, Privacy Policy Nov 25, 2026): training on by default with an email opt-out, no storage country named, SIAC arbitration with class-action and jury waivers. May 2025: Kimi app named by a Chinese regulator for collecting personal data unrelated to its functions. Sep 2026: alleged routing of user requests to Claude (Anthropic report) and reported CAC questioning.",
       "relatedUrls": [
+        "https://www.kimi.ai/user/agreement/userPrivacy?version=v2",
         "https://platform.moonshot.ai/docs/agreement/modeluse"
       ],
       "compliance": {
@@ -1330,6 +1341,18 @@
           "url": "https://www.thestandard.com.hk/innovation/article/343563/DeepSeek-and-Moonshot-AI-face-Beijings-probe-over-potential-data-leaks-to-Anthropic",
           "quote": "China's internet regulator has investigated DeepSeek and Kimi chatbot creator Moonshot AI over accusations that the artificial intelligence companies are routing user prompts and data to Anthropic's Claude, according to The Information.",
           "retrieved": "2026-09-30"
+        },
+        {
+          "field": "training",
+          "url": "https://www.kimi.ai/user/agreement/userPrivacy?version=v2",
+          "quote": "You can opt out of allowing your Content to be used to train the Services by contacting us at membership@moonshot.ai.",
+          "retrieved": "2026-12-10"
+        },
+        {
+          "field": "location",
+          "url": "https://www.kimi.ai/user/agreement/modelUse?version=v2",
+          "quote": "This Privacy Policy applies to users located within the mainland of the People's Republic of China. Users located outside the mainland of the People's Republic of China should visit kimi.ai and review the applicable privacy policy.",
+          "retrieved": "2026-12-10"
         }
       ],
       "incidentDetail": "May 2025: China's National Network and Information Security Information Notification Center named the Kimi app (v2.0.8) among 35 apps illegally collecting personal information unrelated to business functions. Sep 2026 (unconfirmed): Anthropic alleged Moonshot silently routed Kimi user requests to Claude, and the CAC reportedly questioned Moonshot executives."
@@ -1345,13 +1368,13 @@
       "incident": false,
       "training": {
         "label": "No without separate consent — except as necessary to provide the service",
-        "detail": "Privacy Policy (updated 2026-11-27): BigModel will in principle not use your data for model training or optimisation without your separate consent, except where law requires it or it is necessary to provide this service (原文：'除法律法规另有规定、为您提供本服务所必需，未经您的单独同意，大模型开放平台原则上不会将您的数据用于模型训练或优化'). Aggregated statistics are used for analysis only and are not linked to your identity. The User Agreement (also 2026-11-27) no longer contains the 2026-09 'maintain and optimize' or anonymised-training clauses, and §9 says uploaded data is not used or disclosed beyond your service request without authorisation. The Service Agreement §4.5 says the same (no unauthorised use or disclosure of your data beyond what the service requires, apart from lawful authority requests and separate agreement); that document carries no update date and its page metadata is dated 2026-10-14. The carve-out 为提供本服务所必需 (as necessary to provide the service) is not defined anywhere in the policy, and no self-serve opt-out or consent flow is documented.",
+        "detail": "Privacy Policy (updated 2026-11-27): BigModel will in principle not use your data for model training or optimisation without your separate consent, except where law requires it or it is necessary to provide this service (原文：'除法律法规另有规定、为您提供本服务所必需，未经您的单独同意，大模型开放平台原则上不会将您的数据用于模型训练或优化'). Aggregated statistics are used for analysis only and are not linked to your identity. The User Agreement (also 2026-11-27) no longer contains the 2026-09 'maintain and optimize' or anonymised-training clauses, and §9 says uploaded data is not used or disclosed beyond your service request without authorisation. The Service Agreement §4.5 says the same (no unauthorised use or disclosure of your data beyond what the service requires, apart from lawful authority requests and separate agreement); that document carries no update date and its page metadata is dated 2026-10-14. The carve-out 为提供本服务所必需 (as necessary to provide the service) is not defined anywhere in the policy, and no self-serve opt-out or consent flow is documented. User Agreement §7.2 is the operative training clause: it repeats the no-training-without-consent default, then permits two optimisation uses — safety-review processing that may 'optimise products and platform services' (优化产品与平台服务) and, for feedback or troubleshooting you submit, using data to 'optimise our products and services' (优化我们的产品及服务). Neither names training. Only the GLM Coding Plan Team edition publishes an explicit no-training promise, and it does not cover pay-as-you-go API traffic.",
         "default": "opt-in",
         "optOut": "contract"
       },
       "retention": {
-        "label": "30-day (batch); vague (general)",
-        "detail": "Batch API files: 30-day auto-delete. General API data: 'minimum necessary period' — no specific number. 隐私政策：'我们只会在达成本政策所述目的所需的最短必要期限内保留您的个人信息' [we keep personal information only for the shortest period necessary for the purposes of this policy, unless law requires longer].",
+        "label": "30-day (batch); 7-day stored responses; vague (general)",
+        "detail": "Batch API files: 30-day auto-delete. General API data: 'minimum necessary period' — no specific number. 隐私政策：'我们只会在达成本政策所述目的所需的最短必要期限内保留您的个人信息' [we keep personal information only for the shortest period necessary for the purposes of this policy, unless law requires longer]. Developer docs add: the Responses API does not store responses by default (store=false) and a stored response id lives 7 days; Managed Agents files have no automatic expiry and persist until deleted. Service Agreement: data stored only within the minimum necessary scope, with anonymisation and encryption. No contract states a retention period for API inputs.",
         "kind": "indefinite"
       },
       "zdr": {
@@ -1370,8 +1393,8 @@
       },
       "sourceUrl": "https://docs.bigmodel.cn/cn/terms/privacy-policy",
       "privacyUrl": "https://docs.bigmodel.cn/cn/terms/privacy-policy",
-      "sourceDate": "2026-12-04",
-      "notes": "Privacy Policy and User Agreement were both reissued 2026-11-27, and the sidebar now marks 用户协议 / 隐私政策 / Z.AI 账号服务须知 as new; the account is a unified Z.AI account. The Service Agreement was not part of that reissue: it shows no 更新日期 and its page metadata (dateModified) reads 2026-10-14. Re-verified 2026-12-04: the User Agreement no longer conflicts with the privacy policy — the old 'maintain and optimize' and anonymised-training clauses are gone — and the no-training-without-consent rule is stated in the Privacy Policy. Caution, not High Risk: training needs separate consent, but the 'necessary to provide this service' carve-out is not defined and the documents remain Chinese-only. No public DPA. Operator Beijing Zhipu Huazhang Technology has been on the US Entity List since Jan 2025. A US-analysis view is that sending controlled technology to its hosted API may itself be an export. International users should look at Z.ai (Singapore entity) instead. For context only, Z.AI's international privacy policy (last update September 29, 2025) says it may use publicly available internet data 'to train our models'; that is about public data, not API inputs, so it is not used as evidence for this row's training value.",
+      "sourceDate": "2026-12-10",
+      "notes": "Privacy Policy and User Agreement were both reissued 2026-11-27, and the sidebar now marks 用户协议 / 隐私政策 / Z.AI 账号服务须知 as new; the account is a unified Z.AI account. The Service Agreement was not part of that reissue: it shows no 更新日期 and its page metadata (dateModified) reads 2026-10-14. Re-verified 2026-12-04: the User Agreement no longer conflicts with the privacy policy — the old 'maintain and optimize' and anonymised-training clauses are gone — and the no-training-without-consent rule is stated in the Privacy Policy. Caution, not High Risk: training needs separate consent, but the 'necessary to provide this service' carve-out is not defined and the documents remain Chinese-only. No public DPA. Operator Beijing Zhipu Huazhang Technology has been on the US Entity List since Jan 2025. A US-analysis view is that sending controlled technology to its hosted API may itself be an export. International users should look at Z.ai (Singapore entity) instead. For context only, Z.AI's international privacy policy (last update September 29, 2025) says it may use publicly available internet data 'to train our models'; that is about public data, not API inputs, so it is not used as evidence for this row's training value. Re-verified 2026-12-10: no version change. A public third-party sharing list (第三方信息共享清单) names 12 partners, including WPS (Kingsoft), which receives uploaded documents for format conversion; the cloud provider storing personal data is still unnamed. The English legal pages (/en/terms/*) now return 404.",
       "relatedUrls": [
         "https://docs.z.ai/legal-agreement/privacy-policy"
       ],
@@ -1433,6 +1456,24 @@
           "field": "compliance",
           "url": "https://docs.bigmodel.cn/cn/terms/service-agreement",
           "retrieved": "2026-12-04"
+        },
+        {
+          "field": "training",
+          "url": "https://docs.bigmodel.cn/cn/terms/user-agreement",
+          "quote": "（1）合规与安全：为履行法律法规及监管要求，在您的对话内容或应用操作等行为触发了我们的安全审核机制时，大模型开放平台可对您使用本服务的行为及相关内容开展必要的安全审核与风险管控，并视审核情况完善平台的防护机制、优化产品与平台服务；",
+          "retrieved": "2026-12-10"
+        },
+        {
+          "field": "retention",
+          "url": "https://docs.bigmodel.cn/cn/guide/develop/responses/introduction",
+          "quote": "默认 `store=false`，响应不会落库",
+          "retrieved": "2026-12-10"
+        },
+        {
+          "field": "retention",
+          "url": "https://docs.bigmodel.cn/cn/terms/service-agreement",
+          "quote": "智谱仅在为您提供服务和满足合规要求所需的最小必要范围内存储您的数据，且会进行必要的匿名化和加密处理。",
+          "retrieved": "2026-12-10"
         }
       ]
     },
@@ -1540,13 +1581,13 @@
       "incident": false,
       "training": {
         "label": "On — ToS allows use to improve Services",
-        "detail": "Terms of Service (Mar 30, 2026): \"We may use the input and generated content to provide, maintain, develop, and improve our Services\". No opt-out mechanism is documented. The Privacy Policy only excludes \"training to profile or target consumers\".",
+        "detail": "Terms of Service (effective Dec 2, 2026; training clause unchanged): \"We may use the input and generated content to provide, maintain, develop, and improve our Services\". No opt-out mechanism is documented. The new ToS also says using Confidential Information \"for the purpose of improving algorithms or enhancing services does not constitute a breach of confidentiality obligations\".",
         "default": "on",
         "optOut": "silent"
       },
       "retention": {
         "label": "Vague (general); specific for audio/voice",
-        "detail": "Privacy Policy §8: \"We may retain and use your personal data for as long as it is necessary or permitted by law or to fulfil the purpose for which it was collected.\" Only specific durations are in API docs: audio download URLs expire after 9 hours; uploaded files/unactivated voice IDs 7 days.",
+        "detail": "Privacy Policy (Dec 2, 2026) §8: \"We may retain and use your personal data for as long as it is necessary or permitted by law or to fulfil the purpose for which it was collected.\" Only specific durations are in API docs: audio download URLs expire after 9 hours; uploaded files and video task queries 7 days. The new ToS lets MiniMax access Client Data for \"routine maintenance, troubleshooting, and technical support\".",
         "kind": "silent"
       },
       "zdr": {
@@ -1558,17 +1599,18 @@
       "location": {
         "label": "United States (stated)",
         "flag": "🇺🇸",
-        "detail": "Privacy Policy §9: \"Your personal data described in this Policy are stored in the data center located in the United States\" (cloud provider's US data center, EU-US Data Privacy Framework-certified). Operator: Nanonoble Pte. Ltd. (Singapore). ToS forbids HIPAA-regulated and ITAR data in the US service region. China domestic apps: stored in PRC.",
+        "detail": "Privacy Policy §9: \"Your personal data described in this Policy are stored in the data center located in the United States\" (cloud provider's US data center, EU-US Data Privacy Framework-certified). Operator: Nanonoble Pte. Ltd. (Singapore; registered address now 8 Kaki Bukit Road 2). ToS forbids HIPAA-regulated and ITAR data in the US service region. China domestic apps: stored in PRC.",
         "regions": [
           "US"
         ]
       },
-      "sourceUrl": "https://www.minimax.io/platform/protocol/terms-of-service",
-      "privacyUrl": "https://www.minimax.io/platform/protocol/privacy-policy",
-      "sourceDate": "2026-09-30",
-      "notes": "Nanonoble Pte. Ltd. (Singapore entity) for international API. Re-verified 2026-09-30: the ToS (Mar 30, 2026) grants use of inputs/outputs to \"develop, and improve our Services\" with no documented opt-out; the Privacy Policy explicitly states US data-center storage. No public DPA, SOC 2 report or HIPAA BAA; ToS prohibits HIPAA data. Service Rules require platform login.",
+      "sourceUrl": "https://platform.minimax.io/protocol/terms-of-service",
+      "privacyUrl": "https://platform.minimax.io/protocol/privacy-policy",
+      "sourceDate": "2026-12-10",
+      "notes": "Nanonoble Pte. Ltd. (Singapore entity) for the international API. Re-verified 2026-12-10: ToS and API Privacy Policy were both reissued effective Dec 2, 2026 at platform.minimax.io/protocol/* (the old www.minimax.io/platform/* URLs return 503). Training clause unchanged with no documented opt-out; new clauses permit access to Client Data for maintenance and support and treat use of Confidential Information to improve algorithms as no breach. US data-center storage unchanged; the US region refuses HIPAA and ITAR data. Registered address changed to 8 Kaki Bukit Road 2, Singapore (the Hailuo policy still lists 152 Beach Road). No public DPA, SOC 2 report or HIPAA BAA. The China platform (platform.minimaxi.com) has its own privacy policy.",
       "relatedUrls": [
-        "https://www.minimax.io/platform/protocol/terms-of-service"
+        "https://platform.minimax.io/protocol/terms-of-service",
+        "https://platform.minimaxi.com/protocol/privacy-policy"
       ],
       "compliance": {
         "dpa": "silent",
@@ -1577,24 +1619,6 @@
       },
       "incidents": [],
       "evidence": [
-        {
-          "field": "training",
-          "url": "https://www.minimax.io/platform/protocol/terms-of-service",
-          "quote": "As between you and us, and to the extent permitted by applicable laws, you retain your ownership rights in Client input and generated content. We may use the input and generated content to provide, maintain, develop, and improve our Services",
-          "retrieved": "2026-09-30"
-        },
-        {
-          "field": "training",
-          "url": "https://www.minimax.io/platform/protocol/privacy-policy",
-          "quote": "Please note that we do not use your input personal data to infer characteristics about an individual, nor use personal data for training to profile or target consumers.",
-          "retrieved": "2026-09-30"
-        },
-        {
-          "field": "retention",
-          "url": "https://www.minimax.io/platform/protocol/privacy-policy",
-          "quote": "We may retain and use your personal data for as long as it is necessary or permitted by law or to fulfil the purpose for which it was collected.",
-          "retrieved": "2026-09-30"
-        },
         {
           "field": "zdr",
           "url": "https://www.minimax.io/platform/protocol/terms-of-service",
@@ -1624,6 +1648,30 @@
           "url": "https://www.minimax.io/platform/protocol/terms-of-service",
           "quote": "Process or store any Client Data subject to the Health Insurance Portability and Accountability Act of 1996 (HIPAA)",
           "retrieved": "2026-09-30"
+        },
+        {
+          "field": "training",
+          "url": "https://platform.minimax.io/protocol/terms-of-service",
+          "quote": "We may use the input and generated content to provide, maintain, develop, and improve our Services, comply with applicable law, enforce our terms and policies, and keep our Services safe.",
+          "retrieved": "2026-12-10"
+        },
+        {
+          "field": "training",
+          "url": "https://platform.minimax.io/protocol/terms-of-service",
+          "quote": "Our use or disclosure of Confidential Information for the purpose of improving algorithms or enhancing services does not constitute a breach of confidentiality obligations.",
+          "retrieved": "2026-12-10"
+        },
+        {
+          "field": "retention",
+          "url": "https://platform.minimax.io/protocol/privacy-policy",
+          "quote": "We may retain and use your personal data for as long as it is necessary or permitted by law or to fulfil the purpose for which it was collected.",
+          "retrieved": "2026-12-10"
+        },
+        {
+          "field": "retention",
+          "url": "https://platform.minimax.io/protocol/terms-of-service",
+          "quote": "We may access and process Client Data to (a) provide the MiniMax Open Platform Service to Client, (b) perform routine maintenance, troubleshooting, and technical support activities, and (c) comply with applicable laws and regulations.",
+          "retrieved": "2026-12-10"
         }
       ]
     },
@@ -1663,8 +1711,8 @@
       },
       "sourceUrl": "https://hailuoai.com/doc/privacy-policy.html",
       "privacyUrl": "https://hailuoai.com/doc/privacy-policy.html",
-      "sourceDate": "2026-09-30",
-      "notes": "Face data explicitly non-retained after generation, a specific positive commitment. Otherwise the policy is generic website boilerplate: silent on training, vague on retention. ToS grants a perpetual, irrevocable licence over user content. Operator Nanonoble Pte. Ltd. is also a defendant in the Disney/Universal/WBD copyright suit (C.D. Cal., filed Sep 2025), which is not a privacy incident.",
+      "sourceDate": "2026-12-10",
+      "notes": "Face data explicitly non-retained after generation, a specific positive commitment. Otherwise the policy is generic website boilerplate: silent on training, vague on retention. ToS grants a perpetual, irrevocable licence over user content. Operator Nanonoble Pte. Ltd. is also a defendant in the Disney/Universal/WBD copyright suit (C.D. Cal., filed Sep 2025), which is not a privacy incident. Re-verified 2026-12-10: Hailuo privacy policy (Dec 9, 2025) and Terms (Aug 19, 2026) unchanged. hailuo.ai now redirects to agent.minimax.cn (the China product), and a unified MiniMax Terms of Service routes to the Hailuo, Audio and Agent product terms. The Hailuo policy still lists 152 Beach Road while the API policy now lists 8 Kaki Bukit Road 2.",
       "relatedUrls": [
         "https://www.minimax.io/platform/protocol/terms-of-service"
       ],
@@ -2679,7 +2727,7 @@
       },
       "zdr": {
         "label": "Yes — self-serve, with exceptions",
-        "detail": "Privacy Mode is available to anyone. Cursor says providers have ZDR agreements, but abuse investigations, non-ZDR models, and use of your own API keys are exceptions.",
+        "detail": "Privacy Mode is available to anyone. Cursor says providers have ZDR agreements, but abuse investigations, models that require provider retention (such as Claude Fable 5.x, off by default and admin-approved), Cloud Agents, and use of your own API keys are exceptions.",
         "status": "full",
         "access": "self-serve"
       },
@@ -2693,8 +2741,8 @@
       },
       "sourceUrl": "https://cursor.com/data-use",
       "privacyUrl": "https://cursor.com/privacy",
-      "sourceDate": "2026-09-30",
-      "notes": "Privacy Mode is available on Free and Pro and is on by default for Enterprise teams. Cursor publishes a DPA and reports SOC 2 Type II compliance. The Trust Center lists an Enterprise HIPAA guide, but the BAA page body was not text-readable in this check.",
+      "sourceDate": "2026-12-10",
+      "notes": "Privacy Mode is available on Free and Pro and is on by default for Enterprise teams. Cursor publishes a DPA and reports SOC 2 Type II compliance. The Trust Center lists an Enterprise HIPAA guide, but the BAA page body was not text-readable in this check. Re-verified 2026-12-10: the product now brands as Grok Build under SpaceXSI (docs moved to docs.grok.com); the legal entity is still Anysphere, Inc. Privacy Policy revised Nov 6, 2026; ToS Sep 3, 2026 (Texas forum); MSA Oct 12, 2026; DPA unchanged (Nov 5, 2025). Subprocessors now 19 (Meta, Nebius, TypeSafe AI and CoreWeave added; Fireworks and Turbopuffer removed). Claude Fable 5.x models sit outside ZDR with 30-day Anthropic retention and need admin opt-in; your own API keys are excluded from ZDR and US residency; Cloud Agents keep snapshots 30 days and transcripts indefinitely. US-only residency (10% uplift) is the only region option.",
       "relatedUrls": [
         "https://cursor.com/help/security-and-privacy/privacy"
       ],
@@ -2729,16 +2777,28 @@
           "retrieved": "2026-09-30"
         },
         {
+          "field": "training",
+          "url": "https://cursor.com/terms-of-service",
+          "quote": "ANYSPHERE WILL NOT USE CONTENT TO TRAIN, OR ALLOW ANY THIRD PARTY TO TRAIN, ANY AI MODELS, UNLESS YOU’VE EXPLICITLY AGREED TO THE USE OF CONTENT FOR TRAINING.",
+          "retrieved": "2026-12-10"
+        },
+        {
+          "field": "zdr",
+          "url": "https://docs.grok.com/build/agents-window/help/security-and-privacy/privacy",
+          "quote": "ZDR doesn't apply when you use your own API keys. In that case, your data handling follows your provider's privacy policy.",
+          "retrieved": "2026-12-10"
+        },
+        {
           "field": "compliance",
           "url": "https://cursor.com/help/security-and-privacy/compliance",
-          "quote": "Cursor maintains SOC 2 Type II compliance.",
-          "retrieved": "2026-09-30"
+          "quote": "Grok Build maintains SOC 2 Type II compliance.",
+          "retrieved": "2026-12-10"
         },
         {
           "field": "compliance",
           "url": "https://cursor.com/terms/dpa",
-          "quote": "This Data Processing Addendum (“ **DPA**”) governs Anysphere, Inc.’s",
-          "retrieved": "2026-09-30"
+          "quote": "This Data Processing Addendum (“DPA”) governs Anysphere",
+          "retrieved": "2026-12-10"
         }
       ]
     },
@@ -2752,14 +2812,14 @@
       "rating": "caution",
       "incident": false,
       "training": {
-        "label": "On when Privacy Mode is off",
-        "detail": "Cursor says it may use and store codebase data, prompts, editor actions, and code snippets to improve AI features and train models when Privacy Mode is off. Enabling Privacy Mode is the self-serve opt-out; Enterprise teams have it on by default.",
-        "default": "on",
+        "label": "Documents conflict",
+        "detail": "Cursor's Data Use page says that with Privacy Mode off it \"may use and store codebase data, prompts, editor actions, code snippets, and other code data and actions to improve our AI features and train our models\". The Terms of Service (§1.3), the MSA (§2(c)) and the Privacy Policy revised Nov 6, 2026 say no training happens unless data is flagged for security review, explicitly reported, or the user has explicitly agreed. No document says that turning Privacy Mode off is that explicit agreement, so whether this mode trains is unclear. Enabling Privacy Mode is the self-serve opt-out; Enterprise teams have it on by default.",
+        "default": "conflicting",
         "optOut": "setting"
       },
       "retention": {
         "label": "May be stored; period unspecified",
-        "detail": "With Privacy Mode off, Cursor may use and store codebase data, prompts, editor actions, and snippets. The live data-use page gives no retention period for this mode.",
+        "detail": "With Privacy Mode off, Cursor may use and store codebase data, prompts, editor actions, and snippets. No retention period is published for this mode; the Privacy Policy keeps personal data only as long as necessary, and some inference providers may temporarily store inputs and outputs.",
         "kind": "silent"
       },
       "zdr": {
@@ -2778,8 +2838,8 @@
       },
       "sourceUrl": "https://cursor.com/data-use",
       "privacyUrl": "https://cursor.com/privacy",
-      "sourceDate": "2026-09-30",
-      "notes": "For this Privacy Mode OFF row, Cursor says data may be used to improve and train models. Privacy Mode can be enabled on Free and Pro; Enterprise teams have it on by default. Cursor publishes a DPA and reports SOC 2 Type II compliance.",
+      "sourceDate": "2026-12-10",
+      "notes": "For this Privacy Mode OFF row, the Data Use page says data may be used to improve and train models, while the Terms, MSA and Privacy Policy require explicit agreement for training; the dossier records the conflict. Privacy Mode can be enabled on Free and Pro; Enterprise teams have it on by default. Cursor publishes a DPA and reports SOC 2 Type II compliance. Re-verified 2026-12-10: the product now brands as Grok Build under SpaceXSI (docs moved to docs.grok.com); the legal entity is still Anysphere, Inc. Privacy Policy revised Nov 6, 2026; ToS Sep 3, 2026 (Texas forum); MSA Oct 12, 2026; DPA unchanged (Nov 5, 2025). Subprocessors now 19 (Meta, Nebius, TypeSafe AI and CoreWeave added; Fireworks and Turbopuffer removed). Claude Fable 5.x models sit outside ZDR with 30-day Anthropic retention and need admin opt-in; your own API keys are excluded from ZDR and US residency; Cloud Agents keep snapshots 30 days and transcripts indefinitely. US-only residency (10% uplift) is the only region option.",
       "relatedUrls": [
         "https://cursor.com/help/security-and-privacy/privacy"
       ],
@@ -2814,16 +2874,28 @@
           "retrieved": "2026-09-30"
         },
         {
+          "field": "training",
+          "url": "https://cursor.com/terms-of-service",
+          "quote": "ANYSPHERE WILL NOT USE CONTENT TO TRAIN, OR ALLOW ANY THIRD PARTY TO TRAIN, ANY AI MODELS, UNLESS YOU’VE EXPLICITLY AGREED TO THE USE OF CONTENT FOR TRAINING.",
+          "retrieved": "2026-12-10"
+        },
+        {
+          "field": "training",
+          "url": "https://cursor.com/privacy",
+          "quote": "We do not use Inputs or Suggestions to train our models, or permit third parties to use them for training, unless: (1) they are flagged for security review (in which case we may analyze them to improve our ability to detect and enforce our Terms of Service), (2) you explicitly report them to us (for example, as Feedback), or (3) you’ve explicitly agreed to their use for such training purposes.",
+          "retrieved": "2026-12-10"
+        },
+        {
           "field": "compliance",
           "url": "https://cursor.com/help/security-and-privacy/compliance",
-          "quote": "Cursor maintains SOC 2 Type II compliance.",
-          "retrieved": "2026-09-30"
+          "quote": "Grok Build maintains SOC 2 Type II compliance.",
+          "retrieved": "2026-12-10"
         },
         {
           "field": "compliance",
           "url": "https://cursor.com/terms/dpa",
-          "quote": "This Data Processing Addendum (“ **DPA**”) governs Anysphere, Inc.’s",
-          "retrieved": "2026-09-30"
+          "quote": "This Data Processing Addendum (“DPA”) governs Anysphere",
+          "retrieved": "2026-12-10"
         }
       ]
     },
@@ -2838,32 +2910,36 @@
       "incident": false,
       "training": {
         "label": "Tier-dependent",
-        "detail": "The current Go table lists most models as “Not used,” but Muse Spark Contributor models as “Yes.” The docs do not describe an opt-out control; selecting another model is not documented as an opt-out.",
+        "detail": "Go workspaces now block paid endpoints that train on request data by default. Contributor endpoints are the exception: Meta Contributor and Beam Contributor explicitly permit training in exchange for discounted pricing, and Iceman Contributor Free permits improvement. The public model catalog carries per-model training and ZDR flags. No separate opt-out is documented beyond not selecting those models.",
         "default": "tier-dependent",
         "optOut": "silent"
       },
       "retention": {
-        "label": "0–30 days for listed models; exceptions unspecified",
-        "detail": "The table lists 0 days for many models and 30 days for Grok and GPT Luna. Muse Spark Contributor models are marked “Not ZDR” without a duration, so 30 days does not describe the whole catalog.",
+        "label": "0–55 days by model",
+        "detail": "The Go table lists 0 days for most open-weight models, 30 days for Grok, GPT Luna, Claude, Beam and Muse Ember, and 55 days for Gemini 4 Argon; several free and Contributor endpoints state no period. Batches are kept about 30 days at the provider and are never ZDR. The Terms say OpenCode itself does not retain Content sent to third-party models.",
         "kind": "fixed",
-        "days": 30
+        "days": 55
       },
       "zdr": {
         "label": "Model-dependent",
-        "detail": "The table documents 0-day retention for many Go models and monthly-renewed ZDR for DeepSeek; Grok/GPT Luna list 30 days, and Muse Spark Contributor is not ZDR.",
+        "detail": "Model-dependent: many Go models list 0-day retention, DeepSeek relies on a monthly-renewed ZDR agreement valid through Dec 31, 2026, several models retain 30 or 55 days, Contributor endpoints are not ZDR, and batches are never ZDR. These are documentation and API flags, not public contract terms.",
         "status": "partial",
         "access": "self-serve"
       },
       "location": {
-        "label": "Global access; hosting regions unspecified",
+        "label": "Europe & US by default; Global opt-in",
         "flag": "🌐",
-        "detail": "The live Go docs describe international users and global access but do not identify model-processing regions. The archived US/EU/Singapore description was not confirmed on the current page.",
-        "regions": []
+        "detail": "Workspaces default to Europe and United States regions. Enabling Global is required for DeepSeek and for LongCat 2.5, which OpenCode describes as hosted in China. Per-model physical regions are not published.",
+        "regions": [
+          "EU",
+          "US",
+          "GLOBAL"
+        ]
       },
-      "sourceUrl": "https://dev.opencode.ai/docs/go/",
+      "sourceUrl": "https://opencode.ai/docs/console/go",
       "privacyUrl": "https://opencode.ai/legal/privacy-policy",
-      "sourceDate": "2026-09-30",
-      "notes": "Re-verified 2026-09-30 against the live Go privacy table. Training and retention vary by model; Muse Spark Contributor allows training and is not ZDR. Existing Guarded rating remains appropriate.",
+      "sourceDate": "2026-12-10",
+      "notes": "Re-verified 2026-12-10 against Terms (effective Nov 25, 2026), Privacy Policy (Dec 1, 2026) and the Go docs (now at opencode.ai/docs/console/go). Training-capable paid endpoints are blocked by default and Europe/US regions are the default; Contributor endpoints train or improve on data. Guarded stays appropriate because training, retention and ZDR vary by model and rest on documentation, not public contract terms. The Trust Center lists 4 subprocessors (AWS, GitHub, Google Workspace, Slack); DPA and SOC 2 documents are NDA-gated.",
       "compliance": {
         "dpa": "silent",
         "soc2": "silent",
@@ -2872,47 +2948,59 @@
       "incidents": [],
       "evidence": [
         {
-          "field": "training",
-          "url": "https://dev.opencode.ai/docs/go/",
-          "quote": "| Muse Spark 1.3 Contributor | Yes | Not ZDR |",
-          "retrieved": "2026-09-30"
-        },
-        {
-          "field": "training",
-          "url": "https://dev.opencode.ai/docs/go/",
-          "quote": "| GLM-5.3-Flash | Not used | 0 days |",
-          "retrieved": "2026-09-30"
-        },
-        {
-          "field": "retention",
-          "url": "https://dev.opencode.ai/docs/go/",
-          "quote": "| Grok 4.7 | Not used | 30 days |",
-          "retrieved": "2026-09-30"
-        },
-        {
-          "field": "zdr",
-          "url": "https://dev.opencode.ai/docs/go/",
-          "quote": "| GLM-5.3-Flash | Not used | 0 days |",
-          "retrieved": "2026-09-30"
-        },
-        {
-          "field": "location",
-          "url": "https://dev.opencode.ai/docs/go/",
-          "quote": "The service is designed primarily for international users and provides stable global access.",
-          "retrieved": "2026-09-30"
-        },
-        {
           "field": "compliance",
           "url": "https://dev.opencode.ai/docs/go/",
           "quote": "",
           "retrieved": "2026-09-30"
+        },
+        {
+          "field": "training",
+          "url": "https://opencode.ai/docs/console/go",
+          "quote": "paid endpoints that train on request data are blocked",
+          "retrieved": "2026-12-10"
+        },
+        {
+          "field": "training",
+          "url": "https://opencode.ai/docs/console/go",
+          "quote": "Heavily discounted token pricing in exchange for permission to use your prompts and completions to train future Meta models.",
+          "retrieved": "2026-12-10"
+        },
+        {
+          "field": "retention",
+          "url": "https://opencode.ai/legal/terms-of-service",
+          "quote": "If you use OpenCode with Third Party Models, then your Content will be subject to the data retention policies of the providers of such Third Party Models. Although we will not retain your Content, we cannot and do not control the retention practices of Third Party Model providers.",
+          "retrieved": "2026-12-10"
+        },
+        {
+          "field": "retention",
+          "url": "https://opencode.ai/docs/console/api/batches",
+          "quote": "Batches are never zero data retention at the provider, even for models whose regular requests are.",
+          "retrieved": "2026-12-10"
+        },
+        {
+          "field": "zdr",
+          "url": "https://opencode.ai/docs/console/go",
+          "quote": "ZDR agreement is renewed monthly. The current agreement is valid through December 31, 2026.",
+          "retrieved": "2026-12-10"
+        },
+        {
+          "field": "location",
+          "url": "https://opencode.ai/docs/console/go",
+          "quote": "Europe & United States",
+          "retrieved": "2026-12-10"
+        },
+        {
+          "field": "location",
+          "url": "https://opencode.ai/docs/console/go",
+          "quote": "The service is designed primarily for international users and provides stable global access.",
+          "retrieved": "2026-12-10"
         }
       ]
     },
     {
       "id": "opencode-zen",
       "name": "OpenCode",
-      "surface": "Zen (free tier)",
+      "surface": "OpenCode Models (formerly Zen, free tier)",
       "surfaceType": "consumer",
       "category": "coding",
       "categoryLabel": "Coding Tools",
@@ -2920,31 +3008,35 @@
       "incident": false,
       "training": {
         "label": "Service improvement permitted; model training unspecified",
-        "detail": "The Terms say unpaid accounts’ Content may be used to “further develop and improve” Services, but do not explicitly say that Content is used to train models. The live policy does not document an opt-out for model training.",
+        "detail": "The Terms (Nov 25, 2026) say unpaid accounts' Content may be used to \"further develop and improve\" Services (except Connected Service data), without naming model training. The Console models page says providers do not train on data, with exceptions for free models that may use data to improve the model and NVIDIA's free endpoints, which log use to improve NVIDIA products. No opt-out is documented.",
         "default": "silent",
         "optOut": "silent"
       },
       "retention": {
-        "label": "No Zen-specific period disclosed",
-        "detail": "The Privacy Policy retains personal data as long as necessary for service or business purposes, without a Zen prompt-retention interval. The Terms say Content is not retained when using Third Party Models; that clause does not establish Zen’s retention practice.",
-        "kind": "silent"
+        "label": "Provider zero-retention baseline; up to 55 days by model",
+        "detail": "The Console models page states a provider zero-retention baseline with exceptions: OpenAI, Anthropic and xAI retain 30 days, Google retains up to 55 days for abuse monitoring, NVIDIA free endpoints log use, and Mistral follows its own policy. Batches are kept about 30 days and are never ZDR; agent sessions are deleted 30 days after last activity.",
+        "kind": "fixed",
+        "days": 55
       },
       "zdr": {
-        "label": "Not documented",
-        "detail": "The current Terms and Privacy Policy do not document a Zen ZDR control. The Terms’ no-retention statement applies to Third Party Models, not a clearly specified Zen ZDR offering.",
-        "status": "none",
-        "access": "silent"
+        "label": "Provider baseline, with exceptions",
+        "detail": "Zero retention is the stated provider baseline, not a user control: several models retain 30–55 days, free models may log or improve on data, and batches are never ZDR. No Console ZDR setting is documented.",
+        "status": "partial",
+        "access": "default"
       },
       "location": {
-        "label": "Not disclosed",
-        "flag": "❓",
-        "detail": "The current Terms and Privacy Policy do not identify Zen data-processing regions.",
-        "regions": []
+        "label": "US and EU",
+        "flag": "🌐",
+        "detail": "The Console models page says all models are hosted in the US and EU; per-model regions are not published.",
+        "regions": [
+          "US",
+          "EU"
+        ]
       },
-      "sourceUrl": "https://opencode.ai/legal/privacy-policy",
+      "sourceUrl": "https://opencode.ai/docs/console/models",
       "privacyUrl": "https://opencode.ai/legal/privacy-policy",
-      "sourceDate": "2026-09-30",
-      "notes": "The live Terms allow unpaid-account Content to be used to further develop and improve Services but do not explicitly mention model training. The prior claim of documented full-prompt storage in Cloudflare R2 was not confirmed in the live policy pages; Zen-specific retention and ZDR remain undisclosed.",
+      "sourceDate": "2026-12-10",
+      "notes": "OpenCode no longer uses the \"Zen\" name; the free catalog now appears as Console models / OpenCode Models. The page ID is unchanged for API stability. Re-verified 2026-12-10: the new US/EU hosting and provider zero-retention baseline improve transparency, but the Terms still let Anomaly use unpaid-account Content to develop and improve its Services, free models may train on or improve from data, and upstream providers retain 30–55 days, so Caution stands. The Trust Center lists 4 subprocessors; DPA and SOC 2 documents are NDA-gated.",
       "compliance": {
         "dpa": "silent",
         "soc2": "silent",
@@ -2953,34 +3045,46 @@
       "incidents": [],
       "evidence": [
         {
-          "field": "training",
-          "url": "https://opencode.ai/legal/terms-of-service",
-          "quote": "if you are using the Services through an unpaid account, we may use Content to further develop and improve our Services.",
-          "retrieved": "2026-09-30"
-        },
-        {
-          "field": "retention",
-          "url": "https://opencode.ai/legal/privacy-policy",
-          "quote": "We retain Personal Data about you for as long as necessary to provide you with our Services or to perform our business or commercial purposes for collecting your Personal Data.",
-          "retrieved": "2026-09-30"
-        },
-        {
-          "field": "zdr",
-          "url": "https://opencode.ai/legal/terms-of-service",
-          "quote": "",
-          "retrieved": "2026-09-30"
-        },
-        {
-          "field": "location",
-          "url": "https://opencode.ai/legal/privacy-policy",
-          "quote": "",
-          "retrieved": "2026-09-30"
-        },
-        {
           "field": "compliance",
           "url": "https://opencode.ai/legal/privacy-policy",
           "quote": "",
           "retrieved": "2026-09-30"
+        },
+        {
+          "field": "training",
+          "url": "https://opencode.ai/legal/terms-of-service",
+          "quote": "In addition, if you are using the Services through an unpaid account, we may use Content to further develop and improve our Services, except Content obtained or derived from a Connected Service (as defined in our Privacy Policy), which we never use for that purpose.",
+          "retrieved": "2026-12-10"
+        },
+        {
+          "field": "training",
+          "url": "https://opencode.ai/docs/console/models",
+          "quote": "Big Pickle: During its free period, collected data may be used to improve the model.",
+          "retrieved": "2026-12-10"
+        },
+        {
+          "field": "retention",
+          "url": "https://opencode.ai/docs/console/models",
+          "quote": "All our models are hosted in the US and EU. Our providers follow a zero-retention policy and do not use your data for model training, with the following exceptions:",
+          "retrieved": "2026-12-10"
+        },
+        {
+          "field": "retention",
+          "url": "https://opencode.ai/docs/console/models",
+          "quote": "Requests are retained for up to 55 days for abuse monitoring",
+          "retrieved": "2026-12-10"
+        },
+        {
+          "field": "zdr",
+          "url": "https://opencode.ai/docs/console/models",
+          "quote": "All our models are hosted in the US and EU. Our providers follow a zero-retention policy and do not use your data for model training, with the following exceptions:",
+          "retrieved": "2026-12-10"
+        },
+        {
+          "field": "location",
+          "url": "https://opencode.ai/docs/console/models",
+          "quote": "All our models are hosted in the US and EU.",
+          "retrieved": "2026-12-10"
         }
       ]
     },
@@ -3068,139 +3172,146 @@
     {
       "id": "wafer-ai-privacy",
       "name": "Wafer AI",
-      "surface": "Privacy Tier ($25/wk)",
+      "surface": "Privacy plan ($25/wk, withdrawn)",
       "surfaceType": "api",
       "category": "coding",
       "categoryLabel": "Coding Tools",
       "rating": "caution",
       "incident": false,
       "training": {
-        "label": "Off when ZDR is enforced",
-        "detail": "Archived policy (May 2026) says served models are not trained on prompts and ZDR-covered traffic is excluded from internal draft-model training. Current live docs confirm ZDR controls, but the current training policy could not be retrieved.",
-        "default": "off",
-        "optOut": "not-needed"
+        "label": "Not stated in live documents",
+        "detail": "The rewritten Privacy Policy (v1.2, Nov 23, 2026, issued by Herdora Corp dba Wafer AI) dropped the May 2026 training section, and no live document says whether Wafer trains on prompts. The Terms grant Wafer a licence to process prompts and completions only to operate, secure and bill the Service, which does not address training directly.",
+        "default": "silent",
+        "optOut": "silent"
       },
       "retention": {
-        "label": "No durable storage",
-        "detail": "Prompts/completions NOT written to durable storage. Operational metadata only (token counts, timestamps, request IDs).",
+        "label": "No content stored",
+        "detail": "The Privacy plan kept no prompts or completions. The live Privacy Policy now applies Zero Data Retention to all inference traffic: content is processed in memory and not logged or stored. Request metadata is kept 365–400 days and billing records 7 years.",
         "kind": "none"
       },
       "zdr": {
-        "label": "Available — self-serve",
-        "detail": "Current Serverless docs say ZDR can be required per request with the Wafer-ZDR header or configured account-wide. The previous $25/week Privacy tier and DPA could not be verified on current live pages.",
+        "label": "Always on",
+        "detail": "The Privacy plan was the only Wafer Pass plan with ZDR. ZDR is now the default on every Serverless request with no header or setting, and nothing turns it off; the Wafer-ZDR header remains for compatibility only.",
         "status": "full",
-        "access": "self-serve"
+        "access": "default"
       },
       "location": {
-        "label": "US",
-        "flag": "🇺🇸",
-        "detail": "Archived policy says inference is served from US data centers; the current policy page could not be retrieved to re-confirm location.",
+        "label": "Global by default; US endpoint",
+        "flag": "🌐",
+        "detail": "The default pass.wafer.ai endpoint may run inference on GPU nodes in any country; us.pass.wafer.ai pins processing to the US. All models run on Wafer-operated deployments, with no relay to other inference providers.",
         "regions": [
+          "GLOBAL",
           "US"
         ]
       },
       "sourceUrl": "https://www.wafer.ai/terms",
       "privacyUrl": "https://compliance.wafer.ai/en/documents/privacy-policy",
-      "sourceDate": "2026-05-27",
-      "notes": "Archived privacy policy (May 4, 2026) describes the Privacy/ZDR tier; current official docs describe per-request or account-level ZDR. The published privacy policy and DPA URL could not be retrieved live.",
+      "sourceDate": "2026-12-10",
+      "notes": "Legacy Wafer Pass Privacy plan ($25/week, 2,000 requests every 5 hours, ZDR), launched Apr 30, 2026 and no longer referenced by any live page; new customers get pay-as-you-go credits with ZDR always on. Re-verified 2026-12-10: Privacy Policy v1.2 (Nov 23, 2026) is issued by Herdora Corp dba Wafer AI while the Terms (Nov 28, 2026) say Wafer, Inc.; training is no longer addressed. 21 subprocessors in the trust center (Datadog, named in the policy, is missing); no public DPA (wafer.ai/dpa redirects to the policy). Caution stands: training unstated and no DPA.",
       "relatedUrls": [
-        "https://www.wafer.ai/dpa"
+        "https://www.ycombinator.com/launches/Q9i-wafer-pass-flat-rate-access-to-the-fastest-open-source-llms",
+        "https://docs.wafer.ai/serverless/zero-data-retention.md"
       ],
       "incidents": [],
       "evidence": [
         {
           "field": "training",
           "url": "https://compliance.wafer.ai/en/documents/privacy-policy",
-          "quote": "Traffic covered by Zero Data Retention is excluded from draft-model training.",
-          "retrieved": "2026-05-27"
-        },
-        {
-          "field": "retention",
-          "url": "https://compliance.wafer.ai/en/documents/privacy-policy",
-          "quote": "Prompts and completions are not written to durable storage.",
-          "retrieved": "2026-05-27"
-        },
-        {
-          "field": "zdr",
-          "url": "https://docs.wafer.ai/serverless/zero-data-retention",
-          "quote": "Serverless requests do not require ZDR by default unless your account is configured to require it.",
-          "retrieved": "2026-09-30"
+          "retrieved": "2026-12-10"
         },
         {
           "field": "location",
           "url": "https://compliance.wafer.ai/en/documents/privacy-policy",
-          "quote": "Inference served from US data centers.",
-          "retrieved": "2026-05-27"
+          "quote": "except GPU inference nodes, which may be located in any country",
+          "retrieved": "2026-12-10"
+        },
+        {
+          "field": "retention",
+          "url": "https://compliance.wafer.ai/en/documents/privacy-policy",
+          "quote": "All inference traffic is processed under Zero Data Retention: this content is processed in-memory only and is not logged or stored.",
+          "retrieved": "2026-12-10"
+        },
+        {
+          "field": "zdr",
+          "url": "https://docs.wafer.ai/serverless/zero-data-retention.md",
+          "quote": "Every Wafer Serverless request uses Zero Data Retention (ZDR) by default, with no header required.",
+          "retrieved": "2026-12-10"
+        },
+        {
+          "field": "zdr",
+          "url": "https://docs.wafer.ai/serverless/zero-data-retention.md",
+          "quote": "You don’t need a header or an account setting to get ZDR, and no setting turns it off.",
+          "retrieved": "2026-12-10"
         }
       ]
     },
     {
       "id": "wafer-ai-standard",
       "name": "Wafer AI",
-      "surface": "Standard (Lite/Starter)",
+      "surface": "Starter plan ($10/wk, legacy)",
       "surfaceType": "consumer",
       "category": "coding",
       "categoryLabel": "Coding Tools",
       "rating": "caution",
       "incident": false,
       "training": {
-        "label": "Speculative decoding only",
-        "detail": "Archived policy (May 4, 2026): standard traffic may train small internal draft models for speculative decoding, not served models. Current docs make ZDR request/account-configurable rather than a separate Privacy-tier-only feature; current training policy could not be retrieved.",
-        "default": "on",
-        "optOut": "api-param"
+        "label": "Not stated in live documents",
+        "detail": "The rewritten Privacy Policy (v1.2, Nov 23, 2026, issued by Herdora Corp dba Wafer AI) dropped the May 2026 training section, and no live document says whether Wafer trains on prompts. The Terms grant Wafer a licence to process prompts and completions only to operate, secure and bill the Service, which does not address training directly.",
+        "default": "silent",
+        "optOut": "silent"
       },
       "retention": {
-        "label": "30 days (anonymized)",
-        "detail": "Prompts/completions stored in anonymized form for up to 30 days for abuse detection, then deleted.",
-        "kind": "fixed",
-        "days": 30
+        "label": "Unconfirmed for Starter",
+        "detail": "Last documented (May 2026): anonymized request logs kept up to 30 days for abuse detection. The live Privacy Policy says all inference traffic is processed under Zero Data Retention but never mentions Wafer Pass or its plans, so Starter's current retention is unconfirmed.",
+        "kind": "silent"
       },
       "zdr": {
-        "label": "Available — self-serve",
-        "detail": "Current Serverless docs say ZDR can be required per request with the Wafer-ZDR header or configured account-wide; unsupported models reject ZDR-required requests.",
+        "label": "Unconfirmed for Starter",
+        "detail": "Starter did not include ZDR in May 2026. Serverless requests now get ZDR by default, but no live document says whether legacy Starter traffic does.",
         "status": "partial",
-        "access": "self-serve"
+        "access": "silent"
       },
       "location": {
-        "label": "US",
-        "flag": "🇺🇸",
-        "detail": "Archived policy says inference is served from US data centers; the current policy page could not be retrieved to re-confirm location.",
+        "label": "Global by default; US endpoint",
+        "flag": "🌐",
+        "detail": "The default pass.wafer.ai endpoint may run inference on GPU nodes in any country; us.pass.wafer.ai pins processing to the US. All models run on Wafer-operated deployments, with no relay to other inference providers.",
         "regions": [
+          "GLOBAL",
           "US"
         ]
       },
       "sourceUrl": "https://www.wafer.ai/terms",
       "privacyUrl": "https://compliance.wafer.ai/en/documents/privacy-policy",
-      "sourceDate": "2026-05-27",
-      "notes": "Archived privacy policy (May 4, 2026) describes standard request logs and speculative-decoding draft-model training. Current docs describe ZDR controls, but the privacy-policy and DPA pages could not be retrieved live.",
+      "sourceDate": "2026-12-10",
+      "notes": "Legacy Wafer Pass Starter plan ($10/week, 1,000 requests every 5 hours), launched Apr 30, 2026. wafer.ai/pass now returns 404 and the pricing page sells only pay-as-you-go credits, but the Terms (Nov 28, 2026) still describe Starter with a 3-request concurrency limit, so its live status is unconfirmed. Re-verified 2026-12-10: Privacy Policy v1.2 (Nov 23, 2026) dropped the training section and the 30-day log statement. No public DPA. Caution stands.",
       "relatedUrls": [
-        "https://www.wafer.ai/dpa"
+        "https://www.ycombinator.com/launches/Q9i-wafer-pass-flat-rate-access-to-the-fastest-open-source-llms",
+        "https://docs.wafer.ai/serverless/zero-data-retention.md"
       ],
       "incidents": [],
       "evidence": [
         {
           "field": "training",
           "url": "https://compliance.wafer.ai/en/documents/privacy-policy",
-          "quote": "We train small internal \"draft\" models used only for speculative decoding to accelerate inference.",
-          "retrieved": "2026-05-27"
-        },
-        {
-          "field": "retention",
-          "url": "https://compliance.wafer.ai/en/documents/privacy-policy",
-          "quote": "Request logs may be stored in anonymized form for up to 30 days for abuse detection, then deleted.",
-          "retrieved": "2026-05-27"
-        },
-        {
-          "field": "zdr",
-          "url": "https://docs.wafer.ai/serverless/zero-data-retention",
-          "quote": "Serverless requests do not require ZDR by default unless your account is configured to require it.",
-          "retrieved": "2026-09-30"
+          "retrieved": "2026-12-10"
         },
         {
           "field": "location",
           "url": "https://compliance.wafer.ai/en/documents/privacy-policy",
-          "quote": "Inference served from US data centers.",
-          "retrieved": "2026-05-27"
+          "quote": "except GPU inference nodes, which may be located in any country",
+          "retrieved": "2026-12-10"
+        },
+        {
+          "field": "retention",
+          "url": "https://compliance.wafer.ai/en/documents/privacy-policy",
+          "quote": "All inference traffic is processed under Zero Data Retention: this content is processed in-memory only and is not logged or stored.",
+          "retrieved": "2026-12-10"
+        },
+        {
+          "field": "zdr",
+          "url": "https://docs.wafer.ai/serverless/zero-data-retention.md",
+          "quote": "Every Wafer Serverless request uses Zero Data Retention (ZDR) by default, with no header required.",
+          "retrieved": "2026-12-10"
         }
       ]
     },

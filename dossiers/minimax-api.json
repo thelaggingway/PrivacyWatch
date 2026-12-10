@@ -1,0 +1,262 @@
+{
+  "providerId": "minimax-api",
+  "lastUpdated": "2026-12-10",
+  "summary": "Nanonoble Pte. Ltd. replaced both the Open Platform Terms of Service and the API Privacy Policy on December 2, 2026. Training terms are unchanged in substance: the ToS lets MiniMax use inputs and outputs to \"develop, and improve our Services\", while the Privacy Policy only rules out consumer profiling and targeting. What did change is that the ToS now names its grounds for reading customer data (maintenance, troubleshooting, support, legal compliance) and that it explicitly says improving algorithms is not a confidentiality breach. Retention is still set only by a vague Privacy Policy formula plus per-endpoint API windows, and there is no public DPA, subprocessor list, ZDR option or SOC 2/ISO statement.",
+  "corporate": {
+    "entity": "Nanonoble Pte. Ltd.",
+    "jurisdiction": "Singapore",
+    "address": "8 Kaki Bukit Road 2 #01-31 Ruby Warehouse Complex Singapore 417841",
+    "parentEntity": "Shanghai MiniMax (上海稀宇极智科技有限公司) operates the separate China platform at platform.minimax.cn under PRC terms; no corporate ownership link is stated in either document.",
+    "governingLaw": "Laws of Singapore (excluding conflict of law principles)",
+    "disputeResolution": "SIAC arbitration seated in Singapore",
+    "euUkRep": "Mars (EU representative) — mars@nanonoble.com",
+    "privacyContact": "api@minimax.io (DPO / compliance center); contact.nanonoble@minimax.io for general enquiries"
+  },
+  "sources": [
+    {
+      "title": "MiniMax Open Platform Terms of Service",
+      "url": "https://platform.minimax.io/protocol/terms-of-service",
+      "role": "terms",
+      "fetchMethod": "html",
+      "effectiveDate": "2026-12-02",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Next.js page; body text extracted from the server-rendered flight payload. Replaces the March 30, 2026 version (no public archive page). The legacy host www.minimax.io/platform/* returns nginx 503."
+    },
+    {
+      "title": "MiniMax API Privacy Policy",
+      "url": "https://platform.minimax.io/protocol/privacy-policy",
+      "role": "privacy",
+      "fetchMethod": "html",
+      "effectiveDate": "2026-12-02",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Body embedded as HTML in the flight payload. Previous version (March 30, 2026) archived at /protocol/privacy-policy/archive/20260330; diff is cosmetic plus the registered-address change."
+    },
+    {
+      "title": "API Overview (model families, stateless speech note, retention windows)",
+      "url": "https://platform.minimax.io/docs/api-reference/api-overview",
+      "role": "catalog",
+      "fetchMethod": "native-md",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Native .md endpoint. States speech interfaces are stateless and voice IDs unused for 168 hours are deleted; asynchronous speech download URLs are valid 9 hours."
+    },
+    {
+      "title": "File Management Upload (retention by purpose)",
+      "url": "https://platform.minimax.io/docs/api-reference/file-management-upload",
+      "role": "retention",
+      "fetchMethod": "native-md",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "video_understanding files retained up to 7 days; video and image generation inputs valid 7 days; invalid files rejected and not retained."
+    },
+    {
+      "title": "Asynchronous Speech T2A (download URL TTL)",
+      "url": "https://platform.minimax.io/docs/api-reference/speech-t2a-async-create",
+      "role": "retention",
+      "fetchMethod": "native-md",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Download URL valid for 9 hours (32,400 seconds)."
+    },
+    {
+      "title": "Video Generation V2 Query (7-day task window)",
+      "url": "https://platform.minimax.io/docs/api-reference/video-generation-v2-query",
+      "role": "retention",
+      "fetchMethod": "native-md",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Only tasks from the last 7 days can be queried; download URLs are time-limited."
+    },
+    {
+      "title": "Transparency (EU AI Act training-data summaries, output markers)",
+      "url": "https://platform.minimax.io/docs/guides/transparency",
+      "role": "other",
+      "fetchMethod": "native-md",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Publishes GPAI training-data summaries for M3, M4, H3 and H3 Image; EU API outputs carry machine-readable AI markers."
+    },
+    {
+      "title": "MiniMax unified Terms of Service (product-terms router)",
+      "url": "https://minimax.io/terms-of-service-v2.html",
+      "role": "terms",
+      "fetchMethod": "html",
+      "effectiveDate": "2026-04-15",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Framework terms that incorporate product terms by reference; product terms control on conflict. No data-handling commitments of its own."
+    },
+    {
+      "title": "MiniMax Open Platform Privacy Policy (China / PRC)",
+      "url": "https://platform.minimaxi.com/protocol/privacy-policy",
+      "role": "privacy",
+      "fetchMethod": "html",
+      "effectiveDate": "2026-11-13",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Separate Shanghai entity (上海稀宇极智科技有限公司); stores personal data within the PRC. Redirects to platform.minimax.cn."
+    },
+    {
+      "title": "Legacy platform ToS URL (www.minimax.io/platform)",
+      "url": "https://www.minimax.io/platform/protocol/terms-of-service",
+      "role": "terms",
+      "fetchMethod": "browser",
+      "retrieved": "2026-12-10",
+      "status": "dead",
+      "notes": "Returns nginx '503 Service Temporarily Unavailable' to curl, agent-browser and Keenable; live copy now served from platform.minimax.io."
+    }
+  ],
+  "matrix": [
+    {
+      "label": "Text chat API (MiniMax-M2.x / M3 / M4)",
+      "processor": "Nanonoble Pte. Ltd. (Singapore)",
+      "training": "On — ToS allows use of inputs and outputs to develop and improve the Services; no API opt-out",
+      "retention": "Not fixed: Privacy Policy retains as long as necessary or permitted by law",
+      "zdr": "Not offered or documented",
+      "hipaa": "Prohibited when the United States service region is selected",
+      "notes": "No usage-policy FAQ states a prompt retention period; the Privacy Policy is the only general retention term.",
+      "sourceUrl": "https://platform.minimax.io/protocol/terms-of-service"
+    },
+    {
+      "label": "Speech synthesis (T2A, sync and async)",
+      "processor": "Nanonoble Pte. Ltd. (Singapore)",
+      "training": "Same ToS terms apply; no speech-specific carve-out",
+      "retention": "Async download URL valid 9 hours; per-call interfaces described as stateless",
+      "zdr": "Not offered",
+      "hipaa": "Prohibited (US region)",
+      "notes": "Stateless claim is a docs statement, not a contract term.",
+      "sourceUrl": "https://platform.minimax.io/docs/api-reference/api-overview"
+    },
+    {
+      "label": "Voice cloning and voice design",
+      "processor": "Nanonoble Pte. Ltd. (Singapore)",
+      "training": "Not addressed separately; ToS improvement clause applies",
+      "retention": "Custom voice IDs deleted if unused by any synthesis call for 168 hours (7 days)",
+      "zdr": "Not offered",
+      "hipaa": "Prohibited (US region)",
+      "notes": "Individual or enterprise identity verification required to clone a voice.",
+      "sourceUrl": "https://platform.minimax.io/docs/api-reference/api-overview"
+    },
+    {
+      "label": "File API (video understanding, generation inputs)",
+      "processor": "Nanonoble Pte. Ltd. (Singapore)",
+      "training": "ToS improvement clause applies",
+      "retention": "video_understanding files up to 7 days; generation inputs valid 7 days; invalid files not retained",
+      "zdr": "Not offered",
+      "hipaa": "Prohibited (US region)",
+      "notes": "Expired files must be re-uploaded.",
+      "sourceUrl": "https://platform.minimax.io/docs/api-reference/file-management-upload"
+    },
+    {
+      "label": "Video generation (Hailuo / H3 tasks)",
+      "processor": "Nanonoble Pte. Ltd. (Singapore)",
+      "training": "ToS improvement clause applies",
+      "retention": "Tasks queryable for 7 days; download URLs time-limited (1 hour on the file endpoint)",
+      "zdr": "Not offered",
+      "hipaa": "Prohibited (US region)",
+      "notes": "Task history window is a query limit; it does not state when task records are purged.",
+      "sourceUrl": "https://platform.minimax.io/docs/api-reference/video-generation-v2-query"
+    },
+    {
+      "label": "EU API outputs (AI Act transparency)",
+      "processor": "Nanonoble Pte. Ltd. (Singapore)",
+      "training": "Same terms; GPAI training-data summaries published",
+      "retention": "Same as underlying endpoint",
+      "zdr": "Not offered",
+      "hipaa": "Prohibited (US region)",
+      "notes": "Videos, images and audio generated for the EU carry imperceptible machine-readable AI markers.",
+      "sourceUrl": "https://platform.minimax.io/docs/guides/transparency"
+    },
+    {
+      "label": "China platform (platform.minimax.cn)",
+      "processor": "Shanghai MiniMax (上海稀宇极智科技有限公司)",
+      "training": "Governed by separate PRC terms (not reviewed for training)",
+      "retention": "Retained only as long as necessary; data stored in the PRC",
+      "zdr": "Not offered",
+      "hipaa": "Not applicable",
+      "notes": "Separate entity, contract and privacy policy; not interchangeable with the Singapore API.",
+      "sourceUrl": "https://platform.minimaxi.com/protocol/privacy-policy"
+    }
+  ],
+  "contractGaps": [
+    {
+      "topic": "Training on inputs and outputs is permitted, with only a consumer-profiling exception",
+      "severity": "gap",
+      "summary": "The ToS grants MiniMax a licence to use customer inputs and outputs to develop and improve the Services, with no API opt-out. The Privacy Policy's only limit excludes profiling or targeting consumers, so business or commercial training on API data is not ruled out. Retention and training are not addressed together anywhere in the contract.",
+      "quote": "We may use the input and generated content to provide, maintain, develop, and improve our Services, comply with applicable law, enforce our terms and policies, and keep our Services safe.",
+      "contractSource": "https://platform.minimax.io/protocol/terms-of-service",
+      "docSource": "https://platform.minimax.io/protocol/privacy-policy"
+    },
+    {
+      "topic": "Confidentiality excludes use of customer data to improve algorithms",
+      "severity": "carve-out",
+      "summary": "The Confidential Information clause says using or disclosing Confidential Information to improve algorithms or services is not a breach. Client Data is not carved out of the confidentiality definition, so an improvement-based use of customer data is explicitly outside confidentiality.",
+      "quote": "Our use or disclosure of Confidential Information for the purpose of improving algorithms or enhancing services does not constitute a breach of confidentiality obligations.",
+      "contractSource": "https://platform.minimax.io/protocol/terms-of-service"
+    },
+    {
+      "topic": "Vendor may access and process Client Data for maintenance, troubleshooting and support",
+      "severity": "gap",
+      "summary": "The new ToS states the purposes for which MiniMax may access and process Client Data. Those purposes are open-ended (routine maintenance, troubleshooting, technical support) and are not time-bounded or logged for the customer, so access is not restricted to service delivery alone.",
+      "quote": "We may access and process Client Data to (a) provide the MiniMax Open Platform Service to Client, (b) perform routine maintenance, troubleshooting, and technical support activities, and (c) comply with applicable laws and regulations.",
+      "contractSource": "https://platform.minimax.io/protocol/terms-of-service"
+    },
+    {
+      "topic": "Retention has no fixed period in the contract",
+      "severity": "gap",
+      "summary": "The Privacy Policy sets no retention period and the ToS only says stored data is kept for a period 'outlined in the service rules'. The only concrete windows are endpoint-level docs (9-hour download URLs, 7-day file and task windows), which describe access to results, not deletion of stored prompts.",
+      "quote": "We may retain and use your personal data for as long as it is necessary or permitted by law or to fulfil the purpose for which it was collected.",
+      "contractSource": "https://platform.minimax.io/protocol/terms-of-service",
+      "docSource": "https://platform.minimax.io/protocol/privacy-policy"
+    },
+    {
+      "topic": "No public DPA, subprocessor list or certification",
+      "severity": "gap",
+      "summary": "The ToS lists 'data privacy and security agreements' among Service Rules but links none, and no DPA, subprocessor list, trust center, SOC 2 or ISO 27001 statement is published. The Privacy Policy says third-party vendors process data and that SCCs apply 'where appropriate', but names no vendor.",
+      "quote": "The terms, rules, instructions, and standards (collectively, \"Service Rules\") governing specific services, including service content, service levels, technical specifications, operational documentation, pricing, privacy policy, data privacy and security agreements, service usage rules, and copyright policies, shall be governed by the effective content displayed on the MINIMAX Open Platform Website or other related pages at the time.",
+      "contractSource": "https://platform.minimax.io/protocol/terms-of-service",
+      "docSource": "https://platform.minimax.io/protocol/privacy-policy"
+    },
+    {
+      "topic": "Registered address changed from the one recorded previously",
+      "severity": "gap",
+      "summary": "The December 2, 2026 Privacy Policy moves Nanonoble's registered address from 152 Beach Road, #14-02 Gateway East to 8 Kaki Bukit Road 2, #01-31 Ruby Warehouse Complex. The Hailuo consumer policy still lists the Beach Road address, so the two surfaces now cite different registered addresses.",
+      "quote": "Nanonoble Pte. Ltd. with a registered address at 8 Kaki Bukit Road 2 #01-31 Ruby Warehouse Complex Singapore 417841.",
+      "contractSource": "https://platform.minimax.io/protocol/privacy-policy",
+      "docSource": "https://hailuoai.com/doc/privacy-policy.html"
+    },
+    {
+      "topic": "De-identified data may be commercially exploited",
+      "severity": "carve-out",
+      "summary": "Section 2(6) of the Privacy Policy says MiniMax may de-identify or anonymize collected data into a user database and then mine, analyze and exploit it commercially. De-identified data falls outside the training limits above.",
+      "quote": "we have the right to mine, analyze and utilize the database commercially",
+      "contractSource": "https://platform.minimax.io/protocol/privacy-policy"
+    }
+  ],
+  "subprocessors": {
+    "listType": "silent",
+    "count": 0,
+    "summary": "No subprocessor or vendor list is published, and no trust center exists for the Open Platform. The Privacy Policy permits sharing with group companies and with unnamed 'third-party partners, contractors, service providers, and other third parties' for payments, login authentication, analytics and advertising, anti-fraud and hosting, and relies on SCCs 'where appropriate'. One named infrastructure dependency is the US cloud data center certified under the EU-US Data Privacy Framework; the provider is not named."
+  },
+  "changelog": [
+    {
+      "date": "2026-12-02",
+      "title": "Terms of Service and API Privacy Policy replaced; training and retention terms unchanged in substance",
+      "summary": "Both Open Platform documents were reissued effective December 2, 2026. The ToS adds an explicit clause on when MiniMax may access and process Client Data, an explicit statement that improving algorithms does not breach confidentiality, and a new registered address. The improvement-licence wording, the Privacy Policy's consumer-profiling-only training limit, the indefinite retention formula and the US data-center statement are unchanged. Compared against the March 30, 2026 Privacy Policy (archived at /protocol/privacy-policy/archive/20260330) the diff is the address, the website URL, the account-deletion menu path and wording about automatically collected data.",
+      "sourceUrl": "https://platform.minimax.io/protocol/terms-of-service",
+      "comparedTo": "2026-09-30",
+      "quotes": [
+        {
+          "label": "Live ToS (Dec 2026)",
+          "text": "Effective Date: December 2, 2026"
+        },
+        {
+          "label": "Live Privacy Policy (Dec 2026)",
+          "text": "This Privacy Policy was updated on December 2, 2026 and became effective on the date of release."
+        }
+      ]
+    }
+  ]
+}

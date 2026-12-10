@@ -1,0 +1,414 @@
+{
+  "providerId": "opencode-zen",
+  "lastUpdated": "2026-12-10",
+  "summary": "The surface recorded as OpenCode Zen has been renamed in live docs to Console models or OpenCode Models, and its privacy page now states a US and EU hosting footprint with a provider-level zero-retention and no-training baseline. That baseline has broad exceptions: several free endpoints retain or use prompts to improve models, NVIDIA endpoints log sessions, and OpenAI, Anthropic, Google, xAI, Mistral, and batch relays have separate retention windows. The Terms also reserve an Anomaly-side right to use unpaid-account Content to improve its Services, which is distinct from provider model training but is not contractually displaced by the docs; Caution remains appropriate.",
+  "corporate": {
+    "entity": "Anomaly Innovations, Inc. (OpenCode)",
+    "jurisdiction": "United States; Delaware governing law, San Francisco contact address",
+    "address": "2443 Fillmore St #380-6343, San Francisco, CA 94115, United States",
+    "governingLaw": "Federal Arbitration Act, applicable federal law, and Delaware law",
+    "disputeResolution": "Binding individual JAMS Streamlined Arbitration in New Castle County, Delaware; 30-day written opt-out; small-claims and injunctive-relief exceptions",
+    "privacyContact": "help@anoma.ly; +1 415 794-0209"
+  },
+  "sources": [
+    {
+      "title": "OpenCode Terms of Use",
+      "url": "https://opencode.ai/legal/terms-of-service",
+      "role": "terms",
+      "fetchMethod": "native-md",
+      "effectiveDate": "2026-11-25",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Fetched via /legal/terms-of-service.md. Covers the hosted inference product; unpaid accounts may have Content used to develop and improve Services, except Connected Service data."
+    },
+    {
+      "title": "OpenCode Privacy Policy",
+      "url": "https://opencode.ai/legal/privacy-policy",
+      "role": "privacy",
+      "fetchMethod": "native-md",
+      "effectiveDate": "2026-12-01",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Text last changed Nov 30, 2026. Prompt pass-through, 30-day hosted-agent sessions, analytics retention, and the service-provider disclosure categories."
+    },
+    {
+      "title": "OpenCode Console models documentation",
+      "url": "https://opencode.ai/docs/console/models",
+      "role": "catalog",
+      "fetchMethod": "native-md",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Fetched via /docs/console/models.md. Current canonical successor to /docs/zen; contains US and EU hosting claim, provider ZDR baseline, free-model exceptions, upstream API retention notes, and batch caveat."
+    },
+    {
+      "title": "OpenCode site index",
+      "url": "https://opencode.ai/llms.txt",
+      "role": "catalog",
+      "fetchMethod": "native-md",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Names Console models as the models served by OpenCode Models; no page on the live site index uses the Zen name."
+    },
+    {
+      "title": "OpenCode Console model catalog API",
+      "url": "https://opencode.ai/inference/v1/models",
+      "role": "catalog",
+      "fetchMethod": "html",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Public JSON catalog with canonical_id values that attribute most Console models to upstream labs; stealth free models are unattributed."
+    },
+    {
+      "title": "Batch API documentation",
+      "url": "https://opencode.ai/docs/console/api/batches",
+      "role": "retention",
+      "fetchMethod": "native-md",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Fetched via /docs/console/api/batches.md. Provider-side batch retention of 29 to about 30 days, non-ZDR status, and 403 for compliance workspaces."
+    },
+    {
+      "title": "OpenCode enterprise and data-handling documentation",
+      "url": "https://opencode.ai/console/enterprise",
+      "role": "other",
+      "fetchMethod": "native-md",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Fetched via /console/enterprise.md. Says per-model terms are in docs and owners choose whether models may train on requests."
+    },
+    {
+      "title": "Anomaly Innovations Trust Center",
+      "url": "https://trust.opencode.ai/",
+      "role": "subprocessors",
+      "fetchMethod": "browser",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Rendered the Subprocessors tab in Chromium. Four vendors are public; DPA, SOC 2 Type 2, and pentest documents are NDA-gated."
+    },
+    {
+      "title": "OpenAI data controls and retention",
+      "url": "https://developers.openai.com/api/docs/guides/your-data",
+      "role": "retention",
+      "fetchMethod": "native-md",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Fetched via /api/docs/guides/your-data.md. Default 30-day abuse-monitoring logs; approved ZDR or Modified Abuse Monitoring is a separate control."
+    },
+    {
+      "title": "Anthropic API and data retention",
+      "url": "https://platform.claude.com/docs/en/manage-claude/api-and-data-retention",
+      "role": "retention",
+      "fetchMethod": "native-md",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Fetched via .md endpoint. 30-day ordinary API retention, three data-handling arrangements, and no training without express permission."
+    },
+    {
+      "title": "Google Gemini API abuse monitoring",
+      "url": "https://aistudio.google.com/docs/usage-policies",
+      "role": "retention",
+      "fetchMethod": "native-md",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Fetched via /docs/usage-policies.md. Confirms 55-day prompt, context, and output retention for abuse monitoring; logs are not used for general model training."
+    },
+    {
+      "title": "xAI security FAQ and ZDR",
+      "url": "https://docs.grok.com/developers/faq/security",
+      "role": "zdr",
+      "fetchMethod": "native-md",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Fetched via .md endpoint. Default retention is 30 days and ZDR is team-wide, self-serve where available."
+    },
+    {
+      "title": "Mistral zero data retention documentation",
+      "url": "https://docs.mistral.ai/admin/monitor-comply/zero-data-retention",
+      "role": "zdr",
+      "fetchMethod": "native-md",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Fetched via the native llms.txt endpoint. ZDR requires approval and covers supported stateless API calls, not batches or stateful products."
+    },
+    {
+      "title": "NVIDIA API Trial Terms of Service",
+      "url": "https://assets.ngc.nvidia.com/products/api-catalog/legal/NVIDIA%20API%20Trial%20Terms%20of%20Service.pdf",
+      "role": "terms",
+      "fetchMethod": "keenable",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "PDF fetched through Executor Keenable. Section 3.3 licenses logging of session data and User Content for NVIDIA product and model improvement."
+    },
+    {
+      "title": "Meta Model API pricing and Contributor mode",
+      "url": "https://dev.meta.ai/docs/pricing-rate-limits",
+      "role": "terms",
+      "fetchMethod": "native-md",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Fetched via .md endpoint. Contributor mode explicitly trains future Meta models; Standard mode does not."
+    },
+    {
+      "title": "Reflection commercial terms of service",
+      "url": "https://reflection.ai/legal/commercial-terms-of-service",
+      "role": "terms",
+      "fetchMethod": "html",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Standard Services do not train on Content; Discounted Services permit training, with 30-day retention and two-year flagged-content retention."
+    }
+  ],
+  "matrix": [
+    {
+      "label": "Console models baseline with credits or API key",
+      "processor": "OpenCode Models relay with the selected upstream model lab",
+      "training": "Docs state providers do not use data for model training except on listed endpoints",
+      "retention": "0 days baseline under the provider zero-retention claim; upstream and free-model exceptions override it",
+      "zdr": "Provider-level baseline in documentation, with no Console-specific ZDR agreement or signup control documented",
+      "hipaa": "No Console-wide BAA documented; batch requests from compliance workspaces return 403",
+      "notes": "The same page says all models are hosted in the US and EU, without naming regions by model or committing to that footprint in the Terms.",
+      "sourceUrl": "https://opencode.ai/docs/console/models"
+    },
+    {
+      "label": "Free endpoints that use data to improve or train models",
+      "processor": "Big Pickle, Flint 1.1 Free, Tidepool Alpha Free, Seaglass Alpha Free, and Iceman Free",
+      "training": "Collected data may be used to improve the model; several entries say data is retained and used during the free period",
+      "retention": "No single interval; Flint 1.1 Free is 30 days and the other entries do not state a duration",
+      "zdr": "Not documented for these entries",
+      "hipaa": "Not documented",
+      "notes": "These are free for a limited time and are presented as exceptions to the baseline no-training claim.",
+      "sourceUrl": "https://opencode.ai/docs/console/models"
+    },
+    {
+      "label": "Muse Ember 1.1 Free and SubQ Savant 1.4 Free",
+      "processor": "Meta and SubQuadratic",
+      "training": "Not used for model training",
+      "retention": "Muse Ember 30 days; SubQ requests are retained and may be reviewed for misuse, with no duration stated",
+      "zdr": "Neither entry is marked ZDR",
+      "hipaa": "Not documented",
+      "notes": "Meta's own pricing page confirms standard Muse Ember is not a Contributor training tier; presence on OpenCode does not imply ZDR.",
+      "sourceUrl": "https://opencode.ai/docs/console/models"
+    },
+    {
+      "label": "NVIDIA free endpoints",
+      "processor": "NVIDIA",
+      "training": "Trial use is logged for security and NVIDIA product improvement; improvement logs are said not to be linked to identity",
+      "retention": "No period is stated in OpenCode's docs; NVIDIA's trial terms allow logging of content for improvement and security",
+      "zdr": "Not available on these endpoints",
+      "hipaa": "Not documented",
+      "notes": "OpenCode warns not to submit personal or confidential data to these endpoints.",
+      "sourceUrl": "https://assets.ngc.nvidia.com/products/api-catalog/legal/NVIDIA%20API%20Trial%20Terms%20of%20Service.pdf"
+    },
+    {
+      "label": "OpenAI, Anthropic, xAI, and Mistral API relays",
+      "processor": "OpenAI, Anthropic, xAI, and Mistral AI",
+      "training": "No training under ordinary API terms; Mistral separates ZDR and training opt-out",
+      "retention": "OpenAI, Anthropic, and xAI 30 days in OpenCode's table; Mistral follows its own retention policy",
+      "zdr": "Upstream ZDR is a separate approved control, not a Console setting; stateful endpoints and batches fall outside it",
+      "hipaa": "Available upstream under separate agreements, not through the public Console surface",
+      "notes": "OpenAI abuse logs default to 30 days; Anthropic has three arrangements; xAI's ZDR applies team-wide.",
+      "sourceUrl": "https://opencode.ai/docs/console/models"
+    },
+    {
+      "label": "Google API relay",
+      "processor": "Google",
+      "training": "Gemini abuse logs are used for policy enforcement and not general model training",
+      "retention": "Up to 55 days for abuse monitoring of prompts, context, and responses",
+      "zdr": "Not documented through Console",
+      "hipaa": "Not documented",
+      "notes": "Google's paid API terms separately say prompts and responses are not used to improve products.",
+      "sourceUrl": "https://aistudio.google.com/docs/usage-policies"
+    },
+    {
+      "label": "Batch API on Console models",
+      "processor": "Anthropic, OpenAI, xAI, or Google depending on the batch model",
+      "training": "No training stated for the batch path",
+      "retention": "Anthropic 29 days; OpenAI, xAI, and Gemini about 30 days",
+      "zdr": "Never ZDR at the provider, even for models whose ordinary requests are ZDR",
+      "hipaa": "Requests from workspaces with compliance obligations return 403",
+      "notes": "OpenCode reads provider-held results on demand instead of storing them itself.",
+      "sourceUrl": "https://opencode.ai/docs/console/api/batches"
+    },
+    {
+      "label": "Hosted Connected Service agents",
+      "processor": "Anomaly Innovations with the workspace-connected service and chosen model",
+      "training": "Anomaly says it does not use Connected Service data to train, develop, or improve AI or machine-learning models",
+      "retention": "Hosted sessions and sandboxes are deleted 30 days after last activity; connected email full messages are deleted after 90 days",
+      "zdr": "Not ZDR",
+      "hipaa": "No BAA documented",
+      "notes": "The Privacy Policy section supplements the rest of the policy and controls where it conflicts; connected tokens remain until disconnected or deleted.",
+      "sourceUrl": "https://opencode.ai/legal/privacy-policy"
+    }
+  ],
+  "contractGaps": [
+    {
+      "topic": "Unpaid-account development right is separate from provider no-training claims",
+      "severity": "carve-out",
+      "summary": "The model page says providers do not train on data except listed cases, but the Terms still let Anomaly use unpaid-account Content to develop and improve its own Services. The only contractual exclusion in that sentence covers Connected Service data; the docs do not say the model baseline cancels Anomaly's right.",
+      "quote": "We use Content to provide our Services, comply with applicable law, enforce our terms and policies, and keep our Services safe. In addition, if you are using the Services through an unpaid account, we may use Content to further develop and improve our Services, except Content obtained or derived from a Connected Service (as defined in our Privacy Policy), which we never use for that purpose.",
+      "contractSource": "https://opencode.ai/legal/terms-of-service",
+      "docSource": "https://opencode.ai/docs/console/models"
+    },
+    {
+      "topic": "Zero retention and region claims sit in docs, not the Terms or public DPA",
+      "severity": "gap",
+      "summary": "The Console model page states a US and EU hosting footprint and provider zero retention, but neither the Terms nor the NDA-gated DPA text is public. There is no documented Console ZDR request, contract definition, or per-model region list.",
+      "quote": "All our models are hosted in the US and EU. Our providers follow a zero-retention policy and do not use your data for model training, with the following exceptions:",
+      "contractSource": "https://opencode.ai/legal/terms-of-service",
+      "docSource": "https://opencode.ai/docs/console/models"
+    },
+    {
+      "topic": "NVIDIA endpoints collect content for improvement and security logging",
+      "severity": "carve-out",
+      "summary": "OpenCode's privacy section tells users not to submit confidential data and says use is logged for security and NVIDIA improvement. NVIDIA's trial terms go further and license User Content collection for product and model improvement with third-party service-provider sharing for abuse monitoring.",
+      "quote": "Nemotron 3.5 Lightning Free (NVIDIA free endpoints): Trial use only — do not submit personal or confidential data. Your use is logged for security purposes and to improve NVIDIA products and services.",
+      "contractSource": "https://assets.ngc.nvidia.com/products/api-catalog/legal/NVIDIA%20API%20Trial%20Terms%20of%20Service.pdf",
+      "docSource": "https://opencode.ai/docs/console/models"
+    },
+    {
+      "topic": "Prompt pass-through does not cover hosted agent sessions",
+      "severity": "undefined-term",
+      "summary": "The Privacy Policy summary says prompts are passed through and not stored, but hosted agents keep full sessions, files, and tool results for 30 days after last activity. The distinction is clear only in the Integrations section, not in the Terms.",
+      "quote": "We delete a session and its sandbox 30 days after its last activity, such as a message to the agent, a scheduled run or a response it finishes.",
+      "contractSource": "https://opencode.ai/legal/terms-of-service",
+      "docSource": "https://opencode.ai/legal/privacy-policy"
+    },
+    {
+      "topic": "Batches never qualify for the baseline zero-retention claim",
+      "severity": "carve-out",
+      "summary": "Batch inputs and outputs stay with the selected provider for 29 to about 30 days, and compliance-tagged workspaces are blocked with HTTP 403. Neither rule appears in the Terms.",
+      "quote": "Batches are never zero data retention at the provider, even for models whose regular requests are.",
+      "contractSource": "https://opencode.ai/legal/terms-of-service",
+      "docSource": "https://opencode.ai/docs/console/api/batches"
+    },
+    {
+      "topic": "Public subprocessor list omits the model labs in the relay",
+      "severity": "gap",
+      "summary": "The Trust Center names four infrastructure and productivity vendors, while the catalog attributes Console models to many upstream labs. Those labs are not on the public subprocessor page, and the DPA is available only under NDA.",
+      "quote": "Third-party services that process data on our behalf.",
+      "contractSource": "https://opencode.ai/legal/terms-of-service",
+      "docSource": "https://trust.opencode.ai/"
+    }
+  ],
+  "subprocessors": {
+    "listType": "public",
+    "url": "https://trust.opencode.ai/",
+    "count": 4,
+    "summary": "The rendered Subprocessors tab lists Amazon Web Services, GitHub, Google Workspace, and Slack. Model labs that handle Console prompts, including OpenAI, Anthropic, Google, xAI, Mistral, NVIDIA, and Meta, are absent from that list; their data handling is described in OpenCode's model page and their own terms.",
+    "namedVendors": [
+      "Amazon Web Services",
+      "GitHub",
+      "Google Workspace",
+      "Slack"
+    ]
+  },
+  "relays": [
+    {
+      "model": "OpenAI APIs on Console models",
+      "mode": "Paid credits and API keys",
+      "operator": "OpenAI",
+      "jurisdiction": "US and EU per OpenCode's general hosting statement; OpenAI controls actual processing regions",
+      "notes": "OpenCode reports 30 days; OpenAI's default abuse logs last up to 30 days and approved ZDR changes endpoint behavior.",
+      "sourceUrl": "https://developers.openai.com/api/docs/guides/your-data"
+    },
+    {
+      "model": "Anthropic APIs on Console models",
+      "mode": "Paid credits and API keys",
+      "operator": "Anthropic",
+      "jurisdiction": "US and EU per OpenCode's general hosting statement; Anthropic regions are separately configured",
+      "notes": "OpenCode reports 30 days; Anthropic retains no conversation content by default outside Covered Models and offers Legacy ZDR, HIPAA readiness, and EFS ZDR beta.",
+      "sourceUrl": "https://platform.claude.com/docs/en/manage-claude/api-and-data-retention"
+    },
+    {
+      "model": "Gemini APIs on Console models",
+      "mode": "Paid credits and API keys",
+      "operator": "Google",
+      "jurisdiction": "Global; Google says abuse logs may be stored in any country where Google or agents maintain facilities",
+      "notes": "OpenCode reports up to 55 days; Google confirms 55-day retention for prompts, context, and output and says logs are not used for general model training.",
+      "sourceUrl": "https://aistudio.google.com/docs/usage-policies"
+    },
+    {
+      "model": "xAI APIs on Console models",
+      "mode": "Paid credits and API keys",
+      "operator": "xAI; current xAI docs name the operator SpaceXSI",
+      "jurisdiction": "Default API endpoint does not guarantee a processing region; a US-only endpoint exists for some models",
+      "notes": "OpenCode reports 30 days; xAI ZDR is team-wide and disables stored-data features.",
+      "sourceUrl": "https://docs.grok.com/developers/faq/security"
+    },
+    {
+      "model": "Mistral APIs on Console models",
+      "mode": "Paid credits and API keys",
+      "operator": "Mistral AI",
+      "jurisdiction": "Not specified by OpenCode; Mistral processes through its own API infrastructure",
+      "notes": "OpenCode says inputs are not used for training and points to Mistral's retention policy; Mistral ZDR requires approval and covers stateless endpoints only.",
+      "sourceUrl": "https://docs.mistral.ai/admin/monitor-comply/zero-data-retention"
+    },
+    {
+      "model": "Nemotron 3.5 Lightning Free and Super VL Free",
+      "mode": "Free endpoints",
+      "operator": "NVIDIA",
+      "jurisdiction": "Not specified by OpenCode or the trial terms",
+      "notes": "OpenCode warns against personal or confidential data; NVIDIA's trial terms allow content logging for product and model improvement.",
+      "sourceUrl": "https://assets.ngc.nvidia.com/products/api-catalog/legal/NVIDIA%20API%20Trial%20Terms%20of%20Service.pdf"
+    },
+    {
+      "model": "Muse Ember 1.1 Free",
+      "mode": "Free endpoint",
+      "operator": "Meta",
+      "jurisdiction": "Regions permitted by Meta's Model API geographic use policy",
+      "notes": "OpenCode lists no training but 30-day retention; Meta says standard Muse Ember is not a Contributor training tier.",
+      "sourceUrl": "https://dev.meta.ai/docs/pricing-rate-limits"
+    },
+    {
+      "model": "DeepSeek V4.1 Flash Free and Hy4 flash Free",
+      "mode": "Free endpoints",
+      "operator": "DeepSeek and Tencent per catalog canonical IDs",
+      "jurisdiction": "Not specified by OpenCode; DeepSeek requires the Global setting on Go",
+      "notes": "OpenCode describes both as zero-retention and no-training in the free-model list; the public catalog attributes Hy4 to Tencent.",
+      "sourceUrl": "https://opencode.ai/docs/console/models"
+    },
+    {
+      "model": "Big Pickle, Flint 1.1 Free, Tidepool Alpha Free, Seaglass Alpha Free, and Iceman Free",
+      "mode": "Free stealth or open-weight endpoints",
+      "operator": "Not attributed in the public model catalog",
+      "jurisdiction": "US and EU under OpenCode's general Console hosting statement",
+      "notes": "These entries carry explicit data-improvement or retention exceptions, and the public catalog does not identify a provider for several of them.",
+      "sourceUrl": "https://opencode.ai/inference/v1/models"
+    },
+    {
+      "model": "Jev 1.13 Free, MiMo-V2.6-Flash Free, and SubQ Savant 1.4 Free",
+      "mode": "Free endpoints",
+      "operator": "Typesafe, Xiaomi, and SubQuadratic per catalog canonical IDs",
+      "jurisdiction": "US and EU under OpenCode's general Console hosting statement",
+      "notes": "SubQ is no-training but requests may be reviewed for misuse; the other two entries have no specific training exception in the privacy section.",
+      "sourceUrl": "https://opencode.ai/inference/v1/models"
+    }
+  ],
+  "changelog": [
+    {
+      "date": "2026-12-10",
+      "title": "Zen naming retired and Console model privacy terms expanded since September 2026",
+      "summary": "Against the 2026-09-30 provider row, the live docs no longer use the Zen name, now state US and EU hosting, describe a provider zero-retention and no-training baseline with a much longer exception list, and document separate 30-day, 55-day, batch, and NVIDIA logging paths. The Terms continue to allow unpaid-account Content to improve Anomaly's Services, so the documented improvements do not justify moving away from Caution.",
+      "sourceUrl": "https://opencode.ai/docs/console/models",
+      "comparedTo": "2026-09-30",
+      "quotes": [
+        {
+          "label": "Current privacy baseline",
+          "text": "All our models are hosted in the US and EU. Our providers follow a zero-retention policy and do not use your data for model training, with the following exceptions:"
+        },
+        {
+          "label": "Free-model carve-out",
+          "text": "Big Pickle: During its free period, collected data may be used to improve the model."
+        },
+        {
+          "label": "Google retention",
+          "text": "Google APIs: Requests are retained for up to 55 days for abuse monitoring in accordance with [Google's Gemini API Terms](https://ai.google.dev/gemini-api/terms)."
+        },
+        {
+          "label": "Terms",
+          "text": "We use Content to provide our Services, comply with applicable law, enforce our terms and policies, and keep our Services safe. In addition, if you are using the Services through an unpaid account, we may use Content to further develop and improve our Services, except Content obtained or derived from a Connected Service (as defined in our Privacy Policy), which we never use for that purpose."
+        }
+      ]
+    }
+  ]
+}

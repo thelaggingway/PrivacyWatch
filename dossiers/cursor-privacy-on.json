@@ -1,0 +1,433 @@
+{
+  "providerId": "cursor-privacy-on",
+  "lastUpdated": "2026-12-10",
+  "summary": "Privacy Mode ON is the strongest data position in this product, but it lives almost entirely in documentation: the Data Use page promises Cursor will not train on Customer Data and that AI providers hold ZDR agreements, while the Terms of Service, MSA, DPA and Privacy Policy never mention Privacy Mode at all. Three carve-outs limit it: Claude Fable 5.x sits outside the ZDR agreements and requires opting in to Anthropic's 30-day retained data, requests sent with your own API key fall back to the provider's policy, and Cloud Agents store the repository in Cursor's cloud regardless. Since the 2026-09-30 snapshot the product has rebranded as Grok Build under SpaceXSI, docs moved to docs.grok.com, and the Privacy Policy was rewritten effective 2026-11-06.",
+  "corporate": {
+    "entity": "Anysphere, Inc. (trading as Cursor, now branded Grok Build)",
+    "jurisdiction": "United States (California)",
+    "address": "2261 Market Street, STE 86466, San Francisco, CA 94114, USA",
+    "governingLaw": "Texas (Wichita County or Tarrant County courts); Ireland and the Ireland Data Protection Commission for EU SCC transfers under the DPA",
+    "disputeResolution": "Exclusive jurisdiction in the federal or state courts of Wichita County or Tarrant County, Texas; no arbitration clause or class-action waiver",
+    "euUkRep": "Not published. The DPA designates the Ireland Data Protection Commission as the competent supervisory authority for EU SCC transfers and Irish law for the SCCs themselves.",
+    "privacyContact": "hi@cursor.com (privacy requests, subject line \"Privacy Concern\"); legal@cursor.com (legal notices)"
+  },
+  "sources": [
+    {
+      "title": "Data Use & Privacy Overview",
+      "url": "https://cursor.com/data-use",
+      "role": "retention",
+      "fetchMethod": "html",
+      "effectiveDate": "2026-09-03",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "The only page that states the Privacy Mode training ban, the ZDR agreements, the abuse-classifier exception, the temporary file cache and the Privacy Mode OFF branch. Now names SpaceXAI, OpenAI, Anthropic and Meta as providers."
+    },
+    {
+      "title": "Terms of Service",
+      "url": "https://cursor.com/terms-of-service",
+      "role": "terms",
+      "fetchMethod": "html",
+      "effectiveDate": "2026-09-03",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "§1.3 bans model training on Content absent explicit agreement; §16.1 moves governing law and forum to Texas. Never mentions Privacy Mode."
+    },
+    {
+      "title": "Privacy Policy",
+      "url": "https://cursor.com/privacy",
+      "role": "privacy",
+      "fetchMethod": "html",
+      "effectiveDate": "2026-11-06",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Rewritten effective 2026-11-06. §2 limits training to flagged, reported or explicitly agreed Inputs; §4 gives only purpose-based retention with no period."
+    },
+    {
+      "title": "Data Processing Addendum",
+      "url": "https://cursor.com/terms/dpa",
+      "role": "dpa",
+      "fetchMethod": "html",
+      "effectiveDate": "2025-11-05",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "30 business days' subprocessor notice (10 in urgent cases), 48-hour breach notice, 30-day deletion on direction, Ireland DPC for SCCs. Applies to commercial customers only."
+    },
+    {
+      "title": "Master Services Agreement",
+      "url": "https://cursor.com/terms/msa",
+      "role": "terms",
+      "fetchMethod": "html",
+      "effectiveDate": "2026-10-12",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Enterprise contract; repeats the no-training-unless-agreed clause, deletes Customer Data 31 days after termination, Texas law and forum, and carries the legal notice address."
+    },
+    {
+      "title": "Security",
+      "url": "https://cursor.com/security",
+      "role": "other",
+      "fetchMethod": "html",
+      "effectiveDate": "2026-08-25",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Privacy Mode availability (free or Pro), team inheritance, certifications (AIUC-1, ISO 27001, ISO 42001, SOC 2 Type II), no China infrastructure, account deletion."
+    },
+    {
+      "title": "Docs: Privacy and data",
+      "url": "https://docs.grok.com/build/agents-window/help/security-and-privacy/privacy",
+      "role": "zdr",
+      "fetchMethod": "native-md",
+      "effectiveDate": "2026-12-09",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Markdown endpoint (.md). States the no-training guarantee, team defaults and enforcement, plus the BYOK and non-ZDR model exceptions."
+    },
+    {
+      "title": "Docs: Enterprise privacy and data governance",
+      "url": "https://docs.grok.com/build/agents-window/enterprise/privacy-and-data-governance",
+      "role": "zdr",
+      "fetchMethod": "native-md",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Model-by-model exceptions (Fable 5.x), TUI ZDR, voice chat on Grok Voice with SpaceXAI, CMEK, and US-only data residency with its exclusions and 10% uplift."
+    },
+    {
+      "title": "Docs: Cloud Agents security",
+      "url": "https://docs.grok.com/build/agents-window/cloud-agent/security",
+      "role": "retention",
+      "fetchMethod": "native-md",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "The only published retention table for stored code: VM and snapshot lifecycle, indefinite conversation state, encrypted credential stores."
+    },
+    {
+      "title": "Docs: Claude Fable 5.2",
+      "url": "https://docs.grok.com/build/agents-window/models/claude-fable-5-2",
+      "role": "zdr",
+      "fetchMethod": "native-md",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Anthropic retains Fable inputs and outputs for 30 days for harm-prevention review; opt-in is team-wide and off by default wherever Privacy Mode is on."
+    },
+    {
+      "title": "Docs: Models & pricing",
+      "url": "https://docs.grok.com/build/agents-window/models-and-pricing",
+      "role": "catalog",
+      "fetchMethod": "native-md",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Current plan tiers (Free, Plus, Premium, Super, Ultra, Teams, Enterprise), model lineup and hosting note; confirms models are hosted by the provider, a partner, or Grok Build."
+    },
+    {
+      "title": "Docs: Grok Build TUI enterprise",
+      "url": "https://docs.grok.com/build/enterprise",
+      "role": "zdr",
+      "fetchMethod": "native-md",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Terminal surface with its own team-level ZDR setting, separate from editor Privacy Mode."
+    },
+    {
+      "title": "SpaceXSI API security FAQ",
+      "url": "https://docs.grok.com/developers/faq/security",
+      "role": "zdr",
+      "fetchMethod": "native-md",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Upstream provider terms behind Grok models: 30-day default API storage, team-level ZDR, and the TUI ZDR note."
+    },
+    {
+      "title": "Docs: HIPAA business associate agreements",
+      "url": "https://docs.grok.com/build/agents-window/enterprise/baa",
+      "role": "other",
+      "fetchMethod": "native-md",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "BAA limited to Enterprise, requires Privacy Mode locked org-wide; Eligible Services and Models only in the HIPAA Guide behind the Trust Center."
+    },
+    {
+      "title": "Trust Center: Subprocessors",
+      "url": "https://trust.cursor.com/subprocessors",
+      "role": "subprocessors",
+      "fetchMethod": "browser",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Vanta-hosted; requires JavaScript. 19 subprocessors with locations and roles; Together is the only vendor with an explicitly stated ZDR agreement in its description."
+    },
+    {
+      "title": "Trust Center: FAQ",
+      "url": "https://trust.cursor.com/faq",
+      "role": "faq",
+      "fetchMethod": "browser",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Rendered FAQ. Describes the Privacy Mode ON/OFF data split, HIPAA BAA scope, cross-border transfers, and a retention answer that defers to the Privacy Policy."
+    }
+  ],
+  "matrix": [
+    {
+      "label": "Privacy Mode ON — individual plans (Free, Plus, Premium, Super, Ultra)",
+      "processor": "Anysphere, Inc. (controller); inference by Anthropic, SpaceXSI, Google, OpenAI, Meta and first-party hosting partners",
+      "training": "Off — Customer Data is not used for training and providers do not train on it",
+      "retention": "Providers hold prompts and completions under ZDR; file contents cached only for the life of a request; account and usage data kept per the Privacy Policy with no published period",
+      "zdr": "Yes — self-serve toggle, promised in docs rather than the contract",
+      "hipaa": "No — BAA is Enterprise-only",
+      "notes": "Privacy Mode is available to anyone, free or Pro. Abuse classifiers can still store flagged prompts under provider policies, and non-ZDR models are marked or need admin opt-in.",
+      "sourceUrl": "https://docs.grok.com/build/agents-window/help/security-and-privacy/privacy"
+    },
+    {
+      "label": "Privacy Mode OFF — individual plans (default for individuals)",
+      "processor": "Anysphere, Inc. (controller); same provider set",
+      "training": "Contested: the Data Use page says data may train models; the Terms §1.3 and Privacy Policy say no training without explicit agreement",
+      "retention": "No period published; inference providers may temporarily store inputs and outputs, deleted after use",
+      "zdr": "No",
+      "hipaa": "No",
+      "notes": "Included here for contrast: enabling Privacy Mode is the self-serve switch that activates the ZDR position. See /p/cursor-privacy-off.",
+      "sourceUrl": "https://cursor.com/data-use"
+    },
+    {
+      "label": "Teams and Enterprise seats (Privacy Mode on by default, enforceable)",
+      "processor": "Anysphere, Inc. (processor under MSA/DPA)",
+      "training": "Off — enforced by default for all Teams and Enterprise plans",
+      "retention": "Provider-side ZDR; admins can also set their own chat retention windows",
+      "zdr": "Yes — on by default, admins can lock it so members cannot disable it",
+      "hipaa": "Enterprise with signed BAA and Privacy Mode locked org-wide",
+      "notes": "DPA applies only to commercial customers; individual plans are governed by the Privacy Policy alone.",
+      "sourceUrl": "https://docs.grok.com/build/agents-window/enterprise/privacy-and-data-governance"
+    },
+    {
+      "label": "Claude Fable 5.2 / 5.1 / 5 (retention model)",
+      "processor": "Anthropic, relayed by Anysphere",
+      "training": "Not used to train or improve Anthropic's models or products",
+      "retention": "30 days at Anthropic, then automatic and permanent deletion unless under safety investigation or legal hold",
+      "zdr": "No — outside Grok Build's ZDR agreements",
+      "hipaa": "Only if listed as an Eligible Model in the HIPAA Guide",
+      "notes": "Off by default for every team with Privacy Mode enabled and every Enterprise account; requires team-wide opt-in to Anthropic's retention terms. A Fable request that trips a guardrail is rerouted to Claude Opus.",
+      "sourceUrl": "https://docs.grok.com/build/agents-window/models/claude-fable-5-2"
+    },
+    {
+      "label": "Bring your own API key (BYOK)",
+      "processor": "Your provider; Anysphere still proxies the request",
+      "training": "Governed by your provider's terms, not Grok Build's",
+      "retention": "Governed by your provider's policy",
+      "zdr": "No — ZDR does not apply",
+      "hipaa": "Not covered",
+      "notes": "Requests still pass through Cursor's backend for final prompt building, and US-only data residency is not supported for BYOK.",
+      "sourceUrl": "https://docs.grok.com/build/agents-window/help/security-and-privacy/privacy"
+    },
+    {
+      "label": "Cloud Agents (Privacy Mode enforced)",
+      "processor": "Anysphere, Inc.; per-agent Firecracker VMs in a separate AWS account",
+      "training": "Off — never trains on code accessed by Cloud Agents or on their prompts and responses",
+      "retention": "VM workspace recycled when idle; VM snapshots deleted after 30 days of inactivity; conversation transcripts kept indefinitely until deleted",
+      "zdr": "Inference ZDR applies; stored code and environment data do not",
+      "hipaa": "Eligible Service when Privacy Mode is locked org-wide",
+      "notes": "Optional feature. Legacy Privacy Mode is unsupported here because agents must store code while they run.",
+      "sourceUrl": "https://docs.grok.com/build/agents-window/cloud-agent/security"
+    },
+    {
+      "label": "Grok Build TUI (terminal surface)",
+      "processor": "Anysphere, Inc. (team-level ZDR setting)",
+      "training": "Off under team ZDR",
+      "retention": "With ZDR on, no prompts, code or responses persist at the inference layer",
+      "zdr": "Yes — enforced at the team level, separate from editor Privacy Mode",
+      "hipaa": "Not stated for this surface",
+      "notes": "Without team ZDR, code retention is controlled by the /privacy setting and /settings. Requests with your own API keys are still excluded from ZDR.",
+      "sourceUrl": "https://docs.grok.com/build/enterprise"
+    },
+    {
+      "label": "Voice chat (Grok Voice)",
+      "processor": "SpaceXSI as an authorized subprocessor",
+      "training": "Covered by Grok Build's ZDR agreement",
+      "retention": "No retention at the provider under the ZDR agreement",
+      "zdr": "Yes",
+      "hipaa": "Not stated",
+      "notes": "Unavailable when an organization uses a custom LLM Gateway, enforces Private Inference, or restricts to first-party models only.",
+      "sourceUrl": "https://docs.grok.com/build/agents-window/enterprise/privacy-and-data-governance"
+    },
+    {
+      "label": "US-only data residency (Enterprise add-on)",
+      "processor": "Anysphere, Inc., US infrastructure",
+      "training": "Unchanged by residency",
+      "retention": "Customer Data, backups, and inference stay in the US for supported models",
+      "zdr": "Unchanged by residency",
+      "hipaa": "Compatible with an Enterprise BAA",
+      "notes": "Data residency is US-only, priced with a 10% uplift, and excludes SSO, BYOK, custom models and gateways, MCPs, Bugbot, shared links and Slack- or web-triggered agents.",
+      "sourceUrl": "https://docs.grok.com/build/agents-window/enterprise/privacy-and-data-governance"
+    }
+  ],
+  "contractGaps": [
+    {
+      "topic": "Privacy Mode and the ZDR promise exist only in documentation",
+      "severity": "gap",
+      "summary": "Neither the Terms of Service, the MSA, the DPA nor the Privacy Policy contains the string \"Privacy Mode\". The no-training promise is contractual through Terms §1.3 and MSA §2(c), but the ZDR agreements with model providers and the transient-cache guarantee sit on a help page that can change without notice, with no defined term, remedy, or audit right attached.",
+      "quote": "Cursor maintains zero data retention (ZDR) agreements with all providers, and AI model providers will not store or train on your data.",
+      "contractSource": "https://cursor.com/terms-of-service",
+      "docSource": "https://cursor.com/data-use"
+    },
+    {
+      "topic": "Claude Fable 5.x sits outside the ZDR promise",
+      "severity": "carve-out",
+      "summary": "Fable 5.2, 5.1 and 5 are excluded from the ZDR agreements and cannot be used until an admin accepts Anthropic's retention policy, which applies team-wide. With Privacy Mode on, Anthropic stores inputs and outputs for 30 days for harm-prevention review. The carve-out is documented per model page and in the enterprise governance page, but it is not reflected in the Data Use page's blanket statement that providers will not store your data.",
+      "quote": "Anthropic stores agent input and output data to support automated and human harm-prevention processes. This data is not used to train or improve Anthropic's models or products.",
+      "contractSource": "https://docs.grok.com/build/agents-window/models/claude-fable-5-2",
+      "docSource": "https://docs.grok.com/build/agents-window/enterprise/privacy-and-data-governance"
+    },
+    {
+      "topic": "Using your own API key drops ZDR and US residency",
+      "severity": "carve-out",
+      "summary": "BYOK traffic bypasses the ZDR agreements entirely and falls back to the upstream provider's policy, even though the request still traverses Cursor's backend for prompt building. The same traffic is excluded from US-only data residency. Nothing in the Terms or DPA tells a customer this before they configure a key.",
+      "quote": "ZDR doesn't apply when you use your own API keys. In that case, your data handling follows your provider's privacy policy.",
+      "contractSource": "https://cursor.com/terms/dpa",
+      "docSource": "https://docs.grok.com/build/agents-window/help/security-and-privacy/privacy"
+    },
+    {
+      "topic": "Data Use page still says Privacy Mode off permits training, against the Terms",
+      "severity": "conflict",
+      "summary": "The Data Use page tells users that switching Privacy Mode off lets Cursor train on code data, yet Terms §1.3, MSA §2(c) and Privacy Policy §2 all say no training happens without explicit agreement. With Privacy Mode on, the two documents agree on the outcome but not on the mechanism, so a customer relying on either alone cannot tell whether the toggle is a consent instrument or a data-minimisation setting.",
+      "quote": "If you choose to turn off “Privacy Mode”: we may use and store codebase data, prompts, editor actions, code snippets, and other code data and actions to improve our AI features and train our models.",
+      "contractSource": "https://cursor.com/terms-of-service",
+      "docSource": "https://cursor.com/data-use"
+    },
+    {
+      "topic": "Abuse-classifier retention has no period",
+      "severity": "undefined-term",
+      "summary": "Flagged prompts and conversations may be stored for investigation and then deleted \"in accordance with their retention policies\" — the provider's, unspecified. No vendor-specific number appears on the Data Use page, the Trust Center, or in the DPA, so a customer cannot bound how long a false-positive classifier hit keeps their code.",
+      "quote": "if your prompts or conversations trigger abuse detectors your data may be stored for investigation and deleted in accordance with their retention policies",
+      "docSource": "https://cursor.com/data-use"
+    },
+    {
+      "topic": "No numeric retention for editor-side data",
+      "severity": "gap",
+      "summary": "Only Cloud Agents and Grok Bot publish retention windows. For the editor, chat, and index data the Privacy Policy commits to purpose-based retention with no period, the Trust Center FAQ repeats that, and the Data Use page covers only the file cache. Teams can set chat retention, but the range for the editor is not published.",
+      "quote": "Anysphere retains your personal data only for as long as necessary to operate the Service effectively",
+      "contractSource": "https://cursor.com/privacy",
+      "docSource": "https://trust.cursor.com/faq"
+    }
+  ],
+  "subprocessors": {
+    "listType": "public",
+    "url": "https://trust.cursor.com/subprocessors",
+    "noticeDays": 30,
+    "count": 19,
+    "summary": "Published on a Vanta-hosted Trust Center and referenced from DPA §8, which gives 30 business days' notice of additions or replacements, during which a customer can object, or 10 business days after the fact in urgent cases. Nineteen subprocessors across cloud, inference, analytics and identity. Cursor states it runs no infrastructure in China and uses no China-headquartered subprocessors. Recent churn: Meta, Nebius, TypeSafe AI and CoreWeave added between September and October 2026; Fireworks and Turbopuffer removed.",
+    "namedVendors": [
+      "Amazon Web Services",
+      "SpaceXAI",
+      "Anthropic",
+      "OpenAI",
+      "Google Gemini",
+      "Google Cloud Platform",
+      "Meta",
+      "Exa",
+      "Databricks",
+      "Together",
+      "Baseten",
+      "Nebius",
+      "CoreWeave",
+      "TypeSafe AI",
+      "Azure",
+      "Cloudflare",
+      "Vercel",
+      "Datadog",
+      "WorkOS"
+    ]
+  },
+  "relays": [
+    {
+      "model": "Grok 4.7 / 4.6 / 4.5",
+      "mode": "first-party",
+      "operator": "SpaceXSI (xAI)",
+      "jurisdiction": "United States, United Kingdom",
+      "notes": "Cursor's own flagship models. Listed as an inference subprocessor with infrastructure, services and support. Requests run under the ZDR agreements when Privacy Mode is on.",
+      "sourceUrl": "https://trust.cursor.com/subprocessors"
+    },
+    {
+      "model": "Composer 2.5",
+      "mode": "first-party, partner-hosted",
+      "operator": "Anysphere, hosted by Together, Baseten, Nebius and CoreWeave",
+      "jurisdiction": "United States, Canada, United Kingdom",
+      "notes": "Cursor's in-house coding model. The subprocessor entry for Together is the only one that states a ZDR agreement in the vendor description itself.",
+      "sourceUrl": "https://trust.cursor.com/subprocessors"
+    },
+    {
+      "model": "Claude Opus 5.5 / Sonnet 5.5 / Haiku 5.5",
+      "mode": "third-party",
+      "operator": "Anthropic",
+      "jurisdiction": "Worldwide",
+      "notes": "Listed as a worldwide inference provider. Cursor states that AI model providers do not store or train on your data under Privacy Mode.",
+      "sourceUrl": "https://cursor.com/data-use"
+    },
+    {
+      "model": "Claude Fable 5.2 / 5.1 / 5",
+      "mode": "third-party, retention required",
+      "operator": "Anthropic",
+      "jurisdiction": "Worldwide",
+      "notes": "Outside the ZDR agreements: Anthropic keeps inputs and outputs 30 days for harm-prevention review. Requires team-wide admin opt-in when Privacy Mode is on.",
+      "sourceUrl": "https://docs.grok.com/build/agents-window/models/claude-fable-5-2"
+    },
+    {
+      "model": "Gemini 4 Carbon and other Gemini models",
+      "mode": "third-party",
+      "operator": "Google (Vertex AI)",
+      "jurisdiction": "Worldwide",
+      "notes": "Served through Vertex AI; model availability varies by region, and blocked regions simply hide the model.",
+      "sourceUrl": "https://trust.cursor.com/subprocessors"
+    },
+    {
+      "model": "GPT-6.2 Astra / Sol and earlier GPT tiers",
+      "mode": "third-party",
+      "operator": "OpenAI",
+      "jurisdiction": "Worldwide",
+      "notes": "Available on Premium and above at API list price, paid from prepaid credit.",
+      "sourceUrl": "https://docs.grok.com/build/agents-window/models-and-pricing"
+    },
+    {
+      "model": "Muse Wonder / Muse Spark",
+      "mode": "third-party",
+      "operator": "Meta",
+      "jurisdiction": "Worldwide",
+      "notes": "Added to the subprocessor list on 2026-09-10 for the Muse series.",
+      "sourceUrl": "https://trust.cursor.com/subprocessors"
+    }
+  ],
+  "changelog": [
+    {
+      "date": "2026-12-10",
+      "title": "Rebrand to Grok Build under SpaceXSI, new Privacy Policy, Fable retention model",
+      "summary": "Compared with the 2026-09-30 snapshot, Cursor now presents as Grok Build with documentation on docs.grok.com, SpaceXAI in the provider set, and a Privacy Policy revised 2026-11-06. The training language hardened in the contracts (flagged, reported or explicitly agreed data only) while the Data Use page kept its Privacy Mode OFF training branch. New inference subprocessors arrived (Meta, Nebius, TypeSafe AI, CoreWeave) and Fireworks and Turbopuffer left; Claude Fable 5.x now requires accepting Anthropic's 30-day retention.",
+      "sourceUrl": "https://docs.grok.com/build/agents-window/enterprise/privacy-and-data-governance",
+      "comparedTo": "2026-09-30",
+      "quotes": [
+        {
+          "label": "Privacy Policy §2 (effective 2026-11-06)",
+          "text": "We do not use Inputs or Suggestions to train our models, or permit third parties to use them for training, unless: (1) they are flagged for security review (in which case we may analyze them to improve our ability to detect and enforce our Terms of Service), (2) you explicitly report them to us (for example, as Feedback), or (3) you’ve explicitly agreed to their use for such training purposes."
+        },
+        {
+          "label": "Data Use page (still effective 2026-09-03)",
+          "text": "If you choose to turn off “Privacy Mode”: we may use and store codebase data, prompts, editor actions, code snippets, and other code data and actions to improve our AI features and train our models."
+        },
+        {
+          "label": "Fable 5.2 model page",
+          "text": "Some models also require data retention with their provider and fall outside Grok Build's ZDR agreements. These models are off by default and require admin approval before use."
+        }
+      ]
+    },
+    {
+      "date": "2026-09-03",
+      "title": "Terms rewritten: training ban added, governing law moved to Texas",
+      "summary": "The Terms of Service effective 2026-09-03 added an explicit §1.3 ban on training with Content absent explicit agreement and replaced the previous forum with exclusive jurisdiction in Wichita County or Tarrant County, Texas. The MSA followed on 2026-10-12 with the same clause for enterprise customers.",
+      "sourceUrl": "https://cursor.com/terms-of-service",
+      "quotes": [
+        {
+          "label": "Terms §1.3",
+          "text": "ANYSPHERE WILL NOT USE CONTENT TO TRAIN, OR ALLOW ANY THIRD PARTY TO TRAIN, ANY AI MODELS, UNLESS YOU’VE EXPLICITLY AGREED TO THE USE OF CONTENT FOR TRAINING."
+        },
+        {
+          "label": "Terms §16.1",
+          "text": "shall be brought and must proceed exclusively in the federal or state courts located in Wichita County or Tarrant County, Texas, United States"
+        }
+      ]
+    }
+  ]
+}
