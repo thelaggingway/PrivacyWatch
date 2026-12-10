@@ -1,0 +1,348 @@
+{
+  "providerId": "perplexity-api",
+  "lastUpdated": "2026-12-10",
+  "summary": "Perplexity's API contract is the clean half of a split company: section 2.3.3 bars training on Customer Content, the DPA repeats the bar for personal data, and zero data retention is available only by account-level agreement. The consumer product runs the opposite default. Perplexity's own help centre says AI Data Retention is enabled by default for Free, Pro and Max, that the toggle collects data for AI training, and that previously collected training data cannot be deleted. The API Terms expressly exclude free users and the rest of Perplexity's products, and the consumer Privacy Notice excludes API and Enterprise data. Since the December 2026 check the consumer Terms page has moved to a January 1, 2027 version, Comet has its own Browser Terms, and the Comet privacy notice address redirects to the general Privacy Notice. The API side also has two carve-outs the row compresses: the Search API addendum permits improvement use of Search Data and disapplies zero data retention, and model providers can be swapped with notice but no objection right beyond stopping use of that model.",
+  "corporate": {
+    "entity": "Perplexity AI, Inc.",
+    "jurisdiction": "United States (California)",
+    "address": "2261 Market Street, Ste. 14441, San Francisco, CA 94114, United States",
+    "governingLaw": "California for the API Terms, with exclusive jurisdiction in the state and federal courts of San Francisco County; the consumer Terms also choose California law",
+    "disputeResolution": "API customers litigate in San Francisco County. Consumers agree to JAMS arbitration seated in San Francisco, with a class-action waiver and a 30-day opt-out.",
+    "privacyContact": "api@perplexity.ai for API terms; grc@perplexity.ai on the Trust Center"
+  },
+  "sources": [
+    {
+      "title": "Perplexity API Terms of Service",
+      "url": "https://www.perplexity.ai/hub/legal/perplexity-api-terms-of-service",
+      "role": "terms",
+      "fetchMethod": "browser",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Page states Last updated January 23, 2026. Section 2.3.3 bars training; 2.6 incorporates the third-party model terms; 6.1 incorporates the DPA; 6.2 gates PHI behind a BAA; 11.1 sets California law and San Francisco County venue."
+    },
+    {
+      "title": "Perplexity Search Addendum",
+      "url": "https://www.perplexity.ai/hub/legal/perplexity-api-terms-of-service-search",
+      "role": "terms",
+      "fetchMethod": "browser",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Last updated September 22, 2025. Overrides the main API Terms for /search: 2.2 permits retention and improvement use of Search Data, 1.2.2 disapplies zero data retention, and 2.3 bars Personal Data unless Perplexity authorises it in writing."
+    },
+    {
+      "title": "Perplexity Data Processing Addendum",
+      "url": "https://www.perplexity.ai/hub/legal/dpa",
+      "role": "dpa",
+      "fetchMethod": "browser",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Last updated August 13, 2026. Section 5 bars training on Personal Data; 6.b gives ten business days' notice for non-model subcontractors; 6.c gives model providers a weaker notice and no objection right; 10 deletes within 30 days of termination."
+    },
+    {
+      "title": "API Privacy and Security",
+      "url": "https://docs.perplexity.ai/docs/resources/privacy-security",
+      "role": "privacy",
+      "fetchMethod": "native-md",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Raw Markdown endpoint. States no training by default, zero data retention not default, the Embeddings API exception, model-specific ZDR limits, third-party retention, usage metadata and the Trust Center subprocessor list. No processing region is named."
+    },
+    {
+      "title": "Perplexity Privacy Notice",
+      "url": "https://www.perplexity.ai/hub/legal/privacy-notice",
+      "role": "privacy",
+      "fetchMethod": "browser",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Last updated October 23, 2026. Covers the website, app and Comet. Excludes Enterprise and API data, lists model improvement as a purpose, and says data is kept only as long as necessary. The older privacy-policy and comet-privacy-notice addresses redirect here."
+    },
+    {
+      "title": "Perplexity Terms of Service for consumers (current version)",
+      "url": "https://www.perplexity.ai/hub/legal/terms-of-service-prior-2026-01-23",
+      "role": "terms",
+      "fetchMethod": "browser",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Last updated January 23, 2026. Excludes the API and Enterprise Pro. Grants a broad licence to operate, improve and promote the service, and requires JAMS arbitration with a 30-day opt-out."
+    },
+    {
+      "title": "Perplexity Terms of Service for consumers (effective January 1, 2027)",
+      "url": "https://www.perplexity.ai/hub/legal/terms-of-service",
+      "role": "terms",
+      "fetchMethod": "browser",
+      "effectiveDate": "2027-01-01",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "The live consumer Terms page now shows a version effective January 1, 2027 and links to the current January 23, 2026 version. The 2027 text still excludes the API and Enterprise Pro."
+    },
+    {
+      "title": "Comet Terms of Service",
+      "url": "https://www.perplexity.ai/hub/legal/comet-terms-of-service",
+      "role": "terms",
+      "fetchMethod": "browser",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Last updated July 8, 2025. Separate Browser Terms for Comet; incorporates the consumer Terms but excludes the websites, API and Enterprise Pro. Points to a dedicated Comet privacy notice."
+    },
+    {
+      "title": "Perplexity Trust Center subprocessors",
+      "url": "https://trust.perplexity.ai/subprocessors",
+      "role": "subprocessors",
+      "fetchMethod": "browser",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "23 entries, every one listed in the United States. Paginated 10 at a time. Includes OpenAI, Anthropic, xAI, Google Cloud, Amazon Bedrock and Microsoft Azure as model or cloud subprocessors."
+    },
+    {
+      "title": "Third-Party Models and Terms",
+      "url": "https://www.perplexity.ai/hub/legal/third-party-models",
+      "role": "catalog",
+      "fetchMethod": "browser",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Last updated November 25, 2025. Lists OpenAI with Azure OpenAI, Anthropic on Vertex AI and Bedrock, Meta for the Llama licence, xAI, and Google Gemini and Veo. The footnote says Sonar is fine-tuned and operated by Perplexity."
+    },
+    {
+      "title": "Data Collection at Perplexity",
+      "url": "https://www.perplexity.ai/help-center/en/articles/11564572-data-collection-at-perplexity",
+      "role": "faq",
+      "fetchMethod": "browser",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Last modified November 20, 2026. States that AI Data Retention is on by default for Free, Pro and Max, that the toggle controls AI training, that earlier training data cannot be removed, and that Enterprise data is never used for training."
+    },
+    {
+      "title": "Are third-party model providers training on my data?",
+      "url": "https://www.perplexity.ai/help-center/en/articles/10354963-are-third-party-model-providers-training-on-my-data",
+      "role": "faq",
+      "fetchMethod": "browser",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Last modified September 14, 2026. Says Perplexity's agreements with providers such as OpenAI and Anthropic prohibit training on Perplexity data and bar retention for that purpose."
+    },
+    {
+      "title": "Self-Serve Data Options",
+      "url": "https://www.perplexity.ai/hub/legal/self-serve-data-options",
+      "role": "retention",
+      "fetchMethod": "browser",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Sets out self-service export and deletion, the 30-day account erasure window, and the default 30-day file retention."
+    }
+  ],
+  "matrix": [
+    {
+      "label": "Agent API and Sonar chat completions, standard account",
+      "processor": "Perplexity AI, with third-party providers for some models",
+      "training": "Off: the API Terms bar training on Customer Content",
+      "retention": "No fixed period; the docs say retention varies by API, model and account",
+      "zdr": "Account-level written agreement; not every model supports it",
+      "hipaa": "BAA required before submitting PHI",
+      "notes": "Usage metadata is kept to operate and bill the service. Third-party models may require limited retention. No processing region is published; every Trust Center subprocessor is listed in the US, which is not a residency commitment.",
+      "sourceUrl": "https://docs.perplexity.ai/docs/resources/privacy-security"
+    },
+    {
+      "label": "Embeddings API",
+      "processor": "Perplexity AI",
+      "training": "Off under the API Terms",
+      "retention": "Inputs and outputs are not stored or logged by default",
+      "zdr": "On by default",
+      "notes": "The docs name the Embeddings API as the one ZDR exception.",
+      "sourceUrl": "https://docs.perplexity.ai/docs/resources/privacy-security"
+    },
+    {
+      "label": "Search API (/search)",
+      "processor": "Perplexity AI",
+      "training": "Not stated; Search Data may be used to improve products and services",
+      "retention": "No period stated; zero data retention obligations do not apply",
+      "zdr": "Not available; the addendum disapplies it",
+      "notes": "Search Data is not Confidential Information. Personal Data is barred unless Perplexity authorises it in writing. The output is public-web material, not a generated answer.",
+      "sourceUrl": "https://www.perplexity.ai/hub/legal/perplexity-api-terms-of-service-search"
+    },
+    {
+      "label": "Third-party models routed by Perplexity",
+      "processor": "The named model provider, with Perplexity as intermediary",
+      "training": "Perplexity promises not to authorise training; provider terms also apply",
+      "retention": "Provider terms govern; some providers require limited retention",
+      "zdr": "Only where the provider supports it",
+      "notes": "The list names OpenAI and Azure OpenAI, Anthropic on Vertex AI and Bedrock, xAI, and Google Gemini and Veo. Meta appears only as the Llama licence behind Sonar.",
+      "sourceUrl": "https://www.perplexity.ai/hub/legal/third-party-models"
+    },
+    {
+      "label": "Perplexity app: Free, Pro and Max",
+      "processor": "Perplexity AI",
+      "training": "On by default; a self-serve toggle stops future collection",
+      "retention": "No fixed period; account data is erased 30 days after deletion, but training data already collected cannot be removed",
+      "zdr": "Not offered",
+      "notes": "The consumer Privacy Notice excludes Enterprise and API data. The help centre says the setting applies per user and does not reach earlier training data.",
+      "sourceUrl": "https://www.perplexity.ai/help-center/en/articles/11564572-data-collection-at-perplexity"
+    },
+    {
+      "label": "Perplexity Enterprise Pro and Max",
+      "processor": "Perplexity AI",
+      "training": "Off; query information is never used to train Perplexity's models",
+      "retention": "Uploaded files 7 days; custom retention for large organisations",
+      "zdr": "Contractual zero-retention and zero-training terms with model providers",
+      "notes": "Included to show the three-way split. The API row is a separate contract with separate defaults.",
+      "sourceUrl": "https://www.perplexity.ai/help-center/en/articles/11564572-data-collection-at-perplexity"
+    },
+    {
+      "label": "Comet browser",
+      "processor": "Perplexity AI",
+      "training": "Not stated for browsing data; the Privacy Notice lists model improvement as a purpose",
+      "retention": "Local browsing data until the user clears it; synced data per the Privacy Notice",
+      "zdr": "Not offered",
+      "notes": "Comet has separate Browser Terms. The Comet privacy notice address redirects to the general Privacy Notice.",
+      "sourceUrl": "https://www.perplexity.ai/hub/legal/comet-terms-of-service"
+    }
+  ],
+  "contractGaps": [
+    {
+      "topic": "The Search API overrides the API privacy promises",
+      "severity": "carve-out",
+      "summary": "The Search Addendum takes priority over the API Terms and the DPA for /search. It lets Perplexity retain, copy, distribute and use Search Data for business purposes including product improvement, removes Confidential Information protection, and disapplies zero data retention. A customer reading only the API Terms would assume the opposite.",
+      "quote": "Search Data is not Customer’s Confidential Information",
+      "contractSource": "https://www.perplexity.ai/hub/legal/perplexity-api-terms-of-service-search",
+      "docSource": "https://www.perplexity.ai/hub/legal/dpa"
+    },
+    {
+      "topic": "Model providers can change without the ten-day objection right",
+      "severity": "carve-out",
+      "summary": "The DPA gives ten business days' notice and an objection right for ordinary subcontractors, but not for Model Providers. For a model provider, Perplexity need only notify the customer, and the customer's sole remedy is to stop using that model. The Trust Center lists OpenAI, Anthropic and xAI among the subprocessors, so this is not a hypothetical category.",
+      "quote": "Customer’s sole recourse is to cease all use of the relevant Third-Party Model via the Services",
+      "contractSource": "https://www.perplexity.ai/hub/legal/dpa",
+      "docSource": "https://trust.perplexity.ai/subprocessors"
+    },
+    {
+      "topic": "The consumer default is the reverse of the API default",
+      "severity": "gap",
+      "summary": "The API Terms bar training on Customer Content, but the consumer help centre says AI Data Retention is enabled by default for Free, Pro and Max and that the toggle collects data for AI training. The API Terms exclude free users, so this is a scope gap rather than a legal conflict. The practical result is opposite defaults under one brand.",
+      "quote": "For Free, Perplexity Pro and Perplexity Max users, AI Data Retention is enabled by default.",
+      "contractSource": "https://www.perplexity.ai/hub/legal/privacy-notice",
+      "docSource": "https://www.perplexity.ai/help-center/en/articles/11564572-data-collection-at-perplexity"
+    },
+    {
+      "topic": "The consumer opt-out does not reach earlier training data",
+      "severity": "carve-out",
+      "summary": "Turning off AI Data Retention stops future collection only. Perplexity says previously collected training data cannot be deleted or removed, so the deletion and erasure routes in the Privacy Notice do not clear the training copy.",
+      "quote": "Previously collected training data cannot be deleted or removed",
+      "docSource": "https://www.perplexity.ai/help-center/en/articles/11564572-data-collection-at-perplexity"
+    },
+    {
+      "topic": "No active retention period for API inputs",
+      "severity": "gap",
+      "summary": "The API Terms contain no retention period. The Privacy and Security page says retention varies by API, model and account, and the DPA Annex only sets a backstop of deletion by the customer or 30 days after the service ends. A customer cannot derive an active retention period from the contract.",
+      "quote": "Retention, use, and security practices vary by API, model, and account configuration",
+      "contractSource": "https://www.perplexity.ai/hub/legal/dpa",
+      "docSource": "https://docs.perplexity.ai/docs/resources/privacy-security"
+    },
+    {
+      "topic": "Zero data retention is not the default and not universal",
+      "severity": "gap",
+      "summary": "ZDR exists only for eligible accounts under a written agreement, not every model supports it, and the Search API disapplies it. The Embeddings API is the exception that applies ZDR by default, which makes the general statement easy to misread.",
+      "quote": "Zero Data Retention is not default",
+      "docSource": "https://docs.perplexity.ai/docs/resources/privacy-security"
+    }
+  ],
+  "subprocessors": {
+    "listType": "public",
+    "url": "https://trust.perplexity.ai/subprocessors",
+    "noticeDays": 10,
+    "count": 23,
+    "summary": "23 subprocessors, every one listed at a United States location. The DPA grants general authorisation, keeps Perplexity liable for their performance, and gives ten business days' notice plus an objection right for ordinary subcontractors. Model Providers are excluded from that notice and objection regime, and the customer's only remedy is to stop using the model. The list includes model providers as well as cloud and payment vendors.",
+    "namedVendors": [
+      "Airbyte",
+      "Amazon Bedrock",
+      "Amazon Web Services",
+      "Anthropic",
+      "Cloudflare",
+      "Datafold",
+      "ElevenLabs",
+      "Fivetran",
+      "Google Cloud",
+      "Hex",
+      "Loops.so",
+      "Merge",
+      "Metronome",
+      "Microsoft Azure",
+      "OpenAI",
+      "Omni Analytics",
+      "Pipedream",
+      "Polytomic",
+      "Stripe",
+      "xAI",
+      "Snowflake",
+      "Datadog",
+      "ClickHouse"
+    ]
+  },
+  "relays": [
+    {
+      "model": "GPT and o models",
+      "mode": "Third-party model used through the API",
+      "operator": "OpenAI, hosted through Microsoft Azure OpenAI Service",
+      "jurisdiction": "United States",
+      "notes": "Listed on the Third-Party Models page with OpenAI business terms and Azure's code of conduct.",
+      "sourceUrl": "https://www.perplexity.ai/hub/legal/third-party-models"
+    },
+    {
+      "model": "Claude models",
+      "mode": "Third-party model used through the API",
+      "operator": "Anthropic, hosted through Google Vertex AI and Amazon Bedrock",
+      "jurisdiction": "United States",
+      "notes": "Anthropic's commercial terms apply, plus the Vertex AI and Bedrock policies.",
+      "sourceUrl": "https://www.perplexity.ai/hub/legal/third-party-models"
+    },
+    {
+      "model": "Grok models",
+      "mode": "Third-party model used through the API",
+      "operator": "xAI",
+      "jurisdiction": "United States",
+      "notes": "xAI's enterprise terms and acceptable use policy apply.",
+      "sourceUrl": "https://www.perplexity.ai/hub/legal/third-party-models"
+    },
+    {
+      "model": "Gemini and Veo models",
+      "mode": "Third-party model used through the API",
+      "operator": "Google",
+      "jurisdiction": "United States",
+      "notes": "Google's developer terms and generative AI use policy apply.",
+      "sourceUrl": "https://www.perplexity.ai/hub/legal/third-party-models"
+    },
+    {
+      "model": "Sonar (Llama 3.1 70B base)",
+      "mode": "Fine-tuned and operated by Perplexity",
+      "operator": "Perplexity AI, on a Meta open-weight licence",
+      "jurisdiction": "United States",
+      "notes": "Meta supplies the licence, not the inference. The Third-Party Models page says Sonar is fine-tuned and operated by Perplexity, so API traffic for Sonar is not sent to Meta.",
+      "sourceUrl": "https://www.perplexity.ai/hub/legal/third-party-models"
+    }
+  ],
+  "changelog": [
+    {
+      "date": "2026-12-10",
+      "title": "The consumer side trains by default, and the API side keeps its carve-outs",
+      "summary": "Against the December 4 2026 row, the API findings hold: no training, ZDR by agreement, retention that varies, and no named processing region. The consumer evidence is now explicit rather than inferred. Perplexity's help centre says AI Data Retention is on by default for Free, Pro and Max and that earlier training data cannot be removed, while the API Terms exclude free users and the consumer Privacy Notice excludes API and Enterprise data. The consumer Terms page now serves a January 1, 2027 version, the current version sits at a separate address, Comet has its own Browser Terms, and the Comet privacy notice address redirects to the general notice. No API field needs a value change; sourceDate should move to 2026-12-10.",
+      "sourceUrl": "https://www.perplexity.ai/help-center/en/articles/11564572-data-collection-at-perplexity",
+      "comparedTo": "2026-12-04",
+      "quotes": [
+        {
+          "label": "Live (Dec 2026)",
+          "text": "For Free, Perplexity Pro and Perplexity Max users, AI Data Retention is enabled by default."
+        },
+        {
+          "label": "Live (Dec 2026)",
+          "text": "If the toggle is enabled, your data is being collected for AI training"
+        },
+        {
+          "label": "Live (Dec 2026)",
+          "text": "This notice does not apply to data collected through Perplexity’s Enterprise and API offerings where we act as a service provider or processor with regard to the data collected through those systems."
+        },
+        {
+          "label": "Live (Dec 2026)",
+          "text": "any Perplexity obligations in the Agreement applicable to its other products and services (e.g., update, upgrade and/or zero data retention obligations) do not apply to the Search Services."
+        }
+      ]
+    }
+  ]
+}

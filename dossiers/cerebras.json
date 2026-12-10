@@ -1,0 +1,274 @@
+{
+  "providerId": "cerebras",
+  "lastUpdated": "2026-12-10",
+  "summary": "Cerebras keeps its Clean rating. The Terms of Use still say they grant no right to train or fine-tune models on Service Content, the Privacy Policy still says inputs and outputs of its training, inference, and chatbot services are not retained, and the support article is even blunter, listing prompt content, API requests and responses, chat or transaction logs, and user input or model output as things Cerebras does not keep. Beyond those statements, the December 2026 review found a short but specific operational record: prompt caching runs in ephemeral memory with a guaranteed five-minute lifetime, batch results last seven days, the public subprocessor list names four US vendors, and the DPA is still gated behind an access request. The one wording this review could not reproduce is the SOC 2 Type 2 claim carried in providers.json; the Trust Center now shows SOC 2 without a type.",
+  "corporate": {
+    "entity": "Cerebras Systems Inc.",
+    "jurisdiction": "United States; administered from California offices, with California governing law",
+    "address": "1237 E. Arques Ave, Sunnyvale, CA 94085, United States",
+    "governingLaw": "Laws of the State of California, without giving effect to conflict-of-laws principles",
+    "disputeResolution": "Sixty-day informal resolution through customers@cerebras.ai, then binding individual JAMS arbitration seated in Santa Clara County, California, with small-claims and injunctive-relief exceptions",
+    "privacyContact": "privacy@cerebras.ai; 1237 E Arques Ave, Sunnyvale, CA 94085"
+  },
+  "sources": [
+    {
+      "title": "Cerebras Website Terms of Use",
+      "url": "https://www.cerebras.ai/terms-of-service",
+      "role": "terms",
+      "fetchMethod": "html",
+      "effectiveDate": "2024-08-27",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "The page cited in providers.json, still live. Effective August 27, 2024 and unchanged in substance: the training carve-out, the Usage Data definition that excludes User Content and Outputs, the Third-Party Model Terms reference, and California law with JAMS arbitration all reproduce."
+    },
+    {
+      "title": "Cerebras Privacy Policy",
+      "url": "https://www.cerebras.ai/privacy-policy",
+      "role": "privacy",
+      "fetchMethod": "html",
+      "effectiveDate": "2024-08-27",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Effective August 27, 2024. Section 6 says inputs and outputs are not retained and logs are deleted when no longer needed, and section 9 permits storage in the United States and other countries. Contact is privacy@cerebras.ai."
+    },
+    {
+      "title": "Does Cerebras retain my data?",
+      "url": "https://support.cerebras.net/articles/1811589793-does-cerebras-retain-my-data",
+      "role": "retention",
+      "fetchMethod": "html",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "The article providers.json cites, still live and marked as last updated about a year before retrieval. It now spells out two lists: content not retained, and the account and usage records that are."
+    },
+    {
+      "title": "Cerebras Trust Center",
+      "url": "https://trust.cerebras.ai/",
+      "role": "subprocessors",
+      "fetchMethod": "browser",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Rendered in a live browser session. Compliance items are SOC 2, CCPA, and GDPR with no type stated. The Subprocessors tab lists four vendors, all US. The Documents tab lists the Data Processing Agreement alongside pen-test and audit reports, and opening the DPA offers only a Request access button."
+    },
+    {
+      "title": "Model Catalog",
+      "url": "https://inference-docs.cerebras.ai/models/overview",
+      "role": "catalog",
+      "fetchMethod": "native-md",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Native markdown. Shared Inference serves two models, OpenAI GPT OSS 120B and Qwen 3.8 27B, on the Free Trial and Pay as You Go tiers, with more families available through Dedicated Inference."
+    },
+    {
+      "title": "Prompt Caching",
+      "url": "https://inference-docs.cerebras.ai/capabilities/prompt-caching",
+      "role": "retention",
+      "fetchMethod": "native-md",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Native markdown. Cache entries live in ephemeral key-value memory colocated with the serving model, with a guaranteed five-minute lifetime that can stretch to one hour, and the page answers a ZDR question directly."
+    },
+    {
+      "title": "Batch",
+      "url": "https://inference-docs.cerebras.ai/capabilities/batch",
+      "role": "retention",
+      "fetchMethod": "native-md",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Native markdown. The feature is in private preview, jobs have a 24-hour window, and results are kept for seven days after completion."
+    },
+    {
+      "title": "Dedicated Inference",
+      "url": "https://inference-docs.cerebras.ai/dedicated/overview",
+      "role": "other",
+      "fetchMethod": "native-md",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Native markdown. Reserved capacity with endpoints and deployments, custom and fine-tuned weights, and the full Shared Inference feature set. No retention or region statement appears on the page."
+    },
+    {
+      "title": "Service Tiers",
+      "url": "https://inference-docs.cerebras.ai/capabilities/service-tiers",
+      "role": "other",
+      "fetchMethod": "native-md",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Native markdown. Private preview, four priorities, and explicitly unavailable on Shared Inference on the Developer tier. Nothing on data handling by tier."
+    },
+    {
+      "title": "Other terms and policies",
+      "url": "https://www.cerebras.ai/other-terms-and-policies",
+      "role": "other",
+      "fetchMethod": "html",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Index page updated January 1, 2025. Lists the EULA and Terms of Sale and repeats the Sunnyvale postal address. There is no public DPA or subprocessor page on the main site."
+    }
+  ],
+  "matrix": [
+    {
+      "label": "Shared Inference on the Free Trial and Pay as You Go tiers",
+      "processor": "Cerebras on its own wafer-scale hardware",
+      "training": "Terms grant no right to use Service Content for training or fine-tuning models, and Usage Data is defined to exclude User Content and Outputs",
+      "retention": "Prompts, API requests and responses, chat and transaction logs, and user input or model output are not retained; organization name, user emails, and usage metrics are kept for authentication, billing, and performance",
+      "zdr": "By design, with no customer setting to change it",
+      "hipaa": "No HIPAA program, BAA, or healthcare page was found in the reviewed sources",
+      "notes": "The two tiers share one data path. The model catalog limits Shared Inference to OpenAI GPT OSS 120B and Qwen 3.8 27B, with different context windows on free and paid.",
+      "sourceUrl": "https://support.cerebras.net/articles/1811589793-does-cerebras-retain-my-data"
+    },
+    {
+      "label": "Prompt caching",
+      "processor": "Cerebras",
+      "training": "No training use is described for cached prefixes",
+      "retention": "Cached blocks sit in ephemeral key-value memory next to the serving model, with a guaranteed five-minute lifetime that can reach one hour under load",
+      "zdr": "Documented as fully ZDR-compliant, with cached context never persisted",
+      "hipaa": "No caching-specific statement was found",
+      "notes": "Caching is automatic on matching 128-token blocks. The same page states that caches are stored in key-value stores colocated in the data center serving the traffic.",
+      "sourceUrl": "https://inference-docs.cerebras.ai/capabilities/prompt-caching"
+    },
+    {
+      "label": "Batch API",
+      "processor": "Cerebras",
+      "training": "No training use is stated for batch files",
+      "retention": "Jobs are guaranteed to finish within 24 hours and results are retained for seven days after completion; cancelling a batch deletes its unfinished requests",
+      "zdr": "Batch files are stored so the job can run, which is a separate path from the no-retention promise for synchronous requests",
+      "hipaa": "No batch-specific statement was found",
+      "notes": "The feature is in private preview, so availability and behaviour can change without the notice a production feature would carry.",
+      "sourceUrl": "https://inference-docs.cerebras.ai/capabilities/batch"
+    },
+    {
+      "label": "Dedicated Inference",
+      "processor": "Cerebras, on capacity reserved for one organization",
+      "training": "The Terms training carve-out applies to the Service as a whole; custom weights are customer supplied",
+      "retention": "Undocumented for dedicated deployments: no page states a retention period for dedicated endpoints, deployments, or uploaded weights, and the Privacy Policy sentence is written for inference services generally",
+      "zdr": "Tier-dependent and not documented: no Dedicated page says whether the no-storage design of Shared Inference extends to reserved capacity",
+      "hipaa": "Not established for dedicated deployments",
+      "notes": "Adds endpoints, deployments, fine-tuning, weight management, and service tier controls to the shared feature set. No region selection or residency option is documented.",
+      "sourceUrl": "https://inference-docs.cerebras.ai/dedicated/overview"
+    },
+    {
+      "label": "Training as a service and fine-tuning",
+      "processor": "Cerebras, including the Dedicated Training Cloud named in Trust Center reports",
+      "training": "Customer training runs produce customer models; the Terms bar Cerebras from training its own models on Service Content",
+      "retention": "The Privacy Policy's no-retention statement covers training services as well as inference and chatbot use",
+      "zdr": "No separate training control is documented",
+      "hipaa": "Not established in the reviewed sources",
+      "notes": "No public page describes training job retention, checkpoints, or artifact lifetime, so the policy sentence is the only source and it does not address artifacts.",
+      "sourceUrl": "https://www.cerebras.ai/privacy-policy"
+    },
+    {
+      "label": "Chatbot on the Cerebras site",
+      "processor": "Cerebras as data controller",
+      "training": "Same carve-out applies; the Terms say Cerebras disclaims ownership of Chatbot user content",
+      "retention": "Covered by the same no-retention sentence for training, inference, and chatbot services",
+      "zdr": "No stored prompt history is described",
+      "hipaa": "Not established",
+      "notes": "This is the consumer-facing surface where Cerebras acts as controller, which is why the Privacy Policy applies here rather than the DPA.",
+      "sourceUrl": "https://www.cerebras.ai/privacy-policy"
+    },
+    {
+      "label": "Third-party open-weight models served by Cerebras",
+      "processor": "Cerebras, serving OpenAI GPT OSS and Alibaba Qwen weights",
+      "training": "Cerebras is barred from training on Service Content, though ownership of API prompts and outputs is governed by the Third-Party Model Terms",
+      "retention": "Served from Cerebras systems under the same no-retention statement; no path sending prompts to the model authors is documented",
+      "zdr": "Unchanged by the model choice, since Cerebras runs the weights",
+      "hipaa": "No model-specific statement was found",
+      "notes": "These are hosted weights rather than passthrough calls, but the Terms still attach each model provider's license and usage restrictions to API traffic.",
+      "sourceUrl": "https://www.cerebras.ai/terms-of-service"
+    }
+  ],
+  "contractGaps": [
+    {
+      "topic": "SOC 2 type no longer appears on the cited page",
+      "severity": "gap",
+      "summary": "The provider row records SOC 2 Type 2 from the Trust Center. The live page lists SOC 2, CCPA, and GDPR as compliance items without a type, and lists Coalfire pen-test summaries and audit reports as gated documents. Type 2 cannot be confirmed from the public page in December 2026.",
+      "quote": "SOC 2",
+      "contractSource": "https://trust.cerebras.ai/",
+      "docSource": "https://www.cerebras.ai/other-terms-and-policies"
+    },
+    {
+      "topic": "Ownership of API prompts defers to unpublished model terms",
+      "severity": "undefined-term",
+      "summary": "For API traffic, the Terms hand ownership of prompts and outputs to the Third-Party Model Terms while Cerebras claims no ownership itself. Those model terms are referenced without a link, and the terms index publishes only the EULA and Terms of Sale, so the governing document cannot be read from the public sources.",
+      "quote": "ownership of the material, information or other communications you transmit or post to the Site or Service, including any inputs you pass into the Service (“Prompts”) (collectively, “User Content”) is governed by the Third-Party Model Terms",
+      "contractSource": "https://www.cerebras.ai/terms-of-service",
+      "docSource": "https://inference-docs.cerebras.ai/models/overview"
+    },
+    {
+      "topic": "DPA is available only on request",
+      "severity": "gap",
+      "summary": "The Data Processing Agreement exists as a Trust Center document, but opening it offers only an access request. No subprocessor notice period, audit right, deletion window, or transfer mechanism could be verified, and the Terms do not incorporate a public DPA by reference.",
+      "quote": "Cerebras Data Processing Agreement",
+      "contractSource": "https://trust.cerebras.ai/",
+      "docSource": "https://www.cerebras.ai/terms-of-service"
+    },
+    {
+      "topic": "Log retention described differently in policy and support",
+      "severity": "conflict",
+      "summary": "The Privacy Policy keeps logs until they are no longer needed to provide the service, which is an open-ended standard. The support article says chat and transaction logs are not retained at all. Both describe the same inference service, and the policy sentence is the one with legal effect.",
+      "quote": "We delete logs associated with our training, inference and chatbot Services when they are no longer necessary to provide services to you",
+      "contractSource": "https://www.cerebras.ai/privacy-policy",
+      "docSource": "https://support.cerebras.net/articles/1811589793-does-cerebras-retain-my-data"
+    },
+    {
+      "topic": "Residency is a permission rather than a guarantee",
+      "severity": "gap",
+      "summary": "Cerebras offers no region selector or residency commitment in the API docs, and the Privacy Policy permits storage and processing in the United States and other countries. The four public subprocessors are all listed as US, which describes current vendors rather than a contractual limit.",
+      "quote": "your data may be stored and processed in the United States and other countries outside the United States",
+      "contractSource": "https://www.cerebras.ai/privacy-policy",
+      "docSource": "https://trust.cerebras.ai/"
+    }
+  ],
+  "subprocessors": {
+    "listType": "public",
+    "url": "https://trust.cerebras.ai/subprocessors",
+    "count": 4,
+    "summary": "The Trust Center lists four subprocessors, each marked US: Amazon Web Services for cloud infrastructure behind the inference service, Cloudflare for web application performance, and Salesforce and HubSpot for customer relationship management. No notice period is published, and the DPA that would set one is available only on request.",
+    "namedVendors": [
+      "Amazon Web Services",
+      "Cloudflare",
+      "Salesforce",
+      "HubSpot"
+    ]
+  },
+  "relays": [
+    {
+      "model": "OpenAI GPT OSS 120B and Qwen 3.8 27B",
+      "mode": "Cerebras-hosted open-weight inference, not passthrough",
+      "operator": "Cerebras",
+      "jurisdiction": "United States per the four US subprocessors, with the Privacy Policy permitting other countries",
+      "notes": "Cerebras says it hosts open-source models and serves the original, unpruned weights. No traffic to the model publishers is documented.",
+      "sourceUrl": "https://inference-docs.cerebras.ai/models/overview"
+    }
+  ],
+  "changelog": [
+    {
+      "date": "2026-12-10",
+      "title": "Retention detail confirmed, SOC 2 type unconfirmed since September 2026",
+      "summary": "Against the 2026-09-30 row, every substantive claim reproduces: the training carve-out, the no-retention sentence, the support article, and the global transfer language are all still live on the same URLs with the same effective dates. New detail is operational rather than contractual, covering cache lifetime, batch result retention, a four-vendor public subprocessor list, and the gated DPA. The one regression is the SOC 2 Type 2 evidence, which the Trust Center no longer states.",
+      "sourceUrl": "https://support.cerebras.net/articles/1811589793-does-cerebras-retain-my-data",
+      "comparedTo": "2026-09-30",
+      "quotes": [
+        {
+          "label": "No retention",
+          "text": "No user-generated content is stored."
+        },
+        {
+          "label": "Retention scope",
+          "text": "We do not retain inputs and outputs associated with our training, inference and chatbot Services."
+        },
+        {
+          "label": "Cache lifetime",
+          "text": "Cached data is ephemeral. We guarantee a Time-To-Live (TTL) of 5 minutes, though caches may persist up to 1 hour depending on system load."
+        },
+        {
+          "label": "Batch results",
+          "text": "Results retained for 7 days after completion"
+        },
+        {
+          "label": "Training carve-out",
+          "text": "For clarity, the foregoing does not grant Cerebras the right to use Service Content for the purpose of training or fine-tuning models."
+        }
+      ]
+    }
+  ]
+}

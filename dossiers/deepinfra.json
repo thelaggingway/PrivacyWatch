@@ -1,0 +1,378 @@
+{
+  "providerId": "deepinfra",
+  "lastUpdated": "2026-12-10",
+  "summary": "DeepInfra keeps its Clean rating, and the October 2026 Terms strengthen the basis for it. Section 7(b) now contracts Zero Data Retention for Customer Data, bars selling it or using it for training except as needed to serve the customer, and names the exceptions: support retention, operational metadata, legal and abuse records, and elected features such as batch, asynchronous media, third-party integrations, and paid cache retention. The inference privacy page still describes memory-only processing with encrypted disk for bulk jobs and short-lived image outputs. The provider-only caveat has widened: the live model catalog marks 107 partner entries, including every Anthropic, Google Gemini, ByteDance, and Qwen Max or Flash model, as outside ZDR, so the rating applies to the 309 DeepInfra-hosted entries and not to partner traffic. A separate DPA is referenced at trust.deepinfra.com, but that portal refused every request during this review, so its clauses were not read.",
+  "corporate": {
+    "entity": "Deep Infra Inc.",
+    "jurisdiction": "United States; Delaware corporation, California governing law",
+    "address": "2625 Middlefield Road #460, Palo Alto, CA 94306, United States",
+    "governingLaw": "Laws of the State of California, without regard to conflict-of-laws rules, and U.S. federal law as applicable",
+    "disputeResolution": "JAMS arbitration in San Francisco under the Comprehensive Arbitration Rules and Expedited Procedures; California state and federal courts in San Francisco for disputes outside arbitration; pre-dispute jury waiver stated as unenforceable where prohibited",
+    "privacyContact": "policy@deepinfra.com; Data Protection Officer Nikola Borisov, dpo@deepinfra.com"
+  },
+  "sources": [
+    {
+      "title": "DeepInfra Terms of Service",
+      "url": "https://deepinfra.com/terms",
+      "role": "terms",
+      "fetchMethod": "html",
+      "effectiveDate": "2026-10-15",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Last modified October 15th, 2026. Section 5(a) incorporates a DPA at trust.deepinfra.com; section 7(b) defines Zero Data Retention and its four exceptions; section 6(a) lets Provider engage Subcontractors without consent; section 19 sets California law and JAMS arbitration."
+    },
+    {
+      "title": "DeepInfra Privacy Policy",
+      "url": "https://deepinfra.com/privacy",
+      "role": "privacy",
+      "fetchMethod": "html",
+      "effectiveDate": "2026-08-15",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Last modified August 15th 2026. States no storing, selling, or training without explicit consent, US processing and storage, 30-day post-deletion removal of account data, SOC 2 and ISO 27001 claims, and the DPO contact."
+    },
+    {
+      "title": "Data Privacy documentation",
+      "url": "https://docs.deepinfra.com/account/data-privacy",
+      "role": "retention",
+      "fetchMethod": "native-md",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Native markdown from the .md endpoint. Covers memory-only standard inference, encrypted disk for bulk inference, short-lived image outputs, Google and Anthropic storage, metadata-only logs, and no third-party sharing outside those models."
+    },
+    {
+      "title": "DeepInfra subprocessors",
+      "url": "https://docs.deepinfra.com/account/subprocessors",
+      "role": "subprocessors",
+      "fetchMethod": "native-md",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Native markdown. Lists Stripe, Amazon Web Services, and Google Cloud Platform. Page says Last updated September 6, 2024 and does not explain the September 2026 model partner traffic."
+    },
+    {
+      "title": "DeepInfra Trust Center",
+      "url": "https://trust.deepinfra.com",
+      "role": "dpa",
+      "fetchMethod": "browser",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Referenced by Terms section 5(a) as the location of the DPA. A curl fetch returned the Sprinto shell, and curl and headless Chromium requests to the domain and to /subprocessors were refused by CloudFront with a 403. The DPA and the Trust Center vendor list could not be read."
+    },
+    {
+      "title": "DeepInfra pricing and plan details",
+      "url": "https://deepinfra.com/pricing",
+      "role": "faq",
+      "fetchMethod": "html",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "States own GPUs in US-based data centers, a claim that models are deployed in multiple regions, SOC 2 and ISO 27001 certification, HIPAA compliance with a BAA on annual contracts, and ZDR on DeepInfra-hosted models."
+    },
+    {
+      "title": "DeepInfra model catalog API",
+      "url": "https://api.deepinfra.com/models/list",
+      "role": "catalog",
+      "fetchMethod": "html",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Public JSON for 416 models. Each entry carries is_partner and zdr flags; 107 partner entries have zdr false and 309 hosted entries have zdr true, with no other combination."
+    },
+    {
+      "title": "DeepInfra model catalog",
+      "url": "https://deepinfra.com/models",
+      "role": "catalog",
+      "fetchMethod": "html",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Public model pages for anthropic/claude and google/gemini models listed alongside DeepInfra-hosted open-weight families."
+    },
+    {
+      "title": "Prompt caching documentation",
+      "url": "https://docs.deepinfra.com/chat/prompt-caching",
+      "role": "retention",
+      "fetchMethod": "native-md",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Caching is automatic on supported models; caches are per model and per account and expire after inactivity, with no stated duration."
+    },
+    {
+      "title": "Prompt cache retention documentation",
+      "url": "https://docs.deepinfra.com/chat/prompt-cache-retention",
+      "role": "retention",
+      "fetchMethod": "native-md",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Opt-in retention of a prompt prefix for 5 minutes or 1 hour, billed at a cache-write premium. Available on two models at retrieval."
+    },
+    {
+      "title": "Responses API documentation",
+      "url": "https://docs.deepinfra.com/apis/responses",
+      "role": "retention",
+      "fetchMethod": "native-md",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "The API is stateless, store is accepted but every response reports store false, and GET and DELETE on a response return 404."
+    },
+    {
+      "title": "Batch API introduction",
+      "url": "https://docs.deepinfra.com/batch/introduction",
+      "role": "retention",
+      "fetchMethod": "native-md",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Batch runs chat completions, completions, or embeddings; inputs and outputs are files; output_expires_after is measured from batch creation."
+    },
+    {
+      "title": "Files API documentation",
+      "url": "https://docs.deepinfra.com/batch/file-endpoints",
+      "role": "retention",
+      "fetchMethod": "native-md",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Uploaded files default to a 30-day expiry measured from creation and may be set between 1 hour and 30 days; fine-tuning purpose is not supported."
+    },
+    {
+      "title": "Private models documentation",
+      "url": "https://docs.deepinfra.com/private-models/overview",
+      "role": "other",
+      "fetchMethod": "native-md",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Dedicated GPU deployments of customer weights or LoRA adapters, billed per GPU-hour, described as data staying on dedicated infrastructure not shared with other users. No region selection or deletion timeline is stated."
+    },
+    {
+      "title": "GPU instances documentation",
+      "url": "https://docs.deepinfra.com/gpu-instances/overview",
+      "role": "other",
+      "fetchMethod": "native-md",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Rented B200 containers with SSH access for training and fine-tuning; all container data is permanently lost when the container is terminated."
+    }
+  ],
+  "matrix": [
+    {
+      "label": "Serverless inference on DeepInfra-hosted models",
+      "processor": "Deep Infra Inc.",
+      "training": "Terms section 7(b) says Customer Data is not used to train, fine-tune, or otherwise improve any model except as necessary to provide the Services, such as fine-tuning for the customer's own use",
+      "retention": "Inputs and outputs exist in memory during the request and are deleted from memory when inference completes; no request content is logged, only request ID, cost, and sampling parameters",
+      "zdr": "Contractual default under Terms section 7(b), with the four exceptions below",
+      "hipaa": "Pricing page says HIPAA compliance with a BAA on annual contracts; the BAA text was not read",
+      "notes": "This row covers the 309 catalog entries with the hosted flag. Terms section 6(a) allows subcontractors without customer consent, and the public subprocessor list names only AWS and Google Cloud for infrastructure.",
+      "sourceUrl": "https://docs.deepinfra.com/account/data-privacy"
+    },
+    {
+      "label": "Partner models, including Anthropic, Gemini, ByteDance, and Qwen Max or Flash",
+      "processor": "The named third-party model provider, reached through DeepInfra",
+      "training": "The receiving provider's policy applies; the privacy page says Google or Anthropic training policy governs those models",
+      "retention": "Google or Anthropic store the output under their own notices; the docs say Google logs prompts and responses for a limited period to detect prohibited-use violations",
+      "zdr": "Outside DeepInfra Zero Data Retention; Terms section 7(b) limits it to models hosted by Provider and sends third-party models to section 18",
+      "hipaa": "Not established for partner traffic; no partner-specific BAA was found",
+      "notes": "The catalog marks 107 entries as partner models with no ZDR, including all Anthropic Claude models, Gemini text and image models, Veo, Bria, ByteDance Seed and Seedream, Lightricks, Pixverse, Pruna, and Qwen Max and Flash. The docs name only Google and Anthropic, so the policy for the other partner providers is not stated.",
+      "sourceUrl": "https://api.deepinfra.com/models/list"
+    },
+    {
+      "label": "Bulk and batch inference",
+      "processor": "Deep Infra Inc.",
+      "training": "Same no-training rule as serverless inference",
+      "retention": "The docs say bulk inference may store data on disk in encrypted form and delete it after a short retention period whose length is not stated; batch files default to a 30-day expiry from creation and may be shortened to 1 hour",
+      "zdr": "Explicit exception: Terms section 7(b) names batch requests as an elected feature outside the default",
+      "hipaa": "No batch-specific BAA was found",
+      "notes": "Terms limits elected-feature retention to the period stated in the feature documentation. The bulk-inference wording on the data privacy page gives no number.",
+      "sourceUrl": "https://docs.deepinfra.com/batch/file-endpoints"
+    },
+    {
+      "label": "Image and video generation outputs",
+      "processor": "Deep Infra Inc. for hosted models",
+      "training": "Same no-training rule; the docs do not separate media outputs",
+      "retention": "Image generation outputs are stored for a short period, described as to allow easy access on the model demo page, with no stated length; video output is returned inline as a data URI",
+      "zdr": "Explicit exception: Terms section 7(b) names asynchronous media outputs",
+      "hipaa": "No media-specific BAA was found",
+      "notes": "Text-to-video documentation says video_url carries the whole clip inline and is not an HTTP link, so no DeepInfra-hosted video URL exists for those models.",
+      "sourceUrl": "https://docs.deepinfra.com/account/data-privacy"
+    },
+    {
+      "label": "Prompt caching and paid cache retention",
+      "processor": "Deep Infra Inc.",
+      "training": "Cache state is held to serve requests and is not used for any other purpose, per Terms section 7(b)",
+      "retention": "Automatic prompt caching keeps KV state per model and per account until it expires after inactivity, with no stated duration; explicit cache retention holds a prefix for 5 minutes or 1 hour and can be extended by resending the TTL",
+      "zdr": "Automatic caching is in-memory cache state; paid cache retention is a named exception in Terms section 7(b)",
+      "hipaa": "No cache-specific BAA was found",
+      "notes": "Terms says key-value and prefix cache state derived from Customer Data is held temporarily in memory solely to serve requests.",
+      "sourceUrl": "https://docs.deepinfra.com/chat/prompt-cache-retention"
+    },
+    {
+      "label": "Responses API",
+      "processor": "Deep Infra Inc.",
+      "training": "Same no-training rule as serverless inference",
+      "retention": "Stateless; no response is stored and store is reported as false even when sent",
+      "zdr": "Consistent with Zero Data Retention, and conversation state must be resent by the caller",
+      "hipaa": "No endpoint-specific BAA was found",
+      "notes": "Hosted tools such as FileSearchTool and CodeInterpreterTool run on OpenAI servers, so those tool calls leave DeepInfra.",
+      "sourceUrl": "https://docs.deepinfra.com/apis/responses"
+    },
+    {
+      "label": "Dedicated private model deployments",
+      "processor": "Deep Infra Inc. on dedicated GPUs",
+      "training": "Customer weights and adapters serve only that deployment; the docs make no statement about training on inference traffic",
+      "retention": "Docs describe dedicated infrastructure not shared with other users but give no request retention period, log rule, or deletion timeline",
+      "zdr": "The Terms commitment applies to Provider-hosted models; the deployment docs do not restate it for dedicated traffic",
+      "hipaa": "Not stated for dedicated deployments",
+      "notes": "No region selection is offered in the docs, which matters because the privacy page names only the United States while the pricing page says models are deployed in multiple regions.",
+      "sourceUrl": "https://docs.deepinfra.com/private-models/overview"
+    },
+    {
+      "label": "Fine-tuning and training",
+      "processor": "Customer-run training on rented GPU instances; DeepInfra fine-tuning API",
+      "training": "Terms permits using Customer Data to fine-tune a model for the customer's own use; the hosted fine-tuning API is documented as not yet supported",
+      "retention": "Training data on a rented container is permanently lost when the container is terminated; no retention rule is stated for an upload the customer keeps",
+      "zdr": "Not applicable to customer-managed training data on rented instances",
+      "hipaa": "Not stated",
+      "notes": "Uploaded files with purpose fine-tune are listed as unsupported; only batch files are accepted.",
+      "sourceUrl": "https://docs.deepinfra.com/gpu-instances/overview"
+    },
+    {
+      "label": "Account, support, and legal records",
+      "processor": "Deep Infra Inc.",
+      "training": "No training use is stated for account or support data",
+      "retention": "Personal information is kept while the account is used, as law requires, or as otherwise communicated; account data is removed 30 days after account deletion; support data retained at customer request is deleted within 30 days of resolution",
+      "zdr": "Named exceptions in Terms section 7(b): support retention, operational metadata, and legal, fraud, security, or abuse records",
+      "hipaa": "The privacy page claims HIPAA technical and organizational measures without naming a BAA process",
+      "notes": "The Privacy Policy says it will not store, sell, or train on inference inputs and outputs without explicit consent.",
+      "sourceUrl": "https://deepinfra.com/terms"
+    }
+  ],
+  "contractGaps": [
+    {
+      "topic": "Partner models sit outside the contractual ZDR",
+      "severity": "carve-out",
+      "summary": "Terms section 7(b) limits Zero Data Retention to models hosted by Provider and sends third-party models to section 18. The live catalog marks every Anthropic, Gemini, ByteDance, and Qwen Max or Flash entry as a partner model without ZDR, so the Clean row covers hosted open-weight traffic and not partner traffic.",
+      "quote": "Zero Data Retention applies to models hosted by Provider; Customer Data that Customer elects to submit to a third-party model made available through the Services is governed by Section 18 and the applicable third party's terms.",
+      "contractSource": "https://deepinfra.com/terms",
+      "docSource": "https://api.deepinfra.com/models/list"
+    },
+    {
+      "topic": "Four classes of customer data are outside the retention promise",
+      "severity": "carve-out",
+      "summary": "The Terms names support retention, operational metadata, legal and abuse records, and elected features as exceptions. Elected features are capped only by whatever the feature documentation states, and for bulk inference the documentation gives no number.",
+      "quote": "The foregoing does not apply to: (i) Customer Data that Provider retains at Customer's written request, or with Customer's prior written authorization, to diagnose or resolve a support or Service issue, which Provider will delete within thirty (30) days after the issue is resolved;",
+      "contractSource": "https://deepinfra.com/terms",
+      "docSource": "https://docs.deepinfra.com/account/data-privacy"
+    },
+    {
+      "topic": "Subcontractors need no customer consent and the public list is stale",
+      "severity": "gap",
+      "summary": "The Terms lets Provider engage subcontractors without consent and says only that the engagement is governed by the Data Processing section. The public subprocessor page was last updated in September 2024 and lists three vendors, none of which explains the partner-model traffic.",
+      "quote": "Provider may, in its sole discretion, engage subcontractors, subprocessors, agents, affiliates, or other third parties (each, a \"Subcontractor\") to perform any of its obligations under this Agreement without Customer's consent.",
+      "contractSource": "https://deepinfra.com/terms",
+      "docSource": "https://docs.deepinfra.com/account/subprocessors"
+    },
+    {
+      "topic": "Processing location is described three ways",
+      "severity": "conflict",
+      "summary": "The privacy policy names the United States for transfer, storage, and processing. The pricing page says models are deployed in multiple regions while also describing US-based data centers. The Terms reserves the right to relocate infrastructure. No document states whether requests from any region can be pinned to a location.",
+      "quote": "Your data may be transferred, stored, and processed outside of your jurisdiction, specifically in the United States.",
+      "contractSource": "https://deepinfra.com/terms",
+      "docSource": "https://deepinfra.com/privacy"
+    },
+    {
+      "topic": "The DPA and Trust Center could not be read",
+      "severity": "gap",
+      "summary": "Terms section 5(a) incorporates a DPA available at trust.deepinfra.com and says the DPA governs processing of personal data in Customer Data. Every request to that domain from this environment was refused by CloudFront, so the DPA clauses, subprocessor notice period, audit rights, and breach notice were not verified.",
+      "quote": "Provider's data processing agreement made available at https://trust.deepinfra.com (as updated from time to time in accordance with this Agreement, the \"DPA\") is incorporated by reference",
+      "contractSource": "https://deepinfra.com/terms",
+      "docSource": "https://trust.deepinfra.com"
+    },
+    {
+      "topic": "Bulk retention period is left to documentation that gives no number",
+      "severity": "undefined-term",
+      "summary": "The data privacy page says bulk inference may write to encrypted disk and delete after a short retention period. The Terms caps elected-feature retention at the period stated in the documentation, but the documentation never states one.",
+      "quote": "Once inference is complete and results are returned to you, the data is deleted from disk and memory after a short retention period.",
+      "contractSource": "https://deepinfra.com/terms",
+      "docSource": "https://docs.deepinfra.com/account/data-privacy"
+    }
+  ],
+  "subprocessors": {
+    "listType": "public",
+    "url": "https://docs.deepinfra.com/account/subprocessors",
+    "count": 3,
+    "summary": "The documentation page lists three subprocessors and says it was last updated on September 6, 2024. The Terms allows additional subcontractors without customer consent and promises no notice period, so the page is a point-in-time list rather than a change-notice mechanism.",
+    "namedVendors": [
+      "Stripe",
+      "Amazon Web Services",
+      "Google Cloud Platform"
+    ]
+  },
+  "relays": [
+    {
+      "model": "Anthropic Claude models, including Claude Opus 5.5, Claude Sonnet 5.5, Claude Fable 5, and Claude Haiku 4.5",
+      "mode": "Partner model served through the DeepInfra API",
+      "operator": "Anthropic",
+      "jurisdiction": "Governed by Anthropic's own Trust Center and terms; no DeepInfra region statement",
+      "notes": "Docs say Anthropic stores the output under its Trust Center and applies its own training policy. The catalog marks every Claude entry as a partner model without ZDR.",
+      "sourceUrl": "https://docs.deepinfra.com/account/data-privacy"
+    },
+    {
+      "model": "Google Gemini, Nano Banana, and Veo models",
+      "mode": "Partner model served through the DeepInfra API",
+      "operator": "Google",
+      "jurisdiction": "Governed by the Google Cloud privacy notice; no DeepInfra region statement",
+      "notes": "Docs say Google stores the output under its privacy notice and logs prompts and responses for a limited period to detect Prohibited Use Policy violations.",
+      "sourceUrl": "https://docs.deepinfra.com/account/data-privacy"
+    },
+    {
+      "model": "ByteDance Seed, Seedream, and Seedance; Qwen Max and Flash; Bria; Lightricks; Pixverse; Pruna; Black Forest Labs; and other catalog entries",
+      "mode": "Partner model served through the DeepInfra API",
+      "operator": "The model developer or its serving partner",
+      "jurisdiction": "Not disclosed; the DeepInfra data privacy page names only Google and Anthropic",
+      "notes": "These entries carry the partner flag and no ZDR in the catalog, but no DeepInfra document explains where their traffic goes or which policy applies.",
+      "sourceUrl": "https://api.deepinfra.com/models/list"
+    },
+    {
+      "model": "OpenAI hosted tools in the Responses API",
+      "mode": "Hosted tool execution on OpenAI servers",
+      "operator": "OpenAI",
+      "jurisdiction": "OpenAI's own infrastructure and policy",
+      "notes": "FileSearchTool, CodeInterpreterTool, and HostedMCPTool run on OpenAI's servers even though the Responses API itself is stateless.",
+      "sourceUrl": "https://docs.deepinfra.com/apis/responses"
+    },
+    {
+      "model": "Open-weight models such as DeepSeek V4 Flash, Gemma, Nemotron, Kimi, and GLM",
+      "mode": "DeepInfra-hosted serverless or dedicated inference",
+      "operator": "Deep Infra Inc.",
+      "jurisdiction": "United States stated in the privacy policy; no per-model location commitment",
+      "notes": "Model authors receive no traffic; these are the entries covered by the contractual ZDR.",
+      "sourceUrl": "https://docs.deepinfra.com/models"
+    }
+  ],
+  "changelog": [
+    {
+      "date": "2026-12-10",
+      "title": "Contractual ZDR restated in October 2026 Terms and partner models excluded by flag",
+      "summary": "Against the 2026-09-30 provider row, the Terms of Service dated October 15, 2026 keep the Zero Data Retention definition and name batch, asynchronous media, third-party integrations, and paid cache retention as exceptions, with cache state limited to memory. The catalog now exposes partner and ZDR flags that exclude 107 partner models, more than the row's Google and Anthropic exception. The DPA URL moves to trust.deepinfra.com, which was unreachable for this review. Clean stays in place for hosted models.",
+      "sourceUrl": "https://deepinfra.com/terms",
+      "comparedTo": "2026-09-30",
+      "quotes": [
+        {
+          "label": "Training ban",
+          "text": "Provider will not sell Customer Data, and will not use Customer Data to train, fine-tune, or otherwise improve any model, except as necessary to provide the Services"
+        },
+        {
+          "label": "ZDR scope",
+          "text": "Zero Data Retention applies to models hosted by Provider"
+        },
+        {
+          "label": "Cache state",
+          "text": "Key-value and prefix cache state derived from Customer Data is held temporarily in memory solely to serve requests and is not used for any other purpose."
+        },
+        {
+          "label": "Logging",
+          "text": "We do not log the content of your requests. We log only metadata useful for debugging: request ID, cost, sampling parameters."
+        },
+        {
+          "label": "Data centers",
+          "text": "DeepInfra runs on our own GPUs in secure US-based data centers"
+        }
+      ]
+    }
+  ]
+}

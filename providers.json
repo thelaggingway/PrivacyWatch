@@ -1,7 +1,7 @@
 {
   "meta": {
     "lastUpdated": "2026-12-10",
-    "version": "1.20.0",
+    "version": "1.21.0",
     "description": "PrivacyWatch — LLM data privacy, retention, and model training tracker",
     "maintainer": "WyrdWerk (github.com/thelaggingway/PrivacyWatch)",
     "license": "CC-BY-4.0",
@@ -2608,7 +2608,7 @@
       "incident": false,
       "training": {
         "label": "Off — explicit",
-        "detail": "'We do not train on your data.' Memory-only processing. Exception: Google/Anthropic models follow those providers' own policies when accessed via DeepInfra.",
+        "detail": "'We do not train on your data.' Memory-only processing for models DeepInfra hosts. Exception: partner models (third-party models such as Anthropic and Gemini, flagged as partner models in DeepInfra's catalog) follow the partner's own terms and are outside DeepInfra's Zero Data Retention.",
         "default": "off",
         "optOut": "not-needed"
       },
@@ -2633,8 +2633,8 @@
       },
       "sourceUrl": "https://deepinfra.com/terms",
       "privacyUrl": "https://deepinfra.com/privacy",
-      "sourceDate": "2026-09-30",
-      "notes": "Current API docs describe memory-only standard inference and disclose bulk/image-output exceptions. Current Terms of Service state Zero Data Retention for Customer Data with support, metadata, legal, fraud, security, and abuse exceptions. The Privacy Notice references SOC 2 but does not specify a type.",
+      "sourceDate": "2026-12-10",
+      "notes": "Current API docs describe memory-only standard inference and disclose bulk/image-output exceptions. Current Terms of Service state Zero Data Retention for Customer Data with support, metadata, legal, fraud, security, and abuse exceptions. The Privacy Notice references SOC 2 but does not specify a type. The Terms (Oct 15, 2026) incorporate a DPA at trust.deepinfra.com, which blocked automated fetches, so it was not read. The public subprocessor page was last updated Sep 6, 2024.",
       "relatedUrls": [
         "https://deepinfra.com/terms"
       ],
@@ -2672,6 +2672,12 @@
           "url": "https://deepinfra.com/privacy",
           "quote": "Our security measures comply with SOC 2 and ISO 27001 standards and include technical and organizational measures for GDPR and HIPAA compliance.",
           "retrieved": "2026-09-30"
+        },
+        {
+          "field": "training",
+          "url": "https://deepinfra.com/terms",
+          "quote": "Zero Data Retention applies to models hosted by Provider; Customer Data that Customer elects to submit to a third-party model made available through the Services is governed by Section 18 and the applicable third party's terms.",
+          "retrieved": "2026-12-10"
         }
       ]
     },
@@ -2682,13 +2688,13 @@
       "surfaceType": "api",
       "category": "inference",
       "categoryLabel": "Inference",
-      "rating": "guarded",
+      "rating": "caution",
       "incident": false,
       "training": {
-        "label": "No model training",
-        "detail": "Nebius says customer content is not used to train models. Separately, prompts and outputs may be retained by default for speculative decoding; enabling ZDR disables that use.",
-        "default": "off",
-        "optOut": "not-needed"
+        "label": "On by default (speculative-decoding models); opt-out",
+        "detail": "Token Factory Terms (effective Nov 30, 2026) let Nebius process Input and Output to \"train smaller Models used for Speculative Decoding\". Customers may opt out at any time, and enabling Zero Data Retention in account settings switches this off. Nebius's Legal Quick Guide says speculative decoding \"does not involve training any model\", but the binding terms use the word train. Nebius does not otherwise train, fine-tune or improve models on customer content.",
+        "default": "on",
+        "optOut": "setting"
       },
       "retention": {
         "label": "Stored for speculative decoding unless ZDR",
@@ -2712,10 +2718,10 @@
           "US"
         ]
       },
-      "sourceUrl": "https://docs.nebius.com/legal/studio/terms-of-use/",
-      "privacyUrl": "https://docs.tokenfactory.nebius.com/legal/privacy-policy",
-      "sourceDate": "2026-09-30",
-      "notes": "The current Token Factory guide distinguishes model training from speculative decoding: it says customer content is not used to train models, while prompts and outputs may be retained by default for speculative decoding. ZDR is self-serve. The guide documents a public DPA, SOC 2 Type II, and HIPAA workloads subject to a signed BAA.",
+      "sourceUrl": "https://docs.nebius.com/legal/token-factory",
+      "privacyUrl": "https://docs.nebius.com/legal/privacy",
+      "sourceDate": "2026-12-10",
+      "notes": "Rated Caution (was Guarded until 2026-12-10): the Token Factory Terms let Nebius train small speculative-decoding draft models on inputs and outputs by default, with a self-serve opt-out through ZDR. The Legal Quick Guide calls this not training; the binding terms govern. New customers sign the Services Agreement plus Token Factory Terms; the old Token Factory terms URL now applies only to customers with a reserve as of Sep 15, 2026. ZDR is self-serve. The guide documents a public DPA, SOC 2 Type II, and HIPAA workloads subject to a signed BAA.",
       "relatedUrls": [
         "https://docs.nebius.com/legal/studio/terms-of-use/"
       ],
@@ -2726,12 +2732,6 @@
       },
       "incidents": [],
       "evidence": [
-        {
-          "field": "training",
-          "url": "https://docs.tokenfactory.nebius.com/legal/legal-quick-guide",
-          "quote": "Your content is not used to train any models in either mode.",
-          "retrieved": "2026-09-30"
-        },
         {
           "field": "retention",
           "url": "https://docs.tokenfactory.nebius.com/legal/legal-quick-guide",
@@ -2779,6 +2779,24 @@
           "url": "https://docs.nebius.com/legal/hipaa",
           "quote": "Use of Nebius products with Protected Health Information (PHI) or electronic Protected Health Information (ePHI) is subject to a signed Business Associate Agreement (BAA), the scope of services covered by that BAA, proper configuration, and customer responsibilities consistent with HIPAA.",
           "retrieved": "2026-09-30"
+        },
+        {
+          "field": "training",
+          "url": "https://docs.nebius.com/legal/token-factory",
+          "quote": "Nebius may access, use, host, cache, store, copy, modify, and otherwise process Input and Output to (a) provide, maintain, monitor, protect, and support the Services, Token Factory Service or (b) train smaller Models used for Speculative Decoding.",
+          "retrieved": "2026-12-10"
+        },
+        {
+          "field": "training",
+          "url": "https://docs.nebius.com/legal/token-factory",
+          "quote": "If Customer prefers that Nebius (i) does not store Customer’s Inputs and Outputs for the purposes of providing the Services, or (ii) does not collect and process them for Speculative Decoding, Customer may opt out at any time.",
+          "retrieved": "2026-12-10"
+        },
+        {
+          "field": "training",
+          "url": "https://docs.tokenfactory.nebius.com/legal/legal-quick-guide",
+          "quote": "with ZDR enabled, your data is not used for Speculative Decoding and is not used to train, fine-tune or improve any model",
+          "retrieved": "2026-12-10"
         }
       ]
     },
@@ -3639,8 +3657,8 @@
       "relatedUrls": [
         "https://console.groq.com/docs/legal/customer-data-processing-addendum"
       ],
-      "sourceDate": "2026-09-30",
-      "notes": "Re-verified 2026-09-30. GroqCloud documents default inference non-retention, optional Data Controls ZDR, up-to-30-day reliability/abuse logs, and US GCP storage. Its API data page does not address model training; DPA and SOC 2 Type II are publicly documented.",
+      "sourceDate": "2026-12-10",
+      "notes": "Re-verified 2026-12-10. GroqCloud documents default inference non-retention, optional Data Controls ZDR, up-to-30-day reliability/abuse logs, and US GCP storage. Its API data page does not address model training; DPA and SOC 2 Type II are publicly documented.",
       "compliance": {
         "dpa": "public",
         "soc2": "type2"
@@ -3925,8 +3943,8 @@
       },
       "sourceUrl": "https://www.perplexity.ai/hub/legal/perplexity-api-terms-of-service",
       "privacyUrl": "https://docs.perplexity.ai/docs/resources/privacy-security",
-      "sourceDate": "2026-12-04",
-      "notes": "Re-verified 2026-12-04 against live API ToS (last updated 23 Jan 2026), the Privacy & Security docs page, public DPA, and trust.perplexity.ai. The earlier reading — 'We do not retain data sent through the Chat Completions API' and ZDR on by default for Chat Completions — is no longer on the page; it now says ZDR is not default and retention varies by API, model and account. No-training remains explicit in ToS §2.3.3. Caution reflects retention and ZDR that depend on an account agreement rather than a published default; training is off, which keeps it out of High Risk. Search API is governed by a 22 Sep 2025 addendum that permits use of Search Data to improve products and disapplies ZDR. HIPAA requires a separately executed BAA; Trust Center lists a 2025 HIPAA gap assessment, not a blanket BAA.",
+      "sourceDate": "2026-12-10",
+      "notes": "Re-verified 2026-12-10 (first checked 2026-12-04) against live API ToS (last updated 23 Jan 2026), the Privacy & Security docs page, public DPA, and trust.perplexity.ai. The earlier reading — 'We do not retain data sent through the Chat Completions API' and ZDR on by default for Chat Completions — is no longer on the page; it now says ZDR is not default and retention varies by API, model and account. No-training remains explicit in ToS §2.3.3. Caution reflects retention and ZDR that depend on an account agreement rather than a published default; training is off, which keeps it out of High Risk. Search API is governed by a 22 Sep 2025 addendum that permits use of Search Data to improve products and disapplies ZDR. HIPAA requires a separately executed BAA; Trust Center lists a 2025 HIPAA gap assessment, not a blanket BAA.",
       "compliance": {
         "dpa": "public",
         "soc2": "type2",
@@ -4371,11 +4389,11 @@
       },
       "sourceUrl": "https://www.cerebras.ai/terms-of-service",
       "privacyUrl": "https://www.cerebras.ai/privacy-policy",
-      "sourceDate": "2026-09-30",
-      "notes": "Added via OpenRouter ToS cross-reference. Hardware-focused inference (Wafer Scale Engines). Re-verified 2026-09-30.",
+      "sourceDate": "2026-12-10",
+      "notes": "Added via OpenRouter ToS cross-reference. Hardware-focused inference (Wafer Scale Engines). Re-verified 2026-12-10. SOC 2 type not stated (2026-12-10): the trust center lists \"SOC 2\" without a type, and the audit report is available only on request, so the earlier Type 2 label could not be re-verified.",
       "compliance": {
         "dpa": "on-request",
-        "soc2": "type2"
+        "soc2": "silent"
       },
       "incidents": [],
       "evidence": [
@@ -4406,8 +4424,8 @@
         {
           "field": "compliance",
           "url": "https://trust.cerebras.ai/",
-          "quote": "SOC 2 Type 2",
-          "retrieved": "2026-09-30"
+          "quote": "SOC 2",
+          "retrieved": "2026-12-10"
         },
         {
           "field": "compliance",
@@ -4916,8 +4934,8 @@
       "rating": "caution",
       "incident": false,
       "training": {
-        "label": "Off on Standard; on for Discounted",
-        "detail": "Standard Services: Meta \"will not use Content from Standard Services to train Meta Models.\" Discounted/Contributor: Meta may use Inputs/Outputs to train; \"The Discounted Services do not offer a mechanism to exclude specific traffic from training\" — switch to Standard instead. Default for a new API key depends on which model ID you call.",
+        "label": "Off on Standard; on for Contributor (default for Coding Harness)",
+        "detail": "Terms (Dec 2, 2026): Meta \"will not use Content submitted in a request to the Standard Services to train Meta Models.\" The former Discounted tier is now Contributor Services, where Meta may use Content to train its models, and \"the Contributor Services do not offer a mechanism to exclude specific traffic from training.\" Coding Harness subscriptions are \"considered to be using the Contributor Services by default regardless of which Meta Model you select\" until the account setting is changed to Standard. The Data Commitments page still describes the tier as Discounted Services.",
         "default": "tier-dependent",
         "optOut": "none"
       },
@@ -4927,10 +4945,10 @@
         "kind": "indefinite"
       },
       "zdr": {
-        "label": "Sales request (early)",
-        "detail": "Aug 2026 Model API blog: Meta is \"beginning to accept requests for zero data retention. Contact Meta sales to request this.\" Not a self-serve toggle. The 2026-09-13 note’s two-year flagged-content window was not on the live Terms.",
+        "label": "Meta-enabled only; excludes Contributor",
+        "detail": "Supplemental ZDR Terms (Oct 22, 2026): \"ZDR is not enabled by default. You cannot enable ZDR yourself; ZDR can only be enabled for you by Meta.\" Meta has no obligation to enable it, it covers only ZDR-eligible models on Meta's own platform, and \"ZDR does not apply to Contributor Services.\" Flagged content may be kept up to 30 days under the ZDR Terms; the ZDR help page says up to 2 years.",
         "status": "partial",
-        "access": "enterprise"
+        "access": "approval"
       },
       "location": {
         "label": "Silent",
@@ -4938,9 +4956,9 @@
         "detail": "Live Terms and Data Commitments do not name processing/storage countries. Contracting entity is Meta Platforms, Inc. or Meta Platforms Ireland Limited for the European Region — that is contracting, not residency.",
         "regions": []
       },
-      "sourceUrl": "https://ai.developer.meta.com/legal/terms-of-service",
-      "sourceDate": "2026-09-30",
-      "notes": "sourceUrl now serves Meta Model API Terms (Muse Spark / Standard vs Discounted), last updated 18 Sep 2026 — not Llama-specific terms. Contributor = Discounted. Aug 2026 Muse Spark 1.1 evaluation incident was not a Model API customer-data breach. Re-verified 2026-09-30.",
+      "sourceUrl": "https://dev.meta.ai/legal/terms-of-service",
+      "sourceDate": "2026-12-10",
+      "notes": "Re-verified 2026-12-10. sourceUrl now redirects to dev.meta.ai; the Meta Model API Terms (last updated 2 Dec 2026) cover Standard and Contributor Services, not Llama-specific terms. Contributor replaces Discounted; the Data Commitments page still uses the old name. Aug 2026 Muse Spark 1.1 evaluation incident was not a Model API customer-data breach.",
       "privacyUrl": "https://dev.meta.ai/legal/commitments",
       "compliance": {
         "dpa": "public"
@@ -4949,9 +4967,9 @@
       "evidence": [
         {
           "field": "training",
-          "url": "https://ai.developer.meta.com/legal/terms-of-service",
-          "quote": "will not use Content from Standard Services to train Meta Models.",
-          "retrieved": "2026-09-30"
+          "url": "https://dev.meta.ai/legal/terms-of-service",
+          "quote": "will not use Content submitted in a request to the Standard Services to train Meta Models",
+          "retrieved": "2026-12-10"
         },
         {
           "field": "training",
@@ -4967,33 +4985,45 @@
         },
         {
           "field": "training",
-          "url": "https://ai.developer.meta.com/legal/terms-of-service",
-          "quote": "The Discounted Services do not offer a mechanism to exclude specific traffic from training.",
-          "retrieved": "2026-09-30"
+          "url": "https://dev.meta.ai/legal/terms-of-service",
+          "quote": "the Contributor Services do not offer a mechanism to exclude specific traffic from training",
+          "retrieved": "2026-12-10"
         },
         {
           "field": "retention",
-          "url": "https://ai.developer.meta.com/legal/terms-of-service",
+          "url": "https://dev.meta.ai/legal/terms-of-service",
           "quote": "Meta will retain your Content and Usage Data as needed: (i) to provide the Services under these Terms; (ii) to the extent necessary for compliance with applicable laws;",
-          "retrieved": "2026-09-30"
-        },
-        {
-          "field": "zdr",
-          "url": "https://developer.meta.com/ai/resources/blog/build-with-muse-code/",
-          "quote": "We're also beginning to accept requests for zero data retention. Contact Meta sales to request this.",
-          "retrieved": "2026-09-30"
+          "retrieved": "2026-12-10"
         },
         {
           "field": "location",
-          "url": "https://ai.developer.meta.com/legal/terms-of-service",
+          "url": "https://dev.meta.ai/legal/terms-of-service",
           "quote": "Meta Platforms, Inc. or Meta Platforms Ireland Limited (if you are located in the European Region",
-          "retrieved": "2026-09-30"
+          "retrieved": "2026-12-10"
         },
         {
           "field": "compliance",
-          "url": "https://ai.developer.meta.com/legal/terms-of-service",
+          "url": "https://dev.meta.ai/legal/terms-of-service",
           "quote": "When you use Standard Services, Meta will process applicable data as described in the MGPT. Meta will collect, use, process, and share such data as a “Service Provider” or “Processor”",
-          "retrieved": "2026-09-30"
+          "retrieved": "2026-12-10"
+        },
+        {
+          "field": "training",
+          "url": "https://dev.meta.ai/legal/terms-of-service",
+          "quote": "you are considered to be using the Contributor Services by default regardless of which Meta Model you select",
+          "retrieved": "2026-12-10"
+        },
+        {
+          "field": "zdr",
+          "url": "https://dev.meta.ai/legal/zero-data-retention-terms",
+          "quote": "ZDR is not enabled by default. You cannot enable ZDR yourself; ZDR can only be enabled for you by Meta.",
+          "retrieved": "2026-12-10"
+        },
+        {
+          "field": "zdr",
+          "url": "https://dev.meta.ai/legal/zero-data-retention-terms",
+          "quote": "ZDR does not apply to Contributor Services or to any Content processed using Contributor Models",
+          "retrieved": "2026-12-10"
         }
       ]
     },
@@ -5409,18 +5439,18 @@
       "incident": true,
       "training": {
         "label": "Off by default",
-        "detail": "Security Practices: \"Baseten does not use Customer Content for model training, fine-tuning, or improvement of any algorithms.\"",
+        "detail": "Security Practices: \"Baseten does not use Customer Content for model training, fine-tuning, or improvement of any algorithms.\" Terms §6.3 now makes this contractual, covering Customer Models, Model Outputs and inference logs.",
         "default": "off",
         "optOut": "not-needed"
       },
       "retention": {
         "label": "ZDR for Model APIs",
-        "detail": "Synchronous inference has a default ZDR posture. Async inference inputs are temporarily stored until processing; outputs are not stored. Security logs and post-cessation personal-data handling are separate from inference payload retention.",
+        "detail": "Model APIs and synchronous Dedicated Inference do not keep requests or responses in persistent storage. Async inputs can wait in the queue for up to 72 hours before being processed and then deleted; async outputs are not stored. Security logs and post-cessation personal-data handling are separate from inference payload retention.",
         "kind": "transient"
       },
       "zdr": {
         "label": "Yes — Model APIs default",
-        "detail": "Baseten documents ZDR by default for synchronous inference. Async inputs are temporarily stored until processed; outputs are not stored.",
+        "detail": "Model API requests run under ZDR, and synchronous Dedicated Inference requests run under ZDR by default. Async inputs are queued for up to 72 hours; outputs are not stored.",
         "status": "full",
         "access": "default"
       },
@@ -5439,9 +5469,9 @@
         "https://www.baseten.co/service-level-agreement/",
         "https://www.strix.ai/blog/baseten-harbor-github-pat-takeover"
       ],
-      "sourceDate": "2026-09-30",
+      "sourceDate": "2026-12-10",
       "incidentDetail": "July 2026: Strix reported an exposed GitHub token that provided admin rights to internal Baseten repositories. Baseten said it remediated the issue and reported no customer data exposure.",
-      "notes": "Re-verified 2026-09-30 against the DPA, Security Practices, inference security guide, and BAA. Synchronous inference has default ZDR; async inputs remain temporarily stored until processing. Strix reported July 2026 admin-level access to internal GitHub repositories via an exposed token; Baseten said it remediated the issue and reported no customer data exposure.",
+      "notes": "Re-verified 2026-12-10 against the Terms, DPA, Security Practices, inference docs, and BAA. Synchronous inference has default ZDR; async inputs wait in the queue for up to 72 hours. Strix reported July 2026 admin-level access to internal GitHub repositories via an exposed token; Baseten said it remediated the issue and reported no customer data exposure.",
       "compliance": {
         "dpa": "public",
         "soc2": "type2",
@@ -5461,18 +5491,6 @@
           "field": "training",
           "url": "https://www.baseten.co/security-practices",
           "quote": "Baseten does not use Customer Content for model training, fine-tuning, or improvement of any algorithms.",
-          "retrieved": "2026-09-30"
-        },
-        {
-          "field": "retention",
-          "url": "https://docs.baseten.co/observability/security",
-          "quote": "Inputs for async inference are temporarily stored until processed. Outputs are never stored.",
-          "retrieved": "2026-09-30"
-        },
-        {
-          "field": "zdr",
-          "url": "https://docs.baseten.co/observability/security",
-          "quote": "This zero data retention (ZDR) posture applies to synchronous inference out of the box.",
           "retrieved": "2026-09-30"
         },
         {
@@ -5504,6 +5522,24 @@
           "url": "https://www.strix.ai/blog/baseten-harbor-github-pat-takeover",
           "quote": "About 25 minutes later, it had a live GitHub token with repository-level admin rights on internal Baseten repos.",
           "retrieved": "2026-09-30"
+        },
+        {
+          "field": "training",
+          "url": "https://www.baseten.co/terms-and-conditions/",
+          "quote": "Baseten will not use Customer Content, including Customer Models, Model Outputs, or inference logs, to train, fine-tune, or otherwise develop machine learning or artificial intelligence models.",
+          "retrieved": "2026-12-10"
+        },
+        {
+          "field": "retention",
+          "url": "https://docs.baseten.co/inference/async",
+          "quote": "These model input requests can stay in queue for up to 72 hours before being processed and then deleted. Asynchronous Inference does not store the Model Outputs.",
+          "retrieved": "2026-12-10"
+        },
+        {
+          "field": "zdr",
+          "url": "https://docs.baseten.co/inference/model-apis/overview",
+          "quote": "Baseten doesn't write your prompts or outputs to persistent storage once it has served the request.",
+          "retrieved": "2026-12-10"
         }
       ]
     },
@@ -6104,8 +6140,8 @@
       "relatedUrls": [
         "https://www.nvidia.com/en-us/about-nvidia/privacy-policy/"
       ],
-      "sourceDate": "2026-09-30",
-      "notes": "Re-verified 2026-09-30. API Trial Terms expressly cover User Content and Generated Content used to improve NVIDIA products, including AI models. The Terms specify 30-day storage for User Content for certain API services, including where disclosed in the API Catalog; Fine Tuning Service generated content has a separate 90-day period. Paid subscription terms may differ.",
+      "sourceDate": "2026-12-10",
+      "notes": "Re-verified 2026-12-10. API Trial Terms expressly cover User Content and Generated Content used to improve NVIDIA products, including AI models. The Terms specify 30-day storage for User Content for certain API services, including where disclosed in the API Catalog; Fine Tuning Service generated content has a separate 90-day period. Paid subscription terms may differ. The High Risk rating describes the free API Catalog trial (build.nvidia.com). Production use is governed by the customer's subscription terms, and DGX Cloud by NVIDIA's DPA; those documents do not state a default for training on or retaining inference prompts.",
       "incidents": [],
       "evidence": [
         {
