@@ -1,0 +1,160 @@
+{
+  "providerId": "zhipu-zai",
+  "lastUpdated": "2026-12-10",
+  "summary": "Z.ai replaced both its Terms of Use and Privacy Policy (with embedded DPA) on December 5, 2026, removing the prior real-time, no-storage API promise. Inputs and outputs may now be retained for service delivery and abuse/security review, implicit context caching stores request fragments with no announced TTL, and ZDR requires a separate written agreement.",
+  "corporate": {
+    "entity": "JINGSHENG HENGXING TECHNOLOGY PTE.LTD",
+    "jurisdiction": "Singapore",
+    "address": "10 Anson Road, #26-03, International Plaza, Singapore 079903",
+    "parentEntity": "Beijing Zhipu Huazhang Technology Co., Ltd. (operates BigModel China separately)",
+    "governingLaw": "Laws of Singapore",
+    "disputeResolution": "SIAC arbitration seated in Singapore",
+    "privacyContact": "user_feedback@z.ai"
+  },
+  "sources": [
+    {
+      "title": "Z.ai Terms of Use (incl. Additional Terms for API Services)",
+      "url": "https://docs.z.ai/legal-agreement/terms-of-use",
+      "role": "terms",
+      "fetchMethod": "native-md",
+      "effectiveDate": "2026-12-05",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Mintlify raw .md endpoint available; also mirrored at z-cdn.chatglm.cn/z-ai/static/Z.ai_Terms_of_Use.html."
+    },
+    {
+      "title": "Z.ai Privacy Policy & Embedded DPA",
+      "url": "https://docs.z.ai/legal-agreement/privacy-policy",
+      "role": "privacy",
+      "fetchMethod": "native-md",
+      "effectiveDate": "2026-12-05",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "No standalone /legal-agreement/dpa page (returns 404); DPA is embedded as the final section."
+    },
+    {
+      "title": "Z.ai Context Caching Guide",
+      "url": "https://docs.z.ai/guides/capabilities/cache",
+      "role": "retention",
+      "fetchMethod": "native-md",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Documents automatic implicit caching with 'reasonable time limits'; no TTL stated."
+    },
+    {
+      "title": "Z.ai Help FAQ (Caching Open Beta)",
+      "url": "https://docs.z.ai/help/faq",
+      "role": "faq",
+      "fetchMethod": "native-md",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "States cached content retention time 'has not yet been announced'."
+    },
+    {
+      "title": "BigModel (China) Privacy Policy",
+      "url": "https://docs.bigmodel.cn/cn/terms/privacy-policy",
+      "role": "privacy",
+      "fetchMethod": "native-md",
+      "effectiveDate": "2026-11-27",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Separate PRC entity; confirms China-collected personal data is not transferred cross-border."
+    },
+    {
+      "title": "Legacy chat.z.ai Terms URL (Dead)",
+      "url": "https://chat.z.ai/legal-agreement/terms-of-service",
+      "role": "terms",
+      "fetchMethod": "browser",
+      "retrieved": "2026-12-10",
+      "status": "dead",
+      "notes": "Returns a JS SPA shell that renders '404: Not Found'; live chat footer now points to z-cdn.chatglm.cn."
+    }
+  ],
+  "matrix": [
+    {
+      "label": "Z.ai API (Business Services)",
+      "processor": "JINGSHENG HENGXING TECHNOLOGY PTE.LTD (Singapore)",
+      "training": "Off by default, with safety, abuse, security, and troubleshooting carve-out",
+      "retention": "Retained as necessary for service delivery, abuse/fraud/security, legal compliance, or submitted troubleshooting",
+      "zdr": "Separate written agreement only (prevails over Terms)",
+      "hipaa": "PHI prohibited for US use",
+      "notes": "Implicit context caching enabled in open beta with undisclosed TTL.",
+      "sourceUrl": "https://docs.z.ai/legal-agreement/terms-of-use"
+    },
+    {
+      "label": "Z.ai Chat (Consumer Services)",
+      "processor": "JINGSHENG HENGXING TECHNOLOGY PTE.LTD (Data Controller)",
+      "training": "On by default after de-identification; opt out in settings or via user_feedback@z.ai",
+      "retention": "Account lifetime; individual conversations can be deleted",
+      "zdr": "Not available",
+      "hipaa": "Not available",
+      "notes": "Same account can act as both Consumer and Business User depending on surface.",
+      "sourceUrl": "https://docs.z.ai/legal-agreement/privacy-policy"
+    },
+    {
+      "label": "BigModel (China, bigmodel.cn)",
+      "processor": "Beijing Zhipu Huazhang Technology Co., Ltd. (PRC)",
+      "training": "Off without separate consent (except legal/service necessity)",
+      "retention": "Stored in China for shortest necessary period",
+      "zdr": "Not documented",
+      "hipaa": "Not available",
+      "notes": "Separate legal entity under PRC law; no outbound cross-border transfer of China-collected personal data.",
+      "sourceUrl": "https://docs.bigmodel.cn/cn/terms/privacy-policy"
+    }
+  ],
+  "contractGaps": [
+    {
+      "topic": "Implicit context caching vs. API retention rules",
+      "severity": "gap",
+      "summary": "Neither the Terms nor the embedded DPA reconciles automatic implicit context caching with API retention rules. Docs confirm part of request content may be cached on Z.ai's cloud platform for an undisclosed TTL with no documented opt-out.",
+      "quote": "The caching mechanism is currently undergoing open beta testing. Therefore, the underlying logic of the caching mechanism (including but not limited to: how cache hits are triggered, how long cached content is retained, etc.) has not yet been announced. A part of your request content may be cached on our cloud platform, and the storage of cached content is currently completely free.",
+      "contractSource": "https://docs.z.ai/legal-agreement/privacy-policy",
+      "docSource": "https://docs.z.ai/help/faq"
+    },
+    {
+      "topic": "Singapore-to-China affiliate data access is silent",
+      "severity": "gap",
+      "summary": "Z.ai says services are generally provided from Singapore and references 'affiliated companies in Z.ai Group', but does not state whether Singapore-processed API data is accessible to or transferred to PRC group entities. BigModel's no-cross-border clause covers only China-collected data.",
+      "contractSource": "https://docs.z.ai/legal-agreement/privacy-policy"
+    },
+    {
+      "topic": "Safety and troubleshooting carve-out in API training ban",
+      "severity": "carve-out",
+      "summary": "API Terms IV.7 bar general model training on Business User content but carve out training 'as necessary to prevent abuse, maintain the safety and security of the Services, improve our safety mechanisms, or address feedback and troubleshooting requests you submit.'",
+      "quote": "We will not train models on such User Content, except as necessary to prevent abuse, maintain the safety and security of the Services, improve our safety mechanisms, or address feedback and troubleshooting requests you submit.",
+      "contractSource": "https://docs.z.ai/legal-agreement/terms-of-use"
+    }
+  ],
+  "subprocessors": {
+    "listType": "silent",
+    "summary": "No dedicated API inference subprocessor list is published. The Privacy Policy and Terms name Composio (Sampark, Inc.) for third-party integrations, Alibaba Cloud for website deployment/hosting, and Google Analytics alongside unnamed affiliates and service providers.",
+    "namedVendors": [
+      "Composio (Sampark, Inc.)",
+      "Alibaba Cloud",
+      "Google Analytics"
+    ]
+  },
+  "changelog": [
+    {
+      "date": "2026-12-05",
+      "title": "Real-time no-storage API promise removed; ZDR moved to separate agreement",
+      "summary": "Both Z.ai Terms of Use (previously Apr 14, 2026) and Privacy Policy / DPA (previously Sep 29, 2025) were replaced. The DPA no longer promises real-time processing with zero storage; API inputs/outputs may be retained for service delivery, abuse/security, legal process, or troubleshooting unless a separate written ZDR agreement is signed. Consumer perpetual licensing was removed, consumer training became opt-out, and Managed Agents + Alibaba Cloud hosting clauses were added.",
+      "sourceUrl": "https://docs.z.ai/legal-agreement/terms-of-use",
+      "comparedTo": "2026-05-27",
+      "quotes": [
+        {
+          "label": "Sep 2025 DPA (removed)",
+          "text": "This information is processed in real-time to provide the Customer and End Users with the API Service and is not saved on our servers."
+        },
+        {
+          "label": "Dec 5, 2026 Additional Terms §2",
+          "text": "Unless you have entered into a separate written agreement with us that provides otherwise, we may retain such Inputs and Outputs solely as necessary to provide the API Services, to detect, prevent, and address abuse, fraud, security incidents, and violations of our policies, to comply with applicable law or a valid legal process, or to address feedback or troubleshooting requests you submit."
+        },
+        {
+          "label": "Dec 5, 2026 ZDR carve-out",
+          "text": "If you have entered into a separate written agreement with us that sets out different storage or retention terms (including zero data retention), that agreement prevails over this Section 2."
+        }
+      ]
+    }
+  ]
+}

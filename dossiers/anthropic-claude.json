@@ -1,0 +1,233 @@
+{
+  "providerId": "anthropic-claude",
+  "lastUpdated": "2026-12-10",
+  "summary": "Covers Anthropic's consumer surfaces (Claude.ai Free, Pro, Max, and Ultra, plus Claude Code when used via a consumer login). Model training is on by default unless opted out in Privacy Settings, and Consumer Terms §4 override the opt-out whenever you submit Feedback (including thumbs up/down) or trigger a safety flag. Incognito chats disable training via help-center policy only (not in the Consumer Terms) and are still kept 30 days.",
+  "corporate": {
+    "entity": "Anthropic, PBC (Anthropic Ireland, Limited for EEA/UK/Switzerland)",
+    "jurisdiction": "United States (California) / Ireland (EEA, UK, Switzerland)",
+    "address": "548 Market St, PMB 90375, San Francisco, CA 94104, USA",
+    "parentEntity": "Anthropic Ireland, Limited (6th Floor, South Bank House, Barrow Street, Dublin 4, D04 TR29, Ireland)",
+    "governingLaw": "Laws of the State of California",
+    "disputeResolution": "Exclusive jurisdiction in state or federal courts in San Francisco, California (no arbitration clause or class-action waiver)",
+    "euUkRep": "Anthropic Ireland, Limited (EEA/UK/Switzerland controller); DPO: dpo@anthropic.com",
+    "privacyContact": "privacy@anthropic.com"
+  },
+  "sources": [
+    {
+      "title": "Consumer Terms of Service",
+      "url": "https://www.anthropic.com/legal/consumer-terms",
+      "role": "terms",
+      "fetchMethod": "keenable",
+      "effectiveDate": "2025-10-08",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Governs consumer accounts (§4 Feedback & safety opt-out overrides; §2 employer-domain admin access). Text names Claude.ai and Claude Pro; Max/Ultra covered via docs."
+    },
+    {
+      "title": "Anthropic Privacy Policy",
+      "url": "https://www.anthropic.com/legal/privacy",
+      "role": "privacy",
+      "fetchMethod": "keenable",
+      "effectiveDate": "2026-09-10",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Effective date appears in page header HTML; no corresponding summary entry in the Privacy Center changelog (article 10301952)."
+    },
+    {
+      "title": "Privacy Center: How long do you store my data?",
+      "url": "https://privacy.claude.com/en/articles/10023548",
+      "role": "retention",
+      "fetchMethod": "firecrawl",
+      "effectiveDate": "2026-07-01",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Documents 30-day deletion, 5-year de-identified training/feedback retention, 2-year flagged retention, and 7-year classifier scores."
+    },
+    {
+      "title": "Privacy Center: Is my data used for model training?",
+      "url": "https://privacy.claude.com/en/articles/10023580",
+      "role": "faq",
+      "fetchMethod": "firecrawl",
+      "effectiveDate": "2026-03-16",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Explains opt-out toggle and states Incognito chats are excluded from model improvement."
+    },
+    {
+      "title": "Privacy Center: Change model improvement settings",
+      "url": "https://privacy.claude.com/en/articles/12109829",
+      "role": "faq",
+      "fetchMethod": "firecrawl",
+      "effectiveDate": "2026-08-03",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Warns about safety-flagged training override but omits the Consumer Terms §4 Feedback override."
+    },
+    {
+      "title": "Support: Use incognito chats",
+      "url": "https://support.claude.com/en/articles/12260368-use-incognito-chats",
+      "role": "zdr",
+      "fetchMethod": "firecrawl",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Confirms Incognito covers Free, Pro, Max, and Ultra; retained 30 days by default."
+    },
+    {
+      "title": "Claude Code: Legal and compliance",
+      "url": "https://code.claude.com/docs/en/legal-and-compliance",
+      "role": "terms",
+      "fetchMethod": "firecrawl",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Confirms Claude Code on Free, Pro, Max, and Ultra logins is governed by Consumer Terms."
+    },
+    {
+      "title": "Anthropic Subprocessors (Trust Center)",
+      "url": "https://trust.anthropic.com/subprocessors",
+      "role": "subprocessors",
+      "fetchMethod": "firecrawl",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "19 of 22 listed subprocessors apply to consumer products (3 are Commercial/Government only)."
+    }
+  ],
+  "matrix": [
+    {
+      "label": "Claude.ai Free ($0)",
+      "processor": "Anthropic, PBC / Anthropic Ireland, Ltd. (Controller)",
+      "training": "On by default; opt-out in Privacy Settings. Still trained if Feedback submitted or safety-flagged.",
+      "retention": "Until deleted (purged within 30 days); 5 yrs de-identified if opted in or Feedback sent; 2 yrs flagged; 7 yrs classifier scores.",
+      "zdr": "Not available",
+      "hipaa": "Not available",
+      "notes": "Governed by Consumer Terms (effective Oct 8, 2025).",
+      "sourceUrl": "https://www.anthropic.com/legal/consumer-terms"
+    },
+    {
+      "label": "Claude.ai Pro / Max / Ultra ($20–$200/mo)",
+      "processor": "Anthropic, PBC / Anthropic Ireland, Ltd. (Controller)",
+      "training": "Same as Free: on by default with Privacy Settings opt-out; Feedback and safety flags override opt-out.",
+      "retention": "Same as Free (30-day post-deletion; 5-yr training/feedback; 2-yr flagged; 7-yr classifier scores).",
+      "zdr": "Not available",
+      "hipaa": "Not available",
+      "notes": "Consumer Terms text names only Claude.ai and Claude Pro; Max and Ultra are mapped to Consumer Terms via help-center and Claude Code docs.",
+      "sourceUrl": "https://privacy.claude.com/en/articles/10023548"
+    },
+    {
+      "label": "Incognito chats (Free / Pro / Max / Ultra)",
+      "processor": "Anthropic, PBC / Anthropic Ireland, Ltd.",
+      "training": "Never used for model training (help-center policy, even if Model Improvement is ON).",
+      "retention": "Not saved to chat history or memory; retained 30 days by default for safety.",
+      "zdr": "Not ZDR (30-day default retention)",
+      "hipaa": "Not available",
+      "notes": "No contractual commitment in Consumer Terms; silent on whether flagged incognito chats trigger 2-yr/7-yr safety retention.",
+      "sourceUrl": "https://support.claude.com/en/articles/12260368-use-incognito-chats"
+    },
+    {
+      "label": "Claude Code via consumer login (Free / Pro / Max / Ultra)",
+      "processor": "Anthropic, PBC / Anthropic Ireland, Ltd.",
+      "training": "Treated identically to consumer chats (Consumer Terms apply; on unless opted out).",
+      "retention": "Same as consumer Claude.ai (up to 5 yrs if opted in; 30 days after deletion).",
+      "zdr": "Explicitly excluded from Legacy ZDR",
+      "hipaa": "Not available",
+      "notes": "Commercial Terms and Legacy ZDR apply only when Claude Code authenticates with a Commercial org API key (/p/anthropic-api).",
+      "sourceUrl": "https://code.claude.com/docs/en/legal-and-compliance"
+    }
+  ],
+  "contractGaps": [
+    {
+      "topic": "Feedback (including thumbs up/down) overrides training opt-out",
+      "severity": "carve-out",
+      "summary": "Even if you disable Model Improvement in Privacy Settings, Consumer Terms §4 and §5 let Anthropic store and train on the full related conversation for up to 5 years whenever you click thumbs up/down or send bug reports. The Privacy Settings help article (12109829) warns only about safety flags and omits this Feedback override.",
+      "quote": "Even if you opt out, we will use Materials for model training when: (1) you provide Feedback to us regarding any Materials, or (2) your Materials are flagged for safety review to improve our ability to detect harmful content, enforce our policies, or advance our safety research.",
+      "contractSource": "https://www.anthropic.com/legal/consumer-terms",
+      "docSource": "https://privacy.claude.com/en/articles/12109829"
+    },
+    {
+      "topic": "Incognito no-training promise lives only in help docs, not Consumer Terms",
+      "severity": "gap",
+      "summary": "The Consumer Terms never mention Incognito mode. Its no-training guarantee rests solely on help-center articles, chats are still retained for 30 days, and docs are silent on whether flagged incognito chats are exempt from 2-year/7-year safety retention.",
+      "quote": "While incognito chats aren't saved to your chat history, they are retained for either 30 days (default), or longer in accordance with your organization's custom data retention setting (available for Enterprise plans).",
+      "contractSource": "https://www.anthropic.com/legal/consumer-terms",
+      "docSource": "https://support.claude.com/en/articles/12260368-use-incognito-chats"
+    },
+    {
+      "topic": "Consumer Claude Code falls under Consumer Terms, not Commercial API Terms",
+      "severity": "carve-out",
+      "summary": "Developers using Claude Code through a consumer Free, Pro, Max, or Ultra subscription are governed by Consumer Terms and excluded from Legacy ZDR; Commercial Terms apply only when using Commercial org API keys.",
+      "quote": "Claude consumer products: Claude Free, Pro, Max, and Ultra plans, including when customers on those plans use Claude’s web, desktop, or mobile apps or Claude Code.",
+      "docSource": "https://platform.claude.com/docs/en/manage-claude/api-and-data-retention"
+    },
+    {
+      "topic": "Employer-domain consumer accounts can be monitored by org admins",
+      "severity": "carve-out",
+      "summary": "Under Consumer Terms §2, signing up for a consumer account with an employer-owned email domain lets that organization's Enterprise admin link, monitor, and access your Materials.",
+      "quote": "If you use an email address owned by your employer or another organization, your Account may be linked to the organization's Anthropic enterprise account, and the organization’s administrator may be able to monitor and control the Account, including having access to Materials (defined below).",
+      "contractSource": "https://www.anthropic.com/legal/consumer-terms"
+    },
+    {
+      "topic": "Sep 10, 2026 Privacy Policy missing from public Privacy Policy changelog",
+      "severity": "gap",
+      "summary": "The live Privacy Policy is effective September 10, 2026, but the Privacy Center 'Updates to our Privacy Policy' article (10301952) stops at the July 8, 2026 revision and lists no summary of the September changes.",
+      "contractSource": "https://www.anthropic.com/legal/privacy",
+      "docSource": "https://privacy.claude.com/en/articles/10301952"
+    }
+  ],
+  "subprocessors": {
+    "listType": "public",
+    "url": "https://trust.anthropic.com/subprocessors",
+    "count": 19,
+    "summary": "19 of Anthropic's 22 published Trust Center subprocessors apply to consumer plans (WorkOS, ElevenLabs, and Palantir Federal Cloud Service are Commercial/Government only). Persona and Yoti apply specifically to Claude Free/Pro/Max for fraud, abuse, and identity verification. Anthropic states it does not 'sell' personal data.",
+    "namedVendors": [
+      "Google Cloud Platform",
+      "Amazon Web Services",
+      "Microsoft Azure",
+      "Cloudflare",
+      "Stripe",
+      "Intercom",
+      "Nutun",
+      "Boldr",
+      "Twilio",
+      "Iterable",
+      "Sentry",
+      "Sift",
+      "Arkose Labs",
+      "Intuition Machines (hCaptcha)",
+      "Persona",
+      "Yoti",
+      "Brave Search",
+      "TurboPuffer",
+      "Parallel Web Systems"
+    ]
+  },
+  "changelog": [
+    {
+      "date": "2026-09-10",
+      "title": "Privacy Policy updated (Sep 10, 2026); Ultra tier added to consumer scope",
+      "summary": "The live Privacy Policy took effect September 10, 2026 (no summary published yet in Privacy Center changelog 10301952). Core consumer training defaults, 5-year de-identified training retention, 30-day deletion, 2-year flagged retention, 7-year classifier scores, and Incognito rules remain unchanged since the Oct 8, 2025 Consumer Terms. Consumer docs now explicitly include the Ultra ($200/mo) tier alongside Free, Pro, and Max.",
+      "sourceUrl": "https://www.anthropic.com/legal/privacy",
+      "comparedTo": "2026-05-27",
+      "quotes": [
+        {
+          "label": "Consumer Terms §4 (eff. Oct 8, 2025)",
+          "text": "Even if you opt out, we will use Materials for model training when: (1) you provide Feedback to us regarding any Materials, or (2) your Materials are flagged for safety review to improve our ability to detect harmful content, enforce our policies, or advance our safety research."
+        }
+      ]
+    },
+    {
+      "date": "2025-10-08",
+      "title": "Consumer training shifted from opt-in to opt-out with 5-year retention",
+      "summary": "Announced August 28, 2025 and effective October 8, 2025, Anthropic moved consumer Claude.ai and consumer Claude Code accounts to opt-out model training and extended retention for opted-in training data from 30 days to up to 5 years in de-identified (de-linked) form.",
+      "sourceUrl": "https://www.anthropic.com/news/updates-to-our-consumer-terms",
+      "quotes": [
+        {
+          "label": "Aug 28, 2025 announcement",
+          "text": "We will train new models using data from Free, Pro, and Max accounts when this setting is on (including when you use Claude Code from these accounts)."
+        },
+        {
+          "label": "Aug 28, 2025 announcement",
+          "text": "We are also extending data retention to five years, if you allow us to use your data for model training."
+        }
+      ]
+    }
+  ]
+}

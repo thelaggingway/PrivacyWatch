@@ -117,7 +117,9 @@ export function formatMonth(value) {
 export function formatDate(value) {
   const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(value ?? ''));
   if (!m) return String(value ?? '');
-  return formatMonth(value) + ` ${Number(m[3])}`;
+  const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+  const name = months[Number(m[2]) - 1];
+  return name ? `${name} ${Number(m[3])}, ${m[1]}` : m[0];
 }
 
 function regionPhrase(regions) {
@@ -271,6 +273,304 @@ const EVIDENCE_TITLE = {
   incidents: 'Incidents',
 };
 
+const GAP_SEVERITY = {
+  conflict: { label: 'Conflict', cls: 'badge-high-risk', cardCls: 'gap-conflict' },
+  gap: { label: 'Contract gap', cls: 'badge-caution', cardCls: 'gap-gap' },
+  'carve-out': { label: 'Carve-out', cls: 'badge-guarded', cardCls: 'gap-carve-out' },
+  'undefined-term': { label: 'Undefined term', cls: 'badge-unverified', cardCls: 'gap-term' },
+};
+
+const LIST_TYPE_LABEL = {
+  public: { label: 'Public list', cls: 'badge-clean' },
+  'on-request': { label: 'Available on request', cls: 'badge-guarded' },
+  silent: { label: 'Not disclosed', cls: 'badge-unverified' },
+};
+
+const FETCH_METHOD_LABEL = {
+  'native-md': 'Native .md',
+  keenable: 'Keenable',
+  firecrawl: 'Firecrawl',
+  browser: 'Browser',
+  html: 'HTML',
+};
+
+function siblingSwitcher(row, siblings) {
+  if (!Array.isArray(siblings) || siblings.length < 2) return '';
+  const pills = siblings.map((s) => {
+    const r = RATING[s.rating];
+    const ratingText = r ? `${r.emoji} ${r.label}` : s.rating;
+    const typeLabel = s.surfaceType === 'api' ? 'Commercial / API' : 'Consumer';
+    if (s.id === row.id) {
+      return `<span class="sibling-pill sibling-active" aria-current="page"><strong>${escapeHtml(s.surface)}</strong> <span class="sibling-meta">${escapeHtml(typeLabel)} · ${escapeHtml(ratingText)}</span></span>`;
+    }
+    return `<a class="sibling-pill" href="/p/${attr(s.id)}"><strong>${escapeHtml(s.surface)}</strong> <span class="sibling-meta">${escapeHtml(typeLabel)} · ${escapeHtml(ratingText)}</span></a>`;
+  }).join('\n      ');
+  return `<nav class="sibling-bar" aria-label="Other surfaces from ${attr(row.name)}">
+      <span class="sibling-label">Surfaces for ${escapeHtml(row.name)}:</span>
+      <div class="sibling-pills">
+      ${pills}
+      </div>
+    </nav>`;
+}
+
+function dossierNav(dossier) {
+  if (!dossier) return '';
+  const links = [];
+  if (dossier.matrix?.length) links.push(['#matrix', 'Tier matrix']);
+  if (dossier.contractGaps?.length) links.push(['#contract-gaps', 'Contract gaps']);
+  if (dossier.subprocessors || dossier.relays?.length) links.push(['#subprocessors', 'Subprocessors']);
+  if (dossier.changelog?.length) links.push(['#changelog', 'Policy changes']);
+  if (dossier.corporate) links.push(['#corporate', 'Legal entity']);
+  if (dossier.sources?.length) links.push(['#sources', 'Tracked sources']);
+  links.push(['#evidence', 'Evidence']);
+  const items = links.map(([href, label]) => `<a href="${href}">${escapeHtml(label)}</a>`).join('\n      ');
+  return `<nav class="dossier-nav" aria-label="Dossier sections">
+      ${items}
+    </nav>`;
+}
+
+function dossierSummarySection(dossier) {
+  if (!dossier?.summary) return '';
+  return `<section class="dossier-summary" aria-label="Deep dossier overview">
+      <div class="dossier-summary-head">
+        <h2>Deep dossier overview</h2>
+        <span class="dossier-updated">Updated ${escapeHtml(formatDate(dossier.lastUpdated))}</span>
+      </div>
+      <p>${escapeHtml(dossier.summary)}</p>
+    </section>`;
+}
+
+function matrixSection(dossier) {
+  const rows = dossier?.matrix ?? [];
+  if (!rows.length) return '';
+  const hasProcessor = rows.some((r) => r.processor);
+  const hasZdr = rows.some((r) => r.zdr);
+  const hasHipaa = rows.some((r) => r.hipaa);
+  const bodyRows = rows.map((r) => {
+    const labelCell = r.sourceUrl
+      ? `<a class="matrix-link" href="${attr(r.sourceUrl)}" target="_blank" rel="noopener noreferrer">${escapeHtml(r.label)} ↗</a>`
+      : escapeHtml(r.label);
+    const notesHtml = r.notes ? `<div class="matrix-note">${escapeHtml(r.notes)}</div>` : '';
+    return `<tr>
+            <th scope="row">${labelCell}${notesHtml}</th>
+            ${hasProcessor ? `<td>${escapeHtml(r.processor ?? '—')}</td>` : ''}
+            <td>${escapeHtml(r.training)}</td>
+            <td>${escapeHtml(r.retention)}</td>
+            ${hasZdr ? `<td>${escapeHtml(r.zdr ?? '—')}</td>` : ''}
+            ${hasHipaa ? `<td>${escapeHtml(r.hipaa ?? '—')}</td>` : ''}
+          </tr>`;
+  }).join('\n          ');
+  return `<section class="brief-section" id="matrix">
+      <h2>Tier, surface &amp; setting matrix</h2>
+      <div class="table-wrap">
+        <table class="dossier-table">
+          <thead>
+            <tr>
+              <th>Surface / state</th>
+              ${hasProcessor ? '<th>Processor</th>' : ''}
+              <th>Training</th>
+              <th>Retention</th>
+              ${hasZdr ? '<th>ZDR</th>' : ''}
+              ${hasHipaa ? '<th>HIPAA</th>' : ''}
+            </tr>
+          </thead>
+          <tbody>
+          ${bodyRows}
+          </tbody>
+        </table>
+      </div>
+    </section>`;
+}
+
+function contractGapsSection(dossier) {
+  const gaps = dossier?.contractGaps ?? [];
+  if (!gaps.length) return '';
+  const items = gaps.map((g) => {
+    const sev = GAP_SEVERITY[g.severity] ?? { label: g.severity, cls: 'badge-unverified', cardCls: 'gap-term' };
+    const quote = g.quote ? `<blockquote>${escapeHtml(g.quote)}</blockquote>` : '';
+    const links = [];
+    if (g.contractSource) links.push(`<a class="source-link" href="${attr(g.contractSource)}" target="_blank" rel="noopener noreferrer">Contract source ↗</a>`);
+    if (g.docSource) links.push(`<a class="source-link" href="${attr(g.docSource)}" target="_blank" rel="noopener noreferrer">Docs source ↗</a>`);
+    const linksHtml = links.length ? `<div class="gap-links">${links.join(' · ')}</div>` : '';
+    return `<li class="gap-card ${sev.cardCls}">
+        <div class="gap-head">
+          <span class="badge ${sev.cls}">${escapeHtml(sev.label)}</span>
+          <span class="gap-topic">${escapeHtml(g.topic)}</span>
+        </div>
+        <p>${escapeHtml(g.summary)}</p>
+        ${quote}
+        ${linksHtml}
+      </li>`;
+  }).join('\n      ');
+  return `<section class="brief-section" id="contract-gaps">
+      <h2>Contract vs. documentation gaps &amp; conflicts</h2>
+      <ul class="gap-list">
+      ${items}
+      </ul>
+    </section>`;
+}
+
+function subprocessorsSection(dossier) {
+  const sp = dossier?.subprocessors;
+  const relays = dossier?.relays ?? [];
+  if (!sp && !relays.length) return '';
+
+  let spHtml = '';
+  if (sp) {
+    const badge = LIST_TYPE_LABEL[sp.listType] ?? { label: sp.listType, cls: 'badge-unverified' };
+    const metaParts = [];
+    if (sp.count != null) metaParts.push(`${sp.count} listed`);
+    if (sp.noticeDays != null) metaParts.push(`${sp.noticeDays}-day notice`);
+    const metaText = metaParts.length ? `<span class="sp-meta">${escapeHtml(metaParts.join(' · '))}</span>` : '';
+    const urlLink = sp.url
+      ? ` <a class="source-link" href="${attr(sp.url)}" target="_blank" rel="noopener noreferrer">Official list ↗</a>`
+      : '';
+    const chips = sp.namedVendors?.length
+      ? `<div class="vendor-chips">${sp.namedVendors.map((v) => `<span class="vendor-chip">${escapeHtml(v)}</span>`).join('')}</div>`
+      : '';
+    spHtml = `<div class="sp-head">
+        <span class="badge ${badge.cls}">${escapeHtml(badge.label)}</span>
+        ${metaText}${urlLink}
+      </div>
+      <p class="field-detail">${escapeHtml(sp.summary)}</p>
+      ${chips}`;
+  }
+
+  let relaysHtml = '';
+  if (relays.length) {
+    const rows = relays.map((r) => {
+      const modelCell = r.sourceUrl
+        ? `<a class="matrix-link" href="${attr(r.sourceUrl)}" target="_blank" rel="noopener noreferrer">${escapeHtml(r.model)} ↗</a>`
+        : escapeHtml(r.model);
+      return `<tr>
+            <th scope="row">${modelCell}</th>
+            <td>${escapeHtml(r.mode ?? '—')}</td>
+            <td>${escapeHtml(r.operator)}</td>
+            <td>${escapeHtml(r.jurisdiction)}</td>
+            <td>${escapeHtml(r.notes ?? '—')}</td>
+          </tr>`;
+    }).join('\n          ');
+    relaysHtml = `<h3>Third-party model relays</h3>
+      <div class="table-wrap">
+        <table class="dossier-table">
+          <thead>
+            <tr>
+              <th>Model</th>
+              <th>Mode</th>
+              <th>Operator</th>
+              <th>Jurisdiction</th>
+              <th>Notes</th>
+            </tr>
+          </thead>
+          <tbody>
+          ${rows}
+          </tbody>
+        </table>
+      </div>`;
+  }
+
+  const heading = relays.length ? 'Subprocessors &amp; model relays' : 'Subprocessors';
+  return `<section class="brief-section" id="subprocessors">
+      <h2>${heading}</h2>
+      ${spHtml}
+      ${relaysHtml}
+    </section>`;
+}
+
+function changelogSection(dossier) {
+  const entries = dossier?.changelog ?? [];
+  if (!entries.length) return '';
+  const items = entries.map((c) => {
+    const compared = c.comparedTo ? `<span class="change-compared">vs. ${escapeHtml(formatDate(c.comparedTo))}</span>` : '';
+    const quotes = (c.quotes ?? []).map((q) => {
+      const lbl = q.label ? `<div class="quote-label">${escapeHtml(q.label)}</div>` : '';
+      return `<div class="change-quote">${lbl}<blockquote>${escapeHtml(q.text)}</blockquote></div>`;
+    }).join('\n        ');
+    return `<li class="change-item">
+        <div class="change-head">
+          <span class="change-date">${escapeHtml(formatDate(c.date))}</span>
+          ${compared}
+        </div>
+        <div class="change-title">${escapeHtml(c.title)}</div>
+        <p class="field-detail">${escapeHtml(c.summary)}</p>
+        ${quotes}
+        <div class="evidence-meta"><a class="source-link" href="${attr(c.sourceUrl)}" target="_blank" rel="noopener noreferrer">${escapeHtml(c.sourceUrl)} ↗</a></div>
+      </li>`;
+  }).join('\n      ');
+  return `<section class="brief-section" id="changelog">
+      <h2>Policy change history</h2>
+      <ul class="change-list">
+      ${items}
+      </ul>
+    </section>`;
+}
+
+function corporateSection(dossier) {
+  const corp = dossier?.corporate;
+  if (!corp) return '';
+  const pairs = [
+    ['Legal entity', corp.entity],
+    ['Jurisdiction', corp.jurisdiction],
+    ['Address', corp.address],
+    ['Parent / related entity', corp.parentEntity],
+    ['Governing law', corp.governingLaw],
+    ['Dispute resolution', corp.disputeResolution],
+    ['EU / UK representative', corp.euUkRep],
+    ['Privacy contact', corp.privacyContact],
+  ].filter(([, v]) => v);
+  const items = pairs.map(([k, v]) => `<div class="kv-item">
+        <dt>${escapeHtml(k)}</dt>
+        <dd>${escapeHtml(v)}</dd>
+      </div>`).join('\n      ');
+  return `<section class="brief-section" id="corporate">
+      <h2>Corporate &amp; legal entity</h2>
+      <dl class="kv-grid">
+      ${items}
+      </dl>
+    </section>`;
+}
+
+function trackedSourcesSection(dossier) {
+  const sources = dossier?.sources ?? [];
+  if (!sources.length) return '';
+  const rows = sources.map((s) => {
+    const method = FETCH_METHOD_LABEL[s.fetchMethod] ?? s.fetchMethod;
+    const statusBadge = s.status === 'dead'
+      ? ' <span class="badge badge-caution">Dead URL</span>'
+      : s.status === 'embedded'
+        ? ' <span class="badge badge-unverified">Embedded</span>'
+        : '';
+    const notesHtml = s.notes ? `<div class="matrix-note">${escapeHtml(s.notes)}</div>` : '';
+    return `<tr>
+            <th scope="row"><a class="matrix-link" href="${attr(s.url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(s.title)} ↗</a>${statusBadge}${notesHtml}</th>
+            <td>${escapeHtml(s.role)}</td>
+            <td class="col-nowrap">${escapeHtml(s.effectiveDate ? formatDate(s.effectiveDate) : '—')}</td>
+            <td class="col-nowrap">${escapeHtml(formatDate(s.retrieved))}</td>
+            <td><span class="method-pill">${escapeHtml(method)}</span></td>
+          </tr>`;
+  }).join('\n          ');
+  return `<section class="brief-section" id="sources">
+      <h2>Tracked primary sources &amp; archive</h2>
+      <p class="section-note">Watched source snapshots are archived privately in R2; verified excerpts and clause-level diffs are published on this page.</p>
+      <div class="table-wrap">
+        <table class="dossier-table">
+          <thead>
+            <tr>
+              <th>Document</th>
+              <th>Role</th>
+              <th>Effective</th>
+              <th>Retrieved</th>
+              <th>Fetcher</th>
+            </tr>
+          </thead>
+          <tbody>
+          ${rows}
+          </tbody>
+        </table>
+      </div>
+    </section>`;
+}
+
 function evidenceSection(row) {
   const evidence = row.evidence ?? [];
   if (!evidence.length) return '';
@@ -293,7 +593,7 @@ function evidenceSection(row) {
         ${quotes}
       </div>`;
   }).join('\n      ');
-  return `<section class="brief-section">
+  return `<section class="brief-section" id="evidence">
       <h2>Evidence</h2>
       <p class="section-note">Verbatim quotes from the provider's own documents, with the date we retrieved them.</p>
       ${blocks}
@@ -464,7 +764,70 @@ const STYLE = `<style>
     .badge-unverified { background: var(--unverified-bg); color: var(--unverified-text); }
     .badge-api { background: var(--api-badge-bg); color: var(--api-badge-text); }
     .badge-consumer { background: var(--consumer-badge-bg); color: var(--consumer-badge-text); }
+    .badge-dossier { background: var(--accent-faint); color: var(--accent); }
     .incident-flag { font-size: 12px; cursor: help; }
+
+    .sibling-bar { margin-top: 14px; padding: 10px 12px; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .sibling-label { font-size: 11.5px; font-weight: 700; text-transform: uppercase; letter-spacing: .4px; color: var(--text-muted); white-space: nowrap; }
+    .sibling-pills { display: flex; gap: 8px; flex-wrap: wrap; }
+    .sibling-pill { display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border-radius: var(--radius); border: 1px solid var(--border); background: var(--bg); color: var(--text-primary); font-size: 12px; text-decoration: none; }
+    .sibling-pill:hover { border-color: var(--accent); color: var(--accent); background: var(--accent-faint); }
+    .sibling-pill.sibling-active { border-color: var(--accent); background: var(--accent-faint); color: var(--text-primary); }
+    .sibling-meta { font-size: 11px; color: var(--text-secondary); }
+
+    .dossier-nav { margin-top: 14px; display: flex; gap: 6px; flex-wrap: wrap; }
+    .dossier-nav a { font-size: 12px; color: var(--text-secondary); background: var(--surface); border: 1px solid var(--border); border-radius: 999px; padding: 3px 10px; text-decoration: none; }
+    .dossier-nav a:hover { border-color: var(--accent); color: var(--accent); background: var(--accent-faint); }
+
+    .dossier-summary { margin-top: 18px; padding: 14px 16px; background: var(--surface); border: 1px solid var(--border); border-left: 3px solid var(--accent); border-radius: var(--radius); box-shadow: var(--shadow-sm); }
+    .dossier-summary-head { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; flex-wrap: wrap; margin-bottom: 6px; }
+    .dossier-summary h2 { font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: .5px; color: var(--accent); }
+    .dossier-updated { font-size: 11px; color: var(--text-muted); }
+    .dossier-summary p { font-size: 13px; color: var(--text-primary); line-height: 1.6; }
+
+    .table-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: var(--radius); background: var(--surface); box-shadow: var(--shadow-sm); }
+    .dossier-table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+    .dossier-table th, .dossier-table td { padding: 9px 11px; text-align: left; vertical-align: top; border-bottom: 1px solid var(--border-light); line-height: 1.45; }
+    .dossier-table thead th { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .4px; color: var(--text-muted); background: var(--detail-bg); border-bottom: 1px solid var(--border); white-space: nowrap; }
+    .dossier-table tbody tr:last-child th, .dossier-table tbody tr:last-child td { border-bottom: none; }
+    .dossier-table tbody th { font-weight: 600; color: var(--text-primary); min-width: 170px; }
+    .dossier-table tbody td { color: var(--text-secondary); }
+    .matrix-link { color: var(--accent); text-decoration: none; font-weight: 600; }
+    .matrix-link:hover { text-decoration: underline; }
+    .matrix-note { font-size: 11.5px; font-weight: 400; color: var(--text-muted); margin-top: 3px; line-height: 1.4; }
+
+    .gap-list { list-style: none; display: grid; gap: 10px; }
+    .gap-card { padding: 12px 14px; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); box-shadow: var(--shadow-sm); }
+    .gap-card.gap-conflict { border-left: 3px solid var(--high-risk-text); }
+    .gap-card.gap-gap { border-left: 3px solid var(--caution-text); }
+    .gap-card.gap-carve-out { border-left: 3px solid var(--guarded-text); }
+    .gap-card.gap-term { border-left: 3px solid var(--text-muted); }
+    .gap-head { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 6px; }
+    .gap-topic { font-size: 13px; font-weight: 600; color: var(--text-primary); }
+    .gap-card p { font-size: 13px; color: var(--text-secondary); line-height: 1.55; margin-bottom: 6px; }
+    .gap-links { font-size: 11px; color: var(--text-muted); margin-top: 4px; }
+
+    .sp-head { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 8px; }
+    .sp-meta { font-size: 12px; color: var(--text-muted); }
+    .vendor-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+    .vendor-chip { font-size: 11.5px; color: var(--text-secondary); background: var(--surface); border: 1px solid var(--border); border-radius: 999px; padding: 2px 9px; }
+
+    .change-list { list-style: none; display: grid; gap: 12px; }
+    .change-item { padding: 12px 14px; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); box-shadow: var(--shadow-sm); }
+    .change-head { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 4px; }
+    .change-date { font-size: 12px; font-weight: 700; color: var(--accent); }
+    .change-compared { font-size: 11px; color: var(--text-muted); }
+    .change-title { font-size: 13.5px; font-weight: 600; color: var(--text-primary); margin-bottom: 6px; }
+    .change-quote { margin-top: 8px; }
+    .quote-label { font-size: 11px; font-weight: 600; color: var(--text-muted); margin-bottom: 3px; text-transform: uppercase; letter-spacing: .3px; }
+
+    .kv-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 10px; }
+    .kv-item { padding: 10px 12px; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); }
+    .kv-item dt { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .4px; color: var(--text-muted); margin-bottom: 3px; }
+    .kv-item dd { font-size: 13px; color: var(--text-primary); line-height: 1.45; }
+
+    .method-pill { display: inline-block; font-size: 11px; font-weight: 500; padding: 1px 7px; border-radius: 4px; background: var(--detail-bg); border: 1px solid var(--border); color: var(--text-secondary); white-space: nowrap; }
+    .col-nowrap { white-space: nowrap; }
 
     .card { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; box-shadow: var(--shadow-sm); }
     .glance { margin-top: 20px; padding: 16px 18px; background: var(--detail-bg); border: 1px solid var(--border); border-radius: 10px; }
@@ -473,7 +836,7 @@ const STYLE = `<style>
     .glance li { position: relative; padding-left: 18px; font-size: 13px; color: var(--text-primary); }
     .glance li::before { content: '•'; position: absolute; left: 4px; color: var(--accent); }
 
-    .brief-section { margin-top: 24px; }
+    .brief-section { margin-top: 24px; scroll-margin-top: 72px; }
     .brief-section h2 { font-size: 13px; font-weight: 700; text-transform: uppercase; letter-spacing: .5px; color: var(--text-muted); margin-bottom: 8px; }
     .brief-section h3 { font-size: 12px; font-weight: 600; color: var(--text-secondary); margin: 14px 0 6px; }
     .field-label { font-size: 13px; font-weight: 600; color: var(--text-primary); margin-bottom: 4px; }
@@ -576,9 +939,10 @@ const STYLE = `<style>
     }
   </style>`;
 
-function body(row) {
+function body(row, meta = {}, dossier = null) {
   const id = escapeHtml(row.id);
   const surfaceClass = row.surfaceType === 'api' ? 'badge-api' : 'badge-consumer';
+  const dossierBadge = dossier ? '<span class="badge badge-dossier">Deep dossier</span>' : '';
   const related = Array.isArray(row.relatedUrls) && row.relatedUrls.length
     ? `<div class="links">Related: ${row.relatedUrls.map((u) => `<a class="source-link" href="${attr(u)}" target="_blank" rel="noopener noreferrer">${escapeHtml(u)}</a>`).join(' · ')}</div>`
     : '';
@@ -598,11 +962,15 @@ ${HEADER}
         <span class="badge ${surfaceClass}">${escapeHtml(row.surface)}</span>
         <span>${escapeHtml(row.categoryLabel)}</span>
         ${ratingBadge(row)}
+        ${dossierBadge}
       </div>
     </div>
   </div>
 
+  ${siblingSwitcher(row, meta.siblings)}
   ${glanceBox(row)}
+  ${dossierNav(dossier)}
+  ${dossierSummarySection(dossier)}
 
   ${fieldSection('Training', row.training?.label, row.training?.detail)}
   ${fieldSection('Retention', row.retention?.label, row.retention?.detail)}
@@ -611,6 +979,14 @@ ${HEADER}
 
   ${complianceSection(row)}
   ${incidentsSection(row)}
+
+  ${matrixSection(dossier)}
+  ${contractGapsSection(dossier)}
+  ${subprocessorsSection(dossier)}
+  ${changelogSection(dossier)}
+  ${corporateSection(dossier)}
+  ${trackedSourcesSection(dossier)}
+
   ${evidenceSection(row)}
 
   ${notes}
@@ -642,7 +1018,7 @@ ${THEME_JS}
 }
 
 // Full standalone HTML document for one provider row.
-export function renderBrief(row, meta = {}) {
+export function renderBrief(row, meta = {}, dossier = null) {
   return `<!DOCTYPE html>
 <html lang="en" data-theme="light">
 <head>
@@ -650,7 +1026,7 @@ ${head(row, meta)}
 ${THEME_SCRIPT}
 ${STYLE}
 </head>
-${body(row)}
+${body(row, meta, dossier)}
 </html>
 `;
 }

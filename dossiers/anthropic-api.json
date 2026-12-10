@@ -1,0 +1,227 @@
+{
+  "providerId": "anthropic-api",
+  "lastUpdated": "2026-12-10",
+  "summary": "Commercial Terms bar training on API content, but the 30-day auto-delete window and ZDR definitions live only in docs and Privacy Center articles. Since May 2026, Anthropic added a third data-handling tier (EFS ZDR beta) and a binding Covered Models class (Fable 5.x / Mythos 5.x) that overrides ZDR and requires 30-day retention.",
+  "corporate": {
+    "entity": "Anthropic, PBC",
+    "jurisdiction": "United States (California / Delaware)",
+    "governingLaw": "California (JAMS arbitration, San Francisco); Ireland (UNCITRAL arbitration, Dublin) for EEA/Switzerland/UK",
+    "disputeResolution": "JAMS arbitration (San Francisco) or UNCITRAL arbitration (Dublin) for EEA/Switzerland/UK"
+  },
+  "sources": [
+    {
+      "title": "Commercial Terms of Service",
+      "url": "https://www.anthropic.com/legal/commercial-terms",
+      "role": "terms",
+      "fetchMethod": "keenable",
+      "effectiveDate": "2025-06-17",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Formatting update 2026-03-11; bars training in §B; 30-day notice on amendments (§M.3)."
+    },
+    {
+      "title": "Data Processing Addendum (DPA)",
+      "url": "https://www.anthropic.com/legal/data-processing-addendum",
+      "role": "dpa",
+      "fetchMethod": "keenable",
+      "effectiveDate": "2025-02-24",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "UK Addendum link update 2026-03-11; 48-hour breach notice (§G.1); 15-day subprocessor objection window (§C.3)."
+    },
+    {
+      "title": "Service Specific Terms",
+      "url": "https://www.anthropic.com/legal/service-specific-terms",
+      "role": "terms",
+      "fetchMethod": "html",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Section F defines Covered Models and contractually supersedes ZDR."
+    },
+    {
+      "title": "API and Data Retention Docs",
+      "url": "https://platform.claude.com/docs/en/manage-claude/api-and-data-retention",
+      "role": "retention",
+      "fetchMethod": "native-md",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Raw .md endpoint available; covers Legacy ZDR, HIPAA readiness, EFS ZDR, and feature eligibility tables."
+    },
+    {
+      "title": "Data Residency Docs",
+      "url": "https://platform.claude.com/docs/en/manage-claude/data-residency",
+      "role": "other",
+      "fetchMethod": "native-md",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Covers global vs US-only inference (1.1x pricing on Claude 4.6+) and US-only workspace storage."
+    },
+    {
+      "title": "Enterprise Frontier Safeguards (EFS ZDR)",
+      "url": "https://platform.claude.com/docs/en/manage-claude/enterprise-frontier-safeguards/overview",
+      "role": "zdr",
+      "fetchMethod": "native-md",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Beta tier; Sealed Safety Data written to customer-owned storage; not HIPAA-eligible."
+    },
+    {
+      "title": "Anthropic Subprocessors (Vanta Trust Center)",
+      "url": "https://trust.anthropic.com/subprocessors",
+      "role": "subprocessors",
+      "fetchMethod": "firecrawl",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Vanta SPA requires JS rendering; plain fetch and Keenable return shell chrome only."
+    },
+    {
+      "title": "Privacy Center: Organization Data Retention",
+      "url": "https://privacy.claude.com/en/articles/7996866-how-long-do-you-store-my-organization-s-data",
+      "role": "faq",
+      "fetchMethod": "firecrawl",
+      "effectiveDate": "2026-07-01",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Intercom help center; specifies 30-day API deletion, 2-year flagged retention, 5-year feedback, 7-year classifier scores."
+    }
+  ],
+  "matrix": [
+    {
+      "label": "Standard Claude API (api.anthropic.com)",
+      "processor": "Anthropic",
+      "training": "Off by default (Commercial Terms §B)",
+      "retention": "30 days auto-delete (2 yrs if flagged; 7 yrs classifier scores)",
+      "zdr": "Eligible via Legacy ZDR or EFS ZDR",
+      "hipaa": "Self-serve BAA in Console (permanent once enabled)",
+      "notes": "No ad hoc deletion for paid API customers.",
+      "sourceUrl": "https://platform.claude.com/docs/en/manage-claude/api-and-data-retention"
+    },
+    {
+      "label": "Legacy ZDR (per-org approval)",
+      "processor": "Anthropic",
+      "training": "Off by default",
+      "retention": "No prompt/response storage at rest post-response; User Safety classifier results still kept",
+      "zdr": "Active (per organization)",
+      "hipaa": "Separate offering",
+      "notes": "Cross-origin (CORS) requests rejected; web_fetch_20260209+ requires disabling dynamic filtering.",
+      "sourceUrl": "https://privacy.claude.com/en/articles/8956058-i-have-a-zero-retention-agreement-with-anthropic-what-products-does-it-apply-to"
+    },
+    {
+      "label": "EFS ZDR (Beta)",
+      "processor": "Anthropic",
+      "training": "Off by default",
+      "retention": "Anthropic retains no prompts/responses; Sealed Safety Data written to customer-owned storage",
+      "zdr": "Active (workspace-wide)",
+      "hipaa": "Not HIPAA-eligible",
+      "notes": "Explicitly excluded from Business Associate Agreements.",
+      "sourceUrl": "https://platform.claude.com/docs/en/manage-claude/enterprise-frontier-safeguards/overview"
+    },
+    {
+      "label": "Covered Models (Fable 5.x / Mythos 5.x)",
+      "processor": "Anthropic",
+      "training": "Off by default",
+      "retention": "Mandatory 30-day retention",
+      "zdr": "Overridden by SST §F (requires opt-in per workspace)",
+      "hipaa": "Per workspace config",
+      "notes": "Requests without 30-day retention return 400 invalid_request_error unless expressly authorized.",
+      "sourceUrl": "https://www.anthropic.com/legal/service-specific-terms"
+    },
+    {
+      "label": "Batch, Files & Code Execution APIs",
+      "processor": "Anthropic",
+      "training": "Off by default",
+      "retention": "Batch: 29 days; Files: until deleted/expired; Code Execution: up to 30 days",
+      "zdr": "Not eligible",
+      "hipaa": "Not eligible",
+      "notes": "Prompt caching (in-memory TTL) and structured outputs (JSON schema cached up to 24h) remain ZDR-eligible.",
+      "sourceUrl": "https://platform.claude.com/docs/en/manage-claude/api-and-data-retention"
+    },
+    {
+      "label": "Cloud Platforms (AWS, GCP, Microsoft Foundry)",
+      "processor": "Anthropic (Claude Platform on AWS, GCP Anthropic-managed, Foundry) or Cloud Provider (Bedrock, GCP Google-managed)",
+      "training": "Off by default",
+      "retention": "Matches first-party API where Anthropic is processor; cloud provider terms on Bedrock/Vertex",
+      "zdr": "On request (Claude Platform on AWS & GCP Anthropic-managed)",
+      "hipaa": "Available with BAA",
+      "notes": "US-only inference carries a 1.1x multiplier on Claude 4.6+ models.",
+      "sourceUrl": "https://platform.claude.com/docs/en/manage-claude/data-residency"
+    }
+  ],
+  "contractGaps": [
+    {
+      "topic": "30-day retention and ZDR live in docs, not in Commercial Terms or DPA",
+      "severity": "gap",
+      "summary": "Commercial Terms §B contractually bars model training, but neither the Commercial Terms nor the DPA states the 30-day API auto-delete window or defines Zero Data Retention. Both commitments rely on documentation and Privacy Center articles unless backed by a negotiated addendum.",
+      "contractSource": "https://www.anthropic.com/legal/commercial-terms",
+      "docSource": "https://privacy.claude.com/en/articles/7996866-how-long-do-you-store-my-organization-s-data"
+    },
+    {
+      "topic": "Covered Models contractually override ZDR",
+      "severity": "carve-out",
+      "summary": "Service Specific Terms §F mandates 30-day retention for Covered Models (Claude Fable 5.x and Mythos 5.x) and supersedes existing ZDR agreements.",
+      "quote": "this supersedes any modified retention commitments (e.g., ZDR) provided by Anthropic that may otherwise apply to Customer's use of the Services.",
+      "contractSource": "https://www.anthropic.com/legal/service-specific-terms",
+      "docSource": "https://platform.claude.com/docs/en/manage-claude/api-and-data-retention"
+    },
+    {
+      "topic": "Trust & safety retention and classifier scores under ZDR",
+      "severity": "carve-out",
+      "summary": "Even under ZDR, Anthropic retains User Safety classifier results. Outside ZDR, automated trust-and-safety flags extend retention up to 2 years, feedback submissions up to 5 years, and classifier scores up to 7 years.",
+      "docSource": "https://privacy.claude.com/en/articles/8956058-i-have-a-zero-retention-agreement-with-anthropic-what-products-does-it-apply-to"
+    }
+  ],
+  "subprocessors": {
+    "listType": "public",
+    "url": "https://trust.anthropic.com/subprocessors",
+    "noticeDays": 15,
+    "count": 22,
+    "summary": "Published on a Vanta Trust Center page. DPA §C.3 grants general authorization with prior notice and a 15-day written objection window; Anthropic remains liable for subprocessor acts and omissions (DPA §C.2).",
+    "namedVendors": [
+      "Google Cloud Platform",
+      "Amazon Web Services",
+      "Microsoft Azure",
+      "Cloudflare",
+      "Stripe",
+      "WorkOS",
+      "Intercom",
+      "Nutun",
+      "Boldr",
+      "Twilio",
+      "Iterable",
+      "Sentry",
+      "Sift",
+      "Arkose Labs",
+      "Brave Search",
+      "ElevenLabs",
+      "Palantir Federal Cloud Service",
+      "TurboPuffer",
+      "Persona",
+      "Yoti",
+      "Intuition Machines (hCaptcha)",
+      "Parallel Web Systems"
+    ]
+  },
+  "changelog": [
+    {
+      "date": "2026-12-10",
+      "title": "Covered Models ZDR override and EFS ZDR tier added since May 2026",
+      "summary": "Compared against the 2026-05-27 snapshot, Anthropic expanded from two to three data-handling arrangements (Legacy ZDR, self-serve permanent HIPAA readiness, and EFS ZDR beta), added Covered Models requiring mandatory 30-day retention even for ZDR orgs, scoped the 2-year exception to automated trust-and-safety flags, and documented 5-year feedback and 7-year classifier-score retention.",
+      "sourceUrl": "https://platform.claude.com/docs/en/manage-claude/api-and-data-retention",
+      "comparedTo": "2026-05-27",
+      "quotes": [
+        {
+          "label": "May 2026 snapshot",
+          "text": "Anthropic offers two data handling arrangements for the Claude API"
+        },
+        {
+          "label": "Live (Dec 2026)",
+          "text": "Anthropic now offers three data handling arrangements for the Claude API: legacy zero data retention (Legacy ZDR), HIPAA readiness, and Enterprise Frontier Safeguards (EFS ZDR)."
+        },
+        {
+          "label": "Live (Dec 2026)",
+          "text": "Claude Fable 5.2, Claude Mythos 5.2, Claude Fable 5.1, Claude Mythos 5.1, Claude Fable 5, and Claude Mythos 5 are designated Covered Models… They require 30-day data retention. Legacy ZDR is therefore not available for any of them unless expressly authorized by Anthropic."
+        }
+      ]
+    }
+  ]
+}
