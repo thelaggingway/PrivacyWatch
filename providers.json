@@ -1,7 +1,7 @@
 {
   "meta": {
     "lastUpdated": "2026-12-10",
-    "version": "1.17.0",
+    "version": "1.18.0",
     "description": "PrivacyWatch — LLM data privacy, retention, and model training tracker",
     "maintainer": "WyrdWerk (github.com/thelaggingway/PrivacyWatch)",
     "license": "CC-BY-4.0",
@@ -31,14 +31,14 @@
       },
       "zdr": {
         "label": "Yes — approval required",
-        "detail": "ZDR or Modified Abuse Monitoring requires OpenAI approval. Non-US data residency requires a Modified Retention amendment; data-residency endpoints carry a 10% price uplift.",
+        "detail": "Four modified-retention arrangements require OpenAI approval: Zero Data Retention, ZDR with Private Safety Processing, Private Retention with Private Safety Processing (fka Eyes Off), and Safety Retention. OpenAI removed the non-US data-residency ZDR-amendment precondition; data-residency endpoints carry a 10% price uplift for models released on or after Mar 5, 2026.",
         "status": "full",
         "access": "approval"
       },
       "location": {
         "label": "Global default + 10 regions",
         "flag": "🌐",
-        "detail": "Default \"Global\" processing. Data residency available in US, EU (EEA + Switzerland), UK, Japan, Canada, South Korea, Singapore, India, Australia and UAE; some regions store locally but do not process locally.",
+        "detail": "Default \"Global\" processing. Data residency available in US, EU (EEA + Switzerland), UK, Japan, Canada, South Korea, Singapore, India, Australia and UAE (UAE requires additional approval); AU, IN, JP and AE now process in-region.",
         "regions": [
           "GLOBAL",
           "US",
@@ -53,10 +53,10 @@
           "AE"
         ]
       },
-      "sourceUrl": "https://platform.openai.com/docs/guides/your-data",
+      "sourceUrl": "https://developers.openai.com/api/docs/guides/your-data",
       "privacyUrl": "https://openai.com/policies/data-processing-addendum/",
-      "sourceDate": "2026-09-30",
-      "notes": "API has been training-off by default since March 2023. Primary ToS via OpenRouter; API-specific data policy at platform.openai.com/docs/guides/your-data. Re-verified 2026-09-15: live API page restates no training on API data since 1 Mar 2023 and 30-day abuse logs / ZDR-by-approval. sourceUrl pointed at ROW consumer ToS (which only links out to Business Terms); now the Your-data guide.",
+      "sourceDate": "2026-12-10",
+      "notes": "API has been training-off by default since March 2023. Re-verified 2026-12-10: ZDR/modified retention split into 4 arrangements (ZDR, ZDR with Private Safety Processing, Private Retention with PSP, Safety Retention); non-US data residency no longer requires a Modified Retention amendment; /v1/videos retired Sep 24, 2026; 16 public sub-processors listed.",
       "compliance": {
         "hipaaBaa": "available"
       },
@@ -96,21 +96,9 @@
         },
         {
           "field": "location",
-          "url": "https://developers.openai.com/api/docs/guides/your-data",
-          "quote": "To use data residency with any region other than the United States, you must be approved for abuse monitoring controls, and execute a Modified Retention amendment.",
-          "retrieved": "2026-09-30"
-        },
-        {
-          "field": "location",
-          "url": "https://developers.openai.com/api/docs/guides/your-data",
-          "quote": "Contact our sales team to see if you’re eligible for using data residency controls. Data residency endpoints are charged a 10% uplift for models released on or after March 5, 2026, that are eligible for data residency.",
-          "retrieved": "2026-09-30"
-        },
-        {
-          "field": "location",
-          "url": "https://developers.openai.com/api/docs/guides/your-data",
+          "url": "https://developers.openai.com/api/docs/guides/data-residency",
           "quote": "Selecting the United Arab Emirates region requires additional approval.",
-          "retrieved": "2026-09-30"
+          "retrieved": "2026-12-10"
         },
         {
           "field": "compliance",
@@ -138,18 +126,18 @@
       "incident": true,
       "training": {
         "label": "On by default",
-        "detail": "Free, Plus, Pro: training ON by default. Opt-out: Settings → Data Controls → toggle off. Business/Enterprise/Edu: OFF by default.",
+        "detail": "Free, Go, Plus, Pro (plus Codex and Daybreak Blue on personal accounts): training ON by default. Opt-out: Settings → Data Controls → toggle off. Business/Enterprise/Edu/Healthcare: OFF by default.",
         "default": "tier-dependent",
         "optOut": "setting"
       },
       "retention": {
         "label": "30 days after deletion",
-        "detail": "Deleted chats removed within 30 days. Temporary Chats auto-deleted in 30 days, never used for training.",
+        "detail": "Deleted chats removed within 30 days. Temporary Chats are not used for training, but OpenAI may keep a copy for up to 30 days for safety.",
         "kind": "until-deleted"
       },
       "zdr": {
         "label": "Not available",
-        "detail": "ZDR not available on any consumer plan. Enterprise tier only (approval required).",
+        "detail": "Zero Data Retention and Modified Abuse Monitoring are API-only controls — not available on ChatGPT plans (including Business, Enterprise, or Edu).",
         "status": "none",
         "access": "silent"
       },
@@ -161,8 +149,8 @@
       },
       "sourceUrl": "https://help.openai.com/en/articles/7730893",
       "privacyUrl": "https://openai.com/policies/privacy-policy/",
-      "sourceDate": "2026-05-27",
-      "notes": "Paying for Plus or Pro does NOT disable training by default.",
+      "sourceDate": "2026-12-10",
+      "notes": "Paying for Go, Plus, or Pro does NOT disable training by default. Re-verified 2026-12-10: Free and Go tiers now show ads that can personalize from past chats and memory (since Feb 2026); Codex and Daybreak Blue on personal accounts follow on-by-default training; ZDR is API-only (not offered on ChatGPT Enterprise).",
       "incidents": [
         {
           "date": "2023-03",
@@ -485,7 +473,7 @@
       },
       "zdr": {
         "label": "Yes — Vertex AI",
-        "detail": "ZDR equivalent available. Caveat: grounding with Google Search/Maps retains data for 30 days mandatory — true zero retention not achievable when grounding is used.",
+        "detail": "ZDR equivalent available via 90-day abuse-monitoring opt-out form. Caveats: Grounding with Google Search retains de-identified query logs for up to 3 days (Google Maps grounding 30 days) and cannot be disabled; Interactions API defaults to store=true; Advanced AI features (e.g. Claude Fable/Mythos, CVP Claude) log 30 days with review unless enrolled in Anthropic EFS.",
         "status": "full",
         "access": "approval"
       },
@@ -512,8 +500,8 @@
       },
       "sourceUrl": "https://cloud.google.com/terms/",
       "privacyUrl": "https://cloud.google.com/terms/data-processing-addendum",
-      "sourceDate": "2026-09-30",
-      "notes": "'Limited period' retention is deliberately vague. Grounding creates a ZDR exception. Google Cloud ToS via OpenRouter; Vertex AI data governance at cloud.google.com/vertex-ai.",
+      "sourceDate": "2026-12-10",
+      "notes": "Re-verified 2026-12-10: Service Specific Terms §18 bars training by default. Grounding with Google Search now keeps 3 days of de-identified query logs (was 30 days; Maps grounding still 30 days); Gemini 4 models add durable at-rest implicit cache (no CMEK, skipped for approved-ZDR projects); Interactions API defaults to store=true; public subprocessor page names no Gemini platform or Vertex AI vendors.",
       "compliance": {
         "dpa": "public",
         "soc2": "type2",
@@ -554,8 +542,8 @@
         {
           "field": "zdr",
           "url": "https://docs.cloud.google.com/vertex-ai/generative-ai/docs/data-governance",
-          "quote": "Google stores prompts and contextual information that customers may provide, and generated output for thirty (30) days for the purposes of creating grounded results",
-          "retrieved": "2026-09-30"
+          "quote": "There is no way to disable the storage of this information if you use Grounding with Google Search. If you require zero data retention, we recommend using Web Grounding for Enterprise.",
+          "retrieved": "2026-12-10"
         },
         {
           "field": "location",
@@ -600,7 +588,7 @@
       "incident": false,
       "training": {
         "label": "On by default",
-        "detail": "Free Gemini App and AI Studio: training ON. Used to improve Google products and ML technologies. Paying for Gemini Advanced does NOT change this — same policy as free. Google uses your History to train generative AI models and personalize your experience, depending on your settings; you can stop future chats being reviewed to train generative AI models anytime in your Gemini History settings.",
+        "detail": "Free/paid Gemini App and free AI Studio / unpaid Gemini API: training ON by default. Paying for Gemini Advanced / AI plans does NOT change this (unlike a paid Gemini API key through a billing-enabled Google Cloud project, which is not trained on). You can stop future chats being reviewed to train generative AI models anytime in your Gemini History settings.",
         "default": "on",
         "optOut": "setting"
       },
@@ -624,8 +612,8 @@
       },
       "sourceUrl": "https://support.google.com/gemini/answer/13594961",
       "privacyUrl": "https://support.google.com/gemini/answer/13594961",
-      "sourceDate": "2026-12-04",
-      "notes": "Critical: paying for Gemini Advanced does NOT improve privacy. Training is on by default regardless of subscription tier. Opt-out via the Gemini History settings (formerly called Keep Activity); turning History off also removes chat history. Privacy Hub (last updated December 2, 2026). Re-verified 2026-12-04: the hub renamed Gemini Apps Activity to Gemini History and Keep Activity to the History setting; temporary / History-off chats are now retained 'around two months' (the hub said 72 hours on 2026-09-30). 18-month default, 3/36-month options, 3-year human-review retention, and the training rules are unchanged. Every quote below was re-copied from the live hub on 2026-12-04.",
+      "sourceDate": "2026-12-10",
+      "notes": "Critical: paying for Gemini Advanced / AI plans does NOT disable training (whereas a paid Gemini API key via a billing-enabled Cloud project is not trained on). Opt-out via Gemini History settings (formerly Keep Activity); turning History off also removes chat history. Privacy Hub (last updated Dec 2, 2026), re-verified 2026-12-10: temporary / History-off chats retained 'around two months'; 18-month default, 3/36-month options, 3-year human-review retention, and training rules unchanged.",
       "compliance": {
         "dpa": "silent",
         "soc2": "silent",
@@ -728,12 +716,13 @@
           "GLOBAL"
         ]
       },
-      "sourceUrl": "https://x.ai/legal/terms-of-service-enterprise",
-      "privacyUrl": "https://x.ai/legal/privacy-policy",
-      "sourceDate": "2026-09-30",
-      "notes": "Updated May 12, 2026: xAI Enterprise ToS now formally names the product 'ZDR-Enabled API' — superseding the prior 'Enterprise Vault' label. ZDR deletion: within 1 hour of inference completion or response delivery, whichever is sooner. Training prohibition explicitly stated in ToS. Enterprise ToS via OpenRouter; FAQ at x.ai/legal/faq.",
+      "sourceUrl": "https://spacexsi.com/legal/terms-of-service-enterprise",
+      "privacyUrl": "https://spacexsi.com/legal/privacy-policy",
+      "sourceDate": "2026-12-10",
+      "notes": "Re-verified 2026-12-10: X.AI LLC renamed to SpaceX Super Intelligence LLC (Nevada LLC, Austin). Oct 27, 2026 Enterprise Terms move governing law from Tennessee to Texas, add 'subject to disclosures to Customer and Customer-controlled user settings' to the training bar (paired with discretionary free credits; $150/mo credits page removed), and expand retention exceptions to Documentation and self-service settings. Sep 22, 2026 DPA requires all Personal Data to use the ZDR-Enabled API. 24 subprocessors listed.",
       "relatedUrls": [
-        "https://x.ai/legal/terms-of-service-enterprise"
+        "https://spacexsi.com/legal/terms-of-service-enterprise",
+        "https://spacexsi.com/legal/data-processing-addendum"
       ],
       "compliance": {
         "dpa": "public",
@@ -830,10 +819,10 @@
         "detail": "Consumer policies do not state a processing or storage location.",
         "regions": []
       },
-      "sourceUrl": "https://x.ai/legal/faq",
-      "privacyUrl": "https://x.ai/privacy-policy",
-      "sourceDate": "2026-05-27",
-      "notes": "Grok on X.com is governed by X Corp's privacy policy, NOT xAI's — legally separate entities. Opt-out is forward-looking only.",
+      "sourceUrl": "https://spacexsi.com/legal/faq",
+      "privacyUrl": "https://spacexsi.com/legal/privacy-policy",
+      "sourceDate": "2026-12-10",
+      "notes": "Grok on X.com is governed by X Corp's privacy policy, NOT SpaceXSI's — legally separate entities. Opt-out is forward-looking only. Re-verified 2026-12-10: Oct 27, 2026 Consumer Terms rename entity to SpaceX Super Intelligence LLC; FAQ no-sale answer narrowed to 'as defined by applicable laws'; new X-Subscription Consumer Terms add 'third-party models' to the training toggle plus a safety/evaluation carve-out.",
       "compliance": {
         "dpa": "silent",
         "soc2": "silent",
@@ -1741,18 +1730,18 @@
       "incidentDetail": "Jan 2025: exposed ClickHouse DB (Wiz) leaked 1M+ log lines incl. chat history and API secrets. Jan 2025: Italy Garante limitation order blocks DeepSeek in Italy. Korea PIPC (Apr 2025): prompts and device data transferred to China/US firms incl. ByteDance-affiliated Volcano Engine without consent; corrective recommendations issued. Jun 2025: Berlin DPA reported the app to Apple/Google as illegal content under the DSA. Gov bans: NASA, Navy, Pentagon, House (US), Australia, Taiwan.",
       "training": {
         "label": "On by default; opt-out via chat toggle or privacy email",
-        "detail": "The Open Platform Terms (effective Apr 29, 2026) are a \"Specific Agreement to the DeepSeek Terms of Use\" and add no data-use carve-out, so ToU §4.3 applies to the API: \"we may, to a minimal extent, use Inputs and Outputs to provide, maintain, operate, develop or improve the Services\" (de-identified). The only opt-out is the account-level \"Improve the model for everyone\" toggle (shared chat/API account) or a rights request to privacy@deepseek.com; no API-specific control is documented.",
+        "detail": "Open Platform Terms (eff. Apr 29, 2026) remain a \"Specific Agreement\" to the Terms of Use with no no-training carve-out, and a new China-scoped Open Platform Privacy Policy (eff. Nov 11, 2026) explicitly permits training on de-identified API inputs/outputs unless separately agreed in writing. No API-parameter opt-out is documented; opt-out remains the account-level \"Improve the model for everyone\" toggle, privacy@deepseek.com, or a separate written agreement.",
         "default": "on",
         "optOut": "email"
       },
       "retention": {
-        "label": "Account lifetime; legal holds after deletion",
-        "detail": "Privacy Policy (Feb 10, 2026): \"we keep this Personal Data for as long as you have an account. This Personal Data includes your account Personal Data, input and payment Personal Data.\" ToU §2.5: after account deletion DeepSeek may still \"Retain certain data of the user as required by laws and regulations.\"",
+        "label": "Stateless endpoints + on-disk cache; account-lifetime policy",
+        "detail": "Inference endpoints (Responses, Chat Completions, Messages) are documented as stateless and Files API supports configurable expiry (1h–30d), but on-disk Context Caching is on by default (cleared in hours to days) and the global Privacy Policy (Feb 10, 2026) still states input Personal Data is kept \"for as long as you have an account\" (ToU §2.5 allows post-deletion legal holds).",
         "kind": "until-deleted"
       },
       "zdr": {
         "label": "Not available",
-        "detail": "No ZDR tier, retention control or enterprise agreement documented; inputs are kept for the life of the account. Alternatives: self-host open weights (MIT license), or use a third-party host (their policies apply).",
+        "detail": "No ZDR tier or DPA documented; stateless inference endpoints do not constitute ZDR because on-disk Context Caching is enabled by default and the global Privacy Policy permits account-lifetime retention. Alternatives: self-host open weights (MIT license) or use a third-party host.",
         "status": "none",
         "access": "none"
       },
@@ -1764,13 +1753,13 @@
           "CN"
         ]
       },
-      "sourceUrl": "https://chat.deepseek.com/downloads/DeepSeek%20Terms%20of%20Use.html",
-      "privacyUrl": "https://cdn.deepseek.com/policies/en-US/deepseek-privacy-policy.html?locale=en_US",
-      "sourceDate": "2026-09-30",
-      "notes": "Re-verified 2026-09-30 against the Terms of Use (Mar 27, 2026), new Open Platform Terms of Service (effective Apr 29, 2026) and Privacy Policy (Feb 10, 2026). Korea PIPC published findings Apr 24, 2025 (unconsented transfers incl. to ByteDance-affiliated Volcano Engine; transfers halted Apr 10, 2025; training opt-out added after PIPC review). No DPA, SOC 2 or HIPAA terms published; no enterprise ZDR. Open-source weights (MIT license) self-hosted remove these concerns.",
+      "sourceUrl": "https://cdn.deepseek.com/policies/en-US/deepseek-open-platform-terms-of-service.html",
+      "privacyUrl": "https://cdn.deepseek.com/policies/en-US/deepseek-privacy-policy.html",
+      "sourceDate": "2026-12-10",
+      "notes": "Re-verified 2026-12-10: new China-scoped Open Platform Privacy Policy (eff. 2026-11-11, zh-CN only) explicitly allows training on de-identified API inputs/outputs unless agreed otherwise in writing; unsigned Model Service Cooperation Agreement PDF has no DPA/ZDR. Inference API docs state endpoints are stateless and Files API adds configurable expiry (1h–30d), but on-disk Context Caching is default-on and global Privacy Policy keeps account/input data for account lifetime. Former chat.deepseek.com/downloads/ Terms URL now returns 403/redirects to sign-in; switched to canonical cdn.deepseek.com URLs.",
       "relatedUrls": [
-        "https://chat.deepseek.com/downloads/DeepSeek%20Terms%20of%20Use.html",
-        "https://cdn.deepseek.com/policies/en-US/deepseek-privacy-policy.html"
+        "https://cdn.deepseek.com/policies/en-US/deepseek-terms-of-use.html",
+        "https://cdn.deepseek.com/policies/zh-CN/deepseek-open-platform-privacy-policy.html"
       ],
       "compliance": {
         "dpa": "silent",
@@ -1982,10 +1971,10 @@
       },
       "sourceUrl": "https://cdn.deepseek.com/policies/en-US/deepseek-privacy-policy.html",
       "privacyUrl": "https://cdn.deepseek.com/policies/en-US/deepseek-privacy-policy.html",
-      "sourceDate": "2026-09-30",
-      "notes": "Not appropriate for sensitive or regulated data. Mobile app had hardcoded encryption keys and unencrypted data transmission (NowSecure, 2025). Re-verified 2026-09-30 against official Terms of Use and Privacy Policy on cdn.deepseek.com (previous source deepseek-en.com is an unofficial site and now returns 404).",
+      "sourceDate": "2026-12-10",
+      "notes": "Not appropriate for sensitive or regulated data. Mobile app had hardcoded encryption keys and unencrypted data transmission (NowSecure, 2025). Re-verified 2026-12-10 against official Terms of Use (Mar 27, 2026) and Privacy Policy (Feb 10, 2026) on cdn.deepseek.com: live Privacy Policy adds third-party search API keyword sharing and violation-based retention; Model Algorithm Disclosure clarifies optimization training may use de-identified user input.",
       "relatedUrls": [
-        "https://chat.deepseek.com/downloads/DeepSeek%20Terms%20of%20Use.html"
+        "https://cdn.deepseek.com/policies/en-US/deepseek-terms-of-use.html"
       ],
       "compliance": {
         "dpa": "silent",

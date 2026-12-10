@@ -1,0 +1,321 @@
+{
+  "providerId": "openai-chatgpt",
+  "lastUpdated": "2026-12-10",
+  "summary": "Training is still on by default for Free, Plus and Pro, and the Terms of Use still only promise an opt-out rather than default-off. Since May 2026 OpenAI added a Go plan and Free/Go advertising that personalizes from past chats and memory, extended the account-level training setting to Codex conversations and to a new Daybreak Blue trusted-access program that is on by default, and folded the old Enterprise training article into a rewritten Data controls page. Managed workspaces stay training-off by default and Enterprise/Edu now get data and inference residency, but no ChatGPT plan offers Zero Data Retention, which remains an API control.",
+  "corporate": {
+    "entity": "OpenAI OpCo, LLC",
+    "jurisdiction": "United States (Delaware; headquarters in California)",
+    "address": "1455 Third Street, San Francisco, California 94158, United States",
+    "parentEntity": "OpenAI Global, LLC (listed as parent of the OpenAI affiliates on the sub-processor list)",
+    "governingLaw": "California, with exclusive venue in the state or federal courts of San Francisco",
+    "disputeResolution": "Mandatory National Arbitration and Mediation (NAM) arbitration with a 30-day opt-out after account creation or terms updates; class-action and jury-trial waivers",
+    "euUkRep": "OpenAI Ireland Limited, 1st Floor, The Liffey Trust Centre, 117-126 Sheriff Street Upper, Dublin 1, D01 YC43, Ireland, is controller for EEA and Switzerland users",
+    "privacyContact": "privacy@openai.com; data protection officer contact listed in section 11 of the Privacy Policy"
+  },
+  "sources": [
+    {
+      "title": "OpenAI Terms of Use",
+      "url": "https://openai.com/policies/terms-of-use/",
+      "role": "terms",
+      "fetchMethod": "html",
+      "effectiveDate": "2026-01-01",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Published and effective 2026-01-01. Consumer training permission plus opt-out link; NAM arbitration with 30-day opt-out."
+    },
+    {
+      "title": "OpenAI Privacy Policy (US)",
+      "url": "https://openai.com/policies/privacy-policy/",
+      "role": "privacy",
+      "fetchMethod": "html",
+      "effectiveDate": "2026-09-10",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Updated 2026-09-10. Section 4 sets 30-day deletion of deleted content and automatic 30-day deletion of Temporary Chats."
+    },
+    {
+      "title": "Data controls in ChatGPT",
+      "url": "https://help.openai.com/en/articles/7730893-data-controls-in-chatgpt",
+      "role": "faq",
+      "fetchMethod": "html",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Rewritten since the May 2026 snapshot; the old 7730893 URL and the Enterprise training article 8983130 both redirect here. Covers Codex, Daybreak, locked chats, ads and managed workspaces."
+    },
+    {
+      "title": "How your data is used to improve model performance",
+      "url": "https://help.openai.com/en/articles/5722486",
+      "role": "faq",
+      "fetchMethod": "html",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Plan-by-plan training summary and the safety-classifier carve-out for a limited subset of API customers."
+    },
+    {
+      "title": "Chat and file retention in ChatGPT",
+      "url": "https://help.openai.com/en/articles/8983778-chat-and-file-retention-in-chatgpt",
+      "role": "retention",
+      "fetchMethod": "html",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "30-day permanent deletion after a chat is deleted; Library files, GPT knowledge and project files retention; 48-hour transient upload expiry for Enterprise."
+    },
+    {
+      "title": "Temporary chat in ChatGPT",
+      "url": "https://help.openai.com/en/articles/8914046-temporary-chat-in-chatgpt",
+      "role": "retention",
+      "fetchMethod": "html",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Temporary chats are now personalized or unpersonalized at start and may be kept up to 30 days for safety rather than deleted at 30 days."
+    },
+    {
+      "title": "Ads and privacy controls in ChatGPT",
+      "url": "https://help.openai.com/en/articles/20001047-ads-and-privacy-controls-in-chatgpt",
+      "role": "other",
+      "fetchMethod": "html",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "New surface: ads on Free and Go, personalization from past chats and memory since February 2026, ads data retained up to 30 days after clearing."
+    },
+    {
+      "title": "Enterprise privacy at OpenAI",
+      "url": "https://openai.com/enterprise-privacy/",
+      "role": "faq",
+      "fetchMethod": "html",
+      "effectiveDate": "2026-01-08",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Business, Enterprise, Edu, Healthcare and Teachers retention and training commitments; ZDR described only as an API option."
+    },
+    {
+      "title": "Data residency and inference residency for ChatGPT",
+      "url": "https://help.openai.com/en/articles/9903489-data-residency-and-inference-residency-for-chatgpt",
+      "role": "other",
+      "fetchMethod": "html",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Enterprise and Edu only: storage residency in ten regions, inference residency in US, EEA+Switzerland and UAE, included at no extra cost."
+    },
+    {
+      "title": "How can I contact sales?",
+      "url": "https://help.openai.com/en/articles/9047878-how-can-i-contact-sales",
+      "role": "zdr",
+      "fetchMethod": "html",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "States that ZDR and Modified Abuse Monitoring are API data-retention controls and that ChatGPT export or account deletion does not enable them."
+    },
+    {
+      "title": "OpenAI Service Terms",
+      "url": "https://openai.com/policies/service-terms/",
+      "role": "terms",
+      "fetchMethod": "html",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Page states Updated: November 13, 2026. Adds Dots, Sign in with ChatGPT, ChatGPT Sites, ChatGPT Wallet and Businesses in ChatGPT sections; Codex section is licence-only."
+    }
+  ],
+  "matrix": [
+    {
+      "label": "ChatGPT Free (ad-supported)",
+      "processor": "OpenAI",
+      "training": "On by default; opt out in Settings, Data controls",
+      "retention": "Deleted chats removed within 30 days; ads data up to 30 days after clearing",
+      "zdr": "None",
+      "hipaa": "Not available",
+      "notes": "Ads may appear, and personalized ads can draw on past chats and memory.",
+      "sourceUrl": "https://help.openai.com/en/articles/7730893-data-controls-in-chatgpt"
+    },
+    {
+      "label": "ChatGPT Go",
+      "processor": "OpenAI",
+      "training": "On by default; same account-level setting as Free and Plus",
+      "retention": "Deleted chats removed within 30 days; ads data up to 30 days",
+      "zdr": "None",
+      "hipaa": "Not available",
+      "notes": "New paid ad-supported tier added since May 2026; Ads-Free is a Free-plan option only.",
+      "sourceUrl": "https://help.openai.com/en/articles/20001047-ads-and-privacy-controls-in-chatgpt"
+    },
+    {
+      "label": "ChatGPT Plus and Pro",
+      "processor": "OpenAI",
+      "training": "On by default; paying does not change the default",
+      "retention": "Deleted chats removed within 30 days; no ad retention",
+      "zdr": "None",
+      "hipaa": "Not available",
+      "notes": "No ads on Plus or Pro.",
+      "sourceUrl": "https://help.openai.com/en/articles/7730893-data-controls-in-chatgpt"
+    },
+    {
+      "label": "Temporary chat (any personal plan)",
+      "processor": "OpenAI",
+      "training": "Not used while temporary, even when personalized",
+      "retention": "Copy may be kept up to 30 days for safety",
+      "zdr": "Not applicable; safety copy still exists",
+      "hipaa": "Not available",
+      "notes": "Choose personalized or unpersonalized before the first message; saving converts it to a regular chat under account settings.",
+      "sourceUrl": "https://help.openai.com/en/articles/8914046-temporary-chat-in-chatgpt"
+    },
+    {
+      "label": "Codex with a personal ChatGPT account",
+      "processor": "OpenAI",
+      "training": "Follows the account training setting, on by default",
+      "retention": "Conversations follow ChatGPT retention and workspace rules",
+      "zdr": "None on personal accounts",
+      "hipaa": "Not available",
+      "notes": "The same Data controls toggle covers ChatGPT chats and Codex conversations; no separate Codex opt-out.",
+      "sourceUrl": "https://help.openai.com/en/articles/5722486"
+    },
+    {
+      "label": "Daybreak Blue (Trusted Access, personal accounts)",
+      "processor": "OpenAI",
+      "training": "On by default under its own setting, separate from Improve the model for everyone",
+      "retention": "Follows ChatGPT conversation retention",
+      "zdr": "None",
+      "hipaa": "Not available",
+      "notes": "New trusted-access program for sensitive security work; setting applies at account level across apps.",
+      "sourceUrl": "https://help.openai.com/en/articles/7730893-data-controls-in-chatgpt"
+    },
+    {
+      "label": "ChatGPT Business (formerly Team)",
+      "processor": "OpenAI",
+      "training": "Off by default",
+      "retention": "Deleted or unsaved conversations removed within 30 days; admins set workspace retention",
+      "zdr": "None",
+      "hipaa": "Not stated; Healthcare Addendum is separate",
+      "notes": "Self-serve workspace; admins can view, export and delete member conversations.",
+      "sourceUrl": "https://openai.com/enterprise-privacy/"
+    },
+    {
+      "label": "ChatGPT Enterprise and Edu",
+      "processor": "OpenAI",
+      "training": "Off by default",
+      "retention": "Admin-controlled; deleted conversations removed within 30 days",
+      "zdr": "None; residency is the control offered instead",
+      "hipaa": "BAA through the Healthcare Addendum for Healthcare",
+      "notes": "Data residency in ten regions plus inference residency in US, EEA+Switzerland and UAE at no extra cost.",
+      "sourceUrl": "https://help.openai.com/en/articles/9903489-data-residency-and-inference-residency-for-chatgpt"
+    },
+    {
+      "label": "ChatGPT for Healthcare and ChatGPT for Teachers",
+      "processor": "OpenAI",
+      "training": "Off by default",
+      "retention": "Admin or member controlled; deletions removed within 30 days",
+      "zdr": "None",
+      "hipaa": "Healthcare: Business Associate and Healthcare Addendum applies to PHI",
+      "notes": "Healthcare external GPT sharing unsupported; Teachers retention is per member.",
+      "sourceUrl": "https://openai.com/policies/service-terms/"
+    },
+    {
+      "label": "ChatGPT Work (Enterprise and Edu cloud tasks)",
+      "processor": "OpenAI",
+      "training": "Off by default under workspace commitments",
+      "retention": "Workspace conversation and Library rules; transient uploads 48 hours; compliance logs 30 days",
+      "zdr": "Not strict ZDR; local computer access breaks ZDR entirely",
+      "hipaa": "Workspace-dependent",
+      "notes": "Sync and local computer access are unsuitable for ZDR deployments per the admin FAQ.",
+      "sourceUrl": "https://learn.chatgpt.com/docs/enterprise/work-admin-faq.md"
+    },
+    {
+      "label": "Ads controls (Free and Go)",
+      "processor": "OpenAI with advertising partners",
+      "training": "Ads data is not model training data",
+      "retention": "Cleared ads data removed within 30 days",
+      "zdr": "Not applicable",
+      "hipaa": "Not applicable",
+      "notes": "Personalization can use current thread, ad interactions and, since February 2026, past chats and memory; advertisers never receive chats.",
+      "sourceUrl": "https://help.openai.com/en/articles/20001047-ads-and-privacy-controls-in-chatgpt"
+    }
+  ],
+  "contractGaps": [
+    {
+      "topic": "Consumer training is opt-out by help article, not default-off by contract",
+      "severity": "gap",
+      "summary": "The Terms of Use grant OpenAI permission to use Content to develop and improve the Services and push the opt-out to a help-center article. Neither the Terms nor the Privacy Policy promise default-off training, so the Free/Plus/Pro default rests on settings and help-center text rather than the contract.",
+      "quote": "We may use Content to provide, maintain, develop, and improve our Services, comply with applicable law, enforce our terms and policies, and keep our Services safe.",
+      "contractSource": "https://openai.com/policies/terms-of-use/",
+      "docSource": "https://help.openai.com/en/articles/7730893-data-controls-in-chatgpt"
+    },
+    {
+      "topic": "Feedback re-enables training on the whole conversation",
+      "severity": "carve-out",
+      "summary": "A thumbs-up or thumbs-down overrides an opt-out for that conversation: the entire thread, not just the rated response, can be used for training. The same page still describes feedback as a training vector after opt-out.",
+      "quote": "If you choose to provide feedback, the entire conversation associated with that feedback may be used to train our models.",
+      "docSource": "https://help.openai.com/en/articles/5722486"
+    },
+    {
+      "topic": "Ads personalization reaches past chats and memory on Free and Go",
+      "severity": "carve-out",
+      "summary": "The newest consumer data use is advertising: personalization can draw on the current thread, ad interactions and, since February 2026, past chats and memory. No consumer policy section describes this; it is disclosed only in the ads help article and the Ad Controls settings.",
+      "quote": "If ads personalization is turned on, ChatGPT may use select signals from your broader ChatGPT experience to make ads more relevant to you. If memory is on, ChatGPT may save and use memories and reference recent chats when selecting an ad.",
+      "docSource": "https://help.openai.com/en/articles/20001047-ads-and-privacy-controls-in-chatgpt"
+    },
+    {
+      "topic": "No ChatGPT plan delivers strict ZDR, including Enterprise",
+      "severity": "undefined-term",
+      "summary": "ZDR is defined only as an API data-retention control. ChatGPT Enterprise and Edu get retention controls and residency, and the Work docs explicitly deny strict ZDR when local computer access is on. Treating Enterprise as the consumer ZDR tier overstates what the documents offer.",
+      "quote": "Zero Data Retention (ZDR) and Modified Abuse Monitoring (MAM) are API data-retention controls.",
+      "docSource": "https://help.openai.com/en/articles/9047878-how-can-i-contact-sales"
+    },
+    {
+      "topic": "Default-on training extends to new surfaces without a plan-level choice",
+      "severity": "gap",
+      "summary": "Codex conversations and Daybreak Blue inherit or duplicate the on-by-default improvement setting, so a user who turns off Improve the model for everyone still has to find a second toggle for Daybreak Blue. The Data controls article documents this, but no policy page bounds which future surfaces inherit the default.",
+      "quote": "Daybreak Blue has a separate model improvement setting, similar to the one in ChatGPT. It is on by default, and you can turn it off to opt out of having your Daybreak Blue interactions used to improve our models.",
+      "docSource": "https://help.openai.com/en/articles/7730893-data-controls-in-chatgpt"
+    }
+  ],
+  "subprocessors": {
+    "listType": "public",
+    "url": "https://openai.com/policies/sub-processor-list/",
+    "noticeDays": 30,
+    "count": 16,
+    "summary": "The published list dated 2026-10-14 covers Customer Data under the DPA, meaning API, ChatGPT Business, Enterprise and Edu. Consumer ChatGPT conversations have no enumerated sub-processor row; the only consumer mention is that listed providers may host ChatGPT Sites pages and run classifiers on them for Pro and Plus users. ZDR organizations exclude Snowflake and Cinder.",
+    "namedVendors": [
+      "Cloudflare, Ltd.",
+      "Microsoft Corporation",
+      "CoreWeave, Inc.",
+      "Oracle Cloud Infrastructure",
+      "Google Cloud Platform",
+      "Amazon Web Services, Inc.",
+      "Cerebras",
+      "Snowflake, Inc.",
+      "TaskUs, LLC",
+      "Salesforce",
+      "Pylon Labs",
+      "Accenture International Limited",
+      "Fivetran, Inc.",
+      "Cinder Technologies, Inc.",
+      "WorkOS, Inc.",
+      "Merge API, Inc."
+    ]
+  },
+  "changelog": [
+    {
+      "date": "2026-12-10",
+      "title": "Ads, Go plan, Daybreak and Codex widen the consumer data surface while training stays opt-out",
+      "summary": "Compared with the 2026-05-27 snapshot, the Data Controls FAQ became Data controls in ChatGPT and now covers Codex, Daybreak Blue, locked chats and ads, while the separate Enterprise training article redirects into it. OpenAI added a Go plan and Free/Go advertising that personalizes from past chats and memory, changed Temporary Chat from deletion at 30 days to a possible 30-day safety copy, and formalized the safety-classifier carve-out for a limited subset of API customers. Managed workspaces stay training-off by default, with Healthcare and Academic Researchers added to that list.",
+      "sourceUrl": "https://help.openai.com/en/articles/7730893-data-controls-in-chatgpt",
+      "comparedTo": "2026-05-27",
+      "quotes": [
+        {
+          "label": "May 2026 snapshot",
+          "text": "Temporary Chats are deleted from our systems after 30 days."
+        },
+        {
+          "label": "Live (Dec 2026)",
+          "text": "OpenAI may keep a copy of a temporary chat for up to 30 days for safety purposes."
+        },
+        {
+          "label": "Live (Dec 2026)",
+          "text": "On personal workspaces with ChatGPT Free, Plus, or Pro, data sharing is enabled by default."
+        },
+        {
+          "label": "Live (Dec 2026)",
+          "text": "Ads may appear for users on the Free and Go plans. Plus, Pro, Business, Enterprise, and Edu accounts will not have ads."
+        }
+      ]
+    }
+  ]
+}

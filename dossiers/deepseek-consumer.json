@@ -1,0 +1,179 @@
+{
+  "providerId": "deepseek-consumer",
+  "lastUpdated": "2026-12-10",
+  "summary": "DeepSeek Chat stays high-risk: Inputs and Outputs may be used by default for de-identified service improvement, with an account-level toggle and a privacy email route for opt-out. Account, input and payment Personal Data are kept for the account lifetime, data is stored in mainland China, and no ZDR, DPA, SOC 2 report or HIPAA BAA is published. The February 10, 2026 Privacy Policy and March 27, 2026 Terms are still current; newer model and service-provider detail does not change the rating.",
+  "corporate": {
+    "entity": "Hangzhou DeepSeek Artificial Intelligence Co., Ltd.",
+    "jurisdiction": "China (mainland)",
+    "address": "Registered address in China; no street address published in the English policy",
+    "parentEntity": "No parent entity named in the reviewed primary documents",
+    "governingLaw": "Laws of the People's Republic of China in the mainland",
+    "disputeResolution": "Negotiation first; lawsuit in a court with jurisdiction over the registered office of Hangzhou DeepSeek Artificial Intelligence Co., Ltd.",
+    "privacyContact": "privacy@deepseek.com"
+  },
+  "sources": [
+    {
+      "title": "DeepSeek Privacy Policy",
+      "url": "https://cdn.deepseek.com/policies/en-US/deepseek-privacy-policy.html",
+      "role": "privacy",
+      "fetchMethod": "keenable",
+      "effectiveDate": "2026-02-10",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Last Update Feb 10, 2026, unchanged since the 2026-05-27 snapshot. Live text adds search-API keyword sharing, violation-based retention and the qualifier 'as permitted or required under applicable laws' to data destruction."
+    },
+    {
+      "title": "DeepSeek Terms of Use",
+      "url": "https://cdn.deepseek.com/policies/en-US/deepseek-terms-of-use.html",
+      "role": "terms",
+      "fetchMethod": "keenable",
+      "effectiveDate": "2026-03-27",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Last Update March 27, 2026. Section 4.3 permits minimal de-identified use of Inputs and Outputs with an opt-out toggle; section 2.5 preserves legal holds after deletion."
+    },
+    {
+      "title": "Model Mechanism and Training Methods of DeepSeek",
+      "url": "https://cdn.deepseek.com/policies/en-US/model-algorithm-disclosure.html",
+      "role": "other",
+      "fetchMethod": "keenable",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Says pre-training does not intentionally use account-linked personal data, while a small portion of optimization data may be based on user input."
+    },
+    {
+      "title": "DeepSeek Cookies Policy",
+      "url": "https://cdn.deepseek.com/policies/en-US/cookies-policy.html",
+      "role": "other",
+      "fetchMethod": "keenable",
+      "effectiveDate": "2026-07-16",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Effective 16 July, 2026; distinguishes session cookies from persistent cookies with stated expiration dates. It contains no model-training clause."
+    },
+    {
+      "title": "DeepSeek\u5f00\u653e\u5e73\u53f0\u9690\u79c1\u653f\u7b56 (Open Platform Privacy Policy)",
+      "url": "https://cdn.deepseek.com/policies/zh-CN/deepseek-open-platform-privacy-policy.html",
+      "role": "privacy",
+      "fetchMethod": "keenable",
+      "effectiveDate": "2026-11-11",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Reviewed only to confirm scope: the policy expressly excludes DeepSeek chat products including web, app and mini-program services, so its API training and shortest-necessary retention terms do not govern this surface."
+    },
+    {
+      "title": "Downloadable Terms of Use link formerly used by provider row",
+      "url": "https://chat.deepseek.com/downloads/DeepSeek%20Terms%20of%20Use.html",
+      "role": "terms",
+      "fetchMethod": "firecrawl",
+      "retrieved": "2026-12-10",
+      "status": "dead",
+      "notes": "HTTP 403 via curl; Keenable reported a different page; Firecrawl followed a redirect to https://chat.deepseek.com/sign_in, which links to the canonical CDN Terms. Not a direct legal document."
+    },
+    {
+      "title": "Unofficial deepseek-en.com privacy mirror",
+      "url": "https://deepseek-en.com/privacy-policy.html",
+      "role": "privacy",
+      "fetchMethod": "html",
+      "retrieved": "2026-12-10",
+      "status": "dead",
+      "notes": "HTTP 404 via curl on 2026-12-10; the CDN policy is live."
+    }
+  ],
+  "matrix": [
+    {
+      "label": "DeepSeek Chat (web and app)",
+      "processor": "Hangzhou DeepSeek Artificial Intelligence Co., Ltd.",
+      "training": "On by default. Terms section 4.3 permits minimal de-identified use of Inputs and Outputs; the stated opt-out is the account-level \"Improve the model for everyone\" toggle, with rights requests to privacy@deepseek.com.",
+      "retention": "Account, input and payment Personal Data are kept for as long as the account exists; chat history can be copied or deleted in settings, ToU section 2.5 preserves legally required records, and violation records may be kept as necessary.",
+      "zdr": "No ZDR tier, retention-control tier or enterprise agreement published for chat.",
+      "hipaa": "No HIPAA BAA published.",
+      "notes": "The same account can also access the API; the chat toggle is not an API-parameter opt-out.",
+      "sourceUrl": "https://cdn.deepseek.com/policies/en-US/deepseek-terms-of-use.html"
+    },
+    {
+      "label": "Website cookies and analytics",
+      "processor": "Hangzhou DeepSeek Artificial Intelligence Co., Ltd.",
+      "training": "The cookie policy has no model-training clause; global Privacy Policy terms govern chat inputs.",
+      "retention": "Session cookies expire when the browser closes; persistent cookies remain until their stated expiration date.",
+      "zdr": "Not applicable; no ZDR commitment.",
+      "hipaa": "No HIPAA BAA published.",
+      "notes": "The Privacy Policy separately says analytics providers analyse data and third-party search APIs receive input keywords.",
+      "sourceUrl": "https://cdn.deepseek.com/policies/en-US/cookies-policy.html"
+    }
+  ],
+  "contractGaps": [
+    {
+      "topic": "\"Minimal extent\" training is not a no-training promise",
+      "severity": "undefined-term",
+      "summary": "The Terms allow de-identified Inputs and Outputs to be used to operate, develop and improve services, but do not define 'minimal extent' or promise that particular chats are excluded. The model disclosure similarly says only a small portion of optimization data may be based on user input.",
+      "quote": "Under the premise of secure encryption technology processing, strict de-identification rendering, and irreversibility to identify specific individuals, we may, to a minimal extent, use Inputs and Outputs to provide, maintain, operate, develop or improve the Services or the underlying technologies supporting the Services.",
+      "contractSource": "https://cdn.deepseek.com/policies/en-US/deepseek-terms-of-use.html",
+      "docSource": "https://cdn.deepseek.com/policies/en-US/model-algorithm-disclosure.html"
+    },
+    {
+      "topic": "Account-lifetime retention coexists with chat-history deletion",
+      "severity": "conflict",
+      "summary": "The Privacy Policy says account, input and payment data are kept while the account exists, while the Choices section offers chat-history deletion and the Terms permit legal holds after account deletion. The documents do not say which stored copies survive an individual chat deletion.",
+      "quote": "For example, when we process your Personal Data to provide you with the Services, we keep this Personal Data for as long as you have an account. This Personal Data includes your account Personal Data, input and payment Personal Data.",
+      "contractSource": "https://cdn.deepseek.com/policies/en-US/deepseek-privacy-policy.html",
+      "docSource": "https://cdn.deepseek.com/policies/en-US/deepseek-terms-of-use.html"
+    },
+    {
+      "topic": "PRC storage with generic cross-border safeguards",
+      "severity": "gap",
+      "summary": "The Privacy Policy requires direct collection, processing and storage in the People's Republic of China, then promises only generic 'appropriate safeguards' for outbound transfers. It names no transfer mechanism, recipient list or data-localization exception for chat data.",
+      "quote": "The Personal Data we collect from you may be stored on a server located outside of the country where you live. To provide you with our services, we directly collect, process and store your Personal Data in People's Republic of China.",
+      "contractSource": "https://cdn.deepseek.com/policies/en-US/deepseek-privacy-policy.html",
+      "docSource": "https://cdn.deepseek.com/policies/zh-CN/deepseek-open-platform-privacy-policy.html"
+    },
+    {
+      "topic": "Third-party search APIs receive input keywords",
+      "severity": "gap",
+      "summary": "The live Privacy Policy specifies that input keywords are shared with third-party APIs used for search services, but it names neither the providers nor their retention periods or locations. The API-specific Chinese policy later limits cross-border transfer, but expressly excludes chat.",
+      "quote": "We integrate third-party APIs to provide search services, and we will share your input keywords to provide these services.",
+      "contractSource": "https://cdn.deepseek.com/policies/en-US/deepseek-privacy-policy.html",
+      "docSource": "https://cdn.deepseek.com/policies/zh-CN/deepseek-open-platform-privacy-policy.html"
+    }
+  ],
+  "subprocessors": {
+    "listType": "silent",
+    "summary": "No named or versioned public subprocessor list, notice period or objection window was found. The Privacy Policy names vendor categories including communications, analytics, support and safety monitoring, and says third-party search APIs receive input keywords, without naming providers."
+  },
+  "changelog": [
+    {
+      "date": "2026-12-10",
+      "title": "Training disclosure clarifies data sources",
+      "summary": "Compared with the 2026-05-27 snapshot, the live Model Mechanism disclosure distinguishes pre-training from optimization: it denies intentional account-linked personal data in pre-training but says a small portion of optimization data may be based on user input. The Privacy Policy and Terms dates did not change.",
+      "sourceUrl": "https://cdn.deepseek.com/policies/en-US/model-algorithm-disclosure.html",
+      "comparedTo": "2026-05-27",
+      "quotes": [
+        {
+          "label": "Pre-training",
+          "text": "The pre-training phase does not require personal information for training. Therefore, we do not intentionally collect personal information to associate with any specific account or individual, nor do we proactively use it to train our models."
+        },
+        {
+          "label": "Optimization training",
+          "text": "These question-answer pairs are produced by our research team, with a small portion potentially based on user input."
+        }
+      ]
+    },
+    {
+      "date": "2026-12-10",
+      "title": "Privacy policy adds provider and retention detail",
+      "summary": "The page still says Last Update: Feb 10, 2026, but live text is more specific than the archived May snapshot about search-API keyword sharing and violation-based retention. Neither change narrows training, PRC storage or account-lifetime retention, so the high-risk rating stands.",
+      "sourceUrl": "https://cdn.deepseek.com/policies/en-US/deepseek-privacy-policy.html",
+      "comparedTo": "2026-05-27",
+      "quotes": [
+        {
+          "label": "Service Providers",
+          "text": "We integrate third-party APIs to provide search services, and we will share your input keywords to provide these services."
+        },
+        {
+          "label": "Retention",
+          "text": "If you violate any of our terms, policies or guidelines, we may keep your Personal Data as necessary to process the violation."
+        }
+      ]
+    }
+  ]
+}

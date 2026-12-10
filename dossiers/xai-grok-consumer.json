@@ -1,0 +1,251 @@
+{
+  "providerId": "xai-grok-consumer",
+  "lastUpdated": "2026-12-10",
+  "summary": "Consumer Grok still trains on conversations by default with an opt-out toggle, keeps chats until deleted, and offers no ZDR. The October 27, 2026 rewrite renamed the company to SpaceX Super Intelligence LLC and kept the same controls, but three things shifted: the no-sale promise is now limited to statutory definitions of 'sell', a separate X-Subscription terms document lets opted-out content still be used for safety and lets the toggle cover 'third-party models', and Grok on X remains governed by X Corp with its own data-sharing settings. The rating stays Caution.",
+  "corporate": {
+    "entity": "SpaceX Super Intelligence LLC (SpaceXSI; formerly SpaceXAI LLC and X.AI LLC)",
+    "jurisdiction": "United States (Nevada LLC; principal place of business Austin, Texas)",
+    "address": "800 W Cesar Chavez St., Austin, TX 78701, USA",
+    "governingLaw": "Texas; consumer disputes go to courts in Tarrant County or Wichita County, Texas, with arbitration if the forum clause fails",
+    "disputeResolution": "Texas courts in Tarrant County or Wichita County, arbitration as fallback; class-action waiver to the extent permitted by law",
+    "euUkRep": "Lionheart Squared Limited, Fordingbridge, UK; Lionheart Squared (Europe) Ltd, Dublin, Ireland; Lionheart Squared Switzerland SarL, Geneva",
+    "privacyContact": "https://x.ai/privacy-portal/ (privacy portal; Data Protection Officer reachable there)"
+  },
+  "sources": [
+    {
+      "title": "Terms of Service — Consumer",
+      "url": "https://spacexsi.com/legal/terms-of-service",
+      "role": "terms",
+      "fetchMethod": "keenable",
+      "effectiveDate": "2026-10-27",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Covers Grok, Grokipedia and individual services; the October 27 revision changed only the entity name from SpaceXAI LLC to SpaceX Super Intelligence LLC."
+    },
+    {
+      "title": "Consumer FAQs",
+      "url": "https://spacexsi.com/legal/faq",
+      "role": "faq",
+      "fetchMethod": "keenable",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Page date still May 12, 2025, but body text now uses SpaceXSI naming and narrows the no-sale answer."
+    },
+    {
+      "title": "Privacy Policy",
+      "url": "https://spacexsi.com/legal/privacy-policy",
+      "role": "privacy",
+      "fetchMethod": "html",
+      "effectiveDate": "2026-10-27",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Excludes API data and X-platform use; lists targeted advertising as a cookie purpose; names Lionheart Squared as UK/EU/Swiss representatives."
+    },
+    {
+      "title": "X Help Center — About Grok",
+      "url": "https://help.x.com/en/using-x/about-grok",
+      "role": "faq",
+      "fetchMethod": "keenable",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Published 2026-12-03. Sets out X's data sharing with xAI for training and fine-tuning, the 'Data sharing and personalization' opt-out, 30-day deletion, and Grok Bot retention for the life of the Bot account."
+    },
+    {
+      "title": "X Privacy Policy",
+      "url": "https://x.com/en/privacy",
+      "role": "privacy",
+      "fetchMethod": "keenable",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Confirms recipients may train their own AI models on shared data unless the user opts out."
+    },
+    {
+      "title": "X-Subscription Consumer Terms of Service",
+      "url": "https://spacexsi.com/legal/x-subscription-terms-of-service",
+      "role": "terms",
+      "fetchMethod": "html",
+      "effectiveDate": "2026-10-27",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Separate consumer terms for X-subscription-linked Grok, Grok Bot and Cursor; adds 'third-party models' to the training toggle and a safety/evaluation carve-out. States Grok on X is not governed by it."
+    },
+    {
+      "title": "Grok website and apps FAQ",
+      "url": "https://docs.grok.com/grok/faq",
+      "role": "faq",
+      "fetchMethod": "native-md",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Product docs for grok.com, iOS and Android; states deleted chats and files leave systems within standard retention windows absent legal or safety holds."
+    }
+  ],
+  "matrix": [
+    {
+      "label": "Grok.com and mobile apps (signed in)",
+      "processor": "SpaceXSI",
+      "training": "On by default; opt out in Settings → Data Controls → 'Improve the model' (mobile) or Settings → Data → 'Improve the Model' (web)",
+      "retention": "Until deleted; deletion queued and removed within 30 days unless de-identified or held for safety, security, or law",
+      "zdr": "Not available",
+      "hipaa": "Not offered",
+      "notes": "Terms grant a perpetual, sublicensable licence to User Content 'for any purpose'; opt-out is forward-looking and feedback still trains.",
+      "sourceUrl": "https://spacexsi.com/legal/terms-of-service"
+    },
+    {
+      "label": "Grok.com without signing in",
+      "processor": "SpaceXSI",
+      "training": "On, with no opt-out outside the EU/UK; user grants 'full rights' to the data for product development and training",
+      "retention": "Not retained for the user's own use after the session; otherwise kept on an anonymous basis",
+      "zdr": "Not available",
+      "hipaa": "Not offered",
+      "notes": "The FAQ carves out EU/UK users from the no-opt-out rule but does not describe a control for other regions.",
+      "sourceUrl": "https://spacexsi.com/legal/faq"
+    },
+    {
+      "label": "Private Chat",
+      "processor": "SpaceXSI",
+      "training": "Not used for training",
+      "retention": "Removed within 30 days; history not viewable by the user after the session",
+      "zdr": "Not ZDR; 30-day deletion queue still applies",
+      "notes": "Unavailable in grok.com Build mode.",
+      "sourceUrl": "https://spacexsi.com/legal/faq"
+    },
+    {
+      "label": "grok.com Build mode",
+      "processor": "SpaceXSI",
+      "training": "Only if the 'improve the model' toggle is on; Build chats and sessions may then improve products and models",
+      "retention": "Chats and build sessions retained for app continuity across sessions; Private Chat not available",
+      "zdr": "Not available",
+      "notes": "Developer-facing Grok Build TUI is separate and lets users disable code-data retention or rely on ZDR.",
+      "sourceUrl": "https://docs.grok.com/developers/faq/security"
+    },
+    {
+      "label": "Grok on X",
+      "processor": "X Corp (X Internet Unlimited Company) sharing with xAI",
+      "training": "On by default; X shares public posts and Grok interactions, inputs and results with xAI to train and fine-tune models",
+      "retention": "Until deleted; X removes deleted conversations within 30 days unless needed for security or legal reasons",
+      "zdr": "Not available",
+      "notes": "Governed by the X Terms of Service and X Privacy Policy, not SpaceXSI's. Opt-out is under Privacy & Safety → Data sharing and personalization → Grok & Third-party Collaborators.",
+      "sourceUrl": "https://help.x.com/en/using-x/about-grok"
+    },
+    {
+      "label": "Grok Bot in X Chat",
+      "processor": "SpaceXSI with Anysphere/Cursor components",
+      "training": "Controlled by the same X privacy toggle; opting out stops training use",
+      "retention": "Until deleted; otherwise retained for the life of the Grok Bot account",
+      "zdr": "Not available",
+      "notes": "Grok Bot use is governed by the Cursor Privacy Policy; Anysphere passes Input to third-party model providers but bars them from training on it.",
+      "sourceUrl": "https://help.x.com/en/using-x/about-grok"
+    },
+    {
+      "label": "X-Subscription (X Premium-linked Grok)",
+      "processor": "SpaceXSI",
+      "training": "Opt-out toggle covers 'our models or third-party models'; opted-out content may still be used for safety, security and evaluation",
+      "retention": "Private chats and deletion requests removed within 30 days except as required by law",
+      "zdr": "Not available",
+      "notes": "Separate October 27, 2026 terms; expressly excludes Grok used on the X platform itself.",
+      "sourceUrl": "https://spacexsi.com/legal/x-subscription-terms-of-service"
+    }
+  ],
+  "contractGaps": [
+    {
+      "topic": "No-sale promise narrowed to statutory definitions",
+      "severity": "gap",
+      "summary": "The consumer FAQ used to promise no sale and no sharing for marketing or advertising. It now says only that xAI does not sell data 'as defined by applicable laws', which leaves sharing that falls outside a statutory sale definition unaddressed, and the Privacy Policy separately lists targeted advertising as a cookie purpose.",
+      "quote": "No. We do not sell your data to third parties as defined by applicable laws.",
+      "docSource": "https://spacexsi.com/legal/faq"
+    },
+    {
+      "topic": "Perpetual licence for any purpose survives the training opt-out",
+      "severity": "conflict",
+      "summary": "Turning off 'Improve the model' only stops new conversations from training the models. The licence grant in the same section is irrevocable and perpetual and covers public display, derivative works, and distribution for any purpose, so opt-out does not withdraw rights already granted over submitted content.",
+      "quote": "you grant an irrevocable, perpetual, transferable, sublicensable, royalty-free, and worldwide right to SpaceXSI to use, copy, store, modify, process, adapt, transmit, distribute, reproduce, publish, upload, download, display in public forums, list information regarding, make derivative works of, and distribute such Content, including anything referenced therein, in any and all media or distribution methods now known or later developed, for any purpose",
+      "contractSource": "https://spacexsi.com/legal/terms-of-service",
+      "docSource": "https://spacexsi.com/legal/faq"
+    },
+    {
+      "topic": "Two consumer documents disagree on what opt-out covers",
+      "severity": "conflict",
+      "summary": "The main Consumer Terms tie the toggle to 'our models' and say nothing about post-opt-out safety use. The X-Subscription terms extend the same toggle to 'third-party models' and state that opted-out content may still be used for safety, security and evaluation. Which document applies depends on how the user reached Grok.",
+      "quote": "Even if you opt out of having your User Content used for model training, we may still use your User Content for safety security and evaluation purposes, including to improve our safety, security and moderation systems",
+      "contractSource": "https://spacexsi.com/legal/x-subscription-terms-of-service",
+      "docSource": "https://spacexsi.com/legal/terms-of-service"
+    },
+    {
+      "topic": "No opt-out for signed-out users outside the EU/UK",
+      "severity": "carve-out",
+      "summary": "Signed-out use is excluded from the training control in every region except the EU and UK, and the user grants full training rights by using the service. The FAQ states the regional limit without describing any alternative control.",
+      "quote": "in some regions (excluding the EU/UK), when you use Grok without logging in, you won’t have the option to opt out of model training",
+      "docSource": "https://spacexsi.com/legal/faq"
+    },
+    {
+      "topic": "Grok on X has no xAI-set retention period",
+      "severity": "gap",
+      "summary": "For Grok used on X, xAI publishes no retention rule of its own; the only figure is X's 30-day deletion window for conversations the user deletes. Retention of undeleted Grok interactions on X remains unstated in either policy.",
+      "quote": "Deleted conversations are removed from our systems within 30 days, unless we have to keep them for security or legal reasons.",
+      "docSource": "https://help.x.com/en/using-x/about-grok"
+    }
+  ],
+  "subprocessors": {
+    "listType": "public",
+    "url": "https://spacexsi.com/legal/subprocessor-list",
+    "count": 24,
+    "summary": "The published SpaceXSI list covers Grok.com, the apps and the API with 24 vendors and a 15-day change notice in the DPA. It does not cover X Corp's own vendors for Grok on X, which X does not publish.",
+    "namedVendors": [
+      "AWS",
+      "Axiom",
+      "Chronosphere",
+      "ClickHouse",
+      "Cloudflare",
+      "Elasticsearch",
+      "Google Cloud",
+      "GrowthBook",
+      "Hive",
+      "Hubspot",
+      "LiveKit",
+      "MongoDB, Inc",
+      "Okta",
+      "Oracle",
+      "Paypal (Braintree)",
+      "Sentry",
+      "Stripe",
+      "Twilio",
+      "Vercel",
+      "Wiz",
+      "WorkOS",
+      "SpaceXSI Affiliates",
+      "SpaceXSI Subsidiary",
+      "Zendesk"
+    ]
+  },
+  "changelog": [
+    {
+      "date": "2026-12-10",
+      "title": "Consumer docs rename to SpaceXSI, narrow the no-sale promise, and add X-Subscription terms",
+      "summary": "Compared with the 2026-05-27 snapshot, every consumer document now names SpaceX Super Intelligence LLC, and the October 27, 2026 revision itself was a pure rename from SpaceXAI LLC. Substantive changes since May: the FAQ no-sale answer is limited to statutory sale definitions, and a new X-Subscription terms document extends the training toggle to third-party models while adding a safety-use carve-out. The Privacy Policy already listed targeted advertising as a cookie purpose in May and still does. Training default (on), retention (until deleted, 30-day deletion queue) and ZDR (none) are unchanged, so the Caution rating stands.",
+      "sourceUrl": "https://spacexsi.com/legal/faq",
+      "comparedTo": "2026-05-27",
+      "quotes": [
+        {
+          "label": "May 2026 snapshot",
+          "text": "No. We do not sell your data or share it with third parties for marketing or advertising purposes."
+        },
+        {
+          "label": "Live (December 2026)",
+          "text": "No. We do not sell your data to third parties as defined by applicable laws."
+        },
+        {
+          "label": "October 12, 2026 Consumer Terms",
+          "text": "SpaceXAI LLC is a Nevada company, with its principal place of business at 800 W Cesar Chavez St., Austin, TX 78701, USA."
+        },
+        {
+          "label": "October 27, 2026 Consumer Terms",
+          "text": "SpaceX Super Intelligence LLC is a Nevada company, with its principal place of business at 800 W Cesar Chavez St., Austin, TX 78701, USA."
+        },
+        {
+          "label": "X-Subscription Terms (new)",
+          "text": "When logged into our Service, you can select whether or not you want us to use your User Content to improve our products and services and train our models or third-party models."
+        }
+      ]
+    }
+  ]
+}
