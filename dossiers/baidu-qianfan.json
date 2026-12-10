@@ -1,0 +1,193 @@
+{
+  "providerId": "baidu-qianfan",
+  "lastUpdated": "2026-12-10",
+  "summary": "Baidu's international Qianfan API sits on two documents that pull in opposite directions. The Baidu AI Cloud International Product and Service Terms, updated 2 September 2025, authorise Baidu to use and store AI Content to 'develop, enhance, and improve AI services and their underlying technologies' and to use non-personal AI Content to enhance its machine learning and AI technologies, with storage in data centres outside your region. The Qianfan User Agreement, updated 25 March 2026, says inputs and outputs are used only to perform your service requirements and that Baidu 'will not conduct any unauthorized use and disclosure'. Product Terms §1.1 makes a supplementary agreement win where the two conflict, so the narrower Qianfan text should govern inference traffic, yet the broader grant remains in the published set and no sentence anywhere says the models are not trained on inputs. Neither document gives an API retention period; the User Agreement disclaims any storage obligation. The international Privacy Policy adds a location fact the row did not carry: part of the personal data is stored on servers in China. Training is on by default with no documented opt-out, and the wording is improvement rather than a named training permission, which keeps the row at Caution.",
+  "corporate": {
+    "entity": "Baidu Holdings Limited",
+    "jurisdiction": "Hong Kong",
+    "address": "Suite 301-302, 3/F, Great Eagle Centre, 23 Harbour Road, Wan Chai, Hong Kong (Privacy Policy contact block)",
+    "parentEntity": "Baidu Holdings Limited contracts directly for Baidu AI Cloud International (Product Terms §2.1) and operates Qianfan 'and/or its affiliates' (Qianfan User Agreement §1). No ultimate parent is named in the reviewed documents.",
+    "governingLaw": "Laws of Hong Kong, China, without regard to conflict-of-laws provisions (Product Terms §4.8)",
+    "disputeResolution": "Exclusive jurisdiction of the Hong Kong courts and Hong Kong law, under both the Product and Service Terms §4.8 and the Qianfan User Agreement §18.1.",
+    "privacyContact": "Contact details are given in the Privacy Policy §7.5 and the site ticket service; the postal address is the Hong Kong office above."
+  },
+  "sources": [
+    {
+      "title": "Baidu AI Cloud International Product and Service Terms",
+      "url": "https://intl.cloud.baidu.com/en/doc/Agreements/s/bmesahnjh-intl-en",
+      "role": "terms",
+      "fetchMethod": "html",
+      "effectiveDate": "2025-09-02",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Updated at 2025-09-02. Fetched with curl; the page is server-rendered HTML. §1.1 sets the precedence rule for supplementary agreements, §2.1 names Baidu Holdings Limited, §3A.3 grants the AI-content improvement and cross-border storage rights, §4.8 sets Hong Kong law and courts."
+    },
+    {
+      "title": "User Agreement for Baidu Qianfan Large Model Service and Agent Development Platform",
+      "url": "https://intl.cloud.baidu.com/en/doc/qianfan/s/Cmn5zc5tn",
+      "role": "terms",
+      "fetchMethod": "html",
+      "effectiveDate": "2026-03-25",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Updated at 2026-03-25; the agreement's own effective-date field is blank. The Qianfan-specific agreement. §5.1(6) limits input and output use to performing the user's service requirements; §5.1(7) permits cross-border processing; §8 disclaims any storage obligation; §12.3 authorises use of data for service performance optimisation, troubleshooting and risk control with a feedback-based refusal route; §18.1 sets Hong Kong law and exclusive Hong Kong court jurisdiction."
+    },
+    {
+      "title": "Baidu AI Cloud International Privacy Policy",
+      "url": "https://intl.cloud.baidu.com/en/doc/Agreements/s/Plr0fi68q-intl-en",
+      "role": "privacy",
+      "fetchMethod": "html",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "No update date printed on the page. §3 lists sharing with affiliates and designated service providers by category and names no vendors; §4.1 says personal data may be transferred to where Baidu affiliates are located 'with part of your personal information stored on servers in China'; §5 sets retention at the life of the account."
+    },
+    {
+      "title": "百度智能云隐私政策 (Baidu AI Cloud China Privacy Policy)",
+      "url": "https://cloud.baidu.com/doc/Agreements/s/Plr0fi68q",
+      "role": "privacy",
+      "fetchMethod": "html",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Mainland counterpart, fetched with curl. §用户业务数据 says Baidu does not access, use or disclose business data without authorisation outside the agreement, specific product rules, requested troubleshooting or legal compulsion; §7 limits personal information storage to the PRC and sets the shortest-necessary retention rule."
+    },
+    {
+      "title": "百度智能云用户服务协议 (Baidu AI Cloud China User Service Agreement)",
+      "url": "https://cloud.baidu.com/doc/Agreements/s/yjwvy1x03",
+      "role": "terms",
+      "fetchMethod": "html",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "The mainland master agreement. Improvement language in it is attached to account information and user support data, not to business data or model training. The public doc centre lists no Qianfan-specific mainland product agreement."
+    }
+  ],
+  "matrix": [
+    {
+      "label": "Qianfan inference APIs (international)",
+      "processor": "Baidu Holdings Limited (Hong Kong), with processing by affiliates and partners in other jurisdictions",
+      "training": "Conflicting. The Qianfan User Agreement §5.1(6) says inputs and outputs are your data, used only under your account, and that 'except for performing your service requirements, we will not conduct any unauthorized use and disclosure'. The Product and Service Terms §3A.3.1 authorise use and storage of AI Content 'to develop, enhance, and improve AI services and their underlying technologies', and §3A.3.2 authorises non-personal AI Content to 'enhance the machine learning and AI technologies'. §1.1 makes the Qianfan agreement prevail where the two conflict, but the broader grant is still published and neither document names model training.",
+      "retention": "No period. The User Agreement says Baidu has no obligation to store, maintain or provide copies of Your Content, and the Privacy Policy keeps personal data while the account exists. Nothing states how long a completed inference request or its output is kept.",
+      "zdr": "Not documented. No zero-retention tier, parameter or separate agreement is published, and the storage disclaimer is not a deletion commitment.",
+      "hipaa": "No BAA or health-data addendum is published; the product terms put the compliance burden for end-user data on the customer.",
+      "notes": "The improvement right is the reason the row is not Guarded, and the precedence rule is the reason it is not High Risk. A customer who needs certainty has to rely on a bespoke contract, which the terms allow but do not describe.",
+      "sourceUrl": "https://intl.cloud.baidu.com/en/doc/qianfan/s/Cmn5zc5tn"
+    },
+    {
+      "label": "AI content handling under the general AI product terms",
+      "processor": "Baidu Holdings Limited (Hong Kong) and its affiliates",
+      "training": "Granted by §3A.3.1 and §3A.3.2, subject to applicable law. The grant covers AI Content processed through AI services, which includes inputs and outputs, and separates personal data (improvement of services and underlying technologies) from non-personal data (machine learning and AI technologies).",
+      "retention": "Use and storage are authorised for the improvement purposes with no period. §3A.3.3 permits transfer and storage of AI Content in data centres outside the region where the AI service is used.",
+      "zdr": "None. The only deletion route in the same section is customer-driven: if applicable law requires deletion of AI Content stored within the AI service, 'you must notify Baidu AI Cloud'.",
+      "hipaa": "No BAA; customers must obtain end-user consent for processing, storage, usage and transfer of AI Content (§3A.4).",
+      "notes": "This is the clause the row's training entry was written from. Read alone it supports training-on-by-default; read with §1.1 and the Qianfan agreement it is displaced for Qianfan traffic.",
+      "sourceUrl": "https://intl.cloud.baidu.com/en/doc/Agreements/s/bmesahnjh-intl-en"
+    },
+    {
+      "label": "Account, billing and personal data (international)",
+      "processor": "Baidu Holdings Limited (Hong Kong), affiliates and designated service providers",
+      "training": "Not addressed. The Privacy Policy's purposes are registration, service delivery, risk control, sanctions screening, legal compliance and consented marketing; model training is not among them.",
+      "retention": "As long as you maintain an account, plus legal, tax, accounting and dispute reasons, then deletion or anonymisation.",
+      "zdr": "Not applicable to account records. Withdrawal and deletion requests go through the section 7 rights route.",
+      "hipaa": "No BAA.",
+      "notes": "Part of this personal data is stored on servers in China, and transfers go to wherever Baidu affiliates are located. The policy does not separate account data from API content in its location statement.",
+      "sourceUrl": "https://intl.cloud.baidu.com/en/doc/Agreements/s/Plr0fi68q-intl-en"
+    },
+    {
+      "label": "Baidu Qianfan, mainland China (contrast: separate contract and entity)",
+      "processor": "Baidu AI Cloud (百度智能云), PRC",
+      "training": "Not addressed for API data. The mainland Privacy Policy protects 用户业务数据 from unauthorised access, use or disclosure but says nothing about training, and the mainland user agreement's improvement language covers account information and user support data only.",
+      "retention": "No API period. Personal information is kept for the shortest necessary period and stored in the PRC; business data storage depends on the specific product rules, which the public doc centre does not publish for Qianfan.",
+      "zdr": "Not documented.",
+      "hipaa": "No BAA.",
+      "notes": "China-only storage with no training statement: Caution under the audit precedent for documents that do not address training, High Risk under the README's literal China-storage rule. Under either reading, no mainland page is added in this release.",
+      "sourceUrl": "https://cloud.baidu.com/doc/Agreements/s/Plr0fi68q"
+    }
+  ],
+  "contractGaps": [
+    {
+      "topic": "The improvement right and the service-provision limit contradict each other",
+      "severity": "conflict",
+      "summary": "The AI product terms grant Baidu a right to use and store AI Content to develop and improve the AI services and their underlying technologies, and to enhance its machine-learning technologies. The Qianfan agreement says inputs and outputs are used only under the customer's account for its service requirements and that Baidu will not conduct unauthorised use or disclosure. Product Terms §1.1 says a supplementary agreement prevails on the portion it governs, which points to the Qianfan text, but no document resolves the overlap explicitly and no sentence reconciles 'develop and improve' with 'only for your service requirements'.",
+      "quote": "If any conflict or inconsistency between the product terms and any supplementary agreements occurs, the supplementary agreements shall prevail over the product terms solely concerning the portion of the products governed by such conflicting supplementary agreements.",
+      "contractSource": "https://intl.cloud.baidu.com/en/doc/Agreements/s/bmesahnjh-intl-en",
+      "docSource": "https://intl.cloud.baidu.com/en/doc/qianfan/s/Cmn5zc5tn"
+    },
+    {
+      "topic": "Optimisation authorisation carries only a feedback-based refusal",
+      "severity": "carve-out",
+      "summary": "The Qianfan agreement authorises Baidu to apply relevant data to service performance optimisation, system troubleshooting and risk control. The only refusal route is to 'provide feedback' through the method agreed in the agreement, which is a support channel rather than a setting, parameter or contractual opt-out, and the clause does not define what data is in scope.",
+      "quote": "you have fully acknowledged and agreed to authorize us to apply relevant data to service performance optimization, system troubleshooting and risk control management on the premise of processing data related to the Services in a manner compliant with applicable laws and regulations. If you refuse such data processing methods, you may provide feedback to us in accordance with the method agreed in this Agreement.",
+      "contractSource": "https://intl.cloud.baidu.com/en/doc/qianfan/s/Cmn5zc5tn"
+    },
+    {
+      "topic": "No retention period and no storage obligation for API content",
+      "severity": "undefined-term",
+      "summary": "The Qianfan agreement disclaims any obligation to store, maintain or provide copies of Your Content and warns that content may be lost. The Privacy Policy sets retention by account life and legal need for personal data. Neither states a period for prompts, outputs, uploaded knowledge documents or datasets, so a customer cannot tell whether a request survives the call or for how long.",
+      "quote": "You understand and agree that we have no obligation to store, maintain or provide you with copies of Your Content.",
+      "contractSource": "https://intl.cloud.baidu.com/en/doc/qianfan/s/Cmn5zc5tn"
+    },
+    {
+      "topic": "No DPA, subprocessor list or zero-retention option",
+      "severity": "gap",
+      "summary": "The published set is the International Terms of Use, the Product and Service Terms, the User Service Agreement, billing and order agreements, a cookies statement and a privacy policy. There is no data-processing addendum, no named subprocessor list with notice or objection rights, and no zero-retention option. Sharing is described by category only, and the privacy policy says affiliates and their designated service providers may further subcontract.",
+      "quote": "Some third-party service providers may further subcontract certain service components provided to us to other service providers",
+      "contractSource": "https://intl.cloud.baidu.com/en/doc/Agreements/s/Plr0fi68q-intl-en"
+    },
+    {
+      "topic": "'Performing your service requirements' is never defined",
+      "severity": "undefined-term",
+      "summary": "The phrase is the outer limit on use of inputs and outputs in the Qianfan agreement, and it is also used to justify cross-border processing. No document defines whether cache construction, abuse review, evaluation runs, safety review or product analytics count. With §3A.3 sitting above it, the ambiguity is what a lawyer would argue about first.",
+      "quote": "Except for performing your service requirements, we will not conduct any unauthorized use and disclosure.",
+      "contractSource": "https://intl.cloud.baidu.com/en/doc/qianfan/s/Cmn5zc5tn"
+    }
+  ],
+  "subprocessors": {
+    "listType": "silent",
+    "summary": "No subprocessor list is published. The international Privacy Policy describes sharing with affiliates and their designated service providers, plus payment, customer-service and risk-control vendors, by category only, and permits further subcontracting. The mainland policy points to a separate third-party sharing notice for the app, which is not an API inference list. No notice period or objection right is offered on either surface.",
+    "namedVendors": []
+  },
+  "changelog": [
+    {
+      "date": "2026-12-10",
+      "title": "Two agreements grant and restrict improvement use of the same inputs",
+      "summary": "The row's training detail quoted only the Product and Service Terms §3A.3. The Qianfan User Agreement, updated 25 March 2026, says inputs and outputs are used only for the customer's service requirements, and Product Terms §1.1 makes that agreement prevail where the two conflict. Nothing in either document names model training, so the wording is improvement, not a training permission, and the row stays at Caution.",
+      "sourceUrl": "https://intl.cloud.baidu.com/en/doc/qianfan/s/Cmn5zc5tn",
+      "comparedTo": "2026-09-30",
+      "quotes": [
+        {
+          "label": "Qianfan User Agreement §5.1(6)",
+          "text": "When you use the Qianfan Platform for model inference services, the Input and Output, as well as various knowledge documents and data sets uploaded to the Platform, are your data and are only for use under your Unified Account in our Services. Except for performing your service requirements, we will not conduct any unauthorized use and disclosure."
+        }
+      ]
+    },
+    {
+      "date": "2026-12-10",
+      "title": "International privacy policy discloses China-hosted personal data",
+      "summary": "The row recorded location as unspecified. The international Privacy Policy says personal data may be transferred to where Baidu AI Cloud or its affiliates are located, with part of it stored on servers in China. The AI product terms separately allow AI Content to be transferred and stored in data centres outside the region of use. The policy does not say whether API prompts sit in that China-stored portion.",
+      "sourceUrl": "https://intl.cloud.baidu.com/en/doc/Agreements/s/Plr0fi68q-intl-en",
+      "comparedTo": "2026-09-30",
+      "quotes": [
+        {
+          "label": "Cross-border storage",
+          "text": "To achieve this, your personal data may be transferred to the country/region where Baidu AI Cloud or its affiliates are located, with part of your personal information stored on servers in China."
+        }
+      ]
+    },
+    {
+      "date": "2026-12-10",
+      "title": "Mainland Qianfan publishes no training statement for API data",
+      "summary": "The mainland Privacy Policy says Baidu will not access, use or disclose 用户业务数据 without authorisation outside the agreement, specific product rules, requested troubleshooting or legal compulsion, and limits personal information storage to the PRC. It does not address training. The mainland user agreement's improvement clause covers account information and user support data, not business data. A separate mainland page would be Caution under the silent-training precedent and High Risk under the literal China-storage rule.",
+      "sourceUrl": "https://cloud.baidu.com/doc/Agreements/s/Plr0fi68q",
+      "comparedTo": "2026-09-30",
+      "quotes": [
+        {
+          "label": "Business data",
+          "text": "百度智能云作为中立的技术服务提供者，会严格执行您的委托和指示，除按与您协商一致或依据特定产品规则或基于您的要求为您提供技术协助进行故障排除或解决技术问题或执行明确的法律法规要求外，我们不对您的业务数据进行任何非授权的访问、使用或披露。"
+        },
+        {
+          "label": "Storage location",
+          "text": "原则上，我们在中华人民共和国境内收集和产生的个人信息，将存储在中华人民共和国境内。"
+        }
+      ]
+    }
+  ]
+}

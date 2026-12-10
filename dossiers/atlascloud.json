@@ -1,0 +1,275 @@
+{
+  "providerId": "atlascloud",
+  "lastUpdated": "2026-12-10",
+  "summary": "AtlasCloud is a 400+ model AI API aggregation platform that now publishes the data terms its older Termly notice lacked. The Data Retention & Enterprise Zero Data Retention Policy, last updated June 2026, says Atlas does not use Customer Content to train, fine-tune, improve, evaluate, benchmark or develop Atlas-hosted models unless the customer authorises it in writing; standard services keep Customer Content for up to seven days, and approved Enterprise ZDR configurations keep none after processing. The same policy excludes third-party model providers, whose own terms govern; the Data Deletion Policy names OpenAI, Google, BytePlus, Alibaba Cloud and xAI as possible routes, and the Termly notice names DeepSeek. The Privacy & Terms page, last updated October 8, 2026, places the company at 1540 Broadway, New York, hosts the services in the United States, and says it does not tailor the service to HIPAA or FISMA. Guarded replaces Caution: the Atlas-hosted path has a documented no-training promise, a seven-day standard retention limit and an enterprise ZDR option, while third-party routes remain outside that promise.",
+  "corporate": {
+    "entity": "ATLAS CLOUD AI INC.",
+    "jurisdiction": "United States (New York)",
+    "address": "1540 Broadway, New York, NY 10036, United States",
+    "parentEntity": "None named.",
+    "governingLaw": "New York law, without regard to conflict-of-law principles, under the Privacy & Terms page.",
+    "disputeResolution": "State and federal courts in New York; the Legal Terms consent to jurisdiction and waive defenses to personal jurisdiction.",
+    "euUkRep": "None named.",
+    "privacyContact": "privacy@atlascloud.ai"
+  },
+  "sources": [
+    {
+      "title": "Privacy & Terms",
+      "url": "https://www.atlascloud.ai/privacy",
+      "role": "terms",
+      "fetchMethod": "keenable",
+      "effectiveDate": "2026-10-08",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Keenable fetch, last updated October 8, 2026. Combined privacy notice and legal terms. Names ATLAS CLOUD AI INC. at 1540 Broadway, New York; says the Services are hosted in the United States and are not tailored to HIPAA or FISMA; chooses New York law and New York courts."
+    },
+    {
+      "title": "Data Retention & Enterprise Zero Data Retention Policy",
+      "url": "https://www.atlascloud.ai/data-retention",
+      "role": "retention",
+      "fetchMethod": "keenable",
+      "effectiveDate": "2026-06",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Keenable fetch, last updated June 2026. Section 5 contains the no-training promise for Atlas-hosted models and the third-party carve-out; section 3.1 sets seven-day standard retention; sections 3.2 and 4.2 describe Enterprise ZDR; section 6 covers operational metadata."
+    },
+    {
+      "title": "Data Retention, Deletion & Account Closure Policy",
+      "url": "https://www.atlascloud.ai/data-deletion-policy",
+      "role": "retention",
+      "fetchMethod": "keenable",
+      "effectiveDate": "2026-06",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Keenable fetch, last updated June 2026. Repeats the seven-day and Enterprise ZDR rules, covers account closure and billing records, and names OpenAI, Google, BytePlus, Alibaba Cloud and xAI as possible third-party model providers."
+    },
+    {
+      "title": "Termly Privacy Notice",
+      "url": "https://app.termly.io/policy-viewer/policy.html?policyUUID=804ec1a0-fdef-49c2-99a0-ac4860bd4a11",
+      "role": "privacy",
+      "fetchMethod": "keenable",
+      "effectiveDate": "2025-07-17",
+      "retrieved": "2026-12-10",
+      "status": "embedded",
+      "notes": "Keenable fetch, last updated July 17, 2025. Incorporated by the Privacy & Terms page. Names DeepSeek as an AI Service Provider and says input, output and personal information are shared with those providers; retention is tied to the life of the account. It does not mention the newer seven-day or ZDR policy."
+    },
+    {
+      "title": "Policies & Agreements",
+      "url": "https://atlascloud.ai/docs/en/policies",
+      "role": "faq",
+      "fetchMethod": "keenable",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Keenable fetch. Maps the legal documents and summarises the no-training promise, the absence of SOC 1, SOC 2, ISO 27001 or HIPAA/FISMA alignment, and the enterprise-only DPA, ZDR addendum, subprocessor list and security overview."
+    },
+    {
+      "title": "Models overview",
+      "url": "https://atlascloud.ai/docs/en/models/overview",
+      "role": "catalog",
+      "fetchMethod": "keenable",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Keenable fetch. Describes Atlas as an AI API aggregation platform with 400+ models from DeepSeek, Qwen, ByteDance, Black Forest Labs, Google, MiniMax and MoonshotAI."
+    },
+    {
+      "title": "What is Atlas Cloud?",
+      "url": "https://ask.atlascloud.ai/what-is-atlas-cloud",
+      "role": "faq",
+      "fetchMethod": "native-md",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Native markdown. Says Atlas Cloud hosts the models and serves them over an API, with an OpenAI-compatible endpoint. This is the basis for treating Atlas-hosted models as a real tier rather than a marketing phrase."
+    },
+    {
+      "title": "Services Agreement",
+      "url": "https://www.atlascloud.ai/services-agreement",
+      "role": "terms",
+      "fetchMethod": "keenable",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Keenable fetch, no effective date. A GPU-hour agreement for remote GPUs, not the API terms. It is the commercial agreement the providers.json surface name points at, but it says nothing about model training or prompt retention."
+    }
+  ],
+  "matrix": [
+    {
+      "label": "Atlas-hosted models, standard services",
+      "processor": "ATLAS CLOUD AI INC.",
+      "training": "No training: Atlas does not use Customer Content to train, fine-tune, improve, evaluate, benchmark or develop Atlas-hosted models unless the customer authorises it in writing",
+      "retention": "Up to seven days unless service documentation or a customer agreement says otherwise; after that Customer Content is scheduled for deletion from Atlas-controlled systems",
+      "zdr": "No by default",
+      "hipaa": "Not offered; the Legal Terms say the Services are not tailored to HIPAA or FISMA",
+      "notes": "This is the path the no-training promise covers. The seven-day window covers prompts, uploaded files, images, video, audio, embeddings, generated outputs and API payloads.",
+      "sourceUrl": "https://www.atlascloud.ai/data-retention"
+    },
+    {
+      "label": "Enterprise Zero Data Retention",
+      "processor": "ATLAS CLOUD AI INC. under an Enterprise ZDR Addendum",
+      "training": "No training on Atlas-hosted models unless the customer authorises it in writing",
+      "retention": "No intentional retention of prompts, outputs, uploaded files, images, video, audio, embeddings or other Customer Content after processing completes",
+      "zdr": "Enterprise only, by separate addendum and only for designated services",
+      "hipaa": "Not offered",
+      "notes": "Availability depends on technical feasibility, provider capabilities, contractual agreement and service configuration, so not every enterprise customer or model qualifies.",
+      "sourceUrl": "https://www.atlascloud.ai/data-retention"
+    },
+    {
+      "label": "Third-party model providers reached through Atlas",
+      "processor": "The third-party provider; Atlas routes the request",
+      "training": "Governed by the provider's own terms. Atlas does not represent that third-party providers share its training or retention practices",
+      "retention": "Governed by the provider's own terms; Atlas does not state a period",
+      "zdr": "Not covered by the Atlas ZDR addendum",
+      "hipaa": "Not covered",
+      "notes": "The Data Deletion Policy names OpenAI, Google, BytePlus, Alibaba Cloud and xAI as possible providers; the Termly notice names DeepSeek. Customers with residency or retention requirements are told to discuss provider-specific routing with Atlas before production use.",
+      "sourceUrl": "https://www.atlascloud.ai/data-deletion-policy"
+    },
+    {
+      "label": "Operational metadata",
+      "processor": "ATLAS CLOUD AI INC.",
+      "training": "No training use is described for operational metadata",
+      "retention": "Retained for billing, security, fraud prevention, abuse prevention, reliability, troubleshooting, analytics, legal compliance and disputes; no period stated",
+      "zdr": "Outside the Customer Content ZDR commitment",
+      "hipaa": "Not covered",
+      "notes": "The policy lists request identifiers, timestamps, model identifiers, token counts, latency, status codes, routing information and account identifiers, and says metadata is not intended to contain Customer Content.",
+      "sourceUrl": "https://www.atlascloud.ai/data-retention"
+    },
+    {
+      "label": "Account, billing and support records",
+      "processor": "ATLAS CLOUD AI INC. as controller",
+      "training": "No training use is described for account or billing data",
+      "retention": "Account information is kept while the account is active; billing, tax, fraud and dispute records are kept for the period required by law or legitimate business need",
+      "zdr": "Not applicable",
+      "hipaa": "Not covered",
+      "notes": "Verified account deletion requests are handled within a commercially reasonable period unless retention is required by law or legitimate business necessity.",
+      "sourceUrl": "https://www.atlascloud.ai/data-deletion-policy"
+    },
+    {
+      "label": "GPU-hour Services Agreement",
+      "processor": "ATLAS CLOUD AI INC. or the affiliate named on the invoice",
+      "training": "Silent: the GPU agreement does not mention training, prompts or model inputs",
+      "retention": "Silent; the agreement covers access to remote GPUs by the hour and does not set a deletion period",
+      "zdr": "None documented",
+      "hipaa": "Silent",
+      "notes": "This agreement is a template for hourly GPU access and is not the API data policy. A customer buying GPUs rather than API calls may not be covered by the June 2026 retention policy.",
+      "sourceUrl": "https://www.atlascloud.ai/services-agreement"
+    }
+  ],
+  "contractGaps": [
+    {
+      "topic": "The no-training promise stops at Atlas-hosted models",
+      "severity": "carve-out",
+      "summary": "Atlas now promises not to train, fine-tune, improve, evaluate, benchmark or develop Atlas-hosted models from Customer Content. The next paragraph excludes third-party model providers and says their own terms govern. The platform routes some requests to OpenAI, Google, BytePlus, Alibaba Cloud and xAI, and the Termly notice names DeepSeek, so the promise does not cover every model a customer can call.",
+      "quote": "For Third-Party Model Providers, data usage practices are governed by provider-specific terms, privacy policies, enterprise agreements, and data processing commitments. Atlas does not represent that all Third-Party Model Providers maintain identical training, retention, or privacy practices.",
+      "contractSource": "https://www.atlascloud.ai/data-retention",
+      "docSource": "https://www.atlascloud.ai/data-deletion-policy"
+    },
+    {
+      "topic": "The seven-day limit can be extended by service documentation or a customer agreement",
+      "severity": "gap",
+      "summary": "Standard Services retain Customer Content for up to seven days 'unless otherwise specified in service documentation or customer agreements'. The policy does not say which services extend the window or for how long, so the headline number is a default rather than a ceiling across the platform.",
+      "quote": "For Standard Services, Customer Content may be retained for up to seven (7) days unless otherwise specified in service documentation or customer agreements.",
+      "contractSource": "https://www.atlascloud.ai/data-retention",
+      "docSource": "https://www.atlascloud.ai/data-deletion-policy"
+    },
+    {
+      "topic": "Enterprise ZDR is discretionary and addendum-only",
+      "severity": "carve-out",
+      "summary": "Zero Data Retention is available only to eligible enterprise customers, approved model providers and approved architectures, and only for services designated in an Enterprise ZDR Addendum. The policy says availability depends on technical feasibility, provider capabilities and contractual agreement. A standard pay-as-you-go customer has no ZDR option.",
+      "quote": "Atlas may offer Zero Data Retention configurations for eligible enterprise customers, approved model providers, approved deployment architectures, dedicated environments, Atlas-controlled infrastructure, and services specifically designated as Enterprise ZDR Services.",
+      "contractSource": "https://www.atlascloud.ai/data-retention",
+      "docSource": "https://atlascloud.ai/docs/en/policies"
+    },
+    {
+      "topic": "The Termly notice still describes a different sharing and retention model",
+      "severity": "conflict",
+      "summary": "The Privacy & Terms page incorporates the Termly notice, which says input, output and personal information are shared with AI Service Providers including DeepSeek and keeps personal information for as long as the user has an account. The June 2026 policy says Atlas-hosted content is kept seven days and is not used for training. The two documents are both presented as current, and the Termly notice has not been updated to reflect the newer policy.",
+      "quote": "We provide the AI Products through third-party service providers (\"AI Service Providers\"), including DeepSeek.",
+      "contractSource": "https://app.termly.io/policy-viewer/policy.html?policyUUID=804ec1a0-fdef-49c2-99a0-ac4860bd4a11",
+      "docSource": "https://www.atlascloud.ai/data-retention"
+    },
+    {
+      "topic": "No public DPA or subprocessor list",
+      "severity": "gap",
+      "summary": "The policies page says enterprise customers can request a DPA, a ZDR addendum, a subprocessor list and a security overview. None of those documents is public. A customer who wants to know which vendors process data, or to sign data-protection terms, has to start a sales conversation.",
+      "quote": "Enterprise customers can request a Data Processing Agreement, a Zero Data Retention addendum, a subprocessor list, and a security overview.",
+      "contractSource": "https://atlascloud.ai/docs/en/policies",
+      "docSource": "https://www.atlascloud.ai/data-deletion-policy"
+    },
+    {
+      "topic": "No certifications and no HIPAA or FISMA alignment",
+      "severity": "carve-out",
+      "summary": "Atlas says it does not represent that it holds SOC 1, SOC 2, ISO 27001 or any other specific certification, and the platform is not tailored to HIPAA or FISMA. The Legal Terms add that customers whose interactions would be subject to those regimes may not use the Services.",
+      "quote": "Atlas Cloud does not represent that it holds SOC 1, SOC 2, ISO 27001, or any other specific certification, and the platform is not tailored to meet HIPAA or FISMA requirements.",
+      "contractSource": "https://atlascloud.ai/docs/en/policies",
+      "docSource": "https://www.atlascloud.ai/privacy"
+    },
+    {
+      "topic": "The GPU-hour agreement is not the API data policy",
+      "severity": "undefined-term",
+      "summary": "The Services Agreement describes access to remote GPUs on an hourly basis and has no data-retention or training clause. The API business publishes a separate June 2026 data policy. A customer who reads the Services Agreement as the master contract would not find the no-training promise or the seven-day limit, and the documents do not say which one prevails for API customers.",
+      "quote": "This Agreement provides general terms applicable to Company's provision of certain services, including, without limitation, access to remote graphics processing units (\"GPUs\") on an hourly basis via Company's cloud environment (\"Services\")",
+      "contractSource": "https://www.atlascloud.ai/services-agreement",
+      "docSource": "https://www.atlascloud.ai/data-retention"
+    }
+  ],
+  "subprocessors": {
+    "listType": "on-request",
+    "summary": "No public subprocessor list. The Data Deletion Policy names OpenAI, Google, BytePlus, Alibaba Cloud and xAI as examples of third-party model providers, the Termly notice names DeepSeek, and Stripe handles payment data. Enterprise customers can request a subprocessor list and a security overview; neither is posted. No notice period or objection right is published.",
+    "namedVendors": [
+      "OpenAI",
+      "Google",
+      "BytePlus",
+      "Alibaba Cloud",
+      "xAI",
+      "DeepSeek",
+      "Stripe"
+    ]
+  },
+  "relays": [
+    {
+      "model": "Atlas-hosted open-source and frontier models",
+      "mode": "Atlas-hosted inference behind an OpenAI-compatible API",
+      "operator": "ATLAS CLOUD AI INC.",
+      "jurisdiction": "United States, where the Legal Terms say the Services are hosted",
+      "notes": "Covered by the no-training promise and the seven-day standard retention limit, or by an Enterprise ZDR Addendum.",
+      "sourceUrl": "https://ask.atlascloud.ai/what-is-atlas-cloud"
+    },
+    {
+      "model": "Third-party models from OpenAI, Google, BytePlus, Alibaba Cloud, xAI, DeepSeek and other approved providers",
+      "mode": "Atlas routes the request to the third-party provider",
+      "operator": "The third-party model provider",
+      "jurisdiction": "Governed by the provider's terms; Atlas does not publish a routing map",
+      "notes": "Training, retention and ZDR follow the provider's terms, not Atlas's. Customers with residency or retention requirements are told to discuss provider-specific routing before production use.",
+      "sourceUrl": "https://www.atlascloud.ai/data-deletion-policy"
+    }
+  ],
+  "changelog": [
+    {
+      "date": "2026-12-10",
+      "title": "Atlas publishes a no-training promise and a seven-day retention limit, moving to Guarded",
+      "summary": "Against the 2026-09-30 row, Atlas has published a Data Retention & Enterprise Zero Data Retention Policy, last updated June 2026, and a matching Data Deletion & Account Closure Policy. Together they say Atlas does not use Customer Content to train, fine-tune, improve, evaluate, benchmark or develop Atlas-hosted models without written authorisation, keep standard Customer Content for up to seven days, and offer Enterprise ZDR by addendum. The row had relied on the Termly notice and the combined Privacy & Terms page and concluded that Atlas neither promised no training nor offered ZDR. The Privacy & Terms page was reissued on October 8, 2026 with the New York address and the US hosting statement. Guarded replaces Caution: the Atlas-hosted path now has a documented no-training promise and a bounded retention period, while third-party routes remain outside both. The row also corrects retention from 'while the account exists' to seven days, adds the enterprise ZDR option, and records that the company claims no SOC 2 or ISO certification.",
+      "sourceUrl": "https://www.atlascloud.ai/data-retention",
+      "comparedTo": "2026-09-30",
+      "quotes": [
+        {
+          "label": "No training on Atlas-hosted models",
+          "text": "Atlas does not use Customer Content submitted through Atlas-controlled services to train, fine-tune, improve, evaluate, benchmark, or develop Atlas-hosted AI models unless expressly authorized by the Customer in writing."
+        },
+        {
+          "label": "Third-party carve-out",
+          "text": "For Third-Party Model Providers, data usage practices are governed by provider-specific terms, privacy policies, enterprise agreements, and data processing commitments. Atlas does not represent that all Third-Party Model Providers maintain identical training, retention, or privacy practices."
+        },
+        {
+          "label": "Standard retention",
+          "text": "For Standard Services, Customer Content may be retained for up to seven (7) days unless otherwise specified in service documentation or customer agreements."
+        },
+        {
+          "label": "Enterprise ZDR",
+          "text": "For services operating under an approved Enterprise Zero Data Retention configuration, Atlas does not intentionally retain prompts, generated outputs, uploaded files, images, videos, audio files, embeddings, or other Customer Content following completion of processing."
+        },
+        {
+          "label": "Company and US hosting",
+          "text": "We are ATLAS CLOUD AI INC. (\"Company,\" \"we,\" \"us,\" \"our\"), a company registered in New York, United States at 1540 Broadway, New York, NY 10036."
+        }
+      ]
+    }
+  ]
+}

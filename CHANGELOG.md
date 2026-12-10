@@ -3,6 +3,27 @@
 All policy changes, new providers, and corrections are logged here.
 Format: `[YYYY-MM-DD] Provider — what changed — source`
 
+## v1.25.0 — 2026-12-10
+
+**Wave 9: 12 Caution rows re-verified**, with **one rating change**. 12 more deep dossiers, 95 in total; still 107 rows.
+
+- **AtlasCloud — Caution → Guarded.** The Data Retention & Enterprise ZDR Policy (June 2026): "Atlas does not use Customer Content submitted through Atlas-controlled services to train, fine-tune, improve, evaluate, benchmark, or develop Atlas-hosted AI models" without written authorisation, and keeps content "up to seven (7) days". Enterprise ZDR by addendum. Third-party models (OpenAI, Google, BytePlus, Alibaba Cloud, xAI, DeepSeek) follow their own terms, so `training.default` is `tier-dependent`. `retention.kind` → `fixed` (7 days), `zdr.access` → `enterprise`, regions → US.
+- **StepFun — Caution, `training.default` `on` → `conflicting`.** Terms §4.4 limits training to certain programs, while §8.1 says the Services generally "MAY BE IMPROVED THROUGH THE USE OF USAGE DATA FOR MODEL TRAINING AND FINE-TUNING", alongside a licence over Usage Data "for any purpose". No opt-out. The China-mainland platform would also rate Caution, so no separate page. The CISA advisory AA26-251A stays a note.
+- **CoreWeave — Caution, `training.default` stays `on`.** Serverless Inference now says "CoreWeave does not use Inference Content to train models", while the W&B agreement covering Forge lets W&B use Customer Data to "provide and improve the W&B Assets". Only the Serverless page names training, so the improvement wording keeps its earlier reading and the disagreements are recorded as dossier contract gaps. 180-day deletion deadline; ZDR for Serverless Inference only.
+- **Sakana AI — Caution, `training.default` → `tier-dependent`.** New Terms (2026-12-01) set each service's training default on its own screen, with an opt-out; ZDR only by separate written agreement (`zdr.access` → `approval`). The product page's flat no-training claim is recorded as a conflict.
+- **SiliconFlow — Caution.** `retention.kind` `silent` → `indefinite`: personal data is kept "for as long as it is necessary". Terms §7.4 limits Interaction Data to providing the Services. No ZDR.
+- **Baidu Qianfan — Caution.** The Qianfan user agreement's "no unauthorized use" sits against the Product Terms' licence to "develop, enhance, and improve AI services"; no opt-out either way. Location "partly China". `privacyUrl` → the international Privacy Policy.
+- **Reka AI — Caution.** Free use may train, with human review; paid use trains only on opt-in; commercial API use falls under Business Terms that allow improving the Services. `zdr.status` `partial` → `none`: the paid control is training consent, not zero retention. `dpa` → `on-request`.
+- **Deepgram — Caution.** The Model Improvement Program is on by default with no stated retention period; `mip_opt_out=true` gives zero retention. The global endpoint may run outside the US after 2027-01-31.
+- **Voyage AI — Caution.** Training on by default; the opt-out needs a payment method and an admin, and applies only to later content. A BAA is now part of the Terms (`hipaaBaa` → `available`).
+- **GMICloud — Caution.** Hosted models may store or train on inputs under each model's terms; Prime ZDR scope lives only in signed Orders. SOC 2 Type 2 recorded.
+- **DekaLLM, StreamLake — Caution.** Evidence refreshed and dead quotes replaced. DekaLLM's privacy link moved; its 10-year archive clause is recorded as unreconciled. streamlake.cn redirects to the international site.
+- **Briefs:** an unconfirmed incident of type `allegation` now reads "Unconfirmed allegation of misconduct" instead of "Alleged allegation of misconduct".
+
+Version 1.24.0 → 1.25.0.
+
+---
+
 ## v1.24.0 — 2026-12-10
 
 **Wave 8: 17 more Guarded rows re-verified**, plus **three new surfaces** (104 → 107 rows) and **three rating changes**. 20 more deep dossiers, 83 in total.

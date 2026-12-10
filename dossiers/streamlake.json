@@ -1,0 +1,170 @@
+{
+  "providerId": "streamlake",
+  "lastUpdated": "2026-12-10",
+  "summary": "StreamLake is STREAMLAKE PTE. LTD., a Singapore company contracting under Singapore law, and after the 27 November 2026 rewrite of both documents it publishes no statement about what happens to Content at all. The clause that once let StreamLake use Content to train its models, with an email opt-out, is gone; the replacement says uploaded Content 'will be considered non-proprietary and non-confidential', and the only remaining use of the word train is a prohibition on the customer. The Privacy Policy says data is stored on servers in Singapore with support, engineering and moderation teams around the world, and sets retention at 'as long as necessary' with no period. There is no DPA, no subprocessor list and no zero-retention option. Training is undocumented rather than off, which is the Caution condition for a document that stays silent after a live check, not High Risk, which is reserved for a documented training permission or a named model-training use.",
+  "corporate": {
+    "entity": "STREAMLAKE PTE. LTD.",
+    "jurisdiction": "Singapore",
+    "address": "1 Raffles Place #36-01, One Raffles Place, Singapore 048616",
+    "parentEntity": "None named in the reviewed documents. The documentation is served from a Kuaishou corporate host (streamlake-sgp.corp.kuaishou.com), but no StreamLake legal document names Kuaishou as a parent or contracting party.",
+    "governingLaw": "Laws of Singapore (Terms of Service §11)",
+    "disputeResolution": "Negotiation first, then arbitration administered by the Singapore International Arbitration Centre with its seat in Singapore and the proceedings in English (§12.1)",
+    "privacyContact": "collab@streamlake.com"
+  },
+  "sources": [
+    {
+      "title": "Terms of Service",
+      "url": "https://www.streamlake.ai/document/DOC/mgkchnd89grpt1961fw",
+      "role": "terms",
+      "fetchMethod": "html",
+      "effectiveDate": "2026-11-27",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "update time: 2026-11-27 12:37:03. Fetched with curl and converted from HTML; the document is rendered server-side. §3.2(k) is the only remaining use of 'train'; §3.6 makes Content non-proprietary and non-confidential; §4.6 lets another user extract Content with prior approval; §11 and §12.1 set Singapore law and SIAC arbitration."
+    },
+    {
+      "title": "Privacy Policy",
+      "url": "https://www.streamlake.ai/document/DOC/mgkci47q13qr66h9i54",
+      "role": "privacy",
+      "fetchMethod": "html",
+      "effectiveDate": "2026-11-27",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "update time: 2026-11-27 12:39:43. Singapore storage with worldwide support, engineering and moderation teams; retention at 'as long as necessary' with no period; sharing described by category with no named vendors; model training is not mentioned."
+    },
+    {
+      "title": "StreamLake Subscription Services Agreement",
+      "url": "https://www.streamlake.ai/document/DOC/mjzrrkirccgntfkz46",
+      "role": "terms",
+      "fetchMethod": "html",
+      "effectiveDate": "2026-01-05",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Release and effective date 2026-01-05. Covers subscription products, including the KwaiKAT Coding Plan, whose quota is limited to designated coding and IDE tools and is licensed for personal use by one natural person. It contains no data, retention or training term."
+    }
+  ],
+  "matrix": [
+    {
+      "label": "Inference APIs (text, image, video, speech) and platform",
+      "processor": "STREAMLAKE PTE. LTD. (Singapore)",
+      "training": "Not documented. The Terms contain no grant to use Content for model development; the only use of 'train' is a prohibition on the customer, and §3.6 says uploaded or published Content 'will be considered non-proprietary and non-confidential'. The Privacy Policy's improvement purpose covers usage information and statistics, not prompts. What happens to Content is therefore unspecified rather than disclosed.",
+      "retention": "No period. The Privacy Policy retains Data 'for as long as necessary' for service delivery, disputes, safety, security, legal obligations and legitimate business purposes, with the retention period set by factors the policy does not quantify, and StreamLake reserves the right to delete data that is no longer needed. §3.6 also warns users not to upload anything they consider proprietary or confidential.",
+      "zdr": "Not offered. No zero-retention tier, parameter or separate agreement is documented, and there is no deletion-on-request guarantee beyond the rights section.",
+      "hipaa": "No BAA or health-data addendum is published, and the Terms advise against uploading confidential material.",
+      "notes": "The deletion of the training clause removed an explicit right but put nothing in its place, so an enterprise cannot cite the contract either way. The non-proprietary and non-confidential framing is the closest the current text comes to a data-use statement.",
+      "sourceUrl": "https://www.streamlake.ai/document/DOC/mgkchnd89grpt1961fw"
+    },
+    {
+      "label": "Content handling and cross-user extraction",
+      "processor": "STREAMLAKE PTE. LTD. (Singapore)",
+      "training": "Not addressed. §4.6 permits another user to extract the whole or part of Content you uploaded or published to produce additional Content, subject to your prior approval where applicable, which is a sharing route rather than a training route.",
+      "retention": "No period. Uploaded Content stays available under the account's own visibility settings until deleted, and the Privacy Policy adds the same 'as long as necessary' rule.",
+      "zdr": "None.",
+      "hipaa": "No BAA.",
+      "notes": "The extraction clause is the part of the current Terms most likely to surprise a team that treats uploads as private by default. Whether approval is technically enforced is not stated.",
+      "sourceUrl": "https://www.streamlake.ai/document/DOC/mgkchnd89grpt1961fw"
+    },
+    {
+      "label": "KwaiKAT Coding Plan (subscription)",
+      "processor": "STREAMLAKE PTE. LTD. (Singapore)",
+      "training": "Same platform Terms; no separate statement for the subscription.",
+      "retention": "Same Privacy Policy rule; the subscription agreement adds no retention term.",
+      "zdr": "None documented.",
+      "hipaa": "No BAA.",
+      "notes": "Quota is limited to coding and IDE tools recognised by StreamLake, cannot be used for general API access, and is licensed to one natural person with no sub-account sharing. Auto-renewal is on by default and cancellable at least two days before the period ends.",
+      "sourceUrl": "https://www.streamlake.ai/document/DOC/mjzrrkirccgntfkz46"
+    },
+    {
+      "label": "Account, billing and analytics data",
+      "processor": "STREAMLAKE PTE. LTD. (Singapore), with affiliates and unnamed service providers",
+      "training": "Not addressed as training. The Privacy Policy lists 'service improvement, research and feature development' over usage information and statistics.",
+      "retention": "While the account exists plus legal, tax, accounting and dispute reasons; no period.",
+      "zdr": "Not applicable to account records.",
+      "hipaa": "No BAA.",
+      "notes": "Data is stored on servers in Singapore and shared with group entities in other jurisdictions under contractual guarantees. The policy does not name the hosting or inference providers.",
+      "sourceUrl": "https://www.streamlake.ai/document/DOC/mgkci47q13qr66h9i54"
+    }
+  ],
+  "contractGaps": [
+    {
+      "topic": "The training clause was removed and replaced by a non-confidentiality disclaimer",
+      "severity": "gap",
+      "summary": "The 13 September 2026 snapshot recorded §4.6.3(f), which let StreamLake use Content to 'create, test, improve, train, or otherwise develop' its models, with §4.6.4 offering revocation by email. Both are gone from the 27 November 2026 text. What replaced them is a sentence that Content is non-proprietary and non-confidential, which warns the user away from sending sensitive material without saying what StreamLake may do with it. Silence after a live check is the Caution condition, not evidence that content is unused.",
+      "quote": "You acknowledge and agree that Content you uploaded or published will be considered non-proprietary and non-confidential. You must not upload or transit any Content that you consider to be proprietary or confidential.",
+      "contractSource": "https://www.streamlake.ai/document/DOC/mgkchnd89grpt1961fw"
+    },
+    {
+      "topic": "Retention turns on factors the policy does not quantify",
+      "severity": "undefined-term",
+      "summary": "The Privacy Policy sets retention by reference to the amount, nature and sensitivity of the information, risk of harm, purpose and legal requirements, and says only that data is kept as long as necessary. It gives no period for prompts, outputs, uploads or logs, and no page documents when a deleted account's content is purged beyond the account-deletion route.",
+      "quote": "The retention period will depend on a number of factors, such as the amount, nature and sensitivity of the information, potential risks of harm from unauthorized use or disclosure, our purpose for processing, and any legal requirements.",
+      "contractSource": "https://www.streamlake.ai/document/DOC/mgkci47q13qr66h9i54"
+    },
+    {
+      "topic": "No DPA, subprocessor list or ZDR option",
+      "severity": "gap",
+      "summary": "The published set is a Terms of Service, a Privacy Policy, a subscription agreement and renewal rules. Nothing functions as a data-processing agreement, no subprocessor list with notice or objection rights exists, and no zero-retention option is offered. Sharing is described by category, including hosting, storage, analytics and cloud services, without naming a single provider.",
+      "quote": "We share your Data with these service providers for purposes such as hosting or operating our Services, storage, content delivery, security, research and development, analytics, customer and technical support, content moderation, payment and transaction processing, advertisement, rewards, vouchers and commercial goods delivery (where applicable), cloud services, e-mail communication, the marketing of our Services to you.",
+      "contractSource": "https://www.streamlake.ai/document/DOC/mgkci47q13qr66h9i54"
+    },
+    {
+      "topic": "Content can be extracted by other users",
+      "severity": "carve-out",
+      "summary": "The Terms allow another user to extract the whole or part of Content you uploaded or published to produce additional Content, subject to your prior approval 'where applicable'. The qualification leaves open whether approval is always required and how it is obtained, and the Privacy Policy says nothing about cross-user content exposure.",
+      "quote": "Notwithstanding the foregoing, the whole or part of Content uploaded or published by one User may be extracted by another User to produce additional Content, subject to prior approval from the User, where applicable.",
+      "contractSource": "https://www.streamlake.ai/document/DOC/mgkchnd89grpt1961fw"
+    },
+    {
+      "topic": "Singapore storage with worldwide access is a single sentence",
+      "severity": "undefined-term",
+      "summary": "The Privacy Policy states Singapore storage and worldwide teams in one paragraph and then describes intra-group transfers to other jurisdictions under contractual guarantees. It does not say which functions are performed abroad, whether API payloads are among them, or which jurisdictions are involved.",
+      "quote": "We store your Data on our servers located in Singapore. We also have support, engineering, content moderation, and other functional teams located around the world to support the operation of the Platform and the provision of Services to you.",
+      "contractSource": "https://www.streamlake.ai/document/DOC/mgkci47q13qr66h9i54"
+    }
+  ],
+  "subprocessors": {
+    "listType": "silent",
+    "summary": "No subprocessor list is published. The Privacy Policy describes hosting, storage, content delivery, security, analytics, support, moderation, payment and cloud-service providers by category, and permits sharing with group entities in other jurisdictions under contractual guarantees. No vendor is named, and no notice period or objection right is offered.",
+    "namedVendors": []
+  },
+  "changelog": [
+    {
+      "date": "2026-12-10",
+      "title": "Removal of the training grant still has no replacement nine days after the rewrite",
+      "summary": "Both documents are dated 27 November 2026 and neither has changed since the 4 December check. The September snapshot in policies/streamlake--2026-09-13.md quoted §4.6.3(f) as a training right with an email revocation route; the live text has neither. The current Terms instead say Content is non-proprietary and non-confidential, and the Privacy Policy never addresses training. Training therefore stays silent, and the row stays at Caution.",
+      "sourceUrl": "https://www.streamlake.ai/document/DOC/mgkchnd89grpt1961fw",
+      "comparedTo": "2026-09-13",
+      "quotes": [
+        {
+          "label": "Live replacement text",
+          "text": "You acknowledge and agree that Content you uploaded or published will be considered non-proprietary and non-confidential."
+        },
+        {
+          "label": "Only remaining use of 'train'",
+          "text": "use the Services or any content, data, information, or other materials made available through the Services (including “Output”, defined below) for purposes of, directly or indirectly, creating, testing, improving, training, or otherwise developing your or any third party’s artificial intelligence or machine learning models, systems, architecture, weights or related technology."
+        }
+      ]
+    },
+    {
+      "date": "2026-12-10",
+      "title": "Document timestamps confirm a single 27 November rewrite of both documents",
+      "summary": "The Terms carry an update time of 2026-11-27 12:37:03 and the Privacy Policy 2026-11-27 12:39:43, two minutes apart, which supports reading them as one coordinated revision. The Subscription Services Agreement is older, dated 5 January 2026, and was not part of that rewrite.",
+      "sourceUrl": "https://www.streamlake.ai/document/DOC/mgkci47q13qr66h9i54",
+      "comparedTo": "2026-12-04",
+      "quotes": [
+        {
+          "label": "Privacy Policy timestamp",
+          "text": "update time: 2026-11-27 12:39:43"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-10",
+      "title": "No mainland StreamLake surface exists to compare against",
+      "summary": "streamlake.cn redirects to www.streamlake.com, which serves the same Singapore-entity site, and no Chinese-language legal set is published. Unlike the other two providers in this wave there is nothing to compare, so no separate China page is possible on the evidence available.",
+      "sourceUrl": "https://www.streamlake.ai/document/DOC/mgkchnd89grpt1961fw",
+      "comparedTo": "2026-12-04",
+      "quotes": []
+    }
+  ]
+}

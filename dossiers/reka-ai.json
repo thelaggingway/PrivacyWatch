@@ -1,0 +1,227 @@
+{
+  "providerId": "reka-ai",
+  "lastUpdated": "2026-12-10",
+  "summary": "Reka now splits its legal worlds more sharply than the row suggested. The Individual Terms of Use, last updated September 2026, allow free use including promotional API credits to train models and say this may involve human review; a paid request is training-off unless the user explicitly opts in and consent can be withdrawn. The June 2026 Privacy Policy repeats both rules and adds a Google Drive exception. But the same Terms say the APIs are for individual, non-commercial use and send business callers to the January 2024 Business Terms. Those older terms license Customer Content 'as necessary for purposes of providing and/or improving the Services' and let Reka use aggregated data to improve its models, with no matching paid-request training exclusion and no published DPA even though one is required before personal data is sent. No reviewed document gives an API prompt or output retention period, names a ZDR tier, or commits to zero-retention processing: the 24-hour file-storage window and three-month inactivity deletion apply to defined stores only. Caution is the result in both directions. The paid-individual path has a real training exclusion, so High Risk is not supported, but no default no-training or ZDR promise spans the commercial API, so Guarded is unavailable.",
+  "corporate": {
+    "entity": "Reka AI, Inc.",
+    "jurisdiction": "United States (California)",
+    "address": "530 Lawrence Expy. PMB 9004, Sunnyvale, CA 94085 (notice address in the Terms and Business Terms).",
+    "parentEntity": "None named. The Business Terms refer to affiliates and subsidiaries generally, and the Privacy Policy mentions a corporate parent without identifying it.",
+    "governingLaw": "California law, consistent with the Federal Arbitration Act and without conflict-of-laws rules (Individual Terms §15.7); the Business Terms also select California law and Santa Clara County courts.",
+    "disputeResolution": "Individual Terms: sixty-day informal conference, then NAM consumer arbitration in the county where the consumer resides, with a 30-day arbitration opt-out to contact@reka.ai, NAM batch arbitration and Santa Clara County court carve-outs. Business Terms: courts in Santa Clara County.",
+    "euUkRep": "None named. The Privacy Policy's Notice to European users treats Reka as controller for EEA and UK users and gives privacy@reka.ai and a UK mailing address in the complaint section.",
+    "privacyContact": "privacy@reka.ai; security@reka.ai for vulnerabilities; contact@reka.ai for general and dispute notices."
+  },
+  "sources": [
+    {
+      "title": "Terms of Use (Individual)",
+      "url": "https://reka.ai/legal/terms-of-use",
+      "role": "terms",
+      "fetchMethod": "html",
+      "effectiveDate": "2026-09",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Tools: curl and read_web_page; the Framer page content was parsed from the raw HTML locally because the visible text sits in a script payload. The page says 'Last Updated: September 2026'. Section 1.3 limits the APIs to individual, non-commercial use and routes business use to the Business Terms; §4.4 carries the tiered training rule; §1.9 covers Training Data and Custom Models; §6 covers third-party file storage."
+    },
+    {
+      "title": "Privacy Policy",
+      "url": "https://reka.ai/legal/privacy-policy",
+      "role": "privacy",
+      "fetchMethod": "html",
+      "effectiveDate": "2026-06",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Tools: curl and read_web_page; Framer content parsed locally. The page says 'Effective as of June 2026'. It repeats the free-versus-paid training rule, names Reka Hub and promotional credits, excludes Google Drive content from training, discloses 24-hour S3 file storage, and sets a general as-necessary retention rule."
+    },
+    {
+      "title": "Business Terms",
+      "url": "https://reka.ai/legal/business-terms",
+      "role": "terms",
+      "fetchMethod": "html",
+      "effectiveDate": "2024-01",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Tools: curl and read_web_page; Framer content parsed locally. The page says 'Effective as of January 2024' and governs commercial API use. §2.2 requires a DPA before any personal data, §4 licenses Customer Content to provide or improve Services and permits aggregated data to improve Models, and §11 selects California law."
+    },
+    {
+      "title": "Reka API Documentation",
+      "url": "https://docs.reka.ai/overview",
+      "role": "catalog",
+      "fetchMethod": "native-md",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Tool: curl on the .md endpoint from docs.reka.ai/llms.txt. Describes one OpenAI-compatible API at https://api.reka.ai/v1 for Reka and curated open models, with Reka operating the infrastructure. It carries no training, retention or ZDR terms, so the legal documents govern those answers."
+    },
+    {
+      "title": "Claru terms (named as a separate service, not reviewed for this row)",
+      "url": "https://claru.ai",
+      "role": "other",
+      "fetchMethod": "html",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Tool: curl checked the live presence of the site; the Individual Terms state that Claru is not a Service Line and has its own terms. No Claru policy was used as evidence for this API row."
+    }
+  ],
+  "matrix": [
+    {
+      "label": "Free individual use, including Reka Hub and promotional API credits",
+      "processor": "Reka AI, Inc., using third-party cloud and data-center providers",
+      "training": "On. 'If you use the Services on a free basis, you acknowledge and agree that Reka may use Your Content to train, develop, and improve its machine learning models and related technologies. This may include human review and other forms of analysis.'",
+      "retention": "No API prompt/output period. The Privacy Policy says personal information is retained 'for as long as necessary' for the stated purposes.",
+      "zdr": "None described.",
+      "hipaa": "No BAA published; the Terms warn against submitting sensitive personal information outside narrow exceptions.",
+      "notes": "Privacy Policy §2 names Google Drive content as the one exclusion from this training permission.",
+      "sourceUrl": "https://reka.ai/legal/terms-of-use"
+    },
+    {
+      "label": "Paid individual API request",
+      "processor": "Reka AI, Inc.",
+      "training": "'Reka will not use Your Content for model training unless you have explicitly opted in. You may provide or withdraw consent at any time through your account settings or by contacting Reka support.' The consent path still permits the user to switch training on.",
+      "retention": "No day count for prompts or outputs; training off is not a zero-retention promise.",
+      "zdr": "Not documented. The roadmap here is training consent, not request deletion.",
+      "hipaa": "No published BAA in the individual Terms.",
+      "notes": "The Privacy Policy describes this as a paid request made after billing details and a purchase of usage credits, not merely having an account.",
+      "sourceUrl": "https://reka.ai/legal/terms-of-use"
+    },
+    {
+      "label": "Commercial / business API use",
+      "processor": "Reka AI, Inc. under the January 2024 Business Terms",
+      "training": "'Customer grants Reka a non-exclusive, worldwide, royalty-free and fully paid license during the Order Term to use the Customer Content as necessary for purposes of providing and/or improving the Services.' Reka may also use Aggregated Data to improve Models; training of raw Customer Content is not named and is not excluded.",
+      "retention": "No request-retention period; Reka performs backups of Customer Content in the ordinary course.",
+      "zdr": "No ZDR term in the Business Terms.",
+      "hipaa": "Personal data requires an executed DPA, which is not published.",
+      "notes": "This is the legal layer the row's label and detail must mention: the paid-individual training exclusion does not automatically cover a company calling the same API.",
+      "sourceUrl": "https://reka.ai/legal/business-terms"
+    },
+    {
+      "label": "Model Customization and Custom Models",
+      "processor": "Reka AI, Inc. on third-party cloud infrastructure",
+      "training": "'Reka will not use your Training Data or Custom Models to train, fine-tune, or improve Reka Models or any model made available to other users, and will not use them for the promotional purposes described in Section 4.4(b), in each case unless you expressly opt in.' Prompts and Outputs through Serverless Inference remain under the tiered rule.",
+      "retention": "Customer may delete at any time; Reka may delete after account termination or 'if your Account has been inactive for three (3) months'.",
+      "zdr": "No zero-retention tier; data necessarily persists for the customization job.",
+      "hipaa": "No published BAA in these Terms.",
+      "notes": "This is the strongest no-training text on the site, but it is limited to fine-tuning material and is separate from ordinary inference.",
+      "sourceUrl": "https://reka.ai/legal/terms-of-use"
+    },
+    {
+      "label": "Uploaded files and third-party file storage",
+      "processor": "Reka AI, Inc. with an Amazon S3 bucket and third-party text-extraction tools",
+      "training": "Google Drive content is excluded from model training; other uploaded file content follows the tiered rule.",
+      "retention": "'files may be uploaded to a secure Amazon S3 bucket with short-term access links (expiring URLs), and automatically deleted within a set period (e.g., 24 hours).' The 24-hour figure is an example, not a contractual maximum.",
+      "zdr": "Not ZDR: the file has to persist for the extraction step.",
+      "hipaa": "Not separately addressed.",
+      "notes": "The Terms separately say third-party tools may access files solely to fulfil the request, without naming the tools.",
+      "sourceUrl": "https://reka.ai/legal/privacy-policy"
+    },
+    {
+      "label": "Reka Vision video and image services",
+      "processor": "Reka AI, Inc. and third-party cloud providers",
+      "training": "Visual Content and Derived Data follow the tiered rule; Reka will not use them to promote or redistribute the service without consent or to train a model that identifies specific individuals.",
+      "retention": "Deleting Visual Content removes associated Derived Data from active systems 'within a commercially reasonable period', with backups and legal retention excepted; no day count is published.",
+      "zdr": "Not documented.",
+      "hipaa": "Public-safety, defense and government uses require the Business Terms or a separate written agreement.",
+      "notes": "This surface is inside the same row but is a candidate for a separate Vision row if the site keeps adding service-specific terms; it was not split in this wave.",
+      "sourceUrl": "https://reka.ai/legal/terms-of-use"
+    },
+    {
+      "label": "Claru data platform",
+      "processor": "Claru under its own terms",
+      "training": "Not governed by these Terms.",
+      "retention": "Not governed by these Terms.",
+      "zdr": "Not assessed.",
+      "hipaa": "Not assessed.",
+      "notes": "Reka Cloud may reference Claru as a source of training data, but once data is uploaded to Reka Cloud it becomes Training Data under the Individual Terms. Claru should only be rated after its own primary documents are read.",
+      "sourceUrl": "https://reka.ai/legal/terms-of-use"
+    }
+  ],
+  "contractGaps": [
+    {
+      "topic": "A commercial caller lands in older terms with weaker training language",
+      "severity": "conflict",
+      "summary": "The September 2026 Individual Terms carve out training on paid requests, but they say the APIs are for individual and non-commercial use and send business users to the January 2024 Business Terms. Those terms use broad 'providing and/or improving' wording and permit aggregated data to improve Models, with no matching paid-request exclusion. The 2026-09-30 precedent treats improve wording that never names training as Caution.",
+      "quote": "If you use the APIs on behalf of a company or for any business or commercial purpose the Reka Business Terms apply instead.",
+      "contractSource": "https://reka.ai/legal/terms-of-use",
+      "docSource": "https://reka.ai/legal/business-terms"
+    },
+    {
+      "topic": "Free-tier training may involve human review",
+      "severity": "carve-out",
+      "summary": "Free Hub users and API users spending promotional credits may have interactions used for training and human analysis. The Privacy Policy adds a Google Drive exception but no opt-out for the general free allowance, and does not define what human review involves or whether it persists.",
+      "quote": "Model training and improvement. If you use our Services on a free basis (e.g., through Reka Hub or using promotional credits via the API), we may use your interactions with the Services (such as inputs, outputs, and related usage data) to train and improve our machine learning models, except for content originating from Google Drive.",
+      "contractSource": "https://reka.ai/legal/privacy-policy",
+      "docSource": "https://reka.ai/legal/terms-of-use"
+    },
+    {
+      "topic": "No API retention period",
+      "severity": "undefined-term",
+      "summary": "The Privacy Policy retains personal information for as long as necessary against an open-ended list of purposes, while the Terms disclaim any duty to store content and give deletion periods only for Training Data, Custom Models, Visual Content and third-party file storage. Ordinary prompts and outputs have no lifecycle rule, so the structured value remains silent and the row stays Caution rather than Guarded.",
+      "quote": "We retain personal information for as long as necessary to fulfil the purposes for which we collected it",
+      "contractSource": "https://reka.ai/legal/privacy-policy",
+      "docSource": "https://reka.ai/legal/terms-of-use"
+    },
+    {
+      "topic": "Training consent is not zero retention",
+      "severity": "undefined-term",
+      "summary": "Paying users can opt out of training, but the documents describe only a consent toggle. No reviewed document says request bodies are deleted after the response, and the one no-retention-style period, about 24 hours, applies to files in third-party storage. The row's zdr.status is therefore none rather than partial.",
+      "quote": "If you are a paying user, you can choose whether to allow Reka to use your content (e.g., prompts and outputs) to improve our models.",
+      "contractSource": "https://reka.ai/legal/privacy-policy",
+      "docSource": "https://reka.ai/legal/terms-of-use"
+    },
+    {
+      "topic": "DPA is mandatory for personal data but not published",
+      "severity": "gap",
+      "summary": "The Business Terms prohibit sending personal data unless a DPA has been signed, and the Privacy Policy says Reka shares with affiliates, service providers, advisors and authorities. No public DPA text, subprocessor list, notice period or deletion schedule was found in the reviewed primary sources.",
+      "quote": "Personal Data. Before providing to Reka or otherwise enabling Reka to Process any Personal Data, Customer will enter into a Data Processing Addendum (“DPA”) with Reka.",
+      "contractSource": "https://reka.ai/legal/business-terms",
+      "docSource": "https://reka.ai/legal/privacy-policy"
+    },
+    {
+      "topic": "File deletion window is an example, not a guarantee",
+      "severity": "undefined-term",
+      "summary": "Both the Privacy Policy and Terms use 'e.g., 24 hours' for files in short-term storage and say deleted after a short period in the Terms. There is no stated maximum or promise that the same window applies to prompts, outputs or files stored elsewhere in Reka's systems.",
+      "quote": "These files may be assigned time-limited, private URLs that are not publicly listed and are deleted after a short period (e.g., 24 hours).",
+      "contractSource": "https://reka.ai/legal/terms-of-use",
+      "docSource": "https://reka.ai/legal/privacy-policy"
+    },
+    {
+      "topic": "Claru sits outside the reviewed agreement",
+      "severity": "gap",
+      "summary": "Reka Cloud may point at Claru data, but the Terms expressly exclude Claru from the service lines and from this agreement. Uploaded Claru data becomes Training Data once sent to Reka Cloud, while Claru's own processing remains outside the row until its primary documents are read.",
+      "quote": "THIS AGREEMENT DOES NOT APPLY TO CLARU. Claru, the data platform and marketplace available at https://claru.ai , is governed exclusively by its own terms and not by this Agreement, as further described in Section 1.11.",
+      "contractSource": "https://reka.ai/legal/terms-of-use",
+      "docSource": "https://docs.reka.ai/overview"
+    }
+  ],
+  "subprocessors": {
+    "listType": "silent",
+    "url": "https://reka.ai/legal/privacy-policy",
+    "summary": "The Privacy Policy names service-provider categories only: hosting, information technology, customer support, email delivery and website analytics. The Terms name Stripe for payments and say Reka Cloud runs on third-party cloud and data-center providers. The FAQ on file processing mentions Amazon S3. No named subprocessor list, notice period or objection right is published in the reviewed documents."
+  },
+  "changelog": [
+    {
+      "date": "2026-12-10",
+      "title": "September 2026 Terms add tiered training; commercial API still governed by 2024 Business Terms",
+      "summary": "Against the 2026-09-30 row, both training sentences reproduce verbatim but their context is richer: the Terms now have a free-versus-paid tier, human review on free traffic, a Google Drive exception in the Privacy Policy, and an individual-only API clause that routes companies to older Business Terms. That older contract permits improvement use and aggregated-data model improvement without naming training, so the row can no longer describe a single paid-API promise. The zdr.status moves from partial to none because paid training consent is not zero retention; compliance.dpa is added as on-request from the Business Terms. No rating change: Caution fits both the free training default and the looser commercial layer, and the absence of documented ZDR blocks Guarded.",
+      "sourceUrl": "https://reka.ai/legal/terms-of-use",
+      "comparedTo": "providers.json sourceDate 2026-09-30",
+      "quotes": [
+        {
+          "label": "Free tier",
+          "text": "If you use the Services on a free basis, you acknowledge and agree that Reka may use Your Content to train, develop, and improve its machine learning models and related technologies. This may include human review and other forms of analysis."
+        },
+        {
+          "label": "Paid tier",
+          "text": "If you make a paid request (i.e., any request made through the API, or through any paid plan of any Service Line, after you have added billing details and made a payment to purchase Usage Credits or a subscription), Reka will not use Your Content for model training unless you have explicitly opted in. You may provide or withdraw consent at any time through your account settings or by contacting Reka support."
+        },
+        {
+          "label": "Commercial fallback",
+          "text": "Customer grants Reka a non-exclusive, worldwide, royalty-free and fully paid license during the Order Term to use the Customer Content as necessary for purposes of providing and/or improving the Services."
+        },
+        {
+          "label": "Retention",
+          "text": "We retain personal information for as long as necessary to fulfil the purposes for which we collected it"
+        }
+      ]
+    }
+  ]
+}

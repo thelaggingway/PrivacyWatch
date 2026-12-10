@@ -153,6 +153,16 @@ test('long incident histories collapse to one at-a-glance line', () => {
   assert.match(lines[0], /^\d+ confirmed incidents \(.+ – .+\); see Incidents below$/);
 });
 
+test('short incident lists name each one without doubling "alleged"', () => {
+  const r = structuredClone(rows.find((x) => x.id === 'deepseek-api'));
+  r.incidents = [
+    { date: '2026-02', type: 'allegation', confirmed: false, summary: 's', sourceUrl: 'https://n.example' },
+    { date: '2026-03', type: 'breach', confirmed: false, summary: 's', sourceUrl: 'https://n.example' },
+  ];
+  const lines = plainEnglish(r).filter((l) => /allegation|breach/.test(l));
+  assert.deepEqual(lines, ['Unconfirmed allegation of misconduct (Feb 2026)', 'Alleged breach (Mar 2026)']);
+});
+
 test('sibling-surface switcher renders for multi-surface families and hides for single-surface rows', () => {
   const api = rows.find((x) => x.id === 'anthropic-api');
   const consumer = rows.find((x) => x.id === 'anthropic-claude');
