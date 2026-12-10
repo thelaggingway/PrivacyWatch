@@ -3,6 +3,25 @@
 All policy changes, new providers, and corrections are logged here.
 Format: `[YYYY-MM-DD] Provider — what changed — source`
 
+## v1.26.0 — 2026-12-10
+
+**Wave 10: deep coverage complete.** The last 11 rows without dossiers are re-verified, so all 106 rows now have a deep dossier. **Two rating changes**, and **Poolside is removed as defunct** (107 → 106 rows, 87 → 86 families).
+
+- **Perceptron — Caution → High Risk.** The default Consumer Use License grants Perceptron "a perpetual, irrevocable, worldwide, royalty-free license to use Customer Data and Customer Inputs to develop, train, test, validate, improve, and operate the AI", with no opt-out short of a negotiated enterprise licence. The Privacy Policy's "aggregated and anonymized form" condition limits how, not whether, so `training.default` `conflicting` → `on`.
+- **Inference.net — Caution → Guarded.** The ZDR Policy: "Customer Content is not used to train, fine-tune, evaluate or benchmark any model", and it controls "over any conflicting provisions" of the Terms; new teams start with ZDR on. `retention.kind` → `transient`, `zdr` → `partial`/`default`, regions → US, `dpa` → `on-request`. Third-party, BYOK and ad-supported (Gravity) routes keep it below Clean.
+- **Poolside — removed (defunct).** Poolside Platform inference shut down on 2026-10-31; the platform now points to self-hosting from Hugging Face. Row and logo dropped; the archived policy snapshot stays in `policies/`, marked defunct in the index.
+- **Inception Labs — Caution.** The Mercury API stays available through 2026-12-28, after which users lose access to the platform and submitted data; recorded in notes. `retention.kind` → `indefinite`, ZDR case by case (`zdr.access` → `approval`), regions → US, SOC 2 Type II.
+- **HeyGen — Caution.** Enterprise data is excluded from training and a ZDR addendum sets 24-hour to 100-day windows, but self-serve accounts train by default with an email-only opt-out. `zdr.access` → `enterprise`, regions add SG (BytePlus), `hipaaBaa` → `enterprise`.
+- **Mancer — Caution.** Fuller quotes of the existing opt-out clause, which names training and third-party sharing; the opt-out is an in-product setting, as on other Caution rows.
+- **Phala (RedPill) — Caution.** The DPA no-training clause and TEE no-logging were already cited; evidence refreshed, location quote fixed, and the ZDR text notes that a TEE constrains execution, not storage.
+- **Krea — Caution.** `training.default` `on` → `tier-dependent`: self-serve terms grant a broad licence without naming training, while the enterprise page says "We never use customer data to train or improve our models". ZDR covers four API models (`zdr.status` → `partial`). `retention.kind` → `indefinite`.
+- **Sourceful — Caution.** Source moves to the Riverflow Terms (2026-11-30): no training on uploads except anonymised statistics. Regions add US.
+- **FriendliAI, Open Inference, ModelRun (Modular) — Caution.** FriendliAI regions → US, EU, KR. Open Inference keeps `conflicting`: its Terms offer a training opt-out while its Privacy Policy says it does not train. Modular's SOC 2 evidence moves to the 2026 report; Qualcomm completed its acquisition on 2026-07-29.
+
+Version 1.25.0 → 1.26.0.
+
+---
+
 ## v1.25.0 — 2026-12-10
 
 **Wave 9: 12 Caution rows re-verified**, with **one rating change**. 12 more deep dossiers, 95 in total; still 107 rows.

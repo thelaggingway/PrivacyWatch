@@ -58,7 +58,6 @@ export const PROVIDER_LOGOS = {
   'Thinking Machines': { slug: 'thinkingmachines', domains: ['thinkingmachines.ai'], names: ['Thinking Machines'] },
   'Inception Labs': { slug: 'inception', domains: ['inceptionlabs.ai'], names: ['Inception Labs'] },
   'Sakana AI': { slug: 'sakana', domains: ['sakana.ai'], names: ['Sakana AI'] },
-  'Poolside': { slug: 'poolside', domains: ['poolside.ai'], names: ['Poolside'] },
   'Relace': { slug: 'relace', domains: ['relace.ai'], names: ['Relace'] },
   'Decart': { slug: 'decart', domains: ['decart.ai'], names: ['Decart'] },
   'Liquid AI': { slug: 'liquid', domains: ['liquid.ai'], names: ['Liquid AI'] },

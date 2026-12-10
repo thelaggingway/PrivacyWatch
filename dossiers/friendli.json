@@ -1,0 +1,308 @@
+{
+  "providerId": "friendli",
+  "lastUpdated": "2026-12-10",
+  "summary": "FriendliAI rates Caution. The Terms of Service and Data Processing Agreement were both reissued on September 21, 2026. Exhibit 1 §1.1(c) still grants FriendliAI and its affiliates a licence over Customer Materials supplied through services provided free of charge for improving, developing, enhancing and providing products and services. That sentence never names model training and has no opt-out, so the statement supports Caution rather than High Risk. §1.1(d) excludes Customer Inputs, Customer Outputs and proprietary checkpoints from the separate inference-technology licence. The Data Privacy and Security guide says request and response contents are not used to train models by default, and the provider catalogue last modified December 2, 2026 lists every current model as Friendli-hosted with Zero Data Retention and says no externally served models are currently offered. The binding ZDR clause in Exhibit 1 still has two carve-outs: §1.1(c) free-of-charge activities and a customer opt-in for broader retention through the console. The public DPA allows 90 days to delete personal data after termination and Schedule 3 states a retention period ending at account deletion or contract end. The Privacy Policy, effective September 11, 2025, gives one day after organisation or project deletion for AI inference information. The trust center lists SOC 2 Type II 2025 and HIPAA; the DPA says a separate BAA is required. Fifteen subprocessors are published, with AWS locations in the United States, Europe and South Korea.",
+  "corporate": {
+    "entity": "FriendliAI Corp.",
+    "jurisdiction": "United States (California); the site also lists a Seoul, Korea hub",
+    "address": "303 Twin Dolphin Drive, Suite 600 Unit 6009, Redwood City, CA 94065, according to the Privacy Policy contact section.",
+    "parentEntity": "None named.",
+    "governingLaw": "Federal Arbitration Act, federal arbitration law and California law without conflict-of-law principles, under Terms §16(e).",
+    "disputeResolution": "Terms §16 requires individual AAA arbitration, usually in San Francisco, with small-claims and injunctive-relief exceptions, a 30-day individual opt-out and a class waiver.",
+    "euUkRep": "None named.",
+    "privacyContact": "privacy@friendli.ai; legal@friendli.ai for legal notices and arbitration opt-out."
+  },
+  "sources": [
+    {
+      "title": "Friendli Terms of Service",
+      "url": "https://friendli.ai/terms-of-service",
+      "role": "terms",
+      "fetchMethod": "keenable",
+      "effectiveDate": "2026-09-21",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Keenable live markdown fetch succeeded on 2026-12-10; curl and local HTML extraction were also used. Last Updated September 21, 2026. Definitions, Exhibit 1 §1.1 licences and the ZDR paragraph, §16 dispute terms and the subprocessor references are the operative contract material. Composio public search and Firecrawl scrape failed with an unknown-tool error before these fallbacks were used."
+    },
+    {
+      "title": "FriendliAI Customer Data Processing Agreement",
+      "url": "https://friendli.ai/dpa",
+      "role": "dpa",
+      "fetchMethod": "html",
+      "effectiveDate": "2026-09-21",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Fetched with curl and parsed locally on 2026-12-10; Keenable live fetch also succeeded. Last Modified September 21, 2026. Sections 4–11 cover processor duties, transfers, subprocessors and 90-day deletion; Schedules 3 and 5 give retention and the subprocessor reference."
+    },
+    {
+      "title": "Privacy Policy",
+      "url": "https://friendli.ai/privacypolicy",
+      "role": "privacy",
+      "fetchMethod": "html",
+      "effectiveDate": "2025-09-11",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Fetched with curl and parsed locally on 2026-12-10. This is an older controller policy for the website and services. It lists one-day retention for AI inference information after organisation or project deletion and US server storage."
+    },
+    {
+      "title": "Data Privacy and Security",
+      "url": "https://friendli.ai/docs/guides/data-handling.md",
+      "role": "faq",
+      "fetchMethod": "native-md",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Native markdown discovered through https://friendli.ai/docs/llms.txt and fetched with curl on 2026-12-10. Says request and response contents are not shared with third parties or used to train models by default, and points back to the Privacy Policy for scope."
+    },
+    {
+      "title": "Inference Providers",
+      "url": "https://friendli.ai/providers",
+      "role": "catalog",
+      "fetchMethod": "html",
+      "effectiveDate": "2026-12-02",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Fetched with curl and parsed locally on 2026-12-10. The table lists current Friendli-hosted models as Zero Data Retention and says no externally served models are currently offered."
+    },
+    {
+      "title": "Sub-Processors",
+      "url": "https://friendli.ai/subprocessors",
+      "role": "subprocessors",
+      "fetchMethod": "keenable",
+      "effectiveDate": "2026-10-23",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Keenable live fetch succeeded on 2026-12-10; curl raw HTML also retrieved the same page. Fifteen vendors with locations and processing activities. This is the list incorporated by DPA Schedule 5."
+    },
+    {
+      "title": "Trust Center",
+      "url": "https://trust.friendli.ai/",
+      "role": "other",
+      "fetchMethod": "browser",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "The Vanta page is a JavaScript shell in curl. Keenable live fetch returned its content, and agent-browser rendered it on 2026-12-10 and confirmed SOC 2 Type II 2025, HIPAA, controls and a shorter subprocessor preview. The resource reports require access approval."
+    }
+  ],
+  "matrix": [
+    {
+      "label": "Paid Friendli-hosted inference",
+      "processor": "FriendliAI Corp.",
+      "training": "No use of Customer Inputs or Outputs in the §1.1(d) inference-technology licence; Data Privacy guide says request and response contents are not trained on by default",
+      "retention": "Inputs and Outputs are not persisted beyond processing and response delivery under Exhibit 1 ZDR",
+      "zdr": "Yes by default for Friendli-controlled API processing",
+      "hipaa": "Separate BAA required before PHI processing",
+      "notes": "This is the path the row rates. The provider catalogue currently lists every model as hosted by Friendli with Zero Data Retention.",
+      "sourceUrl": "https://friendli.ai/terms-of-service"
+    },
+    {
+      "label": "Free-of-charge services",
+      "processor": "FriendliAI Corp. and its affiliates",
+      "training": "§1.1(c) licenses Customer Materials supplied through free services for improving, developing, enhancing and providing FriendliAI products and services; the clause does not name training or an opt-out",
+      "retention": "The ZDR paragraph carves out activities authorised by §1.1(c)",
+      "zdr": "Not unqualified for these materials",
+      "hipaa": "Not separately addressed",
+      "notes": "The §1.1(d) exclusion for Customer Inputs and Outputs applies to that separate licence, not to the §1.1(c) grant. This distinction is why the rating stays Caution.",
+      "sourceUrl": "https://friendli.ai/terms-of-service"
+    },
+    {
+      "label": "Console broader-retention opt-in",
+      "processor": "FriendliAI Corp.",
+      "training": "No separate training statement; retention and use of Inputs and Outputs can be broadened by the customer",
+      "retention": "The default ZDR clause ends with an opt-in through the Product Management Console",
+      "zdr": "No after opt-in",
+      "hipaa": "Not separately addressed",
+      "notes": "The Terms do not state what the broader retention period is or how to reverse the setting in this clause.",
+      "sourceUrl": "https://friendli.ai/terms-of-service"
+    },
+    {
+      "label": "Customer-uploaded and open-source checkpoints",
+      "processor": "FriendliAI Corp. for model optimisations; the customer controls the checkpoint",
+      "training": "§1.1(b) permits use of open-sourced or publicly available checkpoints and models to improve FriendliAI products; §1.1(a) covers model improvements and optimisations on the customer's behalf",
+      "retention": "Checkpoints are not Customer Inputs or Outputs; DPA retention and §11 deletion govern personal data in them",
+      "zdr": "The Inputs/Outputs ZDR sentence does not promise checkpoint zero retention",
+      "hipaa": "Not separately addressed",
+      "notes": "Friendli Model Optimizations are defined as efficiency changes, while Model Improvements change a customer checkpoint's intelligence or quality.",
+      "sourceUrl": "https://friendli.ai/terms-of-service"
+    },
+    {
+      "label": "Third-party inference providers and Model Gateway",
+      "processor": "The selected third-party inference provider or gateway operator",
+      "training": "FriendliAI does not control third-party use of Customer Materials; Third-Party Service Terms govern",
+      "retention": "FriendliAI does not control, restrict or influence third-party retention under the Exhibit 1 ZDR paragraph",
+      "zdr": "Not covered by FriendliAI's default",
+      "hipaa": "Not covered",
+      "notes": "The catalogue says no externally served models are currently offered, so this is a contractual contingency rather than the observed default at research time.",
+      "sourceUrl": "https://friendli.ai/terms-of-service"
+    },
+    {
+      "label": "Account, billing, analytics and support data",
+      "processor": "FriendliAI Corp. as independent controller for contact, account, login and service-usage data under DPA §3",
+      "training": "No training use is described for these controller-side records",
+      "retention": "Privacy Policy gives five days after withdrawal for member and log data; DPA §11 allows 90 days to delete personal data after termination",
+      "zdr": "Outside the inference ZDR clause",
+      "hipaa": "Not covered",
+      "notes": "Fifteen subprocessor entries are visible across the public list including analytics providers and payment processors. Only some process request content.",
+      "sourceUrl": "https://friendli.ai/dpa"
+    }
+  ],
+  "contractGaps": [
+    {
+      "topic": "Free-service improvement licence has no counterpart in the no-training guide",
+      "severity": "carve-out",
+      "summary": "Exhibit 1 §1.1(c) licenses all Customer Materials submitted to services provided free of charge for improvement, development and enhancement. The Data Privacy guide says request and response contents are not used to train models by default. The contract grant is broader than the guide and never names training, so it remains a Caution rather than an explicit training default either way.",
+      "quote": "any Customer Materials submitted to or for Friendli Services that are provided free of charge for the purpose of improving, developing, enhancing, and providing FriendliAI’s and its Affiliates’ products and services",
+      "contractSource": "https://friendli.ai/terms-of-service",
+      "docSource": "https://friendli.ai/docs/guides/data-handling.md"
+    },
+    {
+      "topic": "ZDR has two named exceptions in the binding clause",
+      "severity": "carve-out",
+      "summary": "The default no-persistence promise is expressly subject to §1.1(c) activities and a customer opt-in through the console. It also says FriendliAI does not control third-party provider retention. The provider catalogue's flat Zero Data Retention column therefore describes the current hosted catalog, not an unconditional platform-wide guarantee.",
+      "quote": "Except to engage in the activities authorized pursuant Section 1.1(c) above",
+      "contractSource": "https://friendli.ai/terms-of-service",
+      "docSource": "https://friendli.ai/providers"
+    },
+    {
+      "topic": "DPA retention and inference ZDR use different measures",
+      "severity": "conflict",
+      "summary": "Schedule 3 of the DPA states a retention period ending at account deletion or contract end, while Exhibit 1 says Inference Inputs and Outputs are not persisted beyond request processing. The Privacy Policy further gives one day after organisation or project deletion for AI inference information. The documents do not say how the archive rules apply to content that was never stored.",
+      "quote": "The shortest duration between (i) any deletion of the Personal Data from Customer’s account with FriendliAI, and (ii) the end of the contractual relationship between Customer and FriendliAI, subject to Section 3 of the DPA.",
+      "contractSource": "https://friendli.ai/dpa",
+      "docSource": "https://friendli.ai/terms-of-service"
+    },
+    {
+      "topic": "Third-party provider terms remain outside FriendliAI's control",
+      "severity": "carve-out",
+      "summary": "Exhibit 1 puts the burden on the customer to read Third-Party Service Terms for externally served models. The catalogue currently says there are none, but the contract is broader than today's catalog and a future route would not inherit FriendliAI's ZDR default.",
+      "quote": "it is Customer’s responsibility to review the Third-Party Service Terms to understand and accept how Third-Party Inference Providers access, use, and/or retain Customer Materials.",
+      "contractSource": "https://friendli.ai/terms-of-service",
+      "docSource": "https://friendli.ai/providers"
+    },
+    {
+      "topic": "Trust Center preview and incorporated subprocessor list differ in scope",
+      "severity": "gap",
+      "summary": "The Vanta Trust Center previews four subprocessors in the United States and says one through ten of thirteen results, while the DPA says the current list is at friendli.ai/subprocessors and that page has fifteen entries. The DPA path is the contractual one; the trust-center count is stale or scoped differently.",
+      "quote": "1-10 of 13 results",
+      "contractSource": "https://friendli.ai/dpa",
+      "docSource": "https://trust.friendli.ai/subprocessors"
+    },
+    {
+      "topic": "Privacy Policy predates the September 2026 contract reissue",
+      "severity": "gap",
+      "summary": "The Privacy Policy's effective date is September 11, 2025, while the Terms and DPA were reissued September 21, 2026. The ZDR and free-service improvements are in the newer Terms and the documentation, so the Privacy Policy cannot be used alone to describe API processing.",
+      "quote": "Effective Date: Sep 11, 2025",
+      "contractSource": "https://friendli.ai/privacypolicy",
+      "docSource": "https://friendli.ai/terms-of-service"
+    },
+    {
+      "topic": "Certifications are described at different levels of specificity",
+      "severity": "undefined-term",
+      "summary": "The Trust Center lists SOC 2 and HIPAA and names SOC 2 Type II 2025 as an access-gated resource. The DPA defines a BAA as a separate agreement entered into only where the customer requires HIPAA compliance. The row records SOC 2 Type II and BAA availability, not a claim that every account is covered.",
+      "quote": "SOC 2 Type II 2025",
+      "contractSource": "https://trust.friendli.ai/",
+      "docSource": "https://friendli.ai/dpa"
+    }
+  ],
+  "subprocessors": {
+    "listType": "public",
+    "url": "https://friendli.ai/subprocessors",
+    "noticeDays": 30,
+    "count": 15,
+    "summary": "The last modified October 23, 2026 list names Amazon Web Services (United States, Europe and South Korea), Stripe, Vercel, Google, Amplitude, Microsoft Clarity, WorkOS, Cloudflare, HubSpot, Oracle, Twilio, Nebius (United States and Europe), Pylon Labs, Customer.io and Megaport. DPA Schedule 5 incorporates the list and requires 30 days' notice of additions, with an objection right and termination as the remedy.",
+    "namedVendors": [
+      "Amazon Web Services, Inc.",
+      "Stripe, Inc.",
+      "Vercel, Inc.",
+      "Google LLC",
+      "Amplitude, Inc.",
+      "Microsoft Corporation (Clarity)",
+      "WorkOS, Inc.",
+      "Cloudflare, Inc.",
+      "HubSpot, Inc.",
+      "Oracle Corporation",
+      "Twilio, Inc.",
+      "Nebius B.V.",
+      "Pylon Labs, Inc.",
+      "Peaberry Software, Inc. d/b/a Customer.io",
+      "Megaport (USA), Inc."
+    ]
+  },
+  "relays": [
+    {
+      "model": "All currently listed hosted models, including GLM and Gemma IDs",
+      "mode": "Friendli Model APIs served on Friendli infrastructure",
+      "operator": "FriendliAI Corp.",
+      "jurisdiction": "Privacy Policy names US servers; published subprocessors also list Europe and South Korea",
+      "notes": "The provider catalogue marks each current model Zero Data Retention and says no externally served models are offered at present.",
+      "sourceUrl": "https://friendli.ai/providers"
+    },
+    {
+      "model": "Externally served models, if added later",
+      "mode": "Third-party inference provider route contemplated by Exhibit 1 §1.8",
+      "operator": "The third-party inference provider named in the provider catalogue",
+      "jurisdiction": "Governed by the third party's terms",
+      "notes": "No such models were listed on 2026-12-10. FriendliAI disclaims control over their retention and directs customers to their terms.",
+      "sourceUrl": "https://friendli.ai/terms-of-service"
+    },
+    {
+      "model": "Models reached through a Model Gateway",
+      "mode": "Third-party marketplace, router or aggregation service",
+      "operator": "The gateway operator and selected model provider",
+      "jurisdiction": "Not published in the Friendli documents",
+      "notes": "The Terms define Model Gateway and disclaim responsibility for gateway and third-party infrastructure vendors, so gateway calls sit outside FriendliAI's default ZDR promise.",
+      "sourceUrl": "https://friendli.ai/terms-of-service"
+    }
+  ],
+  "changelog": [
+    {
+      "date": "2026-12-10",
+      "title": "Terms and DPA reissued September 21, 2026; free-service grant survives",
+      "summary": "Against the 2026-09-30 row, both contract documents carry a new Last Updated date but keep the §1.1(c) improvement licence and the ZDR paragraph. The input and output exclusion from §1.1(d) is also unchanged. The row refreshes its dates and quotes; no rating change follows because the improvement wording still never names training.",
+      "sourceUrl": "https://friendli.ai/terms-of-service",
+      "comparedTo": "providers.json sourceDate 2026-09-30",
+      "quotes": [
+        {
+          "label": "Last updated",
+          "text": "Last Updated: September 21, 2026"
+        },
+        {
+          "label": "§1.1(d) exclusion",
+          "text": "any Customer Materials (excluding Customer Inputs, Customer Outputs, and proprietary Customer-Provided Model Checkpoints) to improve, develop, enhance, and provide FriendliAI’s and its Affiliates’ inference technology."
+        }
+      ]
+    },
+    {
+      "date": "2026-12-10",
+      "title": "Documentation states no-training by default and catalog shows only hosted ZDR models",
+      "summary": "The Data Privacy and Security guide now says request and response contents are not shared or trained on by default. The December 2, 2026 provider page lists every hosted model as Zero Data Retention and says no externally served models are currently offered. These facts strengthen the paid-path description but do not remove the contract's free-service and console-opt-in carve-outs.",
+      "sourceUrl": "https://friendli.ai/docs/guides/data-handling.md",
+      "comparedTo": "providers.json sourceDate 2026-09-30",
+      "quotes": [
+        {
+          "label": "No training by default",
+          "text": "By default, FriendliAI does not use request or response contents to train models."
+        },
+        {
+          "label": "No external models",
+          "text": "No externally served models are currently offered."
+        }
+      ]
+    },
+    {
+      "date": "2026-12-10",
+      "title": "Public subprocessor list and trust center checked against the DPA",
+      "summary": "The last modified October 23, 2026 list names fifteen vendors and AWS locations in the United States, Europe and South Korea. The Vanta trust center was rendered in agent-browser on 2026-12-10 and lists SOC 2 Type II 2025 and HIPAA; DPA §1 defines the BAA as a separate agreement. The old trust-center location quote did not match the rendered page and was replaced.",
+      "sourceUrl": "https://friendli.ai/subprocessors",
+      "comparedTo": "providers.json sourceDate 2026-09-30",
+      "quotes": [
+        {
+          "label": "AWS locations",
+          "text": "United States, Europe, South Korea"
+        },
+        {
+          "label": "SOC 2 Type II",
+          "text": "SOC 2 Type II 2025"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,115 @@
+{
+  "providerId": "mancer",
+  "lastUpdated": "2026-12-10",
+  "summary": "Mancer is a model inference API run by Sunlit Software Inc. dba Mancer AI, hosted in the United States under Maryland law. Its Terms of Use (updated June 6, 2024) define Input and Output as Customer Content and let Mancer use it to “provide, maintain, develop, and improve the Company Services”. The same section names training: users who do not want their content used “to train our models, or to provide third parties with access to the Customer Content for such third parties’ business purposes” must opt out through a setting “on the Platform”. No document explains where the setting is, whether the opt-out covers existing content, or what the third parties may do with it. Retention has no limit: Customer Content follows the privacy policy, and personal information is kept while the account is open and afterwards for as long as needed for claims and legal records. No zero-retention option, DPA, SOC 2 report or BAA is published. The rating stays Caution: training is on by default, but an in-product opt-out exists, which is how comparable rows are rated; the evidence is fuller quotes of clauses the row already cited. The Privacy Policy and Terms are still dated June 6, 2024; the evidence quotes are now full sentences from the same pages.",
+  "corporate": {
+    "entity": "Sunlit Software, Inc. dba Mancer AI",
+    "jurisdiction": "United States; governed by Maryland law",
+    "address": "Not published in the reviewed documents.",
+    "parentEntity": "None named.",
+    "governingLaw": "Maryland law, excluding conflict-of-law rules (ToS, Disputes).",
+    "disputeResolution": "Federal or state courts with jurisdiction over Baltimore County, Maryland (ToS, Disputes).",
+    "euUkRep": "None named.",
+    "privacyContact": "support@mail.mancer.tech (Privacy Officer)"
+  },
+  "sources": [
+    {
+      "title": "Terms of Use",
+      "url": "https://mancer.tech/terms",
+      "role": "terms",
+      "fetchMethod": "html",
+      "effectiveDate": "2024-06-06",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Updated June 6, 2024. Customer Content section defines Input and Output, the improvement licence, the training opt-out on the Platform and the third-party sharing clause. Delinquent accounts may be purged after 30 days. Maryland law and Baltimore County courts."
+    },
+    {
+      "title": "Privacy Policy",
+      "url": "https://mancer.tech/privacy",
+      "role": "privacy",
+      "fetchMethod": "html",
+      "effectiveDate": "2024-06-06",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Updated June 6, 2024. US hosting; personal information is kept while the account is open and for as long as needed afterwards; “Operational reasons, such as improving efficiency, training, and quality control” is listed as a legitimate interest."
+    },
+    {
+      "title": "Mancer APIs (OpenAPI)",
+      "url": "https://mancer.tech/docs-api/",
+      "role": "catalog",
+      "fetchMethod": "html",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Swagger UI at /docs-api/ loading an OpenAPI description from /resources/api-docs-webui.yml; the API server is neuro.mancer.tech. The description covers billing and determinism only; no retention or logging terms."
+    }
+  ],
+  "matrix": [
+    {
+      "label": "Mancer API (all tiers)",
+      "processor": "Sunlit Software, Inc. dba Mancer AI; United States",
+      "training": "On by default. Customer Content may be used to “provide, maintain, develop, and improve the Company Services”, and the opt-out paragraph names training and sharing with third parties for their business purposes. Opt-out is a Platform setting whose location and scope are not documented.",
+      "retention": "No limit while the account is live. Delinquent accounts may be purged after 30 days; after closure data is kept as long as necessary for claims, fairness and legal records.",
+      "zdr": "Not offered.",
+      "hipaa": "No BAA found.",
+      "notes": "No subprocessor list.",
+      "sourceUrl": "https://mancer.tech/terms"
+    }
+  ],
+  "contractGaps": [
+    {
+      "topic": "Training and third-party sharing share one undocumented opt-out",
+      "severity": "gap",
+      "summary": "The opt-out paragraph is the only place that names training. It also offers to stop sharing Customer Content with third parties for their business purposes, but never says who those parties are or where the setting lives. The general improvement licence has no opt-out at all.",
+      "quote": "If you do not want us to use the Customer Content to train our models, or to provide third parties with access to the Customer Content for such third parties’ business purposes, you can opt out by following the instructions you will find on the Platform.",
+      "contractSource": "https://mancer.tech/terms"
+    },
+    {
+      "topic": "Retention depends on “privacy commitments” that set no period",
+      "severity": "gap",
+      "summary": "The Terms defer to the privacy policy, which keeps data for as long as the account is open and afterwards as long as necessary for claims and records. Neither document sets a period for prompts or outputs or a deletion deadline after account closure.",
+      "quote": "We will process and store Customer Content in accordance with our privacy commitments.",
+      "contractSource": "https://mancer.tech/terms",
+      "docSource": "https://mancer.tech/privacy"
+    },
+    {
+      "topic": "No DPA, subprocessor list or security certification",
+      "severity": "gap",
+      "summary": "No DPA, SOC 2 report, ISO certificate, BAA or subprocessor list is published. The privacy policy names only categories of service providers (payment processors, hosting).",
+      "quote": "Other third parties we use to help us run our business, such as website hosts.",
+      "contractSource": "https://mancer.tech/privacy"
+    }
+  ],
+  "subprocessors": {
+    "listType": "silent",
+    "summary": "No subprocessor list is published. The privacy policy names categories only: payment processors, website hosts, and third parties the user approves. The Terms separately allow sharing Customer Content with third parties for their own business purposes.",
+    "namedVendors": []
+  },
+  "changelog": [
+    {
+      "date": "2026-12-10",
+      "title": "Training and third-party sharing named in the opt-out paragraph",
+      "summary": "The 2026-09-30 row quoted two fragments. The full sentences show that the same opt-out covers sharing Customer Content with third parties for their business purposes, and that the improvement licence has no opt-out. No document changed: the Terms and Privacy Policy are still dated June 6, 2024.",
+      "sourceUrl": "https://mancer.tech/terms",
+      "comparedTo": "providers.json sourceDate 2026-09-30",
+      "quotes": [
+        {
+          "label": "Opt-out",
+          "text": "you can opt out by following the instructions you will find on the Platform."
+        }
+      ]
+    },
+    {
+      "date": "2026-12-10",
+      "title": "Retention quotes refreshed to the full sentences",
+      "summary": "The row cited “We will keep your personal information while you have an account with us” and a truncated Terms sentence. Both are replaced with the complete sentences; the substance is unchanged: no period for live content.",
+      "sourceUrl": "https://mancer.tech/privacy",
+      "comparedTo": "providers.json sourceDate 2026-09-30",
+      "quotes": [
+        {
+          "label": "Privacy Policy §9",
+          "text": "We will keep your personal information while you have an account with us or while we are providing services to you."
+        }
+      ]
+    }
+  ]
+}

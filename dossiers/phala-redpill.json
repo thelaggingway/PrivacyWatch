@@ -1,0 +1,318 @@
+{
+  "providerId": "phala-redpill",
+  "lastUpdated": "2026-12-10",
+  "summary": "RedPill is Hashforest Technology LLC's confidential-AI gateway. The row stays Caution. The public Data Processing Agreement, effective January 1, 2026 and incorporated into the Terms, bars the processor from using Personal Data for model training without the controller's written authorisation, says operational logs carry no prompts or outputs and last no longer than 24 hours, and allows 30 days after termination for export. The Privacy Policy last updated December 4, 2026 adds that prompts sent to models in TEE production mode are not collected or stored. Terms §19 still lets RedPill use Input and Output to provide, develop and improve the Services; that sentence never names training, so it does not defeat the DPA promise or create a second training default. The ZDR guide is now explicit that provider.zdr=true restricts routing to upstream providers that do not retain the prompt or completion, fails closed when none qualify, and applies no constraint when omitted. It also warns that a TEE constrains execution, not storage, and that attestation receipts do not prove upstream retention. TEE claims in this dossier come from the Terms, DPA and trust-boundary documentation rather than from marketing pages: the binding documents say prompts are not collected or logged in TEE mode, while the trust-boundary page says plaintext is visible inside the attested gateway after TLS or field-level encryption is decrypted and that upstream evidence boundaries vary by provider. DPA Annex I places processing in the United States, India, France and other EEA jurisdictions. A Privacy Policy sentence claiming to supersede underlying third-party policies sits uneasily beside the ZDR guide's statement that retention rests on each provider's contract or published policy.",
+  "corporate": {
+    "entity": "Hashforest Technology LLC",
+    "jurisdiction": "United States (California)",
+    "parentEntity": "None named.",
+    "governingLaw": "California law, without regard to conflict-of-law principles, under Terms §48; DPA §17 also chooses California unless Data Protection Laws require otherwise.",
+    "disputeResolution": "Terms §§31–36 require NAM arbitration, usually by videoconference in San Francisco, with a 30-day opt-out and class and jury waivers. Privacy Policy §10 instead says unresolved disputes go to JAMS arbitration under California law after 30 days of good-faith negotiation. The two clauses are reproduced as a contract gap.",
+    "euUkRep": "None named.",
+    "privacyContact": "support@redpill.ai is the contact in the compliance documentation; the public DPA lists a data-protection contact by email on its Contact page."
+  },
+  "sources": [
+    {
+      "title": "Terms of Service",
+      "url": "https://redpill.ai/terms",
+      "role": "terms",
+      "fetchMethod": "html",
+      "effectiveDate": "2024-05-13",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Fetched with curl on 2026-12-10 and converted to local text; Composio public search and Firecrawl scrape failed with an unknown-tool error. The page says Last Updated April 7, 2025. Contains the Hashforest entity, §14 Content and TEE logging, §19 use of Content, §31–36 arbitration and §48 governing law."
+    },
+    {
+      "title": "Privacy Policy",
+      "url": "https://redpill.ai/privacy",
+      "role": "privacy",
+      "fetchMethod": "html",
+      "effectiveDate": "2026-12-04",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Fetched with curl and parsed locally on 2026-12-10. The policy was reissued after the 2026-09-30 row. It describes cookies and IP logs, TEE data handling, a no-collection rule for TEE-production prompts, six-month IP retention, third-party scope, and a JAMS dispute clause that differs from the Terms."
+    },
+    {
+      "title": "Redpill.ai Data Processing Agreement",
+      "url": "https://redpill.ai/data-processing-agreement",
+      "role": "dpa",
+      "fetchMethod": "html",
+      "effectiveDate": "2026-01-01",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Fetched with curl and parsed locally on 2026-12-10. Public DPA between the customer as Controller and Hashforest Technology LLC as Processor. §§5, 6 and 10 carry the training, TEE and logging promises; §7 names subprocessors; Annex I gives retention and processing locations; Annex III gives vendor jurisdictions."
+    },
+    {
+      "title": "Zero data retention",
+      "url": "https://docs.redpill.ai/guides/zero-data-retention",
+      "role": "retention",
+      "fetchMethod": "native-md",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Native Mintlify markdown fetched at the .md endpoint with curl on 2026-12-10; the rendered HTML page was also fetched. Defines upstream ZDR, the zdr=true filter and 404 fail-closed behaviour, the gateway's no-body-retention rule, and the distinction between TEE execution and upstream storage."
+    },
+    {
+      "title": "Compliance",
+      "url": "https://docs.redpill.ai/confidential-ai/compliance",
+      "role": "other",
+      "fetchMethod": "native-md",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Native markdown fetched with curl on 2026-12-10. Lists TEE, receipt, ZDR and encryption controls, states that plaintext is visible to the attested gateway after decryption, and says DPA and healthcare BAA support exist while SOC 2 and HIPAA status changes over time."
+    },
+    {
+      "title": "Trust boundary",
+      "url": "https://docs.redpill.ai/confidential-ai/trust-boundary",
+      "role": "other",
+      "fetchMethod": "native-md",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Native markdown fetched with curl on 2026-12-10. This is the operative source for what the gateway protects and does not protect: it says no body retention, optional ZDR, plaintext inside the attested gateway, variable upstream coverage and separate control-plane metadata retention."
+    },
+    {
+      "title": "Confidential providers",
+      "url": "https://docs.redpill.ai/confidential-ai/providers",
+      "role": "other",
+      "fetchMethod": "native-md",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Native markdown fetched with curl on 2026-12-10. Names Phala, Tinfoil, NEAR AI and Chutes in the ZDR routing allowlist and Privatemode, 0G and Fortanix outside it. It says the provider list attests workload and channel facts, not model-weight provenance or storage policy."
+    },
+    {
+      "title": "Documentation index",
+      "url": "https://docs.redpill.ai/llms.txt",
+      "role": "catalog",
+      "fetchMethod": "native-md",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Fetched with curl on 2026-12-10 to enumerate the native .md pages. Used to find the trust-boundary and provider pages cited above."
+    }
+  ],
+  "matrix": [
+    {
+      "label": "Standard API routing with personal data",
+      "processor": "Hashforest Technology LLC as Processor under the public DPA",
+      "training": "Personal Data may not be used for model training without the controller's written authorisation; Terms §19 allows Content to improve the Services but never names training",
+      "retention": "Gateway holds no request or response bodies; DPA operational logs carry no prompt, output or model content and last at most 24 hours",
+      "zdr": "None by default; set provider.zdr=true to restrict upstream routing",
+      "hipaa": "Compliance documentation says healthcare BAAs are supported and certification status changes over time",
+      "notes": "This is the tier the row rates. The DPA governs Personal Data on behalf of a controller, and the gateway does not store bodies for either ZDR or non-ZDR calls.",
+      "sourceUrl": "https://redpill.ai/data-processing-agreement"
+    },
+    {
+      "label": "TEE production mode and attested upstream",
+      "processor": "Hashforest gateway with an upstream whose enclave is verified per request when required",
+      "training": "Terms say prompts are not collected or logged in TEE mode; no separate promise about the upstream's model training appears in the attestation",
+      "retention": "Terms and Privacy Policy say prompts are not collected, logged or stored in TEE production mode; upstream storage still needs the ZDR filter",
+      "zdr": "TEE-only serving does not imply ZDR; up to four providers are currently in the ZDR allowlist",
+      "hipaa": "BAA support is described in the compliance documentation but no report or signed scope is published",
+      "notes": "The trust-boundary page says the attested workload sees plaintext after TLS or field-level decryption, and the provider page says model-weight provenance and complete inference destination remain unknown for several routes.",
+      "sourceUrl": "https://docs.redpill.ai/confidential-ai/trust-boundary"
+    },
+    {
+      "label": "Requests with provider.zdr=true",
+      "processor": "Hashforest gateway plus an upstream in the ZDR routing allowlist",
+      "training": "Upstream ZDR promise rests on the provider's contract or published policy, not on the attestation receipt",
+      "retention": "Upstream does not keep the prompt or completion after returning it; gateway keeps hashes in receipts only",
+      "zdr": "Yes, per request and fail-closed: a 404 is returned when no ZDR provider can serve the model",
+      "hipaa": "Not separately addressed for ZDR calls",
+      "notes": "Failover retries stay inside the ZDR set. The `GET /v1/models?zdr=true` filter lists eligible models; model objects themselves have no zdr field.",
+      "sourceUrl": "https://docs.redpill.ai/guides/zero-data-retention"
+    },
+    {
+      "label": "Operational logs and control-plane metadata",
+      "processor": "Hashforest Technology LLC and its infrastructure vendors",
+      "training": "No training use is described for logs; DPA says logs are not used for analytics or profiling",
+      "retention": "Logs at most 24 hours; DPA Annex II says 24-hour maximum with anonymisation; control-plane reports have separate, unstated retention",
+      "zdr": "Outside the Customer Content ZDR commitment",
+      "hipaa": "Not separately addressed",
+      "notes": "The trust-boundary page lists endpoint, model, provider block and API-key hash sent to the external control plane, plus prefixHash and sessionKind for some features. prefixHash can link requests with the same cache key.",
+      "sourceUrl": "https://docs.redpill.ai/confidential-ai/trust-boundary"
+    },
+    {
+      "label": "Account, website and cookie data",
+      "processor": "Hashforest Technology LLC as controller",
+      "training": "No training use is described for account or website data",
+      "retention": "IP logs up to six months; account identifiers for active sessions or governance rights; wallet addresses for history and billing",
+      "zdr": "Not applicable",
+      "hipaa": "Not applicable",
+      "notes": "The Privacy Policy also names Google Analytics 4 and Mailerlite for the website. These records sit outside the processor-role DPA.",
+      "sourceUrl": "https://redpill.ai/privacy"
+    },
+    {
+      "label": "Third-party model providers reached through the gateway",
+      "processor": "The selected upstream provider; Hashforest routes the request",
+      "training": "Governed by that provider's terms; ZDR restricts which upstream may serve a request but does not itself state a training rule",
+      "retention": "Governed by the provider's contract or published policy; not guaranteed when provider.zdr is omitted",
+      "zdr": "Only up to four named providers are in the allowlist at the time of research",
+      "hipaa": "Not covered by a gateway-level BAA",
+      "notes": "The Privacy Policy says it supersedes underlying third-party policies to the extent applicable; the ZDR and provider pages instead tell the caller to verify the selected upstream from the receipt and its own policy.",
+      "sourceUrl": "https://docs.redpill.ai/confidential-ai/providers"
+    }
+  ],
+  "contractGaps": [
+    {
+      "topic": "The DPA no-training rule is narrower than Terms §19",
+      "severity": "carve-out",
+      "summary": "The DPA bans training use of Personal Data unless the controller authorises it in writing. Terms §19 grants a separate right to use Content, defined as Input plus Output, to provide, develop and improve the Services. The documents do not say which one governs non-personal Content or whether §19 is itself a written authorisation. §19 never names model training, which is why the row keeps an improvement clause in its text and does not claim an unconditional no-training default.",
+      "quote": "Not access, use, or process Personal Data for advertising, profiling, model training, analytics, benchmarking, or product improvement purposes, unless expressly authorized in writing by the Controller.",
+      "contractSource": "https://redpill.ai/data-processing-agreement",
+      "docSource": "https://redpill.ai/terms"
+    },
+    {
+      "topic": "TEE attestation does not prove upstream deletion",
+      "severity": "gap",
+      "summary": "The gateway is attested and receipts bind request and response hashes to that workload, but the ZDR guide says a TEE constrains execution rather than storage. A provider could run inside an enclave and still write logs. The receipt proves the attested boundary, not the retention property, so the caller must set provider.zdr=true and consult the provider's policy.",
+      "quote": "The distinction matters because a TEE constrains execution, not storage.",
+      "contractSource": "https://docs.redpill.ai/guides/zero-data-retention",
+      "docSource": "https://docs.redpill.ai/confidential-ai/trust-boundary"
+    },
+    {
+      "topic": "Privacy Policy claims supersession of underlying provider policies",
+      "severity": "conflict",
+      "summary": "The Privacy Policy says it governs all users and supersedes the policies of underlying third-party providers to the extent applicable. The ZDR page and provider page say ZDR rests on each provider's contract or published policy and only four providers are in the ZDR allowlist. A caller cannot rely on the Privacy Policy alone to establish upstream retention or training behaviour.",
+      "quote": "This Privacy Policy governs all RedPill users and supersedes the privacy policies of any underlying third-party providers used to access AI models or blockchain infrastructure, to the extent applicable.",
+      "contractSource": "https://redpill.ai/privacy",
+      "docSource": "https://docs.redpill.ai/confidential-ai/providers"
+    },
+    {
+      "topic": "Privacy wording about raw content is narrower in the trust boundary",
+      "severity": "conflict",
+      "summary": "The Privacy Policy says prompts, inputs and outputs exchanged with TEE models are end-to-end encrypted and RedPill cannot access raw content. The trust-boundary documentation says the attested workload processes plaintext after TLS termination or E2EE decryption, and middleware inside the attested deployment can see it. The encryption claim is accurate for transport and external storage, but it is not a claim that the gateway never handles plaintext.",
+      "quote": "Plaintext is processed in the gateway TEE: TLS terminates there.",
+      "contractSource": "https://redpill.ai/privacy",
+      "docSource": "https://docs.redpill.ai/confidential-ai/trust-boundary"
+    },
+    {
+      "topic": "Terms and Privacy Policy name different arbitration bodies",
+      "severity": "conflict",
+      "summary": "Terms §§31–36 select NAM arbitration in San Francisco with a 30-day opt-out and a class waiver. Privacy Policy §10 selects JAMS arbitration under California law after negotiations and mediation. Neither clause says which prevails for a user or API customer, although Terms §46 calls itself the entire agreement apart from service-specific terms.",
+      "quote": "If unresolved within thirty (30) days, parties agree to mediation with costs shared equally. If mediation fails, disputes will be resolved through binding arbitration administered by JAMS under California law.",
+      "contractSource": "https://redpill.ai/privacy",
+      "docSource": "https://redpill.ai/terms"
+    },
+    {
+      "topic": "24-hour log cap does not bound all non-ZDR upstream storage",
+      "severity": "gap",
+      "summary": "DPA §10 caps operational logs at 24 hours and excludes prompt bodies. It does not state a retention period for prompt content on routing paths outside TEE mode when provider.zdr=false. The ZDR guide says omission applies no retention constraint, so the DPA log limit should not be read as a platform-wide prompt retention period.",
+      "quote": "Setting \"zdr\": false or omitting the field applies no retention constraint.",
+      "contractSource": "https://redpill.ai/data-processing-agreement",
+      "docSource": "https://docs.redpill.ai/guides/zero-data-retention"
+    },
+    {
+      "topic": "Subprocessor list duplicates a vendor and gives no notice period",
+      "severity": "gap",
+      "summary": "DPA §7 lists HubSpot twice in prose and Annex III names eight distinct vendors. The contract offers a reasonable opportunity to object but no number of days and no RSS or posted update history. Customers cannot tell when a new vendor starts processing from the public document alone.",
+      "quote": "Notify the Controller of any intended addition or replacement of Sub-processors and provide the Controller with a reasonable opportunity to object on data protection grounds.",
+      "contractSource": "https://redpill.ai/data-processing-agreement",
+      "docSource": "https://redpill.ai/data-processing-agreement"
+    },
+    {
+      "topic": "Certification status is explicitly variable",
+      "severity": "undefined-term",
+      "summary": "The compliance page says SOC 2 and HIPAA status changes over time and directs readers to support for current reports and scope. The row therefore records SOC 2 as silent and BAA support as enterprise-level rather than claiming a fixed certification.",
+      "quote": "Certification status (for example SOC 2 and HIPAA) changes over time",
+      "contractSource": "https://docs.redpill.ai/confidential-ai/compliance",
+      "docSource": "https://redpill.ai/data-processing-agreement"
+    }
+  ],
+  "subprocessors": {
+    "listType": "public",
+    "url": "https://redpill.ai/data-processing-agreement",
+    "count": 8,
+    "summary": "DPA §7 gives a nine-entry prose list that repeats HubSpot; Annex III gives eight distinct vendors: Google Cloud (infrastructure hosting, US and EU), HubSpot (CRM and marketing, US), PostHog (product analytics, US/EU), Stripe (payments, US), Attio (CRM, UK), customer.io (marketing and email, US), Fingerprint (security analytics, US) and Github (code repository and software development, US). The DPA offers a reasonable opportunity to object without a notice period.",
+    "namedVendors": [
+      "Google Cloud",
+      "HubSpot",
+      "PostHog",
+      "Stripe",
+      "Attio",
+      "customer.io",
+      "Fingerprint",
+      "Github"
+    ]
+  },
+  "relays": [
+    {
+      "model": "Private models routed to Phala, Tinfoil, NEAR AI and Chutes",
+      "mode": "Confidential upstream in the ZDR routing allowlist",
+      "operator": "The upstream provider named in the response receipt",
+      "jurisdiction": "Each upstream's own jurisdiction is not published in the RedPill documents",
+      "notes": "The gateway verifies a provider-specific channel binding and records an attested session. The ZDR guide lists these four providers in the filtering allowlist; retention still rests on each provider's contract or published policy.",
+      "sourceUrl": "https://docs.redpill.ai/confidential-ai/providers"
+    },
+    {
+      "model": "Private models routed to Privatemode, 0G or Fortanix",
+      "mode": "Confidential upstream outside the ZDR routing allowlist",
+      "operator": "The upstream provider named in the response receipt",
+      "jurisdiction": "Not published in the RedPill documents",
+      "notes": "These providers have verifier-bound channels but are not in the ZDR allowlist. Absence from the list does not establish their retention policy, and provider.zdr=true does not route to them.",
+      "sourceUrl": "https://docs.redpill.ai/confidential-ai/providers"
+    },
+    {
+      "model": "Any model called on api.redpill.ai without a ZDR or attested-serving constraint",
+      "mode": "Unconstrained gateway routing",
+      "operator": "Hashforest Technology LLC routes the request to an upstream provider",
+      "jurisdiction": "United States, India, France and other EEA jurisdictions under DPA Annex I",
+      "notes": "The receipt does not provide a fail-closed attestation guarantee for an unconstrained request, and no retention constraint is applied. The TEE-only endpoint at tee.redpill.ai is the separate control for attested serving.",
+      "sourceUrl": "https://docs.redpill.ai/confidential-ai/compliance"
+    }
+  ],
+  "changelog": [
+    {
+      "date": "2026-12-10",
+      "title": "Privacy Policy reissued December 4, 2026 with TEE-production prompt wording",
+      "summary": "Against the 2026-09-30 row, the Privacy Policy now states that TEE-production prompts are neither collected nor stored and gives six-month IP-log retention. The Terms already said TEE-mode prompts are not collected or logged, so the new text strengthens the retention evidence without changing the training analysis. The row's DPA location quote had spaces before commas that are not in the live text and is replaced verbatim.",
+      "sourceUrl": "https://redpill.ai/privacy",
+      "comparedTo": "providers.json sourceDate 2026-09-30",
+      "quotes": [
+        {
+          "label": "TEE-production prompts",
+          "text": "When using LLMs via RedPill in TEE production mode, we do not collect or store any user prompt or request data."
+        },
+        {
+          "label": "IP logs",
+          "text": "IP logs: Kept for a maximum of 6 months for anti-spam and abuse prevention."
+        }
+      ]
+    },
+    {
+      "date": "2026-12-10",
+      "title": "ZDR guide states fail-closed routing and separates TEE from storage",
+      "summary": "The old row quoted a ZDR sentence about omitting the field that no longer appears in the live guide. The current guide says an omitted or false zdr applies no retention constraint, a missing ZDR provider yields a 404 before the prompt is sent, failover stays in the ZDR set, and the gateway never stores bodies. It also warns that attestation cannot prove upstream retention. These passages sharpen the ZDR evidence but leave default upstream storage unbounded.",
+      "sourceUrl": "https://docs.redpill.ai/guides/zero-data-retention",
+      "comparedTo": "providers.json sourceDate 2026-09-30",
+      "quotes": [
+        {
+          "label": "No constraint by default",
+          "text": "Setting \"zdr\": false or omitting the field applies no retention constraint."
+        },
+        {
+          "label": "Fail closed",
+          "text": "The status is `404`. This is a fail-closed check: the gateway does not fall back to a\nnon-ZDR provider, and failover retries stay inside the ZDR set."
+        },
+        {
+          "label": "TEE is not retention",
+          "text": "Zero data retention is a property of the upstream provider, backed by its contract or published\npolicy."
+        }
+      ]
+    },
+    {
+      "date": "2026-12-10",
+      "title": "DPA and compliance page confirm training, log and certification scope",
+      "summary": "The DPA remains public and part of the Terms. §5 lists model training among the purposes barred for Personal Data without written authorisation; §10 caps prompt-free logs at 24 hours; Annex I gives processing locations and a 30-day post-termination window. The compliance page says BAA support exists but certification status changes over time, so SOC 2 stays silent.",
+      "sourceUrl": "https://redpill.ai/data-processing-agreement",
+      "comparedTo": "providers.json sourceDate 2026-09-30",
+      "quotes": [
+        {
+          "label": "DPA incorporation",
+          "text": "This Data Processing Agreement (\"DPA\") forms part of the Terms of Service or other written or electronic agreement between the Controller and Processor"
+        },
+        {
+          "label": "BAA and certifications",
+          "text": "The platform supports Data Processing Agreements (DPA) and, for healthcare workloads, Business Associate\nAgreements (BAA). Certification status (for example SOC 2 and HIPAA) changes over time; contact\n[support@redpill.ai](mailto:support@redpill.ai) for current reports and scope."
+        }
+      ]
+    }
+  ]
+}

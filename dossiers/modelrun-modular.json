@@ -1,0 +1,233 @@
+{
+  "providerId": "modelrun-modular",
+  "lastUpdated": "2026-12-10",
+  "summary": "ModelRun is Modular's managed inference service, which served OpenRouter traffic under that name and is now sold as Modular Cloud through an OpenAI-compatible API at api.modular.com. runmodelrun.com returns a 301 to modular.com and modelrun.com does not resolve, so Modular Inc's Terms of Use (last modified August 17, 2026) and Privacy Policy (last updated August 15, 2026) are the governing documents. Neither names model training. The Terms let Modular compile \"Derivative Data\" from User Generated Content on the Platform, define it as data aggregated or anonymized by Modular, make Modular the owner, and allow it to \"use and disclose Derivative Data for any lawful purpose\"; a separate perpetual licence covers UGC \"incorporated within the Derivative Data\", and prompts and reference images for the Image Generation Service are UGC for \"moderation and service improvement\". No retention period is published for prompts or outputs: personal data is kept while the account is open, and no zero-retention option is offered. The service runs on US infrastructure with eight subprocessors listed at US data locations, a 2026 SOC 2 Type 2 report is available on request, and HIPAA and PCI-DSS data are prohibited. Qualcomm completed its acquisition of Modular on July 29, 2026. The row stays Caution: the improvement grant never names training and no prompt retention period is stated.",
+  "corporate": {
+    "entity": "Modular Inc",
+    "jurisdiction": "United States (California law; offices in Los Altos, California)",
+    "address": "199 1st Street, Los Altos, CA 94022, USA",
+    "parentEntity": "Qualcomm Incorporated (NASDAQ: QCOM). Qualcomm announced completion of its acquisition of Modular Inc on 2026-07-29, and the site footer now reads \"Copyright \u00a9 2026 Modular Inc, A Qualcomm Company\".",
+    "governingLaw": "California, together with the Federal Arbitration Act and applicable federal law (\u00a712.2).",
+    "disputeResolution": "Binding JAMS Streamlined arbitration before one arbitrator in San Mateo County, California, after good-faith negotiation; jury trial and class or consolidated actions are waived; an opt-out notice within 30 days of acceptance sends disputes to the San Mateo County courts instead (\u00a712.3).",
+    "euUkRep": "None named. The Privacy Policy relies on the EU Standard Contractual Clauses, the UK Addendum or another lawful transfer mechanism for EU, UK and Swiss data.",
+    "privacyContact": "privacy@modular.com"
+  },
+  "sources": [
+    {
+      "title": "Terms of Use",
+      "url": "https://www.modular.com/legal/terms",
+      "role": "terms",
+      "fetchMethod": "html",
+      "effectiveDate": "2026-08-17",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Last Modified August 17, 2026. Fetched with curl as HTML. Definitions of Derivative Data and User Generated Content in \u00a71; the Derivative Data licence in \u00a73.5; the UGC licence and the Image Generation Service sentence in \u00a74.2; the HIPAA and PCI-DSS prohibition in \u00a74.5; California law and JAMS arbitration in \u00a712. The word \"train\" appears only in the AI-Derived Work definition, which restricts customers using Modular IP as training data."
+    },
+    {
+      "title": "Terms of Use, July 2026 version",
+      "url": "https://www.modular.com/legal/terms-of-use-july-2026",
+      "role": "terms",
+      "fetchMethod": "html",
+      "effectiveDate": "2026-07-27",
+      "retrieved": "2026-12-10",
+      "notes": "Superseded version, still published for comparison; Last Modified July 27, 2026. Fetched with curl as HTML. Sections 3.5, 4.2 and 4.5 are word for word the same as in the August 17 version. The August revision adds the AI-Derived Work and AI Technologies definitions, a ban on using AI Technologies to reverse engineer Modular IP, an expanded export and sanctions section and an extra indemnity limb."
+    },
+    {
+      "title": "Privacy Policy",
+      "url": "https://www.modular.com/legal/privacy",
+      "role": "privacy",
+      "fetchMethod": "html",
+      "effectiveDate": "2026-08-15",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Header says Last Updated Aug 15, 2026; the closing line says the policy \"was last updated on August 14, 2026\". Fetched with curl as HTML. Holds the aggregated, de-identified data paragraph, the retention paragraph, the US hosting and transfer paragraph, and no reference to model training."
+    },
+    {
+      "title": "Modular Trust Center",
+      "url": "https://trust.modular.com/",
+      "role": "subprocessors",
+      "fetchMethod": "html",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Fetched with curl; the subprocessor names and data locations are in the page HTML. Lists eight subprocessors, each with \"Data location: United States\", and a SOC 2 Type 2 report for 2026 available on request. The controls list includes a Data Retention and Disposal Policy and Disposal of Customer Data, but no retention period is published."
+    },
+    {
+      "title": "ModCon 2026 announcements: Modular Cloud",
+      "url": "https://www.modular.com/blog/modcon-announcements",
+      "role": "other",
+      "fetchMethod": "html",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Fetched with curl as HTML. Says Modular Cloud is generally available at console.modular.com with shared endpoints and dedicated deployments, and that it had been serving OpenRouter traffic under the name ModelRun. This is the link between the OpenRouter-facing name and the current product."
+    },
+    {
+      "title": "Qualcomm Completes Acquisition of Modular",
+      "url": "https://modular.com/blog/qualcomm-completes-acquisition-of-modular",
+      "role": "other",
+      "fetchMethod": "html",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Fetched with curl as HTML. Dated July 29, 2026, it announces completion of Qualcomm Incorporated's acquisition of Modular Inc, says Modular Cloud continues as a product and brand, and the page footer reads \"Copyright \u00a9 2026 Modular Inc, A Qualcomm Company\"."
+    },
+    {
+      "title": "Modular Cloud documentation index",
+      "url": "https://docs.modular.com/llms.txt",
+      "role": "catalog",
+      "fetchMethod": "native-md",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Native markdown index fetched from docs.modular.com/llms.txt. It lists 29 pages: quickstart, models, deployments, inference, administration, coding-assistant integrations, API reference and changelog. There is no privacy, retention, ZDR or data-processing page."
+    }
+  ],
+  "matrix": [
+    {
+      "label": "Modular Cloud shared endpoints (the ModelRun surface)",
+      "processor": "Modular Inc, a Qualcomm company, on US infrastructure",
+      "training": "Not named. Modular may compile Derivative Data from User Generated Content on the Platform and \"use and disclose Derivative Data for any lawful purpose\"; Derivative Data is defined as data aggregated or anonymized by Modular. No sentence says prompts train models.",
+      "retention": "No prompt-specific period. Personal data is kept while the account is open and afterwards as necessary for legal obligations, disputes or fees owed; anonymous or aggregated information may be kept longer.",
+      "zdr": "Not offered. No setting, addendum or contract for zero retention is published.",
+      "hipaa": "Prohibited. The Terms bar protected health information, PCI-DSS card data and other special-category data unless Modular agrees otherwise in writing.",
+      "notes": "OpenAI-compatible API at api.modular.com with pay-per-token shared endpoints. Dedicated deployments run on reserved isolated instances; neither the Terms nor the Privacy Policy describes a separate data regime for them.",
+      "sourceUrl": "https://www.modular.com/legal/privacy"
+    },
+    {
+      "label": "Derivative Data",
+      "processor": "Modular Inc",
+      "training": "No training statement. Modular owns Derivative Data and may use and disclose it for any lawful purpose; the definition covers data aggregated or anonymized by Modular, including metrics, feedback and ratings on Code, plus UGC incorporated into it.",
+      "retention": "No period: Modular owns the data outright.",
+      "zdr": "Outside any retention commitment.",
+      "hipaa": "Not addressed.",
+      "notes": "The perpetual UGC licence in \u00a74.2 is limited to UGC \"incorporated within the Derivative Data\", which is why the row reads the grant as an improvement and aggregate-analytics right rather than a training right.",
+      "sourceUrl": "https://www.modular.com/legal/terms"
+    },
+    {
+      "label": "Image Generation Service",
+      "processor": "Modular Inc, using third-party models",
+      "training": "Prompts and uploaded reference images are UGC \"subject to the same terms, including the license grant to Modular for moderation and service improvement\". The purpose named is moderation and improvement, not training.",
+      "retention": "Not stated; the Privacy Policy's general account-lifetime rule applies.",
+      "zdr": "Not offered.",
+      "hipaa": "Protected health information and other special-category data prohibited.",
+      "notes": "The Terms say the Image Generation Service is powered by third-party models whose weights and architecture Modular does not own, but do not describe any data flow to those model owners.",
+      "sourceUrl": "https://www.modular.com/legal/terms"
+    },
+    {
+      "label": "Account, billing and support records",
+      "processor": "Modular Inc as controller",
+      "training": "No training use is described for account data.",
+      "retention": "Kept while the account is open and afterwards as necessary to comply with legal obligations, resolve disputes, collect fees or as permitted by law; anonymous or aggregated information may be retained.",
+      "zdr": "Not applicable.",
+      "hipaa": "Not covered.",
+      "notes": "Deletion rights exist subject to exceptions, including a disproportionate-effort exception in the CCPA section.",
+      "sourceUrl": "https://www.modular.com/legal/privacy"
+    }
+  ],
+  "contractGaps": [
+    {
+      "topic": "Neither document says whether prompts train models",
+      "severity": "gap",
+      "summary": "The Terms grant rights over UGC as incorporated into Derivative Data, which is defined as aggregated or anonymized, and the only purpose named for prompt-level use is moderation and service improvement. The Privacy Policy permits aggregated, de-identified data to be used to \"analyze, build and improve the Services\". No sentence names model training, fine-tuning or evaluation, so a reader cannot tell whether submitted prompts and outputs feed model development or only aggregate analytics. The row applies the improvement precedent and stays at Caution.",
+      "quote": "Modular may compile Derivative Data based on User Generated Content input into, and transmitted via, the Modular Platform",
+      "contractSource": "https://www.modular.com/legal/terms",
+      "docSource": "https://www.modular.com/legal/privacy"
+    },
+    {
+      "topic": "No retention period for prompts, outputs or Code",
+      "severity": "gap",
+      "summary": "The only retention rule is written for personal data and runs for the life of the account plus a purposes-based tail. Prompts, outputs and Code are not given a period, a deletion trigger or a maximum age, and the Privacy Policy says retention periods vary by data type without listing them. A customer cannot tell how long an inference request is kept.",
+      "quote": "We retain Personal Data about you for as long as you have an open account with us or as otherwise necessary to provide you with our Services or to perform our business or commercial purposes for collecting your Personal Data.",
+      "contractSource": "https://www.modular.com/legal/privacy",
+      "docSource": "https://www.modular.com/legal/terms"
+    },
+    {
+      "topic": "No zero-retention option is published",
+      "severity": "gap",
+      "summary": "There is no ZDR tier, addendum, setting or parameter, and no enterprise page describing one. Derivative Data, which Modular owns, is expressly usable for any lawful purpose, so the aggregate layer survives any account closure.",
+      "quote": "Modular may use and disclose Derivative Data for any lawful purpose",
+      "contractSource": "https://www.modular.com/legal/terms",
+      "docSource": "https://www.modular.com/legal/privacy"
+    },
+    {
+      "topic": "Image Generation prompts are licensed for moderation and service improvement",
+      "severity": "carve-out",
+      "summary": "The Terms pull prompts and reference images for the Image Generation Service into UGC and apply the full licence, naming moderation and service improvement as the purposes. The clause is broader than running the request, and it does not say what improvement covers.",
+      "quote": "Prompts and uploaded reference images submitted to the Image Generation Service are considered User Generated Content and are subject to the same terms, including the license grant to Modular for moderation and service improvement.",
+      "contractSource": "https://www.modular.com/legal/terms",
+      "docSource": "https://www.modular.com/legal/privacy"
+    },
+    {
+      "topic": "The Privacy Policy carries two different dates",
+      "severity": "undefined-term",
+      "summary": "The page header says the policy was last updated on August 15, 2026, while the closing section says August 14, 2026. Neither date is tied to a change log, so a reader comparing versions cannot tell which one is the effective date.",
+      "quote": "This Privacy Policy was last updated on August 14, 2026.",
+      "contractSource": "https://www.modular.com/legal/privacy",
+      "docSource": "https://www.modular.com/legal/terms"
+    },
+    {
+      "topic": "No public DPA or subprocessor change notice",
+      "severity": "gap",
+      "summary": "The Trust Center lists subprocessors and offers a SOC 2 Type 2 report on request, but no data processing agreement is published, and no notice period or objection right for subprocessor changes is stated. The Terms incorporate a Community License, Privacy Policy, Acceptable AI Use Policy, Champions Policy and Trademark Policy, and none of them is a DPA.",
+      "contractSource": "https://www.modular.com/legal/terms",
+      "docSource": "https://trust.modular.com/"
+    },
+    {
+      "topic": "HIPAA and PCI-DSS data are prohibited",
+      "severity": "carve-out",
+      "summary": "The Terms bar protected health information, payment card data and other special-category data unless Modular agrees otherwise in writing, and disclaim responsibility for harm from a breach of that rule. No BAA is offered.",
+      "quote": "you will not submit to the Modular Platform: (a) protected health information regulated by the Health Insurance Portability and Accountability Act",
+      "contractSource": "https://www.modular.com/legal/terms",
+      "docSource": "https://trust.modular.com/"
+    }
+  ],
+  "subprocessors": {
+    "listType": "public",
+    "count": 8,
+    "url": "https://trust.modular.com/",
+    "summary": "The Trust Center publishes eight subprocessors, each tagged \"Data location: United States\": Amazon Web Services (cloud infrastructure), Cirrascale, HydraHost and TensorWave (GPU-specific resources), Google Cloud Platform (TPU-specific resources), Cloudflare (DNS, WAF), DataDog (observability) and GitHub (source control). No notice period or objection right for changes is published.",
+    "namedVendors": [
+      "Amazon Web Services",
+      "Cirrascale",
+      "HydraHost",
+      "TensorWave",
+      "Google Cloud Platform",
+      "Cloudflare",
+      "DataDog",
+      "GitHub"
+    ]
+  },
+  "changelog": [
+    {
+      "date": "2026-12-10",
+      "title": "Terms and Privacy Policy reissued in August 2026; Qualcomm parent and 2026 SOC 2 report recorded",
+      "summary": "Against the 2026-09-30 row, the Terms now carry Last Modified August 17, 2026 (the row cited July 27, 2026) and the Privacy Policy carries Aug 15, 2026. The published July 27 version is still online at /legal/terms-of-use-july-2026; its Derivative Data, UGC and prohibited-data clauses are word for word the same, and the August revision instead adds AI-Derived Work and AI Technologies definitions, a ban on using AI to reverse engineer Modular IP, and an expanded export and sanctions section. Neither document names model training. The row's SOC 2 evidence quote cited the 2025 report; the Trust Center now says 2026, and the row carries the current wording. The retention quote is extended to the full sentence. The row and dossier add that Qualcomm completed its acquisition of Modular on 2026-07-29, that the Trust Center lists eight subprocessors at US data locations, that Modular Cloud is the current name of the service that served OpenRouter as ModelRun, and that the Privacy Policy gives two different update dates. Caution stands: no source names training, and prompt retention is unstated.",
+      "sourceUrl": "https://www.modular.com/legal/terms",
+      "comparedTo": "providers.json sourceDate 2026-09-30",
+      "quotes": [
+        {
+          "label": "Derivative Data compilation",
+          "text": "Modular may compile Derivative Data based on User Generated Content input into, and transmitted via, the Modular Platform"
+        },
+        {
+          "label": "Derivative Data use",
+          "text": "Modular may use and disclose Derivative Data for any lawful purpose"
+        },
+        {
+          "label": "Retention",
+          "text": "We retain Personal Data about you for as long as you have an open account with us or as otherwise necessary to provide you with our Services or to perform our business or commercial purposes for collecting your Personal Data."
+        }
+      ]
+    },
+    {
+      "date": "2026-12-10",
+      "title": "ModelRun confirmed as Modular Cloud; runmodelrun.com redirects to modular.com",
+      "summary": "ModelRun was the name Modular Cloud used while serving OpenRouter traffic. runmodelrun.com now returns a 301 to www.modular.com and modelrun.com does not resolve, so the Modular Terms and Privacy Policy govern the surface. The row keeps the id and name it has carried since it was added and describes the current product in notes.",
+      "sourceUrl": "https://www.modular.com/blog/modcon-announcements",
+      "comparedTo": "providers.json sourceDate 2026-09-30",
+      "quotes": [
+        {
+          "label": "Modular Cloud and ModelRun",
+          "text": "Modular Cloud has been quietly serving OpenRouter traffic for the past few months under the name ModelRun"
+        }
+      ]
+    }
+  ]
+}
