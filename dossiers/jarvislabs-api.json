@@ -1,0 +1,317 @@
+{
+  "providerId": "jarvislabs-api",
+  "lastUpdated": "2026-12-10",
+  "summary": "JarvisLabs now publishes a detailed product document, 'Data privacy and regions', that goes beyond the marketing FAQ cited by the existing row. It says prompts and replies are not saved to databases or logs, request logging is off by default on model servers, metadata is retained for billing and support, no data is used for training, and Token Factory plus Managed Endpoints run in IN2 while Serverless runs in the customer-chosen IN1 or IN2 region, all in India. That makes the no-training and no-storage promises more specific than a marketing claim, but still not contractual for inference content: the document itself says the Terms cover account data generally, while the Terms are silent on inference inputs and reserve the right to retain 'all information provided' as needed. No DPA, SOC 2 report, BAA or compliance package is published; support asks customers to email for such documents. The rating stays Guarded: the caveats that cap the row are binding-document silence, unbounded account-data retention and absent processor artefacts, not an absence or marketing-only status of the no-training promise. GPU VM instances are a separate product line from Token Factory: VMs and shared filesystems retain customer-chosen data independently of instance lifecycle, old EU1 VM instances can still be paused and destroyed even though no new EU1 instances are accepted, and the Terms say JarvisLabs is a compute service rather than a data store. The row's 'India' location label is accurate for current inference services but overstates the whole GPU fleet; it should be qualified rather than expanded to a global region value. No parent company or legal entity name is asserted by the primary sources reviewed.",
+  "corporate": {
+    "entity": "Jarvislabs / Jarvislabs.ai, the brand used by the Terms of Service. No separate legal entity name is published in the primary documents reviewed.",
+    "jurisdiction": "India. The Terms are governed by Applicable Laws of India, with courts at New Delhi having exclusive jurisdiction and arbitration seated in New Delhi.",
+    "address": "Corporate Office: Uppal's Genesis A-32, Block B, Mohan Cooperative Industrial Estate, Badarpur, New Delhi 110044, India. Registered Office: Awfis, First Floor, A-24/9, Mohan Cooperative Industrial Estate, Mathura Road, Saidabad, New Delhi 110044, India.",
+    "parentEntity": "No parent company, holding company or ownership link is stated in the Terms, product pages or documentation reviewed.",
+    "governingLaw": "Applicable Laws of India. The Terms also require compliance with Indian MeitY and CERT-In directions.",
+    "disputeResolution": "New Delhi courts have exclusive jurisdiction. After 30 days of good-faith consultation, a party may refer the dispute to Mumbai Centre for International Arbitration rules with a sole arbitrator; seat and venue are New Delhi and language is English.",
+    "privacyContact": "support@jarvislabs.ai for privacy and record-deletion requests; engineering@jarvislabs.ai is named for Indian GST matters."
+  },
+  "sources": [
+    {
+      "title": "Terms of Service",
+      "url": "https://jarvislabs.ai/termsandservice",
+      "role": "terms",
+      "fetchMethod": "browser",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "The site's only published legal page and the only privacy section. The page is client-rendered; text was taken from the rendered DOM. Undated at page level, with a 2026 footer. It covers account and billing data but never addresses inference prompts or outputs."
+    },
+    {
+      "title": "Contact Us",
+      "url": "https://jarvislabs.ai/contactus",
+      "role": "other",
+      "fetchMethod": "html",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Publishes the corporate and registered office addresses used in the existing row's location detail. An office address is not a data-centre location."
+    },
+    {
+      "title": "Token Factory product page",
+      "url": "https://jarvislabs.ai/products/token-factory",
+      "role": "faq",
+      "fetchMethod": "html",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Marketing and FAQ page. Repeats the no-storage and no-training claims and the India-region statement; non-contractual, and superseded in detail by the product documentation for how metadata and logs are handled."
+    },
+    {
+      "title": "Data privacy and regions",
+      "url": "https://docs.jarvislabs.ai/data-privacy",
+      "role": "privacy",
+      "fetchMethod": "html",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Product documentation, not a contract. It explains Token Factory, Managed Endpoints and Serverless handling, retention and region placement, and explicitly says the Terms cover account data in general. This is the key new source absent from the existing row."
+    },
+    {
+      "title": "Token Factory documentation",
+      "url": "https://docs.jarvislabs.ai/token-factory",
+      "role": "catalog",
+      "fetchMethod": "html",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Describes the OpenAI-compatible API at models.jarvislabs.net/v1, states models run on Jarvislabs GPUs in India, and repeats the no-storage/no-training and metadata-only claims. Notes Token Factory is in beta."
+    },
+    {
+      "title": "Managed Endpoints documentation",
+      "url": "https://docs.jarvislabs.ai/managed-endpoints",
+      "role": "catalog",
+      "fetchMethod": "html",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Says a Managed Endpoint's endpoint, workers and storage stay in its deployment region in India, and repeats the no-storage/no-training claim with the same metadata caveat."
+    },
+    {
+      "title": "Serverless documentation",
+      "url": "https://docs.jarvislabs.ai/serverless",
+      "role": "catalog",
+      "fetchMethod": "html",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Serverless is a customer-configured open-model endpoint in IN1 or IN2. Its engine arguments can turn on request logging, which the data-privacy page says may write request content to worker logs."
+    },
+    {
+      "title": "CLI documentation",
+      "url": "https://docs.jarvislabs.ai/cli",
+      "role": "catalog",
+      "fetchMethod": "html",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Lists active GPU regions and states that the EU1 region no longer accepts new instances but existing EU1 instances continue. This qualifies a blanket claim that all customer data stays in India."
+    },
+    {
+      "title": "Shared Filesystems documentation",
+      "url": "https://docs.jarvislabs.ai/filestorage",
+      "role": "other",
+      "fetchMethod": "html",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Shows that GPU VM and container data can persist in region-bound shared filesystems independently of an instance. This is different from transient Token Factory inference content."
+    },
+    {
+      "title": "Pricing page",
+      "url": "https://jarvislabs.ai/pricing",
+      "role": "catalog",
+      "fetchMethod": "html",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Lists India (Noida) for CPU VMs and separate GPU cluster products; pricing and availability are not privacy terms, but confirm that the GPU VM business is distinct from per-token API inference."
+    },
+    {
+      "title": "Jarvislabs FAQ documentation",
+      "url": "https://docs.jarvislabs.ai/faqs",
+      "role": "faq",
+      "fetchMethod": "html",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "States that when a balance runs out, instances pause and data is permanently deleted, and advises customers not to use JarvisLabs as long-term storage. Relevant to raw GPU instances rather than API prompts."
+    }
+  ],
+  "matrix": [
+    {
+      "label": "Token Factory per-token LLM API",
+      "processor": "Jarvislabs",
+      "training": "Off. Product documentation says prompts and replies are not used to train or fine-tune any model and are not sold. The promise is explicit and primary-source, but the Terms do not repeat it.",
+      "retention": "Content is held only for the short processing interval; prompts and replies are not saved to databases or logs and model-server request logging is off. Request metadata (account, key ID, model, token counts, timings, status), client-IP/security logs, billing records and endpoint records are kept, with logs deleted periodically. Serverless has an engine-logging caveat; Token Factory keeps separate per-account prompt caches.",
+      "zdr": "Effectively zero retention for inference content according to product documentation, with nothing to configure. It is not a contractual ZDR tier and the Terms' general retention clause still covers account and provided information.",
+      "hipaa": "No BAA published or claimed.",
+      "notes": "Token Factory is described as beta. It runs in IN2. The product page's no-storage language is backed by the technical documentation, so this is not a marketing-only claim.",
+      "sourceUrl": "https://docs.jarvislabs.ai/data-privacy"
+    },
+    {
+      "label": "Managed Endpoints (customer-dedicated model endpoint)",
+      "processor": "Jarvislabs",
+      "training": "Off in the same product documentation: no fine-tuning or retraining on prompts or replies.",
+      "retention": "Same short-lived request handling and metadata-only records as Token Factory, with logs deleted periodically and billing records kept as needed. Endpoint, workers and storage stay in the chosen region.",
+      "zdr": "Not stated as a separate tier; inference content is not saved according to product documentation.",
+      "hipaa": "No BAA published.",
+      "notes": "Today every catalog model is offered in IN2 according to the data-privacy documentation. Dedicated endpoints use GPUs belonging only to that endpoint.",
+      "sourceUrl": "https://docs.jarvislabs.ai/managed-endpoints"
+    },
+    {
+      "label": "Serverless (customer-configured open model)",
+      "processor": "Jarvislabs",
+      "training": "Off by default in product documentation; the engine and model are chosen by the customer.",
+      "retention": "Prompts and replies are not saved to Jarvislabs databases or logs and model-server request logging is off by default, but the customer chooses engine arguments and can enable request logging that writes request content to worker logs. Deployment storage and weights remain in the chosen region.",
+      "zdr": "Not guaranteed if the customer enables engine request logging.",
+      "hipaa": "No BAA published.",
+      "notes": "Serverless regions are IN1 or IN2, both in India. Model weights can be downloaded from Hugging Face or Ollama; a supplied Hugging Face token is stored encrypted.",
+      "sourceUrl": "https://docs.jarvislabs.ai/data-privacy"
+    },
+    {
+      "label": "GPU VM instances, clusters and shared filesystems",
+      "processor": "Jarvislabs",
+      "training": "Not applicable. These are raw compute and storage services; the no-training promise in the inference documentation does not describe customer VM contents.",
+      "retention": "Customer-controlled disks and shared filesystems persist independently of an instance; the Terms say JarvisLabs is a compute service, not a data store, gives no backup guarantee and may delete data on a negative balance.",
+      "zdr": "Not applicable.",
+      "hipaa": "No BAA published.",
+      "notes": "New GPU instances are offered in IN1 and IN2. EU1 no longer accepts new instances, but pre-existing EU1 instances can still be paused, resumed and destroyed, so a blanket India-only claim across the whole compute fleet is too broad.",
+      "sourceUrl": "https://docs.jarvislabs.ai/cli"
+    },
+    {
+      "label": "Account, billing and support data",
+      "processor": "Jarvislabs",
+      "training": "Not stated, and outside the inference-content promise.",
+      "retention": "The Terms reserve the right to retain all information provided for as long as needed, allow a commercially reasonable post-termination period for private profile information, and do not fix a maximum period for billing records.",
+      "zdr": "Not applicable.",
+      "hipaa": "No BAA published.",
+      "notes": "Only the Terms address this data; they sit under the same page as the site's privacy section, with no separate privacy policy or DPA published.",
+      "sourceUrl": "https://jarvislabs.ai/termsandservice"
+    }
+  ],
+  "contractGaps": [
+    {
+      "topic": "No-retention promise sits in product documentation, not the binding Terms",
+      "severity": "conflict",
+      "summary": "The Data privacy and regions page says prompts and replies are not stored, but the same page states that the Terms cover account data in general. The Terms never address inference content and reserve the right to retain all information provided for as long as needed. When the two sets of documents disagree about customer-provided content, the Terms are the binding legal document and the product page is a specific operational representation.",
+      "quote": "We don't keep your prompts or replies. We delete logs periodically, and we keep billing records for as long as we need them for billing and accounting.",
+      "contractSource": "https://jarvislabs.ai/termsandservice",
+      "docSource": "https://docs.jarvislabs.ai/data-privacy"
+    },
+    {
+      "topic": "Terms reserve indefinite, purpose-defined retention of provided information",
+      "severity": "gap",
+      "summary": "The Terms do not name inference content but their account-data privacy section uses a broad formula with no outer time limit. This is the concrete caveat that keeps the row from Clean even though the technical documentation is specific.",
+      "quote": "We reserve the right to retain all information provided for as long as the information is needed.",
+      "contractSource": "https://jarvislabs.ai/termsandservice",
+      "docSource": "https://docs.jarvislabs.ai/data-privacy"
+    },
+    {
+      "topic": "Serverless engine logging can write request content",
+      "severity": "carve-out",
+      "summary": "Jarvislabs runs model servers with request logging turned off, but Serverless customers control engine arguments. If they enable logging in the engine, request content can be written to their deployment's worker logs. The zero-retention statement therefore depends on customer configuration for Serverless.",
+      "quote": "On Serverless, you choose the engine arguments. If you turn on request logging in the engine yourself, the engine can write request content to your deployment's worker logs.",
+      "contractSource": "https://docs.jarvislabs.ai/data-privacy"
+    },
+    {
+      "topic": "Inference metadata is still retained",
+      "severity": "carve-out",
+      "summary": "Even where prompts and replies are not stored, the data-privacy page lists retained request metadata, security logs, account and billing records and endpoint records. 'Zero retention' should be scoped to inference content only, not to all data generated by an API call.",
+      "quote": "We keep only request metadata, such as token counts, for billing and usage reports.",
+      "contractSource": "https://docs.jarvislabs.ai/data-privacy",
+      "docSource": "https://jarvislabs.ai/products/token-factory"
+    },
+    {
+      "topic": "India-only location claim does not cover legacy EU1 VM instances",
+      "severity": "gap",
+      "summary": "For current API products, the documentation says Token Factory and Managed Endpoints run in IN2 and Serverless runs in IN1 or IN2, all in India. For raw GPU instances, however, EU1 is deprecated but existing instances can still be paused, resumed and destroyed. The row's location label should describe current inference services and note the legacy VM exception rather than implying every stored byte is in India.",
+      "quote": "The EU1 region no longer accepts new instances. Instances that already live there can still be paused, resumed and destroyed, and keep their EU1 region code.",
+      "contractSource": "https://docs.jarvislabs.ai/cli",
+      "docSource": "https://docs.jarvislabs.ai/data-privacy"
+    },
+    {
+      "topic": "GPU VM data is customer-managed and not covered by compute-service backups",
+      "severity": "carve-out",
+      "summary": "Shared filesystems and disks persist independently of instances, while the Terms say JarvisLabs is a compute service, not a data storage service, gives no backup guarantee and may delete data when the balance runs out. These risks are unrelated to the per-token API's no-prompt-retention design.",
+      "quote": "JarvisLabs.ai is a compute service, not a data storage service. We do not provide guaranteed data backup services.",
+      "contractSource": "https://jarvislabs.ai/termsandservice",
+      "docSource": "https://docs.jarvislabs.ai/filestorage"
+    },
+    {
+      "topic": "No published DPA, SOC 2 report or BAA",
+      "severity": "gap",
+      "summary": "The documentation directs customers who need security or compliance documents to email support. No public DPA, certification report or healthcare addendum was found, and the only privacy text is a section of the Terms. The row's compliance values remain appropriate.",
+      "quote": "Email support@jarvislabs.ai and tell us what your team needs.",
+      "contractSource": "https://docs.jarvislabs.ai/data-privacy",
+      "docSource": "https://jarvislabs.ai/termsandservice"
+    },
+    {
+      "topic": "Personal data in prompts is neither masked nor stripped",
+      "severity": "gap",
+      "summary": "The product documentation says Jarvislabs does not remove or mask personal data and asks customers to mask identifiers before sending prompts and to avoid personal data in URLs and user-chosen names. The no-retention promise does not remove that exposure during processing.",
+      "quote": "We don't remove or mask personal data in your requests. The model receives a prompt as you sent it.",
+      "contractSource": "https://docs.jarvislabs.ai/data-privacy"
+    }
+  ],
+  "subprocessors": {
+    "listType": "silent",
+    "summary": "No public subprocessor list or DPA is published. The Serverless documentation names Hugging Face and Ollama only as sources from which model weights are downloaded to customer deployment storage and says a supplied Hugging Face token is encrypted; that is a dependency disclosure rather than a subprocessor list covering inference prompts or account data. Compliance documents are available only by emailing support."
+  },
+  "changelog": [
+    {
+      "date": "2026-12-10",
+      "title": "Technical data-privacy document expands the no-retention and region claims",
+      "summary": "The live docs page gives a detailed account of request handling, metadata, training, Serverless logging and IN1/IN2 placement that the row's November 18, 2026 evidence did not cite. It supports updating training, retention, ZDR and location detail while keeping the rating Guarded, because the binding Terms remain silent on inference content and set no outer retention limit.",
+      "sourceUrl": "https://docs.jarvislabs.ai/data-privacy",
+      "comparedTo": "2026-11-18",
+      "quotes": [
+        {
+          "label": "Scope of document",
+          "text": "This page explains what happens to the data that you send to Token Factory, Managed Endpoints and Serverless. Our Terms and privacy policy cover your account data in general."
+        },
+        {
+          "label": "Transient processing",
+          "text": "The model processes your request on the servers above and returns the reply. We hold the content of a request only for the short time that we need to process it and deliver the reply. We don't save prompts or replies to our databases or logs, and we run the model servers with request logging turned off."
+        },
+        {
+          "label": "Training [no training or fine-tuning on prompts or replies]",
+          "text": "We don't train models on your data. Token Factory and Managed Endpoints serve open-weight models from their developers, and Serverless serves the model that you choose. We don't fine-tune or retrain any model with your prompts or replies, and we don't use your data to build any other model."
+        },
+        {
+          "label": "India region placement",
+          "text": "On Jarvislabs GPU servers in India. Today, all Token Factory models and all Managed Endpoint models run in our IN2 region. A Serverless deployment runs in the region that you choose, IN1 or IN2."
+        }
+      ]
+    },
+    {
+      "date": "2026-12-10",
+      "title": "Legacy EU1 GPU region qualifies an India-only claim",
+      "summary": "The CLI documentation says the EU1 region is deprecated for new instances but existing EU1 instances remain operable. This does not change the current inference location values, but it does require the human-readable location detail to distinguish API services from raw GPU instances.",
+      "sourceUrl": "https://docs.jarvislabs.ai/cli",
+      "comparedTo": "2026-11-18",
+      "quotes": [
+        {
+          "label": "EU1 deprecation",
+          "text": "EU1 is deprecated"
+        },
+        {
+          "label": "Legacy instance carve-out",
+          "text": "The EU1 region no longer accepts new instances. Instances that already live there can still be paused, resumed and destroyed, and keep their EU1 region code."
+        }
+      ]
+    },
+    {
+      "date": "2026-12-10",
+      "title": "Terms still control account data and remain silent on inference content",
+      "summary": "A rendered fetch of the Terms confirmed the general retention clause, New Delhi forum and compute-not-storage language. No dated revision or separate privacy document was published in the fetch. These clauses prevent a Clean rating despite the expanded product documentation.",
+      "sourceUrl": "https://jarvislabs.ai/termsandservice",
+      "comparedTo": "2026-11-18",
+      "quotes": [
+        {
+          "label": "Retention clause",
+          "text": "We reserve the right to retain all information provided for as long as the information is needed."
+        },
+        {
+          "label": "Applicable law and forum",
+          "text": "These Terms shall be governed and constructed in accordance with the Applicable Laws of India. The courts at New Delhi shall have exclusive jurisdiction over any of the disputes arising out of or in relation to these Terms."
+        },
+        {
+          "label": "Compute not storage",
+          "text": "JarvisLabs.ai is a compute service, not a data storage service. We do not provide guaranteed data backup services."
+        }
+      ]
+    },
+    {
+      "date": "2026-12-10",
+      "title": "Provider row updated from technical privacy documentation",
+      "summary": "The international row now cites the Data privacy and regions guide for training, retention, ZDR and location detail, with the serverless engine-logging carve-out and the legacy EU1 GPU-instance exception. The row stays Guarded because the binding Terms remain silent on inference content and reserve broad retention of provided information.",
+      "sourceUrl": "https://docs.jarvislabs.ai/data-privacy",
+      "comparedTo": "2026-11-18",
+      "quotes": [
+        {
+          "label": "No model training on user data",
+          "text": "We don't train models on your data. Token Factory and Managed Endpoints serve open-weight models from their developers, and Serverless serves the model that you choose. We don't fine-tune or retrain any model with your prompts or replies, and we don't use your data to build any other model."
+        },
+        {
+          "label": "Transient inference content",
+          "text": "The model processes your request on the servers above and returns the reply. We hold the content of a request only for the short time that we need to process it and deliver the reply. We don't save prompts or replies to our databases or logs, and we run the model servers with request logging turned off."
+        }
+      ]
+    }
+  ]
+}

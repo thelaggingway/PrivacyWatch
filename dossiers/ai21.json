@@ -1,0 +1,262 @@
+{
+  "providerId": "ai21",
+  "lastUpdated": "2026-12-10",
+  "summary": "AI21's Terms of Use dated 2 August 2026 now govern every self-serve, trial and API use unless a separate agreement exists. They replace the 2024 clickwrap, but they keep the same limit on training: AI21 will not train its \"foundational or generally available\" models on Customer Data, and that clause is the only training statement in the document. The Privacy Policy repeats the same limit. So the row's promise holds, with the carve-out intact: non-foundational models, such as customer-trained or custom models, are not covered by the text. Both agreements also let AI21 keep a perpetual licence over anonymised Customer Content for product improvement. Traceless Operations, the only retention control in the contract, still needs an Order and an agreed API parameter, and no AI21 document states a default API retention period. Four deployment routes now exist: AI21 SaaS, partner marketplaces, an AI21-managed single-tenant deployment where AI21 is described as having no data visibility, and a self-hosted deployment, the last two sold through sales. The consumer split is narrow: individual developers and the Studio playground run on the same business terms, and AI21 says its services are for business and developer use, so a separate consumer page is not warranted.",
+  "corporate": {
+    "entity": "AI21 Labs Ltd.",
+    "jurisdiction": "Israel",
+    "address": "Tel Aviv, Israel (principal place of business; the Privacy Policy gives no street address)",
+    "governingLaw": "Laws of the State of Israel for self-serve Terms of Service and for the 2024 Models Terms; a separate written agreement overrides both",
+    "disputeResolution": "Self-serve Terms of Use: exclusive jurisdiction of the courts of Tel Aviv-Jaffa, one-year limitation period, no arbitration. Models Terms: exclusive jurisdiction of the courts of Tel Aviv, jury trial waived. U.S. customers get no special carve-out",
+    "euUkRep": "No named representative; the Privacy Policy says EEA/UK representative contact details are available on request",
+    "privacyContact": "privacy@ai21.com; security@ai21.com for the trust centre"
+  },
+  "sources": [
+    {
+      "title": "Terms of Service",
+      "url": "https://www.ai21.com/terms-policies/terms-of-use/",
+      "role": "terms",
+      "fetchMethod": "browser",
+      "effectiveDate": "2026-08-02",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Last Updated 2 August 2026; reached from the Privacy Policy and site footer menu. Section 1 says a Separate Agreement displaces these terms entirely; otherwise they govern free, trial, evaluation and self-serve use. Section 7.2 grants AI21 a broad licence over Customer Data and then limits training to foundational or generally available models, with no broader no-training clause anywhere in the document. Section 12.2 gives the hosting locations and section 20.3 the governing law."
+    },
+    {
+      "title": "Privacy Policy",
+      "url": "https://www.ai21.com/terms-policies/privacy-policy/",
+      "role": "privacy",
+      "fetchMethod": "browser",
+      "effectiveDate": "2026-08-02",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Last Updated 2 August 2026. Separates controller and processor capacities, restates the foundational-or-generally-available training limit, and gives no retention period for API inputs."
+    },
+    {
+      "title": "AI21 Models Terms of Service",
+      "url": "https://lp.ai21.com/hubfs/resources/AI21-Models-Terms-of-Service.pdf",
+      "role": "terms",
+      "fetchMethod": "html",
+      "effectiveDate": "2024-11-04",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Last Updated 4 November 2024; still the row's sourceUrl and still live. Section 7.7 carries the perpetual anonymised-content licence, 7.10 Traceless Operations, 7.12 a DPA on request and 7.13 a BAA on request."
+    },
+    {
+      "title": "Data Act Addendum",
+      "url": "https://www.ai21.com/terms-policies/data-act/",
+      "role": "terms",
+      "fetchMethod": "browser",
+      "effectiveDate": "2026-08-02",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Last Updated 2 August 2026, for customers headquartered in the EU. Adds Chapter VI switching and export rights and prevails on the matters it addresses; the 2026 Terms say it does not apply to Evaluation Products."
+    },
+    {
+      "title": "AI21 Labs Trust Center",
+      "url": "https://trust.ai21.com/",
+      "role": "other",
+      "fetchMethod": "browser",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Vanta trust centre. Lists SOC 2 Type II, ISO/IEC 42001:2023, ISO 27001:2022, ISO 27017 and ISO 27018, all behind request access, and describes traceless mode as optional."
+    },
+    {
+      "title": "Trust Center subprocessors",
+      "url": "https://trust.ai21.com/subprocessors",
+      "role": "subprocessors",
+      "fetchMethod": "browser",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Five entries, rendered client-side: Google Cloud Platform, Amazon Web Services, Cloudflare, Stripe and Intercom."
+    },
+    {
+      "title": "Trust Center FAQ",
+      "url": "https://trust.ai21.com/faq",
+      "role": "faq",
+      "fetchMethod": "browser",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Marketing FAQ, not incorporated into the contract. One answer says AI21 does not share user data with third parties, which the licence in Terms section 7.2 does not match."
+    },
+    {
+      "title": "Model Availability by Platform",
+      "url": "https://docs.ai21.com/docs/model-availability-across-platforms.md",
+      "role": "catalog",
+      "fetchMethod": "native-md",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Raw .md endpoint from llms.txt. Marks AI21 SaaS and AWS Bedrock as managed, and Hugging Face, Kaggle, GCP Model Garden, Azure and AWS SageMaker as self-deploy."
+    },
+    {
+      "title": "Flexible AI Deployment Options",
+      "url": "https://www.ai21.com/deployment/",
+      "role": "catalog",
+      "fetchMethod": "browser",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Sales page for the four routes: AI21 Studio, partners, AI21-managed private deployment and self-managed private deployment. Claims are marketing, not contractual."
+    },
+    {
+      "title": "Cloud Platform Deployment",
+      "url": "https://docs.ai21.com/docs/cloud-platform-deployment.md",
+      "role": "other",
+      "fetchMethod": "native-md",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Points SageMaker and Vertex AI Model Garden users to marketplace and self-managed deployment; AI21 publishes no data-handling page for those routes."
+    }
+  ],
+  "matrix": [
+    {
+      "label": "SaaS API, self-serve (no separate agreement)",
+      "processor": "AI21 Labs Ltd., with hosting providers",
+      "training": "Not on foundational or generally available models without written agreement, per the Terms and the Privacy Policy; non-foundational models are not covered",
+      "retention": "No default period published; AI21 may delete Customer Content after termination and a 30-day retrieval window",
+      "zdr": "Traceless Operations only if specified in an Order and enabled with an agreed API parameter",
+      "hipaa": "BAA on request; Sensitive Data excluded unless a Service specifically requests it",
+      "notes": "Hosting may be in Israel, the US, the EEA, the UK or other locations. Governing law is Israel; a separate written agreement displaces these terms entirely.",
+      "sourceUrl": "https://www.ai21.com/terms-policies/terms-of-use/"
+    },
+    {
+      "label": "Enterprise Order under the 2024 Models Terms",
+      "processor": "AI21 Labs Ltd., with hosting providers",
+      "training": "No training of AI21 Models on Customer Content unless agreed otherwise in writing",
+      "retention": "Not stated for ordinary requests; AI21 may delete after termination plus up to 30 days of retrieval access",
+      "zdr": "Traceless Operations by Order and API parameter, Completion API only",
+      "hipaa": "BAA template on request; the service is not designed to store data",
+      "notes": "Section 7.7(b) keeps a perpetual licence over anonymised, aggregated or de-identified Customer Content for maintaining and improving the technology. Section 4.4 lets AI21 use logs for analytics and product development.",
+      "sourceUrl": "https://lp.ai21.com/hubfs/resources/AI21-Models-Terms-of-Service.pdf"
+    },
+    {
+      "label": "Trial, evaluation and Pilot",
+      "processor": "AI21 Labs Ltd.",
+      "training": "Same no-training rule as the governing terms",
+      "retention": "No period published",
+      "zdr": "Not offered in the public terms",
+      "hipaa": "Not covered",
+      "notes": "Internal evaluation only and not for production use. The 2024 Models Terms cap AI21's liability at USD 10 for an Evaluation Product or Pilot.",
+      "sourceUrl": "https://www.ai21.com/terms-policies/terms-of-use/"
+    },
+    {
+      "label": "AI21 Studio playground and individual-developer accounts",
+      "processor": "AI21 Labs Ltd.",
+      "training": "Not on foundational or generally available models without written agreement; inputs and outputs are treated as controller data",
+      "retention": "No period published",
+      "zdr": "Not offered",
+      "hipaa": "Not covered",
+      "notes": "Studio is part of the same business terms. The Terms say the services are offered for business, professional and developer use, so this is a self-serve split, not a consumer one.",
+      "sourceUrl": "https://www.ai21.com/terms-policies/terms-of-use/"
+    },
+    {
+      "label": "Partner marketplaces and AWS Bedrock",
+      "processor": "AI21 Labs, sold through a reseller or the cloud provider",
+      "training": "AI21's own no-training rule applies to its processing; the cloud provider's handling of prompts is set by that provider's terms",
+      "retention": "Not published for these routes",
+      "zdr": "Traceless Operations is described for AI21's own API only",
+      "hipaa": "Not addressed for marketplace routes",
+      "notes": "The Models Terms name marketplace providers as Resellers and say the AI21 agreement still governs the customer's use. AI21 lists Jamba Large and Mini 1.5 on Bedrock, with 1.6 coming soon.",
+      "sourceUrl": "https://docs.ai21.com/docs/model-availability-across-platforms.md"
+    },
+    {
+      "label": "AI21-managed private deployment (customer VPC)",
+      "processor": "AI21 in the customer's VPC",
+      "training": "Follows the negotiated Order",
+      "retention": "Set by the Order",
+      "zdr": "Negotiated; sales page claims no data visibility for AI21",
+      "hipaa": "Negotiated",
+      "notes": "A sales-page claim, not a contract term: 'without sharing any data visibility with AI21'. Single tenant, VPC or on-premise residency options; setup quoted at 1-2 weeks.",
+      "sourceUrl": "https://www.ai21.com/deployment/"
+    },
+    {
+      "label": "Self-managed deployment (own VPC, on-premises, open weights)",
+      "processor": "The customer",
+      "training": "Controlled by the customer",
+      "retention": "Controlled by the customer",
+      "zdr": "Not applicable",
+      "hipaa": "Customer-controlled",
+      "notes": "Jamba models run under vLLM or through SageMaker and Vertex AI Model Garden in the customer's environment, so AI21 receives no prompts.",
+      "sourceUrl": "https://docs.ai21.com/docs/cloud-platform-deployment.md"
+    }
+  ],
+  "contractGaps": [
+    {
+      "topic": "The training carve-out survives the rewrite",
+      "severity": "conflict",
+      "summary": "The August 2026 Terms of Use replaced the 2024 clickwrap but kept the same training limit: no training on Customer Data for \"foundational or generally available\" models without written agreement. The Privacy Policy uses the same wording. Neither document promises to keep data out of custom or customer-trained models, and neither defines which models count as foundational. For self-serve use the Terms of Use are binding; under an Order the 2024 Models Terms say \"unless agreed otherwise in writing, AI21 will not train AI21 Models on Customer Content\", which reads more broadly but is tied to that Order.",
+      "quote": "Unless otherwise agreed in writing, AI21 will not use your Customer Data to train AI21’s foundational or generally available AI models.",
+      "contractSource": "https://www.ai21.com/terms-policies/terms-of-use/",
+      "docSource": "https://www.ai21.com/terms-policies/privacy-policy/"
+    },
+    {
+      "topic": "Perpetual licence over anonymised Customer Content",
+      "severity": "carve-out",
+      "summary": "Both the Terms of Service and the Models Terms let AI21 keep a perpetual licence over anonymised, aggregated or de-identified Customer Content to improve its technology. The no-training rule covers only model training, so product improvement on derived data continues.",
+      "quote": "You grant AI21 and its Affiliates and service providers a worldwide, non-exclusive, royalty-free, sublicensable license to host, store, process, transmit, reproduce, de-identify, and modify (for formatting and operational purposes) your Customer Data and Output",
+      "contractSource": "https://www.ai21.com/terms-policies/terms-of-use/",
+      "docSource": "https://lp.ai21.com/hubfs/resources/AI21-Models-Terms-of-Service.pdf"
+    },
+    {
+      "topic": "No default retention period anywhere in the contract",
+      "severity": "gap",
+      "summary": "The Models Terms say the Service is not a storage product and give only a post-termination deletion right. The Privacy Policy says Personal Data is kept as long as necessary. Neither states how long a request or response is held while the account is active.",
+      "quote": "AI21 may delete Customer Data following a reasonable retrieval period, except as required by Law.",
+      "contractSource": "https://www.ai21.com/terms-policies/terms-of-use/",
+      "docSource": "https://www.ai21.com/terms-policies/privacy-policy/"
+    },
+    {
+      "topic": "Zero retention is an Order-level add-on, not a setting",
+      "severity": "gap",
+      "summary": "Traceless Operations applies only when the Order names it and the customer passes an agreed API parameter on Completion API requests. It does not cover datasets uploaded for model training, and no self-serve control exists.",
+      "quote": "If, in the Order, Traceless Operations is speciﬁed, then this \nSection (Traceless Operations) shall apply",
+      "contractSource": "https://lp.ai21.com/hubfs/resources/AI21-Models-Terms-of-Service.pdf"
+    },
+    {
+      "topic": "Trust-centre FAQ contradicts the licence",
+      "severity": "conflict",
+      "summary": "The trust-centre FAQ says AI21 does not share user data with third parties, while the Models Terms licence expressly extends to data subprocessors, hosting providers and third-party service providers, and the trust centre itself lists five subprocessors. The FAQ is marketing and is not incorporated into either agreement.",
+      "quote": "We do not share or sell user data to third parties .",
+      "contractSource": "https://trust.ai21.com/faq",
+      "docSource": "https://lp.ai21.com/hubfs/resources/AI21-Models-Terms-of-Service.pdf"
+    },
+    {
+      "topic": "Customer must avoid all Sensitive Data by default",
+      "severity": "carve-out",
+      "summary": "Both agreements bar special-category data, payment card data and similar sensitive data unless the Service specifically requests it, and a BAA is only available on request. This is a health-data carve-out even where a customer holds a BAA.",
+      "quote": "Unless the Service speciﬁcally requests or requires otherwise, Customer shall ensure that no Customer Content includes or links to Sensitive Data.",
+      "contractSource": "https://lp.ai21.com/hubfs/resources/AI21-Models-Terms-of-Service.pdf"
+    }
+  ],
+  "subprocessors": {
+    "listType": "public",
+    "url": "https://trust.ai21.com/subprocessors",
+    "count": 5,
+    "summary": "Five subprocessors on the Vanta trust centre. Neither the Terms of Service nor the Models Terms sets a notice period or an objection right for new subprocessors; the licence simply names data subprocessors and hosting providers as permissible recipients.",
+    "namedVendors": [
+      "Google Cloud Platform",
+      "Amazon Web Services",
+      "Cloudflare",
+      "Stripe",
+      "Intercom"
+    ]
+  },
+  "changelog": [
+    {
+      "date": "2026-12-10",
+      "title": "New Terms of Use, a trust centre, and four deployment routes",
+      "summary": "Against the 30 September 2026 check, AI21 published a Terms of Use dated 2 August 2026 that governs self-serve and API use and replaces the 2024 clickwrap, alongside a rewritten Privacy Policy of the same date. The training rule is unchanged in substance: no training on Customer Data for foundational or generally available models, the same limit the row records. A Vanta trust centre now lists five subprocessors and five certifications. The deployment page now separates AI21 Studio, partner marketplaces, an AI21-managed single-tenant deployment and a self-managed deployment. Traceless Operations and the absence of a default retention period are unchanged. The row now cites the Terms of Use as its sourceUrl; the 2024 Models Terms remain live for enterprise Orders.",
+      "sourceUrl": "https://www.ai21.com/terms-policies/terms-of-use/",
+      "comparedTo": "2026-09-30",
+      "quotes": [
+        {
+          "label": "Live (Dec 2026), Models Terms",
+          "text": "If, in the Order, Traceless Operations is speciﬁed, then this \nSection (Traceless Operations) shall apply"
+        },
+        {
+          "label": "Live (Dec 2026), deployment page",
+          "text": "Reduce overhead while maintaining total data privacy with AI21-managed deployments in your VPC."
+        }
+      ]
+    }
+  ]
+}

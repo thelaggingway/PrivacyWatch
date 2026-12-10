@@ -1,0 +1,313 @@
+{
+  "providerId": "modal",
+  "lastUpdated": "2026-12-10",
+  "summary": "Modal keeps its Guarded rating, and the zero-retention promise has been rewritten around three serving products while leaving Functions where it was. The security and privacy page now says Servers, Endpoints and Model APIs have zero data retention, with request and response payloads never written to disk, while Functions inputs and outputs are still kept for up to 7 days. Application logs are a second store and they are plan-dependent: 1 day on Starter, 30 days on Team, configurable on Enterprise, and anything a Server writes to stdout or stderr lands there, which is why the docs tell customers not to log payloads. The contract has not moved in substance. The Software as a Service Agreement effective May 2026 still bars training on Customer Data and ingestion into large language models without prior written consent, the DPA still expunges Customer Data after processing, and the account is deleted within 60 days of termination. What did move is the evidence trail: the SOC 2 sentence the row quotes is gone and replaced by a pointer to the Trust Center, the HIPAA section now lists four products that are out of scope for protected health information, and the ZDR sentence was rewritten for the new product names. The Trust Center lists 26 subprocessors, 22 of them GPU or cloud hosts, so where a workload runs follows placement rather than one owned data centre. Model APIs add EU models that route through eu-west and run only in the EEA.",
+  "corporate": {
+    "entity": "Modal Labs, Inc., a Delaware corporation",
+    "jurisdiction": "United States (California); the agreement is between the customer and Modal Labs, Inc., a Delaware corporation, and California law applies",
+    "governingLaw": "California law, excluding conflict-of-laws rules, with the federal courts of the Northern District of California and the state courts of California named as the exclusive forum",
+    "disputeResolution": "Exclusive jurisdiction in the Northern District of California and the California state courts; the reviewed agreement contains no arbitration clause",
+    "privacyContact": "security@modal.com for security reports and vulnerability disclosure; sales@modal.com to start HIPAA on the Enterprise plan"
+  },
+  "sources": [
+    {
+      "title": "Modal Software as a Service Agreement",
+      "url": "https://modal.com/legal/terms",
+      "role": "terms",
+      "fetchMethod": "html",
+      "effectiveDate": "2026-05",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Effective May 2026, with version history links to October 2025 and March 2024. Carries the AI Tools clause that bars training on Customer Data and ingestion into large language models, the deletion sentence, the 60-day account deletion, and California law with the Northern District of California as forum."
+    },
+    {
+      "title": "Modal Labs Data Processing Addendum",
+      "url": "https://modal.com/legal/dpa",
+      "role": "dpa",
+      "fetchMethod": "html",
+      "effectiveDate": "2026-05",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Effective May 2026. At least 30 days' notice before adding or replacing a subprocessor, with objection limited to terminating the subscription. Expunges Customer Data after processing by reference to the security page. EU module names Sweden as governing law; the UK addendum names the courts of London."
+    },
+    {
+      "title": "Modal Privacy Policy",
+      "url": "https://modal.com/legal/privacy-policy",
+      "role": "privacy",
+      "fetchMethod": "html",
+      "effectiveDate": "2023-05-17",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Last updated May 17, 2023, and written for website visitors. It does not describe Customer Data, prompt retention or model training, so a reader who starts here will not find the answers this dossier records."
+    },
+    {
+      "title": "Security and privacy at Modal",
+      "url": "https://modal.com/docs/guide/security#data-retention",
+      "role": "retention",
+      "fetchMethod": "native-md",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Native markdown. Carries the per-product retention table, the zero data retention section for Servers, Endpoints and Model APIs, the log-retention-by-plan line, the HIPAA out-of-scope list, and the shared responsibility model."
+    },
+    {
+      "title": "Data residency on Modal",
+      "url": "https://modal.com/docs/guide/data-residency",
+      "role": "other",
+      "fetchMethod": "native-md",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Native markdown. Says Endpoints, Model APIs and Servers do not store request and response payloads, that Model APIs have no selectable region and distribute containers across Modal's global compute pool, and that EU models run only in the EEA."
+    },
+    {
+      "title": "Region selection",
+      "url": "https://modal.com/docs/guide/region-selection",
+      "role": "other",
+      "fetchMethod": "native-md",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Native markdown. Default routing is us-east in Virginia; routing regions are us-east, us-west, eu-west and ap-south; payloads over 2 MiB and spawned calls are stored in us-east object storage."
+    },
+    {
+      "title": "Model APIs",
+      "url": "https://modal.com/docs/guide/model-apis",
+      "role": "catalog",
+      "fetchMethod": "native-md",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Native markdown. OpenAI-compatible and Anthropic-compatible endpoints for open-weight models, routing by model, affinity keys for prompt-cache reuse, and EU model variants that stay in the EEA."
+    },
+    {
+      "title": "Servers",
+      "url": "https://modal.com/docs/guide/servers",
+      "role": "other",
+      "fetchMethod": "native-md",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Native markdown. The primitive under Endpoints, deployable directly with custom application logic. Creates the server process the zero-retention section describes."
+    },
+    {
+      "title": "Endpoints",
+      "url": "https://modal.com/docs/guide/endpoints",
+      "role": "other",
+      "fetchMethod": "native-md",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Native markdown. Reserved-capacity inference endpoints with compute and routing region settings, affinity routing for prompt-cache reuse, and the same zero-retention treatment as Servers."
+    },
+    {
+      "title": "Modal Trust Center subprocessors",
+      "url": "https://trust.modal.com/subprocessors",
+      "role": "subprocessors",
+      "fetchMethod": "browser",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Rendered in a live browser session. 26 entries, 22 of them cloud or GPU hosting providers with Global, US or EU labels, plus ClickHouse for logging, Datadog, Hex and Snowflake."
+    },
+    {
+      "title": "Modal pricing",
+      "url": "https://modal.com/pricing",
+      "role": "faq",
+      "fetchMethod": "html",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Plan comparison listing log retention of 1 day on Starter, 30 days on Team and a custom setting on Enterprise, which is the figure the security page defers to."
+    },
+    {
+      "title": "A note on the Hugging Face agent incident",
+      "url": "https://modal.com/blog/a-note-on-the-hugging-face-agent-incident",
+      "role": "other",
+      "fetchMethod": "html",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "July 29, 2026. States that Modal's platform and isolation were not compromised, that the affected code ran in a customer's unauthenticated public endpoint, and that no other customer workloads were affected."
+    }
+  ],
+  "matrix": [
+    {
+      "label": "Functions (.remote, .spawn, .map, Web and Scheduled)",
+      "processor": "Modal Labs, Inc.",
+      "training": "No training on Customer Data and no ingestion into large language models without prior written consent",
+      "retention": "Inputs and outputs kept for up to 7 days, then deleted; application logs follow the plan at 1 day, 30 days or a custom period",
+      "zdr": "No: Functions payloads are stored, so the zero-retention section does not reach them",
+      "hipaa": "Available on Enterprise; user code and the listed storage and snapshot products are out of scope for protected health information",
+      "notes": "This is the row's original caveat and it has not moved. The 7-day limit covers synchronous and asynchronous calls alike, and payloads over 2 MiB are stored in us-east object storage even when a routing region is set.",
+      "sourceUrl": "https://modal.com/docs/guide/security#data-retention"
+    },
+    {
+      "label": "Servers",
+      "processor": "Modal Labs, Inc.",
+      "training": "No training; the AI Tools clause applies to all of the Services",
+      "retention": "Request and response payloads are not stored and are proxied to the serving container; stdout and stderr become container logs for the plan's log period",
+      "zdr": "Yes, per the zero data retention section",
+      "hipaa": "Enterprise plan; user code is out of scope for protected health information",
+      "notes": "The log path is the practical leak. The docs say plainly that anything written to stdout or stderr is retained as a log, so a Server that prints a prompt defeats the payload guarantee.",
+      "sourceUrl": "https://modal.com/docs/guide/security#zero-data-retention"
+    },
+    {
+      "label": "Endpoints",
+      "processor": "Modal Labs, Inc.",
+      "training": "No training; the AI Tools clause applies",
+      "retention": "Payloads not stored; in-flight only",
+      "zdr": "Yes, per the zero data retention section",
+      "hipaa": "Enterprise plan, subject to the shared responsibility model",
+      "notes": "Endpoints take a compute region and a routing region, so this is the product where a residency requirement can be met by configuration. Affinity routing reuses cached prompt prefixes on the serving engine.",
+      "sourceUrl": "https://modal.com/docs/guide/endpoints"
+    },
+    {
+      "label": "Model APIs",
+      "processor": "Modal Labs, Inc., running open-weight model weights",
+      "training": "No training on Customer Data under the AI Tools clause",
+      "retention": "Payloads not stored; in-flight only",
+      "zdr": "Yes, per the zero data retention section",
+      "hipaa": "Enterprise plan; the model list is not a HIPAA-specific pathway",
+      "notes": "No region selector: each model determines its routing region, and containers are distributed across the global pool. EU variants such as the DeepSeek 4.1 Flash EU model route through eu-west and run only on EEA containers.",
+      "sourceUrl": "https://modal.com/docs/guide/model-apis"
+    },
+    {
+      "label": "Sandboxes, snapshots and durable storage",
+      "processor": "Modal Labs, Inc.",
+      "training": "No training use is described for stored objects",
+      "retention": "Memory snapshots 7 days after creation; filesystem and directory snapshots 30 days, configurable; Volumes and Images persist until deleted; Dicts 7 days after last read or write; Queue entries default to a 24-hour TTL",
+      "zdr": "Not claimed: the zero-retention section names Servers, Endpoints and Model APIs only",
+      "hipaa": "Volumes v1, Images and Memory Snapshots are out of scope for protected health information",
+      "notes": "Durable storage for Images, Volumes, Dicts, Queues and Secrets sits in United States object storage, and the data-residency guide recommends cloud bucket mounts when residency matters.",
+      "sourceUrl": "https://modal.com/docs/guide/data-residency"
+    },
+    {
+      "label": "Logs, audit logs and platform metadata",
+      "processor": "Modal Labs, Inc.",
+      "training": "No training use is described for logs or metadata",
+      "retention": "Application logs 1 day on Starter, 30 days on Team, configurable on Enterprise; audit logs per the Enterprise contract; app, Function and container metadata for the lifetime of the account",
+      "zdr": "Outside the payload guarantee, and the docs say logs are opened only with the customer's permission to troubleshoot",
+      "hipaa": "Logs are not carved out of the HIPAA scope, which is why the docs warn against logging payloads",
+      "notes": "Metadata has no deletion period and outlives any payload. The stored fields are described as operational, and the retention table is the only place the lifetime is stated.",
+      "sourceUrl": "https://modal.com/docs/guide/security#data-retention"
+    },
+    {
+      "label": "Training and fine-tuning jobs run by the customer",
+      "processor": "Modal Labs, Inc. on customer-controlled GPUs",
+      "training": "Customer-directed training is the product; Modal's own bar is on training its models with Customer Data",
+      "retention": "Training data and checkpoints live in Volumes or mounted buckets, so retention follows the customer's storage choice",
+      "zdr": "Not applicable: a training job requires stored data",
+      "hipaa": "Enterprise plan; protected health information requires the HIPAA arrangement first",
+      "notes": "The no-training promise in the agreement protects the customer from Modal using their data; it does not limit what the customer trains. Weights and datasets stay in the customer's own storage products.",
+      "sourceUrl": "https://modal.com/legal/terms"
+    }
+  ],
+  "contractGaps": [
+    {
+      "topic": "The no-training promise sits in the SaaS agreement and not in the DPA",
+      "severity": "gap",
+      "summary": "The Data Processing Addendum governs personal data and says nothing about model training. The promise that matters to an AI customer is in the AI Tools section of the Software as a Service Agreement, which covers Customer Data generally but is a commercial term rather than a data-protection obligation. A customer relying on the DPA alone gets deletion and transfer commitments without the no-training commitment.",
+      "quote": "Modal will not, except with Customer's prior written consent: (i) train any AI model using Customer Data, or (ii) export Customer Data into, or cause Customer Data to be ingested by, large language models.",
+      "contractSource": "https://modal.com/legal/terms",
+      "docSource": "https://modal.com/legal/dpa"
+    },
+    {
+      "topic": "Application logs reopen a retention path the zero-retention section closes",
+      "severity": "carve-out",
+      "summary": "Servers, Endpoints and Model APIs are described as zero data retention because payloads pass through as in-flight traffic. The same page then says anything a Server writes to stdout or stderr is kept as a container log for the plan's log period. The guarantee therefore covers the payload channel and not what the customer's code does with it, and the docs put the burden on the customer to avoid logging requests.",
+      "quote": "For Servers, anything written to stdout or stderr is retained as container logs for your plan's log retention period, so ensure that your code does not log request or response payloads.",
+      "contractSource": "https://modal.com/docs/guide/security#zero-data-retention",
+      "docSource": "https://modal.com/docs/guide/security#data-retention"
+    },
+    {
+      "topic": "Two deletion clocks apply to different things",
+      "severity": "gap",
+      "summary": "The agreement says the Service account is deleted within 60 days of termination. The DPA says Customer Data is expunged promptly after processing finishes. The account clock is not a data-deletion deadline, and neither document gives a period for deleting the copies that survive in backups, so a customer reading 60 days as the outer limit is reading the wrong sentence.",
+      "quote": "Customer's Service account will be deleted within 60 days following the termination date.",
+      "contractSource": "https://modal.com/legal/terms",
+      "docSource": "https://modal.com/legal/dpa"
+    },
+    {
+      "topic": "Metadata is kept for the life of the account with no deletion period",
+      "severity": "gap",
+      "summary": "The retention table gives periods for payloads, logs, snapshots and Dicts, then says app, Function and container metadata is stored for the lifetime of the account. No period or deletion trigger is stated for that metadata, so an account that stays open keeps it indefinitely. The docs describe access to it as permissioned, which addresses confidentiality but not retention.",
+      "quote": "Stored for the lifetime of your account",
+      "contractSource": "https://modal.com/docs/guide/security#data-retention",
+      "docSource": "https://modal.com/legal/dpa"
+    },
+    {
+      "topic": "The privacy policy does not cover customer workloads",
+      "severity": "gap",
+      "summary": "The privacy policy was last updated in May 2023 and is written for visitors to the modal.com website. It says nothing about Customer Data, prompt retention or training, so every answer to those questions comes from the agreement, the DPA and the docs. A reader who starts at the privacy policy, as most do, will find none of it.",
+      "quote": "This page is used to inform website visitors regarding our policies with the collection, use, and disclosure of Personal Information if anyone decided to use our Service, the modal.com website.",
+      "contractSource": "https://modal.com/legal/privacy-policy",
+      "docSource": "https://modal.com/docs/guide/security#data-retention"
+    },
+    {
+      "topic": "HIPAA excludes user code and three storage products",
+      "severity": "carve-out",
+      "summary": "HIPAA is available on Enterprise, and the security page then lists Volumes v1, Images, Memory Snapshots and user code as out of scope for protected health information. User code is the broader exclusion: it means the customer's own application logic is not covered by the arrangement, so a HIPAA workload has to keep protected health information out of code paths as well as out of the excluded storage products.",
+      "quote": "The following products are out of scope and should not be used for protected health information (PHI):",
+      "contractSource": "https://modal.com/docs/guide/security#compliance-standards",
+      "docSource": "https://modal.com/docs/guide/security#data-retention"
+    }
+  ],
+  "subprocessors": {
+    "listType": "public",
+    "url": "https://trust.modal.com/subprocessors",
+    "noticeDays": 30,
+    "count": 26,
+    "summary": "The Trust Center lists 26 subprocessors. Twenty-two are cloud or GPU hosting providers, several labelled Global and one, Verda Cloud Oy, labelled EU, which is why residency depends on placement rather than on a single data centre. ClickHouse holds logs, Datadog monitors, and Hex and Snowflake handle analytics and warehousing. The DPA requires at least 30 days' notice before a change and limits an objecting customer to terminating the subscription.",
+    "namedVendors": [
+      "Amazon Web Services",
+      "Google Cloud Platform",
+      "Microsoft Azure",
+      "Oracle Cloud",
+      "Andromeda Cluster, Inc.",
+      "Cirrascale Cloud Services LLC",
+      "Cloudflare, Inc",
+      "The Constant Company, LLC (Vultr)",
+      "Crusoe Energy Systems LLC",
+      "Civo Limited",
+      "G-Core Labs S.A.",
+      "Hyperbolic Labs, Inc.",
+      "Lambda Labs",
+      "Massed Compute Inc.",
+      "Megaport Limited",
+      "Nebius Inc.",
+      "NexGen Cloud Limited",
+      "ORNN AI INC.",
+      "PhoenixNAP, LLC",
+      "Rackdog, LLC",
+      "San Francisco Compute Company",
+      "Verda Cloud Oy",
+      "Clickhouse, Inc",
+      "Datadog",
+      "Hex Technologies, Inc.",
+      "Snowflake Inc."
+    ]
+  },
+  "changelog": [
+    {
+      "date": "2026-12-10",
+      "title": "The ZDR sentence now names Servers, Endpoints and Model APIs, and SOC 2 moved to the Trust Center",
+      "summary": "Against the 2026-09-30 row, the training clause reproduces word for word and the 7-day Functions retention still holds. The change is naming and evidence. The old sentence promising that Modal Inference endpoints are zero data retention is gone; the security page now names Servers, Endpoints and Model APIs and adds that stdout and stderr from a Server are retained as logs. The retention table gained rows for request payloads, logs by plan, audit logs and several snapshot types. The SOC 2 sentence the row quotes has been replaced by a request-access pointer to the Trust Center, and the HIPAA section now names products that are out of scope for protected health information. The Trust Center lists 26 subprocessors, most of them GPU clouds, and Model APIs document EU model variants that run only in the EEA. Guarded stays: Functions still keep inputs and outputs for up to 7 days.",
+      "sourceUrl": "https://modal.com/docs/guide/security#data-retention",
+      "comparedTo": "providers.json sourceDate 2026-09-30",
+      "quotes": [
+        {
+          "label": "Zero retention, current wording",
+          "text": "Servers, Endpoints, and Model APIs have zero data retention. Request and response payloads are never written to disk and pass through Modal only as in-flight network traffic."
+        },
+        {
+          "label": "Log carve-out",
+          "text": "For Servers, anything written to stdout or stderr is retained as container logs for your plan's log retention period, so ensure that your code does not log request or response payloads."
+        },
+        {
+          "label": "Functions retention",
+          "text": "Up to 7 days, then deleted"
+        },
+        {
+          "label": "SOC 2 moved to the Trust Center",
+          "text": "For our latest SOC 2 Type II audit report, please visit our Trust Center to request access."
+        },
+        {
+          "label": "HIPAA route",
+          "text": "Contact sales@modal.com to get started with HIPAA on the Enterprise plan."
+        }
+      ]
+    }
+  ]
+}

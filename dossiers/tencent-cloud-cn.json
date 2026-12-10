@@ -1,0 +1,171 @@
+{
+  "providerId": "tencent-cloud-cn",
+  "lastUpdated": "2026-12-10",
+  "summary": "Added 2026-12-10 as the China-mainland counterpart to the Guarded international Tencent Cloud TokenHub page. The September 14, 2026 China service terms contract with 腾讯云计算（北京）有限责任公司, place China-site processing generally in mainland China, bar use of inputs for Tencent's own model development without an opt-in exception, but promise only necessary-period retention with no ZDR option or fixed 30-day default. AGENTS.md's no-ZDR and vague-retention precedents therefore yield Caution, matching the zhipu-bigmodel China-page precedent. README's literal rule that China storage is High Risk would give High Risk; this page is rated Caution instead. The international page /p/tencent-cloud remains Guarded because it has contractual SG/DE/US ZDR and a 30-day default. FAQ wording about no outside use is non-contractual, and the privacy document linked from that FAQ could not be fetched, so the row's privacyUrl points to the binding service terms.",
+  "corporate": {
+    "entity": "腾讯云计算（北京）有限责任公司 (Tencent Cloud Computing (Beijing) Co., Ltd.)",
+    "jurisdiction": "Mainland China",
+    "address": "No registered street address is stated in the reviewed China service terms",
+    "parentEntity": "No parent or ownership link is stated in the primary documents reviewed. The China terms name this contracting entity and defer general matters to the Tencent Cloud Service Agreement.",
+    "governingLaw": "The China service terms defer general legal matters to the Tencent Cloud Service Agreement; no separate governing-law clause was reproduced in the reviewed terms page",
+    "disputeResolution": "The China service terms defer dispute resolution to the Tencent Cloud Service Agreement",
+    "privacyContact": "dataprivacy@tencent.com appears in the China-mainland addendum to the international Privacy Policy; the China FAQ links a privacy.qq.com document that returned no usable text during the live check"
+  },
+  "sources": [
+    {
+      "title": "大模型服务平台 TokenHub 服务条款 (China TokenHub Service Terms)",
+      "url": "https://cloud.tencent.com/document/product/301/129852",
+      "role": "terms",
+      "fetchMethod": "browser",
+      "effectiveDate": "2026-09-14",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Last updated 2026-09-14 and effective the same day. §2.13 gives China-site versus international-site processing locations, §2.14 gives necessary-period retention, and §2.17 gives the no-training promise for Tencent-controlled processing."
+    },
+    {
+      "title": "大模型服务平台TokenHub 常见问题 (China TokenHub FAQ)",
+      "url": "https://cloud.tencent.com/document/product/1823/130104",
+      "role": "faq",
+      "fetchMethod": "browser",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Non-contractual product FAQ. Its no-training answer is broader than the contract's scoped promise and links a privacy.qq.com document that returned an empty body."
+    },
+    {
+      "title": "Data Processing and Security Protocol (international TokenHub comparison)",
+      "url": "https://www.tencentcloud.com/document/product/1300/78953",
+      "role": "dpa",
+      "fetchMethod": "browser",
+      "effectiveDate": "2026-09-11",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Compared only. The international module offers ZDR in Singapore, Frankfurt and Silicon Valley and a 30-day default; none of that appears in the China terms."
+    },
+    {
+      "title": "Tencent Cloud Privacy Policy, China-mainland addendum (international site)",
+      "url": "https://www.tencentcloud.com/document/product/301/17345",
+      "role": "privacy",
+      "fetchMethod": "browser",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Read for contact details and the statement that personal-information servers for that addendum are in mainland China; it is not the privacy document linked by the China FAQ."
+    }
+  ],
+  "matrix": [
+    {
+      "label": "China TokenHub with Tencent-controlled models",
+      "processor": "腾讯云计算（北京）有限责任公司",
+      "training": "Off for Tencent-controlled processing. §2.17: 「腾讯云不会将您在使用本服务过程中的输入内容用于开发、训练、微调或改进腾讯云自身的算法、模型或服务。」[Tencent will not use inputs to develop, train, fine-tune or improve Tencent's own algorithms, models or services.]",
+      "retention": "Only for the period necessary to provide the service under §2.14; no fixed day count, no 30-day default and no deletion timetable are published for this China surface.",
+      "zdr": "Not documented in the China terms or FAQ.",
+      "hipaa": "Not addressed in the China documents.",
+      "notes": "China-site processing is generally in mainland China, while international-site processing is described separately.",
+      "sourceUrl": "https://cloud.tencent.com/document/product/301/129852"
+    },
+    {
+      "label": "Third-party deployed models reached through China TokenHub",
+      "processor": "The external model provider displayed in the console or model list",
+      "training": "Not set by Tencent's promise. §1.9 and §2.17 defer to third-party agreements and rules.",
+      "retention": "Not set by Tencent; third-party agreements or rules can govern retention, deletion and return.",
+      "zdr": "Not set by Tencent.",
+      "hipaa": "Not addressed.",
+      "notes": "Smart routing in China does not send data to third-party deployed models, but manual selection can.",
+      "sourceUrl": "https://cloud.tencent.com/document/product/301/129852"
+    },
+    {
+      "label": "Account, billing and administrative information",
+      "processor": "腾讯云计算（北京）有限责任公司",
+      "training": "Not stated for administrative information.",
+      "retention": "The general necessary-period rule is the only retention statement in the reviewed China service terms.",
+      "zdr": "Not applicable.",
+      "hipaa": "Not addressed.",
+      "notes": "The China service terms say the service agreement governs general matters, so account data sits under a different document set from model inputs.",
+      "sourceUrl": "https://cloud.tencent.com/document/product/301/129852"
+    }
+  ],
+  "contractGaps": [
+    {
+      "topic": "No-training clause is stronger than the international wording but still scoped",
+      "severity": "carve-out",
+      "summary": "China §2.17 has no explicit opt-in exception, unlike the international AI Terms, but it covers only Tencent-controlled processing. The same clause says third-party model providers make their own promises, so the platform promise does not follow an input sent to a third-party deployed model.",
+      "quote": "2.17 腾讯云不会将您在使用本服务过程中的输入内容用于开发、训练、微调或改进腾讯云自身的算法、模型或服务。",
+      "contractSource": "https://cloud.tencent.com/document/product/301/129852",
+      "docSource": "https://www.tencentcloud.com/document/product/301/74049"
+    },
+    {
+      "topic": "Third-party model contracts prevail for the relevant model",
+      "severity": "carve-out",
+      "summary": "§1.9 makes third-party agreements binding when a customer uses a third-party deployed model. §2.13 also says those providers may determine processing location, method and retention period.",
+      "quote": "如第三方协议或规则与本服务条款、《腾讯云服务协议》之间存在不一致，就第三方实际提供、运行、授权或处理的相关服务而言，优先适用第三方协议或规则",
+      "contractSource": "https://cloud.tencent.com/document/product/301/129852"
+    },
+    {
+      "topic": "No fixed retention period or ZDR on the China service",
+      "severity": "gap",
+      "summary": "§2.14 only says data is kept as long as necessary and may remain where deletion is prohibited or technically difficult. No 30-day default or ZDR configuration appears in the China terms, so AGENTS.md's no-ZDR and vague-retention precedents point to Caution.",
+      "quote": "2.14 除法律法规、监管要求、第三方协议、产品规则、您与腾讯云另行约定或为提供本服务所必需的情形外，腾讯云将仅在为提供本服务之目的所必需的期间内保留您的数据。",
+      "contractSource": "https://cloud.tencent.com/document/product/301/129852",
+      "docSource": "https://www.tencentcloud.com/document/product/1300/78953"
+    },
+    {
+      "topic": "China-site processing is generally localised",
+      "severity": "carve-out",
+      "summary": "§2.13 distinguishes China-site from international-site processing. README would treat the China location as High Risk; this page is rated Caution under the zhipu-bigmodel precedent, while the international page keeps its SG/DE/US ZDR posture.",
+      "quote": "中国站服务的数据处理地点一般为中华人民共和国境内；国际站服务的数据处理地点为新加坡或根据您所选择的站点、腾讯云官网、控制台、产品文档届时展示的其他地点。",
+      "contractSource": "https://cloud.tencent.com/document/product/301/129852",
+      "docSource": "https://www.tencentcloud.com/document/product/301/17347"
+    },
+    {
+      "topic": "FAQ promise is non-contractual and broader than the terms",
+      "severity": "gap",
+      "summary": "The FAQ says data will not be used outside service delivery or for training, but the binding terms scope the promise to Tencent-controlled processing and expressly preserve third-party rules. The FAQ cannot establish ZDR or a fixed retention period.",
+      "quote": "不会，我们非常重视您的隐私保护，不会将您的数据用于为您提供服务以外的场景，更不会用于训练。",
+      "contractSource": "https://cloud.tencent.com/document/product/1823/130104",
+      "docSource": "https://cloud.tencent.com/document/product/301/129852"
+    }
+  ],
+  "subprocessors": {
+    "listType": "silent",
+    "summary": "No China-specific subprocessor list or DPA was found in the reviewed primary sources. The China terms describe third-party deployed models and defer to their agreements and rules, but do not name recipients. No vendor count is asserted."
+  },
+  "changelog": [
+    {
+      "date": "2026-09-14",
+      "title": "China TokenHub terms effective",
+      "summary": "The China contract took effect 2026-09-14 with a Beijing contracting entity. It supplies the no-training clause, general China-site processing location and necessary-period retention rule used by this page.",
+      "sourceUrl": "https://cloud.tencent.com/document/product/301/129852",
+      "comparedTo": "2026-09-30",
+      "quotes": [
+        {
+          "label": "Effective date [September 14, 2026]",
+          "text": "本协议自2026年9月14日起生效。"
+        },
+        {
+          "label": "§2.17 [no Tencent-owned model training]",
+          "text": "腾讯云不会将您在使用本服务过程中的输入内容用于开发、训练、微调或改进腾讯云自身的算法、模型或服务。"
+        },
+        {
+          "label": "§2.13 [China-site processing in mainland China]",
+          "text": "中国站服务的数据处理地点一般为中华人民共和国境内"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-10",
+      "title": "Separate China page created at Caution rating",
+      "summary": "The page was created because the China service differs from the Guarded international TokenHub row in entity, location, ZDR and retention. Rated Caution under the zhipu-bigmodel precedent; README's literal China-storage rule would give High Risk. The FAQ-linked privacy document could not be fetched.",
+      "sourceUrl": "https://cloud.tencent.com/document/product/301/129852",
+      "comparedTo": "2026-09-30",
+      "quotes": [
+        {
+          "label": "§2.14 [necessary-period retention]",
+          "text": "腾讯云将仅在为提供本服务之目的所必需的期间内保留您的数据。"
+        },
+        {
+          "label": "FAQ [non-contractual no-training answer]",
+          "text": "不会，我们非常重视您的隐私保护，不会将您的数据用于为您提供服务以外的场景，更不会用于训练。"
+        }
+      ]
+    }
+  ]
+}

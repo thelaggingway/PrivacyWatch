@@ -1,0 +1,270 @@
+{
+  "providerId": "venice",
+  "lastUpdated": "2026-12-10",
+  "summary": "Venice still bars training contractually, but its November 2026 privacy policy no longer makes zero data retention a blanket promise. The policy now says the zero-retention rule applies to models marked Private; models marked Anonymized go to third-party providers under their own policies and may store, retain or use prompts and outputs. The live API list has 138 text models, split into 68 private and 70 anonymized, with 10 carrying TEE and E2EE capabilities. The API docs describe four runtime modes and say Anonymized exposes prompt content to the provider, while the marketing page tells Anonymous users to assume the provider stores their content. The same Terms of Service govern the website, API and mobile app, so a separate surface rating is not supported; the handling differs by model mode and feature, not by contract. Venice-controlled Private infrastructure, unnamed frontier providers, NEAR AI Cloud and Phala Network TEE partners, and BytePlus for likeness work all sit behind one checkbox. Those partner names come from the marketing FAQ rather than the binding documents. The row's old zero-retention sentence has been narrowed and its ZDR access value is now self-serve with a model-dependent label. Guarded remains the right rating: training is still off by contract and retention limits are stated for Private models, but universal ZDR is no longer documented.",
+  "corporate": {
+    "entity": "Venice.ai",
+    "jurisdiction": "United States; Wyoming governing law, exclusive venue in Sheridan County state courts and Natrona County federal courts",
+    "address": "1309 Coffeen Ave, Ste 14343, Sheridan, WY 82801, United States",
+    "governingLaw": "Laws of the State of Wyoming, without regard to conflict-of-law principles",
+    "disputeResolution": "Binding individual AAA arbitration under the Consumer Arbitration Rules, with a 30-day opt-out, small-claims and injunctive-relief carve-outs and a class-action waiver",
+    "privacyContact": "DataPrivacy@venice.ai"
+  },
+  "sources": [
+    {
+      "title": "Venice.ai Terms of Service, last updated 15 November 2026",
+      "url": "https://venice.ai/legal/tos",
+      "role": "terms",
+      "fetchMethod": "html",
+      "effectiveDate": "2026-11-15",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "The URL in providers.json, still live with no redirect. One contract covers the website, API and mobile application. Section 10.2 bars Venice.ai and Third-Party LLM Providers from training on User Content. Section 9.1 disclaims control over providers, section 10.6 grants a broad User Content licence, and section 20.2 sets Wyoming law."
+    },
+    {
+      "title": "Venice.ai Privacy Policy, effective 26 November 2026",
+      "url": "https://venice.ai/legal/privacy-policy",
+      "role": "privacy",
+      "fetchMethod": "html",
+      "effectiveDate": "2026-11-26",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "The URL in providers.json, still live with no redirect. The Model Providers section now splits Private models from Anonymized models and gives the zero-retention promise only to the former. The Prompts and Outputs section says Venice does not store content but makes a video exception; the Retention and International Transfers sections set the remaining rules."
+    },
+    {
+      "title": "Venice API privacy documentation",
+      "url": "https://docs.venice.ai/overview/privacy.md",
+      "role": "other",
+      "fetchMethod": "native-md",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Native markdown served from the docs URL in providers.json; the page reports a 12 November 2026 modification. Explains Anonymous, Private, TEE and E2EE modes, says the proxy does not store content, names the model fields used to tell the modes apart, and lists the metadata the API may process."
+    },
+    {
+      "title": "Privacy in Venice marketing and FAQ page",
+      "url": "https://venice.ai/privacy",
+      "role": "faq",
+      "fetchMethod": "browser",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Rendered in a live browser; the URL in providers.json is live. Non-contractual. Says history stays on device, that Anonymous users should assume the provider stores content, that TEE and E2EE run on NEAR AI Cloud and Phala Network, that Private is the default, and that shared chats live on Venice servers for 14 days in encrypted form."
+    },
+    {
+      "title": "Venice public API model catalog",
+      "url": "https://api.venice.ai/api/v1/models",
+      "role": "catalog",
+      "fetchMethod": "html",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Public JSON read on 10 December 2026. The live list contains 138 models: 70 with model_spec.privacy anonymized, 68 with model_spec.privacy private, and 10 with both supportsTeeAttestation and supportsE2EE true. All entries report type text. These are counts from the live list, not a claim about older or removed model IDs."
+    },
+    {
+      "title": "Venice model catalogue page",
+      "url": "https://venice.ai/models",
+      "role": "catalog",
+      "fetchMethod": "html",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "The URL in providers.json, still live. The browser catalogue feeds from the public models endpoint and applies privacy labels to models; it is a product page, not a contract."
+    }
+  ],
+  "matrix": [
+    {
+      "label": "Venice API and app, Private models (68 of 138 live IDs)",
+      "processor": "Venice proxy plus a model provider under a zero-retention obligation; the contract does not name the provider",
+      "training": "Section 10.2 binds Venice.ai and Third-Party LLM Providers not to use User Content for any machine-learning or neural-network training",
+      "retention": "The provider may store content only for the time strictly necessary to process and return a response; Venice says it does not store prompt or response content, with no numeric cap stated",
+      "zdr": "Documented for this model class: choose an ID whose model_spec.privacy is private",
+      "hipaa": "No BAA, HIPAA statement or special-data term appears in the Terms or Privacy Policy",
+      "notes": "The 68 figure is a 10 December 2026 count from the public models endpoint. Venice's API docs call this contractual ZDR; the faq page calls it trust-based.",
+      "sourceUrl": "https://venice.ai/legal/privacy-policy"
+    },
+    {
+      "label": "Venice API and app, Anonymized models (70 of 138 live IDs)",
+      "processor": "An unnamed third-party model provider; Venice hides the user identity but the provider still receives the prompt",
+      "training": "Section 10.2 still bars training by Venice and its Third-Party LLM Providers; the Privacy Policy separately allows the provider to use content under its own policies, without saying whether that use includes training",
+      "retention": "The provider's own policy governs and may permit storage, retention or use of prompts and outputs; Venice offers no ZDR promise for this class",
+      "zdr": "Not offered for this model class under the current Privacy Policy",
+      "hipaa": "Not addressed",
+      "notes": "The 70 figure is a 10 December 2026 count from the public models endpoint. The faq page names GPT, Claude and Gemini as frontier models and names OpenAI, Anthropic, Grok and Google as providers whose identity is hidden; none of those names appears in the binding Terms or Privacy Policy.",
+      "sourceUrl": "https://venice.ai/privacy"
+    },
+    {
+      "label": "TEE and E2EE models (10 of 138 live IDs)",
+      "processor": "An external TEE operator inside an attested enclave; the faq page names NEAR AI Cloud and Phala Network, while the contract names neither",
+      "training": "Same section 10.2 training bar, reinforced by hardware isolation in the selected mode",
+      "retention": "Private-class ZDR forms the baseline; the API docs say TEE hardware-isolates inference and E2EE decrypts only inside a verified enclave, without setting a duration",
+      "zdr": "Private-mode ZDR plus optional hardware isolation, selected by an e2ee-prefixed model ID and a client encryption flow",
+      "hipaa": "Not addressed",
+      "notes": "The docs say TEE and E2EE are currently available on text models only. The faq page says the modes need a paid account; the API docs do not state that restriction.",
+      "sourceUrl": "https://docs.venice.ai/overview/privacy.md"
+    },
+    {
+      "label": "Consumer web and mobile chat",
+      "processor": "Venice.ai as the service operator, with browser-local conversation storage described on the marketing page",
+      "training": "The same section 10.2 governs the website, app and API, so no consumer-only training exception is documented",
+      "retention": "The faq page says history stays on device and shared chats remain encrypted on Venice servers for 14 days; the binding Privacy Policy describes action metadata but does not describe shared chats",
+      "zdr": "No distinct ZDR setting for chat; history handling is described as a product feature rather than a retention tier",
+      "hipaa": "Not addressed",
+      "notes": "The Terms expressly include the website and mobile application in one Service, so this row is a surface difference rather than a separate legal regime.",
+      "sourceUrl": "https://venice.ai/legal/tos"
+    },
+    {
+      "label": "Likeness image and video generation",
+      "processor": "BytePlus Pte. Ltd. in Singapore, acting on Venice's instructions; Venice does not store the likeness material on its own servers",
+      "training": "The Privacy Policy says BytePlus does not use likeness data for any unrelated purpose",
+      "retention": "Venice deletes uploaded images or videos from temporary upload storage within one hour; BytePlus is instructed to delete after generation. Generated videos are separately held temporarily until the user downloads them",
+      "zdr": "Short-lived processing, but not the API ZDR described for Private text models",
+      "hipaa": "Not addressed",
+      "notes": "This is the one named processor in the binding Privacy Policy and the only explicit non-US processing location for a feature.",
+      "sourceUrl": "https://venice.ai/legal/privacy-policy"
+    },
+    {
+      "label": "Accounts, billing, telemetry and request metadata",
+      "processor": "Venice.ai and third-party analytics, advertising, security and payment vendors",
+      "training": "No training use is stated for account or metadata; section 7.4 separately grants a broad licence over user feedback",
+      "retention": "No fixed periods in the Privacy Policy for account, billing or event records; likeness hashes and consent records are kept for compliance and audit",
+      "zdr": "Outside the request-content rule",
+      "hipaa": "Not addressed",
+      "notes": "The API docs list request IDs, IP address, token counts and event logs as operational metadata and say those records do not contain prompt or completion content.",
+      "sourceUrl": "https://docs.venice.ai/overview/privacy.md"
+    }
+  ],
+  "contractGaps": [
+    {
+      "topic": "Zero retention is now a Private-model promise, not a platform promise",
+      "severity": "carve-out",
+      "summary": "The September row quoted a sentence that read as a blanket policy with model providers. The live Privacy Policy prefixes the same sentence with a limit to models marked Private and adds a separate paragraph putting Anonymized models under provider policies that may permit storage. The API confirms both classes are in use, with more Anonymized than Private IDs on 10 December 2026. The Privacy Policy is the binding source; the Private by default and no data retention phrasing on venice.ai/privacy is non-contractual.",
+      "quote": "For models marked as Private on the Service, we operate a zero data retention policy with our model providers in which those model providers are prohibited from storing, retaining, or using any of your Prompts or Outputs beyond the time strictly necessary to process and return a response.",
+      "contractSource": "https://venice.ai/legal/privacy-policy",
+      "docSource": "https://docs.venice.ai/overview/privacy.md"
+    },
+    {
+      "topic": "One Terms section disclaims provider conduct while another forbids training",
+      "severity": "conflict",
+      "summary": "Section 9.1 says Venice does not control or bear liability for third-party services or how their providers use User Content. Section 10.2 says it shall require Third-Party LLM Providers not to train and opens with the words notwithstanding anything to the contrary. Both are in the same binding contract, so section 10.2 is the more specific training obligation and section 9.1 remains a liability and control disclaimer, not a training permission.",
+      "quote": "Venice.ai does not control and has no liability for Third-Party Services, including their security, functionality, operation, availability, or interoperability with the Service or how the Third-Party Services or their providers use your User Content.",
+      "contractSource": "https://venice.ai/legal/tos",
+      "docSource": "https://venice.ai/legal/privacy-policy"
+    },
+    {
+      "topic": "Anonymized providers may use content under their own policies",
+      "severity": "carve-out",
+      "summary": "The Privacy Policy permits Anonymized providers to store, retain or use prompts and outputs while the Terms bar training. The word use is not defined in the Privacy Policy, and no provider list or contract is published, so the practical training position for frontier models rests on section 10.2 rather than on a verifiable provider-side control.",
+      "quote": "Models marked as Anonymized are processed by third-party model providers under their own policies, and those providers may store, retain, or use your Prompts or Outputs.",
+      "contractSource": "https://venice.ai/legal/tos",
+      "docSource": "https://venice.ai/legal/privacy-policy"
+    },
+    {
+      "topic": "The User Content licence permits storage in broad terms",
+      "severity": "carve-out",
+      "summary": "Section 10.6 grants a perpetual, sublicensable licence to host, store and distribute User Content. It does not grant training rights, which section 10.2 separately excludes, and it does not say Venice exercises the storage rights for prompts. It nevertheless sits awkwardly beside the Privacy Policy's no-content-storage statement and is not qualified by model mode.",
+      "quote": "you grant Venice.ai a worldwide, non-exclusive, irrevocable, perpetual, royalty-free, fully paid right and license (with the right to sublicense through multiple tiers) to host, store, transfer, publicly display, publicly perform (including by means of a digital audio transmission), communicate to the public, reproduce, modify for the purpose of formatting for display, create derivative works as authorized in these Terms, and distribute your User Content, in whole or in part, in any media formats and through any media channels",
+      "contractSource": "https://venice.ai/legal/tos",
+      "docSource": "https://venice.ai/legal/privacy-policy"
+    },
+    {
+      "topic": "Shared-chat storage appears only on the marketing FAQ",
+      "severity": "gap",
+      "summary": "The FAQ says shared chats are encrypted in the browser and stored on Venice servers for 14 days. The binding Privacy Policy does not mention shared chats and gives no schedule for encrypted-content deletion. The faq also says telemetry can be switched off, a setting the Privacy Policy does not describe.",
+      "quote": "Shared chats: encrypted in your browser, stored on Venice servers for 14 days.",
+      "contractSource": "https://venice.ai/legal/privacy-policy",
+      "docSource": "https://venice.ai/privacy"
+    },
+    {
+      "topic": "Named TEE partners and default mode are marketing statements",
+      "severity": "gap",
+      "summary": "The faq names NEAR AI Cloud and Phala Network as the operators of TEE and E2EE hardware and says Private is the default for everyone. Neither name nor the default appears in the Terms, Privacy Policy or API privacy docs. The API model fields verify which IDs support TEE and E2EE but do not identify their operators.",
+      "quote": "Both TEE and E2EE models are operated by two external partners: NEAR AI Cloud and Phala Network. Venice does not run TEE or E2EE infrastructure itself.",
+      "contractSource": "https://venice.ai/legal/privacy-policy",
+      "docSource": "https://venice.ai/privacy"
+    },
+    {
+      "topic": "No DPA, SOC 2 statement or BAA in the binding documents",
+      "severity": "gap",
+      "summary": "Neither the Terms nor the Privacy Policy offers a data processing agreement, audit report or healthcare addendum. The marketing claims about privacy and hardware verification do not supply processor terms for business customers, and no named contract route was found.",
+      "quote": "Venice.ai does not control and has no liability for Third-Party Services",
+      "contractSource": "https://venice.ai/legal/tos",
+      "docSource": "https://venice.ai/privacy"
+    }
+  ],
+  "subprocessors": {
+    "listType": "silent",
+    "summary": "No subprocessor list is published. The Privacy Policy describes vendors for billing, IT hosting, analytics, advertising, security and communications but names only Google Analytics and BytePlus Pte. Ltd. BytePlus is the one processor named for a feature, with Singapore as its location. The marketing faq names NEAR AI Cloud and Phala Network as TEE operators; those names are non-contractual and no notice period is stated anywhere. No DPA is published.",
+    "namedVendors": [
+      "BytePlus Pte. Ltd.",
+      "Google Analytics",
+      "NEAR AI Cloud, marketing faq only",
+      "Phala Network, marketing faq only"
+    ]
+  },
+  "relays": [
+    {
+      "model": "Anonymized text models, 70 of 138 live IDs including Gemini, GLM turbo and other frontier entries",
+      "mode": "Venice proxy hides user identity and relays prompt content to a third-party model provider",
+      "operator": "Unnamed in the contract; the faq names OpenAI, Anthropic, Grok and Google as frontier providers",
+      "jurisdiction": "Not stated in the binding documents",
+      "notes": "The Privacy Policy says these providers operate under their own policies and may store prompts and outputs. Section 10.2 still forbids training by Third-Party LLM Providers. Provider names and the count come from separate non-contractual and catalog sources.",
+      "sourceUrl": "https://venice.ai/legal/privacy-policy"
+    },
+    {
+      "model": "Private text models, 68 of 138 live IDs",
+      "mode": "Zero-retention inference on Venice-controlled or partner infrastructure",
+      "operator": "The Privacy Policy does not name the infrastructure operator",
+      "jurisdiction": "The Service is hosted in the United States; specific Private provider locations are not published",
+      "notes": "The binding promise is prohibition on storage beyond processing the request. The faq adds that the infrastructure may be Venice-controlled or run by a zero-retention partner, which is a non-contractual description.",
+      "sourceUrl": "https://venice.ai/legal/privacy-policy"
+    },
+    {
+      "model": "TEE and E2EE capable models, 10 of 138 live IDs",
+      "mode": "Enclave inference, with ciphertext sent through the Venice proxy in E2EE mode",
+      "operator": "NEAR AI Cloud and Phala Network according to the faq; the API docs speak only of external TEE partners",
+      "jurisdiction": "Not stated",
+      "notes": "The docs say TEE and E2EE apply only to text models today and require the client to verify attestation for E2EE.",
+      "sourceUrl": "https://docs.venice.ai/overview/privacy.md"
+    },
+    {
+      "model": "Likeness image and video generation",
+      "mode": "Short-term upload storage and processing by a named provider",
+      "operator": "BytePlus Pte. Ltd.",
+      "jurisdiction": "Singapore",
+      "notes": "The Privacy Policy says BytePlus acts solely on Venice's instructions and is instructed to delete the material immediately after generation.",
+      "sourceUrl": "https://venice.ai/legal/privacy-policy"
+    }
+  ],
+  "changelog": [
+    {
+      "date": "2026-12-10",
+      "title": "November 2026 documents narrow ZDR to Private models",
+      "summary": "Against the 2026-09-30 row, the Terms moved to a 15 November 2026 update and the Privacy Policy took effect on 26 November 2026. Section 10.2 still bars training, but the old blanket ZDR sentence is now introduced by a limit to models marked Private and followed by a paragraph saying Anonymized providers may store content under their own policies. The API exposes both classes at once, so the old access default no longer described every request; the row now uses self-serve for a model-selected ZDR class. The consumer FAQ adds local history, 14-day encrypted shared chats and two named TEE partners, none of which is in the binding documents. The rating stays Guarded: training remains contractually off and the caveat is disclosed rather than hidden, but universal ZDR is gone.",
+      "sourceUrl": "https://venice.ai/legal/privacy-policy",
+      "comparedTo": "2026-09-30",
+      "quotes": [
+        {
+          "label": "Privacy Policy, Model Providers: narrowed ZDR",
+          "text": "For models marked as Private on the Service, we operate a zero data retention policy with our model providers in which those model providers are prohibited from storing, retaining, or using any of your Prompts or Outputs beyond the time strictly necessary to process and return a response."
+        },
+        {
+          "label": "Privacy Policy, Model Providers: Anonymized exception",
+          "text": "Models marked as Anonymized are processed by third-party model providers under their own policies, and those providers may store, retain, or use your Prompts or Outputs."
+        },
+        {
+          "label": "Terms, section 10.2: training still barred",
+          "text": "Notwithstanding anything to the contrary, Venice.ai agrees that it shall not use, and shall require that third-party large language model providers (“Third-Party LLM Providers”) do not use, any User Content to train any machine learning, deep learning, or statistical learning algorithms, LLMs, neural networks, or models."
+        },
+        {
+          "label": "Terms, opening paragraph: one contract for app and API",
+          "text": "our website at www.venice.ai, along with our related websites, API, mobile application, and other services provided by us (collectively, the “Service”)"
+        },
+        {
+          "label": "API privacy docs: mode selection",
+          "text": "The Venice proxy is the shared foundation for every privacy mode. Requests pass through Venice over HTTPS/TLS and are relayed without Venice storing prompt or response content. The privacy mode on the selected model determines what happens next at the provider or model runtime layer."
+        },
+        {
+          "label": "Consumer faq: non-contractual shared chats",
+          "text": "Shared chats: encrypted in your browser, stored on Venice servers for 14 days."
+        }
+      ]
+    }
+  ]
+}

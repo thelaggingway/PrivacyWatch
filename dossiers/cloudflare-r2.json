@@ -1,0 +1,286 @@
+{
+  "providerId": "cloudflare-r2",
+  "lastUpdated": "2026-12-10",
+  "summary": "The surface is still Workers AI, and the caveat that held it at Guarded has gone. The Workers AI data-usage page, last modified October 16, 2026, now states zero data retention for standard inference requests, with inputs and outputs not kept once the response is delivered, and it states that Cloudflare does not use Customer Content processed by Workers AI to train AI models. The exceptions are named rather than implied: storage services, AI Gateway logging or caching, application logs, asynchronous or batch work, and uploaded files or adapters. Two matter more than the rest. AI Gateway logs prompts and responses by default for each gateway, so a customer who puts a gateway in front of Workers AI stores payloads unless logging is turned off or suppressed per request. And the Service-Specific Terms, last updated September 28, 2026, still carries a sentence in the same section that lets Cloudflare use Customer Content as needed to provide and improve the Services, which does not mention training and reads looser than the no-training sentence a few paragraphs above it. On infrastructure, the subprocessor list, last updated October 1, 2025, names the two companies that run Workers AI inference: CoreWeave in the United States and Nebius in England. That is narrower than the global-network line the docs still use, and it is the first direct statement of where Workers AI compute sits. The default inference path meets the Clean criteria, and the row now carries Clean on the same basis as crusoe: batch is an opt-in persistence feature with no published period, so the row's retention text names batch and AI Gateway logging rather than claiming zero retention for every mode.",
+  "corporate": {
+    "entity": "Cloudflare, Inc.",
+    "jurisdiction": "United States (California)",
+    "address": "101 Townsend St., San Francisco, California 94107",
+    "governingLaw": "California law, without regard to conflict-of-law principles, under the Self-Serve Subscription Agreement last updated September 12, 2025",
+    "disputeResolution": "Binding arbitration under the American Arbitration Association Commercial Arbitration Rules, with hearings in San Francisco unless the claim is for $10,000 or less and the customer chooses small claims or a documents-only process",
+    "privacyContact": "The Customer DPA names Cloudflare, Inc. at 101 Townsend Street, San Francisco; subprocessor changes are published on the sub-processor page with an RSS feed"
+  },
+  "sources": [
+    {
+      "title": "Workers AI data usage",
+      "url": "https://developers.cloudflare.com/workers-ai/platform/data-usage/",
+      "role": "retention",
+      "fetchMethod": "native-md",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Native markdown, dateModified 2026-10-16. The page that changed the rating: commitments for Customer Content, the list of features that store content, the operational metadata paragraph, and the safety and legal exceptions."
+    },
+    {
+      "title": "Service-Specific Terms - Cloudflare Developer Platform (including Workers AI and AI Gateway)",
+      "url": "https://www.cloudflare.com/service-specific-terms-developer-platform/#developer-platform-terms",
+      "role": "terms",
+      "fetchMethod": "html",
+      "effectiveDate": "2026-09-28",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Last updated September 28, 2026. The Workers AI and AI Gateway section holds both the no-training sentence and, eight paragraphs later, the sentence allowing use of Customer Content to provide and improve the Services. AI Gateway third-party features are excluded from the DPA by the same section."
+    },
+    {
+      "title": "Cloudflare Self-Serve Subscription Agreement",
+      "url": "https://www.cloudflare.com/terms/",
+      "role": "terms",
+      "fetchMethod": "html",
+      "effectiveDate": "2025-09-12",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Last updated September 12, 2025. California law, AAA arbitration in San Francisco, and the notice address at 101 Townsend St."
+    },
+    {
+      "title": "Cloudflare Customer Data Processing Addendum",
+      "url": "https://www.cloudflare.com/cloudflare-customer-dpa/",
+      "role": "dpa",
+      "fetchMethod": "html",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "No effective date printed on the page. Annex I sets retention at the earliest of termination or the point processing is no longer necessary, and clause 4.4 sets 30 days' subprocessor notice with a 10-day objection window."
+    },
+    {
+      "title": "Cloudflare Sub-Processors for Cloudflare services",
+      "url": "https://www.cloudflare.com/gdpr/subprocessors/cloudflare-services/",
+      "role": "subprocessors",
+      "fetchMethod": "html",
+      "effectiveDate": "2025-10-01",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Last updated October 1, 2025. Twelve third-party sub-processors plus eighteen Cloudflare Group companies. Names CoreWeave in the United States and Nebius in England for Workers AI, and Anthropic, OpenAI, X.AI and Groq for AI Gateway. The older trust-hub subprocessor path returns 404; the DPA links this page."
+    },
+    {
+      "title": "AI Gateway logging",
+      "url": "https://developers.cloudflare.com/ai-gateway/observability/logging/",
+      "role": "retention",
+      "fetchMethod": "native-md",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Native markdown. Logs are enabled by default per gateway and can be turned off, or suppressed per request with cf-aig-collect-log and cf-aig-collect-log-payload. Unified billing and x402 requests are always logged but without bodies."
+    },
+    {
+      "title": "Workers AI glossary",
+      "url": "https://developers.cloudflare.com/workers-ai/platform/glossary/",
+      "role": "other",
+      "fetchMethod": "native-md",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Native markdown. The definition of Workers AI still describes a global network with serverless GPUs, which is the line the subprocessor list qualifies."
+    },
+    {
+      "title": "Workers AI Asynchronous Batch API",
+      "url": "https://developers.cloudflare.com/workers-ai/features/batch-api/",
+      "role": "other",
+      "fetchMethod": "native-md",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Native markdown. Queues inference requests and returns results later; the page states no retention period for queued requests or results."
+    },
+    {
+      "title": "Cloudflare Trust Hub - US privacy compliance (HIPAA)",
+      "url": "https://www.cloudflare.com/trust-hub/us-privacy-compliance/",
+      "role": "other",
+      "fetchMethod": "html",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Confirms that business associate agreements are offered to enterprise customers only. The /trust-hub/hipaa/ path cited in providers.json now redirects here, so this is the live replacement."
+    },
+    {
+      "title": "Cloudflare Data Localization Suite",
+      "url": "https://developers.cloudflare.com/data-localization/",
+      "role": "other",
+      "fetchMethod": "native-md",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Native markdown. An enterprise-only paid add-on covering key storage, traffic metadata and HTTPS processing. It says nothing about Workers AI inference placement, so it does not create a regional option for prompts."
+    }
+  ],
+  "matrix": [
+    {
+      "label": "Standard Workers AI inference (binding or REST)",
+      "processor": "Cloudflare, Inc., with inference capacity from CoreWeave and Nebius",
+      "training": "No training: Cloudflare does not use Customer Content processed by Workers AI to train AI models",
+      "retention": "No retention after the response for standard requests that do not invoke a stateful feature",
+      "zdr": "Yes, default, as stated on the data-usage page",
+      "hipaa": "BAA available to enterprise customers only",
+      "notes": "This is the path the row describes and the one whose caveat has gone. The commitment is written for requests that do not invoke a stateful feature, so it applies to ordinary chat, embedding, image and speech calls.",
+      "sourceUrl": "https://developers.cloudflare.com/workers-ai/platform/data-usage/"
+    },
+    {
+      "label": "Asynchronous Batch API",
+      "processor": "Cloudflare, Inc.",
+      "training": "No training",
+      "retention": "Queued requests and results must persist until the job completes; the data-usage page names asynchronous and batch work as outside the zero-retention commitment and defers to feature documentation, which states no period",
+      "zdr": "No: a named exception",
+      "hipaa": "Not separately addressed for batched work",
+      "notes": "A batch job exists because Cloudflare holds the request until capacity is free, so the payload by definition outlives the call. Nothing on the batch page says for how long.",
+      "sourceUrl": "https://developers.cloudflare.com/workers-ai/features/batch-api/"
+    },
+    {
+      "label": "AI Gateway in front of Workers AI",
+      "processor": "Cloudflare, Inc.; third-party providers when a gateway feature calls one",
+      "training": "Cloudflare's no-training promise covers Workers AI processing; a third-party provider reached through a gateway feature applies its own terms",
+      "retention": "Prompt and response logged by default for each gateway, with headers to suppress the log or the payload; unified billing and x402 requests always logged but without bodies",
+      "zdr": "No while logging is on, which is the default",
+      "hipaa": "The Service-Specific Terms say the DPA and Information Security Exhibit do not apply to third-party products reached through AI Gateway",
+      "notes": "The data-usage page lists AI Gateway logging as an opt-in exception, but the gateway itself logs by default. A customer who adds a gateway for observability has opted in without changing a setting.",
+      "sourceUrl": "https://developers.cloudflare.com/ai-gateway/observability/logging/"
+    },
+    {
+      "label": "Cloudflare storage used with Workers AI (R2, KV, Durable Objects, Vectorize)",
+      "processor": "Cloudflare, Inc.",
+      "training": "No training on Customer Content processed by Workers AI; stored objects are not model input unless the customer sends them",
+      "retention": "Governed by the storage product and by what the customer writes; the data-usage page places customer-directed storage outside the zero-retention commitment",
+      "zdr": "No: storage is a named exception",
+      "hipaa": "R2 and the other storage products follow Cloudflare's HIPAA position, which requires an enterprise BAA",
+      "notes": "The row id still carries the R2 name, and this is the product that name refers to: R2 is where a customer chooses to keep content, not a store Workers AI writes to on its own.",
+      "sourceUrl": "https://developers.cloudflare.com/workers-ai/platform/data-usage/"
+    },
+    {
+      "label": "Uploaded files, LoRA adapters and fine-tunes",
+      "processor": "Cloudflare, Inc.",
+      "training": "Fine-tuning data trains the customer's adapter; Cloudflare's promise bars training its models on Customer Content",
+      "retention": "Kept while the adapter or file is in use, per the data-usage page; no period is stated",
+      "zdr": "No: uploads are a named exception",
+      "hipaa": "Not separately addressed",
+      "notes": "This is the one place where the customer's data is meant to influence a model, so the exception is structural rather than a policy choice.",
+      "sourceUrl": "https://developers.cloudflare.com/workers-ai/platform/data-usage/"
+    },
+    {
+      "label": "Operational metadata",
+      "processor": "Cloudflare, Inc.",
+      "training": "No training use is described for metadata",
+      "retention": "No period stated; the page says the data may be retained to operate, secure, support and bill for the service",
+      "zdr": "Outside Customer Content, so the zero-retention commitment does not reach it",
+      "hipaa": "Not separately addressed",
+      "notes": "The listed fields are account and model identifiers, timestamps, request and response sizes, token counts, latency, request source and normalised status or error codes.",
+      "sourceUrl": "https://developers.cloudflare.com/workers-ai/platform/data-usage/"
+    },
+    {
+      "label": "Third-party model weights served by Workers AI",
+      "processor": "Cloudflare, Inc., serving the weights on capacity from CoreWeave and Nebius",
+      "training": "Cloudflare does not create or train the models, and does not train on inputs either",
+      "retention": "Served from CoreWeave in the United States and Nebius in England under Cloudflare's retention rules",
+      "zdr": "Unchanged by the model choice",
+      "hipaa": "BAA available to enterprise customers only",
+      "notes": "Each model ships its own licence or acceptable use policy, and the Service-Specific Terms treat model and search services as Third-Party Products even where Cloudflare serves them.",
+      "sourceUrl": "https://www.cloudflare.com/gdpr/subprocessors/cloudflare-services/"
+    }
+  ],
+  "contractGaps": [
+    {
+      "topic": "The same section allows improvement use of Customer Content",
+      "severity": "conflict",
+      "summary": "The Workers AI and AI Gateway section says Cloudflare does not use Customer Content to train generative AI tools. Eight paragraphs later the same section says Cloudflare does not use Customer Content except as needed to provide and improve the Services. The second sentence does not mention training, so read literally it permits improvement use that the first forbids. The no-training sentence is the specific provision and is the one that governs training, but a customer who wants a single clean promise has to argue from specificity rather than read one clause.",
+      "quote": "Unless otherwise agreed, Cloudflare does not reference or use any Customer Content except as needed to provide and improve the Services",
+      "contractSource": "https://www.cloudflare.com/service-specific-terms-developer-platform/#developer-platform-terms",
+      "docSource": "https://developers.cloudflare.com/workers-ai/platform/data-usage/"
+    },
+    {
+      "topic": "AI Gateway logs by default while the Workers AI page calls logging opt-in",
+      "severity": "conflict",
+      "summary": "The data-usage page treats AI Gateway logging as something the customer enables, and says stored content in that case is governed by the feature's own retention lifecycle. The gateway documentation says logs are enabled by default for every gateway and that a customer must turn them off or send a per-request header. The default is therefore the opposite of what the Workers AI page implies, and the log holds the prompt and the response.",
+      "quote": "Logs are enabled by default for each gateway.",
+      "contractSource": "https://developers.cloudflare.com/workers-ai/platform/data-usage/",
+      "docSource": "https://developers.cloudflare.com/ai-gateway/observability/logging/"
+    },
+    {
+      "topic": "Inference runs on partner capacity in two countries, not on a global network",
+      "severity": "gap",
+      "summary": "The docs describe Workers AI as running on Cloudflare's global network with serverless GPUs, and the row repeats that as a global location. The subprocessor list names the companies that provide Workers AI capacity: CoreWeave in the United States and Nebius in England. Both statements can be true if Cloudflare's network schedules work onto partner GPUs, but only the subprocessor list says where the compute is, and it narrows the answer to two countries.",
+      "quote": "Workers AI is a Cloudflare service that enables running machine learning models on Cloudflare's global network, utilizing serverless GPUs.",
+      "contractSource": "https://developers.cloudflare.com/workers-ai/platform/glossary/",
+      "docSource": "https://www.cloudflare.com/gdpr/subprocessors/cloudflare-services/"
+    },
+    {
+      "topic": "Operational metadata has no retention period",
+      "severity": "gap",
+      "summary": "The page promises that metadata excludes Customer Content and lists what it contains, then says Cloudflare may retain it for operating, securing, supporting and billing the service. No period, review point or deletion trigger is given, so the one data category that is always kept has no stated lifetime. For a buyer comparing hosts, this is the difference between a retention promise and a retention policy.",
+      "quote": "Cloudflare may retain operational metadata needed to operate, secure, support, and bill for Workers AI.",
+      "contractSource": "https://developers.cloudflare.com/workers-ai/platform/data-usage/",
+      "docSource": "https://www.cloudflare.com/cloudflare-customer-dpa/"
+    },
+    {
+      "topic": "Model licences sit between the customer and the model developer",
+      "severity": "carve-out",
+      "summary": "Cloudflare serves the weights but does not own them, and the Service-Specific Terms treat model and search services as Third-Party Products whether or not the customer has an agreement with the provider. Cloudflare's no-training and retention promises cover its own processing, while the licence or acceptable use policy of each model applies on top. A customer who needs to know the terms for a specific model has to read that model's page.",
+      "quote": "Cloudflare does not create or train the third-party AI models made available through Workers AI.",
+      "contractSource": "https://www.cloudflare.com/service-specific-terms-developer-platform/#developer-platform-terms",
+      "docSource": "https://developers.cloudflare.com/workers-ai/platform/data-usage/"
+    },
+    {
+      "topic": "Batch work is held with no published retention period",
+      "severity": "gap",
+      "summary": "The data-usage page puts asynchronous and batch work outside the zero-retention commitment and says the feature's own documentation governs. The batch page explains that requests are queued and collected later, and neither it nor the REST or Workers binding pages state how long a queued request or a finished result is kept. A customer who uses batch therefore gets a storage path with no period attached. That is why the row should name batch in its retention text instead of presenting zero retention without qualification, and it is the one caveat that could justify holding the rating at Guarded.",
+      "quote": "Instead of expecting immediate responses for every request, the system queues them for processing and returns the results later.",
+      "contractSource": "https://developers.cloudflare.com/workers-ai/platform/data-usage/",
+      "docSource": "https://developers.cloudflare.com/workers-ai/features/batch-api/"
+    },
+    {
+      "topic": "HIPAA needs an enterprise agreement",
+      "severity": "carve-out",
+      "summary": "Cloudflare describes its controls as consistent with HIPAA and then limits business associate agreements to enterprise customers. A self-serve account running protected health information through Workers AI has no BAA and therefore no HIPAA arrangement, whatever the retention settings say.",
+      "quote": "However, Cloudflare will only enter into business associate agreements (BAAs) with its enterprise customers.",
+      "contractSource": "https://www.cloudflare.com/trust-hub/us-privacy-compliance/",
+      "docSource": "https://developers.cloudflare.com/workers-ai/platform/data-usage/"
+    }
+  ],
+  "subprocessors": {
+    "listType": "public",
+    "url": "https://www.cloudflare.com/gdpr/subprocessors/cloudflare-services/",
+    "noticeDays": 30,
+    "count": 12,
+    "summary": "Twelve third-party sub-processors are listed, each with an activity and a location, alongside eighteen Cloudflare Group companies that can act as sub-processors for support. Workers AI is served by CoreWeave in the United States and Nebius in England. AI Gateway routes to Anthropic, OpenAI, X.AI and Groq, all in the United States apart from OpenAI's global hosting. The developer platform also relies on Google in the EEA, the United States, Australia and India, and on Oracle in the United States, EEA, UK, Japan, Australia, Canada and Singapore. The DPA requires 30 days' notice and gives a 10-day objection window, after which a customer may terminate the affected order form.",
+    "namedVendors": [
+      "Slack Technologies, Inc.",
+      "Zendesk, Inc.",
+      "Salesforce, Inc.",
+      "Google LLC",
+      "Oracle America, Inc.",
+      "Amazon Web Services (AWS)",
+      "CoreWeave, Inc.",
+      "Nebius BV",
+      "Anthropic PBC",
+      "OpenAI, Inc.",
+      "X.AI Corp.",
+      "Groq, Inc."
+    ]
+  },
+  "changelog": [
+    {
+      "date": "2026-12-10",
+      "title": "Zero data retention documented for Workers AI, and inference located in the United States and England",
+      "summary": "Against the 2026-09-30 row, both structured answers have changed. The row recorded retention as unspecified and ZDR as not documented because the data-usage page said neither; the page now states zero data retention for standard inference and names the features that store content. The training sentence the row quotes no longer appears on that page and has been replaced by a shorter promise not to train AI models on Customer Content processed by Workers AI, while the Service-Specific Terms keep the older generative-AI sentence and add a looser improvement sentence in the same section. The Services Terms were reissued on September 28, 2026. The subprocessor list, last updated October 1, 2025, names CoreWeave and Nebius for Workers AI, which is the first statement of inference location and is narrower than the global-network wording. The glossary sentence the row quotes for location still reproduces. The rating moves to Clean on the same basis as crusoe: the default inference path has documented zero retention and no training, while batch is an opt-in persistence feature with no published period, so the row's retention text names batch rather than claiming zero retention for the whole API.",
+      "sourceUrl": "https://developers.cloudflare.com/workers-ai/platform/data-usage/",
+      "comparedTo": "providers.json sourceDate 2026-09-30",
+      "quotes": [
+        {
+          "label": "Retention, current wording",
+          "text": "Zero data retention: Workers AI processes Customer Content only for as long as needed to provide the service. For standard inference requests that do not invoke a stateful feature, Cloudflare does not retain inputs or outputs after they are no longer needed to process the request and deliver the response, subject to the limited exceptions below."
+        },
+        {
+          "label": "No training",
+          "text": "Cloudflare does not use Customer Content processed by Workers AI to train AI models."
+        },
+        {
+          "label": "Looser sentence in the same section",
+          "text": "Unless otherwise agreed, Cloudflare does not reference or use any Customer Content except as needed to provide and improve the Services"
+        },
+        {
+          "label": "Gateway default",
+          "text": "Logs are enabled by default for each gateway."
+        }
+      ]
+    }
+  ]
+}

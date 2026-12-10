@@ -1,0 +1,262 @@
+{
+  "providerId": "aionlabs",
+  "lastUpdated": "2026-12-10",
+  "summary": "Aion Labs has rewritten its Public Terms, Privacy Policy and DPA since the September review, and the change runs in the pro-privacy direction. The current Terms, version 2026-10-17, contain an express promise not to use Input or Output for model training or sale. The Privacy Policy effective 16 November 2026 says API and browser-chat prompts and responses are processed and not stored, records only request metadata and says no advertising or analytics cookies are used. A public DPA versioned 8 December 2026 repeats the no-training and no-storage rules as processor duties, names the United States as the main processing country, offers SCCs and gives subscribers 14 days notice of new subprocessors. None of that makes this a Clean row yet. The DPA applies only where agreed, the Terms still say a business customer can request one, and a newer Terms version takes effect on 23 December 2026 before this dossier date. The DPA binds providers that run the Models but publishes no names, and Email Agents deliberately store configuration, tasks, messages and emails until deletion. The rating stays Guarded because the December Terms have not taken effect and upstream processors are not identified. One provider row is still enough: the API and Email Agent differences can sit in the matrix because the same entity and terms cover both.",
+  "corporate": {
+    "entity": "Deep Forge sp. z o.o., operating under the brand Aion Labs",
+    "jurisdiction": "Poland; registered in Warsaw under KRS 0001036658, NIP 1231533694 and REGON 525348120",
+    "address": "Sąd Rejonowy dla m.st. Warszawy w Warszawie, XIV Wydział Gospodarczy KRS, KRS 0001036658, Poland",
+    "governingLaw": "Polish law; consumers keep the mandatory protection of their country of residence, and the Polish text prevails if the English and Polish Terms differ",
+    "disputeResolution": "Complaints answered within 14 days, consumers may use mediation, arbitration through the Trade Inspection or a consumer ombudsman, business disputes go to the Polish court for the registered seat",
+    "privacyContact": "Privacy questions are directed to the contact address published on the Privacy Policy, with Privacy in the subject line"
+  },
+  "sources": [
+    {
+      "title": "Aion Labs Terms of Service, version 2026-10-17",
+      "url": "https://www.aionlabs.ai/terms/",
+      "role": "terms",
+      "fetchMethod": "html",
+      "effectiveDate": "2026-10-17",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "The URL in providers.json, still live with no redirect. Section 6 contains the express no-training promise and the service-only processing right; section 5 describes Email Agents; section 6 directs business customers to request a DPA; section 13 sets Polish law and consumer remedies."
+    },
+    {
+      "title": "Aion Labs Privacy Policy, effective 16 November 2026",
+      "url": "https://www.aionlabs.ai/privacy/",
+      "role": "privacy",
+      "fetchMethod": "html",
+      "effectiveDate": "2026-11-16",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "The URL in providers.json, still live with no redirect. Section 2 says API and browser-chat content is not stored, section 5 names mainly United States providers, section 6 gives concrete retention periods and section 8 forbids analytics and advertising cookies."
+    },
+    {
+      "title": "Aion Labs Data Processing Agreement, version of 8 December 2026",
+      "url": "https://www.aionlabs.ai/dpa/",
+      "role": "dpa",
+      "fetchMethod": "html",
+      "effectiveDate": "2026-12-08",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Public but not yet incorporated into the current Terms; it applies where a business customer and Aion have agreed to it. Sections 3, 5 and 9 set the no-training and no-storage processor duties, section 6 covers sub-processors and 14-day notices, section 7 covers transfers and section 11 gives the DPA precedence on customer personal data."
+    },
+    {
+      "title": "Aion Labs upcoming Terms of Service, version 2026-12-23",
+      "url": "https://www.aionlabs.ai/terms/2026-12-23/",
+      "role": "terms",
+      "fetchMethod": "html",
+      "effectiveDate": "2026-12-23",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Linked from the current Terms as a read-only preview. The page says the current Terms apply until 23 December 2026. Its section 6 incorporates the DPA into the Terms for business customers; the no-training sentence is otherwise unchanged."
+    },
+    {
+      "title": "Aion Labs model documentation and live catalogue",
+      "url": "https://www.aionlabs.ai/docs/models/",
+      "role": "catalog",
+      "fetchMethod": "html",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Lists six model IDs and describes their lineage: DeepSeek V3.2, GLM family, Llama 3.1 8B. Lineage in a description is not proof of which company physically serves a request."
+    },
+    {
+      "title": "Aion Labs public models endpoint",
+      "url": "https://api.aionlabs.ai/v1/models",
+      "role": "catalog",
+      "fetchMethod": "html",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Public JSON counted on 10 December 2026 with six entries in both the data and models arrays, matching the documentation page. No hosting provider or region is reported per model."
+    },
+    {
+      "title": "Aion Labs Privacy Policy, historical wording cited in providers.json",
+      "url": "https://www.aionlabs.ai/privacy/",
+      "role": "privacy",
+      "fetchMethod": "html",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "The sentence saying no human at Aion Labs reads prompts and outputs is no longer present on the live policy; the current policy instead says content is not recorded or stored in the first place."
+    }
+  ],
+  "matrix": [
+    {
+      "label": "LLM API, six models in the live catalog",
+      "processor": "Deep Forge sp. z o.o. as controller or processor, with unnamed hosting and model-running sub-processors",
+      "training": "Current Terms section 6 says Input and Output are not used to train models or sold; the DPA repeats the bar as a processor obligation where it applies",
+      "retention": "The Privacy Policy says prompts and responses are processed and not stored; the DPA adds that nothing is written to databases or logs, with only in-memory buffering and irreversible hashes allowed",
+      "zdr": "No ZDR product or setting is marketed, but the published handling is functionally no-storage; the row's status none still reflects the absence of a named ZDR tier",
+      "hipaa": "No BAA or HIPAA statement; the DPA says the Service is not designed for special categories of personal data",
+      "notes": "The six-entry count comes from GET /v1/models on 10 December 2026. The DPA's processor promises bind only where the customer has agreed it; a preview Terms version will incorporate it on 23 December 2026.",
+      "sourceUrl": "https://www.aionlabs.ai/terms/"
+    },
+    {
+      "label": "Browser chat",
+      "processor": "Deep Forge sp. z o.o. and the same sub-processors as the API",
+      "training": "The Privacy Policy says the content is not used to train models; the Terms promise covers Input and Output generally",
+      "retention": "Prompts and responses are processed to generate a reply and returned, then not stored",
+      "zdr": "No named tier; same no-storage handling as the API",
+      "hipaa": "Not stated",
+      "notes": "The Privacy Policy lists browser chat with the API in its short summary and in section 2; no separate chat retention schedule exists.",
+      "sourceUrl": "https://www.aionlabs.ai/privacy/"
+    },
+    {
+      "label": "Email Agents, available by individual arrangement",
+      "processor": "Deep Forge sp. z o.o., with a separate email delivery sub-processor",
+      "training": "The Terms say everything about Input, Output and prohibited use applies to Email Agents; no product-specific training statement appears",
+      "retention": "The Privacy Policy stores configuration, tasks, exchanged messages and inbound and outbound emails for as long as the agent exists; the DPA says the data is deleted with the agent or account",
+      "zdr": "Not offered; storage is part of the product",
+      "hipaa": "Not stated",
+      "notes": "A correspondent who emails an agent deals with Aion's customer as controller under section 10 of the Privacy Policy, which is different from the API content path.",
+      "sourceUrl": "https://www.aionlabs.ai/privacy/"
+    },
+    {
+      "label": "Usage and technical metadata",
+      "processor": "Deep Forge sp. z o.o.",
+      "training": "No training use is stated for metadata",
+      "retention": "Time, model, token counts, cost, status and IP address are recorded for each request; technical logs are kept for up to 12 months, and the DPA allows hashes derived from Input for caching and billing",
+      "zdr": "Outside the content rule",
+      "hipaa": "Not stated",
+      "notes": "The Privacy Policy says the content of requests is not recorded, so metadata is the main persistent trace of API use.",
+      "sourceUrl": "https://www.aionlabs.ai/privacy/"
+    },
+    {
+      "label": "Account, billing and abuse-prevention records",
+      "processor": "Deep Forge sp. z o.o. and its payment provider as seller of record",
+      "training": "No training use stated",
+      "retention": "Account data until deletion; billing and accounting records five years from financial-year end; correspondence while the matter and any claims need it; free-account signup identifiers for the rest of 30 days when the account is deleted early",
+      "zdr": "Outside the content rule",
+      "hipaa": "Not stated",
+      "notes": "Aion says it never receives the card number because the payment provider acts as seller of record.",
+      "sourceUrl": "https://www.aionlabs.ai/privacy/"
+    },
+    {
+      "label": "Upstream providers that run the Models",
+      "processor": "Unnamed model-running sub-processors authorised generally under the DPA",
+      "training": "The DPA requires sub-processors to be bound by contracts providing protection substantially equivalent to the DPA, which includes the no-training rule, but no names or contracts are public",
+      "retention": "Not independently stated for each provider; Aion's DPA says it does not write API Input or Output to its databases or logs",
+      "zdr": "Not published",
+      "hipaa": "Not stated",
+      "notes": "Model descriptions show DeepSeek, GLM and Llama lineage, but that does not identify the company operating inference for any request.",
+      "sourceUrl": "https://www.aionlabs.ai/dpa/"
+    }
+  ],
+  "contractGaps": [
+    {
+      "topic": "The DPA is public but not yet attached to the current Terms",
+      "severity": "gap",
+      "summary": "The current Terms from 17 October 2026 say a business customer who needs a DPA can request one. The published December 8 DPA says it applies where the customer and Aion have agreed to it. The preview Terms for 23 December 2026 say the DPA forms part of the Terms, but that version is not effective on this dossier date. Until then a customer should treat the no-storage and subprocessor promises as contractual only if a signed or referenced agreement exists.",
+      "quote": "For Business Customers, that processing is governed by our Data Processing Agreement, which forms part of these Terms.",
+      "contractSource": "https://www.aionlabs.ai/terms/2026-12-23/",
+      "docSource": "https://www.aionlabs.ai/terms/"
+    },
+    {
+      "topic": "Upstream model operators stay unnamed",
+      "severity": "gap",
+      "summary": "The DPA authorises hosting providers, providers that run the Models and an email delivery provider as sub-processors, and promises equivalent protection. It supplies the current list only to business customers on request and gives 14 days notice of additions or replacements to subscribers. No public list, count or model-to-provider mapping exists, so the party running the hardware that sees a prompt cannot be established from public sources.",
+      "quote": "You give us general authorisation to engage sub-processors to help us provide the Service: hosting and infrastructure providers, providers that run the Models and, for Email Agents, our email delivery provider.",
+      "contractSource": "https://www.aionlabs.ai/dpa/",
+      "docSource": "https://www.aionlabs.ai/docs/models/"
+    },
+    {
+      "topic": "Location now has a named primary country but no per-model map",
+      "severity": "gap",
+      "summary": "The 2026-09-30 row said no regions were named. The new Privacy Policy says some providers are outside the EEA mainly in the United States, and the DPA says Customer Personal Data is processed mainly in the United States. That supports a US entry in the notes but not an exhaustive processing region list, because the DPA permits transfers wherever sub-processors operate.",
+      "quote": "Customer Personal Data is processed mainly in the United States.",
+      "contractSource": "https://www.aionlabs.ai/dpa/",
+      "docSource": "https://www.aionlabs.ai/privacy/"
+    },
+    {
+      "topic": "Retention is now specific instead of a general until-deleted formula",
+      "severity": "gap",
+      "summary": "The row quoted an older general retention sentence that is no longer on the live policy. The new policy separates account, billing, logs, agent, correspondence and early-deletion records, while the DPA says API Input and Output are not kept after the request. The UI-facing retention label should describe the API content path first and list the metadata periods separately.",
+      "quote": "We keep account data for as long as your account exists; billing and accounting records for the period required by law (5 years from the end of the financial year); technical logs for up to 12 months; Email Agent data until you delete the agent; and correspondence for as long as needed to handle the matter and any resulting claims.",
+      "contractSource": "https://www.aionlabs.ai/privacy/",
+      "docSource": "https://www.aionlabs.ai/dpa/"
+    },
+    {
+      "topic": "No-storage rule has narrow technology exceptions",
+      "severity": "carve-out",
+      "summary": "The DPA says Input and Output are not kept after the request and are not written to databases or logs, but allows in-memory processing, short-lived buffering, non-reconstructible hashing for caching and billing, and anything law requires. These are bounded descriptions, but none gives a maximum lifetime for a short-lived buffer.",
+      "quote": "It does not rule out processing in memory and short-lived buffering needed to deliver the response, technical fingerprints (hashes) derived from Input for caching and billing, from which the content cannot be reconstructed, or anything the law requires us to keep.",
+      "contractSource": "https://www.aionlabs.ai/dpa/",
+      "docSource": "https://www.aionlabs.ai/privacy/"
+    },
+    {
+      "topic": "The older no-human-review sentence has been removed",
+      "severity": "gap",
+      "summary": "The September row relied on a Privacy Policy sentence saying no human at Aion Labs reads prompt content. The new policy does not repeat that claim. Its substitute is a promise that content is not recorded or stored, backed by access controls in the DPA. This is different wording and should not be quoted as if it still appeared.",
+      "quote": "Usage and technical data — for each request to the API or dashboard we record metadata such as time, model, token counts, cost, response status and IP address. We do not record the content of your requests.",
+      "contractSource": "https://www.aionlabs.ai/privacy/",
+      "docSource": "https://www.aionlabs.ai/terms/"
+    },
+    {
+      "topic": "No ZDR tier despite functional no-storage",
+      "severity": "undefined-term",
+      "summary": "Neither the Terms, Privacy Policy, DPA nor docs use zero data retention as a named product or define an eligibility tier. The handling is effectively no-storage for the API and browser chat, but the structured zdr field should not be upgraded to a named tier without a document saying one exists.",
+      "quote": "Input and Output sent through the API or browser chat are not kept after the request has been completed, so there is nothing to return or delete.",
+      "contractSource": "https://www.aionlabs.ai/dpa/",
+      "docSource": "https://www.aionlabs.ai/privacy/"
+    }
+  ],
+  "subprocessors": {
+    "listType": "on-request",
+    "url": "https://www.aionlabs.ai/dpa/",
+    "noticeDays": 14,
+    "summary": "The DPA grants general authorisation for hosting and infrastructure providers, providers that run the Models and an email delivery provider. It requires equivalent data-protection contracts and Aion remains responsible for them. The list is given to business customers on email request; subscribers get at least 14 days advance email notice of an addition or replacement and can object on data-protection grounds or terminate with a credit refund. No public list, vendor names or vendor count is published, and model descriptions do not prove which company runs a model.",
+    "namedVendors": []
+  },
+  "relays": [
+    {
+      "model": "Six live models: aion-labs/aion-2.0, aion-3.0, aion-3.0-mini, aion-3.5, aion-3.5-mini and aion-rp-llama-3.1-8b",
+      "mode": "API and browser-chat prompts forwarded to sub-processors that run the Models",
+      "operator": "Unnamed model-running sub-processors under the DPA",
+      "jurisdiction": "Mainly the United States according to the Privacy Policy and DPA, with other transfer countries permitted under GDPR safeguards",
+      "notes": "The count is from GET /v1/models on 10 December 2026. Model descriptions identify DeepSeek, GLM and Llama families; they do not establish the physical operator or a corporate ownership link.",
+      "sourceUrl": "https://www.aionlabs.ai/dpa/"
+    },
+    {
+      "model": "Email Agent tasks and correspondence",
+      "mode": "Agent instructions are executed by Aion and email messages are delivered through a sub-processor",
+      "operator": "Deep Forge sp. z o.o. with an unnamed email delivery provider",
+      "jurisdiction": "Not specified for the email vendor",
+      "notes": "Unlike the API, this path stores messages while the agent exists. Section 10 of the Privacy Policy makes Aion's customer the controller for correspondents' personal data.",
+      "sourceUrl": "https://www.aionlabs.ai/privacy/"
+    }
+  ],
+  "changelog": [
+    {
+      "date": "2026-12-10",
+      "title": "New Terms, Privacy Policy and DPA replace the September evidence",
+      "summary": "Three of the four quote clusters in providers.json are gone from the live pages. The service-only licence and upstream-forwarding sentence are replaced by an express no-training promise in Terms version 2026-10-17. The no-human-review sentence in the old Privacy Policy is replaced by a statement that request content is not recorded or stored, with concrete retention periods and mainly US processing. The old international-transfer wording is gone, and a public DPA dated 8 December 2026 now supplies no-training, no-storage, subprocessor and transfer terms. Its status depends on agreement until the 23 December Terms incorporate it. The row now uses transient API retention, a US region and a public DPA value. The rating stays Guarded rather than Clean while DPA incorporation and upstream identities remain open.",
+      "sourceUrl": "https://www.aionlabs.ai/terms/",
+      "comparedTo": "2026-09-30",
+      "quotes": [
+        {
+          "label": "Current Terms, section 6: explicit no-training",
+          "text": "You retain all rights to your Input. You grant us the right to process it only as needed to provide the Service. We do not use your Input or Output to train models and we do not sell them."
+        },
+        {
+          "label": "Privacy Policy, section 2: no storage of content",
+          "text": "Content you send to the models — the prompts you send through the API or browser chat and the responses you receive are processed to generate the response and returned to you. We do not store them."
+        },
+        {
+          "label": "Privacy Policy, section 5: named primary region",
+          "text": "Some of our providers are located outside the European Economic Area, mainly in the United States."
+        },
+        {
+          "label": "DPA, section 9: no database or log storage",
+          "text": "Input and Output sent through the API or browser chat are not kept after the request has been completed, so there is nothing to return or delete. This means we do not write them to our databases or logs."
+        },
+        {
+          "label": "DPA, section 11: precedence",
+          "text": "If this DPA and the Terms differ on the processing of Customer Personal Data, this DPA prevails."
+        },
+        {
+          "label": "Upcoming Terms, preview only on 10 December 2026",
+          "text": "This version of the Terms takes effect on 23 December 2026. Until then the current Terms apply."
+        }
+      ]
+    }
+  ]
+}

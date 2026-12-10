@@ -1,0 +1,296 @@
+{
+  "providerId": "hyperagent",
+  "lastUpdated": "2026-12-10",
+  "summary": "Hyperagent, Inc. runs a general work-agent platform whose threads each get a private Linux sandbox with git, so repository work is one tool among many rather than the product's only surface. The Terms ban training on Input or Output without express consent and, in the revision dated 2026-12-04, name 14 subprocessors inside the contract itself: Anthropic, Fireworks, Google, OpenAI, OpenRouter and Vercel for in-product AI, plus infrastructure, browsing, search and support vendors. The weak points are retention and paperwork rather than training. Third-party AI providers may keep Input and Output for 30 days, prohibited content may be kept for as long as legal reporting requires, and neither the Terms nor the Privacy Policy states how long Hyperagent keeps Content or sandbox files. No zero-data-retention option is documented and no DPA is published, although the Terms refer to one. Guarded stands.",
+  "corporate": {
+    "entity": "Hyperagent, Inc.",
+    "jurisdiction": "United States (California)",
+    "governingLaw": "California, with the Federal Arbitration Act governing the arbitration clause",
+    "disputeResolution": "Binding individual JAMS arbitration, with a 30-day opt-out by email to legal@hyperagent.com; San Francisco courts for injunctive relief and appeals of arbitration awards",
+    "privacyContact": "privacy@hyperagent.com (data requests and deletion); legal@hyperagent.com (legal notices and arbitration opt-out)"
+  },
+  "sources": [
+    {
+      "title": "Terms of Service",
+      "url": "https://hyperagent.com/terms",
+      "role": "terms",
+      "fetchMethod": "html",
+      "effectiveDate": "2026-12-04",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "The page redirects to /terms?standalone=1 and returns 200. §3.4 bans training without express consent, §3.5 sets the 30-day provider retention and the moderation carve-out, §3.6 lists 14 subprocessors. This revision also points readers to a Privacy Policy host that does not resolve."
+    },
+    {
+      "title": "Privacy Policy",
+      "url": "https://hyperagent.com/privacy",
+      "role": "privacy",
+      "fetchMethod": "html",
+      "effectiveDate": "2026-08-31",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Redirects to /privacy?standalone=1 and returns 200. §2.a allows use of Content to provide, maintain, improve or optimize the Services. No retention period for Content, no training sentence, and a cookie table naming Datadog RUM and Session Replay, Sentry and Intercom."
+    },
+    {
+      "title": "Docs: Code and files",
+      "url": "https://www.hyperagent.com/docs/tools/data-and-code",
+      "role": "retention",
+      "fetchMethod": "html",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Describes the per-thread sandbox: git installed without credentials, public clones, files and packages persisting across turns, sandbox sleeping when idle. No deletion window for sandbox contents."
+    },
+    {
+      "title": "Docs: Data deletion",
+      "url": "https://www.hyperagent.com/docs/reference/data-deletion",
+      "role": "retention",
+      "fetchMethod": "html",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Account deletion from Settings, or a request to privacy@hyperagent.com. Says deleting the account removes the data associated with it; no timeline and no list of residual copies."
+    },
+    {
+      "title": "Docs: Supported models",
+      "url": "https://www.hyperagent.com/docs/reference/supported-models",
+      "role": "catalog",
+      "fetchMethod": "html",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Model catalog grouped by Claude, OpenAI, Gemini, Meta, Grok and open or specialist models (Mistral Large 4, GLM 5.3 Flash, GLM 5.3). Plan and workspace restrictions can hide entries."
+    },
+    {
+      "title": "Docs: Models and compute",
+      "url": "https://www.hyperagent.com/docs/concepts/agents/models",
+      "role": "catalog",
+      "fetchMethod": "html",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Auto model selection, manual selection, subagent models and per-turn budget limits. Confirms Hyperagent routes each request to a chosen or service-selected model."
+    },
+    {
+      "title": "Homepage",
+      "url": "https://www.hyperagent.com/",
+      "role": "other",
+      "fetchMethod": "html",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Positions the product as a fleet of agents with browsers and shells: they search, code, decide and build."
+    },
+    {
+      "title": "Archived privacy policy (2026-05-27 snapshot)",
+      "url": "https://hyperagent.com/privacy",
+      "role": "privacy",
+      "fetchMethod": "html",
+      "retrieved": "2026-12-10",
+      "status": "dead",
+      "notes": "Kept in policies/hyperagent--2026-05-27.md. The archived text named Formagrid Inc. as the operator and carried no third-party AI section. The live page names Hyperagent, Inc. and is dated 2026-08-31. No ownership relationship between the two names is asserted here because no primary source states one."
+    }
+  ],
+  "matrix": [
+    {
+      "label": "Agent threads and the per-thread sandbox",
+      "processor": "Hyperagent, Inc. (controller); inference by Anthropic, OpenAI, Google, Meta, xAI, Mistral, Z AI, routed through OpenRouter, Fireworks or Vercel",
+      "training": "Off without express consent: the Terms bar training on Input or Output, and the Privacy Policy separately allows Content use to improve the Services",
+      "retention": "Provider-side up to 30 days; sandbox files persist across turns with no published deletion window; account deletion removes associated data",
+      "zdr": "Not documented",
+      "hipaa": "Not supported: the Terms forbid storing protected health information",
+      "notes": "The sandbox is the product's code surface. Git credentials are not present, public clones work directly, and authenticated repository access needs an approved integration.",
+      "sourceUrl": "https://hyperagent.com/terms"
+    },
+    {
+      "label": "Input or Output confirmed as prohibited content",
+      "processor": "Third-Party AI Providers named in Terms §3.6",
+      "training": "Not addressed for this branch",
+      "retention": "Kept for the duration needed to meet legal reporting and regulatory requirements, with no cap stated",
+      "zdr": "No",
+      "hipaa": "Not applicable",
+      "notes": "This is the only place the Terms describe retention beyond 30 days, and it is open-ended.",
+      "sourceUrl": "https://hyperagent.com/terms"
+    },
+    {
+      "label": "Account, usage and support data",
+      "processor": "Hyperagent, Inc.; Datadog, Sentry, Intercom, Mailgun and other subprocessors",
+      "training": "Account Information and Usage Data may be used for product development and improvement; the Terms exclude Your Content from those categories",
+      "retention": "No period published for account data; analytics cookies last no longer than 24 months",
+      "zdr": "Not applicable",
+      "hipaa": "Not supported",
+      "notes": "Usage Data can be used for analytics and product development at any time, including after termination, and that category is defined to exclude Content.",
+      "sourceUrl": "https://hyperagent.com/privacy"
+    },
+    {
+      "label": "Marketing site analytics and session replay",
+      "processor": "Datadog RUM and Session Replay, Sentry, first-party funnel events",
+      "training": "Not applicable",
+      "retention": "Analytics cookies up to 24 months; script cookies have no stated lifetime",
+      "zdr": "No",
+      "hipaa": "Not applicable",
+      "notes": "Session replay records sessions on hyperagent.com so problems can be diagnosed. Visitors can switch the Analytics category off, and a Global Privacy Control signal does it automatically.",
+      "sourceUrl": "https://hyperagent.com/privacy"
+    }
+  ],
+  "contractGaps": [
+    {
+      "topic": "Privacy Policy lets Content improve the Services while the Terms ban training",
+      "severity": "conflict",
+      "summary": "The Privacy Policy permits use of Content to provide, maintain, improve or optimize the Services. The Terms forbid using Input or Output to train the models that provide the Services without consent. A reader cannot tell whether 'improve' includes model training, fine-tuning or evaluation, and the Privacy Policy does not carve training back out. The Terms are the binding agreement and the specific AI clause should control, but the permission is broad enough to cover work the Terms do not name.",
+      "quote": "Notwithstanding anything to the contrary in this Privacy Policy, we will not use or access your Content except: to provide, maintain, improve, or optimize use of the Services",
+      "contractSource": "https://hyperagent.com/terms",
+      "docSource": "https://hyperagent.com/privacy"
+    },
+    {
+      "topic": "No published DPA, though the contract refers to one",
+      "severity": "gap",
+      "summary": "Terms §3.6 twice refers to 'any applicable data processing addendum we have with you', which implies a DPA exists, but /dpa and /trust return 404 and no trust center is linked from the policy pages. A customer cannot read the processor terms, subprocessor notice period or breach-notification duty before signing up.",
+      "quote": "To the extent your Customer Data contains Personal Data (or similar term), as defined in any applicable data processing addendum we have with you, you instruct us and our subprocessors to process such Personal Data for the purposes of providing the Services and Output.",
+      "contractSource": "https://hyperagent.com/terms"
+    },
+    {
+      "topic": "Terms point at a Privacy Policy host that does not resolve",
+      "severity": "gap",
+      "summary": "The acceptance clause tells users the Privacy Policy lives at auth.hyperagent.com/privacy-policy. That hostname does not resolve on 2026-12-10, so the document incorporated by reference is unreachable from the link the contract gives. The live policy is served at hyperagent.com/privacy, which the Terms never cite.",
+      "quote": "YOU HAVE READ, UNDERSTAND, AND ACKNOWLEDGE OUR PRIVACY POLICY, WHICH IS AVAILABLE AT HTTPS://AUTH.HYPERAGENT.COM/PRIVACY-POLICY",
+      "contractSource": "https://hyperagent.com/terms",
+      "docSource": "https://hyperagent.com/privacy"
+    },
+    {
+      "topic": "Prohibited-content retention has no ceiling",
+      "severity": "undefined-term",
+      "summary": "The 30-day provider window is the only stated retention period, and it ends when moderation confirms prohibited content. From there retention runs for the duration necessary to meet legal reporting and regulatory requirements, which is unbounded and decided by the provider rather than the customer.",
+      "quote": "If Input or Output is confirmed through moderation to be prohibited (such as child sexual abuse material (CSAM) or other content that violates applicable law), such Input or Output may be retained for the duration necessary to comply with legal reporting obligations and regulatory requirements.",
+      "contractSource": "https://hyperagent.com/terms"
+    },
+    {
+      "topic": "Sandbox files and thread content have no retention window",
+      "severity": "gap",
+      "summary": "The docs say files and installed packages survive across turns and that the sandbox may sleep while keeping its state, but neither the docs nor the Privacy Policy says how long a sandbox or its files live after a thread goes quiet. Account deletion is the only stated way to remove them, and the Privacy Policy adds that deleted Content may persist in archived or backup copies.",
+      "quote": "The sandbox may sleep after sitting idle. Waking it can make the first command on a later turn take a little longer, but its files and installed state remain intact.",
+      "contractSource": "https://hyperagent.com/privacy",
+      "docSource": "https://www.hyperagent.com/docs/tools/data-and-code"
+    },
+    {
+      "topic": "Session replay on the marketing site is opt-out",
+      "severity": "carve-out",
+      "summary": "Datadog RUM and Session Replay record sessions on hyperagent.com, and the cookie table gives those scripts no lifetime. Visitors can turn the Analytics category off or send Global Privacy Control, but capture is on until they do. The policy scopes the scripts to hyperagent.com; it does not say whether replay reaches signed-in product pages on a subdomain.",
+      "quote": "Measure performance and record sessions so we can diagnose problems.",
+      "docSource": "https://hyperagent.com/privacy"
+    }
+  ],
+  "subprocessors": {
+    "listType": "public",
+    "url": "https://hyperagent.com/terms",
+    "count": 14,
+    "summary": "Listed inside Terms §3.6 rather than on a separate page. Six in-product AI providers (Anthropic, Fireworks.ai, Google, OpenAI, OpenRouter, Vercel) and eight other vendors (Amazon Web Services, Browserbase, Cloudflare, Exa Labs, HeyGen, Intercom, Mailgun, Serper.dev). Customers consent to the list on acceptance, and additions appear only when the Terms are revised: there is no notice period and no objection mechanism.",
+    "namedVendors": [
+      "Anthropic, PBC",
+      "Fireworks.ai, Inc.",
+      "Google LLC",
+      "OpenAI, LLC",
+      "OpenRouter, Inc.",
+      "Vercel Inc.",
+      "Amazon Web Services, Inc.",
+      "Browserbase, Inc.",
+      "Cloudflare, Inc.",
+      "Exa Labs, Inc.",
+      "HeyGen Technology, Inc.",
+      "Intercom, Inc.",
+      "Mailgun Technologies Inc.",
+      "Serper.dev"
+    ]
+  },
+  "relays": [
+    {
+      "model": "Claude Fable 5.2, Opus 5.5, Sonnet 5.5, Haiku 5.5",
+      "mode": "third-party",
+      "operator": "Anthropic",
+      "jurisdiction": "United States",
+      "notes": "Named as an in-product AI subprocessor in Terms §3.6 and listed first in the model catalog. Requests may pass through OpenRouter, Fireworks or Vercel on the way.",
+      "sourceUrl": "https://www.hyperagent.com/docs/reference/supported-models"
+    },
+    {
+      "model": "GPT-6.2 Astra, GPT-6.2 Sol, GPT-6.1 Terra, GPT-6 Luna, GPT-5.5",
+      "mode": "third-party",
+      "operator": "OpenAI",
+      "jurisdiction": "United States",
+      "notes": "A connected ChatGPT subscription can fund these models, in which case the subscription's own terms also apply.",
+      "sourceUrl": "https://www.hyperagent.com/docs/reference/supported-models"
+    },
+    {
+      "model": "Gemini 4 Carbon, 4 Argon, 4 Hydrogen, 3.8 Flash, 3.5 Flash-Lite",
+      "mode": "third-party",
+      "operator": "Google",
+      "jurisdiction": "United States",
+      "notes": "Gemini 3.6 Flash is no longer offered for new selections and 3.8 Flash is used when the replacement is available.",
+      "sourceUrl": "https://www.hyperagent.com/docs/reference/supported-models"
+    },
+    {
+      "model": "Muse Wonder 1.0, Muse Spark 1.3, Muse Spark Open",
+      "mode": "third-party",
+      "operator": "Meta",
+      "jurisdiction": "United States",
+      "notes": "Catalogued under Meta. Hyperagent does not say whether these open-weight models run at Meta or on a partner's capacity.",
+      "sourceUrl": "https://www.hyperagent.com/docs/reference/supported-models"
+    },
+    {
+      "model": "Grok 4.7",
+      "mode": "third-party",
+      "operator": "xAI",
+      "jurisdiction": "United States",
+      "notes": "Listed as xAI's frontier model for coding and agents with a 370K context.",
+      "sourceUrl": "https://www.hyperagent.com/docs/reference/supported-models"
+    },
+    {
+      "model": "Mistral Large 4",
+      "mode": "third-party",
+      "operator": "Mistral AI",
+      "jurisdiction": "France (EU), with a US endpoint",
+      "notes": "Grouped with open and specialist models, with fixed reasoning.",
+      "sourceUrl": "https://www.hyperagent.com/docs/reference/supported-models"
+    },
+    {
+      "model": "GLM 5.3 and GLM 5.3 Flash",
+      "mode": "third-party",
+      "operator": "Z AI",
+      "jurisdiction": "Singapore",
+      "notes": "Grouped with open and specialist models. The catalog names the model family, not the serving provider.",
+      "sourceUrl": "https://www.hyperagent.com/docs/reference/supported-models"
+    }
+  ],
+  "changelog": [
+    {
+      "date": "2026-12-04",
+      "title": "Terms revision publishes the subprocessor list and the 30-day provider window",
+      "summary": "Compared with the 2026-09-30 snapshot, the Terms revision dated 2026-12-04 adds an enumerated subprocessor list with 14 vendors, keeps the no-training-without-consent sentence unchanged, and adds the Prohibited-use list of provider policies customers must also follow. The Privacy Policy is unchanged since 2026-08-31, apart from having been rewritten from the Formagrid-era text that the May 2026 archive holds. No rating change: training stays off by consent and no ZDR control appeared.",
+      "sourceUrl": "https://hyperagent.com/terms",
+      "comparedTo": "2026-09-30",
+      "quotes": [
+        {
+          "label": "Terms §3.4",
+          "text": "We will not use, or permit others to use, Input or Output to train the generative artificial intelligence models used to provide the Services, without your express consent."
+        },
+        {
+          "label": "Terms §3.4 heading",
+          "text": "3.4. Improving the Services"
+        },
+        {
+          "label": "Terms §3.5",
+          "text": "Third-Party AI Providers may retain Input and Output for up to thirty (30) days for the purpose of safety and compliance moderation."
+        }
+      ]
+    },
+    {
+      "date": "2026-08-31",
+      "title": "Privacy Policy republished under Hyperagent, Inc.",
+      "summary": "The live Privacy Policy is dated 2026-08-31 and names Hyperagent, Inc. as the operator. The archived 2026-05-27 text named Formagrid Inc. and had no third-party AI section at all. The newer text adds the cookie table with Datadog session replay and the content-use paragraph that allows improving the Services.",
+      "sourceUrl": "https://hyperagent.com/privacy",
+      "quotes": [
+        {
+          "label": "Live policy opening",
+          "text": "This website is owned and operated by Hyperagent, Inc."
+        },
+        {
+          "label": "Content use paragraph",
+          "text": "Notwithstanding anything to the contrary in this Privacy Policy, we will not use or access your Content except: to provide, maintain, improve, or optimize use of the Services"
+        }
+      ]
+    }
+  ]
+}

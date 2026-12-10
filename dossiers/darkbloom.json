@@ -1,0 +1,333 @@
+{
+  "providerId": "darkbloom",
+  "lastUpdated": "2026-12-10",
+  "summary": "Darkbloom routes inference through an Eigen Labs coordinator and independently operated Apple Macs. The August 2026 Terms and Privacy Policy remain the live binding documents, and both are unchanged from the September review on the points the row cites. The privacy policy still says it grants no right to use Content for general-purpose model training, but that sentence is qualified by a future-change clause, while the Terms license Inputs and Outputs to improve the Services. There is still no end-to-end encryption: the coordinator opens requests in memory and the provider Mac decrypts them to run the model, exactly what the November 2026 security docs now say. A real conflict has appeared instead. The binding Terms and Privacy Policy describe ongoing MDM enrolment and MDM SecurityInfo queries, while the newer docs say Darkbloom no longer uses MDM and call that path historical. The docs also say AMD SEV rather than the row's SEV-SNP, and they warn that attestation does not stop a Mac owner reading process memory even though the Terms tell providers not to inspect content. Retention exceptions for support, abuse review, law and disputes still have no duration. On 10 December 2026 the public network endpoints showed 978 provider records and 15 model entries, with 947 provider locations unknown and five published regional rows across four countries. The row remains separate and now rates Caution (was Guarded until 2026-12-10): the caveat is now an open-ended retention carve-out plus a qualified training statement and an unresolved binding-document conflict, rather than a well-bounded documented caveat.",
+  "corporate": {
+    "entity": "Eigen Labs, Inc., operating the Darkbloom platform",
+    "jurisdiction": "United States; California governing law and exclusive venue in San Francisco courts for claims outside arbitration",
+    "governingLaw": "Laws of the State of California, without regard to conflict-of-law principles",
+    "disputeResolution": "Thirty-day informal notice, then JAMS individual arbitration in English under the Federal Arbitration Act, with opt-out within 30 days, a class-action waiver and an informal process for complaints",
+    "privacyContact": "darkbloomnotices@eigenlabs.org"
+  },
+  "sources": [
+    {
+      "title": "Darkbloom Terms of Service, updated 28 August 2026",
+      "url": "https://www.darkbloom.ai/terms",
+      "role": "terms",
+      "fetchMethod": "html",
+      "effectiveDate": "2026-08-28",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "The live host for www.darkbloom.dev/terms.html, which redirects here. Standalone agreement with Eigen Labs, not the EigenLayer or EigenCloud terms. Section 2 states the no-E2E limitation, section 5 sets provider conduct, section 8 sets the Input and Output licence, section 9 incorporates the Privacy Policy, section 11 allocates third-party responsibility and section 17 sets California law."
+    },
+    {
+      "title": "Darkbloom Privacy Policy, updated 28 August 2026",
+      "url": "https://www.darkbloom.ai/privacy",
+      "role": "privacy",
+      "fetchMethod": "html",
+      "effectiveDate": "2026-08-28",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "The live host for www.darkbloom.dev/privacy.html, which redirects here. Section 5 contains the content-handling disclosures, section 8 retention, section 13 transfers and section 16 contact details. No public DPA, SOC 2 statement or BAA is offered."
+    },
+    {
+      "title": "Retired www.darkbloom.dev terms URL",
+      "url": "https://www.darkbloom.dev/terms.html",
+      "role": "terms",
+      "fetchMethod": "html",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Still cited in providers.json relatedUrls. It resolves to https://www.darkbloom.ai/terms, so the live replacement is the .ai URL."
+    },
+    {
+      "title": "Retired www.darkbloom.dev privacy URL",
+      "url": "https://www.darkbloom.dev/privacy.html",
+      "role": "privacy",
+      "fetchMethod": "html",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Still cited in the Terms and in providers.json relatedUrls. It resolves to https://www.darkbloom.ai/privacy, so the live replacement is the .ai URL."
+    },
+    {
+      "title": "How Darkbloom protects your prompts",
+      "url": "https://docs.darkbloom.dev/security/overview.md",
+      "role": "other",
+      "fetchMethod": "native-md",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Native markdown, page modified 16 November 2026. It states that the coordinator and provider both see plaintext, describes optional sealing to the coordinator and mandatory encryption from coordinator to provider, names AMD SEV but not SNP, and says no prompt text enters ordinary logs."
+    },
+    {
+      "title": "Verifying provider attestation on Darkbloom",
+      "url": "https://docs.darkbloom.dev/security/attestation.md",
+      "role": "other",
+      "fetchMethod": "native-md",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Native markdown. Says Darkbloom no longer uses MDM, treats Apple Managed Device Attestation as historical, and says attestation does not remove the coordinator or provider as plaintext endpoints."
+    },
+    {
+      "title": "Understanding provider trust on Darkbloom",
+      "url": "https://docs.darkbloom.dev/security/trust-levels.md",
+      "role": "other",
+      "fetchMethod": "native-md",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Native markdown. Says public providers are authorized by Apple App Attest and Secure Enclave, that hardware trust is historical, and again states that there is no end-to-end encryption."
+    },
+    {
+      "title": "Darkbloom model and capacity documentation",
+      "url": "https://docs.darkbloom.dev/api/models.md",
+      "role": "catalog",
+      "fetchMethod": "native-md",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Native markdown. Defines GET /v1/models and the unauthenticated GET /v1/models/capacity endpoint and explains provider_count, routable_providers and attested_providers."
+    },
+    {
+      "title": "Public network capacity list",
+      "url": "https://api.darkbloom.dev/v1/models/capacity",
+      "role": "catalog",
+      "fetchMethod": "html",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Public JSON counted on 10 December 2026: 15 model entries. The authenticated GET /v1/models endpoint returned a 401 for an unauthenticated fetch, so the capacity list is the live count used here."
+    },
+    {
+      "title": "Public network statistics",
+      "url": "https://api.darkbloom.dev/v1/stats",
+      "role": "subprocessors",
+      "fetchMethod": "html",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Public JSON snapshot at 2026-12-10T13:02:31Z with 978 active providers, 917 App Attest authorizations, 947 providers with unknown location and five regional rows covering Japan, Canada, Australia and the United States."
+    },
+    {
+      "title": "Public provider attestation list",
+      "url": "https://api.darkbloom.dev/v1/providers/attestation",
+      "role": "subprocessors",
+      "fetchMethod": "html",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Public JSON counted on 10 December 2026: 978 provider records. Records contain machine attributes, trust state, chip name and signed build data; the list does not supply a legal operator name."
+    },
+    {
+      "title": "Darkbloom marketing homepage",
+      "url": "https://www.darkbloom.ai/",
+      "role": "faq",
+      "fetchMethod": "html",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Says Darkbloom connects Apple Silicon Macs into a decentralized private inference network. This is product marketing, not a contract or a technical guarantee."
+    }
+  ],
+  "matrix": [
+    {
+      "label": "API request through the Eigen Labs coordinator",
+      "processor": "Eigen Labs, Inc., in a GCP Confidential VM using AMD SEV according to the docs",
+      "training": "The Policy gives no general-purpose training right, but the Terms licence includes improving the Services and the policy allows a future change with notice",
+      "retention": "Coordinator processes payloads transiently and ordinary logs exclude prompt text; Content may nevertheless be retained longer for support, abuse review, law or disputes with no stated duration",
+      "zdr": "No ZDR product; no end-to-end encryption between consumer and provider",
+      "hipaa": "No BAA or HIPAA provision in the Terms or Privacy Policy",
+      "notes": "The coordinator remains a trust boundary and opens requests in memory to route and bill them.",
+      "sourceUrl": "https://www.darkbloom.ai/privacy"
+    },
+    {
+      "label": "Provider Mac running the model",
+      "processor": "An independently operated Apple Mac enrolled through the provider programme",
+      "training": "The Terms tell providers not to inspect, exfiltrate, intercept or misuse customer content; the privacy policy gives no training grant to Eigen Labs but does not state an upstream training bar for every provider",
+      "retention": "No per-provider retention period is published; transport is encrypted and the process is hardened, but the Mac owner is not cryptographically prevented from reading memory",
+      "zdr": "Not offered",
+      "hipaa": "Not stated",
+      "notes": "The 978 provider records in the 10 December 2026 attestation list describe machines and verification state, not legally named operators.",
+      "sourceUrl": "https://docs.darkbloom.dev/security/trust-levels.md"
+    },
+    {
+      "label": "Optional sealed consumer-to-coordinator hop",
+      "processor": "Eigen Labs coordinator, then the selected provider Mac",
+      "training": "Same Terms licence and privacy-policy limitation as the ordinary API path",
+      "retention": "Sealing changes transport only; the coordinator still decrypts in memory",
+      "zdr": "Not ZDR; a sealed body also cannot use a remote image_url",
+      "hipaa": "Not stated",
+      "notes": "If sealing is not configured, the first hop is TLS only. Mandatory encryption applies from coordinator to provider and back.",
+      "sourceUrl": "https://docs.darkbloom.dev/security/overview.md"
+    },
+    {
+      "label": "Access through OpenRouter or another third-party aggregator",
+      "processor": "The aggregator as a TLS-terminating proxy before Darkbloom infrastructure",
+      "training": "Outside Darkbloom's stated controls and governed by the aggregator's own policy",
+      "retention": "Not bounded by the Darkbloom Privacy Policy for the part of the path before its infrastructure",
+      "zdr": "Explicitly outside the Darkbloom privacy architecture",
+      "hipaa": "Not stated",
+      "notes": "The policy is explicit that third-party routing services may have technical access to prompts and outputs in transit.",
+      "sourceUrl": "https://www.darkbloom.ai/privacy"
+    },
+    {
+      "label": "Generated images and uploads",
+      "processor": "Eigen Labs service memory pending retrieval",
+      "training": "No product-specific training statement",
+      "retention": "Removed after retrieval, with the policy saying no system can guarantee perfect deletion; no maximum duration",
+      "zdr": "Not a documented ZDR feature",
+      "hipaa": "Not stated",
+      "notes": "This storage is separate from the prompt-logging design and applies only to generated images held for delivery.",
+      "sourceUrl": "https://www.darkbloom.ai/privacy"
+    },
+    {
+      "label": "Provider attestation and device records",
+      "processor": "Eigen Labs for trust, audit and network integrity",
+      "training": "No training use stated",
+      "retention": "May be retained for trust, audit and network-integrity purposes; no fixed period is stated",
+      "zdr": "Outside inference content",
+      "hipaa": "Not stated",
+      "notes": "The binding Privacy Policy describes MDM SecurityInfo responses and hardware serial numbers, while the newer docs say MDM is no longer used and omit serial data from public endpoints.",
+      "sourceUrl": "https://www.darkbloom.ai/privacy"
+    },
+    {
+      "label": "Accounts, billing, support and network metadata",
+      "processor": "Eigen Labs and named payment or identity vendors such as Stripe and Privy",
+      "training": "No training use stated",
+      "retention": "Kept as reasonably necessary; billing records follow legal and accounting periods, logs follow operational and support needs, and tax records follow IRS rules, without stated day counts",
+      "zdr": "Outside the request-content path",
+      "hipaa": "Not stated",
+      "notes": "The coordinator logs route, status, duration and remote address but the Privacy Policy says ordinary logs exclude prompt content.",
+      "sourceUrl": "https://www.darkbloom.ai/privacy"
+    }
+  ],
+  "contractGaps": [
+    {
+      "topic": "Binding privacy terms and newer docs disagree about MDM",
+      "severity": "conflict",
+      "summary": "The August 2026 Privacy Policy says enrolled provider Macs undergo periodic MDM SecurityInfo queries and describes MDM permissions and retained MDM responses. The Terms likewise say security verification depends on Apple's MDM framework. The November 2026 attestation doc says Darkbloom no longer uses MDM and that MDA is historical. The Terms and Privacy Policy are the binding documents and are incorporated into each other, so the legal description controls until they are updated; the docs describe the newer operational path.",
+      "quote": "Darkbloom no longer uses MDM, and Apple Managed Device Attestation (MDA) is historical; those paths grant nothing.",
+      "contractSource": "https://www.darkbloom.ai/privacy",
+      "docSource": "https://docs.darkbloom.dev/security/attestation.md"
+    },
+    {
+      "topic": "The no-training sentence is a qualified non-grant, not a standing prohibition",
+      "severity": "carve-out",
+      "summary": "The Privacy Policy says it does not grant a right to use Content for general-purpose model training and reserves the right to change that with notice. The Terms separately license Inputs and Outputs to improve the Services. Neither document contains an unconditional promise that Content will never be used for training. The qualification is in the binding policy and is materially weaker than the row's off and not-needed fields suggest.",
+      "quote": "This Privacy Policy does not grant us a right to use your Content for general-purpose model training. If we decide to do so in the future, we will update this Privacy Policy and any related contractual terms before doing so, to the extent required by law.",
+      "contractSource": "https://www.darkbloom.ai/privacy",
+      "docSource": "https://www.darkbloom.ai/terms"
+    },
+    {
+      "topic": "Input and Output licence includes improvement",
+      "severity": "undefined-term",
+      "summary": "Section 8 licenses Inputs and Outputs for providing, securing, maintaining, billing, enforcing and improving the Services. Improve is not defined and the clause does not name model training. Under the repo's precedent, improvement wording that does not name training cannot be read as training consent, but it also leaves scope for future model work under the Terms.",
+      "quote": "you grant us and our subprocessors, providers, and infrastructure partners a non-exclusive, worldwide, limited license to host, copy, transmit, process, display, and use Inputs and Outputs solely as necessary to provide, secure, maintain, bill for, enforce, and improve the Services, comply with law, and prevent fraud, abuse, or misuse.",
+      "contractSource": "https://www.darkbloom.ai/terms",
+      "docSource": "https://www.darkbloom.ai/privacy"
+    },
+    {
+      "topic": "No end-to-end encryption and no ZDR product",
+      "severity": "gap",
+      "summary": "The Terms record the current absence of end-to-end encryption between consumer and provider, and the docs explain that both the coordinator and the provider process plaintext. The later row claim that the docs disagreed with the Terms is no longer supported by the live text; the docs now say plainly that this is not end-to-end encryption. The marketing phrase private inference network does not change the contract.",
+      "quote": "including the current absence of end-to-end encryption between consumer and provider",
+      "contractSource": "https://www.darkbloom.ai/terms",
+      "docSource": "https://docs.darkbloom.dev/security/overview.md"
+    },
+    {
+      "topic": "Retention exceptions are open-ended",
+      "severity": "carve-out",
+      "summary": "The Privacy Policy allows Content to be kept longer for support, abuse review, legal compliance and dispute resolution but gives no maximum period, review trigger or customer control. The docs say ordinary logs exclude prompt text, which limits routine exposure but does not bound the exceptions.",
+      "quote": "Content may be retained for shorter operational periods unless preserved longer for support, abuse review, legal compliance, or dispute resolution.",
+      "contractSource": "https://www.darkbloom.ai/privacy",
+      "docSource": "https://docs.darkbloom.dev/security/overview.md"
+    },
+    {
+      "topic": "Hardware operators cannot be individually verified",
+      "severity": "gap",
+      "summary": "The Terms require providers not to inspect customer content, but the docs say a Mac owner is not cryptographically unable to read the provider process. Attestation identifies an approved build and machine posture; it does not eliminate the human hardware operator as a trust boundary. The public endpoints list machines, not counterparties.",
+      "quote": "Attestation limits which Mac receives a request; it does not make the Mac owner unable to read the process.",
+      "contractSource": "https://www.darkbloom.ai/terms",
+      "docSource": "https://docs.darkbloom.dev/security/trust-levels.md"
+    },
+    {
+      "topic": "Third-party aggregators sit outside the privacy architecture",
+      "severity": "carve-out",
+      "summary": "The Privacy Policy warns that an aggregator such as OpenRouter is a TLS-terminating proxy that may technically read prompts and outputs and applies its own policy. A customer who reaches Darkbloom through such a route cannot rely on the coordinator and provider protections for the earlier hop.",
+      "quote": "Their handling of your data is governed by their own privacy policies, not ours. Darkbloom's privacy architecture applies only to the portion of the request path within our infrastructure.",
+      "contractSource": "https://www.darkbloom.ai/privacy",
+      "docSource": "https://www.darkbloom.ai/terms"
+    },
+    {
+      "topic": "No processor agreement or public subprocessor list",
+      "severity": "gap",
+      "summary": "Neither binding document offers a DPA, a SOC 2 report, a BAA or a subprocessor list. The Privacy Policy names categories and examples such as Privy and Stripe, and the Terms refer to subprocessors, providers and infrastructure partners in the content licence. Business customers cannot obtain a named list from the public documents.",
+      "quote": "to service providers and subprocessors that host infrastructure, provide observability, process payments, verify transactions, support authentication, or otherwise help us operate the Services;",
+      "contractSource": "https://www.darkbloom.ai/privacy",
+      "docSource": "https://www.darkbloom.ai/terms"
+    }
+  ],
+  "subprocessors": {
+    "listType": "silent",
+    "summary": "No public subprocessor list, DPA or notice period was found. The Privacy Policy names Stripe, Privy, wallet and blockchain providers and general infrastructure, observability, payment and authentication vendors. The Terms name Apple infrastructure for security verification, and the docs place the coordinator in a GCP Confidential VM. Independently operated provider Macs are third parties under the Terms but are not named as legal entities. None of the lists maps a vendor to a model or reveals a combined count.",
+    "namedVendors": [
+      "Stripe",
+      "Privy",
+      "Apple, security verification infrastructure",
+      "Google Cloud, coordinator hosting per the security docs"
+    ]
+  },
+  "relays": [
+    {
+      "model": "All 15 models in the public capacity list on 10 December 2026",
+      "mode": "Coordinator routes each request over an encrypted WebSocket to a qualified provider Mac",
+      "operator": "Independently operated provider Macs enrolled through the provider programme",
+      "jurisdiction": "The Privacy Policy says the United States and other jurisdictions where Eigen Labs or its service providers operate; live statistics published five regional rows across Japan, Canada, Australia and the United States, but 947 of 978 provider locations were unknown",
+      "notes": "The provider process decrypts the request to run the model. Counts come from the live capacity, statistics and attestation endpoints on 10 December 2026.",
+      "sourceUrl": "https://api.darkbloom.dev/v1/providers/attestation"
+    },
+    {
+      "model": "Any Darkbloom model reached through an aggregator such as OpenRouter",
+      "mode": "Third party terminates TLS before the request reaches Darkbloom",
+      "operator": "The aggregator, governed by its own policy",
+      "jurisdiction": "Not stated by Darkbloom",
+      "notes": "Darkbloom explicitly limits its privacy architecture to the portion of the path inside its infrastructure.",
+      "sourceUrl": "https://www.darkbloom.ai/privacy"
+    },
+    {
+      "model": "Coordinator side of every request",
+      "mode": "Plaintext processing in memory for routing, compatibility, metering and operations",
+      "operator": "Eigen Labs, Inc.",
+      "jurisdiction": "Unspecified cloud region; the docs say a GCP Confidential VM using AMD SEV",
+      "notes": "The coordinator is inside Darkbloom's control but remains a plaintext trust boundary. The docs say no prompt text or completion is written to logs or storage.",
+      "sourceUrl": "https://docs.darkbloom.dev/security/overview.md"
+    }
+  ],
+  "changelog": [
+    {
+      "date": "2026-12-10",
+      "title": "November docs resolve E2E conflict but open an MDM conflict",
+      "summary": "The Terms and Privacy Policy are still dated 28 August 2026 and reproduce the contract quotes behind the September row. The security docs now say plainly that the system is not end-to-end encrypted, so the old claim that the docs disagreed with the Terms is no longer borne out. New conflict: the binding Privacy Policy still describes ongoing MDM queries and retained MDM records, while the November attestation doc says MDM is no longer used. The docs also say AMD SEV rather than SEV-SNP and say attestation cannot stop a Mac owner reading process memory. Training language remains qualified and retention exceptions remain unbounded, so the rating moved from Guarded to Caution on 2026-12-10 even though the quoted training and retention sentences survive.",
+      "sourceUrl": "https://docs.darkbloom.dev/security/attestation.md",
+      "comparedTo": "2026-09-30",
+      "quotes": [
+        {
+          "label": "Privacy Policy, section 5.6: training qualified",
+          "text": "This Privacy Policy does not grant us a right to use your Content for general-purpose model training. If we decide to do so in the future, we will update this Privacy Policy and any related contractual terms before doing so, to the extent required by law."
+        },
+        {
+          "label": "Privacy Policy, section 2.5: binding MDM description",
+          "text": "Further, provider Macs enrolled in the platform are subject to periodic automated SecurityInfo queries sent via Apple's MDM protocol through Apple's Push Notification service (APNs)."
+        },
+        {
+          "label": "Attestation docs, November 2026: MDM retired",
+          "text": "Darkbloom no longer uses MDM, and Apple Managed Device Attestation (MDA) is historical; those paths grant nothing."
+        },
+        {
+          "label": "Security docs: no E2E and AMD SEV",
+          "text": "The coordinator runs in a GCP Confidential VM using AMD SEV. Its memory is encrypted by the hardware, so the hypervisor host cannot read coordinator state. The coordinator is still a trust boundary, not a blind relay: it opens the request in memory to apply the request contract, route it, reserve balance and settle usage."
+        },
+        {
+          "label": "Security docs: provider trust boundary",
+          "text": "Attestation is not proof of computation correctness. It does not certify RAM or chip reports, guarantee memory wiping, or remove the coordinator or the provider process as plaintext endpoints."
+        },
+        {
+          "label": "Privacy Policy, section 8: retention exception",
+          "text": "Content may be retained for shorter operational periods unless preserved longer for support, abuse review, legal compliance, or dispute resolution."
+        }
+      ]
+    }
+  ]
+}
