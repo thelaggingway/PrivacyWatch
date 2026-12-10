@@ -1,0 +1,374 @@
+{
+  "providerId": "nextbit",
+  "lastUpdated": "2026-12-10",
+  "summary": "Nextbit keeps its Clean rating, and all three pillars are contractual on the API surface. Terms section 5.3 says Nextbit does not use Request Content to train, fine-tune, evaluate or otherwise develop any model and binds infrastructure providers to the same rule. The same section says the EU Endpoint discards content in memory with no persistent storage or logs and the Global Endpoint keeps nothing after completion except a legally required hold of at most 30 days. The Data Processing Agreement, effective 4 November 2026, repeats both rules and binds subprocessor inference providers. The location claim is now a choice of endpoint: EU inference runs in the European Union on owned and third-party servers, while Global inference runs on third-party nodes outside the EEA; the gateway for both sits in the EU. The cited URLs still resolve but serve a Spanish translation from the local environment, so the English replacements under /en/docs are now the readable canonical text. December drifts are dates and detail, not a rating reversal: the ZDR page is dated 4 November 2026 rather than June 2026 and is explicitly a non-binding attestation, prompt caching is a named carve-out, Request Metadata is broader than a token count, and new Remote Session and dedicated, fine-tuning, image and video products have their own handling. Only the API promise is Clean; a customer using a persistent Remote Session holds data on disk until deletion. No batch API appears in the current site map or docs, so batch handling could not be verified.",
+  "corporate": {
+    "entity": "NEXTBIT 256, S.L.",
+    "jurisdiction": "Spain; Spanish law and the courts of Valencia",
+    "address": "Carrer del Moll de la Duana, s/n, Edificio Lanzadera, 46024 Valencia, Spain",
+    "governingLaw": "Laws of the Kingdom of Spain; the UN Convention on Contracts for the International Sale of Goods is excluded",
+    "disputeResolution": "Thirty days of written informal negotiation, then exclusive jurisdiction of the courts of Valencia unless mandatory local rules apply",
+    "privacyContact": "Published on the legal pages as [email protected] and not expanded in the fetched text"
+  },
+  "sources": [
+    {
+      "title": "Nextbit Terms of Service, English",
+      "url": "https://www.nextbit256.com/en/docs/terms-of-service",
+      "role": "terms",
+      "fetchMethod": "html",
+      "effectiveDate": "2026-12-02",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Live English text. Policy date 2 December 2026, replacing the May 2026 date recorded in providers.json. Section 5.2 chooses the endpoint, section 5.3 contains the training, retention, cache, disclosure and metadata promises, section 13 makes the DPA auto-apply, and section 16 sets Spanish law."
+    },
+    {
+      "title": "Previously cited Terms URL, Spanish delivery",
+      "url": "https://www.nextbit256.com/docs/terms-of-service",
+      "role": "terms",
+      "fetchMethod": "html",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Still HTTP 200, but this environment receives the Spanish translation, which says the English version prevails. The English replacement is https://www.nextbit256.com/en/docs/terms-of-service."
+    },
+    {
+      "title": "Nextbit Privacy Policy, English",
+      "url": "https://www.nextbit256.com/en/docs/privacy-policy",
+      "role": "privacy",
+      "fetchMethod": "html",
+      "effectiveDate": "2026-11-18",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Says the policy excludes customer-processed personal data governed by the DPA, repeats the no-training statement and the endpoint retention rules, and permits US and other-country parent companies of infrastructure providers."
+    },
+    {
+      "title": "Nextbit Data Processing Agreement, English",
+      "url": "https://www.nextbit256.com/en/docs/dpa",
+      "role": "dpa",
+      "fetchMethod": "html",
+      "effectiveDate": "2026-11-04",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Applies automatically without a signature. Section 6 bans model training, section 8 lists seven subprocessor categories and says no public list is required, section 11 repeats the endpoint retention and prompt cache carve-out, and section 12 makes audit rights discretionary."
+    },
+    {
+      "title": "Nextbit Data Handling Attestation, English",
+      "url": "https://www.nextbit256.com/en/docs/zero-data-retention",
+      "role": "zdr",
+      "fetchMethod": "html",
+      "effectiveDate": "2026-11-04",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Live replacement for the cited /docs/zero-data-retention URL in English. It is dated 4 November 2026, not June 2026, and calls itself a summary of the binding Terms, Privacy Policy and DPA. Section 6 adds the prompt cache exception that the row's earlier ZDR detail lacked."
+    },
+    {
+      "title": "Nextbit Information Security Policy, English",
+      "url": "https://www.nextbit256.com/en/docs/information-security-policy",
+      "role": "other",
+      "fetchMethod": "html",
+      "effectiveDate": "2026-11-25",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Version 2.0, approved 25 November 2026. Says the information security management system is certified under ISO/IEC 27001:2022 and that computing resources outside Europe are outside the certified scope."
+    },
+    {
+      "title": "Remote Session Terms, English translation",
+      "url": "https://www.nextbit256.com/en/docs/remote-session-terms",
+      "role": "terms",
+      "fetchMethod": "html",
+      "effectiveDate": "2026-10-05",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "New product terms. The English page states that the Spanish version is binding on discrepancy. Annex II says persistent Virtual Machine content is outside the API non-retention rule and must be deleted within seven days of termination."
+    },
+    {
+      "title": "Serverless inference product page",
+      "url": "https://www.nextbit256.com/en/inference/models-api",
+      "role": "catalog",
+      "fetchMethod": "html",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Distinguishes EU and Multi endpoints and labels seven EU and twelve Global models on the fetched page. Pricing rows carry a cache price but no handling detail. This is product marketing rather than a data handling contract."
+    },
+    {
+      "title": "Dedicated Inference product page",
+      "url": "https://www.nextbit256.com/en/inference/dedicated-inference",
+      "role": "other",
+      "fetchMethod": "html",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Says resources are shared with nobody, the endpoint runs on Nextbit infrastructure in Spain, and zero retention is in the endpoint agreement. That agreement is not published, so the marketing statement is not independently binding."
+    },
+    {
+      "title": "Fine-tuning product page",
+      "url": "https://www.nextbit256.com/en/inference/fine-tuning",
+      "role": "other",
+      "fetchMethod": "html",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Says training data stays in Europe and trains only the customer's model, and that the weights belong to the customer. No fine-tuning contract, dataset retention period, or artifact deletion window is published."
+    },
+    {
+      "title": "Image and video product page",
+      "url": "https://www.nextbit256.com/en/inference/image-video",
+      "role": "other",
+      "fetchMethod": "html",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Claims the same infrastructure, data perimeter and no-training commitment as text. It does not state an output retention period or explain prompt caching for media."
+    },
+    {
+      "title": "Nextbit partners",
+      "url": "https://www.nextbit256.com/en/docs/partners",
+      "role": "other",
+      "fetchMethod": "html",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Names gateways including OpenRouter, Opper, Respan and Concentrate, and AWS Marketplace and APN as commercial programs. These are partner relationships, not the live DPA subprocessor categories."
+    },
+    {
+      "title": "Nextbit legal notice",
+      "url": "https://www.nextbit256.com/en/docs/legal-notice",
+      "role": "other",
+      "fetchMethod": "html",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Gives tax ID B-16871923, the Valencia registered office, and Valencia Commercial Registry sheet V-234753."
+    }
+  ],
+  "matrix": [
+    {
+      "label": "EU Endpoint serverless inference",
+      "processor": "Nextbit or a third-party cloud provider on EU servers",
+      "training": "Terms section 5.3 bans training, fine-tuning, evaluation or development by Nextbit and contractually bans infrastructure providers from doing the same; DPA section 6 repeats the ban for controller personal data",
+      "retention": "Request Content is processed in memory and discarded on completion; it is not written to persistent storage or logs, subject to the prompt cache carve-out",
+      "zdr": "Documented default in Terms, Privacy Policy and DPA; the ZDR page is an attestation that summarizes those binding documents",
+      "hipaa": "Special-category and health data are barred from standard Services without a separate written addendum, so no standard-service BAA is offered",
+      "notes": "The API gateway for both endpoints sits in the EU and handles request content only in transit. The DPA binds EU inference subprocessors to no retention in any circumstances.",
+      "sourceUrl": "https://www.nextbit256.com/en/docs/terms-of-service"
+    },
+    {
+      "label": "Global Endpoint serverless inference",
+      "processor": "Third-party cloud infrastructure on nodes outside the EEA",
+      "training": "Same contractual no-training rule for Nextbit and infrastructure providers",
+      "retention": "No retention after the request completes except where law requires it, with a 30-day maximum and use only for that legal obligation",
+      "zdr": "No-retention default with one narrow legal hold and the same prompt cache carve-out",
+      "hipaa": "Same special-category addendum requirement as the EU endpoint",
+      "notes": "Customers choose residency by endpoint. The Terms warn that infrastructure providers or their parents may face third-country compelled-disclosure laws and that no contract fully removes that exposure.",
+      "sourceUrl": "https://www.nextbit256.com/en/docs/dpa"
+    },
+    {
+      "label": "Prompt caching on both endpoints",
+      "processor": "Nextbit serving infrastructure, which may include third-party infrastructure providers",
+      "training": "No training use is stated for the cache, and the cache is defined as outside Request Content",
+      "retention": "Key-value tensors and a one-way lookup hash may survive the request on the serving infrastructure, encrypted at rest where persistent, and are evicted on capacity need or expiry of a maximum period that is not published",
+      "zdr": "Express carve-out in Terms section 5.3 and attestation section 6: the cache is not treated as storage or retention of Request Content",
+      "hipaa": "No cache-specific statement; the DPA says it applies to cached personal data",
+      "notes": "Reuse is limited to the same model and account, or the same AI Gateway, and the cache is never offered to customers. This detail is new since the September 2026 row.",
+      "sourceUrl": "https://www.nextbit256.com/en/docs/zero-data-retention"
+    },
+    {
+      "label": "Request Metadata and account records",
+      "processor": "Nextbit as controller",
+      "training": "No training use is stated for request metadata; the Privacy Policy bars using Personal Data and Request Content to develop models",
+      "retention": "Kept as long as reasonably necessary for billing, security, abuse prevention, performance, capacity, service improvement and legal or tax obligations; account data and metadata are deleted within 60 days of termination under the DPA",
+      "zdr": "Outside Request Content by definition, so the no-retention promise does not cover it",
+      "hipaa": "Not stated",
+      "notes": "Metadata includes timestamps, model, token counts, API key identifier, IP address, response status and latency. No fixed general maximum is published.",
+      "sourceUrl": "https://www.nextbit256.com/en/docs/privacy-policy"
+    },
+    {
+      "label": "Requests arriving through third-party AI Gateways",
+      "processor": "Nextbit for inference, with the AI Gateway handling registration and billing",
+      "training": "The same Terms apply to gateway customers, so the no-training rule follows the request",
+      "retention": "Same endpoint rules; cache reuse is scoped to the same AI Gateway rather than a single customer account",
+      "zdr": "Unchanged by the gateway route, except that infrastructure provider disclosure and cache scope are described in the Terms",
+      "hipaa": "Not stated for gateway arrangements",
+      "notes": "The August 2026 Terms add an explicit AI Gateway clause. The gateway's own agreement sits outside the published Nextbit documents.",
+      "sourceUrl": "https://www.nextbit256.com/en/docs/terms-of-service"
+    },
+    {
+      "label": "Dedicated Inference endpoints",
+      "processor": "Nextbit on reserved infrastructure in Spain",
+      "training": "No dedicated-specific training clause was found; the general Terms govern the platform and Services",
+      "retention": "The product page says zero retention is set out in the endpoint agreement, which is not published, so no independent retention period or artifact rule could be verified",
+      "zdr": "Marketing claim only until the endpoint agreement is read; the general API ZDR commitment is the binding public document",
+      "hipaa": "The page discusses Article 9 data controls and a DPA, but no BAA is stated",
+      "notes": "Starter, Pro and Enterprise tiers offer reserved models, customer weights and a fixed monthly fee, with no region selector on the page.",
+      "sourceUrl": "https://www.nextbit256.com/en/inference/dedicated-inference"
+    },
+    {
+      "label": "Fine-tuning service",
+      "processor": "Nextbit on infrastructure in Europe",
+      "training": "The training dataset is used only to create the customer's model and is said to train nothing else; the customer keeps the weights",
+      "retention": "No dataset, checkpoint, or model artifact retention or deletion period is published",
+      "zdr": "The no-retention API promise is not restated for a training dataset",
+      "hipaa": "Not stated",
+      "notes": "This page is marketing rather than contract text. The claim is specific to the customer's model and does not say Nextbit's base models learn from the data.",
+      "sourceUrl": "https://www.nextbit256.com/en/inference/fine-tuning"
+    },
+    {
+      "label": "Image and video generation",
+      "processor": "Nextbit on the same infrastructure as text inference",
+      "training": "The product page says uploads and generated images train nothing and applies the same no-training commitment as text",
+      "retention": "No output, upload, or media cache lifetime is stated on the product page or in the legal documents",
+      "zdr": "No media-specific ZDR document was found; the general API Request Content definition covers files and outputs but no API reference for media was reviewed",
+      "hipaa": "Not stated",
+      "notes": "Commercial-use rights are said to depend on each model licence. Price is per image and per second of video.",
+      "sourceUrl": "https://www.nextbit256.com/en/inference/image-video"
+    },
+    {
+      "label": "Remote Session virtual machine",
+      "processor": "Nextbit as infrastructure operator; the customer administers the machine",
+      "training": "Customer content is not reused to train models, apart from basic resource telemetry",
+      "retention": "Virtual Machine content stays on disk during the term, by design; Nextbit deletes the machine and its data within seven days of termination unless law requires retention",
+      "zdr": "Expressly outside the DPA no-retention rule, so this product is not ZDR even though the API is",
+      "hipaa": "Not stated; the Service is for commercial use only",
+      "notes": "The English page says the Spanish version is binding. Claude Code inside the image requires the customer's own Anthropic account, and traffic sent to third parties is outside the DPA.",
+      "sourceUrl": "https://www.nextbit256.com/en/docs/remote-session-terms"
+    }
+  ],
+  "contractGaps": [
+    {
+      "topic": "Prompt caching is carved out of the ZDR promise",
+      "severity": "carve-out",
+      "summary": "The Terms and the DPA exclude prompt cache and one-way hashes from Request Content. Cached key-value tensors may persist after the request, are encrypted in persistent storage, and expire only when capacity is needed or an unpublished maximum elapses. This is a documented contractual exception, not a contradiction of no retention for prompts and outputs.",
+      "quote": "Such caching does not constitute storage or retention of Request Content for the purposes of this Section.",
+      "contractSource": "https://www.nextbit256.com/en/docs/dpa",
+      "docSource": "https://www.nextbit256.com/en/docs/zero-data-retention"
+    },
+    {
+      "topic": "Global Endpoint legal hold allows 30 days of content retention",
+      "severity": "carve-out",
+      "summary": "The Global Endpoint promise has one legal exception capped at 30 days and limited to compliance. The EU Endpoint has no equivalent. The location and retention labels therefore depend on which endpoint the customer calls.",
+      "quote": "Neither Nextbit nor its infrastructure providers retain Request Content submitted through the Global Endpoint after the request is completed, save where retention is required by applicable law, in which case it is retained for no longer than thirty (30) days and used for no purpose other than compliance with that legal requirement.",
+      "contractSource": "https://www.nextbit256.com/en/docs/terms-of-service",
+      "docSource": "https://www.nextbit256.com/en/docs/dpa"
+    },
+    {
+      "topic": "Subprocessor names are withheld and objections end service use",
+      "severity": "gap",
+      "summary": "The DPA authorizes seven categories of subprocessors but says Nextbit need not publish a list. A controller has 30 days after an update to object and must then stop using the affected endpoint; Nextbit need not remove the subprocessor. No named vendor, country, or service-level notice period could be verified.",
+      "quote": "Nextbit is under no obligation to publish or maintain a public list of Subprocessors. The Controller may request information about current Subprocessors by submitting a written request to [email protected]",
+      "contractSource": "https://www.nextbit256.com/en/docs/dpa",
+      "docSource": "https://www.nextbit256.com/en/inference/eu-compliance"
+    },
+    {
+      "topic": "Audit rights are limited to written questions at Nextbit's discretion",
+      "severity": "gap",
+      "summary": "The DPA preserves the Article 28 right to information but gives Nextbit sole discretion over whether to answer and how quickly. Physical access, production access, logs, configuration and personnel time are excluded absent separate consent. NOR-CERT style certification documents were not separately verified.",
+      "quote": "Nextbit will, at its sole discretion, determine what information, if any, to provide in response and within what timeframe.",
+      "contractSource": "https://www.nextbit256.com/en/docs/dpa",
+      "docSource": "https://www.nextbit256.com/en/docs/information-security-policy"
+    },
+    {
+      "topic": "Remote Session content is intentionally persistent",
+      "severity": "carve-out",
+      "summary": "Annex II of the Remote Session Terms says Virtual Machine content is stored on disk while the agreement is in force and that the API non-retention provisions do not apply. Deletion happens within seven days after termination. The rating and DPA no-retention finding should be read as API-specific.",
+      "quote": "Unlike the API's \"Request Content\", the Virtual Machine Content is stored persistently on the Virtual Machine's disk while the Agreement is in force, under the CUSTOMER's exclusive control. The DPA provisions on non-retention of \"Request Content\" do not apply to the Virtual Machine Content.",
+      "contractSource": "https://www.nextbit256.com/en/docs/remote-session-terms",
+      "docSource": "https://www.nextbit256.com/en/docs/dpa"
+    },
+    {
+      "topic": "Dedicated zero retention lives in an unpublished endpoint agreement",
+      "severity": "gap",
+      "summary": "The Dedicated Inference page says zero retention is in the endpoint agreement, but that agreement is not retrievable. The published Terms and DPA cover Services generally and remain the binding public source; no product-specific cache, weight, or endpoint log rule could be read.",
+      "quote": "Yes: it is set out in the endpoint agreement itself.",
+      "contractSource": "https://www.nextbit256.com/en/inference/dedicated-inference",
+      "docSource": "https://www.nextbit256.com/en/docs/terms-of-service"
+    },
+    {
+      "topic": "Metadata retention is tied to an open-ended necessity standard",
+      "severity": "undefined-term",
+      "summary": "Request Metadata is expressly excluded from Request Content and retained as long as reasonably necessary, including the customer relationship and accounting and tax duties. No maximum period is published. The field list is clear, but the duration is not.",
+      "quote": "This information is used for service delivery, billing, performance monitoring, capacity planning, security and abuse prevention, and service improvement, and is retained for as long as reasonably necessary for those purposes, including for the duration of the customer relationship and as required to comply with applicable legal obligations (including accounting and tax obligations).",
+      "contractSource": "https://www.nextbit256.com/en/docs/terms-of-service",
+      "docSource": "https://www.nextbit256.com/en/docs/zero-data-retention"
+    },
+    {
+      "topic": "Ownership statements are marketing, while transfer exposure is contractual",
+      "severity": "gap",
+      "summary": "The EU compliance page says there is no US parent, subsidiary or controlling shareholder. The DPA separately warns that subprocessors or their parents may be in third countries and subject to laws such as the CLOUD Act and FISA 702, and that the no-retention promise reduces but does not eliminate the exposure. The corporate site statement was not treated as a contract term or used to infer an ownership link.",
+      "quote": "We are a Spanish company. No US parent, subsidiary or controlling shareholder.",
+      "contractSource": "https://www.nextbit256.com/en/inference/eu-compliance",
+      "docSource": "https://www.nextbit256.com/en/docs/dpa"
+    }
+  ],
+  "subprocessors": {
+    "listType": "on-request",
+    "summary": "The DPA lists seven categories and no named vendors: a backup API gateway provider for both endpoints with access only on failover, an EU cloud inference provider for the EU Endpoint, a non-EEA cloud inference provider for the Global Endpoint, a network connectivity provider, a database host for account and metadata, a payment provider, and communication and business tools. Inference providers must not train, retain, or disclose Request Content beyond the DPA limits. Names and countries are available only by written request, and a material change is notified by publishing an updated document with a 30-day objection window.",
+    "namedVendors": []
+  },
+  "relays": [
+    {
+      "model": "Models labelled EU in the live catalog",
+      "mode": "Nextbit or third-party EU cloud inference",
+      "operator": "Nextbit or the contracted EU cloud infrastructure provider",
+      "jurisdiction": "European Union; the API gateway and inference servers are in the EU",
+      "notes": "The DPA binds inference subprocessors to no training and no retention after the request in any circumstances.",
+      "sourceUrl": "https://www.nextbit256.com/en/docs/dpa"
+    },
+    {
+      "model": "Models labelled Multi in the live catalog",
+      "mode": "Third-party cloud inference outside the EEA",
+      "operator": "The contracted non-EEA cloud infrastructure provider",
+      "jurisdiction": "Outside the EEA, with Standard Contractual Clauses for the transfer",
+      "notes": "No named provider or country is published; the legal hold and prompt cache carve-outs apply.",
+      "sourceUrl": "https://www.nextbit256.com/en/docs/terms-of-service"
+    },
+    {
+      "model": "All API models reached through OpenRouter, Opper, Respan, Concentrate or another AI Gateway",
+      "mode": "Third-party routing into the Nextbit API",
+      "operator": "The gateway handles registration, payment and billing under its own agreement",
+      "jurisdiction": "Gateway jurisdiction is not stated in the Nextbit documents; Nextbit still processes the inference request",
+      "notes": "Terms section 1 gives gateway customers the same rights and obligations as direct customers, and cache reuse can be scoped to the gateway.",
+      "sourceUrl": "https://www.nextbit256.com/en/docs/partners"
+    },
+    {
+      "model": "Claude Code inside the Remote Session image",
+      "mode": "Customer-installed third-party tool with the customer's own Anthropic account",
+      "operator": "Anthropic",
+      "jurisdiction": "Outside the Nextbit DPA; the Terms say third-party processing may involve international transfers",
+      "notes": "Nextbit supplies no Anthropic account or credits and disclaims responsibility for that relationship.",
+      "sourceUrl": "https://www.nextbit256.com/en/docs/remote-session-terms"
+    }
+  ],
+  "changelog": [
+    {
+      "date": "2026-12-10",
+      "title": "New dates, prompt cache carve-out and non-ZDR Remote Session product",
+      "summary": "The URLs in providers.json still answer with HTTP 200 but deliver Spanish from this environment; English pages under /en/docs are the readable text and the Spanish Terms page itself says English prevails. Terms policy date moved from May 2026 to 2 December 2026, and the ZDR statement now carries 4 November 2026 rather than June 2026 while calling itself an attestation of binding documents. The training, EU no-retention, Global legal-hold and location quotes still reproduce. New details are prompt cache, request metadata scope and retention, seven unnamed DPA subprocessor categories, ISO/IEC 27001:2022 certification published 25 November 2026, and Remote Session VM content that is expressly outside non-retention. The API row remains Clean; using Remote Session is a different product with persistent storage.",
+      "sourceUrl": "https://www.nextbit256.com/en/docs/terms-of-service",
+      "comparedTo": "2026-09-30",
+      "quotes": [
+        {
+          "label": "Training",
+          "text": "Nextbit does not use Request Content to train, fine-tune, evaluate or otherwise develop any AI model, and its infrastructure providers are contractually prohibited from doing so."
+        },
+        {
+          "label": "EU retention",
+          "text": "Neither Nextbit nor its infrastructure providers store or retain Request Content submitted through the EU Endpoint."
+        },
+        {
+          "label": "Global exception",
+          "text": "save where retention is required by applicable law, in which case it is retained for no longer than thirty (30) days and used for no purpose other than compliance with that legal requirement."
+        },
+        {
+          "label": "Binding documents",
+          "text": "It summarizes commitments set out in Nextbit's Terms of Service, Privacy Policy and Data Processing Agreement, which are the binding documents."
+        },
+        {
+          "label": "Attestation date",
+          "text": "This document reflects Nextbit's data handling practices as of 4 November 2026."
+        },
+        {
+          "label": "Policy date",
+          "text": "Policy date: 2 December 2026"
+        },
+        {
+          "label": "Remote Session persistence",
+          "text": "The DPA provisions on non-retention of \"Request Content\" do not apply to the Virtual Machine Content."
+        }
+      ]
+    }
+  ]
+}

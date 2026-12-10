@@ -1,0 +1,257 @@
+{
+  "providerId": "inceptron",
+  "lastUpdated": "2026-12-10",
+  "summary": "Inceptron keeps its Clean rating. The live Terms of Service, last updated 9 October 2025, still make training off by default and put zero retention in the contract: prompts and outputs are not logged or stored, and request data is processed only for the request unless the customer enables logging in writing or through product settings. The Data and Privacy Policy still says API payloads are discarded after processing, telemetry logs are usually kept for 30 days, and Customer Content including payloads is processed only in the EU or EEA. Two limits are now clearer: the Privacy Policy says flatly that Inceptron does not train on customer data, while the Terms allow explicit opt-in or a separate agreement, and the contract governs because the customer accepts the Terms. The same Terms make a DPA and its subprocessor annex available on request but publish no DPA, subprocessor names, notice period, or product-specific retention rule for dedicated GPU capacity, fine-tuned weights, automatic prompt caching, or self-hosted runtimes. The API and models documentation contains no retention or training statement, so the contractual and privacy pages carry the rating; those pages do address API payloads directly. Third-party model terms govern conflicting calls, but the model page describes the served models as fully managed, optimized and hosted in Europe, and no source shows prompt relay to a model author whose training policy would govern. Under the repo's opacity precedent that leaves Clean in place; evidence of relay to an operator with unread training terms would move the row to Caution. No batch endpoint appears in the current site map or docs, so batch handling could not be verified.",
+  "corporate": {
+    "entity": "Inceptron AB, org. no. 559405-1236",
+    "jurisdiction": "Sweden; Swedish governing law and exclusive Stockholm venue for business disputes",
+    "address": "Scheelevägen 15, 223 70 Lund, Sweden",
+    "governingLaw": "Swedish law; EEA consumers keep mandatory protections in their country of residence",
+    "disputeResolution": "Business disputes go to the courts of Stockholm, or to SCC arbitration in Stockholm by mutual agreement",
+    "privacyContact": "The Terms give privacy[at]inceptron.io; the Privacy Policy gives legal[at]linceptron.io"
+  },
+  "sources": [
+    {
+      "title": "Inceptron Terms of Service",
+      "url": "https://www.inceptron.io/termsofservice",
+      "role": "terms",
+      "fetchMethod": "html",
+      "effectiveDate": "2025-10-09",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "The URL cited in providers.json is live and serves the same terms with Last updated: 9 October 2025. Section 4.2 carries the training default, section 6.2 the zero-retention default and logging opt-in, section 6.5 the DPA offer, section 6.6 the cloud infrastructure disclaimer, section 4.5 third-party model terms, and section 20 Swedish law."
+    },
+    {
+      "title": "Inceptron Data and Privacy Policy",
+      "url": "https://www.inceptron.io/privacy",
+      "role": "privacy",
+      "fetchMethod": "html",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "The URL cited in providers.json is live. The page has no printed effective date, but the Framer source was published on 7 December 2026. It defines API metadata, says payloads are not stored by default, gives the 30-day telemetry figure and the EU and EEA location promise, and describes self-hosted deployments."
+    },
+    {
+      "title": "Inceptron API introduction",
+      "url": "https://docs.inceptron.io/introduction/",
+      "role": "other",
+      "fetchMethod": "html",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Documentation linked from both legal pages. It walks through account creation, API keys and the first inference request, and contains no data retention, training, region, or subprocessor statement."
+    },
+    {
+      "title": "Chat Completions API Reference",
+      "url": "https://docs.inceptron.io/API%20Reference/chat-completions/",
+      "role": "other",
+      "fetchMethod": "html",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "The live API reference documents messages, tools and streaming. It does not state what happens to request content after a call, so the retention claim rests on the Terms and Privacy Policy rather than an API page."
+    },
+    {
+      "title": "Models API Reference",
+      "url": "https://docs.inceptron.io/API%20Reference/models/",
+      "role": "catalog",
+      "fetchMethod": "html",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "The live endpoint returns a models array. No residency flag, partner flag, or per-model data handling label appears."
+    },
+    {
+      "title": "Inceptron pricing",
+      "url": "https://www.inceptron.io/pricing",
+      "role": "other",
+      "fetchMethod": "html",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Separates pay-per-token serverless inference from reserved GPU capacity. It advertises automatic prompt caching, zero data retention and ISO 27001 certified, but gives no certificate, DPA, caching lifetime, or dedicated deployment retention detail."
+    },
+    {
+      "title": "Inceptron models and homepage",
+      "url": "https://www.inceptron.io/models",
+      "role": "catalog",
+      "fetchMethod": "html",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Lists DeepSeek, GLM and Kimi families as open-weight models behind one API and mentions fine-tuned models and SLA-backed dedicated deployments. These are marketing descriptions, not data handling terms."
+    }
+  ],
+  "matrix": [
+    {
+      "label": "Serverless API inference",
+      "processor": "Inceptron AB",
+      "training": "Terms section 4.2 says customer content is not used to train foundation or fine-tuned models unless the customer explicitly opts in or signs a separate agreement; the Privacy Policy says no training on customer data",
+      "retention": "Prompts and outputs are not logged or stored and request data is transient; the Privacy Policy says API payloads are discarded after processing unless the customer opts into temporary debugging retention",
+      "zdr": "Enabled by default in Terms section 6.2, with logging or written agreement as the customer-controlled exception",
+      "hipaa": "No HIPAA, BAA, or health-data program appears in the reviewed pages; high-risk and medical uses are disclaimed in the Terms",
+      "notes": "The API reference documents request shape but says nothing about retention. This surface has direct API-specific statements in both legal pages, which is the basis for keeping the Clean rating.",
+      "sourceUrl": "https://www.inceptron.io/termsofservice"
+    },
+    {
+      "label": "API telemetry and optional debugging payload retention",
+      "processor": "Inceptron AB as controller for analytics and security telemetry",
+      "training": "Aggregated, de-identified usage metrics may be used to operate, secure, and improve the Service; no training use is stated for those metrics",
+      "retention": "Telemetry logs are typically kept for 30 days unless needed longer for troubleshooting; payloads are different, and are held only if the customer opts in",
+      "zdr": "Request metadata is outside the no-logging promise but does not include prompts or outputs; an opted-in debugging payload is a customer-selected exception",
+      "hipaa": "No health-data program is stated",
+      "notes": "The Terms define minimal operational logging for security and abuse detection with a short retention period, while the Privacy Policy supplies the 30-day figure. Neither gives a maximum for troubleshooting extensions.",
+      "sourceUrl": "https://www.inceptron.io/privacy"
+    },
+    {
+      "label": "Reserved GPU and dedicated managed deployments",
+      "processor": "Inceptron AB on GPU capacity listed on the pricing page",
+      "training": "The binding Terms cover APIs, SDKs, software and online services, so the section 4.2 default applies; no dedicated-specific training clause was found",
+      "retention": "No page states a retention period for a dedicated endpoint, model artifacts, checkpoints, or uploaded weights; the API payload statement does not answer those questions",
+      "zdr": "The pricing page advertises zero data retention, but no dedicated Deployment document restates the Terms promise or explains how it interacts with reserved infrastructure",
+      "hipaa": "Not stated for dedicated capacity",
+      "notes": "Pricing lists B300, B200 and H200 cards by GPU-hour. The only access to further terms is Contact sales, so the contract details could not be read.",
+      "sourceUrl": "https://www.inceptron.io/pricing"
+    },
+    {
+      "label": "Automatic prompt caching",
+      "processor": "Inceptron AB",
+      "training": "No training use is stated for cache state",
+      "retention": "The pricing page says caching is automatic, but neither legal page mentions cache lifetime, storage medium, or whether cached prefixes hold customer text",
+      "zdr": "Unresolved by the reviewed sources: section 6.2 says prompts and outputs are not logged or stored, and no cache document explains how automatic caching fits that promise",
+      "hipaa": "Not stated",
+      "notes": "This is a product feature advertised after the legal pages were last updated, so its data handling cannot be inferred from the general zero-retention sentence.",
+      "sourceUrl": "https://www.inceptron.io/pricing"
+    },
+    {
+      "label": "Self-hosted runtime and optimization tools",
+      "processor": "The customer, on infrastructure the customer controls",
+      "training": "With telemetry there are runtime logs such as token counts and error codes; with no telemetry the Privacy Policy says no automatic data is collected and usage may be reported manually",
+      "retention": "The customer decides retention in its own environment; Inceptron states no telemetry log period for customer-managed deployments",
+      "zdr": "Not applicable in the same way, because prompt data stays in the customer environment",
+      "hipaa": "Not stated; the customer is responsible for its own environment",
+      "notes": "The Privacy Policy says Inceptron delivers the runtime and model package but does not control the production environment. That makes the API no-storage promise the relevant claim for serverless use, not for self-hosted use.",
+      "sourceUrl": "https://www.inceptron.io/privacy"
+    },
+    {
+      "label": "Customer fine-tuned weights and third-party open-weight models",
+      "processor": "Inceptron, with third-party model terms governing calls where applicable",
+      "training": "The Privacy Policy says model weights are not shared across customers; the Terms say third-party model terms govern in case of conflict for calls and outputs",
+      "retention": "API payload handling applies to calls; no retention rule is stated for model weights, checkpoints, or artifacts uploaded to a dedicated deployment",
+      "zdr": "The default applies to serverless requests, but no model-specific or artifact-specific statement was found",
+      "hipaa": "Not stated",
+      "notes": "The model catalog names DeepSeek, GLM and Kimi families. The Terms refer to third-party models and open-source components without linking to their terms or naming which calls leave the Inceptron stack.",
+      "sourceUrl": "https://www.inceptron.io/termsofservice"
+    }
+  ],
+  "contractGaps": [
+    {
+      "topic": "Training carve-out appears in the Terms but not in the Privacy Policy",
+      "severity": "conflict",
+      "summary": "The Terms let a customer opt in through product settings or sign a separate agreement, while the Privacy Policy states unqualified no-training language. For the default rating both say training is off. If a customer opts in, the accepted Terms and the separate agreement are binding and the Privacy Policy sentence is not a promise that no training will occur. Both quotes are reproduced from the live pages.",
+      "quote": "We do not use Customer Content to train our foundation or fine-tuned models unless you (i) explicitly opt in via product settings, or (ii) sign a separate agreement.",
+      "contractSource": "https://www.inceptron.io/termsofservice",
+      "docSource": "https://www.inceptron.io/privacy"
+    },
+    {
+      "topic": "Zero-retention logging exception has no scope or duration",
+      "severity": "undefined-term",
+      "summary": "Section 6.2 says the customer may explicitly enable logging or agree otherwise in writing, and the Privacy Policy calls this temporary debugging retention. Neither page defines which fields enter a debug log, how long a customer-selected log survives, or how the setting is switched off. The default remains no prompts or outputs logged.",
+      "quote": "Zero-retention is enabled by default: prompts and outputs are not logged or stored. Request data is processed only transiently to serve the request, unless the customer explicitly enables logging or agrees otherwise in writing.",
+      "contractSource": "https://www.inceptron.io/termsofservice",
+      "docSource": "https://www.inceptron.io/privacy"
+    },
+    {
+      "topic": "Automatic caching is advertised without data handling detail",
+      "severity": "gap",
+      "summary": "The pricing page lists automatic prompt caching as a serverless feature. No reviewed page says whether that cache holds prompt text, key-value tensors, or hashes, where it lives, or when it expires. The no-logging sentence cannot be stretched to answer a feature-specific question the provider does not publish.",
+      "quote": "Automatic prompt caching",
+      "contractSource": "https://www.inceptron.io/pricing",
+      "docSource": "https://www.inceptron.io/termsofservice"
+    },
+    {
+      "topic": "DPA and subprocessor names sit behind a request",
+      "severity": "gap",
+      "summary": "The Terms offer a standard DPA with an annex on processing details and subprocessors, but no DPA is published. The Privacy Policy acknowledges third-party cloud providers without naming them, and no notice period, transfer mechanism detail for named vendors, deletion window, or audit rule could be verified.",
+      "quote": "If you require processor terms, we can execute our standard Data Processing Addendum (controller–processor) with Annex on processing details/subprocessors.",
+      "contractSource": "https://www.inceptron.io/termsofservice",
+      "docSource": "https://www.inceptron.io/privacy"
+    },
+    {
+      "topic": "Dedicated and fine-tuned artifacts are outside the documented retention rule",
+      "severity": "gap",
+      "summary": "Reserved GPU deployments and customer fine-tuned weights are advertised, but no page states how long uploaded datasets, checkpoints, model weights, or dedicated endpoint logs are kept. The API payload promise describes inference requests, not retained training artifacts.",
+      "quote": "Pay per token with our serverless API or reserve dedicated GPU capacity for your production workloads. Fully managed, optimized and hosted in Europe.",
+      "contractSource": "https://www.inceptron.io/pricing",
+      "docSource": "https://www.inceptron.io/privacy"
+    },
+    {
+      "topic": "Third-party model terms govern calls but downstream handling is unread",
+      "severity": "gap",
+      "summary": "Section 4.5 subordinates conflicting calls and outputs to third-party model terms, and those documents are not linked. The model page calls the catalog fully managed, optimized and hosted in Europe; the live sources do not show prompts being relayed to a model author. The binding provider promise therefore covers hosted serving until a relay is shown. Evidence of a relay to an operator governed only by unpublished training terms would make the row Caution under the opacity precedent.",
+      "quote": "The Service may call third-party models or include open-source components subject to their own licenses/terms. In case of conflict, the third-party model terms govern for those calls/outputs.",
+      "contractSource": "https://www.inceptron.io/termsofservice",
+      "docSource": "https://www.inceptron.io/models"
+    },
+    {
+      "topic": "Privacy contact addresses disagree",
+      "severity": "gap",
+      "summary": "The Terms give one privacy address and the Privacy Policy gives a different address that appears to include an extra letter. A person exercising data rights cannot tell from the live pages which mailbox is authoritative.",
+      "quote": "Privacy contact: privacy[at]inceptron.io",
+      "contractSource": "https://www.inceptron.io/termsofservice",
+      "docSource": "https://www.inceptron.io/privacy"
+    }
+  ],
+  "subprocessors": {
+    "listType": "on-request",
+    "summary": "No public subprocessor list was found. The Terms say a standard DPA with a subprocessor annex can be executed for business and API customers, while the Privacy Policy says Inceptron runs on third-party cloud providers for hosting and network services and does not assume liability for those providers. No vendor names, countries, or change-notice period could be verified without the DPA.",
+    "namedVendors": []
+  },
+  "relays": [
+    {
+      "model": "DeepSeek, GLM and Kimi open-weight families shown in the model catalog and API examples",
+      "mode": "Inceptron-hosted serverless inference behind one API",
+      "operator": "The model developers, with Inceptron operating the serving endpoint",
+      "jurisdiction": "Inceptron says Customer Content, including API payloads, is processed only in the EU or EEA",
+      "notes": "The Terms say third-party model terms govern in conflict for those calls and outputs, but no per-model routing or outside traffic path is published.",
+      "sourceUrl": "https://www.inceptron.io/models"
+    },
+    {
+      "model": "Customer fine-tuned weights and open-weight models on reserved GPU capacity",
+      "mode": "Dedicated managed deployment",
+      "operator": "Inceptron, with the customer supplying weights and datasets",
+      "jurisdiction": "Pricing says European infrastructure; no region selector or per-tenant country is documented",
+      "notes": "Artifact retention and deletion are not stated in any reviewed page.",
+      "sourceUrl": "https://www.inceptron.io/pricing"
+    }
+  ],
+  "changelog": [
+    {
+      "date": "2026-12-10",
+      "title": "Core Clean claims reproduce; product-specific gaps become explicit",
+      "summary": "Against the 2026-09-30 row, both cited URLs are live and the substantive training, retention, location, and DPA quotes reproduce. The rendered pages omit the markdown asterisks carried inside the stored evidence quotes, with no change in meaning. New review detail comes from the docs site and pricing page: API documentation is silent on retention, automatic caching is advertised without a cache policy, dedicated GPU capacity is sold without a product-specific retention rule, and the Privacy Policy flatly denies training while the Terms preserve an opt-in path. The binding document for training is the Terms because the customer accepts them at signup.",
+      "sourceUrl": "https://www.inceptron.io/termsofservice",
+      "comparedTo": "2026-09-30",
+      "quotes": [
+        {
+          "label": "Training default",
+          "text": "We do not use Customer Content to train our foundation or fine-tuned models unless you (i) explicitly opt in via product settings, or (ii) sign a separate agreement."
+        },
+        {
+          "label": "Privacy no-training sentence",
+          "text": "We do not train models on customer data or share model weights across customers."
+        },
+        {
+          "label": "Zero retention",
+          "text": "Zero-retention is enabled by default: prompts and outputs are not logged or stored. Request data is processed only transiently to serve the request, unless the customer explicitly enables logging or agrees otherwise in writing."
+        },
+        {
+          "label": "Payload retention",
+          "text": "API payloads: only retained if Customer opts in; otherwise discarded immediately after processing."
+        },
+        {
+          "label": "Telemetry",
+          "text": "Telemetry logs: typically retained for 30 days, unless required longer for troubleshooting."
+        },
+        {
+          "label": "Location",
+          "text": "Customer Content, including API payloads, is processed exclusively within the European Union or European Economic Area."
+        }
+      ]
+    }
+  ]
+}

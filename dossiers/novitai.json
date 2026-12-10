@@ -1,0 +1,370 @@
+{
+  "providerId": "novitai",
+  "lastUpdated": "2026-12-10",
+  "summary": "Novita keeps its no-training and zero-retention promises for the models it runs itself, and the Terms updated November 30, 2026 now wall those promises off from the rest of the catalogue: both apply solely to Novita-Hosted Models, and for Third-Party APIs a Model Provider may log, retain, review, or use Inputs and Outputs, including for model training. That wall covers most of what Novita sells. Of 57 model cards on novita.ai/models on 2026-12-10, 53 carry the Third-Party API tag, four are hosted by Novita alone, and GLM 5.3 Flash carries both tags. Clean therefore describes the hosted slice rather than the API surface, and this review recommends Guarded with a tier-dependent training value unless the row is re-scoped to hosted models only. The Trust Center repeats the same split, keeps six-month operational metadata retention, and still offers SOC 2 Type II and an enterprise DPA. Novita publishes no legal entity name: the contract is with Novita AI, governed by Delaware law with Wilmington courts, and no page states where inference runs beyond AWS hosting for the platform and named third-party providers for partner models. No Novita document states a China link: the only China references are the PIPL in a list of regulations the Trust Center monitors and Alibaba Cloud as an infrastructure subprocessor with no stated region.",
+  "corporate": {
+    "entity": "Novita AI (no legal entity name appears in the Terms, Privacy Policy, Acceptable Use Policy, cookie policy, Trust Center, or site footer; the Terms name Novita AI as the contracting party)",
+    "jurisdiction": "United States; Delaware governing law with exclusive jurisdiction in Wilmington, Delaware",
+    "governingLaw": "Laws of the State of Delaware, without regard to conflict-of-law provisions",
+    "disputeResolution": "Thirty days of informal negotiation, then arbitration described only in general terms: section 20 refers to arbitration provisions in section 19, but section 19 names no administrator, seat, or rules, and all other disputes go to the state and federal courts in Wilmington, Delaware",
+    "privacyContact": "privacy@novita.ai for Trust Center questions; support@novita.ai for privacy and account requests"
+  },
+  "sources": [
+    {
+      "title": "Novita AI Terms of Service",
+      "url": "https://novita.ai/legal/terms-of-service",
+      "role": "terms",
+      "fetchMethod": "browser",
+      "effectiveDate": "2026-11-30",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "The URL cited in providers.json, still live and now marked Updated: November 30, 2026. Section 6 splits the catalogue into Novita-Hosted Models and Third-Party APIs and disclaims Novita's data commitments for the latter. Section 10.2 keeps the default no-training and Zero Data Retention wording with the hosted-only scope added. Section 20 sets Delaware law and Wilmington courts."
+    },
+    {
+      "title": "Novita AI Privacy Policy",
+      "url": "https://novita.ai/legal/privacy-policy",
+      "role": "privacy",
+      "fetchMethod": "browser",
+      "effectiveDate": "2026-05-13",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Effective and last updated May 13, 2026. Says Personal Information is not used for model training and states that the policy does not apply to content processed on behalf of customers. Names the United States among transfer destinations and gives fixed periods for account, transaction, communication, and technical data."
+    },
+    {
+      "title": "Novita AI Trust Center FAQ",
+      "url": "https://trust.novita.ai/faq",
+      "role": "faq",
+      "fetchMethod": "browser",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Seventeen questions rendered in a live browser. The training and retention answers now carry the same hosted-only scope as the Terms. The compliance answer still promises SOC 2 Type II under NDA and the DPA answer still offers an enterprise agreement. Both deep links cited in providers.json now carry different answers: jbflidtg9kjsslv71u5ra is attached to the cross-border transfer answer, not the DPA answer, and uogq3pnkwge1oo91dxw0b6 is attached to the data-in-transit answer, not the certification answer."
+    },
+    {
+      "title": "Novita AI Trust Center subprocessors",
+      "url": "https://trust.novita.ai/subprocessors",
+      "role": "subprocessors",
+      "fetchMethod": "browser",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Sixteen entries: fifteen named vendors plus a Model Providers category described as offered at the customer's discretion. Four infrastructure providers appear, AWS, Google Cloud, Oracle Cloud Infrastructure, and Alibaba Cloud. No notice period is published."
+    },
+    {
+      "title": "Novita AI model catalogue",
+      "url": "https://novita.ai/models",
+      "role": "catalog",
+      "fetchMethod": "browser",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Fifty-seven model cards, matching the page header Models (57). Fifty-three cards carry the Third-Party API tag, five carry the Novita-Hosted tag, and GLM 5.3 Flash carries both, leaving four cards hosted only. The page footer still advertises 200+ models and the Dedicated Endpoint page advertises 600+."
+    },
+    {
+      "title": "Hy4 model page",
+      "url": "https://novita.ai/models/model-detail/tencent-hy4",
+      "role": "catalog",
+      "fetchMethod": "browser",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Records Tencent as the model developer and Tencent Cloud as the third-party provider, with a Third-Party Terms link to a tencentcloud.com document. This is the per-model disclosure section 6.1 of the Terms promises."
+    },
+    {
+      "title": "Batch API guide",
+      "url": "https://docs.novita.ai/guides/llm-batch-api.md",
+      "role": "retention",
+      "fetchMethod": "native-md",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Native markdown. Uploaded batch files are retained 15 days, output files are deleted 30 days after the batch concludes, and jobs not finished within 24 hours expire. The API reference summary for Create Batch describes a 48-hour window, which does not match this guide."
+    },
+    {
+      "title": "Dedicated Endpoints guide",
+      "url": "https://docs.novita.ai/guides/llm-dedicated-endpoint.md",
+      "role": "other",
+      "fetchMethod": "native-md",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Native markdown. Deploys a catalogue or Hugging Face model to reserved GPUs with LoRA adapters and GPU-second billing. No region selector, residency statement, or retention rule appears on the page."
+    },
+    {
+      "title": "GPU instance overview",
+      "url": "https://docs.novita.ai/guides/gpu-instance-overview.md",
+      "role": "other",
+      "fetchMethod": "native-md",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Native markdown. Describes nodes in multiple global regions without naming them, ephemeral container and volume disks, and persistent network volumes."
+    },
+    {
+      "title": "GPU instance FAQ",
+      "url": "https://docs.novita.ai/guides/gpu-instance-faq.md",
+      "role": "retention",
+      "fetchMethod": "native-md",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Native markdown. Data from stopped instances is kept seven days at a storage charge, then permanently deleted with no recovery."
+    },
+    {
+      "title": "Novita Sandbox regions",
+      "url": "https://docs.novita.ai/guides/sandbox-faq-regions.md",
+      "role": "other",
+      "fetchMethod": "native-md",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Native markdown. Two regions, us-phx-1 as the default v2 region and us-virginia-1 as the legacy v1 region, both in the United States."
+    },
+    {
+      "title": "Prompt Cache guide",
+      "url": "https://docs.novita.ai/guides/llm-prompt-cache.md",
+      "role": "retention",
+      "fetchMethod": "native-md",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Native markdown. A matching prompt returns a cached result and bills a cache token fee. No cache lifetime, storage location, or eviction rule is published."
+    },
+    {
+      "title": "Novita documentation index",
+      "url": "https://docs.novita.ai/llms.txt",
+      "role": "catalog",
+      "fetchMethod": "native-md",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Native markdown index of the docs site. Its one-line summary for Create Batch describes a 48-hour window, while the Batch guide says jobs expire at 24 hours."
+    },
+    {
+      "title": "Novita AI Trust Center overview",
+      "url": "https://trust.novita.ai/",
+      "role": "other",
+      "fetchMethod": "browser",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Overview page says Novita is SOC 2 Type II Audited and GDPR compliant and lists an SOC2 Type II audit report and an engagement letter as gated resources. The contact address is privacy@novita.ai."
+    }
+  ],
+  "matrix": [
+    {
+      "label": "Novita-hosted serverless models (four of 57 catalogue entries)",
+      "processor": "Novita AI on its own infrastructure",
+      "training": "Section 10.2 says that by default Novita will not use Content to train its own models or improve the Services, and the Trust Center repeats the promise for this tier only",
+      "retention": "Content is not kept beyond the time needed to generate and deliver Output, subject to law and to providing the Service or technical support; automated safety screening is expressly excluded from counting as retention",
+      "zdr": "Contractual default in the Terms, with the stated legal, service, and support exceptions",
+      "hipaa": "Not offered by default. The Terms say the Site is not configured for HIPAA, FISMA, or GLBA and invite an enterprise compliance discussion",
+      "notes": "The four cards tagged hosted only are DeepSeek V4.1 Flash 1017, GLM 5.3, Qwen4 35B A3B, and BAAI BGE-M3. The Trust Center says the platform is hosted on AWS data centers, while its subprocessor list also names Google Cloud, Oracle Cloud Infrastructure, and Alibaba Cloud.",
+      "sourceUrl": "https://novita.ai/legal/terms-of-service"
+    },
+    {
+      "label": "Third-Party API models (53 of 57 catalogue entries)",
+      "processor": "The Model Provider named on each model page, for example Tencent Cloud for Hy4",
+      "training": "The Terms say a Model Provider may log, retain, review, or use Inputs and Outputs, including for model training, to the extent its own Model Terms allow; Novita's no-training promise does not extend here",
+      "retention": "Set by the Model Provider's terms. Novita disclaims any retention commitment for this traffic",
+      "zdr": "Outside Novita's Zero Data Retention policy by express wording in sections 10.2 and 6.4",
+      "hipaa": "Not established. Each provider's Model Terms govern, and the Terms put responsibility for regulated data on the customer",
+      "notes": "Model cards carry both a Third-Party APIs label and a provider name, and model pages link the provider's own terms. The catalogue counted 53 partner-tagged cards on 2026-12-10, so this tier is the default path rather than an exception.",
+      "sourceUrl": "https://novita.ai/models/model-detail/tencent-hy4"
+    },
+    {
+      "label": "Dedicated Endpoints",
+      "processor": "Novita AI on GPUs reserved for one customer",
+      "training": "Section 10.2 applies because Novita operates these models, and customer weights stay in the customer's deployment",
+      "retention": "No dedicated-specific statement exists. The general section 10.2 rule is the only contract text, and no docs page adds a period for endpoints, deployments, LoRA adapters, or uploaded weights",
+      "zdr": "Covered by the section 10.2 wording, which speaks of Novita-Hosted Models, but no dedicated page restates it",
+      "hipaa": "Not established for dedicated deployments",
+      "notes": "Exclusive GPU, autoscaling to zero, Hugging Face or catalogue weights, and LoRA adapters. Novita documents adapter and custom weight deployment but no fine-tuning or training service, and no region selector or residency option.",
+      "sourceUrl": "https://docs.novita.ai/guides/llm-dedicated-endpoint.md"
+    },
+    {
+      "label": "Batch API",
+      "processor": "Novita AI for hosted models",
+      "training": "The hosted-model scope applies; the Batch guide says nothing about training use",
+      "retention": "Uploaded input files are kept 15 days, output files are deleted 30 days after the batch concludes, and jobs not finished within 24 hours expire",
+      "zdr": "Not zero retention in practice: files persist after the request, so the service-delivery exception in section 10.2 carries the weight",
+      "hipaa": "Not stated for batch jobs",
+      "notes": "The Batch API has no third-party carve-out text of its own, so partner-model batch traffic would follow section 6.4. The guide's 24-hour window conflicts with the API reference summary, which describes a 48-hour window.",
+      "sourceUrl": "https://docs.novita.ai/guides/llm-batch-api.md"
+    },
+    {
+      "label": "GPU instances",
+      "processor": "Novita AI on rented GPU containers",
+      "training": "Not applicable to customer workloads. The Terms no-training rule covers Content sent to the API, and code or data on an instance is customer-managed",
+      "retention": "Container and volume disks are ephemeral, network volumes persist independently, and data from a stopped instance is kept seven days before permanent deletion",
+      "zdr": "Not a zero-retention product. It is rented compute with its own storage lifecycle",
+      "hipaa": "Not stated for GPU instances",
+      "notes": "The overview promises nodes in multiple global regions and does not name them, so no country list can be counted from this page.",
+      "sourceUrl": "https://docs.novita.ai/guides/gpu-instance-faq.md"
+    },
+    {
+      "label": "Agent Sandbox",
+      "processor": "Novita AI",
+      "training": "No training use is described for sandbox contents",
+      "retention": "Filesystem and memory survive a pause and are gone on kill; snapshots persist until deleted",
+      "zdr": "Not applicable. Sandboxes are execution environments rather than inference requests",
+      "hipaa": "Not stated for sandboxes",
+      "notes": "Two regions, us-phx-1 and us-virginia-1, both in the United States. Secrets are scoped to a team and snapshots are reusable.",
+      "sourceUrl": "https://docs.novita.ai/guides/sandbox-faq-regions.md"
+    },
+    {
+      "label": "Prompt cache",
+      "processor": "Novita AI",
+      "training": "No training use is described for cached prompts",
+      "retention": "No lifetime is published. A cache hit returns a stored result, so prompt state outlives the request by an unspecified period",
+      "zdr": "Unclear. Cached prompt state is retained past output delivery, and the guide gives no expiry, so the section 10.2 wording has to be read through the service-delivery exception",
+      "hipaa": "Not stated for cache",
+      "notes": "Caching is automatic on supported serverless models and bills cache tokens. The guide does not say where the cache lives or how it is cleared.",
+      "sourceUrl": "https://docs.novita.ai/guides/llm-prompt-cache.md"
+    },
+    {
+      "label": "Account, billing, and operational records",
+      "processor": "Novita AI as data controller",
+      "training": "The Privacy Policy says Personal Information will not be used for model training",
+      "retention": "Technical metadata such as request timestamps, error codes, and usage metrics is kept six months; account information lasts for the life of the account plus seven years; transaction history seven years; communication information three years; technical information two years",
+      "zdr": "Outside the API content policy. The Trust Center describes metadata as retained for billing, debugging, and security auditing",
+      "hipaa": "Not configured by default per the Terms",
+      "notes": "The Privacy Policy covers controller-side data and says it does not apply to content processed for customers, so this row is separate from the inference rows above.",
+      "sourceUrl": "https://novita.ai/legal/privacy-policy"
+    }
+  ],
+  "contractGaps": [
+    {
+      "topic": "Most of the catalogue sits outside the training and ZDR commitments",
+      "severity": "carve-out",
+      "summary": "Sections 6.1, 6.4, and 10.2 separate Novita-Hosted Models from Third-Party APIs and disclaim Novita's data commitments for the latter. On 2026-12-10 the catalogue had 57 cards, 53 tagged Third-Party API and four hosted only, so the Clean claim describes a small slice. A Model Provider may train on the traffic under its own terms.",
+      "quote": "A Model Provider may log, retain, review, or use your Inputs and Outputs, including for model training, to the extent permitted by the applicable Model Terms.",
+      "contractSource": "https://novita.ai/legal/terms-of-service",
+      "docSource": "https://novita.ai/models"
+    },
+    {
+      "topic": "Batch retention contradicts the Zero Data Retention sentence",
+      "severity": "conflict",
+      "summary": "Section 10.2 says Novita will not retain Content beyond the time it takes to generate Output and deliver it. The Batch guide keeps uploaded input files for 15 days and output files for 30 days after the batch concludes. The contractual exception for what is necessary to provide the Services is the only thing that reconciles the two, and it is not written for batch.",
+      "quote": "which means that we will not, unless otherwise required by applicable law (or as necessary to provide the Services or technical support to you): (i) log your Content for human review; or (ii) retain your Content beyond the time it takes to generate Output and deliver that Output to you",
+      "contractSource": "https://novita.ai/legal/terms-of-service",
+      "docSource": "https://docs.novita.ai/guides/llm-batch-api.md"
+    },
+    {
+      "topic": "Infrastructure is described as AWS-only in one place and multi-cloud in another",
+      "severity": "conflict",
+      "summary": "The Trust Center FAQ says the platform is hosted on AWS data centers. The Trust Center subprocessor list names Google Cloud, Oracle Cloud Infrastructure, and Alibaba Cloud as infrastructure providers alongside AWS. Neither page gives regions, so no country list for inference hosting can be verified, and the GPU docs promise multiple global regions without naming them. The FAQ also lists \"China's Personal Information Protection Law (PIPL) and regulations on generative AI services\" among regulations it monitors, which is the only China reference in the reviewed sources; nothing states China storage or routing.",
+      "quote": "Hosted on AWS data centers with enterprise-grade physical and network security",
+      "contractSource": "https://trust.novita.ai/faq",
+      "docSource": "https://trust.novita.ai/subprocessors"
+    },
+    {
+      "topic": "Arbitration is referenced but never constituted",
+      "severity": "undefined-term",
+      "summary": "Section 20 makes the courts of Wilmington, Delaware exclusive subject to the arbitration provisions in section 19. Section 19 sets a thirty-day informal negotiation step, bars class arbitration, and lists exceptions, but names no arbitration administrator, seat, or rule set, so the mechanism the governing-law clause depends on is not described.",
+      "quote": "Subject to the arbitration provisions in Section 19 above, you irrevocably submit to the exclusive jurisdiction of the state and federal courts located in Wilmington, Delaware for any disputes not subject to arbitration.",
+      "contractSource": "https://novita.ai/legal/terms-of-service",
+      "docSource": "https://novita.ai/legal/terms-of-service"
+    },
+    {
+      "topic": "The Privacy Policy training sentence does not reach API content",
+      "severity": "gap",
+      "summary": "The Privacy Policy says Personal Information will not be used for model training, but the same policy says it does not apply to content processed on behalf of customers. The API guarantee therefore rests on section 10.2 alone, and providers.json cites the Privacy Policy sentence as if it covered API Content.",
+      "quote": "This Privacy Policy does not apply to content that we process on behalf of customers while providing services.",
+      "contractSource": "https://novita.ai/legal/privacy-policy",
+      "docSource": "https://novita.ai/legal/terms-of-service"
+    },
+    {
+      "topic": "Prompt cache has no published lifetime",
+      "severity": "gap",
+      "summary": "Caching is automatic and returns stored results, which means prompt state survives the request. No page states a lifetime, storage location, or eviction rule, so the section 10.2 promise not to retain Content beyond output delivery cannot be checked against the cache.",
+      "quote": "We will not retain any Content for longer than is necessary to provide the Services to you.",
+      "contractSource": "https://novita.ai/legal/terms-of-service",
+      "docSource": "https://docs.novita.ai/guides/llm-prompt-cache.md"
+    },
+    {
+      "topic": "The batch window is 24 hours in the guide and 48 hours in the API reference",
+      "severity": "conflict",
+      "summary": "The Batch guide says jobs not completed within 24 hours expire. The documentation index describes Create Batch as running with \"a 48h window\". The guide is the page a customer reads for behaviour, and the API reference summary is the formal endpoint description, so the two disagree on how long a job may run.",
+      "quote": "Batches not completed within 24 hours will transition to an EXPIRED state.",
+      "contractSource": "https://docs.novita.ai/guides/llm-batch-api.md",
+      "docSource": "https://docs.novita.ai/llms.txt"
+    },
+    {
+      "topic": "The DPA and subprocessor notice terms are not public",
+      "severity": "gap",
+      "summary": "The Trust Center offers a DPA for enterprise customers and says subprocessors are contractually bound, but no DPA text, subprocessor notice period in days, audit right, or deletion window is published. The FAQ only promises notice of material subprocessor changes in accordance with GDPR Article 28(2).",
+      "quote": "Yes. We offer a DPA for enterprise customers.",
+      "contractSource": "https://trust.novita.ai/faq",
+      "docSource": "https://trust.novita.ai/subprocessors"
+    }
+  ],
+  "subprocessors": {
+    "listType": "public",
+    "url": "https://trust.novita.ai/subprocessors",
+    "count": 16,
+    "summary": "The Trust Center lists sixteen entries: fifteen named vendors plus a Model Providers category, which the page describes as offered at the customer's discretion and points to the Third-Party API models on novita.ai/models. Infrastructure vendors include AWS, Google Cloud, Oracle Cloud Infrastructure, and Alibaba Cloud, none with a stated region. No notice period is published; the FAQ only says material changes follow GDPR Article 28(2).",
+    "namedVendors": [
+      "Amazon Web Services",
+      "Google Cloud",
+      "Cloudflare Dashboard",
+      "Slack",
+      "Github",
+      "Stripe",
+      "Vercel",
+      "Google Analytics",
+      "HubSpot",
+      "Microsoft Clarity",
+      "Tapfiliate",
+      "Intercom",
+      "Mailchimp",
+      "Oracle Cloud Infrastructure",
+      "Alibaba Cloud"
+    ]
+  },
+  "relays": [
+    {
+      "model": "Tencent Hy4, Hy4 Flash, and Hy3",
+      "mode": "Third-Party API served through the Novita endpoint",
+      "operator": "Tencent Cloud",
+      "jurisdiction": "Not stated by Novita. The model page names Tencent Cloud as the provider and links Tencent Cloud's own terms",
+      "notes": "One of 53 partner-tagged cards. The Terms put retention and training for this traffic on the provider's Model Terms.",
+      "sourceUrl": "https://novita.ai/models/model-detail/tencent-hy4"
+    },
+    {
+      "model": "GLM, Kimi, MiniMax, Qwen, DeepSeek, MiMo, Step, Ling, Macaron, and JEV models",
+      "mode": "Third-Party API served through the Novita endpoint",
+      "operator": "The model provider named on each model page",
+      "jurisdiction": "Not stated by Novita for any of these models",
+      "notes": "The bulk of the 53 partner cards. Novita publishes a provider name and a Third-Party Terms link per model but no location or retention table.",
+      "sourceUrl": "https://novita.ai/models"
+    },
+    {
+      "model": "DeepSeek V4.1 Flash 1017, GLM 5.3, Qwen4 35B A3B, and BAAI BGE-M3",
+      "mode": "Novita-hosted serverless inference",
+      "operator": "Novita AI",
+      "jurisdiction": "United States per the Trust Center's AWS statement; other clouds appear on the subprocessor list with no region",
+      "notes": "The only four catalogue cards without the Third-Party API tag. GLM 5.3 Flash carries both tags and can be served either way.",
+      "sourceUrl": "https://novita.ai/models"
+    }
+  ],
+  "changelog": [
+    {
+      "date": "2026-12-10",
+      "title": "November 2026 Terms wall off the hosted-model promises from most of the catalogue",
+      "summary": "Against the 2026-09-30 row, the training sentence and the Zero Data Retention paragraph still reproduce word for word, but the Terms are now dated November 30, 2026 and add an express limitation to Novita-Hosted Models plus a new section 6 for Third-Party APIs. The live catalogue has 57 cards, 53 of them partner-tagged, so the carve-out covers most of what Novita sells. The Trust Center FAQ carries the same split and keeps six-month metadata retention, and the two FAQ deep links in providers.json now carry different answers. The Privacy Policy is unchanged at May 13, 2026 and still scopes its training sentence away from customer content.",
+      "sourceUrl": "https://novita.ai/legal/terms-of-service",
+      "comparedTo": "2026-09-30",
+      "quotes": [
+        {
+          "label": "Training default",
+          "text": "By Default, Novita AI will not use your Content to train our own models or to improve the Services."
+        },
+        {
+          "label": "ZDR scope",
+          "text": "For clarity, Novita AI's Zero Data Retention commitment applies solely to Novita AI's own handling of your Content in connection with Novita-Hosted Models. It does not extend to Third-Party APIs, which are governed by Section 6.4 and the applicable Model Terms."
+        },
+        {
+          "label": "Partner handling",
+          "text": "A Model Provider may log, retain, review, or use your Inputs and Outputs, including for model training, to the extent permitted by the applicable Model Terms."
+        },
+        {
+          "label": "Retention sentence",
+          "text": "We will not retain any Content for longer than is necessary to provide the Services to you."
+        },
+        {
+          "label": "Governing law",
+          "text": "shall be governed by and construed in accordance with the laws of the State of Delaware, without regard to its conflict of law provisions"
+        }
+      ]
+    }
+  ]
+}

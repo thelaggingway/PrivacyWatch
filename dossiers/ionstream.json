@@ -1,0 +1,253 @@
+{
+  "providerId": "ionstream",
+  "lastUpdated": "2026-12-10",
+  "summary": "Ionstream still merits Unverified, but on narrower grounds than in September 2026. The company publishes a revised Master Services Agreement (version 4, last updated October 7, 2026), a subprocessor list (version 1.0, July 30, 2026), an SLA (October 7, 2026), and a three-page privacy policy that is still dated September 2, 2010. The MSA now addresses customer data directly: Customer Data stays the customer's property, Ionstream may not use or disclose it except as materially required to perform the Services or as the law requires, and breaches must be reported within 24 hours. None of those documents mentions prompts, outputs, model training, a deletion period, or any processing location beyond the vendor list. The site markets GPUs for training and inference, but Ionstream sells bare-metal servers rather than a hosted model API, so customer workloads stay in the customer's own environment and the MSA's infrastructure terms are the relevant contract. That also makes the question this row exists to answer, whether Ionstream touches customer prompts and outputs, one the documents never answer.",
+  "corporate": {
+    "entity": "Ionstream LLC",
+    "jurisdiction": "United States; Texas company with Delaware governing law",
+    "address": "MSA and legal notices: 9950 Woodloch Forest Dr, The Woodlands, Texas 77380. Privacy Policy contact: 2626 Spring Cypress Road, Spring, TX 77388",
+    "governingLaw": "Substantive laws of the State of Delaware",
+    "disputeResolution": "Single-session binding arbitration through JAMS in Delaware, with the arbitrator cost split equally; the award is enforced through Delaware courts",
+    "privacyContact": "feedback@ionstream.ai for subprocessor questions and the subprocessor notification list; legal@ionstream.com for legal notices under the MSA; +1 281-517-6706 by phone"
+  },
+  "sources": [
+    {
+      "title": "Master Services Agreement",
+      "url": "https://ionstream.ai/legal/master-services-agreement",
+      "role": "terms",
+      "fetchMethod": "html",
+      "effectiveDate": "2026-10-07",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "The page cited in providers.json as terms-and-conditions, which now redirects here. The page header reads version 4, last updated October 2026, while the linked PDF is dated October 7, 2026; the PDF date is the one the MSA's own notice clause points to. It covers Customer Data ownership, the no-use-except-to-perform rule, 24-hour security incident notice, 30-day notice of service updates, Delaware law, and JAMS arbitration. It never mentions model training, prompts, outputs, or deletion of customer data."
+    },
+    {
+      "title": "Master Services Agreement (PDF)",
+      "url": "https://ionstream.ai/legal/master-services-agreement.pdf",
+      "role": "terms",
+      "fetchMethod": "html",
+      "effectiveDate": "2026-10-07",
+      "retrieved": "2026-12-10",
+      "status": "embedded",
+      "notes": "Twenty-one pages, last updated October 7, 2026. Same text as the web page apart from the date, and the source for the legal notices address. It refers to a General Terms and Conditions document that is not linked or published."
+    },
+    {
+      "title": "Privacy Policy",
+      "url": "https://ionstream.ai/legal/privacy-policy",
+      "role": "privacy",
+      "fetchMethod": "html",
+      "effectiveDate": "2010-09-02",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Still dated September 2, 2010, and still written for a website storefront, with references to shopping carts, telephone orders, and social security numbers. It applies only to information collected through the website, and it does not mention APIs, GPUs, customer data, training, or retention periods."
+    },
+    {
+      "title": "Sub-processors",
+      "url": "https://ionstream.ai/legal/subprocessors",
+      "role": "subprocessors",
+      "fetchMethod": "html",
+      "effectiveDate": "2026-07-30",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Version 1.0, last updated July 30, 2026. Lists seven vendors with purpose, data processed, and location, and promises advance notice of new subprocessors to customers who join the notification list. It defers notice and objection rights to a Data Processing Agreement that is not published."
+    },
+    {
+      "title": "Sub-processors (PDF)",
+      "url": "https://ionstream.ai/legal/subprocessors.pdf",
+      "role": "subprocessors",
+      "fetchMethod": "html",
+      "effectiveDate": "2026-07-30",
+      "retrieved": "2026-12-10",
+      "status": "embedded",
+      "notes": "Two pages, same seven vendors and locations as the web page, with the contact address feedback@ionstream.ai written out in place of the obfuscated address on the page."
+    },
+    {
+      "title": "Service Level Agreement",
+      "url": "https://ionstream.ai/legal/service-level-agreement",
+      "role": "other",
+      "fetchMethod": "html",
+      "effectiveDate": "2026-10-07",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Last updated October 7, 2026. Guarantees 99.9% server hardware uptime and 99.9% per-server GPU uptime. Says Ionstream is not responsible for backups or data integrity and may move data drives to a replacement server at the customer's request. No data-handling terms."
+    },
+    {
+      "title": "Homepage",
+      "url": "https://ionstream.ai/",
+      "role": "other",
+      "fetchMethod": "html",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Positions Ionstream as a bare-metal GPU cloud for training and inference, with single-tenant Supermicro servers, NVIDIA B200 and B300 pricing, and full VPC networking. The footer links Privacy Policy, Master Services Agreement, SLA, Sub-processors, and Report a concern. No API, model catalog, or terms-of-service link appears."
+    },
+    {
+      "title": "Gravity platform",
+      "url": "https://ionstream.ai/gravity",
+      "role": "other",
+      "fetchMethod": "html",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "The OpenStack-powered control panel for provisioning servers, networks, storage, and billing. Customer-facing inference is not part of the product description."
+    },
+    {
+      "title": "Missing DPA path",
+      "url": "https://ionstream.ai/legal/dpa",
+      "role": "dpa",
+      "fetchMethod": "html",
+      "retrieved": "2026-12-10",
+      "status": "dead",
+      "notes": "Returns the site's not-found page. The subprocessor page and the MSA both rely on a Data Processing Agreement, and no public link to it exists on the site or in the footer."
+    },
+    {
+      "title": "Sitemap",
+      "url": "https://ionstream.ai/sitemap-index.xml",
+      "role": "other",
+      "fetchMethod": "html",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Enumerates the whole public site. The legal pages are the MSA, privacy policy, SLA, and subprocessors, plus a report-a-concern form. There is no docs subdomain, no API reference, no security page, and no trust page."
+    }
+  ],
+  "matrix": [
+    {
+      "label": "Bare-metal GPU servers",
+      "processor": "Ionstream LLC, on its own hardware in a TRG Datacenters facility",
+      "training": "Not addressed. The MSA bars Ionstream from using Customer Data beyond performing the Services but never mentions training or models",
+      "retention": "Not addressed. The MSA puts backup responsibility on the customer, backs up Customer Data only as stated in a Customer Success Order, and states no deletion period",
+      "zdr": "Not documented",
+      "hipaa": "Not stated",
+      "notes": "Single-tenant servers where the customer installs its own stack, so the customer controls the workload. The MSA is the only governing document and it is written for infrastructure rather than for data processing.",
+      "sourceUrl": "https://ionstream.ai/legal/master-services-agreement"
+    },
+    {
+      "label": "Gravity control panel",
+      "processor": "Ionstream LLC",
+      "training": "Not addressed",
+      "retention": "Not addressed. The panel handles account, network, and billing metadata, and the subprocessor list places the encrypted database backups with Amazon Web Services in us-east-1",
+      "zdr": "Not documented",
+      "hipaa": "Not stated",
+      "notes": "An OpenStack orchestration layer for provisioning, access control, monitoring, metering, and invoicing. The Privacy Policy covers website form data such as name, email, and phone, not panel or server data.",
+      "sourceUrl": "https://ionstream.ai/gravity"
+    },
+    {
+      "label": "Any inference a customer runs on ionstream GPUs",
+      "processor": "The customer, on its own servers",
+      "training": "Not addressed. No Ionstream document discusses model training, prompts, or outputs",
+      "retention": "Not addressed. The SLA says Ionstream is not responsible for backups or data integrity in any form",
+      "zdr": "Not documented",
+      "hipaa": "Not stated",
+      "notes": "This is the surface the row is about. Ionstream publishes no hosted model API and no model catalog, so a customer's prompts and outputs live inside the customer's own environment; the documents still do not say whether Ionstream staff can access them.",
+      "sourceUrl": "https://ionstream.ai/legal/service-level-agreement"
+    },
+    {
+      "label": "Support, account, and billing records",
+      "processor": "Ionstream LLC, with PagerDuty, Slack, SparkPost, and Intuit QuickBooks",
+      "training": "Not addressed by any ionstream document",
+      "retention": "Not addressed for account or support records. The Privacy Policy's open-ended sentence covers only website form data",
+      "zdr": "Not documented",
+      "hipaa": "Not stated",
+      "notes": "The subprocessor list says operational alerts may contain customer identifiers. Orders are settled by wire transfer with no card processor, which the list states explicitly.",
+      "sourceUrl": "https://ionstream.ai/legal/subprocessors"
+    }
+  ],
+  "contractGaps": [
+    {
+      "topic": "No document addresses inference data",
+      "severity": "gap",
+      "summary": "The MSA governs infrastructure and defines Customer Data broadly, but it never mentions prompts, outputs, model training, or deletion. The Privacy Policy is a 2010 website notice that applies only to information collected through the website. The SLA is about uptime. The homepage markets GPUs for training and inference without saying anything about who handles the data inside a customer's workload. So none of the published documents addresses the data this row tracks.",
+      "quote": "This online privacy policy applies only to information collected through our website and not to information collected offline.",
+      "contractSource": "https://ionstream.ai/legal/master-services-agreement",
+      "docSource": "https://ionstream.ai/legal/privacy-policy"
+    },
+    {
+      "topic": "The Data Processing Agreement the site relies on is not published",
+      "severity": "gap",
+      "summary": "The subprocessor page says changes are notified and objections handled under the DPA, and the MSA's security clause depends on written terms with customers. No DPA is linked anywhere on the site, the footer omits it, and the expected path returns a not-found page. Subprocessor notice period, objection rights, deletion, and transfer terms cannot be read.",
+      "quote": "We keep this page current and notify customers of material changes as described in our Data Processing Agreement (DPA).",
+      "contractSource": "https://ionstream.ai/legal/subprocessors",
+      "docSource": "https://ionstream.ai/legal/master-services-agreement"
+    },
+    {
+      "topic": "Customer Data may still be used to perform the Services",
+      "severity": "carve-out",
+      "summary": "The MSA's no-use rule allows use materially required to perform the Services. Ionstream provides managed services and console access, and the MSA asks customers to secure their data to prevent Ionstream access where its support role could expose it. The same clause also lets Ionstream perform any obligation through agents and subcontractors. How that access is logged or limited is not described, and with no DPA the processing role is unstated.",
+      "quote": "Ionstream shall not use or disclose Customer Data except as materially required to perform the Services or as required by law, rule, regulation, or legal process.",
+      "contractSource": "https://ionstream.ai/legal/master-services-agreement",
+      "docSource": "https://ionstream.ai/legal/subprocessors"
+    },
+    {
+      "topic": "Backup and deletion are left to the order",
+      "severity": "undefined-term",
+      "summary": "The MSA makes the customer responsible for backups and says Ionstream backs up Customer Data only to the extent a Customer Success Order says so. The public subprocessor list does say encrypted database backups go to Amazon Web Services in us-east-1, but no published document states a backup retention period or a deletion period at contract end.",
+      "quote": "Ionstream shall only back up Customer Data to the extent explicitly stated on a Customer Success Order",
+      "contractSource": "https://ionstream.ai/legal/master-services-agreement",
+      "docSource": "https://ionstream.ai/legal/subprocessors"
+    },
+    {
+      "topic": "The MSA text and the PDF carry different dates",
+      "severity": "conflict",
+      "summary": "The web page labels the agreement as version 4, last updated October 2026. The PDF the page links to is headed last updated October 7, 2026. The clauses are the same, so the difference is a date rather than a term, and the PDF is the version the MSA's notice clause names as the document of record.",
+      "quote": "Version 4 · Last updated October 2026",
+      "contractSource": "https://ionstream.ai/legal/master-services-agreement",
+      "docSource": "https://ionstream.ai/legal/master-services-agreement.pdf"
+    },
+    {
+      "topic": "Two postal addresses and an unlinked General Terms document",
+      "severity": "gap",
+      "summary": "The MSA names The Woodlands address for the contracting entity and Spring address for legal notices, and the Privacy Policy repeats the Spring address as its contact. The MSA also incorporates a General Terms and Conditions document and an Acceptable Use Policy, and neither is published or linked, so the Agreement's full terms cannot be read.",
+      "quote": "Agreement Collectively, the MSA, General Terms and Conditions, and any applicable Customer Success Order, Service Descriptions, or other addenda which govern the provision of Services.",
+      "contractSource": "https://ionstream.ai/legal/master-services-agreement",
+      "docSource": "https://ionstream.ai/legal/privacy-policy"
+    },
+    {
+      "topic": "Privacy Policy predates the business it describes",
+      "severity": "gap",
+      "summary": "The policy still asks visitors for a social security number when ordering, refers to shopping carts and telephone orders, and says non-personally identifiable visitor information may be provided to other parties for marketing. None of it describes GPU services, API access, or customer data. It is a website notice, not a processor agreement.",
+      "quote": "This policy was last modified on 9/2/2010.",
+      "contractSource": "https://ionstream.ai/legal/privacy-policy",
+      "docSource": "https://ionstream.ai/legal/master-services-agreement"
+    }
+  ],
+  "subprocessors": {
+    "listType": "public",
+    "url": "https://ionstream.ai/legal/subprocessors",
+    "count": 7,
+    "summary": "The subprocessor page is version 1.0, last updated July 30, 2026, and lists seven vendors, all in the United States: Cloudflare for DNS, CDN, TLS, and Pages hosting, TRG Datacenters for colocation in Houston, Amazon Web Services for encrypted database backups in us-east-1, PagerDuty and Slack for operational alerts, SparkPost for transactional email, and Intuit QuickBooks for accounting. The page promises advance notice before a new subprocessor processes personal data but states no number of days, so the notice period is not documented.",
+    "namedVendors": [
+      "Cloudflare, Inc.",
+      "TRG Datacenters",
+      "Amazon Web Services, Inc.",
+      "PagerDuty, Inc.",
+      "Slack (Salesforce, Inc.)",
+      "SparkPost (Bird)",
+      "Intuit QuickBooks"
+    ]
+  },
+  "changelog": [
+    {
+      "date": "2026-12-10",
+      "title": "MSA revised to version 4, but still nothing on inference data",
+      "summary": "Against the 2026-09-30 row, the MSA has been rewritten and re-dated October 7, 2026, and now says Customer Data remains the customer's property, bars use and disclosure beyond performing the Services, and sets a 24-hour security incident notice. The subprocessor page is now version 1.0 dated July 30, 2026 with seven vendors. The privacy policy is unchanged and still dated September 2, 2010. No document addresses prompts, outputs, training, retention, or processing location beyond the vendor list, so Unverified stays, and the reason is now that the company publishes infrastructure contracts with no data-lifecycle clause rather than that it publishes nothing about customer data.",
+      "sourceUrl": "https://ionstream.ai/legal/master-services-agreement",
+      "comparedTo": "2026-09-30",
+      "quotes": [
+        {
+          "label": "Customer Data ownership",
+          "text": "Customer Data is and always shall remain Customer’s exclusive property."
+        },
+        {
+          "label": "Use limit",
+          "text": "Ionstream shall not use or disclose Customer Data except as materially required to perform the Services or as required by law, rule, regulation, or legal process."
+        },
+        {
+          "label": "Privacy scope",
+          "text": "This online privacy policy applies only to information collected through our website and not to information collected offline."
+        },
+        {
+          "label": "Vendor location",
+          "text": "Physical custody of all customer data at rest"
+        }
+      ]
+    }
+  ]
+}

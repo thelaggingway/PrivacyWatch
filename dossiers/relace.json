@@ -1,0 +1,337 @@
+{
+  "providerId": "relace",
+  "lastUpdated": "2026-12-10",
+  "summary": "Relace keeps its Clean rating. The Zero Data Retention Policy still says Covered Data is held only transiently in memory, discarded immediately after the request, never logged or persisted, never used to train, fine-tune, evaluate or otherwise improve any model, and never made available to personnel, and the Privacy Policy now repeats that API prompts and outputs are not retained and points to the ZDR Policy as controlling. The December 2026 review widened the scope rather than narrowing it. Relace now runs three code-model products on one base URL (Instant Apply, Compact, and Fast Agentic Search), plus eight open-weight models served in OpenAI and Anthropic dialects, and every one of them is an API-accessible model under the policy's own definition. Two limits remain. The Privacy Policy still trains on other Personal Information unless the user opts out, and the Terms of Use still grant a perpetual licence to content submitted through API calls, which the ZDR Policy overrides only for retention and training. Neither document states where data is processed, and the ZDR Policy's promise that subprocessors are configured for zero retention rests on a list that is available only on request.",
+  "corporate": {
+    "entity": "Squack, Inc., trading as Relace",
+    "jurisdiction": "United States; San Francisco, California, with California governing law",
+    "address": "130 Bush Street, San Francisco, CA 94104, United States (Privacy Policy contact address)",
+    "governingLaw": "Laws of the State of California, without regard to its conflict of law provisions",
+    "disputeResolution": "Sixty days of written notice, then binding individual arbitration under the commercial rules of the American Arbitration Association in Santa Clara County, California; interim relief may be sought from a court there",
+    "privacyContact": "info@relace.ai; ZDR Policy questions go to the Administrator at eborgnia@relace.ai"
+  },
+  "sources": [
+    {
+      "title": "Zero Data Retention Policy",
+      "url": "https://relace.ai/legal/zero-data-retention-policy",
+      "role": "zdr",
+      "fetchMethod": "html",
+      "effectiveDate": "2026-09-21",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "The page cited in providers.json, still live and unchanged in substance. Effective September 21, 2026. Scope is the Platform, defined as the API-accessible models, and it excludes Jacq and every other Relace product. It defines Covered Data, the zero retention commitment, the KV caching carve-out, the metadata carve-out, the subprocessor requirement, and the COO as Administrator. Contact is eborgnia@relace.ai."
+    },
+    {
+      "title": "Privacy Policy",
+      "url": "https://relace.ai/legal/privacy-policy",
+      "role": "privacy",
+      "fetchMethod": "html",
+      "effectiveDate": "2026-09-21",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Effective September 21, 2026, the same day as the ZDR Policy. It defers to the ZDR Policy for API prompts and outputs, retains other Personal Information as long as needed, trains on other Personal Information unless the user opts out, and carves out Google Calendar data. No processing-location statement appears."
+    },
+    {
+      "title": "Terms of Use",
+      "url": "https://relace.ai/legal/terms-of-use",
+      "role": "terms",
+      "fetchMethod": "html",
+      "effectiveDate": "2025-04-07",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Effective April 7, 2025. Says all inference runs within Relace systems, grants a perpetual licence over content submitted through API calls, and sets California law with AAA arbitration in Santa Clara County. Several passages are left over from a marketplace template, including buyers, sellers, reviews, and profile pictures. No training, retention, DPA, or subprocessor terms appear."
+    },
+    {
+      "title": "API Introduction",
+      "url": "https://docs.relace.ai/api-reference/introduction",
+      "role": "catalog",
+      "fetchMethod": "native-md",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Native markdown. Base URL is models.relace.ai and every hosted model is served from it, with routes for apply, compact, and search."
+    },
+    {
+      "title": "Open-weight models quickstart",
+      "url": "https://docs.relace.ai/docs/open-models/quickstart",
+      "role": "catalog",
+      "fetchMethod": "native-md",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Native markdown. Lists ten rows covering eight model families (DeepSeek V4 Flash and V4 Pro each appear as two snapshots), served through OpenAI-compatible chat completions and Anthropic-compatible messages. Prompt caching is automatic, held per server, with no persistence statement on the page."
+    },
+    {
+      "title": "Model catalog endpoint",
+      "url": "https://docs.relace.ai/api-reference/open-models/list-models",
+      "role": "catalog",
+      "fetchMethod": "native-md",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Native markdown. GET /v1/models returns every model the account can call, the open-weight models and the Relace models alike, with current prices."
+    },
+    {
+      "title": "Instant Apply quickstart",
+      "url": "https://docs.relace.ai/docs/instant-apply/quickstart",
+      "role": "other",
+      "fetchMethod": "native-md",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Native markdown. Instant Apply merges edit snippets into existing code with relace-apply-3 at more than 10,000 tokens per second. No data-handling statement."
+    },
+    {
+      "title": "Compact quickstart",
+      "url": "https://docs.relace.ai/docs/compact/quickstart",
+      "role": "other",
+      "fetchMethod": "native-md",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Native markdown. Compact rewrites an agent trace to a target token budget at more than 50,000 tokens per second and returns the compressed messages."
+    },
+    {
+      "title": "Fast Agentic Search harness",
+      "url": "https://docs.relace.ai/docs/fast-agentic-search/agent",
+      "role": "other",
+      "fetchMethod": "native-md",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Native markdown. The search model runs one turn at a time through an OpenAI-compatible chat completions request, and the customer supplies the harness and executes the tools, so repository files never reach Relace."
+    },
+    {
+      "title": "Full documentation export",
+      "url": "https://docs.relace.ai/llms-full.txt",
+      "role": "other",
+      "fetchMethod": "native-md",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Native markdown for every published page. Searched for privacy, retention, training, region, residency, SOC, HIPAA, enterprise, and self-host terms. None of the published documentation pages discusses data handling, so the legal pages are the only sources for those fields."
+    },
+    {
+      "title": "Homepage",
+      "url": "https://relace.ai/",
+      "role": "faq",
+      "fetchMethod": "html",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Current homepage, which now positions Relace as an open-weight inference provider rather than a code-patching vendor. Says 30 trillion tokens served in the last 30 days and names the eight model families. No data-handling statement."
+    },
+    {
+      "title": "Previous site, with FAQ",
+      "url": "https://relace.ai/old",
+      "role": "faq",
+      "fetchMethod": "html",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "The previous marketing site, still live and linked from the homepage navigation. Its FAQ claims SOC 2 compliance and on-premise and VPC-isolated deployments, and says code never leaves the controlled environment in self-hosted or VPC deployments. These are marketing claims, not contract terms, and the live documentation and legal pages make no such promises."
+    },
+    {
+      "title": "Pricing",
+      "url": "https://relace.ai/pricing",
+      "role": "catalog",
+      "fetchMethod": "html",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Pay-as-you-go per-token pricing as of November 4, 2026. Lists seven model families on the pricing page against eight on the homepage and ten rows in the docs, with Kimi K3.1 Pro priced on the page but not in the docs table. No enterprise or self-hosted tier is offered."
+    },
+    {
+      "title": "Status page",
+      "url": "https://status.relace.ai/",
+      "role": "other",
+      "fetchMethod": "browser",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Better Stack status page. Separate component groups for Instant Apply, Agentic Search, Compact, Open Models (one component per model), and Jacq. No incidents are listed in the rendered view."
+    },
+    {
+      "title": "Relace Apply 3 blog post",
+      "url": "https://relace.ai/old/blog/relace-apply-3",
+      "role": "other",
+      "fetchMethod": "html",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Still live on the previous-site path. Says the first Apply model was evaluated on fully synthetic data and that later iterations repeated the process using real production data from earlier iterations of the hosted model. This is the provider's account of its own training practice and predates the September 2026 ZDR Policy."
+    },
+    {
+      "title": "OpenRouter provider page for Relace",
+      "url": "https://openrouter.ai/provider/relace",
+      "role": "other",
+      "fetchMethod": "browser",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Third-party aggregator linked from the Relace homepage. Its listing for Relace Apply 3 says zero data retention is enabled for Relace. It is not a primary source and is recorded only as the partner statement the homepage points readers toward."
+    }
+  ],
+  "matrix": [
+    {
+      "label": "Hosted API: Instant Apply, Compact, and Fast Agentic Search",
+      "processor": "Squack, Inc., serving its own in-house models from models.relace.ai",
+      "training": "Off by contract. The ZDR Policy says Relace does not use Covered Data to train, fine-tune, evaluate or otherwise improve any model, and the Privacy Policy repeats that API content is never used for those purposes",
+      "retention": "Held only transiently in memory for the request and discarded immediately after the response, with no logging or persistence",
+      "zdr": "Default for every API-accessible model under the ZDR Policy, with no opt-in or tier required",
+      "hipaa": "No HIPAA statement, BAA, or healthcare page appears in the reviewed sources",
+      "notes": "The ZDR Policy defines the Platform as the API-accessible models, which covers these three routes as well as the hosted open-weight models. The Terms of Use still grant a perpetual licence over content submitted through API calls; the ZDR Policy controls retention and training but does not revoke that licence.",
+      "sourceUrl": "https://relace.ai/legal/zero-data-retention-policy"
+    },
+    {
+      "label": "Hosted open-weight models (DeepSeek, Kimi, GLM)",
+      "processor": "Squack, Inc., serving eight model families in OpenAI and Anthropic dialects",
+      "training": "Same ZDR Policy applies because these are API-accessible models; the model authors receive no traffic",
+      "retention": "Transient in memory, like the code models, with automatic KV prompt caching held only in volatile memory and evicted after inactivity",
+      "zdr": "Covered by the ZDR Policy",
+      "hipaa": "No model-specific statement was found",
+      "notes": "DeepSeek V4 Flash, DeepSeek V4 Pro, DeepSeek V4.1 Flash, Kimi K3, Kimi K3.1 Pro, GLM 5.2, GLM 5.3, and GLM 5.3 Flash. The docs table lists ten rows because V4 Flash and V4 Pro each appear as two snapshots. Relace hosts and serves the weights itself, so the model publishers are not part of the data path.",
+      "sourceUrl": "https://docs.relace.ai/docs/open-models/quickstart"
+    },
+    {
+      "label": "Prompt caching and session affinity",
+      "processor": "Squack, Inc.",
+      "training": "The ZDR Policy says KV cache entries are not used to train, fine-tune, evaluate or otherwise improve any model",
+      "retention": "Cache entries live only in volatile memory of the serving hardware and are evicted after a short period of inactivity or when memory is needed, with no fixed lifetime stated",
+      "zdr": "An explicit carve-out inside the ZDR Policy rather than an exception to it",
+      "hipaa": "No cache-specific statement was found",
+      "notes": "Caching is automatic on both dialects, with prompt_cache_key or metadata.user_id controlling routing. The docs say caches are per server, which is consistent with the policy's statement that entries sit in the memory of the serving hardware.",
+      "sourceUrl": "https://relace.ai/legal/zero-data-retention-policy"
+    },
+    {
+      "label": "Account, billing, and metadata records",
+      "processor": "Squack, Inc., with Stripe for payments",
+      "training": "On by default for Personal Information outside the API platform unless the user opts out; Google Calendar data and API content are excluded",
+      "retention": "Kept as long as needed to provide the Services and as long as legally required, with no fixed period; billing and usage metadata such as token counts and request timestamps are kept under standard practices",
+      "zdr": "Outside the ZDR Policy, which explicitly does not restrict metadata retention",
+      "hipaa": "Not stated",
+      "notes": "The Privacy Policy opt-out applies to Personal Information such as name, email, and usage data. Deleting an account removes the personal details, according to the Terms of Use.",
+      "sourceUrl": "https://relace.ai/legal/privacy-policy"
+    },
+    {
+      "label": "Jacq and other non-API products",
+      "processor": "Squack, Inc.",
+      "training": "Outside the ZDR Policy; the general Privacy Policy training default applies unless the user opts out",
+      "retention": "Not documented for these products; the Privacy Policy's open-ended retention sentence is the only rule",
+      "zdr": "The ZDR Policy explicitly excludes Jacq and every other Relace product",
+      "hipaa": "Not stated",
+      "notes": "Jacq has its own API component on the status page. The Privacy Policy's Google Calendar section suggests Jacq connects to Google accounts, but no Relace document describes Jacq's own data handling.",
+      "sourceUrl": "https://relace.ai/legal/zero-data-retention-policy"
+    },
+    {
+      "label": "Self-hosted or VPC-isolated deployment",
+      "processor": "Customer environment, according to the previous-site FAQ",
+      "training": "Not addressed by any current document",
+      "retention": "Not addressed by any current document",
+      "zdr": "Not addressed; the ZDR Policy covers the hosted Platform only",
+      "hipaa": "Not stated",
+      "notes": "The FAQ on the previous site says on-premise and VPC-isolated deployments are available for teams with stricter compliance or latency requirements. The live documentation, pricing page, and legal pages make no such offer, so it cannot be treated as a current product or a documented data path.",
+      "sourceUrl": "https://relace.ai/old"
+    }
+  ],
+  "contractGaps": [
+    {
+      "topic": "Perpetual licence over API content survives the ZDR Policy",
+      "severity": "conflict",
+      "summary": "The Terms of Use grant Relace a non-exclusive, worldwide, irrevocable, perpetual, royalty-free licence to display, reproduce, and use content submitted through API calls in the provision of service. The Privacy Policy says the ZDR Policy controls for that content and the ZDR Policy bars training, but neither document withdraws the licence or limits it to processing. The ZDR Policy is the narrower and later document and it is the one the Privacy Policy declares controlling, so it binds where the two differ, while the licence text remains in force.",
+      "quote": "you have proper ownership or license to grant the Company, and do grant the Company, a non-exclusive worldwide, irrevocable, perpetual, royalty-free license to display, reproduce, and use Your Content in the provision of service to you and others.",
+      "contractSource": "https://relace.ai/legal/terms-of-use",
+      "docSource": "https://relace.ai/legal/zero-data-retention-policy"
+    },
+    {
+      "topic": "Marketing FAQ claims SOC 2 and self-hosting that no contract repeats",
+      "severity": "gap",
+      "summary": "The previous-site FAQ says Relace systems are SOC 2 compliant and that on-premise and VPC-isolated deployments are available. The live documentation has no self-hosting page, the pricing page offers only pay-as-you-go hosted access, and no current legal document mentions SOC 2 or an audit. The trust subdomain is a Vanta-hosted portal that renders a not-found page, so no certification is visible there either.",
+      "quote": "Yes. Relace is built with enterprise security in mind, and our systems are SOC 2 compliant.",
+      "contractSource": "https://relace.ai/old",
+      "docSource": "https://docs.relace.ai/llms-full.txt"
+    },
+    {
+      "topic": "Subprocessors are named only on request",
+      "severity": "gap",
+      "summary": "The ZDR Policy says the Platform is hosted in part on subprocessors and that Relace routes Covered Data only to subprocessors configured for zero retention, but the current list and each vendor's retention configuration are available to customers only on request. No public subprocessor page, notice period, or DPA is published on relace.ai. Whether the model subprocessors host the open-weight models as well as the in-house code models is not stated.",
+      "quote": "A current list of Subprocessors, and their respective data retention configurations, is available to customers upon request.",
+      "contractSource": "https://relace.ai/legal/zero-data-retention-policy",
+      "docSource": "https://docs.relace.ai/llms-full.txt"
+    },
+    {
+      "topic": "Processing location is never stated",
+      "severity": "gap",
+      "summary": "The ZDR Policy, Privacy Policy, and Terms of Use all omit any statement of where Covered Data is processed or stored. The Terms only say inference runs within Relace systems. The only location facts are the San Francisco postal address and the California choice of law, which describe the company and its courts rather than the servers.",
+      "quote": "All inference operations occur within the Company’s systems.",
+      "contractSource": "https://relace.ai/legal/terms-of-use",
+      "docSource": "https://relace.ai/legal/privacy-policy"
+    },
+    {
+      "topic": "Training default differs between API content and everything else",
+      "severity": "carve-out",
+      "summary": "The Privacy Policy trains on Personal Information unless the user opts out, and excludes only Google user data and API content. The exclusion is written into the policy itself, so the API default is off and the account-data default is on. A customer reading only the opt-out sentence could reasonably conclude that training is on by default everywhere.",
+      "quote": "unless you have opted out (as provided in the User Rights section below), we use data provided to us to train, evaluate and improve our AI models (excluding Google user data, as described in the \"Google User Data\" section below, and excluding content submitted to or generated by our API platform, which is never used for these purposes as described in our Zero Data Retention Policy",
+      "contractSource": "https://relace.ai/legal/privacy-policy",
+      "docSource": "https://relace.ai/legal/zero-data-retention-policy"
+    },
+    {
+      "topic": "Cache lifetime is not quantified",
+      "severity": "undefined-term",
+      "summary": "The ZDR Policy says KV cache entries are evicted automatically after a short period of inactivity, without a number, and that Relace will give advance notice only of a change that narrows the zero retention commitment. No documentation page states a TTL, so a customer cannot bound how long a cached prefix remains in memory.",
+      "quote": "KV cache entries are held only in the volatile memory of the serving hardware and are evicted automatically after a short period of inactivity or when the memory is needed for other requests.",
+      "contractSource": "https://relace.ai/legal/zero-data-retention-policy",
+      "docSource": "https://docs.relace.ai/docs/open-models/quickstart"
+    },
+    {
+      "topic": "Terms of Use is a marketplace template applied to an inference API",
+      "severity": "undefined-term",
+      "summary": "The Terms define Your Content with examples of username, profile pictures, buyers and sellers, and reviews, and it says a deleted account keeps conversations, transactions, and reviews. These are concepts from a marketplace, not an inference API, so the licence sentence that follows is hard to map onto API prompts. The Privacy Policy and ZDR Policy are the clearer statements about API content.",
+      "quote": "If you delete your Account, your personal information (name, phone number, address, email, profile picture, etc.) will be deleted permanently and cannot be recovered.",
+      "contractSource": "https://relace.ai/legal/terms-of-use",
+      "docSource": "https://relace.ai/legal/privacy-policy"
+    }
+  ],
+  "subprocessors": {
+    "listType": "on-request",
+    "url": "https://relace.ai/legal/zero-data-retention-policy",
+    "summary": "The ZDR Policy confirms that Relace uses infrastructure and model subprocessors and says Covered Data is routed only to vendors contractually and technically configured for zero retention. The list and each vendor's retention configuration are available to customers on request, and the policy names none of them, so the count and vendors cannot be verified from public sources.",
+    "namedVendors": []
+  },
+  "relays": [
+    {
+      "model": "DeepSeek V4 Flash, DeepSeek V4 Pro, DeepSeek V4.1 Flash, Kimi K3, Kimi K3.1 Pro, GLM 5.2, GLM 5.3, and GLM 5.3 Flash",
+      "mode": "Relace-hosted open-weight inference, not passthrough",
+      "operator": "Squack, Inc.",
+      "jurisdiction": "United States as the company's home jurisdiction; no processing-location statement in any Relace document",
+      "notes": "Relace serves these weights from its own base URL in OpenAI and Anthropic dialects. No traffic to DeepSeek, Moonshot, or Z.ai is documented, and the ZDR Policy treats them as API-accessible models like the in-house ones.",
+      "sourceUrl": "https://docs.relace.ai/docs/open-models/quickstart"
+    },
+    {
+      "model": "relace-apply-3, relace-compact, and the Fast Agentic Search model",
+      "mode": "Relace in-house models served from models.relace.ai",
+      "operator": "Squack, Inc.",
+      "jurisdiction": "United States as the company's home jurisdiction; no processing-location statement",
+      "notes": "Fast Agentic Search returns tool calls and the customer's harness executes them, so repository contents stay with the customer. Instant Apply and Compact send code and traces to Relace and receive the merged code or compressed trace.",
+      "sourceUrl": "https://docs.relace.ai/api-reference/introduction"
+    }
+  ],
+  "changelog": [
+    {
+      "date": "2026-12-10",
+      "title": "ZDR Policy and Privacy Policy reproduce; product scope widens to open-weight inference",
+      "summary": "Against the 2026-09-30 row, the training ban, the transient in-memory retention sentence, the no-logging sentence, and the ZDR Policy's effective date of September 21, 2026 all reproduce verbatim on the same URLs. The Privacy Policy now also says API prompts and outputs are not retained and that the ZDR Policy controls. What changed is the product, not the policy. The live API serves three code-model routes and eight open-weight families, all of which fall under the ZDR Policy's definition of the Platform, and the homepage now describes Relace as an open-weight inference provider. The location field stays unspecified, and the subprocessor list remains available only on request. Clean stays in place.",
+      "sourceUrl": "https://relace.ai/legal/zero-data-retention-policy",
+      "comparedTo": "2026-09-30",
+      "quotes": [
+        {
+          "label": "Training ban",
+          "text": "Relace does not use Covered Data to train, fine-tune, evaluate or otherwise improve any model, and does not make Covered Data available to any Relace personnel."
+        },
+        {
+          "label": "Retention",
+          "text": "Covered Data is held only transiently, in memory, for the period of time necessary to process the applicable request and return Output, and is discarded immediately thereafter, subject only to the short-lived prompt caching described below."
+        },
+        {
+          "label": "No logging",
+          "text": "Relace does not log, persist or otherwise store Covered Data."
+        },
+        {
+          "label": "Policy precedence",
+          "text": "To the extent this Privacy Policy conflicts with the Zero Data Retention Policy with respect to such content, the Zero Data Retention Policy controls."
+        },
+        {
+          "label": "Scope of the Platform",
+          "text": "This Policy applies only to the Platform, meaning Relace’s API-accessible models."
+        }
+      ]
+    }
+  ]
+}

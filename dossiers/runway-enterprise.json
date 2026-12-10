@@ -1,0 +1,234 @@
+{
+  "providerId": "runway-enterprise",
+  "lastUpdated": "2026-12-10",
+  "summary": "Runway Enterprise Services is a different contract from the self-serve API. The Enterprise Services Terms of June 1, 2026, together with an Order, forbid Runway from using Customer Content as training data, and the same clause limits Customer Content to providing, maintaining and optimizing the Services. The Services definition reaches Runway APIs and every model on the platform, including models from other labs, so the Enterprise contract reverses the self-serve default that the Terms of Use still apply to the developer API. The customer gets onto it by buying an Enterprise subscription through an Order, which can be a signed form or the Runway webpage used to purchase the subscription. Zero data retention is offered only on Enterprise agreements, as a sales-page promise with custom deletion windows, and neither the Enterprise Terms nor the incorporated Data Processing Addendum defines a ZDR setting or its exceptions. The DPA is public, applies between the parties, and commits to SOC 2 Type II audits, a 48-hour breach notice and a 15-day objection window for the 30 published subprocessors, of which 10 sit outside the United States. No retention period for Enterprise Customer Content is published beyond purpose-based wording.",
+  "corporate": {
+    "entity": "Runway AI, Inc.",
+    "jurisdiction": "Delaware corporation; principal address 18 West 18th Street, 11th Floor, New York, NY 10011",
+    "parentEntity": "No parent company is stated in the Enterprise Services Terms, the Terms of Use or the Data Processing Addendum.",
+    "governingLaw": "The laws of the State of New York, without regard to conflict-of-laws rules, for Enterprise customers; the Terms of Use governing self-serve accounts apply New York law with JAMS arbitration",
+    "disputeResolution": "State and federal courts located in New York County, New York have exclusive jurisdiction under the Enterprise Services Terms, with jury and class-action waivers. The self-serve Terms of Use instead send disputes to JAMS arbitration.",
+    "privacyContact": "Runway Legal, legal@runwayml.com (named in the Data Processing Addendum as the importer contact and the address for subprocessor objections)"
+  },
+  "sources": [
+    {
+      "title": "Runway Enterprise Services Terms",
+      "url": "https://runway.com/enterprise-terms",
+      "role": "terms",
+      "fetchMethod": "html",
+      "effectiveDate": "2026-06-01",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Last updated June 1, 2026. Applies to organizations purchasing a subscription to Runway Enterprise Services. The Agreement is the Enterprise Services Terms together with an Order. Section 3 carries the Customer Content clause and the no-training sentence; section 4.5 incorporates the DPA; section 11.1 sets New York law and venue."
+    },
+    {
+      "title": "Customer Data Processing Addendum (PDF)",
+      "url": "https://runway.com/customer-data-processing-addendum.pdf",
+      "role": "dpa",
+      "fetchMethod": "html",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Seven pages. Incorporates by reference into the Enterprise Services Agreement and controls over it on conflict. Section 4.1 names the public subprocessor list and section 4.2 sets a 15-day objection window; section 5.2 sets a 48-hour breach notice; Annex II names SOC 2 Type II audits; section 10 covers return or destruction after termination."
+    },
+    {
+      "title": "Runway Dev for Enterprise",
+      "url": "https://dev.runway.com/enterprise",
+      "role": "faq",
+      "fetchMethod": "html",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Sales and FAQ page for Runway Dev. It is the only public statement that zero data retention is offered on Enterprise agreements, with custom deletion windows, and it repeats the no-training commitment for inputs and outputs on every model. Not a contract."
+    },
+    {
+      "title": "Subprocessors for Runway AI, Inc.",
+      "url": "https://runway.com/customer-subprocessors",
+      "role": "subprocessors",
+      "fetchMethod": "html",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Table of name, processing activity and processor location. Counted live on 2026-12-10: 30 rows, 20 located in the USA, 3 in the UK, 3 in Singapore, 2 in Canada, 1 in Spain and 1 in Germany."
+    },
+    {
+      "title": "Runway Terms of Use",
+      "url": "https://runway.com/terms-of-use",
+      "role": "terms",
+      "fetchMethod": "html",
+      "effectiveDate": "2026-10-23",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Last updated October 23, 2026. These are the self-serve terms, which still govern accounts that are not on an Enterprise Services Plan. Section 4.4 lets Runway train on Inputs and Outputs; section 3.3 says Runway has no obligation to store content. Cited here only to show what Enterprise customers leave behind."
+    },
+    {
+      "title": "Runway Privacy Policy",
+      "url": "https://runway.com/privacy-policy",
+      "role": "privacy",
+      "fetchMethod": "html",
+      "effectiveDate": "2026-10-23",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "States that it does not apply where Runway processes information on behalf of business customers, which is the Enterprise position. Purpose-based retention; US headquarters with vendors in other countries."
+    }
+  ],
+  "matrix": [
+    {
+      "label": "Enterprise Services (Enterprise Terms plus Order)",
+      "processor": "Runway AI, Inc.",
+      "training": "Off by contract. Section 3 limits Customer Content to providing, maintaining and optimizing the Services, preventing technical problems, legal compulsion and enforcement, and says Runway may not use Customer Content as training data.",
+      "retention": "No fixed period. The Terms give a 30-day post-termination export window and then deletion under Runway's retention and deletion policies; the DPA retains Personal Data for the length of time necessary to provide the services or as law requires.",
+      "zdr": "Offered on Enterprise agreements only, as a sales-page promise with custom deletion windows; the Terms and DPA define no ZDR setting.",
+      "hipaa": "Not documented. Neither the Enterprise Terms, the DPA nor the Enterprise page mentions a BAA.",
+      "notes": "The Agreement is effective on the earlier of the customer's first online acceptance or the date on the first Order. The Services definition covers Runway APIs and all models, including third-party models, unless an Order says otherwise.",
+      "sourceUrl": "https://runway.com/enterprise-terms"
+    },
+    {
+      "label": "Enterprise API with ZDR as described on the sales page",
+      "processor": "Runway AI, Inc., with subprocessors as listed",
+      "training": "Off by contract, unchanged from the base Enterprise Terms.",
+      "retention": "Described as custom deletion windows or configurations agreed with Runway. The page names no period and the contract sets no mechanism.",
+      "zdr": "Custom deletion windows per the sales page; no contractual definition, eligibility list or exception list published.",
+      "hipaa": "Not documented.",
+      "notes": "Treat this as a commitment to negotiate in an Order rather than a documented setting until an Order or addendum defines it.",
+      "sourceUrl": "https://dev.runway.com/enterprise"
+    },
+    {
+      "label": "Self-serve API and consumer plans (Terms of Use)",
+      "processor": "Runway AI, Inc.",
+      "training": "On. Inputs and Outputs may be used to train and improve Runway's models under an irrevocable, perpetual licence, with no opt-out.",
+      "retention": "Purpose-based only; Runway has no obligation to store content and the privacy policy keeps information as long as necessary.",
+      "zdr": "Not documented for self-serve accounts.",
+      "hipaa": "Not documented.",
+      "notes": "This is the surface tracked at /p/runway. The Enterprise Terms apply only to organizations purchasing a subscription to Runway Enterprise Services.",
+      "sourceUrl": "https://runway.com/terms-of-use"
+    }
+  ],
+  "contractGaps": [
+    {
+      "topic": "Zero data retention is promised on a sales page and defined in no contract",
+      "severity": "gap",
+      "summary": "Runway says zero data retention is available on Enterprise agreements, with custom deletion windows. The Enterprise Services Terms and the DPA never mention zero data retention, a deletion window, or which requests it covers, so the promise has to be written into an Order or addendum to bind Runway. A customer who reads only the contract would not know the option exists. The page adds that any account can delete a task and its outputs through the API, which is task deletion rather than a retention setting.",
+      "quote": "Yes, on Enterprise agreements. Runway supports zero data retention, with custom deletion windows or configurations as needed.",
+      "contractSource": "https://dev.runway.com/enterprise",
+      "docSource": "https://runway.com/enterprise-terms"
+    },
+    {
+      "topic": "The no-training promise for third-party models is not in the Enterprise contract",
+      "severity": "gap",
+      "summary": "The Enterprise Terms forbid using Customer Content as training data, and their Services definition includes third-party models, so the clause already reaches them. The Enterprise page goes further and says the commitment covers inputs and outputs on every model, including models from other labs. The contract does not name the model providers or record commitments from them, so the wider promise about other labs' models rests on the sales page.",
+      "quote": "The commitment covers your inputs and outputs on every model, including models from other labs.",
+      "contractSource": "https://dev.runway.com/enterprise",
+      "docSource": "https://runway.com/enterprise-terms"
+    },
+    {
+      "topic": "The same company runs opposite training defaults under two contracts",
+      "severity": "conflict",
+      "summary": "The Terms of Use, which govern accounts that are not on an Enterprise Services Plan, allow training on Inputs and Outputs, and those terms still reach the developer API. The Enterprise Terms forbid using Customer Content as training data. The two documents do not refer to each other, so the training position depends entirely on whether an Order puts the account on Enterprise Services.",
+      "quote": "Runway may not use Customer Content as training data for the Services.",
+      "contractSource": "https://runway.com/terms-of-use",
+      "docSource": "https://runway.com/enterprise-terms"
+    },
+    {
+      "topic": "Enterprise Services can be bought on a web page, not only a signed form",
+      "severity": "gap",
+      "summary": "An Order can be a signed document or the Runway webpage used to purchase the subscription, and the Agreement starts on the earlier of online acceptance or the first Order date. A customer therefore needs to keep the purchase record to prove which contract covers a workspace, because the Terms of Use look the same from the outside.",
+      "quote": "whether a document signed by both Parties or the Runway webpage that Customer uses to purchase a subscription to the Services.",
+      "contractSource": "https://runway.com/enterprise-terms"
+    },
+    {
+      "topic": "Retention is purpose-based for Customer Content as well as Personal Data",
+      "severity": "gap",
+      "summary": "The DPA sets retention for Personal Data, and Annex II says Runway maintains policies establishing data retention and secure destruction requirements. Neither gives a period for Enterprise inputs, outputs or task records while the Agreement runs; the only firm dates are the 30-day export window after termination and the 48-hour breach notice.",
+      "quote": "Personal data shall be retained for the length of time necessary to provide the services under the Agreement, or as otherwise required by applicable law.",
+      "contractSource": "https://runway.com/customer-data-processing-addendum.pdf"
+    },
+    {
+      "topic": "No HIPAA business associate agreement is offered or excluded",
+      "severity": "gap",
+      "summary": "None of the Enterprise documents reviewed mentions health data or a business associate agreement. The Enterprise page advertises security and compliance support and lists healthcare among its industries, but the contract is silent on HIPAA, so a covered entity has no published route to a BAA.",
+      "contractSource": "https://runway.com/enterprise-terms",
+      "docSource": "https://dev.runway.com/enterprise"
+    }
+  ],
+  "subprocessors": {
+    "listType": "public",
+    "url": "https://runway.com/customer-subprocessors",
+    "noticeDays": 15,
+    "count": 30,
+    "summary": "Runway publishes 30 subprocessors with a processing activity and processor location for each. The DPA makes the list part of the contract, requires substantially the same obligations from each subprocessor, and gives the customer 15 days after notice to object at legal@runwayml.com. Ten of the 30 sit outside the United States: three in the UK (Runware, VEED and Recraft), three in Singapore (Byteplus, Kling AI and Nanonoble), two in Canada (Ideogram AI and QuiverAI), one in Spain (Freepik) and one in Germany (Mirelo AI).",
+    "namedVendors": [
+      "Amazon Web Services, Inc.",
+      "Google LLC (Google Cloud)",
+      "Castle Global, Inc. (Hive)",
+      "Anthropic, PBC",
+      "Eleven Labs Inc.",
+      "Cartesia AI, Inc.",
+      "Modal Labs, Inc.",
+      "LiveKit, Inc.",
+      "OpenAI OpCo, LLC",
+      "Black Forest Labs Inc.",
+      "Runware Ltd.",
+      "Freepik Company, S.L.U.",
+      "Byteplus Pte. Ltd.",
+      "Kling AI Pte. Ltd.",
+      "fal - Features & Labels, Inc.",
+      "Oracle America, Inc.",
+      "CoreWeave, Inc.",
+      "X.AI LLC",
+      "Alibaba Cloud US LLC",
+      "Databricks, Inc.",
+      "Nanonoble Pte. Ltd.",
+      "Ideogram AI, Inc.",
+      "LTX Inc.",
+      "VEED Limited",
+      "Meta Platforms, Inc.",
+      "Hanabi AI Inc.",
+      "Recraft, Inc.",
+      "Merge API, Inc.",
+      "Mirelo AI GmbH",
+      "QuiverAI, Inc."
+    ]
+  },
+  "relays": [
+    {
+      "model": "Models from other labs offered through Runway Dev, for example ByteDance Seedance and Kling",
+      "mode": "Relayed through the Runway platform and APIs under the Enterprise Agreement; the customer picks the model per request",
+      "operator": "Runway AI, Inc., with the model provider as a subprocessor",
+      "jurisdiction": "Wherever the subprocessor is located, for example Singapore for Byteplus, Kling AI and Nanonoble. The subprocessor list shows Alibaba Cloud US LLC as a USA processor.",
+      "notes": "The Enterprise Terms say the Services include third-party models unless an Order says otherwise, so the no-training clause covers them. The Enterprise page adds that the commitment covers inputs and outputs on every model, including models from other labs, but that statement sits on a sales page rather than in the contract.",
+      "sourceUrl": "https://dev.runway.com/enterprise"
+    }
+  ],
+  "changelog": [
+    {
+      "date": "2026-12-10",
+      "title": "Enterprise surface split from the self-serve API",
+      "summary": "Runway Enterprise Services was researched as a separate surface on 2026-12-10. The Enterprise Services Terms remain dated June 1, 2026, and still forbid training on Customer Content. The Enterprise page and the DPA together give the public compliance picture: SOC 2 Type II audits, a public DPA with a 48-hour breach notice and a 15-day subprocessor objection window, and 30 subprocessors, 10 of them outside the United States. Zero data retention is offered on Enterprise agreements but has no contractual definition. The self-serve row at /p/runway is unchanged.",
+      "sourceUrl": "https://runway.com/enterprise-terms",
+      "quotes": [
+        {
+          "label": "Enterprise no-training",
+          "text": "Runway may not use Customer Content as training data for the Services."
+        },
+        {
+          "label": "Enterprise Services definition",
+          "text": "unless otherwise stated in an Order, the Services are inclusive of all (a) models, including third party models, provided via Runway’s platform and APIs"
+        },
+        {
+          "label": "DPA subprocessor objection window",
+          "text": "Customer may object to Vendor’s use of a new subprocessor by notifying Vendor at legal@runwayml.com within fifteen (15) days after receipt of Vendor’s notice."
+        },
+        {
+          "label": "DPA SOC 2 audits",
+          "text": "Runway engages an independent external auditor to conduct annual reviews of its security practices against recognized audit standards, such as SOC 2 Type II audits."
+        },
+        {
+          "label": "Enterprise ZDR (sales page)",
+          "text": "Yes, on Enterprise agreements. Runway supports zero data retention, with custom deletion windows or configurations as needed."
+        },
+        {
+          "label": "Enterprise page: third-party model commitment",
+          "text": "Runway has secured contractual commitments from all third party model providers that they will not train on Customer Content, including inputs and outputs."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,261 @@
+{
+  "providerId": "akashml",
+  "lastUpdated": "2026-12-10",
+  "summary": "AkashML keeps its Clean rating, and the December 2026 review found the no-training and no-retention statements unchanged on documents still dated June 3, 2026. The Privacy Policy bars training on prompts, outputs, and user content by AkashML or any third party, the Terms repeat the bar as a contractual promise, and the retention schedule now attaches numbers: prompts and transient API inputs are not kept beyond the request lifecycle except for transient error logs deleted within thirty days, with server and security logs at ninety days. The decentralised layer is the part that narrowed. Requests may be processed across multiple independent providers on the Akash Network, but the contractual arrangement that binds those providers to request-lifetime retention and a training ban is written for voice cloning, voice library, image generation, and transcription features only. Text prompts rest on AkashML's own promise plus a Privacy Policy sentence saying the user is sharing prompts with the third-party model provider, and no document binds that provider for text. There is no public DPA, the vendor list is an eight-name table inside the Privacy Policy rather than a subprocessor page with notice, the provider states it is not SOC 2 or HIPAA certified, and prompt caching is billed with no cache lifetime documented.",
+  "corporate": {
+    "entity": "Overclock Labs Inc.",
+    "jurisdiction": "United States; the operator is the Austin, Texas company named in the Terms and the Biometric Data Notice, with Delaware governing law",
+    "address": "14205 N Mo Pac Expy, Ste 570 PMB 92121, Austin, TX 78728, United States",
+    "governingLaw": "Laws of the State of Delaware, without regard to conflict of law principles",
+    "disputeResolution": "American Arbitration Association Commercial Rules in New York, New York, with a six-month filing limit, a class-action and jury waiver, and small-claims and injunctive-relief exceptions",
+    "privacyContact": "The published privacy and biometric addresses are rendered as obfuscated mail links on the live pages; legal notices are directed to the Legal Department DMCA agent at the Austin address"
+  },
+  "sources": [
+    {
+      "title": "AkashML Terms of Service",
+      "url": "https://akashml.com/terms",
+      "role": "terms",
+      "fetchMethod": "html",
+      "effectiveDate": "2026-06-03",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "The page cited in providers.json, still live and marked Last Updated June 3, 2026. Section 2.2 carries the decentralised-infrastructure paragraph and the contractual arrangement limited to the media features, section 5 carries the no-training promise attached to the content licence, section 13 sets Delaware law and New York arbitration, and section 1 incorporates the Akash Console Terms of Service."
+    },
+    {
+      "title": "AkashML Privacy Policy",
+      "url": "https://akashml.com/privacy",
+      "role": "privacy",
+      "fetchMethod": "html",
+      "effectiveDate": "2026-06-03",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Last updated June 3, 2026. Section 1 carries the no-training sentence and the prompt-retention sentence, section 3 lists nine third-party service rows including an unnamed AI inference providers row, section 8 sets the international-transfer safeguards, and section 13 gives the retention schedule with day counts."
+    },
+    {
+      "title": "Biometric Data Notice and Consent",
+      "url": "https://akashml.com/biometric-notice",
+      "role": "other",
+      "fetchMethod": "html",
+      "effectiveDate": "2026-06-03",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Effective June 3, 2026. Governs voice samples and voiceprints under BIPA, the Texas and Washington biometric statutes, GDPR Article 9, and the CCPA, with a written destruction schedule of thirty days after deletion, closure, or withdrawal of consent."
+    },
+    {
+      "title": "Akash Console Terms of Service",
+      "url": "https://console.akash.network/terms-of-service",
+      "role": "other",
+      "fetchMethod": "browser",
+      "effectiveDate": "2026-12-01",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Last updated December 1, 2026, and incorporated into the AkashML Terms by section 1. Rendered in a live browser session. It governs the tenant and provider marketplace, sets Texas law and New York arbitration, and contains no clause on how a provider handles inference prompts."
+    },
+    {
+      "title": "AkashML home page and FAQ",
+      "url": "https://akashml.com/",
+      "role": "faq",
+      "fetchMethod": "html",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "States that inference runs on GPUs from independent providers, that provider regions are published on Akash's network stats rather than by AkashML, that prompt caching is priced where a model supports it, and that the company is not SOC 2 or HIPAA certified yet."
+    },
+    {
+      "title": "AkashML pricing",
+      "url": "https://akashml.com/pricing",
+      "role": "faq",
+      "fetchMethod": "html",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Per-token rates with cache-read pricing and precision labels. No data-handling or residency statement appears on the page."
+    },
+    {
+      "title": "AkashML documentation index",
+      "url": "https://akashml.com/docs/llms.txt",
+      "role": "catalog",
+      "fetchMethod": "native-md",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Native markdown index of the documentation. The docs cover getting started, platform, guides, and the API reference, and there is no privacy, retention, or zero-data-retention page in the set. It does confirm that the Anthropic Messages endpoint translates to the upstream OpenAI-compatible path."
+    }
+  ],
+  "matrix": [
+    {
+      "label": "Text and vision inference on the OpenAI-compatible and Anthropic-compatible APIs",
+      "processor": "Overclock Labs Inc. routing each request to an independent provider on the Akash Network",
+      "training": "The Privacy Policy says prompts and user content are not used to train, fine-tune, or improve any model, whether AkashML's own or a third party's, and the Terms repeat the bar as a licence condition",
+      "retention": "Prompts and transient API inputs are not kept beyond the request lifecycle, with failed requests possibly sitting in a third-party error log that is deleted within thirty days",
+      "zdr": "By design at the AkashML layer, with no customer setting to change it",
+      "hipaa": "No HIPAA programme, and the provider states on its home page that it is not SOC 2 or HIPAA certified yet",
+      "notes": "The binding provider arrangement quoted in the Terms names voice cloning, voice library, image generation, and transcription only, so text prompts sit on AkashML's own promise rather than a quoted operator contract.",
+      "sourceUrl": "https://akashml.com/privacy"
+    },
+    {
+      "label": "Voice cloning, text-to-speech, image generation, and transcription",
+      "processor": "Selected providers under contract, with AkashML in front",
+      "training": "Providers are contractually prohibited from using inputs or outputs to train AI models, and the Privacy Policy repeats the ban for these features specifically",
+      "retention": "Processed in encrypted form with retention beyond the request lifecycle prohibited, except for voice samples and voiceprints the user chooses to save",
+      "zdr": "Contractual under Terms section 2.2, not a customer-selectable setting",
+      "hipaa": "Biometric material follows a BIPA-style notice with consent, encryption at rest, audit logging, and thirty-day destruction after deletion or consent withdrawal",
+      "notes": "This is the only surface where the Terms say the downstream provider is bound by the no-retention and no-training terms.",
+      "sourceUrl": "https://akashml.com/terms"
+    },
+    {
+      "label": "Saved outputs and the voice library",
+      "processor": "Overclock Labs Inc.",
+      "training": "Saved content is not used for training, per the same Privacy Policy sentence",
+      "retention": "Outputs the user saves are kept until deleted or the account closes; voice samples and voiceprints are deleted within thirty days of a deletion request, account closure, or consent withdrawal, and after a thirty-six-month inactivity notice period",
+      "zdr": "Not applicable, because storage is the feature",
+      "hipaa": "Biometric deletion is documented in the Biometric Data Notice and in Privacy Policy section 13",
+      "notes": "Destruction is described as cryptographic erasure of the encryption keys followed by overwriting of the underlying storage.",
+      "sourceUrl": "https://akashml.com/biometric-notice"
+    },
+    {
+      "label": "Account, billing, support, and security records",
+      "processor": "Overclock Labs Inc.",
+      "training": "No training use is described for account or support data, and the no-training sentence covers other User Content",
+      "retention": "Billing and tax records for seven years, account profile data for the life of the account plus ninety days, support correspondence for up to three years, and server and security logs for up to ninety days",
+      "zdr": "Outside the request-lifetime promise, which applies to prompts and transient API inputs",
+      "hipaa": "No healthcare statement was found",
+      "notes": "De-identified and aggregated analytics are permitted for any purpose unless a law says otherwise, and the Terms licence de-identified aggregated analytics that are not used to train models.",
+      "sourceUrl": "https://akashml.com/privacy"
+    },
+    {
+      "label": "Prompt caching",
+      "processor": "Whichever provider serves the request",
+      "training": "No caching-specific statement was found; the site markets caching as a pricing feature only",
+      "retention": "Cache reads are billed at a discount where a model supports caching, and no cache lifetime, eviction rule, or storage location is documented",
+      "zdr": "Not documented for cached prefixes",
+      "hipaa": "No caching-specific statement was found",
+      "notes": "Cached prompt state is the one part of the request path that implies storage beyond the request, and the documents do not say where it lives or for how long.",
+      "sourceUrl": "https://akashml.com/pricing"
+    },
+    {
+      "label": "Playground chat",
+      "processor": "Overclock Labs Inc.",
+      "training": "Same no-training sentence as the API",
+      "retention": "Chat history is offered with local and cloud storage options, and private chat modes are described as memory-only",
+      "zdr": "Available through the memory-only chat mode rather than as an account setting",
+      "hipaa": "Not established",
+      "notes": "This is the consumer-facing surface where Overclock Labs acts as controller, so the Privacy Policy applies rather than any processor terms.",
+      "sourceUrl": "https://akashml.com/terms"
+    },
+    {
+      "label": "Fine-tuning and training on AkashML",
+      "processor": "Not offered on AkashML",
+      "training": "No training service is described for the managed product; the Terms title the platform for inference, fine-tuning, and training, while the home page says customer weights and containers go onto the Akash network directly",
+      "retention": "No hosted fine-tuning or training product was found, so no job or checkpoint retention rule exists to document",
+      "zdr": "Not applicable",
+      "hipaa": "Not established",
+      "notes": "A customer who wants to train or serve custom weights leaves the managed service and takes on the Akash Console terms instead.",
+      "sourceUrl": "https://akashml.com/"
+    }
+  ],
+  "contractGaps": [
+    {
+      "topic": "The provider retention and training bar covers the media features only",
+      "severity": "carve-out",
+      "summary": "The Terms bind the independent providers that execute requests, but the sentence that does it names voice cloning, voice library, image generation, and transcription. Text inference runs on the same network under no quoted operator contract, so the Clean claim for text rests on AkashML's own promise and on a Privacy Policy sentence that the operator has no published obligation.",
+      "quote": "Notwithstanding the decentralized nature of the underlying compute, voice cloning, voice library, image generation, and transcription features are operated under contractual arrangements with selected providers requiring encryption in transit and at rest, prohibiting retention of inputs beyond the request lifecycle (other than Voice Samples and Voiceprints affirmatively saved by you), and prohibiting use of any inputs or outputs to train AI models.",
+      "contractSource": "https://akashml.com/terms",
+      "docSource": "https://akashml.com/privacy"
+    },
+    {
+      "topic": "Text prompts are shared directly with a third-party model provider",
+      "severity": "gap",
+      "summary": "The Privacy Policy describes text inference as a direct share between the user and the provider of the third-party model, which makes that provider a recipient of the prompt. No document then says what that provider may keep, and the vendor table's contractual assurance is scoped to generative media processing. A reader cannot tell from the public documents which provider received a given prompt.",
+      "quote": "you are sharing prompts and/or API inputs with the provider of the third-party AI models that you interact with through the Services",
+      "contractSource": "https://akashml.com/privacy",
+      "docSource": "https://akashml.com/terms"
+    },
+    {
+      "topic": "No data processing agreement is published or referenced",
+      "severity": "gap",
+      "summary": "Neither the Terms nor the Privacy Policy offers a DPA, and the only document incorporated by reference is the Akash Console Terms of Service, which governs marketplace deployments and contains no processing terms. The contractual sentence about inference providers is therefore the whole processor commitment a customer can read, with no audit right, breach notice, subprocessor notice, or deletion window.",
+      "quote": "Each provider is engaged under contract terms prohibiting retention beyond the request lifecycle (except for Voice Samples and Voiceprints affirmatively saved by you) and prohibiting use of inputs or outputs to train AI models.",
+      "contractSource": "https://akashml.com/privacy",
+      "docSource": "https://console.akash.network/terms-of-service"
+    },
+    {
+      "topic": "Moderation review and error logs sit outside the request-lifetime promise",
+      "severity": "carve-out",
+      "summary": "The Privacy Policy opens the retention sentence with an exception clause and then lists four carve-outs, including content submitted for moderation review and data kept for legal obligations. Failed requests can also land in a third-party error log for up to thirty days. The row's detail describes the exception as saved content only, which the live text no longer supports.",
+      "quote": "If a request fails, inputs may be logged briefly by a third-party logging system we use to troubleshoot errors and are deleted in accordance with our retention schedule.",
+      "contractSource": "https://akashml.com/privacy",
+      "docSource": "https://akashml.com/terms"
+    },
+    {
+      "topic": "Cached prompt state is billed without a documented lifetime",
+      "severity": "gap",
+      "summary": "AkashML sells prompt caching at a discount, which means a provider keeps derived state from the prompt beyond the request. No document states where that cache sits, how long it survives, or whether it is encrypted, and the Privacy Policy's retention schedule lists prompts but not cache entries.",
+      "quote": "Prompt caching where supported",
+      "contractSource": "https://akashml.com/privacy",
+      "docSource": "https://akashml.com/pricing"
+    }
+  ],
+  "subprocessors": {
+    "listType": "public",
+    "url": "https://akashml.com/privacy",
+    "count": 8,
+    "summary": "Privacy Policy section 3 lists nine rows: eight named vendors and a ninth row for AI inference providers that names no company. The eight named vendors are account, payment, analytics, security, observability, support, and web-analytics services; none of them sees prompt content. The inference row does see prompts but is unnamed, and no notice period or change process is published.",
+    "namedVendors": [
+      "Auth0",
+      "Stripe",
+      "Amplitude",
+      "Cloudflare",
+      "Sentry",
+      "Grafana",
+      "HubSpot",
+      "Google Analytics"
+    ]
+  },
+  "relays": [
+    {
+      "model": "Open-weight models served on AkashML, including GPT OSS 120B, Qwen 3.8 27B, GLM 5.3, and Kimi K3.1 Pro",
+      "mode": "Managed inference routed across independent Akash Network providers for each request",
+      "operator": "Independent providers on the Akash Network that AkashML does not name",
+      "jurisdiction": "Not disclosed per model; the provider says the network's current providers and their regions are published on Akash's network stats",
+      "notes": "A prompt reaches whichever provider wins the request, and the provider's own handling is described only by the media-feature contract clause.",
+      "sourceUrl": "https://akashml.com/"
+    },
+    {
+      "model": "Claude Code and other Anthropic SDK clients through the Anthropic-compatible Messages endpoint",
+      "mode": "Translation to the OpenAI-compatible inference path on AkashML's side, with no call to Anthropic documented",
+      "operator": "Overclock Labs Inc. and the Akash Network provider serving the request",
+      "jurisdiction": "Not disclosed per model",
+      "notes": "The endpoint exists for client compatibility, and the documentation says it translates to the same upstream inference path, so it adds no second model vendor to the request.",
+      "sourceUrl": "https://akashml.com/docs/llms.txt"
+    }
+  ],
+  "changelog": [
+    {
+      "date": "2026-12-10",
+      "title": "Training and retention quotes reproduce; operator clause and retention carve-outs mapped",
+      "summary": "Against the 2026-09-30 row, every substantive claim still has live support on the same URLs and effective dates: the no-training sentence, the prompt-retention sentence, the decentralised-hosting paragraph, and the international-transfer language. What changed is detail rather than substance. The Privacy Policy now gives day counts for error logs, security logs, profile deletion, and support records, opens the retention sentence with an exception clause, and lists moderation review as a carve-out. The review also found that the operator contract quoted in the Terms covers the media features and not text inference, which the row did not record. Clean stays in place for the provider's own commitments.",
+      "sourceUrl": "https://akashml.com/privacy",
+      "comparedTo": "2026-09-30",
+      "quotes": [
+        {
+          "label": "Training bar",
+          "text": "We do not use Voice Samples, Voiceprints, user-uploaded images, prompts, generated Outputs, or other User Content to train, fine-tune, or improve any AI model, whether our own or any third party's."
+        },
+        {
+          "label": "Retention schedule",
+          "text": "Prompts and transient API inputs (text, image, audio): not retained beyond the request lifecycle, except for transient error logs deleted within thirty (30) days."
+        },
+        {
+          "label": "Operator clause scope",
+          "text": "Notwithstanding the decentralized nature of the underlying compute, voice cloning, voice library, image generation, and transcription features are operated under contractual arrangements with selected providers requiring encryption in transit and at rest, prohibiting retention of inputs beyond the request lifecycle (other than Voice Samples and Voiceprints affirmatively saved by you), and prohibiting use of any inputs or outputs to train AI models."
+        },
+        {
+          "label": "Compute location",
+          "text": "Inference runs on GPUs supplied by independent providers on the Akash Network."
+        },
+        {
+          "label": "Certification status",
+          "text": "Not SOC 2 or HIPAA certified yet"
+        }
+      ]
+    }
+  ]
+}
