@@ -1,7 +1,7 @@
 {
   "meta": {
     "lastUpdated": "2026-12-10",
-    "version": "1.19.0",
+    "version": "1.20.0",
     "description": "PrivacyWatch — LLM data privacy, retention, and model training tracker",
     "maintainer": "WyrdWerk (github.com/thelaggingway/PrivacyWatch)",
     "license": "CC-BY-4.0",
@@ -931,13 +931,13 @@
       "incident": false,
       "training": {
         "label": "Off — explicit",
-        "detail": "Product Terms §4.48 (updated Aug 28, 2026): \"Alibaba Cloud will not use your Member Content to develop or improve the models on Model Studio, unless you separately provide your consent.\" Model Studio privacy notice: \"will never use your data for model training.\"",
+        "detail": "Product Terms §4.48 (updated Nov 20, 2026): \"Alibaba Cloud will not use your Member Content to develop or improve the models on Model Studio, unless you separately provide your consent.\" Model Studio privacy notice: \"will never use your data for model training.\" China (Aliyun Bailian agreement, effective Sep 2, 2026): '我们不会在未获您授权的情况下使用您的对话数据训练我们的模型' [we will not use your conversation data to train our models without your authorisation].",
         "default": "off",
         "optOut": "not-needed"
       },
       "retention": {
         "label": "Stored in region; duration unstated",
-        "detail": "Model Studio privacy notice (Sep 28, 2026): \"Alibaba Cloud Model Studio stores data generated from model and application calls.\" Regions page: request data and inference results are stored in the selected region. No retention period is published. The separate QwenCloud product (qwencloud.com) says inputs/outputs are processed in memory only, but its Responses API stores conversations for 30 days by default (store=true).",
+        "detail": "Model Studio privacy notice (Sep 28, 2026): \"Alibaba Cloud Model Studio stores data generated from model and application calls.\" Regions page: request data and inference results are stored in the selected region. No retention period is published. The separate QwenCloud product (qwencloud.com) says inputs/outputs are processed in memory only, but its Responses API stores conversations for 30 days by default (store=true). The China Bailian agreement (effective Sep 2, 2026) is the only written retention promise on either side: conversation data is kept only for the shortest time necessary to provide the service, with no day count.",
         "kind": "silent"
       },
       "zdr": {
@@ -961,8 +961,8 @@
       },
       "sourceUrl": "https://www.alibabacloud.com/help/en/legal/latest/alibaba-cloud-international-website-product-terms-of-service-v-3-8-0",
       "privacyUrl": "https://www.alibabacloud.com/help/en/legal/latest/alibaba-cloud-international-website-privacy-policy",
-      "sourceDate": "2026-09-30",
-      "notes": "Re-verified 2026-09-30. Training exclusion is explicit in Product Terms and Model Studio docs. The previously cited ZDR page (docs.qwencloud.com) has been retired; QwenCloud (maas.qwencloudapi.com) is a separate product from DashScope/Model Studio. Public Data Processing Addendum (plus EEA/UK addenda with SCCs); Alibaba Cloud holds a SOC 2 Type 2 report and Model Studio states SOC 2 compliance. China-based subprocessors in transfer chain: iSoftStone, Beyondsoft, Hangzhou Xutian Technology, Accenture Enterprise Cloud Hangzhou (not re-verified). Model Studio assistant/application features retain data — avoid for sensitive data.",
+      "sourceDate": "2026-12-10",
+      "notes": "Re-verified 2026-12-10: Product Terms now dated Nov 20, 2026 (§4.48 unchanged); Membership Agreement Sep 10 and Privacy Policy Sep 4, 2026. The deep dossier compares Alibaba Cloud international with Aliyun Bailian (China); both rule out training without consent, store in-region, offer no ZDR and give no retention period, so both rate Guarded and no separate China page is warranted. No China DPA is published, and the international subprocessor list is login-only with 10 working days' notice. The China-based subprocessors previously listed (iSoftStone and others) were not re-verified. Public international DPA; SOC 2 Type 2.",
       "relatedUrls": [
         "https://www.alibabacloud.com/help/en/legal/latest/alibaba-cloud-international-website-product-terms-of-service-v-3-8-0"
       ],
@@ -1062,6 +1062,18 @@
           "url": "https://www.alibabacloud.com/en/trust-center/compliance",
           "quote": "SOC 2 Report Service Organization Controls - SOC 2 Type 2 Report",
           "retrieved": "2026-09-30"
+        },
+        {
+          "field": "training",
+          "url": "https://terms.alicdn.com/legal-agreement/terms/common_platform_service/20230728213935489/20230728213935489.html",
+          "quote": "我们不会在未获您授权的情况下使用您的对话数据训练我们的模型。",
+          "retrieved": "2026-12-10"
+        },
+        {
+          "field": "retention",
+          "url": "https://terms.alicdn.com/legal-agreement/terms/common_platform_service/20230728213935489/20230728213935489.html",
+          "quote": "在遵循相关法律法规的基础上，我们承诺仅在提供服务所必需的最短时间内保留您的对话数据。",
+          "retrieved": "2026-12-10"
         }
       ]
     },
@@ -1678,7 +1690,7 @@
     {
       "id": "minimax-consumer",
       "name": "MiniMax",
-      "surface": "Hailuo AI",
+      "surface": "Hailuo AI (international)",
       "surfaceType": "consumer",
       "category": "chinese",
       "categoryLabel": "Chinese",
@@ -1712,9 +1724,10 @@
       "sourceUrl": "https://hailuoai.com/doc/privacy-policy.html",
       "privacyUrl": "https://hailuoai.com/doc/privacy-policy.html",
       "sourceDate": "2026-12-10",
-      "notes": "Face data explicitly non-retained after generation, a specific positive commitment. Otherwise the policy is generic website boilerplate: silent on training, vague on retention. ToS grants a perpetual, irrevocable licence over user content. Operator Nanonoble Pte. Ltd. is also a defendant in the Disney/Universal/WBD copyright suit (C.D. Cal., filed Sep 2025), which is not a privacy incident. Re-verified 2026-12-10: Hailuo privacy policy (Dec 9, 2025) and Terms (Aug 19, 2026) unchanged. hailuo.ai now redirects to agent.minimax.cn (the China product), and a unified MiniMax Terms of Service routes to the Hailuo, Audio and Agent product terms. The Hailuo policy still lists 152 Beach Road while the API policy now lists 8 Kaki Bukit Road 2.",
+      "notes": "Face data explicitly non-retained after generation, a specific positive commitment. Otherwise the policy is generic website boilerplate: silent on training, vague on retention. ToS grants a perpetual, irrevocable licence over user content. Operator Nanonoble Pte. Ltd. is also a defendant in the Disney/Universal/WBD copyright suit (C.D. Cal., filed Sep 2025), which is not a privacy incident. Re-verified 2026-12-10: Hailuo privacy policy (Dec 9, 2025) and Terms (Aug 19, 2026) unchanged. hailuo.ai now redirects to agent.minimax.cn (the China product), and a unified MiniMax Terms of Service routes to the Hailuo, Audio and Agent product terms. The Hailuo policy still lists 152 Beach Road while the API policy now lists 8 Kaki Bukit Road 2. The China-mainland consumer product MiniMax Code (agent.minimax.cn) is rated separately as minimax-code-cn.",
       "relatedUrls": [
-        "https://www.minimax.io/platform/protocol/terms-of-service"
+        "https://platform.minimax.io/protocol/terms-of-service",
+        "https://agent.minimax.cn/doc/privacy-policy.html"
       ],
       "compliance": {
         "dpa": "silent",
@@ -1763,6 +1776,97 @@
           "field": "compliance",
           "url": "https://hailuoai.com/doc/privacy-policy.html",
           "retrieved": "2026-09-30"
+        }
+      ]
+    },
+    {
+      "id": "minimax-code-cn",
+      "name": "MiniMax",
+      "surface": "MiniMax Code (China mainland)",
+      "surfaceType": "consumer",
+      "category": "chinese",
+      "categoryLabel": "Chinese",
+      "rating": "high-risk",
+      "incident": false,
+      "training": {
+        "label": "On by default; email withdrawal",
+        "detail": "Privacy Policy 1.7.2 (effective Dec 10, 2026): after encryption and de-identification, input, output and behaviour data may be analysed and '用于模型训练' [used for model training]. 1.7.4: withdrawal only through the contact channel in section 7. No in-app toggle.",
+        "default": "on",
+        "optOut": "email"
+      },
+      "retention": {
+        "label": "Vague — 'period necessary'",
+        "detail": "Personal information is kept only for the period necessary to provide the service, and deleted or anonymised on account closure. Agent runs collect uploaded files, shell commands and their output, generated code and execution logs with no stated retention limit. Unlike Hailuo, no deletion promise covers face or portrait data.",
+        "kind": "indefinite"
+      },
+      "zdr": {
+        "label": "Not available",
+        "detail": "No ZDR or no-retention option. The embedded DPA in the terms treats MiniMax as processor for Agent task data but sets no deletion window.",
+        "status": "none",
+        "access": "none"
+      },
+      "location": {
+        "label": "China only",
+        "flag": "🇨🇳",
+        "detail": "Policy 3.1.1: personal information collected in mainland operations is stored in the PRC. Operator 上海稀宇科技有限公司 (Shanghai Xiyu Technology); PRC law with disputes in the Shanghai Xuhui District People's Court. hailuo.ai now redirects here.",
+        "regions": [
+          "CN"
+        ]
+      },
+      "sourceUrl": "https://agent.minimax.cn/doc/terms-of-service.html",
+      "privacyUrl": "https://agent.minimax.cn/doc/privacy-policy.html",
+      "sourceDate": "2026-12-10",
+      "notes": "Added 2026-12-10 as the China-mainland counterpart to the Hailuo AI (international) row, because the two rate differently: MiniMax Code trains on de-identified data by default with email-only withdrawal and stores data only in the PRC (High Risk, same combination as the Kimi China app), while Hailuo is silent on training (Caution). Terms updated Nov 6, effective Nov 13, 2026; Privacy Policy updated Dec 3, effective Dec 10, 2026. The China 海螺 video and 星野 apps have separate policies that were not readable.",
+      "relatedUrls": [
+        "https://hailuoai.com/doc/privacy-policy.html"
+      ],
+      "compliance": {
+        "dpa": "silent",
+        "soc2": "silent",
+        "hipaaBaa": "silent"
+      },
+      "incidents": [],
+      "evidence": [
+        {
+          "field": "training",
+          "url": "https://agent.minimax.cn/doc/privacy-policy.html",
+          "quote": "在经安全加密技术处理、去标识化且无法重新识别特定个人的前提下，我们可能会将输入内容、输出内容、行为信息进行分析和用于模型训练，以不断调整优化模型效果和产品体验。",
+          "retrieved": "2026-12-10"
+        },
+        {
+          "field": "training",
+          "url": "https://agent.minimax.cn/doc/privacy-policy.html",
+          "quote": "如您不同意前述授权使用,您可以通过第七条约定的联系方式向我们撤回授权。",
+          "retrieved": "2026-12-10"
+        },
+        {
+          "field": "retention",
+          "url": "https://agent.minimax.cn/doc/privacy-policy.html",
+          "quote": "我们仅在为提供服务之目的所必需的期间内保留您的个人信息",
+          "retrieved": "2026-12-10"
+        },
+        {
+          "field": "retention",
+          "url": "https://agent.minimax.cn/doc/privacy-policy.html",
+          "quote": "我们可能会收集：(i) 您上传的文件或 Agent 在任务执行期间创建的文件；(ii) 执行的 shell 命令及其输出；(iii) 您提供的代码或 Agent生成的代码；以及 (iv) 用于调试和安全目的的任务执行日志。",
+          "retrieved": "2026-12-10"
+        },
+        {
+          "field": "zdr",
+          "url": "https://agent.minimax.cn/doc/privacy-policy.html",
+          "quote": "我们仅在为提供服务之目的所必需的期间内保留您的个人信息",
+          "retrieved": "2026-12-10"
+        },
+        {
+          "field": "location",
+          "url": "https://agent.minimax.cn/doc/privacy-policy.html",
+          "quote": "我们依照法律法规的规定，将在境内运营过程中收集和产生的您的个人信息存储于中华人民共和国境内。",
+          "retrieved": "2026-12-10"
+        },
+        {
+          "field": "compliance",
+          "url": "https://agent.minimax.cn/doc/privacy-policy.html",
+          "retrieved": "2026-12-10"
         }
       ]
     },
@@ -2190,7 +2294,7 @@
       "incident": false,
       "training": {
         "label": "Off — no training on your content",
-        "detail": "International Privacy Policy (updated June 25, 2026; privacy.mi.com/XiaomiMiMoPlatformos): \"Xiaomi will not use the content you provide for model training or any other purposes.\" The mainland-China version (v20260806) is narrower: \"Without your prior consent, Xiaomi will not use the text content provided by you for model training\".",
+        "detail": "International Privacy Policy (updated June 25, 2026; privacy.mi.com/XiaomiMiMoPlatformos): \"Xiaomi will not use the content you provide for model training or any other purposes.\" The mainland-China version (effective Nov 4, 2026) is narrower: \"Without your prior consent, Xiaomi will not use the text content provided by you for model training\".",
         "default": "off",
         "optOut": "not-needed"
       },
@@ -2217,8 +2321,8 @@
       },
       "sourceUrl": "https://mimo.mi.com/docs/quick-start/terms/user-agreement",
       "privacyUrl": "https://privacy.mi.com/XiaomiMiMoPlatformos/en_GB/",
-      "sourceDate": "2026-09-30",
-      "notes": "Re-verified 2026-09-30 against the Service Agreement (July 7, 2026), international Privacy Policy (June 25, 2026) and mainland Privacy Policy (v20260806). International data hosted in the Netherlands and Singapore, not mainland China; Service Agreement includes a data-processing appendix (Xiaomi as Processor). No ZDR, SOC 2 or HIPAA terms published. Open-source weights on HuggingFace (MIT) available for self-hosting.",
+      "sourceDate": "2026-12-10",
+      "notes": "Re-verified 2026-12-10 against the Service Agreement (Jul 7, 2026; Singapore law, SIAC), international Privacy Policy (Jun 25, 2026) and mainland Privacy Policy (effective Nov 4, 2026). The only mainland agreement found is an undated copy on the Alibaba Cloud marketplace (Beijing entity, PRC law, mainland-only storage, no training clause). Both versions rate Guarded, so no separate China page. No ZDR, SOC 2 or HIPAA terms published. Open-source weights (MIT) available for self-hosting.",
       "relatedUrls": [
         "https://platform.xiaomimimo.com/#/docs/terms/user-agreement",
         "https://privacy.mi.com/XiaomiMiMoPlatform/en_GB/"
@@ -2289,6 +2393,18 @@
           "url": "https://mimo.mi.com/docs/quick-start/terms/user-agreement",
           "quote": "Xiaomi acts as a Processor in data processing activities, and you are the Data Controller.",
           "retrieved": "2026-09-30"
+        },
+        {
+          "field": "training",
+          "url": "https://privacy.mi.com/XiaomiMiMoPlatform/zh_CN/",
+          "quote": "未经您的事先同意，小米不会将您提供的文本内容用于模型训练或者其他用途。",
+          "retrieved": "2026-12-10"
+        },
+        {
+          "field": "location",
+          "url": "https://market.aliyun.com/product/protocol.htm?code=cmgjllm00073952",
+          "quote": "在向中国大陆提供服务时，小米会将相关数据存储在中国大陆的服务器上，不会将此类信息传输至境外。",
+          "retrieved": "2026-12-10"
         }
       ]
     },
@@ -2303,7 +2419,7 @@
       "incident": false,
       "training": {
         "label": "Off — ZDR default",
-        "detail": "Fireworks says it does not use prompts, training data, or API inputs to train or improve models without explicit opt-in. FireOptimizer logging is also opt-in; the live policy does not confirm the previous claim that data is deleted after use or contractually enforced.",
+        "detail": "The Jul 10, 2026 Terms contractually commit that Fireworks will not use Content to train its own models or improve the Service; the public DPA forbids training shared or foundational models. FireOptimizer logging is opt-in.",
         "default": "off",
         "optOut": "not-needed"
       },
@@ -2315,14 +2431,14 @@
       },
       "zdr": {
         "label": "Default — all tiers",
-        "detail": "ZDR is the default for open-model inference. The Response API is an exception: conversation data is stored by default with `store=True` and automatically deleted after 30 days.",
+        "detail": "Inference ZDR is defined in the Terms. It excludes features that need storage by design: the Response API (store=True by default, up to 30 days), Batch (paused; stored datasets scheduled for deletion), training and agent features. Enterprise admins can now enforce ZDR account-wide. Nexus is ZDR on every plan.",
         "status": "full",
         "access": "default"
       },
       "location": {
         "label": "Global default; multi-region options",
         "flag": "🌐",
-        "detail": "Deployments are multi-region by default; supported groupings include GLOBAL, US, CANADA, EUROPE, and APAC. New accounts receive quota for GLOBAL only; other placements require additional quota.",
+        "detail": "Deployments are multi-region by default; supported groupings include GLOBAL, US, CANADA, EUROPE, and APAC. New accounts receive quota for GLOBAL only; other placements require additional quota. A newer account-wide location setting offers only unrestricted or US and governs where compute runs, not where data is stored.",
         "regions": [
           "GLOBAL",
           "US",
@@ -2332,8 +2448,8 @@
       },
       "sourceUrl": "https://fireworks.ai/terms-of-service",
       "privacyUrl": "https://fireworks.ai/privacy-policy",
-      "sourceDate": "2026-09-30",
-      "notes": "SOC 2 Type II is documented and a public DPA is available. Standard open-model inference is ZDR by default; Response API requests store conversation data by default unless `store=False` is set.",
+      "sourceDate": "2026-12-10",
+      "notes": "Re-verified 2026-12-10: no-training and inference ZDR are now contractual (Terms Jul 10, 2026), with explicit exceptions for the Response API, Batch, training and agent features. Nexus has separate Terms and DPA (Dec 2, 2026); own-key closed-model calls follow the customer's provider settings. SOC 2 Type II documented; HIPAA support documented but no public BAA text found.",
       "relatedUrls": [
         "https://fireworks.ai/terms-of-service"
       ],
@@ -2378,6 +2494,24 @@
           "url": "https://docs.fireworks.ai/guides/security_compliance/data_security",
           "quote": "SOC 2 Type II (certified)",
           "retrieved": "2026-09-30"
+        },
+        {
+          "field": "training",
+          "url": "https://docs.fireworks.ai/guides/security_compliance/data_handling",
+          "quote": "We will not use your Content to train our own models or to improve the Service.",
+          "retrieved": "2026-12-10"
+        },
+        {
+          "field": "zdr",
+          "url": "https://fireworks.ai/terms-of-service",
+          "quote": "For clarity, our Zero Data Retention commitment applies to your use of the Service for inference.",
+          "retrieved": "2026-12-10"
+        },
+        {
+          "field": "location",
+          "url": "https://docs.fireworks.ai/accounts/inference-and-dedicated-training-location",
+          "quote": "The setting governs where inference and dedicated training run, not where data is stored.",
+          "retrieved": "2026-12-10"
         }
       ]
     },
@@ -2397,28 +2531,29 @@
         "optOut": "not-needed"
       },
       "retention": {
-        "label": "Stored by default; user-deletable",
-        "detail": "Prompts and model responses are stored by default and may be used for product improvements. Users can delete stored data; the live docs do not state an automatic retention period.",
-        "kind": "until-deleted"
+        "label": "None by default (new orgs); storage opt-in",
+        "detail": "New organizations start with ZDR on and prompt storage off. If prompt storage is turned on, Together stores prompts and responses and may use them for product improvement with no stated cut-off. Batch files are kept 7 days; fine-tuning and batch uploads persist under ZDR until deleted. Responses requests are stateless even with store=true.",
+        "kind": "none"
       },
       "zdr": {
-        "label": "Yes — self-serve",
-        "detail": "Organization admins can turn storage off in privacy settings to enable ZDR. The docs say ZDR applies from when enabled; it does not change data processed beforehand.",
+        "label": "Default for new orgs",
+        "detail": "ZDR is the documented default for new organizations, not amended contract text. Passthrough models (Qwen chat and listed image/video models) forward prompts to third-party providers under their own policies and only work with prompt storage and the passthrough toggle both on.",
         "status": "full",
-        "access": "self-serve"
+        "access": "default"
       },
       "location": {
-        "label": "EU available; serverless unpinned",
-        "flag": "❓",
-        "detail": "Private networking and VPC-based deployments can be set up in EU regions. Serverless endpoints do not offer region selection; the cited live docs do not establish their processing region.",
+        "label": "US endpoint for 7 models; EU via dedicated",
+        "flag": "🇺🇸🇪🇺",
+        "detail": "us-api.together.ai keeps inference in the US for seven serverless models; api.together.ai does not guarantee US processing. EU placement requires dedicated or VPC deployments.",
         "regions": [
+          "US",
           "EU"
         ]
       },
       "sourceUrl": "https://www.together.ai/terms-of-service",
       "privacyUrl": "https://www.together.ai/privacy",
-      "sourceDate": "2026-09-30",
-      "notes": "Training sharing is opt-in, but prompt and response storage is on by default and may be used for product improvements. The cited docs describe EU-region private deployments, not serverless region selection.",
+      "sourceDate": "2026-12-10",
+      "notes": "Re-verified 2026-12-10: new organizations now default to ZDR with prompt storage off, but that is product documentation, not contract text; prompt storage permits product-improvement use; passthrough models send data to third parties; batch and fine-tuning files persist; the DPA is request-only. Caution stands. The Trust Center lists 34 subprocessors, including Anthropic, OpenAI, OpenRouter, Perplexity AI and Krea AI.",
       "relatedUrls": [
         "https://www.together.ai/terms-of-service"
       ],
@@ -2431,22 +2566,34 @@
           "retrieved": "2026-09-30"
         },
         {
-          "field": "retention",
-          "url": "https://docs.together.ai/docs/privacy-and-security",
-          "quote": "By default, Together stores the prompts you send and the responses models return, and may use them for product improvements.",
-          "retrieved": "2026-09-30"
-        },
-        {
-          "field": "zdr",
-          "url": "https://docs.together.ai/docs/privacy-and-security",
-          "quote": "Organization admins can turn storage off in privacy settings, which enables zero data retention (ZDR): request content is then not persisted or used for any secondary purpose.",
-          "retrieved": "2026-09-30"
-        },
-        {
           "field": "location",
           "url": "https://docs.together.ai/docs/privacy-and-security",
           "quote": "For customers with data-residency, regulatory, or compliance requirements (for example, GDPR-driven EU-region deployments), Together supports private networking and VPC-based deployments, including in EU regions.",
           "retrieved": "2026-09-30"
+        },
+        {
+          "field": "retention",
+          "url": "https://docs.together.ai/docs/zero-data-retention",
+          "quote": "Together AI enables zero data retention (ZDR) by default for new organizations.",
+          "retrieved": "2026-12-10"
+        },
+        {
+          "field": "retention",
+          "url": "https://docs.together.ai/docs/privacy-and-security",
+          "quote": "When prompt storage is on, Together stores your prompts and model responses and may use them for product improvements.",
+          "retrieved": "2026-12-10"
+        },
+        {
+          "field": "zdr",
+          "url": "https://docs.together.ai/docs/zero-data-retention",
+          "quote": "Together AI enables zero data retention (ZDR) by default for new organizations.",
+          "retrieved": "2026-12-10"
+        },
+        {
+          "field": "location",
+          "url": "https://docs.together.ai/docs/serverless/geo-specific-inference",
+          "quote": "Requests to `us-api.together.ai` keep inference processing in the United States. Requests to `api.together.ai` do not guarantee US processing.",
+          "retrieved": "2026-12-10"
         }
       ]
     },
@@ -3549,7 +3696,7 @@
       "incident": false,
       "training": {
         "label": "On by default; enterprise opt-out",
-        "detail": "Enterprise Data Commitments say customers can opt out of prompts and generations being used to train Cohere models in dashboard settings. Trial/research inputs and outputs may also be used for R&D; enterprise agreements govern enterprise Customer Data.",
+        "detail": "Paid accounts are now governed by a Commercial SaaS Agreement (Nov 30, 2026) that bars training only for Model Vault, ZDR accounts and accounts that opted out, so default SaaS usage still trains; the opt-out is a dashboard setting. Trial keys remain under the 2022 Terms of Use, which also grant a licence that includes sharing API and fine-tuning data with third parties.",
         "default": "on",
         "optOut": "setting"
       },
@@ -3561,28 +3708,28 @@
       },
       "zdr": {
         "label": "Yes — enterprise approval required",
-        "detail": "ZDR is limited to enterprise customers who make additional usage commitments; request it through support. When enabled, prompts and generations are not logged, but usage data is still received.",
+        "detail": "ZDR is limited to enterprise customers who make additional usage commitments; request it through support. When enabled, prompts and generations are not logged, but usage data is still received. Model Vault has ZDR on by default.",
         "status": "full",
         "access": "approval"
       },
       "location": {
-        "label": "Canada, EU + US operations",
-        "flag": "🇨🇦🇪🇺🇺🇸",
-        "detail": "Cohere’s Trust Center describes customer-data transfers from the EU to the US, and its Privacy Policy lists Canada, the United States, and the United Kingdom as transfer destinations. These sources do not promise per-request regional controls.",
+        "label": "US (SaaS); EU / Canada via Model Vault",
+        "flag": "🇺🇸",
+        "detail": "The Trust Center says hosted SaaS runs on Google Cloud in US-Central with no servers outside the US; all 12 subprocessors are US-located. Model Vault adds EU and Canada regions; Encrypted Vault is US-only.",
         "regions": [
-          "CA",
+          "US",
           "EU",
-          "US"
+          "CA"
         ]
       },
-      "sourceUrl": "https://cohere.com/terms-of-use",
+      "sourceUrl": "https://cohere.com/saas-agreement",
       "privacyUrl": "https://cohere.com/privacy",
-      "sourceDate": "2026-09-30",
-      "notes": "Re-verified 2026-09-30 against Cohere Enterprise Data Commitments, Privacy Policy, Security page, and Trust Center. SaaS/trial data can be used for model improvement absent opt-out; enterprise controls and agreements differ. Enterprise ZDR requires approval. SOC 2 Type II and a DPA are available by request; HIPAA BAA is limited to custom model-development engagements, not Cohere-hosted SaaS.",
+      "sourceDate": "2026-12-10",
+      "notes": "Re-verified 2026-12-10: a public DPA (cohere.com/dpa) and a Commercial SaaS Agreement, both dated Nov 30, 2026, now govern paid accounts; trial keys stay under the 2022 Terms of Use. Default SaaS usage still trains unless opted out. HIPAA BAAs cover custom model development only, not hosted SaaS. 12 subprocessors (all US) with a 20-day objection window. The SaaS Agreement lets Cohere amend it unilaterally.",
       "compliance": {
-        "dpa": "on-request",
+        "dpa": "public",
         "soc2": "type2",
-        "hipaaBaa": "enterprise"
+        "hipaaBaa": "none"
       },
       "incidents": [],
       "evidence": [
@@ -3605,22 +3752,22 @@
           "retrieved": "2026-09-30"
         },
         {
-          "field": "location",
-          "url": "https://trustcenter.cohere.com/monitoring",
-          "quote": "Based on the Transfer Impact Assessment, Cohere considers that the transfer of customer data to the US is, taking account of all the circumstances of the transfer, compatible with the GDPR read in light of the Charter of Fundamental Rights of the EU.",
-          "retrieved": "2026-09-30"
+          "field": "training",
+          "url": "https://cohere.com/terms-of-use",
+          "quote": "INCLUDING BY SHARING API DATA AND FINETUNING DATA WITH THIRD PARTIES",
+          "retrieved": "2026-12-10"
         },
         {
           "field": "location",
-          "url": "https://cohere.com/privacy",
-          "quote": "Examples of countries we transfer personal information to include, but are not limited to, Canada, the United States, and the United Kingdom.",
-          "retrieved": "2026-09-30"
+          "url": "https://trustcenter.cohere.com/monitoring",
+          "quote": "Our hosting centers are on Google Cloud Platform servers located in US-Central. We do not use servers outside of the US",
+          "retrieved": "2026-12-10"
         },
         {
           "field": "compliance",
-          "url": "https://cohere.com/enterprise-data-commitments",
-          "quote": "Contact privacy@cohere.com if you are a SaaS Platform customer and need a Data Processing Addendum.",
-          "retrieved": "2026-09-30"
+          "url": "https://cohere.com/dpa",
+          "quote": "This DPA is incorporated into, and is supplemental to the Cohere Commercial SaaS Agreement",
+          "retrieved": "2026-12-10"
         },
         {
           "field": "compliance",
@@ -3631,8 +3778,8 @@
         {
           "field": "compliance",
           "url": "https://trustcenter.cohere.com/monitoring",
-          "quote": "Cohere may execute a Business Associate Agreement (BAA) for custom model development engagements.",
-          "retrieved": "2026-09-30"
+          "quote": "It does not cover Cohere hosted products and applications such as Cohere's SaaS services.",
+          "retrieved": "2026-12-10"
         }
       ]
     },
@@ -3643,53 +3790,45 @@
       "surfaceType": "api",
       "category": "inference",
       "categoryLabel": "Inference",
-      "rating": "clean",
+      "rating": "caution",
       "incident": false,
       "training": {
-        "label": "API data not used for training",
-        "detail": "Mistral’s Privacy and data controls page states that API data is not used for model training and exposes a separate API control to allow or disable training use. Labs models are an exception: data may be used for training regardless of subscription plan or opt-out settings; Feedback is also an exception under the Commercial Terms.",
-        "default": "off",
+        "label": "Default not published; opt-out available",
+        "detail": "The docs sentence 'API data isn't used for model training' is no longer live (the page now redirects to the ZDR guide). The DPA §2.3 authorises Mistral to train as controller 'unless Customer is or has opted-out of training', and the Commercial Terms make training depend on whether each product is opt-in or opt-out by default, without saying which class the API is in. The Admin panel has an API/Studio opt-out toggle, separate from the Vibe (formerly Le Chat) toggle. Labs and Public Preview models train regardless of opt-out or ZDR, and Feedback is always usable.",
+        "default": "tier-dependent",
         "optOut": "setting"
       },
       "retention": {
         "label": "30 days for standard API calls",
-        "detail": "The Privacy Policy says API inputs/outputs are held for the time needed to generate a response plus 30 rolling days for abuse monitoring unless ZDR is active. Exceptions include Agents API data until account termination and Fine-Tuning data until deleted.",
+        "detail": "The Privacy Policy says API inputs/outputs are held for the time needed to generate a response plus 30 rolling days for abuse monitoring unless ZDR is active. Exceptions include Agents API data until account termination and Fine-Tuning data until deleted. The DPA's description of processing gives the retention period as 'the duration of the Agreement', which the Privacy Policy's 30 rolling days does not reconcile.",
         "kind": "fixed",
         "days": 30
       },
       "zdr": {
         "label": "Yes — request and approval required",
-        "detail": "ZDR is available for supported stateless API calls on paid plans. Contact support with a legitimate reason; Mistral reviews and may approve or deny requests. Stateful APIs and products are excluded.",
+        "detail": "ZDR is available on pay-as-you-go for supported stateless API calls (ten named endpoints) on request; Mistral reviews and may approve or deny. Agents, Batch, Files, Conversations, Libraries, Observability, Vibe Work and Labs/Public Preview models are excluded.",
         "status": "full",
         "access": "approval"
       },
       "location": {
-        "label": "Undisclosed",
-        "flag": "❓",
-        "detail": "Mistral identifies its contracting entity as French and the DPA sets transfer safeguards, but the reviewed API documents do not specify the regions where API inputs/outputs are processed or stored.",
-        "regions": []
+        "label": "EU / US regional endpoints; global unpinned",
+        "flag": "🌐",
+        "detail": "api.eu.mistral.ai keeps inference in EU and EFTA data centers and api.us.mistral.ai in the United States, at 1.1x list price; stateful features are unavailable regionally and the control plane is not regional. The global api.mistral.ai endpoint commits to no inference location.",
+        "regions": [
+          "EU",
+          "US",
+          "GLOBAL"
+        ]
       },
-      "sourceUrl": "https://mistral.ai/terms/#terms-of-use",
+      "sourceUrl": "https://legal.mistral.ai/terms/commercial-terms-of-service",
       "privacyUrl": "https://legal.mistral.ai/terms/privacy-policy",
-      "sourceDate": "2026-06-28",
-      "notes": "Re-verified 2026-09-30. Mistral’s official Privacy and data controls content states API data is not used for training and documents a separate API training control; the Help Center confirms an API opt-out toggle. Labs models and Feedback remain exceptions. The docs URL returned 404 on direct fetch during this check, so verify the live route when Mistral restores or redirects it.",
+      "sourceDate": "2026-12-10",
+      "notes": "Re-verified 2026-12-10. Downgraded Clean -> Caution on opacity: the live documents no longer state that API data is not trained on, the DPA permits training unless the customer opts out, and no document says whether the API is opt-in or opt-out by default. Le Chat is now Vibe and Mistral Code is Vibe Code; the consumer Vibe terms exclude Studio and the API, and the two opt-out toggles are separate. Public DPA with 26 subprocessors and a 10-day objection window.",
       "compliance": {
         "dpa": "public"
       },
       "incidents": [],
       "evidence": [
-        {
-          "field": "training",
-          "url": "https://docs.mistral.ai/admin/monitor-comply/privacy-data-controls",
-          "quote": "API: data sent through the API isn't used for model training.",
-          "retrieved": "2026-09-30"
-        },
-        {
-          "field": "training",
-          "url": "https://docs.mistral.ai/admin/monitor-comply/privacy-data-controls",
-          "quote": "allow or disable the use of API calls to train Mistral models.",
-          "retrieved": "2026-09-30"
-        },
         {
           "field": "training",
           "url": "https://help.mistral.ai/en/articles/455207-can-i-opt-out-of-my-input-or-output-data-being-used-for-training",
@@ -3709,16 +3848,46 @@
           "retrieved": "2026-09-30"
         },
         {
-          "field": "location",
-          "url": "https://legal.mistral.ai/terms/data-processing-addendum",
-          "quote": "",
-          "retrieved": "2026-09-30"
-        },
-        {
           "field": "compliance",
           "url": "https://legal.mistral.ai/terms/data-processing-addendum",
           "quote": "This Data Processing Addendum (the “ Data Processing Addendum” or the “ DPA”) forms part of and supplements the Agreement entered into by and between Mistral AI and Customer as of the Effective Date.",
           "retrieved": "2026-09-30"
+        },
+        {
+          "field": "training",
+          "url": "https://legal.mistral.ai/terms/data-processing-addendum",
+          "quote": "unless Customer is or has opted-out of training",
+          "retrieved": "2026-12-10"
+        },
+        {
+          "field": "training",
+          "url": "https://legal.mistral.ai/terms/commercial-terms-of-service",
+          "quote": "the opt-out preferences you selected for other Mistral AI Products (including through zero data retention) does not apply to Labs or Preview Models",
+          "retrieved": "2026-12-10"
+        },
+        {
+          "field": "retention",
+          "url": "https://legal.mistral.ai/terms/data-processing-addendum",
+          "quote": "The period for which the personal data will be retained, or, if that is not possible, the criteria used to determine that period: the duration of the Agreement.",
+          "retrieved": "2026-12-10"
+        },
+        {
+          "field": "zdr",
+          "url": "https://docs.mistral.ai/admin/monitor-comply/zero-data-retention",
+          "quote": "ZDR is available on pay-as-you-go for supported stateless API calls.",
+          "retrieved": "2026-12-10"
+        },
+        {
+          "field": "location",
+          "url": "https://docs.mistral.ai/inference/regional-inference",
+          "quote": "Use the EU regional endpoint to support inference processing within the European Union.",
+          "retrieved": "2026-12-10"
+        },
+        {
+          "field": "location",
+          "url": "https://docs.mistral.ai/inference/regional-inference",
+          "quote": "Mistral does not commit to a specific inference location for requests sent to this endpoint.",
+          "retrieved": "2026-12-10"
         }
       ]
     },
@@ -3920,7 +4089,7 @@
       },
       "retention": {
         "label": "Not stored by default",
-        "detail": "Abuse-detection guide: 'by default, Amazon Bedrock does not store model inputs or outputs.' Unconfigured accounts inherit the model default (ZDR for most models). Named OpenAI/Anthropic frontier models may keep classifier-flagged or all traffic up to 30 days; Claude Fable 5/5.1 require aws_review. Set data_retention_mode none to force ZDR (requests to models that require retention then fail).",
+        "detail": "Retention is a per-Region mode (none, default, aws_review, inherit); an unconfigured Region stays at inherit and falls back to each model's default, which is no storage for most models. aws_review replaced the old provider-sharing mode and does not share content with model providers. Claude Fable 5, 5.1 and 5.2 retain all traffic up to 30 days for automated abuse detection; OpenAI GPT-6 Cyber has no ZDR path. Models that require retention fail closed unless the customer opts in.",
         "kind": "none"
       },
       "zdr": {
@@ -3932,15 +4101,15 @@
       "location": {
         "label": "Customer-selected AWS Regions",
         "flag": "🌐",
-        "detail": "Retention and inference are configured per AWS Region and do not propagate to other Regions. Cross-region inference stores retained I/O in the destination Region where the request is processed. AWS DPA lets the customer specify Region(s), including EEA.",
+        "detail": "Retention and inference are configured per AWS Region and do not propagate to other Regions. With cross-region inference, retained content stays in the source Region even when processing happens elsewhere; flagged content processed in the US or under a global profile is reviewed in the US, EU-processed content in the EU. AWS DPA lets the customer specify Region(s), including EEA.",
         "regions": [
           "GLOBAL"
         ]
       },
       "sourceUrl": "https://aws.amazon.com/service-terms/",
       "privacyUrl": "https://aws.amazon.com/privacy/",
-      "sourceDate": "2026-09-30",
-      "notes": "Re-verified 2026-09-30 against live Bedrock data-retention and abuse-detection user guides, security-compliance, HIPAA eligible-services list (Bedrock listed; updated 3 Sep 2026), and AWS Service Terms DPA incorporation. AgentCore CVEs are product bugs, not customer-data breaches. soc2 type omitted: marketing says 'SOC' without Type 1/2 on the Bedrock page.",
+      "sourceDate": "2026-12-10",
+      "notes": "Re-verified 2026-12-10. Anthropic and OpenAI models are sold by those companies under their own terms, while AWS stores and reviews content; the OpenAI model agreement has no express no-training clause. Training stays off and model providers never receive content, so Clean stands. soc2 type omitted: marketing says SOC without Type 1/2 on the Bedrock page.",
       "compliance": {
         "dpa": "public",
         "hipaaBaa": "available"
@@ -3951,18 +4120,6 @@
           "field": "training",
           "url": "https://aws.amazon.com/bedrock/security-compliance/",
           "quote": "This means your data is not shared with model providers, and is not used to improve the base models.",
-          "retrieved": "2026-09-30"
-        },
-        {
-          "field": "retention",
-          "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/abuse-detection.html",
-          "quote": "This means that by default, Amazon Bedrock does not store model inputs or outputs.",
-          "retrieved": "2026-09-30"
-        },
-        {
-          "field": "zdr",
-          "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/abuse-detection.html",
-          "quote": "This means that by default, Amazon Bedrock does not store model inputs or outputs.",
           "retrieved": "2026-09-30"
         },
         {
@@ -3982,6 +4139,24 @@
           "url": "https://aws.amazon.com/bedrock/security-compliance/",
           "quote": "Finally, Bedrock is in scope for common compliance standards including ISO, SOC, CSA STAR Level 2, is HIPAA eligible, and customers can use Bedrock in compliance with the GDPR.",
           "retrieved": "2026-09-30"
+        },
+        {
+          "field": "retention",
+          "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/data-retention.html",
+          "quote": "A Region you have not configured remains at `inherit` and falls back to each model's default.",
+          "retrieved": "2026-12-10"
+        },
+        {
+          "field": "retention",
+          "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/data-retention.html",
+          "quote": "For Anthropic Claude Fable 5, Claude Fable 5.1, and Claude Fable 5.2, Amazon Bedrock retains all traffic for up to 30 days for automated offline abuse detection.",
+          "retrieved": "2026-12-10"
+        },
+        {
+          "field": "zdr",
+          "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/data-retention.html",
+          "quote": "Setting this mode does not cause your inputs or outputs to be shared with a model provider.",
+          "retrieved": "2026-12-10"
         }
       ]
     },
@@ -4006,8 +4181,8 @@
         "kind": "silent"
       },
       "zdr": {
-        "label": "Yes — approval (modified abuse monitoring)",
-        "detail": "Managed customers may apply to modify abuse monitoring. If approved, 'the data storage and human review process described above is not performed'; automated review can still run at request time. This is an application/approval path, not a self-serve toggle.",
+        "label": "Yes — approval (being phased out)",
+        "detail": "Modified abuse monitoring, the only documented ZDR path, turns off abuse-data storage and human review when approved. It will not be available for models released on or after Nov 1, 2026, beginning on a date to be announced; existing approvals keep it for earlier models. Microsoft has published no replacement.",
         "status": "full",
         "access": "approval"
       },
@@ -4023,8 +4198,8 @@
       },
       "sourceUrl": "https://learn.microsoft.com/en-us/legal/cognitive-services/openai/data-privacy",
       "privacyUrl": "https://privacy.microsoft.com/en-us/privacystatement",
-      "sourceDate": "2026-09-30",
-      "notes": "Re-verified 2026-09-30 on the live Foundry/Azure OpenAI data-privacy page (canonical URL still learn.microsoft.com/legal/cognitive-services/openai/data-privacy). Microsoft Online Services DPA governs processing. HIPAA BAA is in Product Terms for in-scope Azure services. Do not use Microsoft Q&A '30 days' answers — that figure is absent from the current privacy article.",
+      "sourceDate": "2026-12-10",
+      "notes": "Re-verified 2026-09-30 on the live Foundry/Azure OpenAI data-privacy page (canonical URL still learn.microsoft.com/legal/cognitive-services/openai/data-privacy). Microsoft Online Services DPA governs processing. HIPAA BAA is in Product Terms for in-scope Azure services. Do not use Microsoft Q&A '30 days' answers — that figure is absent from the current privacy article. Re-verified 2026-12-10: 'Models sold by Azure' now include Cohere, DeepSeek, Meta, Mistral and xAI collections. Claude is a partner offer sold by Anthropic as independent processor, with a Hosted-on-Anthropic option that may process data outside Azure and outside the chosen geography. The Nov 2026 DPA adds 30 days' notice for AI subprocessors with a right to disable them for six months; SpaceXAI joined the AI subprocessor list in Sep 2026. Clean stands while training stays off, but losing the only ZDR path would cap this row at Guarded once the sunset takes effect.",
       "compliance": {
         "dpa": "public",
         "soc2": "type2",
@@ -4085,6 +4260,12 @@
           "url": "https://learn.microsoft.com/en-us/azure/compliance/offerings/offering-hipaa-us",
           "quote": "To support our customers who are subject to HIPAA compliance, Microsoft will enter into BAAs with its covered entity and business associate customers.",
           "retrieved": "2026-09-30"
+        },
+        {
+          "field": "zdr",
+          "url": "https://learn.microsoft.com/en-us/legal/cognitive-services/openai/data-privacy",
+          "quote": "For models made available on or after November 1, 2026, Modified Abuse Monitoring will no longer be available, beginning on a future date to be announced.",
+          "retrieved": "2026-12-10"
         }
       ]
     },

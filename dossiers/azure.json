@@ -1,0 +1,309 @@
+{
+  "providerId": "azure",
+  "lastUpdated": "2026-12-10",
+  "summary": "The Azure row covers Models sold by Azure, which now means every Azure OpenAI model plus Microsoft's own models and Azure-sold collections from Cohere, DeepSeek, Meta, Mistral and xAI. Microsoft is the processor for that whole family, prompts never reach the model provider, and the abuse-monitoring store is the only retention Microsoft documents. Two December 2026 changes matter. Modified abuse monitoring, the only route to zero retention, will not be available for models released on or after 1 November 2026 and Microsoft has not published what replaces it. And the same catalog now contains Anthropic Claude, where Anthropic is the seller and an independent processor and one deployment option processes prompts on Anthropic's own infrastructure, outside Azure and outside the chosen geography. Training stays off for the Azure-sold family and the rating stays Clean.",
+  "corporate": {
+    "entity": "Microsoft Corporation (direct Azure purchases); Microsoft Ireland Operations Limited for customers contracting in Europe",
+    "jurisdiction": "United States (Washington)",
+    "address": "One Microsoft Way, Redmond, Washington 98052, United States",
+    "governingLaw": "Washington state law and United States federal law under the Microsoft Customer Agreement; separate regional versions are governed by the law of the Microsoft affiliate's headquarters",
+    "disputeResolution": "Customer claims against Microsoft outside Europe go to the state or federal courts in King County, Washington; Europe-only claims go to Ireland",
+    "euUkRep": "Microsoft Ireland Operations Limited (European contracting entity; customer claims against Microsoft entities in Europe alone are heard in Ireland)",
+    "privacyContact": "Microsoft Privacy Response Center; modified abuse monitoring is requested through the Limited Access form and a Microsoft account team"
+  },
+  "sources": [
+    {
+      "title": "Data, privacy, and security for Models sold by Azure in Microsoft Foundry",
+      "url": "https://learn.microsoft.com/en-us/legal/cognitive-services/openai/data-privacy",
+      "role": "privacy",
+      "fetchMethod": "native-md",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Canonical URL still serves the page, now scoped to Models sold by Azure. Change log entry 17 November 2026 covers the Modified Abuse Monitoring programme; no retention period is stated for the abuse-monitoring store."
+    },
+    {
+      "title": "Abuse monitoring for Foundry Models sold by Azure",
+      "url": "https://learn.microsoft.com/en-us/azure/ai-foundry/openai/concepts/abuse-monitoring",
+      "role": "retention",
+      "fetchMethod": "native-md",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Automated review by default, human review only where confidence thresholds are missed or systems are unavailable; modified abuse monitoring requires Limited Access eligibility."
+    },
+    {
+      "title": "Limited access to Azure OpenAI in Microsoft Foundry Models",
+      "url": "https://learn.microsoft.com/en-us/legal/cognitive-services/openai/limited-access",
+      "role": "other",
+      "fetchMethod": "native-md",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Managed customers or eligible programmes only for modified abuse monitoring; repeats the 1 November 2026 sunset for new models."
+    },
+    {
+      "title": "Data, privacy, and security for use of Anthropic Claude models in Microsoft Foundry",
+      "url": "https://learn.microsoft.com/en-us/azure/foundry/responsible-ai/claude-models/data-privacy",
+      "role": "privacy",
+      "fetchMethod": "native-md",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Two hosting options, Hosted on Azure and Hosted on Anthropic infrastructure. Anthropic is seller and independent processor in both; Anthropic DPA and Commercial Terms govern."
+    },
+    {
+      "title": "Foundry Models overview",
+      "url": "https://learn.microsoft.com/en-us/azure/foundry/concepts/foundry-models-overview",
+      "role": "catalog",
+      "fetchMethod": "native-md",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Splits the catalog into Models sold by Azure (Microsoft hosts and sells under Product Terms) and Models from partners and community."
+    },
+    {
+      "title": "Foundry Models sold by Azure",
+      "url": "https://learn.microsoft.com/en-us/azure/foundry/foundry-models/concepts/models-sold-directly-by-azure",
+      "role": "catalog",
+      "fetchMethod": "native-md",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Lists Azure OpenAI, Microsoft MAI models and collections sold by Azure from Cohere, DeepSeek, Meta, Mistral and xAI (documented as SpaceXAI)."
+    },
+    {
+      "title": "Foundry Models from partners and community",
+      "url": "https://learn.microsoft.com/en-us/azure/foundry/foundry-models/concepts/models-from-partners",
+      "role": "catalog",
+      "fetchMethod": "native-md",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "States that partner and community models not sold by Azure are Non-Microsoft Products under the Product Terms; documents the Claude hosting options."
+    },
+    {
+      "title": "Foundry Models FAQ",
+      "url": "https://learn.microsoft.com/en-us/azure/ai-foundry/foundry-models/faq",
+      "role": "faq",
+      "fetchMethod": "native-md",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Says Microsoft acts as processor for prompts and outputs of partner models hosted in Microsoft-managed Azure infrastructure and does not share them with the provider."
+    },
+    {
+      "title": "Terms and conditions for specific Microsoft Foundry Models",
+      "url": "https://learn.microsoft.com/en-us/azure/foundry/responsible-ai/models/model-specific-terms",
+      "role": "terms",
+      "fetchMethod": "native-md",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Additional terms for Llama (700 million monthly active user cap, EU multimodal restriction, attribution), Mistral, Grok and Black Forest Labs models sold by Azure."
+    },
+    {
+      "title": "Microsoft Products and Services Data Protection Addendum",
+      "url": "https://www.microsoft.com/licensing/docs/view/Microsoft-Products-and-Services-Data-Protection-Addendum-DPA",
+      "role": "dpa",
+      "fetchMethod": "browser",
+      "effectiveDate": "2026-11-01",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "November 2026 edition downloaded through the licensing site in a browser session, then extracted from the DOCX. Adds 30-day notice for AI subprocessors with a six-month disable option."
+    },
+    {
+      "title": "Microsoft Online Services Subprocessors",
+      "url": "https://api.servicetrust.microsoft.com/api/v2/downloadDocuments/115f1cb5-7f7b-4a5e-838d-df6d03c84dda",
+      "role": "subprocessors",
+      "fetchMethod": "html",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "PDF dated 10 September 2026. Section 3 is a dedicated Artificial Intelligence Subprocessors list naming Anthropic, GitHub, Fireworks AI, OpenAI OpCo and SpaceXAI."
+    },
+    {
+      "title": "Microsoft Customer Agreement",
+      "url": "https://www.microsoft.com/licensing/docs/documents/download/Microsoft%20Customer%20Agreement.pdf",
+      "role": "terms",
+      "fetchMethod": "html",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Governing law, venue, and order of precedence: DPA, then General Terms, then Product Terms."
+    },
+    {
+      "title": "Data residency in Azure",
+      "url": "https://azure.microsoft.com/en-us/explore/global-infrastructure/data-residency",
+      "role": "other",
+      "fetchMethod": "html",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Geography-based residency, encryption and subprocessor disclosure statements; points to the Online Services Subprocessors List."
+    }
+  ],
+  "matrix": [
+    {
+      "label": "Azure OpenAI and Microsoft models sold by Azure",
+      "processor": "Microsoft (processor under the Microsoft DPA)",
+      "training": "Off. Prompts, completions, embeddings and training data are not used to train foundation models without permission or instruction.",
+      "retention": "Stateless inference. Flagged content may be stored for human abuse review in the resource geography; no period is stated.",
+      "zdr": "Modified abuse monitoring by approval only, and only for models made available before 1 November 2026",
+      "hipaa": "BAA included through the customer agreement for in-scope services",
+      "notes": "Responses API, Assistants threads, stored completions and fine-tuning data persist in the customer's resource and can be deleted by the customer.",
+      "sourceUrl": "https://learn.microsoft.com/en-us/legal/cognitive-services/openai/data-privacy"
+    },
+    {
+      "label": "Cohere, DeepSeek, Meta Llama, Mistral and xAI Grok sold by Azure",
+      "processor": "Microsoft hosts and operates the models; the provider receives contact, transaction and usage information but not prompts",
+      "training": "Off. Microsoft does not share prompts or outputs with the model provider and does not train on them.",
+      "retention": "Same abuse-monitoring store and geography rules as Azure OpenAI",
+      "zdr": "Modified abuse monitoring by approval, subject to the same sunset for new models",
+      "hipaa": "BAA included through the customer agreement for in-scope services",
+      "notes": "Model-specific terms stack on top: Llama adds a 700 million monthly active user cap, an EU multimodal restriction and attribution duties; Mistral and Grok add their own use restrictions.",
+      "sourceUrl": "https://learn.microsoft.com/en-us/azure/foundry/responsible-ai/models/model-specific-terms"
+    },
+    {
+      "label": "Partner models hosted on Microsoft-managed Azure infrastructure (Models-as-a-Service)",
+      "processor": "Microsoft acts as data processor for prompts and outputs",
+      "training": "Off. Neither Microsoft nor the provider trains on the prompts.",
+      "retention": "Abuse-monitoring handling for the Foundry resource; provider receives usage and transaction data only",
+      "zdr": "Same approval path as Azure-sold models when the deployment sits in a Foundry resource",
+      "hipaa": "Depends on the offer; Non-Microsoft Products terms apply",
+      "notes": "The model is a Non-Microsoft Product under the Product Terms even when Microsoft hosts it, so the licence and price come from the provider.",
+      "sourceUrl": "https://learn.microsoft.com/en-us/azure/ai-foundry/foundry-models/faq"
+    },
+    {
+      "label": "Anthropic Claude, Hosted on Azure deployment",
+      "processor": "Anthropic is seller and an independent processor; Microsoft supplies infrastructure and billing",
+      "training": "Off under Anthropic's Commercial Terms",
+      "retention": "Anthropic's DPA governs; prompts and outputs never leave Azure",
+      "zdr": "Not offered through Microsoft's abuse-monitoring approval; depends on Anthropic's own arrangements",
+      "hipaa": "Anthropic's terms govern; Microsoft's BAA does not extend to Anthropic's processing",
+      "notes": "Microsoft shares customer contact, transaction and usage information with Anthropic for marketplace operations.",
+      "sourceUrl": "https://learn.microsoft.com/en-us/azure/foundry/responsible-ai/claude-models/data-privacy"
+    },
+    {
+      "label": "Anthropic Claude, Hosted on Anthropic infrastructure deployment",
+      "processor": "Anthropic (seller, operator and independent processor)",
+      "training": "Off under Anthropic's Commercial Terms",
+      "retention": "Anthropic's DPA governs; data may be processed outside Azure and outside the selected geography",
+      "zdr": "Anthropic's own arrangements only",
+      "hipaa": "Anthropic's terms govern",
+      "notes": "The only model family in the catalog where choosing a deployment option moves prompts out of Azure entirely.",
+      "sourceUrl": "https://learn.microsoft.com/en-us/azure/foundry/responsible-ai/claude-models/data-privacy"
+    },
+    {
+      "label": "Global and DataZone deployment types",
+      "processor": "Microsoft",
+      "training": "Off",
+      "retention": "Data at rest, including the abuse-monitoring store, stays in the customer-designated geography",
+      "zdr": "Unchanged by deployment type",
+      "hipaa": "BAA applies; processing location changes",
+      "notes": "Global may process in any geography where the model is deployed. DataZone stays inside the US or inside the EU, but not inside a single country.",
+      "sourceUrl": "https://learn.microsoft.com/en-us/legal/cognitive-services/openai/data-privacy"
+    },
+    {
+      "label": "Preview models and features",
+      "processor": "Microsoft",
+      "training": "Off for models sold by Azure; preview supplements can add their own terms",
+      "retention": "Preview data may be deleted when the preview ends; the DPA's residency and retention limits do not apply to it",
+      "zdr": "Not guaranteed",
+      "hipaa": "BAA section does not apply unless the preview allows personal data",
+      "notes": "The DPA and the data-privacy page both warn that previews can carry lesser privacy and security measures.",
+      "sourceUrl": "https://www.microsoft.com/licensing/docs/view/Microsoft-Products-and-Services-Data-Protection-Addendum-DPA"
+    }
+  ],
+  "contractGaps": [
+    {
+      "topic": "Modified abuse monitoring is being withdrawn for new models",
+      "severity": "carve-out",
+      "summary": "The only documented route to zero retention stops applying to models released on or after 1 November 2026, on a date Microsoft has not announced, and it will be withdrawn even from customers who already hold an approval. Microsoft says those models move to an updated approach to retention, access and safety monitoring without publishing that approach, so a customer planning a sensitive workload cannot tell today what will apply.",
+      "quote": "For models made available on or after November 1, 2026, Modified Abuse Monitoring will no longer be available, beginning on a future date to be announced.",
+      "contractSource": "https://learn.microsoft.com/en-us/legal/cognitive-services/openai/limited-access",
+      "docSource": "https://learn.microsoft.com/en-us/legal/cognitive-services/openai/data-privacy"
+    },
+    {
+      "topic": "Anthropic is described as both an independent processor and a Microsoft subprocessor",
+      "severity": "conflict",
+      "summary": "The Claude page says Anthropic acts as an independent data processor for prompts and outputs in both hosting options. The Microsoft subprocessor list names Anthropic PBC as an AI subprocessor for Microsoft Online Services, and the FAQ says Microsoft is the processor for prompts in a Foundry resource. A customer cannot tell from these documents whether Anthropic receives prompts under the Microsoft DPA or only under its own.",
+      "quote": "Anthropic is the seller and operator of Claude models in Microsoft Foundry and acts as an independent data processor for prompts and outputs associated with Claude models.",
+      "contractSource": "https://learn.microsoft.com/en-us/azure/foundry/responsible-ai/claude-models/data-privacy",
+      "docSource": "https://api.servicetrust.microsoft.com/api/v2/downloadDocuments/115f1cb5-7f7b-4a5e-838d-df6d03c84dda"
+    },
+    {
+      "topic": "xAI subprocessor locations exceed the geography promise for sold-by-Azure models",
+      "severity": "conflict",
+      "summary": "The sold-by-Azure page promises that prompts are processed within the customer-specified geography unless a Global or DataZone deployment is used. The AI subprocessor list records SpaceXAI processing in Belgium, India, Japan, Saudi Arabia, South Korea, Switzerland, the UAE and the US, which is wider than any single Azure geography. Either the subprocessor entry covers non-inference support work or the residency promise needs a carve-out for xAI-hosted models.",
+      "quote": "Belgium, India, Japan, Saudi Arabia, South Korea, Switzerland, United Arab Emirate, United States",
+      "contractSource": "https://api.servicetrust.microsoft.com/api/v2/downloadDocuments/115f1cb5-7f7b-4a5e-838d-df6d03c84dda",
+      "docSource": "https://learn.microsoft.com/en-us/legal/cognitive-services/openai/data-privacy"
+    },
+    {
+      "topic": "No retention period is stated for the abuse-monitoring store",
+      "severity": "undefined-term",
+      "summary": "Microsoft documents where flagged prompts are stored and who may read them, but not for how long. The DPA's retention section covers Customer Data in Online Services and account wind-down, not the abuse-monitoring data store, so the duration of that store is left to practice rather than contract.",
+      "quote": "The abuse monitoring data store where prompts and completions are stored for human review is logically separated by customer resource",
+      "contractSource": "https://www.microsoft.com/licensing/docs/view/Microsoft-Products-and-Services-Data-Protection-Addendum-DPA",
+      "docSource": "https://learn.microsoft.com/en-us/legal/cognitive-services/openai/data-privacy"
+    },
+    {
+      "topic": "AI subprocessor notice is 30 days, with a disable right instead of a veto",
+      "severity": "gap",
+      "summary": "For ordinary subprocessors the DPA gives six months' notice and a termination right. For subprocessors that support AI functionality it shortens notice to 30 days and replaces the objection route with an ability to disable that subprocessor until at least six months after notice. Not every AI subprocessor offers a switch a customer can actually flip, so the shorter notice can arrive with no practical remedy.",
+      "quote": "for subprocessors that support artificial intelligence functionality, 30 days’ notice with the ability to disable use of that subprocessor until at least 6 months after notice",
+      "contractSource": "https://www.microsoft.com/licensing/docs/view/Microsoft-Products-and-Services-Data-Protection-Addendum-DPA",
+      "docSource": "https://azure.microsoft.com/en-us/explore/global-infrastructure/data-residency"
+    },
+    {
+      "topic": "Partner models sit outside the Microsoft terms even when Azure hosts them",
+      "severity": "carve-out",
+      "summary": "Models from partners and community that Azure does not sell are Non-Microsoft Products. Microsoft's processor commitments and abuse-monitoring approval cover the hosting layer, while the licence, support and, for Claude on Anthropic infrastructure, the processing itself belong to the provider. The same Foundry endpoint therefore carries different data terms per model.",
+      "quote": "Models from partners and community that are not sold by Azure are Non-Microsoft Products under the Product Terms.",
+      "contractSource": "https://learn.microsoft.com/en-us/azure/foundry/foundry-models/concepts/models-from-partners",
+      "docSource": "https://learn.microsoft.com/en-us/azure/ai-foundry/foundry-models/faq"
+    },
+    {
+      "topic": "Previews can carry lesser privacy terms",
+      "severity": "carve-out",
+      "summary": "The DPA excludes previews from its security, GDPR and HIPAA sections unless the preview allows personal data processing, and even then it lifts the residency and retention limits. Several current models and the Claude offers are labelled preview, so a customer adopting them early is outside the protections it relies on for generally available models.",
+      "quote": "Previews may employ lesser or different privacy and security measures than those typically present in the Products and Services.",
+      "contractSource": "https://www.microsoft.com/licensing/docs/view/Microsoft-Products-and-Services-Data-Protection-Addendum-DPA",
+      "docSource": "https://learn.microsoft.com/en-us/legal/cognitive-services/openai/data-privacy"
+    }
+  ],
+  "subprocessors": {
+    "listType": "public",
+    "url": "https://api.servicetrust.microsoft.com/api/v2/downloadDocuments/115f1cb5-7f7b-4a5e-838d-df6d03c84dda",
+    "noticeDays": 30,
+    "summary": "Microsoft publishes a public list dated 10 September 2026 with a dedicated Artificial Intelligence Subprocessors section. Notice is six months for ordinary subprocessors and 30 days for AI subprocessors, where the customer can instead disable that subprocessor for at least six months after notice. The September 2026 revision added SpaceXAI to the AI category.",
+    "namedVendors": [
+      "Anthropic, PBC",
+      "OpenAI OpCo, LLC",
+      "SpaceXAI, LLC",
+      "GitHub, Inc.",
+      "Fireworks AI, Inc.",
+      "Akamai Technologies, Inc.",
+      "Databricks, Inc.",
+      "Red Hat, Inc.",
+      "Redis, Inc.",
+      "TomTom North America, Inc."
+    ]
+  },
+  "changelog": [
+    {
+      "date": "2026-12-10",
+      "title": "Zero-retention approval is sunsetting for new models; Claude joins the catalog",
+      "summary": "Against the 2026-09-30 row: Microsoft will withdraw modified abuse monitoring for models released on or after 1 November 2026, without saying what replaces it, and existing approvals will not carry over to those models. The scope of the privacy page narrowed to Models sold by Azure, which now also covers Cohere, DeepSeek, Meta, Mistral and xAI collections. Anthropic Claude arrived as a partner marketplace offer with two hosting options, one of which processes prompts on Anthropic infrastructure outside Azure. The November 2026 DPA added 30-day AI subprocessor notice, and the September 2026 subprocessor list added SpaceXAI. Training stays off and the rating stays Clean, but the ZDR label now needs a sunset qualifier.",
+      "sourceUrl": "https://learn.microsoft.com/en-us/legal/cognitive-services/openai/data-privacy",
+      "comparedTo": "providers.json sourceDate 2026-09-30",
+      "quotes": [
+        {
+          "label": "Approval survives only for older models",
+          "text": "Modified Abuse Monitoring will continue to apply to models made available before November 1, 2026 for customers with an existing approval, with no change to the functionality provided under that approval."
+        },
+        {
+          "label": "Sunset for new models",
+          "text": "For models made available on or after November 1, 2026, Modified Abuse Monitoring will no longer be available, beginning on a future date to be announced."
+        },
+        {
+          "label": "Claude hosting split",
+          "text": "Data might be processed outside of Azure including outside of your selected Azure geography."
+        },
+        {
+          "label": "New AI subprocessor",
+          "text": "SpaceXAI, LLC Added SpaceXAI, LLC to the “Artificial Intelligence Subprocessors” category."
+        }
+      ]
+    }
+  ]
+}

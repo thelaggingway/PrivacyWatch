@@ -1,0 +1,279 @@
+{
+  "providerId": "cohere",
+  "lastUpdated": "2026-12-10",
+  "summary": "Cohere now runs two contracts in parallel: a 2022 clickwrap Terms of Use that still grants an irrevocable right to use Customer Data to improve the service and share API and fine-tuning data with third parties, and a Commercial SaaS Agreement dated 30 November 2026 that forbids training on inputs and outputs routed through Model Vault, accounts with ZDR, or accounts that have opted out. The Enterprise Data Commitments apply only to paying customers with a card on file, so the trial-versus-paid split the API row hides is contractual, not just operational. A public DPA and a public subprocessor list now exist, Model Vault turns ZDR on by default in the US, EU and Canada, and the trust centre states that SaaS hosting runs on Google Cloud in US-Central with no servers outside the US.",
+  "corporate": {
+    "entity": "Cohere Inc.",
+    "jurisdiction": "Canada (Ontario)",
+    "address": "171 John Street, Suite 200, Toronto, Ontario M5T 1X3, Canada",
+    "governingLaw": "Ontario and applicable federal Canadian law, under both the Terms of Use and the Commercial SaaS Agreement",
+    "disputeResolution": "Exclusive jurisdiction and venue of the courts of Toronto, Ontario; no arbitration clause",
+    "privacyContact": "privacy@cohere.com"
+  },
+  "sources": [
+    {
+      "title": "Terms of Use",
+      "url": "https://cohere.com/terms-of-use",
+      "role": "terms",
+      "fetchMethod": "html",
+      "effectiveDate": "2022-09-07",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Unchanged since 2022. Section 4 grants the broad data licence and third-party sharing right; section 21 sets Ontario law and Toronto venue. Still the document the Enterprise Data Commitments point trial API users to."
+    },
+    {
+      "title": "Cohere Software As A Service Agreement",
+      "url": "https://cohere.com/saas-agreement",
+      "role": "terms",
+      "fetchMethod": "html",
+      "effectiveDate": "2026-11-30",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Section 2(a) lists the four cases in which Cohere will not train on customer content; 11(c) sets 30-day deletion after termination; 12(c) covers ZDR and Model Vault; clause (l) allows unilateral amendment."
+    },
+    {
+      "title": "Privacy Policy",
+      "url": "https://cohere.com/privacy",
+      "role": "privacy",
+      "fetchMethod": "html",
+      "effectiveDate": "2026-05-01",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Splits users into Trial Users and Enterprise Users, describes research use of trial inputs and outputs, and states 30-day retention for Enterprise Users."
+    },
+    {
+      "title": "Data Processing Addendum",
+      "url": "https://cohere.com/dpa",
+      "role": "dpa",
+      "fetchMethod": "html",
+      "effectiveDate": "2026-11-30",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Now published rather than sent on request. Section 6.2 gives a 20-day subprocessor objection window; 12.1 makes the DPA control over the Agreement; Schedule 3 carries the SCC modules."
+    },
+    {
+      "title": "Enterprise Data Commitments",
+      "url": "https://cohere.com/enterprise-data-commitments",
+      "role": "retention",
+      "fetchMethod": "html",
+      "effectiveDate": "2025-12-05",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Scope is limited to commercial paying customers. Sets the 30-day deletion rule, the opt-out toggle and the enterprise-only ZDR policy, and sends trial users to the Terms of Use."
+    },
+    {
+      "title": "Model Training Privacy Notice",
+      "url": "https://cohere.com/model-training-privacy-notice",
+      "role": "other",
+      "fetchMethod": "html",
+      "effectiveDate": "2026-05-01",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Explains what training data contains and states that product inputs are used only where a user has given permission, after de-identification."
+    },
+    {
+      "title": "Cohere Trust Center subprocessors",
+      "url": "https://trustcenter.cohere.com/subprocessors",
+      "role": "subprocessors",
+      "fetchMethod": "browser",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Twelve entries, every one located in the USA. Rendered client-side; the static HTML carries only a shell."
+    },
+    {
+      "title": "Cohere Trust Center monitoring and FAQs",
+      "url": "https://trustcenter.cohere.com/monitoring",
+      "role": "faq",
+      "fetchMethod": "browser",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "States Google Cloud US-Central hosting with no servers outside the US, describes an ephemeral configuration, and limits HIPAA BAAs to custom model development."
+    },
+    {
+      "title": "Model Vault regions",
+      "url": "https://docs.cohere.com/docs/model-vault/regions",
+      "role": "other",
+      "fetchMethod": "html",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "US, EU and Canada regions for Standard Vaults; Encrypted Vaults are US-only for now. Region is fixed at vault creation."
+    },
+    {
+      "title": "Rate limits (trial, production and evaluation keys)",
+      "url": "https://docs.cohere.com/docs/rate-limits",
+      "role": "faq",
+      "fetchMethod": "native-md",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Defines trial keys as free and limited, production keys as paid, and notes that production keys on newer chat variants still carry trial limits."
+    },
+    {
+      "title": "Deployment options overview",
+      "url": "https://docs.cohere.com/docs/deployment-options-overview",
+      "role": "catalog",
+      "fetchMethod": "html",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Sets out the four routes: Cohere SaaS platform, cloud AI services, private cloud VPC and on-premises."
+    }
+  ],
+  "matrix": [
+    {
+      "label": "SaaS API, trial key",
+      "processor": "Cohere",
+      "training": "Inputs and outputs may be used for research and development",
+      "retention": "No published limit; the 30-day rule is written for paying accounts",
+      "zdr": "Not available",
+      "hipaa": "Not covered",
+      "notes": "The Privacy Policy says trial and research environments are not meant for personal data and that Cohere de-identifies before use.",
+      "sourceUrl": "https://cohere.com/privacy"
+    },
+    {
+      "label": "SaaS API, paid account, default settings",
+      "processor": "Cohere",
+      "training": "Permitted unless the account opts out of the dashboard toggle",
+      "retention": "30 days, longer where flagged for misuse or required by law or contract",
+      "zdr": "Request and approval; enterprise customers only",
+      "hipaa": "Excluded; BAAs cover custom model builds only",
+      "notes": "The Enterprise Data Commitments apply here and require a card on file.",
+      "sourceUrl": "https://cohere.com/enterprise-data-commitments"
+    },
+    {
+      "label": "SaaS API with ZDR approved",
+      "processor": "Cohere",
+      "training": "Excluded by the SaaS Agreement while ZDR is enabled",
+      "retention": "No prompts or generations logged; usage metadata still collected",
+      "zdr": "Active once the customer enables it on the correct org ID",
+      "hipaa": "Excluded",
+      "notes": "Cohere may suspend ZDR without notice for policy breaches and expects answers to compliance questions within ten business days.",
+      "sourceUrl": "https://cohere.com/saas-agreement"
+    },
+    {
+      "label": "Model Vault (Standard and Encrypted)",
+      "processor": "Cohere, on dedicated GPU clusters in the chosen region",
+      "training": "Excluded",
+      "retention": "ZDR on by default for vault inference",
+      "zdr": "On by default",
+      "hipaa": "Not published for vault inference",
+      "notes": "US, EU and Canada for Standard Vaults; Encrypted Vaults are US-only for now. Region cannot be changed after creation.",
+      "sourceUrl": "https://docs.cohere.com/docs/model-vault/regions"
+    },
+    {
+      "label": "Private deployment (VPC, on-premises, cloud marketplaces)",
+      "processor": "Cohere or the cloud provider, inside the customer environment",
+      "training": "Excluded; Cohere receives no prompts or generations",
+      "retention": "Controlled entirely by the customer",
+      "zdr": "Not applicable",
+      "hipaa": "Customer-controlled",
+      "notes": "Cohere states that no DPA is required because it never receives the data.",
+      "sourceUrl": "https://docs.cohere.com/docs/deployment-options-overview"
+    },
+    {
+      "label": "North, hosted by Cohere",
+      "processor": "Cohere",
+      "training": "Permitted unless the account opts out",
+      "retention": "30 days for logged prompts and generations",
+      "zdr": "Enterprise approval",
+      "hipaa": "Excluded",
+      "notes": "North is a Cohere product under the SaaS Agreement and the docs publish no separate data-handling page for the hosted form.",
+      "sourceUrl": "https://cohere.com/saas-agreement"
+    },
+    {
+      "label": "North with Model Vault in the customer network",
+      "processor": "Cohere for inference only; customer runs the North control plane",
+      "training": "Excluded",
+      "retention": "ZDR by default for vault inference",
+      "zdr": "On by default",
+      "hipaa": "Customer-controlled",
+      "notes": "Agents, tools, orchestration and data stay in the customer VPC while inference runs on vault endpoints.",
+      "sourceUrl": "https://docs.cohere.com/docs/model-vault/model-vault-with-north"
+    }
+  ],
+  "contractGaps": [
+    {
+      "topic": "The 2022 Terms of Use still allow sharing API data with third parties",
+      "severity": "conflict",
+      "summary": "Section 4 grants Cohere an irrevocable right to use Customer Data to improve its offerings, expressly including sharing API and fine-tuning data with third parties under those parties' own terms. The Enterprise Data Commitments limit training and the 2026 SaaS Agreement forbids it in four cases, but the Commitments send trial API users back to the 2022 Terms.",
+      "quote": "INCLUDING BY SHARING API DATA AND FINETUNING DATA WITH THIRD PARTIES",
+      "contractSource": "https://cohere.com/terms-of-use",
+      "docSource": "https://cohere.com/enterprise-data-commitments"
+    },
+    {
+      "topic": "Trial and paid users get different promises from different documents",
+      "severity": "gap",
+      "summary": "Scope turns on whether a card is on file. Trial keys are governed by the 2022 Terms of Use and the Privacy Policy, while the 30-day deletion rule, the opt-out toggle and ZDR exist only for paying accounts. Nothing tells a trial user what retention applies to their prompts.",
+      "quote": "Our Terms of Use and Privacy Policy apply to data we receive from users using a trial API key to access our SaaS Platform.",
+      "contractSource": "https://cohere.com/enterprise-data-commitments",
+      "docSource": "https://cohere.com/privacy"
+    },
+    {
+      "topic": "Training Models on the routing platform carry a perpetual licence",
+      "severity": "carve-out",
+      "summary": "Models that Cohere labels as Training Models on its AI model routing platform sit outside the no-training promise and come with a perpetual, irrevocable licence over the inputs and outputs sent to them.",
+      "quote": "where a Routed Model is identified on the AI Model Routing Platform as a model where Cohere may use inputs and outputs for training",
+      "contractSource": "https://cohere.com/saas-agreement"
+    },
+    {
+      "topic": "Cohere can amend the SaaS Agreement unilaterally",
+      "severity": "gap",
+      "summary": "The Commercial SaaS Agreement can be changed by Cohere on notice or by posting, effective from the earlier of the two dates. There is no fixed notice period and no customer objection right, unlike the 20 days the DPA gives for a new subprocessor.",
+      "quote": "COHERE MAY UNILATERALLY AMEND THIS AGREEMENT, IN WHOLE OR IN PART",
+      "contractSource": "https://cohere.com/saas-agreement"
+    },
+    {
+      "topic": "HIPAA stops at custom model work",
+      "severity": "carve-out",
+      "summary": "A BAA is available only where Cohere builds a custom model for the customer. It does not reach the SaaS platform, and the trust centre tells enterprise customers not to submit health information there.",
+      "quote": "It does not cover Cohere hosted products and applications such as Cohere's SaaS services.",
+      "docSource": "https://trustcenter.cohere.com/monitoring"
+    }
+  ],
+  "subprocessors": {
+    "listType": "public",
+    "url": "https://trustcenter.cohere.com/subprocessors",
+    "noticeDays": 20,
+    "count": 12,
+    "summary": "Twelve subprocessors, every one listed at a US location, which matches the trust centre statement that hosting runs on Google Cloud in US-Central. The DPA grants general authorisation, keeps Cohere liable for subprocessor breaches, and gives customers 20 days to object on privacy or security grounds.",
+    "namedVendors": [
+      "Google Cloud",
+      "Fullstory",
+      "LaunchDarkly",
+      "New Relic",
+      "Retool",
+      "Sentry IO",
+      "Segment",
+      "Sendgrid",
+      "Vercel",
+      "Salesforce",
+      "Wiz",
+      "Forethought"
+    ]
+  },
+  "changelog": [
+    {
+      "date": "2026-12-10",
+      "title": "Public DPA, a second commercial contract, and ZDR by default in Model Vault",
+      "summary": "Against the September 2026 check, Cohere published a DPA and a Commercial SaaS Agreement, both dated 30 November 2026, so the DPA is no longer request-only and paid accounts are no longer governed by the 2022 clickwrap alone. The SaaS Agreement lists four cases where training is barred, including Model Vault, and Model Vault turns ZDR on by default. Model Vault added EU and Canada regions beside the US, while hosted SaaS still runs on Google Cloud in US-Central. North, Compass and Model Vault now form the product line, and the subprocessor list resolves to twelve US-located vendors.",
+      "sourceUrl": "https://cohere.com/saas-agreement",
+      "comparedTo": "2026-09-30",
+      "quotes": [
+        {
+          "label": "Live (Dec 2026)",
+          "text": "COHERE SHALL NOT TRAIN COHERE MODELS ON CUSTOMER INPUTS OR CUSTOMER OUTPUTS"
+        },
+        {
+          "label": "Live (Dec 2026)",
+          "text": "Except with respect to Model Vault (if applicable), for which ZDR is on by default"
+        },
+        {
+          "label": "Live (Dec 2026)",
+          "text": "Our hosting centers are on Google Cloud Platform servers located in US-Central. We do not use servers outside of the US"
+        },
+        {
+          "label": "Live (Dec 2026)",
+          "text": "Customer shall have twenty (20) days to object"
+        }
+      ]
+    }
+  ]
+}
