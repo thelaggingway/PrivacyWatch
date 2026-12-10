@@ -1,0 +1,279 @@
+{
+  "providerId": "nvidia-api-catalog",
+  "lastUpdated": "2026-12-10",
+  "summary": "The High Risk rating stays on the API Catalog trial: NVIDIA's current trial PDF still says it collects User Content and Generated Content to improve NVIDIA products and services, including AI models, and build.nvidia.com model cards identify the hosted endpoint as a trial governed by that PDF. The same PDF stores User Content for 30 days for certain services and Fine Tuning outputs for 90 days, bars sensitive and regulated content, and requires a separate subscription for production. Paid NIM, DGX Cloud and enterprise software use different instruments; the primary sources fetched do not state a universal default for training on inference prompts in those layers, so paid training and retention must be treated as tier-dependent rather than off.",
+  "corporate": {
+    "entity": "NVIDIA Corporation",
+    "jurisdiction": "United States; the trial terms use Delaware substantive law and provide for JAMS arbitration in Santa Clara County, California",
+    "address": "2788 San Tomas Expressway, Santa Clara, California 95051, United States",
+    "governingLaw": "Federal Arbitration Act and the internal substantive laws of Delaware, without conflict-of-law rules",
+    "disputeResolution": "Informal resolution, small-claims option, binding JAMS arbitration in Santa Clara County, class and jury waivers, and a 30-day arbitration opt-out",
+    "privacyContact": "privacy@nvidia.com; legal notices to legalnotices@nvidia.com"
+  },
+  "sources": [
+    {
+      "title": "NVIDIA API Trial Terms of Service (PDF, version September 19, 2025)",
+      "url": "https://assets.ngc.nvidia.com/products/api-catalog/legal/NVIDIA%20API%20Trial%20Terms%20of%20Service.pdf",
+      "role": "terms",
+      "fetchMethod": "html",
+      "effectiveDate": "2025-09-19",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "The URL in providers.json still serves the same nine-page PDF. Section 3.3 is the product-improvement clause, section 2.4 sets the 30-day and 90-day storage periods, section 1.4 separates trial use from a production subscription, and section 14 covers disputes."
+    },
+    {
+      "title": "build.nvidia.com Nemotron OCR model card",
+      "url": "https://build.nvidia.com/nvidia/nemotron-ocr-v1",
+      "role": "catalog",
+      "fetchMethod": "html",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "A primary build.nvidia.com page calls the hosted service a trial governed by the API Trial Terms, with the model itself under a separate open-model license. This is the link between the catalog surface and the trial PDF; it does not extend those terms to production subscriptions."
+    },
+    {
+      "title": "NVIDIA Privacy Policy",
+      "url": "https://www.nvidia.com/en-us/about-nvidia/privacy-policy/",
+      "role": "privacy",
+      "fetchMethod": "html",
+      "effectiveDate": "2025-09-22",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "The cited URL is unchanged. The policy says NVIDIA is generally located in California and transfers information to the United States, and gives privacy@nvidia.com as the contact."
+    },
+    {
+      "title": "NVIDIA Developer Terms of Use",
+      "url": "https://developer.nvidia.com/legal/terms",
+      "role": "terms",
+      "fetchMethod": "html",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Broader developer-site terms grant NVIDIA a license to use User Content to modify and improve products or services. This is a general site instrument, not a replacement for the API Catalog trial PDF."
+    },
+    {
+      "title": "Service-Specific Terms for NVIDIA DGX Cloud",
+      "url": "https://nvidia.com/en-us/agreements/cloud-services/service-specific-terms-for-nvidia-dgx-cloud.md",
+      "role": "terms",
+      "fetchMethod": "native-md",
+      "effectiveDate": "2025-09-10",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Native Markdown terms say DGX Cloud requires paid Subscription fees and routes User Content handling to the Cloud Services DPA. They also define deletion after termination and a separate proof-of-concept purge rule."
+    },
+    {
+      "title": "NVIDIA Cloud Services Data Processing Addendum",
+      "url": "https://nvidia.com/en-us/agreements/data-processing-addendum/nvidia-cloud-services-data-processing-addendum.md",
+      "role": "dpa",
+      "fetchMethod": "native-md",
+      "effectiveDate": "2025-10-09",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "The page is labelled Last Modified October 09, 2025 and carries a version footer of October 29, 2024. It covers Personal Data in User Content for the Services, requires instruction-based processing, and names cloud subprocessors in Appendix 3."
+    },
+    {
+      "title": "NVIDIA Software License Agreement",
+      "url": "https://nvidia.com/en-us/agreements/enterprise-software/nvidia-software-license-agreement.md",
+      "role": "terms",
+      "fetchMethod": "native-md",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Governs Community and Enterprise software. Section 11 lists telemetry and configuration data collected to improve NVIDIA products and services; it does not state a rule for inference prompts."
+    },
+    {
+      "title": "NVIDIA Product-Specific Terms for AI Products",
+      "url": "https://nvidia.com/en-us/agreements/enterprise-software/product-specific-terms-for-ai-products.md",
+      "role": "terms",
+      "fetchMethod": "native-md",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Defines NVIDIA AI Enterprise and NIMs. Section E allows certain workstation NIMs without a subscription, while other NIM uses need an NVIDIA AI Enterprise Subscription or another NVIDIA program. Section G describes NIM telemetry and an environment-variable opt-out."
+    },
+    {
+      "title": "NIM payload capture documentation",
+      "url": "https://docs.nvidia.com/nim/large-language-models/advanced-use-cases/payload-capture.md",
+      "role": "retention",
+      "fetchMethod": "native-md",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Explains an optional local feature that records exact prompts to JSONL. The canonical path resolves without the version segment."
+    },
+    {
+      "title": "Securely Deploy AI Models with NVIDIA NIM",
+      "url": "https://developer.nvidia.com/blog/securely-deploy-ai-models-with-nvidia-nim",
+      "role": "other",
+      "fetchMethod": "html",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "NVIDIA's technical blog describes NIM as a self-hosted deployment with data kept in the customer's infrastructure. It is product documentation rather than a contract and does not create a no-training promise."
+    }
+  ],
+  "matrix": [
+    {
+      "label": "Free API Catalog trial on build.nvidia.com",
+      "processor": "NVIDIA; a Service Provider where disclosed for an API Service",
+      "training": "On by contract for covered trial traffic: section 3.3 collects User Content and Generated Content to improve NVIDIA products and services, including AI models. No opt-out from that collection appears in the trial PDF.",
+      "retention": "Section 2.4 stores User Content for thirty days from first upload for certain services unless a Subscription is bought, and stores Fine Tuning generated content for ninety days. Section 2.3 otherwise says content is not stored at session end, subject to the section 2.4 and 3.3 logging exceptions.",
+      "zdr": "Not documented. The trial terms contain no ZDR option and expressly allow security, fraud and abuse logging.",
+      "hipaa": "Not supported by the trial terms: protected health information, personal data and sensitive data are barred unless an API Service expressly permits them, and NVIDIA disclaims that its servers are appropriate for such data.",
+      "notes": "Section 1.2 limits access to trial purposes and bars production use. Section 1.4 says a production deployment needs a separate subscription and that subscription terms govern production. This is the surface rated High Risk.",
+      "sourceUrl": "https://assets.ngc.nvidia.com/products/api-catalog/legal/NVIDIA%20API%20Trial%20Terms%20of%20Service.pdf"
+    },
+    {
+      "label": "Fine Tuning API Service under the trial PDF",
+      "processor": "NVIDIA",
+      "training": "The same section 3.3 product-improvement collection applies to Generated Content from the service; the trial PDF states no separate training switch for fine-tuning traffic.",
+      "retention": "Generated Content of the Fine Tuning Service is stored for ninety days from when it is first made available, alongside the thirty-day User Content period, unless the customer buys the appropriate Subscription.",
+      "zdr": "Not documented.",
+      "hipaa": "Not supported by the trial terms; sensitive and regulated data restrictions apply.",
+      "notes": "The ninety-day period is specific to this service. It should not be reported as an API Catalog-wide retention period.",
+      "sourceUrl": "https://assets.ngc.nvidia.com/products/api-catalog/legal/NVIDIA%20API%20Trial%20Terms%20of%20Service.pdf"
+    },
+    {
+      "label": "DGX Cloud paid subscription",
+      "processor": "NVIDIA, with cloud subprocessors listed in the Cloud Services DPA",
+      "training": "Tier-dependent and not stated for inference prompts in the fetched primary terms. The DPA requires NVIDIA to process Personal Data only on customer instructions or as law requires; that duty should not be read as a no-training promise for non-personal prompt content.",
+      "retention": "The DPA requires deletion of Customer Data within ninety days after termination or on written request. DGX Cloud terms let the customer delete User Content, and a support ticket can delete private-registry content. Proof-of-concept data is purged within ninety days after the POC, apart from security data.",
+      "zdr": "Not documented. No zero-retention posture appears in the service terms or DPA.",
+      "hipaa": "The fetched service terms and DPA do not state a HIPAA pathway for DGX Cloud.",
+      "notes": "DGX Cloud is a paid cloud service requiring Subscription fees under separate service-specific terms. It is not governed by the free API Catalog trial PDF.",
+      "sourceUrl": "https://nvidia.com/en-us/agreements/cloud-services/service-specific-terms-for-nvidia-dgx-cloud.md"
+    },
+    {
+      "label": "NIM self-hosted with NVIDIA AI Enterprise or a workstation community license",
+      "processor": "The customer operates the container on infrastructure the customer controls",
+      "training": "Tier-dependent and not stated for inference prompts. The AI Product Terms describe telemetry collected to improve NVIDIA products and services and an environment-variable opt-out; telemetry handling is not a training default for prompts.",
+      "retention": "Inference runs in the customer's environment. Optional payload capture records exact request prompts to JSONL, is disabled by default, and leaves deletion to the operator. No NVIDIA-hosted prompt retention period is stated because NVIDIA does not host this inference path.",
+      "zdr": "Not applicable as a hosted NVIDIA guarantee on this path; the data boundary is the customer's infrastructure.",
+      "hipaa": "No HIPAA commitment appears in the fetched license or product terms.",
+      "notes": "Certain workstation NIMs can be used without a subscription under stated conditions; other NIM uses need an NVIDIA AI Enterprise Subscription or another NVIDIA program. Treat the enterprise software terms as a separate tier from the trial.",
+      "sourceUrl": "https://nvidia.com/en-us/agreements/enterprise-software/product-specific-terms-for-ai-products.md"
+    }
+  ],
+  "contractGaps": [
+    {
+      "topic": "Trial terms collect prompts and outputs for product improvement",
+      "severity": "carve-out",
+      "summary": "Section 3.3 names User Content and Generated Content as data collected to improve NVIDIA products and AI models. There is no opt-out in that clause, so the free hosted tier cannot be treated as private inference.",
+      "quote": "(iv) User Content and Generated Content to improve NVIDIA products and services, including AI models.",
+      "contractSource": "https://assets.ngc.nvidia.com/products/api-catalog/legal/NVIDIA%20API%20Trial%20Terms%20of%20Service.pdf",
+      "docSource": "https://build.nvidia.com/nvidia/nemotron-ocr-v1"
+    },
+    {
+      "topic": "Thirty-day storage applies only to disclosed services",
+      "severity": "gap",
+      "summary": "The storage period is conditional on the API Service and on whether a Subscription was purchased. The trial PDF does not identify every covered service in the document itself, so the 30-day figure is not a catalog-wide promise.",
+      "quote": "For certain API Services, such as the Fine Tuning API Service or as expressly disclosed in the NVIDIA API Catalog, unless you purchase a Subscription from the appropriate Service Provider, NVIDIA will store User Content for thirty (30) days from first upload of User Content",
+      "contractSource": "https://assets.ngc.nvidia.com/products/api-catalog/legal/NVIDIA%20API%20Trial%20Terms%20of%20Service.pdf",
+      "docSource": "https://build.nvidia.com/nvidia/nemotron-ocr-v1"
+    },
+    {
+      "topic": "Production use falls out of the trial terms",
+      "severity": "gap",
+      "summary": "The PDF repeatedly limits trial use and says another subscription governs production. A user who moves a workload out of the trial needs the actual subscription terms before making any training or retention claim.",
+      "quote": "The terms and conditions of your Subscription will govern your production use of the API Service.",
+      "contractSource": "https://assets.ngc.nvidia.com/products/api-catalog/legal/NVIDIA%20API%20Trial%20Terms%20of%20Service.pdf",
+      "docSource": "https://nvidia.com/en-us/agreements/cloud-services/service-specific-terms-for-nvidia-dgx-cloud.md"
+    },
+    {
+      "topic": "Pre-release API services may have weaker privacy controls",
+      "severity": "carve-out",
+      "summary": "Section 1.3 permits pre-release API Services and says their privacy standards can differ from commercial versions. The trial PDF does not require the same controls for every catalog model.",
+      "quote": "may have reduced or different security, privacy, availability, and reliability standards relative to commercial versions of NVIDIA services and content",
+      "contractSource": "https://assets.ngc.nvidia.com/products/api-catalog/legal/NVIDIA%20API%20Trial%20Terms%20of%20Service.pdf",
+      "docSource": "https://developer.nvidia.com/legal/terms"
+    },
+    {
+      "topic": "The trial excludes regulated and personal data",
+      "severity": "carve-out",
+      "summary": "Users agree not to submit confidential, sensitive or regulated data through the API Catalog unless a service expressly permits it. The rating therefore describes what the trial allows, not a sanctioned production data path.",
+      "quote": "include any confidential information, controlled or sensitive data, including protected health information, personal data (unless expressly permitted by an API Service), payment card industry information or sensitive human subject research",
+      "contractSource": "https://assets.ngc.nvidia.com/products/api-catalog/legal/NVIDIA%20API%20Trial%20Terms%20of%20Service.pdf",
+      "docSource": "https://www.nvidia.com/en-us/about-nvidia/privacy-policy/"
+    },
+    {
+      "topic": "NIM telemetry opt-out is not a prompt-training opt-out",
+      "severity": "gap",
+      "summary": "The AI Product Terms list configuration, usage and hardware telemetry for NIM containers and let operators disable it. Those terms do not say whether inference prompt content is used to train models, and the payload-capture guide covers a different, local recording feature.",
+      "quote": "NIM containers that collect telemetry will have environment variables to enable or disable data collection.",
+      "contractSource": "https://nvidia.com/en-us/agreements/enterprise-software/product-specific-terms-for-ai-products.md",
+      "docSource": "https://docs.nvidia.com/nim/large-language-models/advanced-use-cases/payload-capture.md"
+    },
+    {
+      "topic": "Cloud DPA covers Personal Data rather than every prompt",
+      "severity": "gap",
+      "summary": "The DPA incorporated by DGX Cloud terms defines its subject as Personal Data in User Content. Non-personal inference content is not given the same instruction-based processing promise in the documents fetched.",
+      "quote": "This Data Processing Addendum (“DPA”) supplements the Agreement governing NVIDIA’s Processing of Personal Data in User Content uploaded by Customer (“Customer Data”) in connection with Customer’s use of the NVIDIA services that are the subject of the Agreement (the “Services”).",
+      "contractSource": "https://nvidia.com/en-us/agreements/data-processing-addendum/nvidia-cloud-services-data-processing-addendum.md",
+      "docSource": "https://nvidia.com/en-us/agreements/cloud-services/service-specific-terms-for-nvidia-dgx-cloud.md"
+    }
+  ],
+  "subprocessors": {
+    "listType": "public",
+    "url": "https://nvidia.com/en-us/agreements/data-processing-addendum/nvidia-cloud-services-data-processing-addendum.md",
+    "noticeDays": 30,
+    "summary": "Appendix 3 of the Cloud Services DPA names infrastructure providers for DGX Cloud and other NVIDIA cloud services. New subprocessor notice is at least 30 days, with a 30-day termination window. The free API Trial Terms mention third-party service providers for security, fraud and abuse monitoring but do not name them.",
+    "namedVendors": [
+      "Amazon Web Services (AWS)",
+      "Google Cloud Platform (GCP)",
+      "Microsoft Azure Cloud Computing Services (Azure)",
+      "Oracle Cloud Infrastructure (OCI)",
+      "Run.AI Labs, USA"
+    ]
+  },
+  "relays": [
+    {
+      "model": "API Catalog hosted models, including Nemotron OCR",
+      "mode": "Free hosted trial through build.nvidia.com and the NVIDIA API Catalog",
+      "operator": "NVIDIA, with a Service Provider where disclosed for an API Service",
+      "jurisdiction": "The privacy policy says most information is transferred to and stored in the United States; the trial PDF gives no per-model region",
+      "notes": "Section 3.3 of the trial PDF applies to User Content and Generated Content. The build.nvidia.com model card names the trial PDF as its hosted-service terms.",
+      "sourceUrl": "https://build.nvidia.com/nvidia/nemotron-ocr-v1"
+    },
+    {
+      "model": "NIM containers for language and vision models",
+      "mode": "Customer-operated inference under NVIDIA AI Enterprise or a workstation community license",
+      "operator": "The customer",
+      "jurisdiction": "Customer-selected infrastructure and region",
+      "notes": "Optional payload capture is disabled by default and records exact prompts locally when enabled. The enterprise terms do not state a hosted training default for prompt content.",
+      "sourceUrl": "https://docs.nvidia.com/nim/large-language-models/advanced-use-cases/payload-capture.md"
+    },
+    {
+      "model": "DGX Cloud workloads",
+      "mode": "NVIDIA-operated paid cloud subscription",
+      "operator": "NVIDIA with the cloud providers named in DPA Appendix 3",
+      "jurisdiction": "Cloud regions selected for the subscription; the DPA allows transfers needed to operate the Services",
+      "notes": "User Content handling runs through the Cloud Services DPA rather than the API Catalog trial PDF.",
+      "sourceUrl": "https://nvidia.com/en-us/agreements/data-processing-addendum/nvidia-cloud-services-data-processing-addendum.md"
+    }
+  ],
+  "changelog": [
+    {
+      "date": "2026-12-10",
+      "title": "Trial terms unchanged; paid surfaces remain separate",
+      "summary": "Against the providers.json source date of 2026-09-30, the original trial PDF and privacy URL still return the same evidence. The High Risk basis remains section 3.3 product-improvement collection of prompts and outputs. build.nvidia.com pages still label hosted access a trial, while DGX Cloud, NIM and enterprise software have distinct terms that do not state a universal training or retention default for inference prompts. No rating change is warranted.",
+      "sourceUrl": "https://assets.ngc.nvidia.com/products/api-catalog/legal/NVIDIA%20API%20Trial%20Terms%20of%20Service.pdf",
+      "comparedTo": "2026-09-30",
+      "quotes": [
+        {
+          "label": "Trial product improvement",
+          "text": "(iv) User Content and Generated Content to improve NVIDIA products and services, including AI models."
+        },
+        {
+          "label": "Trial retention",
+          "text": "NVIDIA will store User Content for thirty (30) days from first upload of User Content"
+        },
+        {
+          "label": "Separate production contract",
+          "text": "You must have a separate service subscription (“Subscription”) from NVIDIA or a third-party service provider (“Service Provider”) to use the API Service in production or to use the API Service after you have used your available Credits."
+        },
+        {
+          "label": "build.nvidia.com trial scope",
+          "text": "GOVERNING TERMS: The trial service is governed by the NVIDIA API Trial Terms of Service; and the use of this model is governed by the NVIDIA Open Model License Agreement."
+        },
+        {
+          "label": "Paid DGX Cloud scope",
+          "text": "NVIDIA will process Customer’s User Content uploaded, stored or shared for NVIDIA DGX Cloud in accordance with the DPA."
+        }
+      ]
+    }
+  ]
+}

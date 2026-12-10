@@ -3,6 +3,22 @@
 All policy changes, new providers, and corrections are logged here.
 Format: `[YYYY-MM-DD] Provider — what changed — source`
 
+## v1.21.0 — 2026-12-10
+
+**Wave 5: 8 more deep dossiers** (Groq, Cerebras, DeepInfra, Nebius AI, Perplexity API, Meta Model API, NVIDIA API Catalog, Baseten) and **one rating change** (Nebius AI Guarded → Caution). 39 deep dossiers in total.
+
+- **Nebius AI — Guarded → Caution.** The Token Factory Terms (effective 2026-11-30) let Nebius process Input and Output to "train smaller Models used for Speculative Decoding" by default; customers can opt out, and enabling ZDR in account settings switches it off. `training.default` `off` → `on`, `optOut` `not-needed` → `setting`. The Legal Quick Guide says speculative decoding "does not involve training any model"; the binding terms govern, and both quotes are shown. `sourceUrl` → docs.nebius.com/legal/token-factory and `privacyUrl` → docs.nebius.com/legal/privacy; the old Token Factory terms now apply only to customers with a reserve as of 2026-09-15.
+- **Meta Model API — Caution, unchanged.** Terms moved to dev.meta.ai (last updated 2026-12-02). The Discounted tier is now Contributor Services, which train on Content with no per-traffic exclusion; Coding Harness subscriptions default to Contributor regardless of model until the account setting is changed to Standard. Standard Services still do not train. ZDR (Supplemental ZDR Terms, 2026-10-22) can only be enabled by Meta, excludes Contributor Services and covers only eligible models (`zdr.access` `enterprise` → `approval`); its 30-day flagged-content window conflicts with the help page's 2 years.
+- **Baseten — Clean, incident unchanged.** No-training is now contractual (Terms §6.3, including inference logs). The cited docs page was rewritten; evidence now cites the Model APIs overview and async docs (async inputs queue for up to 72 hours, outputs not stored).
+- **DeepInfra — Clean, unchanged.** Terms (2026-10-15) limit Zero Data Retention to models DeepInfra hosts; every partner model (not only Google and Anthropic) follows the partner's terms. The DPA moved to trust.deepinfra.com and could not be fetched.
+- **NVIDIA API Catalog — High Risk, unchanged.** The trial terms (2025-09-19) still allow use of User Content to improve NVIDIA models and 30-day storage. Notes now say the rating covers the free trial; paid and DGX Cloud terms state no training or retention default.
+- **Groq — Guarded; Perplexity API — Caution; unchanged.** Re-verified. Groq's dossier records 2-hour prompt caching, Exa and E2B for built-in tools, and a 30-day vs 180-day deletion conflict between its agreement and DPA. Perplexity's consumer plans default to AI training while the API Terms forbid it.
+- **Cerebras — Clean, unchanged.** `compliance.soc2` `type2` → `silent`: the trust center now lists "SOC 2" with no type and the audit report is available only on request, so Type 2 could not be re-verified. Its dossier records that the Privacy Policy keeps logs until no longer necessary while the support article says chat and transaction logs are not retained, and that Dedicated Inference documents no retention or ZDR terms.
+
+Version 1.20.0 → 1.21.0.
+
+---
+
 ## v1.20.0 — 2026-12-10
 
 **Wave 4: 8 more deep dossiers** (Amazon Bedrock, Azure, Alibaba Qwen, Xiaomi MiMo, Mistral, Cohere, Fireworks AI, Together AI), **China-mainland research for MiniMax**, **one new surface** (`minimax-code-cn`, 98 → 99 rows) and **one rating change** (Mistral Clean → Caution). 31 deep dossiers in total.

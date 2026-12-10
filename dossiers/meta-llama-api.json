@@ -1,0 +1,307 @@
+{
+  "providerId": "meta-llama-api",
+  "lastUpdated": "2026-12-10",
+  "summary": "Meta's Model API splits training by model tier, not by customer: Standard Models carry a no-training promise, Contributor Models may train on Content, and a Coding Harness subscription starts on the Contributor side whatever model is selected. The Terms were rewritten on 2 December 2026 and now call the training tier Contributor, while the Data Commitments page still calls it Discounted, so the public documents disagree on the name. Retention has no ordinary maximum: Meta keeps Content as needed for the service, legal compliance, its own content-use rights, policy flags and safety review. Zero data retention now has full Supplemental Terms rather than the August blog's early sales request, but Meta must enable it, it is off by default, and it does not reach Contributor Services. The consumer product is a separate contract: Meta AI runs under the Meta AIs Terms and the Meta Privacy Policy, which list people's interactions with AI features as data used to train AI at Meta, with no self-serve training opt-out.",
+  "corporate": {
+    "entity": "Meta Platforms, Inc.",
+    "jurisdiction": "United States (California; headquarters in Menlo Park)",
+    "address": "1601 Willow Road, Menlo Park, CA 94025, United States",
+    "governingLaw": "California, excluding conflict-of-laws rules, for the Model API Terms",
+    "disputeResolution": "AAA arbitration with a class-action waiver and a 30-day opt-out; court claims go to the Northern District of California or San Mateo County",
+    "euUkRep": "Meta Platforms Ireland Limited is the contracting entity for the European Region",
+    "privacyContact": "Meta Privacy Center at facebook.com/privacy/center"
+  },
+  "sources": [
+    {
+      "title": "Meta Model API Terms of Service",
+      "url": "https://dev.meta.ai/legal/terms-of-service",
+      "role": "terms",
+      "fetchMethod": "browser",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Last updated December 2, 2026. Section 5.1 bars training for Standard Services; 6.1 permits it for Contributor Services; 3.3 makes a Coding Harness subscription Contributor by default; 4.4 sets retention; Exhibit C covers Hosted Platforms. The old ai.developer.meta.com address now redirects here."
+    },
+    {
+      "title": "Meta Model API Data Commitments",
+      "url": "https://dev.meta.ai/legal/commitments",
+      "role": "retention",
+      "fetchMethod": "browser",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Undated page. Still uses Discounted Services and says a customer may upgrade to Standard. Does not mention Contributor Services, so it lags the December 2 Terms."
+    },
+    {
+      "title": "Meta Global Processor Terms",
+      "url": "https://www.facebook.com/legal/terms/Meta-Global-Processor-Terms",
+      "role": "dpa",
+      "fetchMethod": "browser",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Last updated March 20, 2026. General processor terms with jurisdiction-specific addenda and a Global Data Transfer Addendum. Section 2.1 covers return or deletion within 30 days of termination; 4.3 authorises affiliates and listed subprocessors; 4.1 lets Meta update the terms unilaterally."
+    },
+    {
+      "title": "Meta Model API Sub-processor List",
+      "url": "https://dev.meta.ai/legal/subprocessors",
+      "role": "subprocessors",
+      "fetchMethod": "browser",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Last updated December 1, 2026. Eight named vendors with processing locations: AWS worldwide, Oracle in the US, Indonesia and Malaysia, Google Cloud worldwide, Firmus in Australia, Nebius in Finland, CoreWeave and NScale in the US, and Sentry in the US."
+    },
+    {
+      "title": "Supplemental Zero Data Retention Terms",
+      "url": "https://dev.meta.ai/legal/zero-data-retention-terms",
+      "role": "zdr",
+      "fetchMethod": "browser",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Last updated October 22, 2026. ZDR is off by default and enabled only by Meta at account level; it applies to Standard Services only and excludes Contributor Services. Flagged content may be kept up to 30 days."
+    },
+    {
+      "title": "Does Model API support Zero Data Retention?",
+      "url": "https://dev.meta.ai/help/policies-and-privacy/zero-data-retention",
+      "role": "faq",
+      "fetchMethod": "browser",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Help page without a visible date. Says ZDR cannot be turned on from the web UI and lists the features it disables. Its policy-violation retention figure is up to 2 years, which conflicts with the 30 days in the ZDR Terms."
+    },
+    {
+      "title": "Model Designation and Geographic Use Policy",
+      "url": "https://dev.meta.ai/legal/geographic-use-policy",
+      "role": "other",
+      "fetchMethod": "browser",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Last updated December 8, 2026. Lists Standard and Contributor Models, makes Coding Harness Contributor by default, and sets model-specific and territory restrictions."
+    },
+    {
+      "title": "Meta AIs Terms of Service",
+      "url": "https://www.facebook.com/legal/ai-terms",
+      "role": "terms",
+      "fetchMethod": "browser",
+      "effectiveDate": "2026-05-13",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Effective May 13, 2026. Governs Meta AI in Meta Products, separate from the Model API. Says interactions may be retained and reviewed, and points to access, deletion and correction rights but publishes no training toggle."
+    },
+    {
+      "title": "Meta Privacy Policy",
+      "url": "https://www.facebook.com/privacy/policy/",
+      "role": "privacy",
+      "fetchMethod": "browser",
+      "effectiveDate": "2026-07-23",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Effective July 23, 2026. The AI at Meta section uses interactions with AI features to develop and improve AI at Meta for Meta Products and third parties, and sets retention case by case with no fixed period."
+    },
+    {
+      "title": "AI at Meta: Transparency about our training data",
+      "url": "https://transparency.meta.com/features/ai-at-meta-training-data",
+      "role": "other",
+      "fetchMethod": "browser",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "States that information used to develop and improve AI at Meta includes people's interactions with AI features, and that datasets used to train AI at Meta are built from those sources. This is the clearest consumer training statement."
+    },
+    {
+      "title": "Manage your information on Meta AI and Vibes",
+      "url": "https://www.meta.com/help/artificial-intelligence/1771195753735844",
+      "role": "faq",
+      "fetchMethod": "browser",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Updated three weeks before retrieval. Lists export, public-vibe removal and chat and media deletion as the Meta AI controls. It publishes no training toggle."
+    },
+    {
+      "title": "How to manage your Muse data",
+      "url": "https://www.meta.com/help/artificial-intelligence/2225571704857152",
+      "role": "faq",
+      "fetchMethod": "browser",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Separate Muse agent. Training is on by default and the Help improve our AI models toggle applies to past and future Muse interactions. The page is scoped to Muse, not Meta AI."
+    },
+    {
+      "title": "Build with Muse Code (zero data retention paragraph)",
+      "url": "https://dev.meta.ai/resources/blog/build-with-muse-code",
+      "role": "other",
+      "fetchMethod": "browser",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "The August 2026 blog the row cites for ZDR. Still live and still says Meta is beginning to accept requests, but it predates the October 22 Supplemental ZDR Terms and is no longer the operative description."
+    }
+  ],
+  "matrix": [
+    {
+      "label": "Standard Services (Standard Models)",
+      "processor": "Meta Platforms, Inc. or Meta Platforms Ireland Limited",
+      "training": "Off: Meta will not use Content from Standard Services to train Meta Models",
+      "retention": "As needed for the service, law, Meta's content-use rights, policy flags and safety review; no maximum stated",
+      "zdr": "Available only after Meta enables it for the account",
+      "hipaa": "Not published for the Model API",
+      "notes": "Standard Models listed in the geographic policy include Muse Spark 1.1, 1.2 and 1.3, Muse Ember, Muse Image, Muse Voice Transcribe and SAM 3.1. No processing country is stated; the subprocessor list shows worldwide, US, EU and APAC locations, which is not a residency commitment.",
+      "sourceUrl": "https://dev.meta.ai/legal/terms-of-service"
+    },
+    {
+      "label": "Contributor Services (Contributor Models)",
+      "processor": "Meta Platforms, Inc. or Meta Platforms Ireland Limited",
+      "training": "On: Meta may train, develop, evaluate and improve its models on Content",
+      "retention": "As needed, including for training and policy review; no maximum stated",
+      "zdr": "Excluded",
+      "notes": "Contributor Models are Muse Spark 1.2 Contributor and 1.3 Contributor. Meta disassociates Content from the account and API key before training but may review it for safety first.",
+      "sourceUrl": "https://dev.meta.ai/legal/terms-of-service"
+    },
+    {
+      "label": "Coding Harness subscription",
+      "processor": "Meta Platforms, Inc. or Meta Platforms Ireland Limited",
+      "training": "Contributor by default, whatever model is selected; changing the account setting moves future traffic to Standard",
+      "retention": "Follows the tier in force when the request is sent",
+      "zdr": "Excluded while on Contributor",
+      "notes": "The setting is prospective. Content already sent to Contributor stays under the training terms after the switch.",
+      "sourceUrl": "https://dev.meta.ai/legal/terms-of-service"
+    },
+    {
+      "label": "ZDR-enabled organisation, Standard Services only",
+      "processor": "Meta Platforms, Inc. or Meta Platforms Ireland Limited",
+      "training": "Standard rules apply; ZDR does not reach Contributor",
+      "retention": "No Content stored at rest after the response, except flagged content",
+      "zdr": "Enabled by Meta at organisation level; not self-serve",
+      "notes": "The ZDR Terms allow up to 30 days for flagged content; the help page says up to 2 years. Stateful requests, background mode, file uploads and web search are rejected.",
+      "sourceUrl": "https://dev.meta.ai/legal/zero-data-retention-terms"
+    },
+    {
+      "label": "Hosted Platform access (for example Microsoft)",
+      "processor": "The platform provider, not Meta",
+      "training": "Excluded; Meta does not receive Content",
+      "retention": "Set by the platform agreement",
+      "zdr": "Not applicable to Meta",
+      "notes": "Exhibit C says Meta does not use Content accessed through a Hosted Platform to train or improve its models. The platform provider processes it under its own agreement.",
+      "sourceUrl": "https://dev.meta.ai/legal/terms-of-service"
+    },
+    {
+      "label": "Meta AI consumer (app and Meta Products)",
+      "processor": "Meta Platforms, Inc.",
+      "training": "On: interactions with AI features are listed as data used to train AI at Meta",
+      "retention": "Case by case for as long as needed; no fixed period",
+      "zdr": "Not offered as a consumer control",
+      "notes": "The Meta AI help page lists export, public-vibe removal and chat deletion, not a training toggle. Muse, a separate agent, has its own data-controls toggle. Search terms may go to unnamed partners. Private Processing chats are unreadable by Meta.",
+      "sourceUrl": "https://www.facebook.com/legal/ai-terms"
+    },
+    {
+      "label": "Llama open-weight models, self-hosted",
+      "processor": "The user or hosting provider",
+      "training": "Not applicable; Meta receives no Content",
+      "retention": "Controlled by the operator",
+      "zdr": "Not applicable",
+      "notes": "The Model API Terms do not govern self-hosted Llama weights, which carry their own licence.",
+      "sourceUrl": "https://dev.meta.ai/legal/terms-of-service"
+    }
+  ],
+  "contractGaps": [
+    {
+      "topic": "The Terms and the Data Commitments use different tier names",
+      "severity": "conflict",
+      "summary": "The December 2 Terms now call the training tier Contributor Services and make Coding Harness Contributor by default. The Data Commitments page still describes Discounted Services, says a customer may upgrade to Standard, and never mentions Contributor. A reader cannot tell whether the two pages describe the same tier.",
+      "quote": "Discounted Services: Meta may use your Content, including Inputs and Outputs, to train, develop, evaluate, and improve Meta's AI models, products, and services.",
+      "contractSource": "https://dev.meta.ai/legal/terms-of-service",
+      "docSource": "https://dev.meta.ai/legal/commitments"
+    },
+    {
+      "topic": "Two retention periods for flagged content under ZDR",
+      "severity": "conflict",
+      "summary": "The Supplemental ZDR Terms allow flagged content to be kept for up to 30 days unless a longer period is needed. The help page says up to 2 years. The contractual ZDR Terms state the shorter period, but the help page gives a materially longer one without reconciling them.",
+      "quote": "If a request is flagged for an Acceptable Use Policy violation, Meta may retain the associated inputs and outputs for up to 2 years",
+      "contractSource": "https://dev.meta.ai/legal/zero-data-retention-terms",
+      "docSource": "https://dev.meta.ai/help/policies-and-privacy/zero-data-retention"
+    },
+    {
+      "topic": "Zero data retention cannot rescue a Contributor account",
+      "severity": "carve-out",
+      "summary": "ZDR applies only to Standard Services. Contributor Services are excluded outright, so enabling ZDR does not change the training or retention position for a Contributor model or a Coding Harness subscription left on its default.",
+      "quote": "ZDR does not apply to Contributor Services or to any Content processed using Contributor Models",
+      "contractSource": "https://dev.meta.ai/legal/zero-data-retention-terms",
+      "docSource": "https://dev.meta.ai/legal/terms-of-service"
+    },
+    {
+      "topic": "Coding Harness starts on the training tier",
+      "severity": "carve-out",
+      "summary": "A Coding Harness subscription is Contributor by default regardless of which model the customer selects. The switch to Standard is prospective only, so code sent before the change remains under the training terms. This is the easiest way for a commercial customer to train Meta by accident.",
+      "quote": "you are considered to be using the Contributor Services by default regardless of which Meta Model you select",
+      "contractSource": "https://dev.meta.ai/legal/terms-of-service"
+    },
+    {
+      "topic": "The consumer product sits outside the Model API contract",
+      "severity": "gap",
+      "summary": "The Model API Terms are written for commercial use and do not govern Meta AI in Meta Products. Meta AI has its own terms and privacy policy, and those documents say interactions with AI features are used to train AI at Meta. The API row cannot answer the consumer question.",
+      "quote": "The Services are intended for your commercial use, except where Meta expressly makes the Services available for personal or consumer use",
+      "contractSource": "https://dev.meta.ai/legal/terms-of-service",
+      "docSource": "https://www.facebook.com/legal/ai-terms"
+    },
+    {
+      "topic": "No subprocessor objection window and unilateral updates",
+      "severity": "gap",
+      "summary": "The MGPT authorises Meta affiliates and listed subprocessors without a notice or objection period, and lets Meta update the terms unilaterally. That is weaker than the ten-day objection right Perplexity gives for ordinary subcontractors, though the Meta list is short and public.",
+      "quote": "Company waives any objection to the means and manner of Company's acceptance of this MGPT",
+      "contractSource": "https://www.facebook.com/legal/terms/Meta-Global-Processor-Terms"
+    },
+    {
+      "topic": "Consumer search partners are unnamed",
+      "severity": "gap",
+      "summary": "Meta AI may send search terms based on a chat to select search partners, but the terms do not name them or link a list. A consumer cannot tell which third party receives the query, and the terms say those queries are not connected to the account.",
+      "quote": "Meta may share certain information with select partners, like search engines",
+      "docSource": "https://www.facebook.com/legal/ai-terms"
+    },
+    {
+      "topic": "Meta AI has no training toggle while the separate Muse agent does",
+      "severity": "gap",
+      "summary": "The Meta AI help page lists export, public-vibe removal and chat deletion as the controls, and the terms say interactions with AIs improve AI at Meta. No training toggle is published. Muse, a separate agent with its own help centre, does have a Help improve our AI models toggle that also applies to past interactions. A consumer could reasonably assume the Muse control covers Meta AI, and the pages do not say that it does.",
+      "quote": "From here, you can export your information, remove all public vibes, or delete all chats and media.",
+      "contractSource": "https://www.facebook.com/legal/ai-terms",
+      "docSource": "https://www.meta.com/help/artificial-intelligence/1771195753735844"
+    }
+  ],
+  "subprocessors": {
+    "listType": "public",
+    "url": "https://dev.meta.ai/legal/subprocessors",
+    "count": 8,
+    "summary": "Eight named subprocessors with processing locations, last updated December 1, 2026. The MGPT grants general authorisation to Meta affiliates and to subprocessors listed in the applicable terms, with no notice period and no customer objection right. The list is short because most capacity comes from dedicated GPU providers rather than a long SaaS vendor chain.",
+    "namedVendors": [
+      "Amazon Web Services",
+      "Oracle (Oracle Cloud Infrastructure)",
+      "Google Cloud Platform",
+      "Firmus Technologies",
+      "Nebius Group",
+      "CoreWeave",
+      "NScale",
+      "Functional Software (Sentry)"
+    ]
+  },
+  "changelog": [
+    {
+      "date": "2026-12-10",
+      "title": "Tier rename, a full ZDR contract, and the consumer training default",
+      "summary": "Against the September 30 2026 row, the Model API Terms were rewritten on December 2 2026 and now call the training tier Contributor while the older page uses Discounted. Coding Harness is Contributor by default. The Data Commitments page still uses Discounted, so the two public pages disagree. ZDR is no longer just an August blog sales request: the October 22 Supplemental Terms define account-level enablement, exclude Contributor, and set a 30-day flagged-content window that the help page states as 2 years. The source address moved from ai.developer.meta.com to dev.meta.ai. Separately, Meta AI's consumer terms and privacy policy list interactions with AI features as training data, with no self-serve opt-out.",
+      "sourceUrl": "https://dev.meta.ai/legal/terms-of-service",
+      "comparedTo": "2026-09-30",
+      "quotes": [
+        {
+          "label": "Live (Dec 2026)",
+          "text": "Meta may use your Content to train, develop, evaluate, and improve Meta’s artificial intelligence models, products, and services."
+        },
+        {
+          "label": "Live (Dec 2026)",
+          "text": "you are considered to be using the Contributor Services by default regardless of which Meta Model you select"
+        },
+        {
+          "label": "Live (Dec 2026)",
+          "text": "ZDR is not enabled by default."
+        },
+        {
+          "label": "Live (Dec 2026)",
+          "text": "The information we use to develop and improve AI at Meta includes a mix of publicly available data, licensed data and information from Meta’s products and services."
+        }
+      ]
+    }
+  ]
+}

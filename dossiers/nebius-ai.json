@@ -1,0 +1,372 @@
+{
+  "providerId": "nebius-ai",
+  "lastUpdated": "2026-12-10",
+  "summary": "Nebius moves from Guarded to Caution: its binding Token Factory terms let it train small speculative-decoding draft models on inputs and outputs by default, with a self-serve opt-out through ZDR, even though its Legal Quick Guide calls this not training. Token Factory terms moved on September 28 into the Nebius Services Agreement plus Token Factory Supplemental Terms effective November 30, and the older Token Factory Terms of Service now apply only to customers with an active reserve as of September 15. The supplemental terms allow Nebius to store inputs and outputs and to train speculative-decoding models from them, subject to the DPA, and offer an opt-out in onboarding or by email. The DPA confirms no training on customer content except when the customer requests fine-tuning, limits retention without ZDR to speculative decoding, and states that ZDR covers supported chat content but not metadata, observability data, or existing backups. Region handling is now explicit: public endpoints have no regional guarantee, dedicated endpoints are pinned to a chosen region as a contractual commitment, fine-tuning is processed in the customer's region but stored in the EU, and observability metrics are stored in the EU.",
+  "corporate": {
+    "entity": "Nebius B.V. for customers outside the United States and Israel; Nebius Inc. for US Token Factory customers who registered on or after September 15, 2026; Nebius Israel Ltd. for Israeli Token Factory customers with a committed volume who registered on or after September 15, 2026",
+    "jurisdiction": "Netherlands; Dutch law with disputes in the Amsterdam courts. US contracting entity: Delaware law with JAMS arbitration in New York. Israeli contracting entity: Israeli law with courts in Tel Aviv",
+    "address": "Nebius B.V., Schiphol Boulevard 165, 1118 BG Schiphol, the Netherlands; privacy office at Burgerweeshuispad 101, 1076ER Amsterdam, the Netherlands",
+    "parentEntity": "Nebius Group N.V. (NASDAQ: NBIS), named by the Token Factory Legal Quick Guide as the publicly listed parent and by the Privacy Policy as the controller with its listed subsidiaries",
+    "governingLaw": "Laws of the Netherlands unless the Order Form says otherwise; Delaware for the US entity",
+    "disputeResolution": "Courts of Amsterdam; JAMS arbitration in New York with a class-action waiver for the US entity",
+    "privacyContact": "privacy@nebius.com; DPO Marina Benassi Coslovi; tokenfactory-support@nebius.com for Token Factory opt-out requests"
+  },
+  "sources": [
+    {
+      "title": "Nebius Services Agreement",
+      "url": "https://docs.nebius.com/legal/agreement",
+      "role": "terms",
+      "fetchMethod": "native-md",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Master agreement for AI Cloud and Token Factory. Section 10 limits use of Customer Data to performing the agreement; section 16.11 deletes Customer Data within 72 hours of termination; section 17 sets the contracting entity by country; section 20.12 ranks the DPA above service-specific terms."
+    },
+    {
+      "title": "Token Factory Supplemental Terms",
+      "url": "https://docs.nebius.com/legal/token-factory",
+      "role": "terms",
+      "fetchMethod": "native-md",
+      "effectiveDate": "2026-11-30",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Effective November 30, 2026. Section 6.1 allows storing and training speculative-decoding models from inputs and outputs; section 6.4 provides the opt-out; section 2.10 governs fine-tuning and distillation; section 8.4 excludes the SLA."
+    },
+    {
+      "title": "Token Factory Terms of Service",
+      "url": "https://docs.tokenfactory.nebius.com/legal/terms-of-service",
+      "role": "terms",
+      "fetchMethod": "native-md",
+      "effectiveDate": "2026-08-20",
+      "retrieved": "2026-12-10",
+      "status": "embedded",
+      "notes": "The URL cited in providers.json now redirects here. A notice limits these terms to Token Factory customers with an active reserve as of September 15, 2026; all other customers are governed by the Services Agreement from September 28, 2026."
+    },
+    {
+      "title": "Nebius Privacy Policy",
+      "url": "https://docs.nebius.com/legal/privacy",
+      "role": "privacy",
+      "fetchMethod": "native-md",
+      "effectiveDate": "2026-11-26",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "The URL cited in providers.json redirects here. Covers controller scope, retention, storage in the EU, Iceland, the UK, Israel, and the United States, Standard Contractual Clauses, EU-US Data Privacy Framework, and the DPO."
+    },
+    {
+      "title": "Data Processing Agreement",
+      "url": "https://docs.nebius.com/legal/dpa",
+      "role": "dpa",
+      "fetchMethod": "native-md",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Incorporated into the Services Agreement. Section 4.3 gives 15 days' subprocessor notice; section 6.1 sets processing location; section 7 covers return and deletion; Annex 3 carries the Token Factory training and retention qualifications."
+    },
+    {
+      "title": "Token Factory subprocessor list",
+      "url": "https://docs.nebius.com/legal/sub-processors_tofa",
+      "role": "subprocessors",
+      "fetchMethod": "native-md",
+      "effectiveDate": "2026-09-23",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Effective September 23, 2026. Lists Nebius Group entities and external providers with processing locations and transfer mechanisms; public endpoints display the current processing location per model."
+    },
+    {
+      "title": "Token Factory Legal Quick Guide",
+      "url": "https://docs.tokenfactory.nebius.com/legal/legal-quick-guide",
+      "role": "faq",
+      "fetchMethod": "html",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Plain-language summary of the contract. Covers ZDR scope, default speculative-decoding retention stored in Finland, public and dedicated regions, fine-tuning locations, subprocessor notice, and parent company. States that it does not amend the Terms, DPA, or Privacy Policy."
+    },
+    {
+      "title": "HIPAA Implementation Guideline",
+      "url": "https://docs.nebius.com/legal/hipaa",
+      "role": "other",
+      "fetchMethod": "native-md",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Requires a signed BAA. Chat and completions APIs are eligible only with ZDR; fine-tuning, batch inference, embeddings, file upload, and dataset management are outside scope by default."
+    },
+    {
+      "title": "Data deletion in Nebius AI Cloud",
+      "url": "https://docs.nebius.com/overview/data-deletion",
+      "role": "retention",
+      "fetchMethod": "native-md",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Applies to AI Cloud resources: suspended tenants are deleted after 60 days and AI Cloud technical and security logs are kept 24 months. Does not describe Token Factory inference content."
+    },
+    {
+      "title": "Public Serverless Endpoints",
+      "url": "https://docs.tokenfactory.nebius.com/public-serverless",
+      "role": "other",
+      "fetchMethod": "native-md",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Public endpoints show a current processing region such as eu-north1 or us-central1, that region can change without notice, and a regional URL does not guarantee where requests are processed."
+    },
+    {
+      "title": "Dedicated endpoints overview and control plane",
+      "url": "https://docs.tokenfactory.nebius.com/ai-models-inference/dedicated-endpoints/overview",
+      "role": "other",
+      "fetchMethod": "native-md",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Dedicated endpoints fix the deployment region. The control and data plane page names eu-north1, eu-west1, and us-central1 base URLs."
+    },
+    {
+      "title": "Inference observability",
+      "url": "https://docs.tokenfactory.nebius.com/ai-models-inference/observability",
+      "role": "retention",
+      "fetchMethod": "native-md",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Metrics are collected in the region where inference runs but eventually stored in the eu-north region, and are removed when the project is deleted. No fixed retention period is given."
+    },
+    {
+      "title": "Post-training overview and custom speculator",
+      "url": "https://docs.tokenfactory.nebius.com/post-training/overview",
+      "role": "retention",
+      "fetchMethod": "native-md",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Supervised fine-tuning on full weights or LoRA adapters and custom speculator training. No dataset retention period is stated."
+    },
+    {
+      "title": "Data Lab datasets",
+      "url": "https://docs.tokenfactory.nebius.com/data-lab/datasets",
+      "role": "retention",
+      "fetchMethod": "native-md",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Datasets can be uploaded or connected from S3-compatible storage without a raw-data copy, and historical chat completions can be imported unless ZDR was enabled."
+    }
+  ],
+  "matrix": [
+    {
+      "label": "Public serverless inference, ZDR not enabled",
+      "processor": "Nebius, with inference capacity from listed subprocessors such as RunPod, BoostRun, Shadeform, and Axe Compute",
+      "training": "By default, inputs and outputs may be stored and used to train smaller models for speculative decoding; opt out through ZDR. No other training on customer content",
+      "retention": "Inputs and outputs may be stored for speculative decoding with no stated maximum period; the quick guide says that data is stored in Finland",
+      "zdr": "Off by default; the supplemental terms require an opt-out through onboarding or email to tokenfactory-support@nebius.com",
+      "hipaa": "Chat and completions are eligible only with ZDR and a signed BAA",
+      "notes": "The Region field shows Global and the processing location can change without notice. Request metadata and observability data are kept regardless of ZDR.",
+      "sourceUrl": "https://docs.tokenfactory.nebius.com/legal/legal-quick-guide"
+    },
+    {
+      "label": "Public serverless inference, ZDR enabled",
+      "processor": "Nebius, with inference capacity from listed subprocessors",
+      "training": "No training, fine-tuning, or improvement of any model, whether Nebius or third-party",
+      "retention": "Supported chat-completion request and response content is not retained after the request; metadata, observability data, and existing backups remain",
+      "zdr": "Organization-wide, covering all projects and endpoints; enabling it may reduce inference speed",
+      "hipaa": "Required configuration for PHI in chat and completions under a BAA",
+      "notes": "Data Lab cannot import inference logs made while ZDR was on, which confirms that stored chat history exists only outside ZDR.",
+      "sourceUrl": "https://docs.nebius.com/legal/dpa"
+    },
+    {
+      "label": "Dedicated endpoints",
+      "processor": "Nebius, in the region selected by the customer",
+      "training": "The DPA no-training rule applies; speculative decoding can be disabled through ZDR or opt-out",
+      "retention": "Inference data plane stays in the selected region with no multi-region failover; observability metrics are stored in the eu-north region; no content retention period is stated",
+      "zdr": "Organization-level ZDR applies; the region commitment comes from DPA section 6.1",
+      "hipaa": "Subject to the BAA and the covered-capability list",
+      "notes": "Dedicated endpoint data-plane regions are eu-north1, eu-west1, and us-central1. Custom weights are supported for eligible models.",
+      "sourceUrl": "https://docs.tokenfactory.nebius.com/ai-models-inference/dedicated-endpoints/control-data-plane"
+    },
+    {
+      "label": "Fine-tuning and distillation",
+      "processor": "Nebius",
+      "training": "Nebius may use customer datasets to fine-tune or distill a model for that customer, and fine-tuned models are accessible only to the customer that created them",
+      "retention": "All datasets, artifacts, and model outputs are stored exclusively in EU data centers; no deletion period is stated, and Nebius may delete a model with 3 days' notice",
+      "zdr": "ZDR covers inference content, not uploaded datasets; opt-out preferences may affect service-specific deletion",
+      "hipaa": "Fine-tuning is outside HIPAA scope unless separately approved",
+      "notes": "EU customers are processed in EU data centers; US customers are processed in US data centers but all data is stored in the EU. No regional selection is offered.",
+      "sourceUrl": "https://docs.tokenfactory.nebius.com/legal/legal-quick-guide"
+    },
+    {
+      "label": "Batch inference",
+      "processor": "Nebius",
+      "training": "The DPA no-training rule applies to customer content",
+      "retention": "No batch retention period is documented; the HIPAA guideline treats batch as a storage capability outside scope by default",
+      "zdr": "Not described; ZDR is documented for supported chat-completion content, and batch is not named",
+      "hipaa": "Outside HIPAA scope unless separately approved",
+      "notes": "Batch inference appears only in the HIPAA guideline's eligibility table; the Token Factory documentation index has no batch guide.",
+      "sourceUrl": "https://docs.nebius.com/legal/hipaa"
+    },
+    {
+      "label": "Data Lab datasets and inference-log import",
+      "processor": "Nebius",
+      "training": "Datasets can be reused for fine-tuning; the same no-training rule applies to content the customer has not uploaded for training",
+      "retention": "Uploaded or S3-connected datasets persist until the customer deletes them; no automatic period is stated",
+      "zdr": "ZDR does not apply to uploaded datasets; inference logs created under ZDR are unavailable for import",
+      "hipaa": "Dataset management is outside HIPAA scope by default",
+      "notes": "S3-connected datasets are used without creating an additional raw-data copy.",
+      "sourceUrl": "https://docs.tokenfactory.nebius.com/data-lab/datasets"
+    },
+    {
+      "label": "Third-party models served by Token Factory",
+      "processor": "Nebius as host; model providers named in each model card",
+      "training": "The DPA no-training rule extends to third parties; each model's EULA is incorporated by reference",
+      "retention": "Same ZDR and speculative-decoding handling as Nebius-hosted models; EULAs may impose separate conditions",
+      "zdr": "ZDR covers supported chat content regardless of the model provider",
+      "hipaa": "Model cards and the covered-capability list determine eligibility",
+      "notes": "The supplemental terms says a model provider can require Nebius to suspend access to a model after an EULA violation.",
+      "sourceUrl": "https://docs.nebius.com/legal/token-factory"
+    },
+    {
+      "label": "Account data and post-termination deletion",
+      "processor": "Nebius Group N.V. and its listed subsidiaries as controller",
+      "training": "No training use is stated for account data",
+      "retention": "Account data is kept as needed for the purposes described, for legal obligations, or for fraud prevention, with no fixed period other than 18 months for partially obscured KYC identification copies",
+      "zdr": "Not applicable; controller data is outside ZDR",
+      "hipaa": "Covered by the BAA where applicable",
+      "notes": "The Services Agreement deletes Customer Data within 72 hours of termination and keeps data 60 days during suspension.",
+      "sourceUrl": "https://docs.nebius.com/legal/privacy"
+    }
+  ],
+  "contractGaps": [
+    {
+      "topic": "Speculative-decoding storage has no stated maximum",
+      "severity": "undefined-term",
+      "summary": "Without ZDR, the supplemental terms lets Nebius store inputs and outputs and train smaller speculative-decoding models from them. Neither the contract, the DPA, nor the quick guide gives a retention period, and the quick guide says only that the data is stored in Finland.",
+      "quote": "Nebius may access, use, host, cache, store, copy, modify, and otherwise process Input and Output to (a) provide, maintain, monitor, protect, and support the Services, Token Factory Service or (b) train smaller Models used for Speculative Decoding.",
+      "contractSource": "https://docs.nebius.com/legal/token-factory",
+      "docSource": "https://docs.tokenfactory.nebius.com/legal/legal-quick-guide"
+    },
+    {
+      "topic": "ZDR leaves metadata, observability, and backups in place",
+      "severity": "carve-out",
+      "summary": "The DPA narrows ZDR to supported chat-completion content. Request metadata and observability data are retained outside ZDR, deletions do not purge existing backups, and observability metrics are stored in the eu-north region even for endpoints in other regions.",
+      "quote": "Zero Data Retention is configured at the Nebius Token Factory organization level for the supported inference content described above; request metadata and observability data are retained and are not covered by Zero Data Retention.",
+      "contractSource": "https://docs.nebius.com/legal/dpa",
+      "docSource": "https://docs.tokenfactory.nebius.com/ai-models-inference/observability"
+    },
+    {
+      "topic": "Public endpoints carry no regional guarantee",
+      "severity": "gap",
+      "summary": "The DPA, the quick guide, and the public endpoint docs all say the processing region for public endpoints can change without notice, and a regional base URL does not pin it. A customer who needs a fixed region must buy a dedicated endpoint.",
+      "quote": "For public endpoints, the regions where a model is available can change without notice. We don't guarantee that a public endpoint will keep processing requests in the region shown.",
+      "contractSource": "https://docs.nebius.com/legal/dpa",
+      "docSource": "https://docs.tokenfactory.nebius.com/public-serverless"
+    },
+    {
+      "topic": "Fine-tuning data is always stored in the EU",
+      "severity": "carve-out",
+      "summary": "US customers have fine-tuning jobs processed in US data centers but all datasets, artifacts, and outputs stored in the EU. No regional selection is offered, so a customer who needs fine-tuning data to stay in the United States cannot get that from this product.",
+      "quote": "Processing for US customers: fine-tuning jobs submitted by US users are processed in US data centers, but all data is stored in the EU.",
+      "contractSource": "https://docs.nebius.com/legal/token-factory",
+      "docSource": "https://docs.tokenfactory.nebius.com/legal/legal-quick-guide"
+    },
+    {
+      "topic": "The Terms URL cited in providers.json now serves a reserve-only contract",
+      "severity": "gap",
+      "summary": "The old Token Factory Terms of Service URL redirects to a page whose notice limits it to customers with an active reserve as of September 15, 2026. Everyone else is governed by the Services Agreement plus the supplemental terms, so the row's source URL no longer points at the live contract for new customers.",
+      "quote": "These Terms of Service apply exclusively to Nebius Token Factory customers who have an active reserve as of September 15, 2026, and shall remain in effect for those customers until the expiration of their respective reserve period.",
+      "contractSource": "https://docs.tokenfactory.nebius.com/legal/terms-of-service",
+      "docSource": "https://docs.nebius.com/legal/agreement"
+    },
+    {
+      "topic": "Opt-out is the inverse of a self-serve toggle",
+      "severity": "conflict",
+      "summary": "The Terms of Service URL still describes opting out through an onboarding form or an email request, and the quick guide and DPA now describe ZDR as an organization setting. A customer who follows the older document could expect email handling where the current docs describe a setting, and the row's evidence mixes both.",
+      "quote": "If Customer prefers that Nebius (i) does not store Customer’s Inputs and Outputs for the purposes of providing the Services, or (ii) does not collect and process them for Speculative Decoding, Customer may opt out at any time.",
+      "contractSource": "https://docs.nebius.com/legal/token-factory",
+      "docSource": "https://docs.tokenfactory.nebius.com/legal/legal-quick-guide"
+    }
+  ],
+  "subprocessors": {
+    "listType": "public",
+    "url": "https://docs.nebius.com/legal/sub-processors_tofa",
+    "noticeDays": 15,
+    "count": 23,
+    "summary": "The Token Factory list effective September 23, 2026 names seven Nebius Group entities and eight external infrastructure providers, plus eight service-operations vendors. It is not a static list: the applicable subprocessors depend on the model, endpoint type, processing location, and whether support is requested. The DPA gives 15 days' notice and a right to object.",
+    "namedVendors": [
+      "Nebius Inc.",
+      "Nebius B.V.",
+      "Nebius Israel Ltd.",
+      "Nebius DC Oy",
+      "Nebius UK Ltd.",
+      "Nebius CZ s.r.o.",
+      "Nebius GmbH",
+      "Nebius AI Spain S.L.U.",
+      "Nebius France SAS",
+      "Tech Hub IL Ltd.",
+      "EdTech Plus Tech d.o.o. Beograd",
+      "RunPod Inc.",
+      "BoostRun, LLC",
+      "Shadeform, Inc.",
+      "Axe Compute Inc.",
+      "Microsoft Corporation (Sentinel)",
+      "Functional Software, Inc. (Sentry)",
+      "Hubspot, Inc.",
+      "Atlassian Pty Ltd. (Jira)",
+      "Slack Technologies, LLC"
+    ]
+  },
+  "relays": [
+    {
+      "model": "Public serverless models such as DeepSeek, Qwen, GLM, Kimi, and Gemma",
+      "mode": "Nebius-hosted inference, public endpoint",
+      "operator": "Nebius",
+      "jurisdiction": "Global region, dynamically chosen among Nebius data centers such as eu-north1 and us-central1; speculative-decoding storage in Finland",
+      "notes": "The endpoint card shows the current processing region, and the region can change without notice.",
+      "sourceUrl": "https://docs.tokenfactory.nebius.com/public-serverless"
+    },
+    {
+      "model": "Models deployed on dedicated endpoints",
+      "mode": "Nebius-hosted dedicated capacity",
+      "operator": "Nebius",
+      "jurisdiction": "The region selected by the customer: eu-north1, eu-west1, or us-central1",
+      "notes": "DPA section 6.1 makes the region a contractual commitment with no automatic overflow.",
+      "sourceUrl": "https://docs.tokenfactory.nebius.com/ai-models-inference/dedicated-endpoints/control-data-plane"
+    },
+    {
+      "model": "Third-party models and their EULAs",
+      "mode": "Model served through Token Factory",
+      "operator": "Nebius as host; the model provider named in the model card",
+      "jurisdiction": "Follows the endpoint region; the provider can require suspension after an EULA breach",
+      "notes": "The supplemental terms incorporates EULAs and lets a model provider ask Nebius to suspend access.",
+      "sourceUrl": "https://docs.nebius.com/legal/token-factory"
+    },
+    {
+      "model": "Inference capacity from external providers",
+      "mode": "Subprocessed compute for public or dedicated endpoints",
+      "operator": "RunPod, BoostRun, Shadeform, or Axe Compute",
+      "jurisdiction": "Iceland, the United States, or Canada depending on the provider, as listed in the subprocessor table",
+      "notes": "Which subprocessor applies depends on the model, endpoint type, and processing location.",
+      "sourceUrl": "https://docs.nebius.com/legal/sub-processors_tofa"
+    }
+  ],
+  "changelog": [
+    {
+      "date": "2026-12-10",
+      "title": "Token Factory moves into the Services Agreement and publishes explicit regional rules",
+      "summary": "Against the 2026-09-30 provider row, the Token Factory Terms of Service URL now redirects to a reserve-only contract. New customers are governed by the Nebius Services Agreement and Token Factory Supplemental Terms effective November 30, 2026, which allow speculative-decoding training subject to the DPA and describe the opt-out as onboarding or email. The DPA now states the ZDR carve-outs for metadata, observability, and backups, and the quick guide sets out public, dedicated, and fine-tuning region behavior. The training promise and Guarded rating hold.",
+      "sourceUrl": "https://docs.nebius.com/legal/token-factory",
+      "comparedTo": "2026-09-30",
+      "quotes": [
+        {
+          "label": "No training except customer-requested fine-tuning",
+          "text": "Nebius Token Factory does not use Customer Content to train, fine-tune or improve models for Nebius or any third party, except as directed by the Customer to perform a Customer-requested fine-tuning or post-training operation."
+        },
+        {
+          "label": "ZDR carve-out",
+          "text": "Supported deletions remove applicable data from active storage but do not individually purge existing backup copies."
+        },
+        {
+          "label": "Public region",
+          "text": "The processing location is decided dynamically, is not tied to any single data center, and can change at any time without prior notice."
+        },
+        {
+          "label": "Fine-tuning storage",
+          "text": "regardless of customer origin (EU, US, or other regions), all fine-tuning datasets, artifacts, and model outputs are stored exclusively in EU data centers."
+        },
+        {
+          "label": "Contracting entity",
+          "text": "The contracting entity is part of the Nebius group, whose publicly listed parent company is Nebius Group N.V. (NASDAQ: NBIS)."
+        }
+      ]
+    }
+  ]
+}

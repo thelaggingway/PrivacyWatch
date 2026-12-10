@@ -1,0 +1,370 @@
+{
+  "providerId": "groq",
+  "lastUpdated": "2026-12-10",
+  "summary": "Groq keeps its Guarded rating. The Groq Services Agreement still bars using Inputs or Outputs to train or fine-tune any model, and the Your Data page still says inference content is not retained by default, with reliability and abuse logs capped at 30 days and a self-serve Zero Data Retention switch that disables batch, fine-tuning, and LoRA. The December 2026 review added detail rather than relief: prompt caching holds prefixes in volatile memory and expires them after two hours, built-in browser search is powered by Exa, code execution runs in an E2B sandbox, and the public subprocessor list now names 18 vendors including both. ZDR remains an opt-in control instead of the default, the Agreement qualifies it as a setting for eligible customers while the docs say all customers, and Groq describes US-only GCP storage while the DPA permits transfers to other countries.",
+  "corporate": {
+    "entity": "Groq LLC",
+    "jurisdiction": "United States; Groq LLC contracts for customers in the Americas, Asia, and Oceania under California law, with Groq UK Limited and Groq Limited as separate contracting parties",
+    "address": "P.O. Box 1778, Mountain View, California 94042, United States",
+    "governingLaw": "California law and controlling United States federal law for Groq LLC customers; England and Wales for Groq UK Limited customers in Europe, the Middle East, or Africa outside Saudi Arabia; Saudi law for Groq Limited",
+    "disputeResolution": "Sixty-day informal resolution, then the exclusive courts named for the contracting party: Santa Clara County, California for Groq LLC, London for Groq UK Limited, and binding Saudi Center for Commercial Arbitration arbitration in Riyadh with three arbitrators for Groq Limited",
+    "euUkRep": "EU: DP-Dock GmbH, Attn: Groq LLC, Ballindamm 39, 20095 Hamburg, Germany. UK: DP Data Protection Services UK Ltd., Attn: Groq LLC, 16 Great Queen Street, Covent Garden, London, WC2B 5AH. Contact: groq@gdpr-rep.com",
+    "privacyContact": "Groq LLC, P.O. Box 1778, Mountain View, CA 94042, USA; Groq Limited, 8476 Al Raidah Tower, Second Floor, King Fahad Road, Riyadh 12363-4228, Saudi Arabia"
+  },
+  "sources": [
+    {
+      "title": "Groq Services Agreement",
+      "url": "https://console.groq.com/docs/legal/services-agreement",
+      "role": "terms",
+      "fetchMethod": "native-md",
+      "effectiveDate": "2026-06-22",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Native markdown from the .md endpoint, headed Last Modified: June 22, 2026. Section 4.2 carries the training ban and the ZDR sentence, section 3.6 excludes Beta Services from the DPA and BAA, section 11.5 sets 30-day deletion, and section 16 names the three contracting parties and their forums."
+    },
+    {
+      "title": "Groq Customer Data Processing Addendum",
+      "url": "https://console.groq.com/docs/legal/customer-data-processing-addendum",
+      "role": "dpa",
+      "fetchMethod": "native-md",
+      "effectiveDate": "2025-10-15",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Native markdown headed Effective: October 15, 2025. Section 6 sets a 72-hour breach notice, section 7 sets 15 days of subprocessor notice with a 15-day objection, section 8 permits transfers beyond the US, and section 10 allows up to 180 days for deletion."
+    },
+    {
+      "title": "Your Data in GroqCloud",
+      "url": "https://console.groq.com/docs/your-data",
+      "role": "retention",
+      "fetchMethod": "native-md",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "The page cited in providers.json. Native markdown confirms default non-retention, 30-day reliability logs, ZDR eligibility for all customers, the product-level summary table, and US GCP bucket storage."
+    },
+    {
+      "title": "Groq Privacy Policy",
+      "url": "https://groq.com/privacy-policy",
+      "role": "privacy",
+      "fetchMethod": "html",
+      "effectiveDate": "2025-11-12",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Effective November 12, 2025. Applies to the websites and to controller-side account data, and states that Customer Data on GroqCloud is governed by the Services Agreement and DPA instead. Names the EU and UK representatives and the postal contacts."
+    },
+    {
+      "title": "Groq Trust Center subprocessors",
+      "url": "https://trust.groq.com/subprocessors",
+      "role": "subprocessors",
+      "fetchMethod": "browser",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Rendered in a live browser session. The table reports 18 subprocessors and names Exa and Tavily for search and FoundryLabs (e2b) for sandboxed code execution."
+    },
+    {
+      "title": "Prompt Caching",
+      "url": "https://console.groq.com/docs/prompt-caching",
+      "role": "retention",
+      "fetchMethod": "native-md",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Native markdown. Caching is automatic on supported models, runs on volatile memory, and expires cached prefixes after two hours without use."
+    },
+    {
+      "title": "Groq Batch API",
+      "url": "https://console.groq.com/docs/batch",
+      "role": "retention",
+      "fetchMethod": "native-md",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Native markdown. Processing windows run from 24 hours to 7 days, and input, intermediate, and result files are kept up to 30 days."
+    },
+    {
+      "title": "LoRA inference",
+      "url": "https://console.groq.com/docs/lora",
+      "role": "retention",
+      "fetchMethod": "native-md",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Native markdown. Groq offers LoRA inference only, with no first-party LoRA fine-tuning. Uploaded adapters are Customer Data stored for the life of the service and the feature is unavailable on regional or sovereign endpoints."
+    },
+    {
+      "title": "Browser Search",
+      "url": "https://console.groq.com/docs/browser-search",
+      "role": "other",
+      "fetchMethod": "native-md",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Native markdown. Server-side tool that runs automatically and is powered by Exa."
+    },
+    {
+      "title": "Code Execution",
+      "url": "https://console.groq.com/docs/code-execution",
+      "role": "other",
+      "fetchMethod": "native-md",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Native markdown. Runs generated Python in ephemeral sandboxes powered by Foundry Labs (E2B) with no external network access."
+    },
+    {
+      "title": "Supported Models",
+      "url": "https://console.groq.com/docs/models",
+      "role": "catalog",
+      "fetchMethod": "native-md",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Native markdown. Production and preview model tables list Meta, OpenAI, and other open-weight families, all hosted by Groq. The Agreement points to this page for the AI Model Terms that govern third-party offerings."
+    },
+    {
+      "title": "Service Tiers",
+      "url": "https://console.groq.com/docs/service-tiers",
+      "role": "other",
+      "fetchMethod": "native-md",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Native markdown. Performance, on-demand, flex, and auto tiers. The page says nothing about retention or training differing by tier."
+    },
+    {
+      "title": "Performance Tier",
+      "url": "https://console.groq.com/docs/performance-tier",
+      "role": "other",
+      "fetchMethod": "native-md",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Native markdown. Enterprise-only provisioned throughput with a 99.9% availability SLA and three supported models."
+    },
+    {
+      "title": "GCP Private Service Connect",
+      "url": "https://console.groq.com/docs/security/gcp-private-service-connect",
+      "role": "other",
+      "fetchMethod": "native-md",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Native markdown. Enterprise plan required, with Groq exposing its API as PSC published services in Google Cloud for private connectivity."
+    },
+    {
+      "title": "Security Onboarding",
+      "url": "https://console.groq.com/docs/production-readiness/security-onboarding",
+      "role": "other",
+      "fetchMethod": "native-md",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Native markdown. TLS 1.2 or newer for API traffic, API key handling guidance, and a section on customer-side logging that advises against logging raw responses."
+    }
+  ],
+  "matrix": [
+    {
+      "label": "Serverless inference on the on-demand tier",
+      "processor": "Groq on its own LPU infrastructure",
+      "training": "Contractually barred: Groq may not use Inputs or Outputs to train or fine-tune any model without explicit customer permission",
+      "retention": "Inference content is not retained by default; reliability and abuse logs of inputs and outputs can be kept up to 30 days unless the organization turns them off; usage metadata is always collected and excludes customer content",
+      "zdr": "Available as a self-serve organization setting, off by default",
+      "hipaa": "A separate Business Associate Addendum is published; no BAA was read in this review",
+      "notes": "No tier-specific retention or training difference is published: neither the Your Data page nor the billing and service tier docs describe one. This is the tier most integrations use.",
+      "sourceUrl": "https://console.groq.com/docs/your-data"
+    },
+    {
+      "label": "Zero Data Retention enabled",
+      "processor": "Groq",
+      "training": "The training ban is unchanged; ZDR narrows access rather than broadening permitted use",
+      "retention": "Groq stops logging customer data for reliability and abuse monitoring, leaving usage metadata that excludes content",
+      "zdr": "Full on the reliability and abuse path; organization admins can apply it globally or per feature",
+      "hipaa": "A BAA would need to be signed separately",
+      "notes": "Turning ZDR on disables features that need stored state, so batch, fine-tuning, and LoRA stop working. The Agreement describes the setting as available to eligible customers while the docs say all customers can enable it.",
+      "sourceUrl": "https://console.groq.com/docs/your-data"
+    },
+    {
+      "label": "Batch API",
+      "processor": "Groq",
+      "training": "The training ban applies to all Inputs and Outputs, including batch files",
+      "retention": "Input, intermediate, and result files are stored up to 30 days and can be deleted sooner by the customer; a job must finish inside a window of 24 hours to 7 days",
+      "zdr": "Unavailable under ZDR because the feature needs stored state",
+      "hipaa": "No batch-specific BAA was found",
+      "notes": "Batch does not accept the service tier parameter and runs on separate limits from synchronous traffic.",
+      "sourceUrl": "https://console.groq.com/docs/batch"
+    },
+    {
+      "label": "Fine-tuning and LoRA adapters",
+      "processor": "Groq",
+      "training": "Customer fine-tuning updates the selected model for that customer; Groq's ban on training its own models still applies, and the Agreement limits Customer Training Data use to providing the service",
+      "retention": "Model weights and training datasets are kept until the customer deletes them; uploaded LoRA adapters stay stored for as long as the organization uses the service",
+      "zdr": "Unavailable under ZDR because the feature needs stored state",
+      "hipaa": "No training-specific BAA was found",
+      "notes": "Groq runs LoRA inference only and requires adapters fine-tuned elsewhere on an exact supported base model. The LoRA page says the feature is unavailable on regional or sovereign endpoints, which no other reviewed page documents.",
+      "sourceUrl": "https://console.groq.com/docs/lora"
+    },
+    {
+      "label": "Prompt caching",
+      "processor": "Groq",
+      "training": "No training use is described for cached prefixes",
+      "retention": "Prefix computation is held in volatile memory and expires after two hours without use; caching runs automatically on supported models",
+      "zdr": "Described as volatile-only storage that expires automatically; the ZDR page does not list caching as a disabled feature",
+      "hipaa": "No caching-specific statement was found",
+      "notes": "Because cache hits depend on a matching prefix, a shared system prompt can produce shared cache behaviour across requests. The docs present caching as a privacy-preserving speed feature rather than as stored data.",
+      "sourceUrl": "https://console.groq.com/docs/prompt-caching"
+    },
+    {
+      "label": "Built-in browser search and code execution",
+      "processor": "Exa for web search; Foundry Labs (E2B) for sandboxed Python",
+      "training": "Not addressed for either tool",
+      "retention": "Not documented for either provider; Exa receives the search work and E2B runs ephemeral sandboxes with no external network access",
+      "zdr": "The ZDR setting covers Groq's own reliability logging and does not describe these third-party paths",
+      "hipaa": "Not established for tool traffic",
+      "notes": "Both tools run server side with no customer setup, so a request that triggers them leaves Groq's own boundary. Both vendors appear on the public subprocessor list.",
+      "sourceUrl": "https://console.groq.com/docs/browser-search"
+    },
+    {
+      "label": "Enterprise, Performance tier, and private networking",
+      "processor": "Groq",
+      "training": "The Agreement's training ban applies to every plan",
+      "retention": "No enterprise-specific exception is published: the Your Data page states its retention rules for GroqCloud inference generally, so Performance tier and Private Service Connect traffic carry no separately documented rate",
+      "zdr": "Available, and PSC or Performance tier access does not change the ZDR description",
+      "hipaa": "The BAA addendum is the route for PHI workloads",
+      "notes": "Performance tier is enterprise-only provisioned throughput with an availability SLA, and Private Service Connect needs an enterprise plan plus an allowlisted Google Cloud project. Regional and sovereign endpoints are mentioned only in the LoRA page, so no residency guarantee can be documented from the reviewed sources.",
+      "sourceUrl": "https://console.groq.com/docs/performance-tier"
+    },
+    {
+      "label": "Third-party open-weight models hosted by Groq",
+      "processor": "Groq, serving models from Meta, OpenAI, and other publishers",
+      "training": "Groq's own training ban applies, but the AI Model Terms for a third-party model control in any conflict about that model's use",
+      "retention": "Requests stay on Groq's infrastructure under the same retention rules; Groq may share usage information that excludes Customer Data with the model publisher",
+      "zdr": "Governed by the Groq setting, since Groq serves the weights itself",
+      "hipaa": "No model-specific BAA was found",
+      "notes": "These are hosted weights rather than passthrough calls, so no prompt is forwarded to the model author. The Agreement still makes the publisher's model terms part of the deal.",
+      "sourceUrl": "https://console.groq.com/docs/models"
+    }
+  ],
+  "contractGaps": [
+    {
+      "topic": "ZDR eligibility is qualified in the contract and absolute in the docs",
+      "severity": "undefined-term",
+      "summary": "The Your Data page tells every customer they may enable Zero Data Retention. The Services Agreement instead limits the same setting to eligible customers without defining eligibility, so the contractual scope of the control is narrower than the published product claim.",
+      "quote": "Eligible Customers may enable Groq's zero data retention setting in the Console",
+      "contractSource": "https://console.groq.com/docs/legal/services-agreement",
+      "docSource": "https://console.groq.com/docs/your-data"
+    },
+    {
+      "topic": "Two deletion deadlines after termination",
+      "severity": "conflict",
+      "summary": "The Services Agreement promises deletion of Customer Data within 30 days of termination. The DPA allows up to 180 days for the same deletion and carves out backups, and the DPA takes precedence over the Agreement in a conflict.",
+      "quote": "within a maximum period of 180 days",
+      "contractSource": "https://console.groq.com/docs/legal/customer-data-processing-addendum",
+      "docSource": "https://console.groq.com/docs/legal/services-agreement"
+    },
+    {
+      "topic": "US storage claim sits beside a global transfer right",
+      "severity": "gap",
+      "summary": "The docs state that all customer data is retained in GCP buckets in the United States. The DPA separately permits processing in the United States and other countries where Groq or its subprocessors operate, so the US statement describes current storage rather than a contractual residency limit.",
+      "quote": "Groq may transfer and Process Personal Data to and in the United States and other countries where Groq or its Subprocessors maintain Processing operations.",
+      "contractSource": "https://console.groq.com/docs/legal/customer-data-processing-addendum",
+      "docSource": "https://console.groq.com/docs/your-data"
+    },
+    {
+      "topic": "Beta and preview services fall outside the DPA and BAA",
+      "severity": "carve-out",
+      "summary": "The Agreement excludes Beta Services from the DPA and the BAA unless the documentation says otherwise. Groq keeps a large preview model list, so a preview model carries no data processing addendum by default.",
+      "quote": "Groq’s DPA and BAA do not apply to Beta Services.",
+      "contractSource": "https://console.groq.com/docs/legal/services-agreement",
+      "docSource": "https://console.groq.com/docs/models"
+    },
+    {
+      "topic": "ZDR narrows access rather than storage obligations",
+      "severity": "carve-out",
+      "summary": "The contractual ZDR sentence addresses Groq's own access for reliability and policy enforcement. It does not promise that application state disappears, and the docs resolve that by disabling batch, fine-tuning, and LoRA when ZDR is on.",
+      "quote": "to prevent access by Groq to Inputs and Outputs for the purposes of ensuring reliable operation of the Cloud Services or compliance with the AUP",
+      "contractSource": "https://console.groq.com/docs/legal/services-agreement",
+      "docSource": "https://console.groq.com/docs/your-data"
+    },
+    {
+      "topic": "Built-in tools send content to named subprocessors",
+      "severity": "carve-out",
+      "summary": "Browser search and code execution run automatically inside a request. Search work goes to Exa and generated code runs at Foundry Labs (E2B), both listed as subprocessors, and neither path is described as covered by the ZDR switch. Their own retention is not published.",
+      "quote": "When ZDR is enabled, Groq will not retain customer data for system reliability and abuse monitoring.",
+      "contractSource": "https://console.groq.com/docs/your-data",
+      "docSource": "https://console.groq.com/docs/browser-search"
+    }
+  ],
+  "subprocessors": {
+    "listType": "public",
+    "url": "https://trust.groq.com/subprocessors",
+    "noticeDays": 15,
+    "count": 18,
+    "summary": "The Trust Center page lists 18 subprocessors with location and purpose, and the DPA makes that page the Annex III list. Customers who subscribe to the list get at least 15 days' notice of a change and may object in writing within 15 days on data protection grounds. Search and sandbox vendors appear because Groq's built-in tools call them.",
+    "namedVendors": [
+      "Stytch",
+      "Google Cloud Platform",
+      "Stripe",
+      "CloudFlare",
+      "Intercom",
+      "Oracle Netsuite",
+      "MailChimp",
+      "Lago",
+      "Anrok",
+      "Hubspot",
+      "Salesforce",
+      "Tavily",
+      "FoundryLabs (e2b)",
+      "DataGrail",
+      "PostHog",
+      "Wiz",
+      "Exa",
+      "SupportNinja"
+    ]
+  },
+  "relays": [
+    {
+      "model": "Built-in browser search",
+      "mode": "Server-side tool inside a chat or responses request",
+      "operator": "Exa",
+      "jurisdiction": "Not disclosed on the Groq pages reviewed",
+      "notes": "Groq states that browser search is powered by Exa and runs without customer setup, so the search work leaves Groq's own systems.",
+      "sourceUrl": "https://console.groq.com/docs/browser-search"
+    },
+    {
+      "model": "Built-in code execution",
+      "mode": "Server-side Python execution in ephemeral sandboxes",
+      "operator": "Foundry Labs (E2B)",
+      "jurisdiction": "Not disclosed on the Groq pages reviewed",
+      "notes": "The sandbox is described as having no access to external networks or sensitive data, which limits but does not describe the vendor's retention.",
+      "sourceUrl": "https://console.groq.com/docs/code-execution"
+    },
+    {
+      "model": "Open-weight models published by Meta, OpenAI, and others",
+      "mode": "Groq-hosted inference, not passthrough",
+      "operator": "Groq",
+      "jurisdiction": "United States GCP buckets according to the Your Data page",
+      "notes": "Requests are served from Groq's own infrastructure, and the publisher receives usage information that excludes Customer Data. The publisher's model terms still bind the customer.",
+      "sourceUrl": "https://console.groq.com/docs/models"
+    }
+  ],
+  "changelog": [
+    {
+      "date": "2026-12-10",
+      "title": "Tool subprocessors, cache lifetime, and a narrower ZDR sentence since September 2026",
+      "summary": "Against the 2026-09-30 row, the training ban, default non-retention, 30-day log cap, and self-serve ZDR all still reproduce verbatim. What changed is the surrounding detail: prompt caching is documented as volatile memory with a two-hour expiry, built-in browser search and code execution route work to Exa and Foundry Labs (E2B), and the public subprocessor list has grown to 18 entries. The Agreement now says eligible customers may enable ZDR where the docs say all customers, and the DPA allows up to 180 days for deletion against the Agreement's 30 days.",
+      "sourceUrl": "https://console.groq.com/docs/prompt-caching",
+      "comparedTo": "2026-09-30",
+      "quotes": [
+        {
+          "label": "Default retention",
+          "text": "By default, Groq does not retain customer data for inference requests."
+        },
+        {
+          "label": "ZDR scope",
+          "text": "When ZDR is enabled, Groq will not retain customer data for system reliability and abuse monitoring."
+        },
+        {
+          "label": "Cache lifetime",
+          "text": "All cached data automatically expires after 2 hours without use."
+        },
+        {
+          "label": "Search vendor",
+          "text": "Browser search functionality is powered by Exa, a search engine designed for AI applications."
+        },
+        {
+          "label": "Sandbox vendor",
+          "text": "Code execution functionality is powered by Foundry Labs (E2B), a secure cloud environment for AI code execution."
+        }
+      ]
+    }
+  ]
+}

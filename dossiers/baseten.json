@@ -1,0 +1,388 @@
+{
+  "providerId": "baseten",
+  "lastUpdated": "2026-12-10",
+  "summary": "Clean remains warranted, with the incident flag kept separately. The current Security Practices are dated November 12, 2026 and forbid using Customer Content for training, fine-tuning or algorithm improvement; Terms section 6.3 and DPA section 4.4 make no-training contractual. Model APIs and synchronous Dedicated Inference are ZDR, while elective async inputs can queue for up to 72 hours though outputs are not stored. Self-hosted workloads keep inference payloads inside the customer's VPC, but Baseten's control plane still sees model code, images, metrics and billing data. The July 2026 exposed GitHub token is supported by Strix's primary disclosure and Baseten's own first-day response; no customer data exposure was reported, and that incident does not change the base Clean rating.",
+  "corporate": {
+    "entity": "Baseten Labs, Inc.",
+    "jurisdiction": "United States; a Delaware corporation subject to California law for the online Terms",
+    "address": "560 Davis St., Suite 250, San Francisco, CA 94111, United States",
+    "governingLaw": "Laws of the State of California, without conflict-of-laws rules",
+    "disputeResolution": "State and federal courts in San Francisco, California have exclusive jurisdiction; each party waives jury trial",
+    "privacyContact": "privacy@baseten.co; security@baseten.co for security reports and PHI notices"
+  },
+  "sources": [
+    {
+      "title": "Baseten Terms and Conditions",
+      "url": "https://www.baseten.co/terms-and-conditions/",
+      "role": "terms",
+      "fetchMethod": "html",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "The URL in providers.json resolves to a trailing-slash canonical page. Section 6.3 now states a direct no-training obligation using the defined term Customer Content; sections 2.5, 4.4 and 12.8 cover ZDR, third-party products, law and venue."
+    },
+    {
+      "title": "Baseten Privacy Policy",
+      "url": "https://www.baseten.co/privacy-policy/",
+      "role": "privacy",
+      "fetchMethod": "html",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "The cited URL resolves to a trailing-slash canonical page. The policy separates controller-held account information from processor-handled Customer Content and gives the San Francisco address and privacy contact."
+    },
+    {
+      "title": "Baseten Security Practices",
+      "url": "https://www.baseten.co/security-practices/",
+      "role": "privacy",
+      "fetchMethod": "html",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "The page is last updated November 12, 2026. It defines ZDR, splits product-level duties, states the no-training rule, sets a 72-hour async queue maximum, and gives a 15-day new-subprocessor notice."
+    },
+    {
+      "title": "Baseten Data Processing Addendum",
+      "url": "https://www.baseten.co/dpa/",
+      "role": "dpa",
+      "fetchMethod": "html",
+      "effectiveDate": "2026-09-15",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Last Updated September 15, 2026. Sections 4.4, 4.5, 7.1, 7.2 and 9.3 cover no-training, ZDR, 15-day subprocessor notice, a 10-day objection window, and a 30-day post-termination retrieval period."
+    },
+    {
+      "title": "Baseten Business Associate Agreement",
+      "url": "https://www.baseten.co/baa/",
+      "role": "dpa",
+      "fetchMethod": "html",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "The standard BAA applies only when executed or incorporated into an Order Form; PHI must not be submitted before then. It is not a default HIPAA entitlement."
+    },
+    {
+      "title": "Security at Baseten",
+      "url": "https://docs.baseten.co/security.md",
+      "role": "retention",
+      "fetchMethod": "native-md",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "The current native Markdown documentation replaces the old observability page as the product-level source. It separates Model APIs, Dedicated Inference, training artifacts, BDN caches and sandboxes, and lists hosting modes."
+    },
+    {
+      "title": "Former observability security page, now Secure model inference",
+      "url": "https://docs.baseten.co/observability/security",
+      "role": "other",
+      "fetchMethod": "native-md",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "The URL used for the 2026-09-30 row still loads, but the page has been rewritten and the old ZDR and async sentences no longer appear. Use docs.baseten.co/security.md for current data handling and the async page for its retention rule."
+    },
+    {
+      "title": "Model APIs overview and data retention",
+      "url": "https://docs.baseten.co/inference/model-apis/overview.md",
+      "role": "retention",
+      "fetchMethod": "native-md",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Describes Baseten-managed hosted models on a shared endpoint, ZDR, volatile KV caching, metadata-only request logs, and region-lock requests."
+    },
+    {
+      "title": "Inference overview",
+      "url": "https://docs.baseten.co/inference/overview.md",
+      "role": "catalog",
+      "fetchMethod": "native-md",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Distinguishes Model APIs from dedicated deployments and describes synchronous, streaming and async response modes."
+    },
+    {
+      "title": "Async inference",
+      "url": "https://docs.baseten.co/inference/async.md",
+      "role": "retention",
+      "fetchMethod": "native-md",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "The live page says requests can queue for up to 72 hours, inputs are stored while queued and executing, outputs are not stored, and async is unavailable on Model APIs."
+    },
+    {
+      "title": "Choose your hosting option",
+      "url": "https://docs.baseten.co/hosting-options/overview.md",
+      "role": "other",
+      "fetchMethod": "native-md",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Compares Baseten Cloud, single-tenant and self-hosted workload planes and says Baseten operates the control plane for every option."
+    },
+    {
+      "title": "Self-hosted",
+      "url": "https://docs.baseten.co/hosting-options/self-hosted.md",
+      "role": "other",
+      "fetchMethod": "native-md",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "States that inference payloads stay in the customer VPC, while model builds, container images, metrics and billing data still reach the Baseten control plane. Hybrid is an extension that can place eligible workloads on Baseten Cloud."
+    },
+    {
+      "title": "Single-tenant",
+      "url": "https://docs.baseten.co/hosting-options/single-tenant.md",
+      "role": "other",
+      "fetchMethod": "native-md",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Dedicated VPC inside Baseten Cloud rather than the customer's own account; Baseten operates the infrastructure and ZDR still applies to synchronous inputs and outputs."
+    },
+    {
+      "title": "Baseten Trust Center subprocessors",
+      "url": "https://trust.baseten.co/subprocessors",
+      "role": "subprocessors",
+      "fetchMethod": "keenable",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Live rendered page reports 13 results. Its named entries include hyperscale cloud, identity, support, storage, analytics, CDN and Sandboxes providers."
+    },
+    {
+      "title": "Strix disclosure of the exposed Baseten GitHub token",
+      "url": "https://www.strix.ai/blog/baseten-harbor-github-pat-takeover",
+      "role": "other",
+      "fetchMethod": "html",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "The incident URL from providers.json still loads. The post is dated September 1, 2026 and recounts discovery and disclosure in July 2026; it is the primary researcher account."
+    },
+    {
+      "title": "First-day Hacker News response from Baseten security staff",
+      "url": "https://news.ycombinator.com/item?id=49716476",
+      "role": "other",
+      "fetchMethod": "html",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "A commenter identifying himself as Philip from Baseten and another identifying himself as Anton from Baseten Security state that the key was invalidated, the image removed, and their logs showed no exploitation or customer data exposure. This is a first-party statement in a public thread rather than a filed incident report."
+    }
+  ],
+  "matrix": [
+    {
+      "label": "Model APIs hosted by Baseten",
+      "processor": "Baseten manages the serving infrastructure on a shared endpoint",
+      "training": "Off under the Terms and Security Practices: Baseten will not use Customer Content, Customer Models, Model Outputs or inference logs to train, fine-tune or develop AI models.",
+      "retention": "ZDR for prompts and outputs. Request metadata remains, KV tensors stay in replica memory until eviction or shutdown, and Baseten's serving code is designed not to log prompts or outputs.",
+      "zdr": "Default for the product. A customer can change logging, traffic recording or retention by written notice, so the default is not an unchangeable setting.",
+      "hipaa": "BAA required before PHI is submitted; the online BAA does not apply by default.",
+      "notes": "Model APIs use a shared endpoint and serving regions can change. A compliance policy can constrain which deployments serve requests, but availability depends on capacity in the allowed regions. Async inference is not available on Model APIs.",
+      "sourceUrl": "https://docs.baseten.co/inference/model-apis/overview.md"
+    },
+    {
+      "label": "Synchronous Dedicated Inference on Baseten Cloud or single-tenant",
+      "processor": "Baseten-operated dedicated workload plane",
+      "training": "Off under Terms section 6.3 and Security Practices; dedicated deployment of a customer model does not grant Baseten a training use of its inputs or outputs.",
+      "retention": "ZDR by default: Baseten does not store Customer Model inputs or outputs. Model weights load into GPU memory and are not persisted by default, though a customer configuration such as BDN can cache weights in Baseten infrastructure.",
+      "zdr": "Default for synchronous requests; single-tenant adds dedicated compute and networking but keeps the same data-handling rules.",
+      "hipaa": "Baseten describes HIPAA-eligible configurations and a BAA available for qualifying customers; the BAA must be executed or incorporated by reference.",
+      "notes": "Baseten Cloud is multi-tenant with isolated workloads and dedicated GPUs. Single-tenant places the workload plane in an isolated VPC in Baseten Cloud, not in the customer's cloud account.",
+      "sourceUrl": "https://docs.baseten.co/hosting-options/single-tenant.md"
+    },
+    {
+      "label": "Elective async Dedicated Inference",
+      "processor": "Baseten Async Request Service and the customer's dedicated deployment",
+      "training": "Off for Baseten's own purposes; the no-training duty applies to Customer Content and Customer Personal Data.",
+      "retention": "Inputs are stored while queued and while the model executes. Requests can wait up to 72 hours, then inputs are processed and deleted; outputs are not stored and cannot be retrieved if webhook delivery fails.",
+      "zdr": "ZDR applies to the output side and to persistent storage after processing, but not to the temporary queue. Async is an elective Dedicated Inference feature and is unavailable on Model APIs.",
+      "hipaa": "No async-specific BAA carve-out was found; the general BAA and its exclusions apply.",
+      "notes": "The current 72-hour maximum is more specific than the earlier statement that inputs were temporarily stored until processed. In self-hosted deployments the queue is inside the customer's infrastructure.",
+      "sourceUrl": "https://docs.baseten.co/inference/async.md"
+    },
+    {
+      "label": "Self-hosted workload plane in the customer VPC",
+      "processor": "Customer-operated Kubernetes workload plane; Baseten operates the control plane",
+      "training": "Off under the global Terms and Security Practices; hosting location does not change the no-training duty.",
+      "retention": "Synchronous inference inputs and outputs are not stored. Async inputs queue inside the customer's infrastructure until the request runs. Logs and metrics stay in the customer's cluster, with Baseten querying them remotely for the web app and support.",
+      "zdr": "Inference payloads follow the ZDR rules; the practical boundary is stronger for payloads because they never leave the customer's infrastructure.",
+      "hipaa": "Available with custom Enterprise pricing and an executed BAA; not automatic.",
+      "notes": "Some platform data still leaves the environment: model builds run in Baseten's control plane so model code and container images transit Baseten, and the cluster forwards metrics and billing data.",
+      "sourceUrl": "https://docs.baseten.co/hosting-options/self-hosted.md"
+    },
+    {
+      "label": "Hybrid hosting",
+      "processor": "Customer workload plane for constrained workloads and Baseten Cloud for eligible workloads",
+      "training": "Off under the global Terms and Security Practices on either side of the split.",
+      "retention": "Each workload follows the retention of the environment where it runs: self-hosted payload rules in the customer cluster and Baseten Cloud ZDR for eligible spillover workloads.",
+      "zdr": "ZDR applies to synchronous inference on both sides; region and infrastructure guarantees depend on placement.",
+      "hipaa": "Customer must scope placement and BAA coverage with Baseten; configuration is done with the account team rather than self-service.",
+      "notes": "Hybrid is an extension of self-hosted rather than a separate hosting tier. Calling an entire hybrid deployment self-hosted would overstate its data boundary.",
+      "sourceUrl": "https://docs.baseten.co/hosting-options/self-hosted.md"
+    },
+    {
+      "label": "Training, Loops and sandboxes",
+      "processor": "Baseten training and sandbox products",
+      "training": "Customer training jobs update the customer's models. Baseten's Terms and DPA prohibit using Customer Content to train, fine-tune or develop Baseten or third-party AI models.",
+      "retention": "Training data, prompts and outputs are temporarily queued and deleted once processed, while checkpoints and Customer Models remain until the customer deletes them. Sandbox files remain until deleted, with a 30-day post-termination retrieval period. Residual backup copies can last until normal backup lifecycles purge them.",
+      "zdr": "Inference ZDR does not describe these products; they intentionally retain customer artifacts.",
+      "hipaa": "Serverless Loops is not covered by any BAA in the Security Practices; the online BAA also excludes PHI by default.",
+      "notes": "The BDN model-weight cache removes copies after 24 hours without use and can be permanently deleted on request. Training caches keep files their jobs write until the project is deleted.",
+      "sourceUrl": "https://docs.baseten.co/security.md"
+    },
+    {
+      "label": "Optional third-party products",
+      "processor": "The third-party provider chosen and enabled by the customer",
+      "training": "Baseten's no-training duty binds Baseten; third-party products are subject to their providers' terms, which the fetched sources do not summarize for each provider.",
+      "retention": "Baseten's ZDR layer does not control a third-party provider's retention. A provider may access Customer Content when the customer enables interoperability.",
+      "zdr": "Not established for the third-party side; model-provider settings must be checked separately.",
+      "hipaa": "Third-party coverage is not established by the Baseten BAA.",
+      "notes": "This is a carve-out rather than evidence that Model APIs automatically send prompts to a third-party model API; the docs describe Baseten-managed serving for that product.",
+      "sourceUrl": "https://www.baseten.co/terms-and-conditions/"
+    }
+  ],
+  "contractGaps": [
+    {
+      "topic": "Third-party products can see Customer Content under their own terms",
+      "severity": "carve-out",
+      "summary": "Baseten disclaims responsibility for third-party products and their handling of content. A clean Baseten row therefore covers Baseten's processing, not every external provider a customer may enable.",
+      "quote": "If Customer connects or enables Third-Party Products for use with the Services, Customer acknowledges that providers of those Third-Party Products may have access to Customer Content in connection with the interoperation thereof, and Baseten will not be responsible for any use, disclosure, modification, or deletion of Customer Content by Third-Party Products.",
+      "contractSource": "https://www.baseten.co/terms-and-conditions/",
+      "docSource": "https://docs.baseten.co/security.md"
+    },
+    {
+      "topic": "Async inference is a documented ZDR carve-out",
+      "severity": "carve-out",
+      "summary": "The Security Practices place ZDR on the inference products but expressly allow stored, queued inputs for up to 72 hours. The old row described only temporary storage without a period.",
+      "quote": "These model input requests can stay in queue for up to 72 hours before being processed and then deleted. Asynchronous Inference does not store the Model Outputs.",
+      "contractSource": "https://www.baseten.co/security-practices/",
+      "docSource": "https://docs.baseten.co/inference/async.md"
+    },
+    {
+      "topic": "Customers can change the ZDR configuration",
+      "severity": "gap",
+      "summary": "The commitment is to the documented posture. A customer may ask Baseten to enable logging, recording, retention or abuse monitoring, so a deployment's actual handling can differ from the default.",
+      "quote": "Customers may elect to enable logging, traffic recording, retention, abuse monitoring, or other changes to the applicable ZDR configuration for their workloads by written notice, and Baseten will promptly implement requested changes whenever technically supported for the applicable Service.",
+      "contractSource": "https://www.baseten.co/security-practices/",
+      "docSource": "https://www.baseten.co/dpa/"
+    },
+    {
+      "topic": "Customer choices and runtime code limit ZDR breach claims",
+      "severity": "carve-out",
+      "summary": "The Security Practices exclude Baseten liability for retention that comes from customer configuration, custom runtime code, enabled third-party products, or written direction. Reviewers must check the deployed model code as well as Baseten's platform promise.",
+      "quote": "Baseten will not be in breach of these Security Practices (including the ZDR commitments) to the extent that any logging, retention, storage, access, use, or disclosure of Customer Content arises from (a) configurations, settings, or deployment choices made by a customer or its authorized users;",
+      "contractSource": "https://www.baseten.co/security-practices/",
+      "docSource": "https://docs.baseten.co/security.md"
+    },
+    {
+      "topic": "Backup copies can outlive deletion",
+      "severity": "gap",
+      "summary": "After the 30-day post-termination retrieval window, Baseten promises prompt deletion but allows residual copies in backups until ordinary lifecycle processes replace or purge them.",
+      "quote": "Residual copies of Customer Content may remain in backups for a limited period until they are overwritten or purged in accordance with Baseten's regular backup retention and lifecycle processes.",
+      "contractSource": "https://www.baseten.co/security-practices/",
+      "docSource": "https://www.baseten.co/dpa/"
+    },
+    {
+      "topic": "Self-hosted keeps payloads local but not all platform data",
+      "severity": "carve-out",
+      "summary": "A self-hosted workload plane keeps inference payloads in the customer's VPC. Model code and built images transit the control plane, and metrics and billing data return to Baseten, so the hosting label alone is not a complete data-boundary statement.",
+      "quote": "Inference payloads never leave your environment. Some platform data does.",
+      "contractSource": "https://docs.baseten.co/hosting-options/self-hosted.md",
+      "docSource": "https://trust.baseten.co/subprocessors"
+    },
+    {
+      "topic": "BAA and HIPAA eligibility are not defaults",
+      "severity": "gap",
+      "summary": "Baseten publishes a BAA but says it applies only on execution or Order Form incorporation. Serverless Loops is outside any BAA. PHI must not be submitted before coverage is in effect.",
+      "quote": "and this BAA does not apply by default: it applies only where Baseten and the customer have executed it or incorporated it by reference in an Order Form or other written agreement between them.",
+      "contractSource": "https://www.baseten.co/baa/",
+      "docSource": "https://www.baseten.co/security-practices/"
+    },
+    {
+      "topic": "DPA no-training clause is limited to Customer Personal Data",
+      "severity": "gap",
+      "summary": "Terms section 6.3 supplies the broader no-training duty for Customer Content. The DPA protects the personal-data subset, so non-personal prompt content should not be described as contractually protected by the DPA itself.",
+      "quote": "This DPA governs Baseten's Processing of Customer Personal Data under the Agreement.",
+      "contractSource": "https://www.baseten.co/dpa/",
+      "docSource": "https://www.baseten.co/terms-and-conditions/"
+    }
+  ],
+  "subprocessors": {
+    "listType": "public",
+    "url": "https://trust.baseten.co/subprocessors",
+    "noticeDays": 15,
+    "count": 13,
+    "summary": "The live Trust Center reports 13 results: named cloud, identity, support, communications, invoicing, storage, analytics, CDN and observability providers plus a compute-providers resource entry. The DPA requires at least 15 days' notice for a new subprocessor, gives 10 calendar days to object, and says infrastructure providers are subprocessors only when they have logical access to Customer Personal Data.",
+    "namedVendors": [
+      "Amazon Web Services",
+      "Google Cloud",
+      "WorkOS",
+      "Pylon",
+      "Slack",
+      "Orb",
+      "Hugging Face",
+      "ClickHouse",
+      "Cloudflare",
+      "OVH Cloud",
+      "PostHog",
+      "SigNoz"
+    ]
+  },
+  "relays": [
+    {
+      "model": "Hosted language and decision models behind Model APIs",
+      "mode": "Baseten-managed serving with Chat Completions, Responses, Messages and System One interfaces",
+      "operator": "Baseten",
+      "jurisdiction": "Shared endpoint; serving regions can change unless a compliance policy is enabled on request",
+      "notes": "Prompts and outputs are ZDR. KV tensors stay in replica memory and logs hold request metadata rather than prompt text.",
+      "sourceUrl": "https://docs.baseten.co/inference/model-apis/overview.md"
+    },
+    {
+      "model": "Customer models deployed as dedicated inference",
+      "mode": "Synchronous or elective async requests to a dedicated Baseten Cloud or single-tenant endpoint",
+      "operator": "Baseten-operated workload plane",
+      "jurisdiction": "Regional deployments can constrain replicas and routing through a regional endpoint",
+      "notes": "Synchronous inputs and outputs follow ZDR; async inputs can queue for up to 72 hours while outputs remain unstored.",
+      "sourceUrl": "https://docs.baseten.co/hosting-options/single-tenant.md"
+    },
+    {
+      "model": "Self-hosted and hybrid customer workloads",
+      "mode": "Workload plane in the customer's cloud account, with an optional Baseten Cloud placement for hybrid workloads",
+      "operator": "Customer for the workload plane; Baseten for the control plane and any Cloud placement",
+      "jurisdiction": "Customer-selected VPC and region for self-hosted workloads; Baseten Cloud regions for hybrid spillover",
+      "notes": "Inference payloads stay inside the customer infrastructure on self-hosted workloads. Model code, built images, metrics and billing data still reach Baseten.",
+      "sourceUrl": "https://docs.baseten.co/hosting-options/self-hosted.md"
+    },
+    {
+      "model": "Third-party products enabled by the customer",
+      "mode": "Interoperating external product under its own terms",
+      "operator": "The selected third-party provider",
+      "jurisdiction": "Not disclosed in the Baseten primary sources fetched",
+      "notes": "Baseten says the third party may receive Customer Content and is not responsible for that provider's handling. This is not a default Model APIs pathway.",
+      "sourceUrl": "https://www.baseten.co/terms-and-conditions/"
+    }
+  ],
+  "changelog": [
+    {
+      "date": "2026-12-10",
+      "title": "Written no-training clause, 72-hour async queue, and incident response on record",
+      "summary": "Against the providers.json source date of 2026-09-30, the Security Practices are now dated November 12, 2026, the Terms contain an express section 6.3 no-training promise, the September 2026 DPA carries 15-day subprocessor notice, and the live docs replace the older one-sentence ZDR and async statements with product-specific rules and a 72-hour maximum queue. The Strix post is dated September 1, 2026 about July discovery, and Baseten security staff confirmed remediation in the discussion thread the same day. The rating stays Clean and the incident flag stays additive.",
+      "sourceUrl": "https://www.baseten.co/security-practices/",
+      "comparedTo": "2026-09-30",
+      "quotes": [
+        {
+          "label": "No training contract clause",
+          "text": "Baseten will not use Customer Content, including Customer Models, Model Outputs, or inference logs, to train, fine-tune, or otherwise develop machine learning or artificial intelligence models."
+        },
+        {
+          "label": "Async input ceiling",
+          "text": "These model input requests can stay in queue for up to 72 hours before being processed and then deleted. Asynchronous Inference does not store the Model Outputs."
+        },
+        {
+          "label": "Model APIs retention",
+          "text": "Baseten doesn't write your prompts or outputs to persistent storage once it has served the request."
+        },
+        {
+          "label": "Self-hosted boundary",
+          "text": "Inference payloads never leave your environment. Some platform data does."
+        },
+        {
+          "label": "Strix finding",
+          "text": "About 25 minutes later, it had a live GitHub token with repository-level admin rights on internal Baseten repos."
+        },
+        {
+          "label": "Baseten first-party response",
+          "text": "Our logs confirm the vulnerability was never exploited and no customer data was exposed."
+        }
+      ]
+    }
+  ]
+}
