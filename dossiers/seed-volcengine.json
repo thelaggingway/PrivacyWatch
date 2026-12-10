@@ -1,0 +1,203 @@
+{
+  "providerId": "seed-volcengine",
+  "lastUpdated": "2026-12-10",
+  "summary": "Added 2026-12-10 as the China-mainland counterpart to the Guarded BytePlus ModelArk API. Volcengine Ark is a separate service under 北京火山引擎科技有限公司 and has no ZDR tier, no fixed maximum for troubleshooting or abnormal-call data, and storage of China-service personal information in mainland China. It also promises not to store and use customer data for training or optimisation without separate consent, so the result is Caution under AGENTS.md's no-ZDR and vague-retention precedents, matching the zhipu-bigmodel China-page precedent. The README rule that lists China storage under High Risk would produce High Risk if applied literally; this page is rated Caution. The international page /p/seed-byteplus remains Guarded because its contractual no-training default, public DPA and MY/ID/EU regions differ materially. No parent or ownership link is asserted; the China documents name their own contracting entity and refer generally to affiliates.",
+  "corporate": {
+    "entity": "北京火山引擎科技有限公司 (Beijing Volcano Engine Technology Co., Ltd.)",
+    "jurisdiction": "Mainland China",
+    "address": "The Products and Services Agreement says it is signed in Haidian District, Beijing; no street address is published in the reviewed documents",
+    "parentEntity": "No parent or ownership link is stated in the primary documents reviewed. The agreement names this contracting entity and refers generally to affiliates and assignable third parties.",
+    "governingLaw": "Mainland China law, excluding Hong Kong, Macau and Taiwan (Products and Services Agreement §13.1)",
+    "disputeResolution": "Negotiation first, then litigation in the people's court with jurisdiction in Haidian District, Beijing (§13.2)",
+    "privacyContact": "官网-在线客服, 官网-控制台-工单服务, or +86 400-034-7888; normal reply within 15 days, potentially 30 days for complex requests"
+  },
+  "sources": [
+    {
+      "title": "火山方舟大模型服务平台专用条款 (Volcano Ark platform special terms)",
+      "url": "https://docs.volcengine.com/docs/ark/volcengine-ark-platform-terms",
+      "role": "terms",
+      "fetchMethod": "browser",
+      "effectiveDate": "2026-08-11",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Published 2026-08-05, effective 2026-08-11. §3.7.7 contains the training default and data-processing exceptions; §3.7.8 describes the optional high-security sandbox."
+    },
+    {
+      "title": "火山引擎隐私政策 (Volcano Engine Privacy Policy)",
+      "url": "https://docs.volcengine.com/docs/legal-agreements/volcano-engines-privacy-policy",
+      "role": "privacy",
+      "fetchMethod": "browser",
+      "effectiveDate": "2026-12-03",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Published 2026-11-27, effective 2026-12-03. Section 4 separates customer data from account personal information; section 3 localises China-service personal information."
+    },
+    {
+      "title": "火山引擎产品和服务协议 (Products and Services Agreement)",
+      "url": "https://docs.volcengine.com/docs/legal-agreements/products-and-services-agreement",
+      "role": "terms",
+      "fetchMethod": "browser",
+      "effectiveDate": "2026-12-03",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Published 2026-11-27, effective 2026-12-03. §6.6 requires deletion or anonymisation within a reasonable period after service; §12.7 gives 15 days after termination; §6.8 points to separately signed data-protection undertakings that are not published."
+    },
+    {
+      "title": "火山引擎AI服务规则及免责声明 (AI Service Rules and Disclaimer)",
+      "url": "https://docs.volcengine.com/docs/legal-agreements/volcano-engine-ai-service-rules-and-disclaimer",
+      "role": "terms",
+      "fetchMethod": "browser",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "General AI-feature rules subordinate to product-specific terms. Its no-training promise for base models is subject to separately submitted feedback data and separate consent."
+    },
+    {
+      "title": "BytePlus ModelArk Data Processing (international comparison)",
+      "url": "https://docs.byteplus.com/en/docs/ModelArk/BytePlus_ModelArk_Data_Processing",
+      "role": "privacy",
+      "fetchMethod": "html",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Compared only. The international API states MY/ID/EU/EEA processing and 180-day safety-filter retention; see /p/seed-byteplus."
+    }
+  ],
+  "matrix": [
+    {
+      "label": "Volcengine Ark text, image and multimodal model API",
+      "processor": "北京火山引擎科技有限公司",
+      "training": "Off without separate consent. §3.7.7: 「未经您的单独同意，火山引擎不会存储和使用您的数据来训练或优化模型。」[Without your separate consent, Volcano Engine will not store and use your data to train or optimise models.]",
+      "retention": "No fixed maximum for troubleshooting data or abnormal-call data. §3.7.7 permits storage 「在合理时间内」[for a reasonable time]; the general agreement gives 15 days after termination unless a product rule says otherwise.",
+      "zdr": "Not published. Aggregate statistics do not use raw customer data, but the troubleshooting and alarm exceptions remain.",
+      "hipaa": "Not addressed in the China documents.",
+      "notes": "Compliance filtering and platform risk control are carved out of the no-training sentence.",
+      "sourceUrl": "https://docs.volcengine.com/docs/ark/volcengine-ark-platform-terms"
+    },
+    {
+      "label": "Models supplied by model service providers through Ark",
+      "processor": "The model service provider named in the applicable model service agreement",
+      "training": "Not controlled by Volcengine's promise when the customer selects a model without the optional high-security sandbox. §3.7.8 says the model provider's own agreement governs.",
+      "retention": "Set by the model provider's agreement and rules.",
+      "zdr": "Not documented by Volcengine.",
+      "hipaa": "Not addressed.",
+      "notes": "The optional sandbox is described as preventing data from being supplied to model providers; it is not the default in the text reviewed.",
+      "sourceUrl": "https://docs.volcengine.com/docs/ark/volcengine-ark-platform-terms"
+    },
+    {
+      "label": "Account, real-name verification and billing data",
+      "processor": "北京火山引擎科技有限公司",
+      "training": "Not stated for account personal information; the Ark no-training clause addresses customer data.",
+      "retention": "Kept only as long as necessary, then deleted or anonymised unless a different service rule or law applies; account deletion and legal-retention exceptions exist.",
+      "zdr": "Not applicable.",
+      "hipaa": "Not addressed.",
+      "notes": "Mainland real-name verification can collect ID, bank and optional face data under the privacy policy.",
+      "sourceUrl": "https://docs.volcengine.com/docs/legal-agreements/volcano-engines-privacy-policy"
+    }
+  ],
+  "contractGaps": [
+    {
+      "topic": "No-training promise has express processing exceptions",
+      "severity": "carve-out",
+      "summary": "§3.7.7 says data will not be stored and used for training without separate consent, but immediately lists compliance review, troubleshooting, abnormal-call alarms and aggregate statistics as permitted processing. This is a documented caveat, not a contradiction with the training value.",
+      "quote": "未经您的单独同意，火山引擎不会存储和使用您的数据来训练或优化模型。",
+      "contractSource": "https://docs.volcengine.com/docs/ark/volcengine-ark-platform-terms"
+    },
+    {
+      "topic": "Troubleshooting and alarm retention has no maximum",
+      "severity": "gap",
+      "summary": "Troubleshooting data may be stored 「在合理时间内」[for a reasonable time], and alarm-triggered data is stored and reviewed until the alarm is cleared. AGENTS.md treats vague retention as Caution; this is the main reason this page is not Guarded.",
+      "quote": "为了向您提供排障服务，火山引擎会在合理时间内存储您的数据，且仅在您申请排障或模型生成内容效果、产物查询等问题咨询时依据您的委托处理您的数据。",
+      "contractSource": "https://docs.volcengine.com/docs/ark/volcengine-ark-platform-terms"
+    },
+    {
+      "topic": "No ZDR option is published",
+      "severity": "gap",
+      "summary": "§3.7.7 says aggregate statistics do not store or use raw data, but this is a purpose limitation rather than a zero-retention tier. The post-termination deletion clause does not create a customer-selectable ZDR option.",
+      "quote": "为了优化平台服务体验，火山引擎会对提供服务形成的聚合数据进行统计分析，这里不会存储和使用任何原始的您的数据。",
+      "contractSource": "https://docs.volcengine.com/docs/ark/volcengine-ark-platform-terms",
+      "docSource": "https://docs.volcengine.com/docs/legal-agreements/products-and-services-agreement"
+    },
+    {
+      "topic": "China-service personal information is localised to the PRC",
+      "severity": "carve-out",
+      "summary": "The privacy policy distinguishes mainland service from non-mainland service. China-service personal information is stored in mainland China, while non-mainland customers can choose a service region. README's China-storage rule would rate this page High Risk; it is rated Caution under the zhipu-bigmodel precedent.",
+      "quote": "**中华人民共和国大陆地区**。",
+      "contractSource": "https://docs.volcengine.com/docs/legal-agreements/volcano-engines-privacy-policy",
+      "docSource": "https://privacywatch.wyrdwerk.com/p/seed-byteplus"
+    },
+    {
+      "topic": "Model-provider data rules are outside Volcengine's promise",
+      "severity": "carve-out",
+      "summary": "The optional high-security sandbox protects data from model providers only when the selected model supports it. Otherwise the model provider's agreement governs, so a customer mixing Volcengine and third-party models is on more than one data regime.",
+      "quote": "如您选择使用不具备高阶安全防护的模型服务，那么您的数据处理规则将遵循您接受的模型服务协议与规则的约定。",
+      "contractSource": "https://docs.volcengine.com/docs/ark/volcengine-ark-platform-terms"
+    },
+    {
+      "topic": "No public data-processing agreement or subprocessor list",
+      "severity": "gap",
+      "summary": "The general agreement says a data-protection undertaking or commissioned-processing agreement can be signed separately for specific services, but none is published on the reviewed site. No subprocessor list was found.",
+      "quote": "如因特定产品和服务必需，您和火山引擎单独签署《个人信息和数据保护承诺函》或《数据委托处理协议》，有关数据保护约定以单独签署的内容约定为准。",
+      "contractSource": "https://docs.volcengine.com/docs/legal-agreements/products-and-services-agreement"
+    }
+  ],
+  "subprocessors": {
+    "listType": "silent",
+    "summary": "No public subprocessor list was found. The Ark terms say third parties can support detection and services, and the general agreement permits separately signed data-protection undertakings, but names no recipients."
+  },
+  "changelog": [
+    {
+      "date": "2026-08-11",
+      "title": "Ark special terms effective",
+      "summary": "The current China-side model API terms took effect 2026-08-11 and carry the separate-consent training rule troubleshooting and alarm exceptions, and the optional high-security sandbox.",
+      "sourceUrl": "https://docs.volcengine.com/docs/ark/volcengine-ark-platform-terms",
+      "comparedTo": "2026-09-30",
+      "quotes": [
+        {
+          "label": "Effective date",
+          "text": "生效日期：2026年 8 月 11 日"
+        },
+        {
+          "label": "§3.7.7 [no training or optimisation without separate consent]",
+          "text": "未经您的单独同意，火山引擎不会存储和使用您的数据来训练或优化模型。"
+        },
+        {
+          "label": "§3.7.8 [models without sandbox follow provider rules]",
+          "text": "如您选择使用不具备高阶安全防护的模型服务，那么您的数据处理规则将遵循您接受的模型服务协议与规则的约定。"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-03",
+      "title": "Privacy policy and Products and Services Agreement reissued",
+      "summary": "The China privacy policy and general agreement took effect 2026-12-03. They preserve PRC-localised China-service storage, a necessary-period retention formula and a 15-day post-termination data window.",
+      "sourceUrl": "https://docs.volcengine.com/docs/legal-agreements/volcano-engines-privacy-policy",
+      "comparedTo": "2026-09-30",
+      "quotes": [
+        {
+          "label": "Privacy policy [effective December 3, 2026]",
+          "text": "**生效日期：2026年12月3日**"
+        },
+        {
+          "label": "Privacy policy [mainland-China storage]",
+          "text": "若您选择使用中国大陆地区服务，我们依照法律法规的规定，将在该地区运营本网站和相关服务过程中收集和产生的用户个人信息存储于**中华人民共和国大陆地区**。"
+        },
+        {
+          "label": "Products agreement §12.7 [15-day post-termination window]",
+          "text": "12.7 无论订购协议/服务订单项下全部或部分产品或（和）服务因何原因终止，您的火山引擎账号中的全部客户数据，及存储在火山引擎服务器中的客户内容，火山引擎将为您保留十五（15）天（“**保留期限**”），相关产品和服务专用条款或服务规则承诺期限另有约定的，以其专用条款或服务规则约定为准。"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-10",
+      "title": "Separate China page created at Caution rating",
+      "summary": "The page was created because the China service differs from the Guarded international BytePlus ModelArk page in entity, storage location, ZDR and retention. Rated Caution under the zhipu-bigmodel China-page precedent; README's literal China-storage rule would give High Risk.",
+      "sourceUrl": "https://docs.volcengine.com/docs/ark/volcengine-ark-platform-terms",
+      "comparedTo": "2026-09-30",
+      "quotes": [
+        {
+          "label": "§3.7.7 [reasonable-time troubleshooting storage]",
+          "text": "为了向您提供排障服务，火山引擎会在合理时间内存储您的数据，且仅在您申请排障或模型生成内容效果、产物查询等问题咨询时依据您的委托处理您的数据。"
+        }
+      ]
+    }
+  ]
+}

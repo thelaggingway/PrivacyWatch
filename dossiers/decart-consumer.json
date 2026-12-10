@@ -1,0 +1,158 @@
+{
+  "providerId": "decart-consumer",
+  "lastUpdated": "2026-12-10",
+  "summary": "Decart's consumer apps run on decart.ai and are covered by a Terms of Use dated 26 July 2026 and a Privacy Policy dated 20 August 2026, separate from the Cogito API documents. The consumer terms let Decart use Content to \"develop and improve\" the Platform, to conduct research, and for marketing and promotion, and neither document offers a way to opt out. Neither document names model training, so the row is Caution under the 2026-09-30 audit precedent rather than High Risk. Personal Data is kept until Decart deletes it or the user sends a deletion request, public activity stays public after account deletion, and no zero-retention option exists. The consumer terms cover decart.ai, its subdomains and the app, which serve Lucy (live video) and Oasis (world model). The same company's Cogito API is tracked separately as decart (Guarded) because its API Terms bar training and use for other commercial purposes.",
+  "corporate": {
+    "entity": "Decart.AI, Inc.",
+    "jurisdiction": "United States (Delaware)",
+    "address": "1007 North Orange Street, 10th Floor; Wilmington, DE 19801, USA",
+    "governingLaw": "New York and the Federal Arbitration Act for the Terms of Use; the consumer Privacy Policy adds California provisions for California residents",
+    "disputeResolution": "Binding AAA arbitration in New York City under Schedule A, with a jury trial and class action waiver and a 30-day informal resolution step; a court may hear claims outside arbitration",
+    "privacyContact": "privacy@decart.ai for requests and California notices; contact@Decart.ai for account deletion and rights requests; info@Decart.ai for general and account questions"
+  },
+  "sources": [
+    {
+      "title": "Decart.ai Terms of Use",
+      "url": "https://decart.ai/terms",
+      "role": "terms",
+      "fetchMethod": "html",
+      "effectiveDate": "2026-07-26",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Last updated July, 26, 2026. Covers decart.ai, oasis.eu.decart.ai and the Decart app. Section 8.1 and 8.5 set the Content licence and use, section 15 points to the Privacy Policy, section 23 sets arbitration, and the age floor is 13, or 16 in the EEA."
+    },
+    {
+      "title": "Decart.ai Privacy Policy",
+      "url": "https://decart.ai/privacy-policy",
+      "role": "privacy",
+      "fetchMethod": "html",
+      "effectiveDate": "2026-08-20",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Last Updated August 20, 2026. Covers the Image and Video Models on decart.ai and the app. Section 1 lists improvement, development and research as purposes for pictures, videos and the live video model; section 2 keeps data until deleted; section 5.3 covers account deletion; section 8 names Google Analytics and PostHog."
+    },
+    {
+      "title": "Decart.ai home",
+      "url": "https://decart.ai/",
+      "role": "catalog",
+      "fetchMethod": "html",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Lists Lucy as the live AI video model and Oasis as the world model, with links to their product pages."
+    },
+    {
+      "title": "Lucy product page",
+      "url": "https://decart.ai/lucy",
+      "role": "catalog",
+      "fetchMethod": "html",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Describes live character swap and video transformation with a Try Lucy Now entry point."
+    },
+    {
+      "title": "Oasis product page",
+      "url": "https://decart.ai/oasis",
+      "role": "catalog",
+      "fetchMethod": "html",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Describes Oasis 3 as an interactive world model with a Try Now entry point and a developer code sample."
+    },
+    {
+      "title": "Cogito API Service Terms (API sibling)",
+      "url": "https://cogito.decart.ai/legal/terms.pdf",
+      "role": "terms",
+      "fetchMethod": "html",
+      "effectiveDate": "2026-06-01",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "The API contract. It bars training and other commercial use of Input and Output and does not mention the consumer apps, so it does not cover them."
+    }
+  ],
+  "matrix": [
+    {
+      "label": "decart.ai apps (Lucy, Oasis, app)",
+      "processor": "Decart.AI, Inc.",
+      "training": "Not named; Content may be used to develop and improve the Platform, for research, and for marketing and promotion, with no opt-out",
+      "retention": "Until Decart deletes it or a valid request arrives; public activity stays public after account deletion",
+      "zdr": "Not offered",
+      "hipaa": "No BAA published; health data not addressed for consumers",
+      "notes": "Age floor 13, or 16 in the EEA. Governing law New York with AAA arbitration. The policy states no processing location.",
+      "sourceUrl": "https://decart.ai/terms"
+    },
+    {
+      "label": "Website browsing and analytics",
+      "processor": "Decart.AI, Inc., with Google Analytics and PostHog",
+      "training": "Not named; site analytics are used to maintain and improve the website and products",
+      "retention": "No period stated",
+      "zdr": "Not offered",
+      "hipaa": "Not applicable",
+      "notes": "Analytics tools named in the policy are Google Analytics and PostHog, and the policy reserves the right to add or remove them.",
+      "sourceUrl": "https://decart.ai/privacy-policy"
+    },
+    {
+      "label": "Cogito API (sibling surface, not covered here)",
+      "processor": "Decart.ai, Inc.",
+      "training": "No training on Input or Output, and no other commercial use except as required by law",
+      "retention": "Until deleted; 60 days after account deletion",
+      "zdr": "Sales-page claim for enterprise only",
+      "hipaa": "BAA in progress",
+      "notes": "Tracked as the separate API row decart (Guarded) at /p/decart.",
+      "sourceUrl": "https://cogito.decart.ai/legal/terms.pdf"
+    }
+  ],
+  "contractGaps": [
+    {
+      "topic": "Content is used for improvement, research and marketing without an opt-out",
+      "severity": "carve-out",
+      "summary": "The consumer terms let Decart use Content to develop and improve the Platform and for marketing and promotion, and the Privacy Policy adds research. No setting or request path turns this off, unlike the API, whose Terms bar training and other commercial use.",
+      "quote": "We may use Content to help develop and improve the Platform.",
+      "contractSource": "https://decart.ai/terms"
+    },
+    {
+      "topic": "Training is never named in either document",
+      "severity": "undefined-term",
+      "summary": "Neither the Terms of Use nor the Privacy Policy says whether Content trains Decart's models. The row records the improvement wording as on-by-default and rates it Caution, not High Risk, because the documents never name training.",
+      "quote": "To improve and develop our Platform, our products and our services and to conduct research",
+      "docSource": "https://decart.ai/privacy-policy"
+    },
+    {
+      "topic": "No retention period and public activity survives deletion",
+      "severity": "gap",
+      "summary": "Personal Data is kept until Decart deletes it or a request arrives, with longer periods for legal, accounting or litigation needs. Account deletion is by email, and public activity remains stored and public.",
+      "quote": "any public activity on your account prior to deletion will remain stored on our servers and will remain accessible to the public.",
+      "docSource": "https://decart.ai/privacy-policy"
+    },
+    {
+      "topic": "Consumer and API products sit under different contracts",
+      "severity": "carve-out",
+      "summary": "The consumer terms do not mention Cogito, and the Cogito API Terms do not mention the consumer apps. A consumer of Lucy or Oasis does not get the API's no-training promise.",
+      "quote": "Welcome to https://decart.ai and https://oasis.eu.decart.ai/",
+      "contractSource": "https://decart.ai/terms",
+      "docSource": "https://cogito.decart.ai/legal/terms.pdf"
+    }
+  ],
+  "subprocessors": {
+    "listType": "silent",
+    "summary": "The consumer Privacy Policy names no subprocessor list and gives no notice period. It says Decart may share Personal Data with business partners and affiliated companies, and names Google Analytics and PostHog as analytics tools. The API DPA's ten subprocessors are part of the API contract and are not stated to cover the consumer apps."
+  },
+  "changelog": [
+    {
+      "date": "2026-12-10",
+      "title": "Consumer apps split out from the Cogito API",
+      "summary": "New row. The decart API row covers only Cogito, so the decart.ai apps now have their own row under the 26 July 2026 consumer Terms of Use and the 20 August 2026 consumer Privacy Policy. The consumer terms allow improvement, research and marketing use of Content with no opt-out and never name training, which the 2026-09-30 audit precedent rates Caution. The API row keeps Guarded.",
+      "sourceUrl": "https://decart.ai/terms",
+      "comparedTo": "2026-12-10 (decart API row)",
+      "quotes": [
+        {
+          "label": "Live (Dec 2026), consumer Terms of Use",
+          "text": "We may use Content to help develop and improve the Platform."
+        },
+        {
+          "label": "Live (Dec 2026), consumer Privacy Policy",
+          "text": "To improve and develop our Platform, our products and our services and to conduct research"
+        }
+      ]
+    }
+  ]
+}

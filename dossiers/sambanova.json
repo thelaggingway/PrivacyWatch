@@ -1,0 +1,344 @@
+{
+  "providerId": "sambanova",
+  "lastUpdated": "2026-12-10",
+  "summary": "SambaNova keeps Guarded, and the rating now rests on a written 30-day retention term rather than on a gap in the documents. The Data Processing Addendum, which the row never cited, states that prompts, inputs and completions are processed transiently and kept for no more than 30 days solely for security, fraud and abuse monitoring before deletion. The same DPA bars training and fine-tuning on Customer Personal Data, and it sets deletion from active systems within 30 days of termination and from backups within 90. There is no zero-retention commitment for the SambaCloud API. The only zero-retention claim in the reviewed pages is a bullet on the sovereign AI page, beside air-gapped operation, and it reads as deployment marketing. The SambaCloud product page goes further and says SambaCloud never sees or collects any data or prompt, which the DPA contradicts; the DPA is the binding document and the product page is a claim. On geography, SambaCloud exposes one base URL and AWS PrivateLink documents us-west-1 in Northern California as the primary region, with any additional region available only by asking. EU, UK, Japanese and Australian sites appear as partner data centres rather than as SambaCloud regions: Infercom in Munich and Argyll in the United Kingdom in the DPA's Annex III, Southern Cross in New South Wales and SoftBank in Japan on the live list. The live Trust Center lists 22 subprocessors while Annex III lists 24, and Argyll is one of the entries the live list drops. All four SambaCloud models are labelled Preview, and the docs say they should not be used in production.",
+  "corporate": {
+    "entity": "SambaNova Systems, Inc.",
+    "jurisdiction": "United States (Delaware); the SambaCloud Terms name SambaNova Systems, Inc., a Delaware corporation with offices in San Jose, California",
+    "address": "2460 N. First St, Suite #100, San Jose, CA 95131, United States",
+    "governingLaw": "California law, excluding conflict-of-laws rules, with jurisdiction and venue in the state and federal courts of Santa Clara County",
+    "disputeResolution": "Litigation in Santa Clara County, California, with both parties submitting to personal jurisdiction there; the DPA adds a 30-day good-faith negotiation step before proceedings and, for the EU SCC module, names the courts of Ireland",
+    "privacyContact": "privacy@sambanova.ai, the address given for the data importer in the DPA; security@sambanovasystems.com appears on the Trust Center"
+  },
+  "sources": [
+    {
+      "title": "SambaCloud Terms of Service",
+      "url": "https://sambanova.ai/cloud-end-user-license-agreement",
+      "role": "terms",
+      "fetchMethod": "html",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "The document the row cites. Names SambaNova Systems, Inc., a Delaware corporation, at 2460 N. First St, San Jose. Section 2.1 limits access, storage and processing to what the Service needs; section 5.2 covers Service Usage Data; section 11.3 sets California law and Santa Clara County venue."
+    },
+    {
+      "title": "SambaNova Data Processing Addendum",
+      "url": "https://sambanova.ai/data-processing-agreement-sambanova",
+      "role": "dpa",
+      "fetchMethod": "html",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "No effective date printed on the page; it becomes effective when the customer accepts the agreement. Annex I.B carries the 30-day prompt retention sentence, the Limitations on Processing clause bars training and fine-tuning, Section 8 sets 30 days' subprocessor notice and a 15-day objection window, Section 9 sets 30-day and 90-day deletion, and Annex III lists 24 subprocessors."
+    },
+    {
+      "title": "SambaNova Privacy Policy",
+      "url": "https://sambanova.ai/privacy-policy",
+      "role": "privacy",
+      "fetchMethod": "html",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Covers personal information collected through the site and the services, names the United States as the transfer destination, and lists the United Kingdom, EEA, Middle East and Asia Pacific as processor locations."
+    },
+    {
+      "title": "Sovereign AI inference",
+      "url": "https://sambanova.ai/solutions/sovereign-ai",
+      "role": "faq",
+      "fetchMethod": "html",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Solutions page, not a contract. The deployment-controls bullet list covers air-gapped operation, zero data retention and hard multi-tenancy, and the same block carries the SOC 2 Type 2 and ISO/IEC 27001:2022 claim."
+    },
+    {
+      "title": "SambaCloud product page",
+      "url": "https://sambanova.ai/products/sambacloud",
+      "role": "faq",
+      "fetchMethod": "html",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Marketing page. States that SambaCloud never sees or collects any data or user prompts, which the DPA's 30-day retention sentence contradicts. Non-contractual."
+    },
+    {
+      "title": "SambaNova developer guide overview",
+      "url": "https://docs.sambanova.ai/docs/en/get-started/overview",
+      "role": "other",
+      "fetchMethod": "native-md",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Native markdown. Says the guide serves both SambaCloud and SambaStack, with feature differences flagged per topic."
+    },
+    {
+      "title": "API keys and URLs",
+      "url": "https://docs.sambanova.ai/docs/en/get-started/api-keys-urls",
+      "role": "other",
+      "fetchMethod": "native-md",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Native markdown. SambaCloud uses one base URL, api.sambanova.ai/v1, with no region parameter. SambaStack customers get a local URL from their administrator."
+    },
+    {
+      "title": "SambaCloud models overview",
+      "url": "https://docs.sambanova.ai/docs/en/models/sambacloud-models",
+      "role": "catalog",
+      "fetchMethod": "native-md",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Native markdown. Four models at retrieval: gpt-oss-120b, MiniMax-M3.1-Flash, gemma-4-31B-it and GLM-5.3. All are labelled Preview and described as not for production."
+    },
+    {
+      "title": "Prompt caching on SambaCloud",
+      "url": "https://docs.sambanova.ai/docs/en/features/prompt-caching",
+      "role": "other",
+      "fetchMethod": "native-md",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Native markdown. Caches computed prefix work rather than prompt text, on the serving instance, with no stated expiry. Automatic prefix caching is always on for two of the four models."
+    },
+    {
+      "title": "AWS PrivateLink integration guide",
+      "url": "https://docs.sambanova.ai/docs/en/integrations/aws",
+      "role": "other",
+      "fetchMethod": "native-md",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Native markdown. Names us-west-1 in Northern California as the primary region with us-west-1a and us-west-1c, and says additional regions require contacting SambaNova Support."
+    },
+    {
+      "title": "SambaStack Hosted Terms of Service",
+      "url": "https://sambanova.ai/sambastack-hosted-terms-of-service",
+      "role": "terms",
+      "fetchMethod": "html",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Separate agreement for hosted SambaStack deployments, with Enterprise and BYOC support tracks. Describes the service as an online, hosted solution."
+    },
+    {
+      "title": "SambaStack On-Premises Terms of Service",
+      "url": "https://sambanova.ai/sambastack-on-premises-terms-of-service",
+      "role": "terms",
+      "fetchMethod": "html",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Separate agreement for software deployed at the customer's site. Grants only a right to process Customer Content as needed to provide the service, and treats all Customer Content as the customer's confidential information."
+    },
+    {
+      "title": "SambaNova Trust Center subprocessors",
+      "url": "https://trust.sambanova.ai/subprocessors",
+      "role": "subprocessors",
+      "fetchMethod": "browser",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Rendered in a live browser session. 22 entries across three pages, with data centres in Santa Clara and San Jose, Munich, New South Wales and Japan. Infercom and Southern Cross appear; Argyll, which Annex III lists as a United Kingdom data centre, does not."
+    },
+    {
+      "title": "Legal agreements index",
+      "url": "https://sambanova.ai/legal-agreements",
+      "role": "other",
+      "fetchMethod": "html",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Last updated February 5, 2026. Lists the terms and conditions, the software EULA, the SambaCloud and SambaStack agreements, the privacy policy, the DPA and the product safety statements in one place."
+    },
+    {
+      "title": "SambaNova powers the EU's first sovereign AI inference service with Infercom",
+      "url": "https://sambanova.ai/press/sambanova-powers-eus-first-sovereign-ai-inference-service-with-infercom",
+      "role": "other",
+      "fetchMethod": "html",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "October 22, 2025. Infercom, headquartered in Luxembourg, runs a European sovereign inference service on SambaNova's SambaManaged platform, with the first rollout planned in November 2025. Partner-operated, not a SambaCloud region."
+    }
+  ],
+  "matrix": [
+    {
+      "label": "SambaCloud API (self-serve)",
+      "processor": "SambaNova Systems, Inc.",
+      "training": "SambaNova may access, store and process Customer Content only to provide the Service or as required by law, and the DPA separately bars training or fine-tuning on Customer Personal Data",
+      "retention": "Prompts, inputs and completions processed transiently and kept for no more than 30 days for security, fraud and abuse monitoring, then deleted",
+      "zdr": "No: the DPA gives a 30-day window rather than zero retention",
+      "hipaa": "Not documented as a pathway; no BAA or HIPAA statement was found in the reviewed agreements",
+      "notes": "One base URL, api.sambanova.ai/v1, with no region selector. The 30-day retention is contract text, not a support article, which is what the row was missing.",
+      "sourceUrl": "https://sambanova.ai/data-processing-agreement-sambanova"
+    },
+    {
+      "label": "Prompt caching",
+      "processor": "SambaNova Systems, Inc.",
+      "training": "Cache state is held to serve requests and no other use is described",
+      "retention": "Cached prefix computations live on the serving instance with no stated expiry; the docs say the prompt text itself is not cached",
+      "zdr": "Not separately addressed; the 30-day retention window still applies to the request",
+      "hipaa": "Not separately addressed",
+      "notes": "Automatic prefix caching is always on for GLM-5.3 and MiniMax-M3.1-Flash, so a prefix is reused across later requests by design. Because the cache holds computed state rather than text, the exposure is smaller than a prompt log, but there is no published lifetime.",
+      "sourceUrl": "https://docs.sambanova.ai/docs/en/features/prompt-caching"
+    },
+    {
+      "label": "SambaCloud over AWS PrivateLink",
+      "processor": "SambaNova Systems, Inc., reached inside an AWS VPC",
+      "training": "Same purpose limitation",
+      "retention": "Same API retention; traffic stays on the AWS network",
+      "zdr": "No change: the private connection does not alter the 30-day window",
+      "hipaa": "Not separately addressed",
+      "notes": "us-west-1 in Northern California is the primary region, with two availability zones. Additional regions are available only by contacting support, which is the closest thing to a residency option in the SambaCloud documentation.",
+      "sourceUrl": "https://docs.sambanova.ai/docs/en/integrations/aws"
+    },
+    {
+      "label": "SambaStack Hosted",
+      "processor": "SambaNova Systems, Inc. on a hosted deployment",
+      "training": "Governed by the hosted terms; no training permission is granted",
+      "retention": "Not stated in the hosted terms; the agreement is built around an Order Form and support schedules",
+      "zdr": "Not stated",
+      "hipaa": "Not addressed in the reviewed terms",
+      "notes": "A different contract from SambaCloud, with Enterprise and BYOC support tracks. A customer who needs residency or retention commitments in writing has to put them in the Order Form.",
+      "sourceUrl": "https://sambanova.ai/sambastack-hosted-terms-of-service"
+    },
+    {
+      "label": "SambaStack On-Premises",
+      "processor": "The customer, running SambaNova software on its own hardware",
+      "training": "SambaNova receives only a right to process Customer Content as needed to provide the service",
+      "retention": "The customer's own storage and policy; SambaNova does not hold the data",
+      "zdr": "Effectively customer-controlled, with no vendor-side retention to measure",
+      "hipaa": "The customer's own compliance programme applies",
+      "notes": "All Customer Content is treated as the customer's confidential information. This is the deployment the sovereign page's air-gapped and zero-retention bullets describe.",
+      "sourceUrl": "https://sambanova.ai/sambastack-on-premises-terms-of-service"
+    },
+    {
+      "label": "Sovereign partner deployments (Infercom, Argyll)",
+      "processor": "Partner operators running SambaNova technology",
+      "training": "The sovereign page says prompts and completions are not used for training",
+      "retention": "The sovereign page advertises zero data retention for the deployment",
+      "zdr": "Advertised, not contractual, and not offered on the SambaCloud API",
+      "hipaa": "Not stated",
+      "notes": "Infercom runs a European sovereign service from Luxembourg, and the DPA lists Argyll as a United Kingdom data centre. These are partner-operated, so the commitments in the marketing page are not terms a SambaCloud customer can rely on.",
+      "sourceUrl": "https://sambanova.ai/solutions/sovereign-ai"
+    },
+    {
+      "label": "Service Usage Data and account records",
+      "processor": "SambaNova Systems, Inc.",
+      "training": "Query logs and usage data may be used to develop, improve, support and operate the service, expressly excluding Customer Content",
+      "retention": "Kept for the term of the agreement and then deleted under the DPA's 30-day and 90-day schedule",
+      "zdr": "Outside Customer Content, so the prompt retention sentence does not reach it",
+      "hipaa": "Not applicable",
+      "notes": "The exclusion of Customer Content in section 5.2 is what makes the improvement right tolerable, but the DPA still retains prompts for 30 days, so the two documents describe the same traffic differently.",
+      "sourceUrl": "https://sambanova.ai/cloud-end-user-license-agreement"
+    },
+    {
+      "label": "Models served on SambaCloud",
+      "processor": "SambaNova Systems, Inc., serving third-party open-weight models",
+      "training": "SambaNova does not train the model weights it serves; the customer's prompts are not training data",
+      "retention": "Same API retention",
+      "zdr": "No change by model",
+      "hipaa": "Not documented per model",
+      "notes": "Four models at retrieval, all Preview: gpt-oss-120b, MiniMax-M3.1-Flash, gemma-4-31B-it and GLM-5.3. The docs say Preview models have limited capacity and may be removed at short notice.",
+      "sourceUrl": "https://docs.sambanova.ai/docs/en/models/sambacloud-models"
+    }
+  ],
+  "contractGaps": [
+    {
+      "topic": "The product page says SambaCloud never sees a prompt; the DPA keeps prompts for 30 days",
+      "severity": "conflict",
+      "summary": "The SambaCloud marketing page says SambaCloud never sees or collects any data or user prompts. The DPA, which forms part of the terms, says prompts, inputs and completions are retained for up to 30 days for security, fraud and abuse monitoring. The DPA is the binding document and the product page is a sales claim, but a buyer who reads the page first is being told the opposite of the contract.",
+      "quote": "Prompts, inputs and completions submitted to or generated through the Services are processed transiently to generate the response and are retained for no more than 30 days solely for security, fraud and abuse monitoring and then deleted, except to the extent Customer elects to store such content within the Services.",
+      "contractSource": "https://sambanova.ai/data-processing-agreement-sambanova",
+      "docSource": "https://sambanova.ai/products/sambacloud"
+    },
+    {
+      "topic": "Service Usage Data excludes Customer Content while prompts are retained",
+      "severity": "conflict",
+      "summary": "The terms let SambaNova collect and use query logs and usage data but carve Customer Content out of that right. The DPA then says prompts and completions are kept for up to 30 days for abuse monitoring. A prompt is Customer Content and an abuse-monitoring record is a query log, so the two documents characterise the same traffic in incompatible ways, and neither says which label applies to a retained prompt.",
+      "quote": "We may collect and use query logs, and any data (but not Customer Content) relating to the operation, support and/or use of the Service (“Service Usage Data”) to provide administration Service, develop, improve, support, and operate our products and Service, or to investigate fraud, abuse or violations of this Agreement.",
+      "contractSource": "https://sambanova.ai/cloud-end-user-license-agreement",
+      "docSource": "https://sambanova.ai/data-processing-agreement-sambanova"
+    },
+    {
+      "topic": "The live subprocessor list drops the UK data centre the DPA names",
+      "severity": "gap",
+      "summary": "Annex III lists 24 subprocessors, including Argyll as a data centre in the United Kingdom, Microsoft, Oracle and Bandwidth IG. The live Trust Center list has 22 entries and none of those four; it adds Google Workspace and Emergys. The DPA says the current list is the one maintained online, so the live list governs, which means the only United Kingdom data centre in the contract is no longer on the list a customer is pointed to. The privacy policy still names the United Kingdom as a processor location.",
+      "quote": "The then-current list is maintained at the Subprocessor List identified in Section 8.",
+      "contractSource": "https://sambanova.ai/data-processing-agreement-sambanova",
+      "docSource": "https://trust.sambanova.ai/subprocessors"
+    },
+    {
+      "topic": "Region language describes processors and partner sites, not SambaCloud regions",
+      "severity": "gap",
+      "summary": "The row lists the United Kingdom and the EU as locations. Nothing in the SambaCloud documentation offers a region choice: there is one base URL, and the PrivateLink guide names us-west-1 as the primary region with additional regions only on request. The EU and UK presence comes from partner data centres listed as subprocessors and from Infercom's Luxembourg service, which is a separate platform. A customer who reads the row as a residency option would be wrong.",
+      "quote": "SambaCloud supports PrivateLink in the `us-west-1` region (N. California), giving you better performance and stronger security for enterprise-level AI inference.",
+      "contractSource": "https://docs.sambanova.ai/docs/en/integrations/aws",
+      "docSource": "https://sambanova.ai/data-processing-agreement-sambanova"
+    },
+    {
+      "topic": "Zero retention is advertised for a deployment the API does not use",
+      "severity": "carve-out",
+      "summary": "The sovereign AI page lists zero data retention as a deployment control beside air-gapped operation and hard multi-tenancy. Those are properties of an on-premises or partner-operated deployment, and the SambaCloud API keeps prompts for up to 30 days. The claim is real for the sovereign offer and does not travel to the self-serve API, which is the surface this row tracks.",
+      "quote": "Zero data retention; prompts and completions are not stored or used for training",
+      "contractSource": "https://sambanova.ai/solutions/sovereign-ai",
+      "docSource": "https://sambanova.ai/data-processing-agreement-sambanova"
+    },
+    {
+      "topic": "Every SambaCloud model is a preview",
+      "severity": "carve-out",
+      "summary": "The model catalogue labels all four models Preview and says they are for evaluation and developer experimentation only, with limited capacity and possible removal at short notice. An availability caveat is not a privacy term, but it belongs in a dossier about an inference API: a model can disappear, and the retention and training terms attach to the service rather than to any particular model.",
+      "quote": "they are intended for evaluation purposes and developer experimentation only, and should not be used in production environments",
+      "contractSource": "https://docs.sambanova.ai/docs/en/models/sambacloud-models",
+      "docSource": "https://docs.sambanova.ai/docs/en/get-started/overview"
+    }
+  ],
+  "subprocessors": {
+    "listType": "public",
+    "url": "https://trust.sambanova.ai/subprocessors",
+    "noticeDays": 30,
+    "count": 22,
+    "summary": "The Trust Center lists 22 subprocessors: cloud infrastructure from AWS, Google Cloud and SoftBank, data centres in Santa Clara and San Jose plus Infercom in Munich and Southern Cross in New South Wales, and business systems such as Stripe, Metronome, Salesforce, Okta, Jira, Zendesk, Sumo Logic, Vanta, Jamf and KnowBe4. Annex III of the DPA lists 24 and includes Argyll in the United Kingdom, Microsoft, Oracle and Bandwidth IG, which the live list omits. The DPA requires 30 days' prior notice of a change, offers a 15-day objection window, and lets SambaNova terminate only the affected services if an objection cannot be resolved.",
+    "namedVendors": [
+      "Amazon Web Services",
+      "GitHub",
+      "Google Cloud Platform",
+      "Mara Holdings",
+      "Google Workspace",
+      "Jamf",
+      "Jira",
+      "KnowBe4",
+      "Okta",
+      "Sumo Logic",
+      "Vanta",
+      "SoftBank Group",
+      "Vantage LLC",
+      "Colovore LLC.",
+      "Equinix",
+      "Stripe, Inc.",
+      "Metronome",
+      "Salesforce",
+      "Infercom",
+      "Southern Cross",
+      "Emergys.com",
+      "Zendesk"
+    ]
+  },
+  "changelog": [
+    {
+      "date": "2026-12-10",
+      "title": "Payload retention moves from silent to a 30-day contract term, and ZDR stays off the API",
+      "summary": "Against the 2026-09-30 row, the purpose-limitation quote reproduces and the training position holds. What changed is that the DPA has been found and read. It answers the retention question the row recorded as unspecified: prompts are kept for no more than 30 days for abuse monitoring, then deleted, and deletion on termination runs 30 days for active systems and 90 for backups. It also adds an explicit bar on training and fine-tuning personal data, which the EULA only implied. ZDR remains absent from the API, and the sovereign page's zero-retention bullet describes a different deployment. On location, PrivateLink documents us-west-1 as the primary region, the DPA's Annex III names Argyll in the United Kingdom, and the live subprocessor list omits it. The row's UK and EU entries therefore describe processor and partner sites rather than SambaCloud regions. Guarded stays, with 30-day retention as the documented caveat.",
+      "sourceUrl": "https://sambanova.ai/data-processing-agreement-sambanova",
+      "comparedTo": "providers.json sourceDate 2026-09-30",
+      "quotes": [
+        {
+          "label": "Payload retention",
+          "text": "Prompts, inputs and completions submitted to or generated through the Services are processed transiently to generate the response and are retained for no more than 30 days solely for security, fraud and abuse monitoring and then deleted, except to the extent Customer elects to store such content within the Services."
+        },
+        {
+          "label": "No training",
+          "text": "SambaNova shall not Process Customer Personal Data for its own advertising, independent marketing, or unrelated commercial purposes and shall not use Customer Personal Data to train or fine-tune any machine-learning or artificial-intelligence model."
+        },
+        {
+          "label": "Purpose limitation",
+          "text": "Subject to the terms of this Agreement, you hereby grant to SambaNova and its Affiliates a non-exclusive, worldwide, royalty-free right to access, store and/or process the Customer Content during the Term solely to the extent necessary to provide the Service to you or as may be required by law, and for no other purposes."
+        },
+        {
+          "label": "Marketing claim",
+          "text": "SambaCloud never sees or collects any of your data or user prompts, ensuring full data privacy."
+        },
+        {
+          "label": "Primary region",
+          "text": "SambaCloud supports PrivateLink in the `us-west-1` region (N. California), giving you better performance and stronger security for enterprise-level AI inference."
+        }
+      ]
+    }
+  ]
+}

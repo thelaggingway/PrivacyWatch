@@ -1,0 +1,390 @@
+{
+  "providerId": "seed-byteplus",
+  "lastUpdated": "2026-12-10",
+  "summary": "The tracked surface is BytePlus ModelArk, the international commercial API for ByteDance Seed models. Its corporate MaaS terms still promise no model training without prior authorisation, but that promise is not zero retention: safety-filter-triggered inputs and outputs stay in Malaysia for 180 days, and the Data Processing Addendum effective 1 December 2026 requires export within 30 days after service termination and deletion within a further 180 days. A separate ModelArk Playground / Starter Apps contract does grant a broad improvement and machine-learning licence over registered users' inputs and outputs, while Guest Mode expressly promises no training; the two contracts govern different services, so the corporate API rating is not dragged down by the consumer surface. BytePlus also now publishes a subprocessor list effective 24 September 2026 with 15 days' change notice. The China-mainland counterpart, 火山方舟 (Volcano Ark), is a different contract with 北京火山引擎科技有限公司: the China service stores personal information in mainland China, bars storage and use of customer data for training or optimisation without separate consent, allows data to be stored for a reasonable time during troubleshooting and until abnormal-call alarms are cleared, and has no ZDR option. Under AGENTS.md the international row remains Guarded. For a separate China page, two published rules point to different ratings: README.md lists China storage under High Risk, while AGENTS.md's vague-retention precedent points to Caution for the unfixed troubleshooting/alarm retention and missing ZDR. The China page is rated Caution under the zhipu-bigmodel precedent, while applying README's rule as written would give High Risk. A separate China page is justified by the different entity, contract, storage location and retention posture; see /p/seed-volcengine. No parent or ownership link is asserted: BytePlus legal documents name ByteDance only among proprietary marks, and the China agreement names its own contracting entity.",
+  "corporate": {
+    "entity": "BytePlus Pte. Ltd. (international ModelArk contract); 北京火山引擎科技有限公司 (Beijing Volcano Engine Technology Co., Ltd.) for the China-mainland 火山方舟 service",
+    "jurisdiction": "Singapore for the international contract; mainland China for the China-mainland Volcano Engine contract",
+    "address": "1 Raffles Quay, #26-10, South Tower, Singapore 048583 (BytePlus registered office); the China Products and Services Agreement states it is signed in Haidian District, Beijing but gives no street address",
+    "parentEntity": "No parent or ownership link is stated in the primary documents reviewed. The BytePlus Customer Agreement lists ByteDance only in a list of proprietary marks; that is not an ownership assertion. The China Products and Services Agreement names 北京火山引擎科技有限公司 as contracting party and refers generally to affiliates.",
+    "governingLaw": "International Customer Agreement §16.1: laws of the Republic of Singapore, without conflict-of-law rules. China Products and Services Agreement §13.1: mainland China law excluding Hong Kong, Macau and Taiwan.",
+    "disputeResolution": "International: SIAC arbitration seated in Singapore, three arbitrators, English language (Customer Agreement §16.2). China: friendly negotiation, then suit in the people's court with jurisdiction in Haidian District, Beijing (Products and Services Agreement §13.2).",
+    "privacyContact": "support@byteplus.com is the general contact published in the Terms of Service; the legal documents reviewed name no dedicated DPO address."
+  },
+  "sources": [
+    {
+      "title": "BytePlus Terms of Service",
+      "url": "https://docs.byteplus.com/en/docs/legal/docs-terms-of-service",
+      "role": "terms",
+      "fetchMethod": "html",
+      "effectiveDate": "2026-11-23",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Page says Last Updated: November 19, 2026 and Effective: November 23, 2026; the archive link names the previous version as August 23, 2022. Body text was decoded from the docs page's embedded Quill payload. The row's sourceDate predates this reissue."
+    },
+    {
+      "title": "BytePlus Customer Agreement",
+      "url": "https://docs.byteplus.com/en/docs/legal/docs-customer-agreement",
+      "role": "terms",
+      "fetchMethod": "html",
+      "effectiveDate": "2026-11-23",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Same November 19, 2026 update and November 23, 2026 effective date as the Terms of Service. §4.2 incorporates the DPA; §§16.1-16.2 set Singapore law and SIAC arbitration."
+    },
+    {
+      "title": "Specific Terms for the BytePlus Machine Learning Platform and ModelArk",
+      "url": "https://docs.byteplus.com/docs/en/legal/docs-service-specific-terms.md",
+      "role": "terms",
+      "fetchMethod": "native-md",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Native Markdown endpoint. §3.1 points Playground users to separate Playground terms; §4 says the corporate API does not train on data unless the customer separately opts in and restricts processing purposes."
+    },
+    {
+      "title": "BytePlus ModelArk Data Processing",
+      "url": "https://docs.byteplus.com/en/docs/ModelArk/BytePlus_ModelArk_Data_Processing",
+      "role": "privacy",
+      "fetchMethod": "html",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Primary product privacy documentation. Decodes from the docs Quill payload. Names Malaysia, Indonesia and/or EU/EEA processing, the no-training default, and 180-day Malaysia retention for filter-triggered input and output."
+    },
+    {
+      "title": "BytePlus Data Processing Addendum",
+      "url": "https://docs.byteplus.com/en/docs/legal/docs-data-processing-addendum",
+      "role": "dpa",
+      "fetchMethod": "html",
+      "effectiveDate": "2026-12-01",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Last Updated November 19, 2026; effective December 1, 2026. The page links an archived May 15, 2026 version; the 30-day export / 180-day deletion clause is unchanged in substance. §8.2 applies unless service documentation says otherwise."
+    },
+    {
+      "title": "BytePlus Sub-processor List",
+      "url": "https://docs.byteplus.com/en/docs/legal/sub-processors-list",
+      "role": "subprocessors",
+      "fetchMethod": "html",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Effective September 24, 2026. Public table with processing locations and applicable services; at least 15 days' notice of additions or removals. No row names ModelArk explicitly."
+    },
+    {
+      "title": "ModelArk AI Playground User Terms",
+      "url": "https://docs.byteplus.com/docs/en/legal/tos_modelark_playground.md",
+      "role": "terms",
+      "fetchMethod": "native-md",
+      "effectiveDate": "2026-02-24",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Native Markdown endpoint. Applies to Seed Studio, GenAI Studio and Starter Apps; takes precedence over general Terms for conflicts. Registered use grants a broad machine-learning improvement licence; Guest Mode does not."
+    },
+    {
+      "title": "BytePlus Trust Center",
+      "url": "https://www.byteplus.com/en/trust-center",
+      "role": "other",
+      "fetchMethod": "html",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Marketing/trust page used by the existing row for its compliance evidence. It is not a contract and does not define SOC 2 report type or a BAA."
+    },
+    {
+      "title": "Specific Terms for BytePlus Video Generation Model Services",
+      "url": "https://docs.byteplus.com/en/docs/ModelArk/Specific_Terms_for_the_BytePlus_Video_Generation_Model_Services",
+      "role": "terms",
+      "fetchMethod": "html",
+      "retrieved": "2026-12-10",
+      "status": "embedded",
+      "notes": "URL resolves but now serves only a notice that the terms were incorporated into the Specific Service Terms for BytePlus Model Services. An older archived copy separately promised no training of the base video model without consent; do not cite the old copy as current."
+    },
+    {
+      "title": "火山方舟大模型服务平台专用条款 (Volcano Ark platform special terms)",
+      "url": "https://docs.volcengine.com/docs/ark/volcengine-ark-platform-terms",
+      "role": "terms",
+      "fetchMethod": "browser",
+      "effectiveDate": "2026-08-11",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Published August 5, 2026, effective August 11, 2026. §3.7.7 contains the China-side training default and exceptions; §3.7.8 describes the optional high-security sandbox."
+    },
+    {
+      "title": "火山引擎隐私政策 (Volcano Engine Privacy Policy)",
+      "url": "https://docs.volcengine.com/docs/legal-agreements/volcano-engines-privacy-policy",
+      "role": "privacy",
+      "fetchMethod": "browser",
+      "effectiveDate": "2026-12-03",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Published November 27, 2026, effective December 3, 2026. Section 4 separates customer data from account personal information; section 3 sets mainland-China storage for the China service and a customer-selected region for non-mainland services."
+    },
+    {
+      "title": "火山引擎产品和服务协议 (Volcano Engine Products and Services Agreement)",
+      "url": "https://docs.volcengine.com/docs/legal-agreements/products-and-services-agreement",
+      "role": "terms",
+      "fetchMethod": "browser",
+      "effectiveDate": "2026-12-03",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Published November 27, 2026, effective December 3, 2026. §6.6 requires deletion or anonymisation within a reasonable time after service; §12.7 gives a 15-day post-termination window; §13 sets PRC law and Beijing Haidian court."
+    },
+    {
+      "title": "火山引擎AI服务规则及免责声明 (Volcano Engine AI Service Rules and Disclaimer)",
+      "url": "https://docs.volcengine.com/docs/legal-agreements/volcano-engine-ai-service-rules-and-disclaimer",
+      "role": "terms",
+      "fetchMethod": "browser",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "General AI feature rules, subordinate to specific product terms. States a no-training promise for basic models subject to separately submitted feedback data and separate consent."
+    }
+  ],
+  "matrix": [
+    {
+      "label": "International corporate ModelArk inference API (Seed models)",
+      "processor": "BytePlus Pte. Ltd.",
+      "training": "Off without prior authorisation or separate opt-in. Service Specific Terms §4 says BytePlus will not use data to train models unless the customer separately opts in; ModelArk Data Processing repeats the no-training default. No general API opt-out is needed.",
+      "retention": "Safety-filter-triggered input and output retained 180 days in Malaysia. The DPA adds a general post-termination instruction: export within 30 days, then deletion within 180 days unless law requires longer storage. Ordinary in-service inference retention is not fixed in the documents reviewed.",
+      "zdr": "Not offered. No zero-retention tier, API flag or contract clause was found; the 180-day safety-filter carve-out prevents a full-ZDR claim.",
+      "hipaa": "Not addressed in the international terms reviewed; the Trust Center claim is not a BAA.",
+      "notes": "Locations are Malaysia, Indonesia and/or EU/EEA, with globally distributed load balancing. Third-party models or plugins can bring their own data terms.",
+      "sourceUrl": "https://docs.byteplus.com/docs/en/legal/docs-service-specific-terms.md"
+    },
+    {
+      "label": "International ModelArk Playground / Starter Apps (registered users)",
+      "processor": "BytePlus Pte. Ltd.",
+      "training": "On by contract. The Playground terms grant an irrevocable, sublicensable licence over Input and Output for services, underlying technologies and machine-learning models; these terms prevail over general Terms in a conflict. The user is told not to submit confidential information or personal data.",
+      "retention": "No deletion period is stated for the broad licence; the granted rights survive termination.",
+      "zdr": "Not offered.",
+      "hipaa": "Not applicable; personal and confidential data are prohibited as input.",
+      "notes": "This is a distinct consumer-facing surface, not the corporate API. The existing row's 'Starter/Playground training-on' caveat is verified by these terms, which were dated February 24, 2026.",
+      "sourceUrl": "https://docs.byteplus.com/docs/en/legal/tos_modelark_playground.md"
+    },
+    {
+      "label": "International ModelArk Playground Guest Mode",
+      "processor": "BytePlus Pte. Ltd.",
+      "training": "Off for model training or optimisation, expressly stated for unregistered guests.",
+      "retention": "Input and output are processed to provide Guest Mode; no separate retention period is stated for that processing.",
+      "zdr": "Not offered.",
+      "hipaa": "Not applicable.",
+      "notes": "Guest Mode's promise does not alter the registered-user Playground licence or the corporate API terms.",
+      "sourceUrl": "https://docs.byteplus.com/docs/en/legal/tos_modelark_playground.md"
+    },
+    {
+      "label": "China mainland 火山方舟 / Volcano Ark model API",
+      "processor": "北京火山引擎科技有限公司",
+      "training": "Off unless the customer gives separate consent. §3.7.7 also describes safety review, troubleshooting storage, abnormal-call alarm storage and aggregate statistics that do not use raw data. Models without the optional high-security sandbox follow the model provider's own data rules.",
+      "retention": "Troubleshooting data may be stored for a reasonable time; alarm-triggered data is stored and reviewed until the alarm is cleared. The general Products and Services Agreement gives 15 days after termination, unless a special term says otherwise.",
+      "zdr": "Not documented on the China contract or privacy policy.",
+      "hipaa": "Not addressed in the China documents.",
+      "notes": "The special terms grant only mainland-China use of the service. The privacy policy separately localises China-service personal information to mainland China and lets non-mainland customers select a service region.",
+      "sourceUrl": "https://docs.volcengine.com/docs/ark/volcengine-ark-platform-terms"
+    },
+    {
+      "label": "Volcano Engine account, billing and platform operational data",
+      "processor": "北京火山引擎科技有限公司",
+      "training": "Not stated for operational data. The AI rules say separately submitted feedback may be used to improve answers, and the Ark special terms distinguish that from customer input training.",
+      "retention": "Only as long as necessary for the service, with deletion or anonymisation beyond the necessary period; account deletion and legal retention exceptions apply.",
+      "zdr": "Not applicable.",
+      "hipaa": "Not addressed.",
+      "notes": "Customer data is distinguished from account personal information; identity verification for Chinese accounts can collect sensitive personal information.",
+      "sourceUrl": "https://docs.volcengine.com/docs/legal-agreements/volcano-engines-privacy-policy"
+    }
+  ],
+  "contractGaps": [
+    {
+      "topic": "Corporate API no-training terms conflict in scope with the Playground licence",
+      "severity": "conflict",
+      "summary": "The API service terms prohibit training unless the customer separately opts in, while the Playground terms grant a broad perpetual licence over inputs and outputs for machine-learning development. Both are binding, but for different services; the Playground terms expressly prevail over general Terms in a conflict. The provider row covers the corporate API, so the Playground caveat must be described as a separate surface rather than treated as the API default.",
+      "quote": "Unless you separately opt in, BytePlus will not use your data to train models.",
+      "contractSource": "https://docs.byteplus.com/docs/en/legal/docs-service-specific-terms.md",
+      "docSource": "https://docs.byteplus.com/docs/en/legal/tos_modelark_playground.md"
+    },
+    {
+      "topic": "Registered Playground users grant a broad machine-learning licence",
+      "severity": "carve-out",
+      "summary": "The Playground terms let BytePlus and third parties use, store and distribute Input and Output for developing machine-learning models and algorithms. This right survives termination and is not limited to service operation. Guest Mode has the opposite promise, so the two modes cannot be described with one training value.",
+      "quote": "underlying technologies, such as machine learning models and algorithms, or BytePlus Parties’ respective operation of their businesses.",
+      "contractSource": "https://docs.byteplus.com/docs/en/legal/tos_modelark_playground.md"
+    },
+    {
+      "topic": "Guest Mode carve-out is not a general API promise",
+      "severity": "carve-out",
+      "summary": "Guest Mode says input and output will not be stored or used to train or optimise models, but it applies only to unregistered trial use. It does not extend to registered Playground use or the corporate API.",
+      "quote": "During your use of Guest Mode, we will process your Input and Output in order to provide the Services in Guest Mode, but will not store or use your Input or Output to train or optimize our models.",
+      "contractSource": "https://docs.byteplus.com/docs/en/legal/tos_modelark_playground.md"
+    },
+    {
+      "topic": "Only safety-filter content has a fixed in-service retention figure",
+      "severity": "gap",
+      "summary": "The ModelArk Data Processing page fixes 180 days only for filter-triggered input and output. It says Customer Data is processed under customer instructions but gives no ordinary inference retention window, so the row's single '180 days' label must stay qualified.",
+      "quote": "BytePlus ModelArk service may store your Customer Data for content safety purposes; input and output triggered by the filter are retained for 180 days in Malaysia.",
+      "contractSource": "https://docs.byteplus.com/en/docs/ModelArk/BytePlus_ModelArk_Data_Processing"
+    },
+    {
+      "topic": "DPA adds a general post-termination deletion timetable absent from the row",
+      "severity": "gap",
+      "summary": "The December 1, 2026 DPA says the customer must export wanted data within 30 days after termination or suspension and instructs BytePlus to delete remaining Customer Data within 180 days, subject to law. The May 15, 2026 archived DPA has the same sentence, so this is a live-verified omitted detail rather than a mid-December policy change.",
+      "quote": "Customer shall be responsible for exporting any Customer Data it wishes to retain from the Services within 30 days, and after such period, Customer hereby instructs BytePlus to delete any Customer Data from its systems within 180 days (unless Data Protection Laws or other Applicable Laws require the Customer Data to be retained by BytePlus beyond this period).",
+      "contractSource": "https://docs.byteplus.com/en/docs/legal/docs-data-processing-addendum",
+      "docSource": "https://docs.byteplus.com/en/docs/legal/docs-data-processing-addendum?TimeBefore=1778838991"
+    },
+    {
+      "topic": "No full ZDR and public DPA does not create one",
+      "severity": "gap",
+      "summary": "The DPA is a processor contract, not a retention promise. It sets deletion timelines after termination and permits subprocessing, while the product page still records 180-day safety-filter retention. No zero-retention tier or configuration was found on either international surface.",
+      "quote": "This BytePlus Data Processing Addendum (\"DPA\") forms part of the Customer Agreement between BytePlus and Customer and governs the processing by BytePlus of Customer Data in connection with the Agreement.",
+      "contractSource": "https://docs.byteplus.com/en/docs/legal/docs-data-processing-addendum",
+      "docSource": "https://docs.byteplus.com/en/docs/ModelArk/BytePlus_ModelArk_Data_Processing"
+    },
+    {
+      "topic": "Subprocessor list has no ModelArk-specific row",
+      "severity": "gap",
+      "summary": "The public list names processing entities, locations and services and gives 15 days' notice of changes, but none of its service labels names ModelArk. The DPA's general authorisation therefore applies without a ModelArk-specific vendor map. A vendor appearing for another product, such as Nanonoble Pte. Ltd. for TRAE Enterprise and Lumina, is not evidence of an ownership or ModelArk relationship.",
+      "quote": "The table below provides information about the sub-processors that BytePlus and its affiliates have engaged to Process Customer Data on the Customer's behalf.",
+      "contractSource": "https://docs.byteplus.com/en/docs/legal/sub-processors-list",
+      "docSource": "https://docs.byteplus.com/en/docs/legal/docs-data-processing-addendum"
+    },
+    {
+      "topic": "China training ban has broader cleanup and data-location caveats",
+      "severity": "carve-out",
+      "summary": "China Ark also bars training without separate consent, but the same clause permits compliance review, troubleshooting storage and abnormal-call alarm storage, and the optional security sandbox only protects data from model providers if the customer selects an eligible service. The China privacy policy localises China-service personal information to mainland China. These are materially different caveats from the international MY/ID/EU posture.",
+      "quote": "未经您的单独同意，火山引擎不会存储和使用您的数据来训练或优化模型。",
+      "contractSource": "https://docs.volcengine.com/docs/ark/volcengine-ark-platform-terms",
+      "docSource": "https://docs.volcengine.com/docs/legal-agreements/volcano-engines-privacy-policy"
+    },
+    {
+      "topic": "China troubleshooting and alarm retention has no fixed maximum",
+      "severity": "gap",
+      "summary": "Unlike the international 180-day safety-filter figure and 30-day default retention on Tencent's international service, China Ark says troubleshooting data is kept for a reasonable time and alarm data until the alarm is cleared. AGENTS.md's vague-retention precedent points to Caution, while README.md's China-storage rule points to High Risk; /p/seed-volcengine is rated Caution under the zhipu-bigmodel precedent.",
+      "quote": "为了向您提供排障服务，火山引擎会在合理时间内存储您的数据，且仅在您申请排障或模型生成内容效果、产物查询等问题咨询时依据您的委托处理您的数据。",
+      "contractSource": "https://docs.volcengine.com/docs/ark/volcengine-ark-platform-terms"
+    },
+    {
+      "topic": "China customer data is localised and account identity collection is broader",
+      "severity": "carve-out",
+      "summary": "The China privacy policy says personal information collected and generated while operating in the China-mainland service is stored in mainland China. It also describes real-name verification involving ID, bank and optional face data. Non-mainland customers may instead choose a service region, so one row cannot describe both customer flows.",
+      "quote": "若您选择使用中国大陆地区服务，我们依照法律法规的规定，将在该地区运营本网站和相关服务过程中收集和产生的用户个人信息存储于**中华人民共和国大陆地区**。",
+      "contractSource": "https://docs.volcengine.com/docs/legal-agreements/volcano-engines-privacy-policy"
+    }
+  ],
+  "subprocessors": {
+    "listType": "public",
+    "url": "https://docs.byteplus.com/en/docs/legal/sub-processors-list",
+    "noticeDays": 15,
+    "count": 17,
+    "summary": "The public list effective September 24, 2026 names entities, processing locations and applicable services, with email or other notice at least 15 days before changes and a 15-day objection window in DPA §6.1. Seventeen distinct entities were counted from the live table. No row names ModelArk, so the list cannot establish ModelArk-specific subprocessors.",
+    "namedVendors": [
+      "Amazon Web Services, Inc.",
+      "Google LLC",
+      "EDGENEXT LEGEND DYNASTY PTE. LTD.",
+      "BunnyWay d.o.o.",
+      "DataCamp Limited",
+      "Amazon Web Services Japan G.K.",
+      "Zenlayer Inc.",
+      "Microsoft Corporation",
+      "G-Core Labs S.A.",
+      "Conversant Solutions Pte. Ltd.",
+      "Hangzhou Yunce Network Technology Co., Ltd",
+      "Hong Kong Retain (Global) Co., Limited",
+      "Alibaba Cloud (Singapore) Private Limited",
+      "FDCServers.net, LLC",
+      "Nanonoble Pte. Ltd.",
+      "ATOMILE PTE. LTD.",
+      "ACEVILLE PTE. LTD."
+    ]
+  },
+  "changelog": [
+    {
+      "date": "2026-11-23",
+      "title": "International Terms of Service and Customer Agreement reissued",
+      "summary": "Both legal documents were updated November 19, 2026 and took effect November 23, 2026, replacing the Terms archive that pointed to August 23, 2022. The corporate and China contracts remain separate; no change to the international training or retention values was verified.",
+      "sourceUrl": "https://docs.byteplus.com/en/docs/legal/docs-terms-of-service",
+      "comparedTo": "2026-09-30",
+      "quotes": [
+        {
+          "label": "Terms of Service header",
+          "text": "Last Updated: November 19, 2026"
+        },
+        {
+          "label": "Terms of Service effective date",
+          "text": "Effective: November 23, 2026"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-01",
+      "title": "Data Processing Addendum now effective with public subprocessor list",
+      "summary": "The DPA dated November 19, 2026 became effective December 1, 2026. It incorporates the public subprocessor list and sets a 30-day export / 180-day deletion wind-down. The previous May 15, 2026 archive contains the same wind-down sentence, so this is a documentation update, not a newly introduced retention term.",
+      "sourceUrl": "https://docs.byteplus.com/en/docs/legal/docs-data-processing-addendum",
+      "comparedTo": "2026-09-30",
+      "quotes": [
+        {
+          "label": "Effective date",
+          "text": "Effective: December 1, 2026"
+        },
+        {
+          "label": "Archived prior version label",
+          "text": "Data Processing Addendum （May 15, 2026）"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-03",
+      "title": "China privacy policy and Products and Services Agreement effective",
+      "summary": "Volcano Engine reissued its China privacy policy and general Products and Services Agreement effective December 3, 2026. The current Ark special terms remain effective August 11, 2026 and continue to bar training without separate consent. A dedicated China page should record the PRC-localised storage, mandatory real-name flows and 15-day post-termination data window.",
+      "sourceUrl": "https://docs.volcengine.com/docs/legal-agreements/volcano-engines-privacy-policy",
+      "comparedTo": "2026-09-30",
+      "quotes": [
+        {
+          "label": "China privacy policy (published / effective)",
+          "text": "**发布日期：2026年11月27日**"
+        },
+        {
+          "label": "China privacy policy (effective)",
+          "text": "**生效日期：2026年12月3日**"
+        },
+        {
+          "label": "Products agreement post-termination window [15-day retention window]",
+          "text": "12.7 无论订购协议/服务订单项下全部或部分产品或（和）服务因何原因终止，您的火山引擎账号中的全部客户数据，及存储在火山引擎服务器中的客户内容，火山引擎将为您保留十五（15）天（“**保留期限**”），相关产品和服务专用条款或服务规则承诺期限另有约定的，以其专用条款或服务规则约定为准。"
+        }
+      ]
+    },
+    {
+      "date": "2026-08-28",
+      "title": "Playground terms verified, including Guest Mode carve-out",
+      "summary": "The current Playground terms were last updated February 24, 2026 and were fetched live in December. They confirm the earlier row caveat about training on registered Starter/Playground inputs while adding a Guest Mode exception; these terms apply to a different surface from the tracked corporate API.",
+      "sourceUrl": "https://docs.byteplus.com/docs/en/legal/tos_modelark_playground.md",
+      "comparedTo": "2026-09-30",
+      "quotes": [
+        {
+          "label": "Playground terms update date",
+          "text": "*Last Updated: February 24, 2026 *"
+        },
+        {
+          "label": "Registered-user improvement licence",
+          "text": "By using the Services, you hereby grant to us, our affiliates and our third party partners (“BytePlus Parties”), as well as other users of the Services (where applicable), an unconditional, irrevocable, non\\-exclusive, royalty\\-free, fully paid\\-up, sublicensable, transferable, perpetual and worldwide license, to the extent permitted by local law, to reproduce, use, store, modify, adapt, publish, translate and distribute your Input and Output in connection with the provision, improvement, or development of the Services, the underlying technologies, such as machine learning models and algorithms, or BytePlus Parties’ respective operation of their businesses."
+        },
+        {
+          "label": "Guest Mode exception [no guest training or optimisation]",
+          "text": "During your use of Guest Mode, we will process your Input and Output in order to provide the Services in Guest Mode, but will not store or use your Input or Output to train or optimize our models."
+        }
+      ]
+    },
+    {
+      "date": "2026-12-10",
+      "title": "Provider row updated and China page linked",
+      "summary": "The international row was re-verified with the current service-specific no-training language, the DPA's post-termination export/deletion window and the Playground licence as separate-surface evidence. The row still rates Guarded. /p/seed-volcengine was added as the Caution-rated China counterpart under the zhipu-bigmodel precedent; README's China-storage rule would give High Risk.",
+      "sourceUrl": "https://docs.byteplus.com/docs/en/legal/docs-service-specific-terms.md",
+      "comparedTo": "2026-09-30",
+      "quotes": [
+        {
+          "label": "Corporate API no-training default",
+          "text": "Unless you separately opt in, BytePlus will not use your data to train models."
+        },
+        {
+          "label": "DPA post-termination export and deletion",
+          "text": "Customer shall be responsible for exporting any Customer Data it wishes to retain from the Services within 30 days, and after such period, Customer hereby instructs BytePlus to delete any Customer Data from its systems within 180 days (unless Data Protection Laws or other Applicable Laws require the Customer Data to be retained by BytePlus beyond this period)."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,401 @@
+{
+  "providerId": "commandcode",
+  "lastUpdated": "2026-12-10",
+  "summary": "Command Code is a terminal coding agent operated by Langbase, Inc. that routes each request to its own provider API or an upstream gateway, with 115 model IDs in the public registry. The Privacy Policy dated 2026-12-03 keeps the 30-day default retention and the self-serve ZDR switch, but it makes the no-training promise conditional: a no-training setting is enabled only where the upstream offers one, and some providers offer neither zero retention nor no training. The default model is deepseek/deepseek-v4.1-flash, and no page names its upstream or a no-training arrangement with it; DeepSeek's own API terms, recorded in this dataset, permit training on de-identified inputs unless separately agreed. Free-model sessions may be used to improve AI models outright. The security page that once said the product never trains on code now points to the Privacy Policy instead. Caution replaces Guarded: ZDR remains available and fails closed, but the default route has no unconditional no-training commitment.",
+  "corporate": {
+    "entity": "Langbase, Inc. d/b/a Command Code",
+    "jurisdiction": "United States (Delaware governing law; San Francisco address)",
+    "address": "2261 Market St #5698, San Francisco, CA 94114, United States",
+    "governingLaw": "Delaware, United States, with the Federal Arbitration Act governing arbitration",
+    "disputeResolution": "Binding JAMS Streamlined Arbitration before a single arbitrator in Delaware or by video conference; small-claims and injunctive-relief exceptions; no class or representative actions",
+    "privacyContact": "support@commandcode.ai"
+  },
+  "sources": [
+    {
+      "title": "Privacy Policy",
+      "url": "https://commandcode.ai/privacy",
+      "role": "privacy",
+      "fetchMethod": "html",
+      "effectiveDate": "2026-12-03",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Rewritten for 2026-12-03. Names Langbase, Inc. d/b/a Command Code, adds the free-model improvement sentence, states ZDR enforcement and the 422 failure mode, and lists 11 subprocessors with gateway and downstream-provider tiers."
+    },
+    {
+      "title": "Terms of Service",
+      "url": "https://commandcode.ai/terms",
+      "role": "terms",
+      "fetchMethod": "html",
+      "effectiveDate": "2026-12-03",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Dated 2026-12-03. Delaware law, JAMS arbitration in Delaware or by video, 30 days' notice of material changes. Contains no training or retention clause."
+    },
+    {
+      "title": "Docs: Security and privacy",
+      "url": "https://commandcode.ai/docs/resources/security",
+      "role": "other",
+      "fetchMethod": "html",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Now a local-data and permissions page. The table lists source code, taste profile, conversation history, tokens and AGENTS.md with storage and location, and says request content is retained as described in the Privacy Policy. The training column and the 'we never train on it' sentence are gone."
+    },
+    {
+      "title": "Docs: Zero Data Retention",
+      "url": "https://commandcode.ai/docs/resources/zdr",
+      "role": "zdr",
+      "fetchMethod": "html",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "CMD_ZDR=1 or x-cmd-zdr: 1 routes only to ZDR-capable upstreams and fails with 422 when none is available. Claude Fable 5 and 5.1 are always non-ZDR; BYOK endpoints are refused unless declared zdr."
+    },
+    {
+      "title": "Docs: Telemetry",
+      "url": "https://commandcode.ai/docs/troubleshooting/telemetry",
+      "role": "retention",
+      "fetchMethod": "html",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Anonymous session metrics, command names without arguments, sanitized error codes and timings. Opt out with telemetry:false in config.json or DO_NOT_TRACK=1. Retained 30 days."
+    },
+    {
+      "title": "Docs: Cloud",
+      "url": "https://commandcode.ai/docs/cloud",
+      "role": "retention",
+      "fetchMethod": "html",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Cloud is in beta on GOAT and above. The agent clones a GitHub repo onto its own branch, opens a draft pull request, and sessions are archived after a period the page does not state."
+    },
+    {
+      "title": "Docs: BYOK",
+      "url": "https://commandcode.ai/docs/byok",
+      "role": "other",
+      "fetchMethod": "html",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Requests go from the machine to the provider endpoint with the user's key, never through Command Code's servers. 150+ providers are prefilled, and custom OpenAI, Responses or Anthropic endpoints are supported."
+    },
+    {
+      "title": "Docs: Available models",
+      "url": "https://commandcode.ai/docs/reference/cli/models",
+      "role": "catalog",
+      "fetchMethod": "html",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Generated from the model registry. Default model is deepseek/deepseek-v4.1-flash; sections run from Alibaba and Anthropic to Z AI and TypeSafe."
+    },
+    {
+      "title": "Provider API model list",
+      "url": "https://api.commandcode.ai/provider/v1/models",
+      "role": "catalog",
+      "fetchMethod": "html",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Unauthenticated JSON list of 115 model IDs. Used to count the registry; matches the 115 entries on the models reference page."
+    },
+    {
+      "title": "Docs: Provider API",
+      "url": "https://commandcode.ai/docs/provider",
+      "role": "other",
+      "fetchMethod": "html",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "OpenAI Chat Completions, OpenAI Responses, Anthropic Messages, models and system-one endpoints on api.commandcode.ai. Positions the API as one gateway for Claude, GPT, Gemini and open models."
+    },
+    {
+      "title": "Docs: Pricing and limits",
+      "url": "https://commandcode.ai/docs/resources/pricing-limits",
+      "role": "catalog",
+      "fetchMethod": "html",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Lists six free model entries: Glyph Cluster, Crux Alpha, Flint 1.1, Beam 1.0 Contributor, SubQ Savant 1.4 until 2026-12-13 and Muse Ember 1.1 until 2026-12-15. Each free model is excluded from ZDR sessions."
+    },
+    {
+      "title": "Security and compliance page",
+      "url": "https://commandcode.ai/security",
+      "role": "other",
+      "fetchMethod": "html",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "SOC 2-aligned practices while certification is in progress, AES-256 at rest, TLS in transit, RBAC, audit logs. No certification is claimed."
+    },
+    {
+      "title": "Changelog",
+      "url": "https://commandcode.ai/changelog",
+      "role": "other",
+      "fetchMethod": "html",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Product history for ZDR and free models. The 2026-10-23 entry for v1.88.0 says background tasks run on the active free model, with a /config toggle."
+    },
+    {
+      "title": "Archived security page (2026-05-27 snapshot)",
+      "url": "https://commandcode.ai/docs/resources/security",
+      "role": "other",
+      "fetchMethod": "html",
+      "retrieved": "2026-12-10",
+      "status": "dead",
+      "notes": "Kept in policies/commandcode--2026-05-27.md. It said 'Your code stays yours — we never train on it' and carried a Used for training? column with No for source code, taste, conversation history, tokens and AGENTS.md."
+    }
+  ],
+  "matrix": [
+    {
+      "label": "CLI sessions on Command Code models (default)",
+      "processor": "Langbase, Inc. d/b/a Command Code, with inference at Anthropic, OpenAI, Google or a gateway (Vercel, Cloudflare, OpenRouter) to open-model providers",
+      "training": "Not promised off on this route: upstreams are asked not to train only where they offer that setting, and no statement covers the default model if the upstream does not",
+      "retention": "AI request content kept up to 30 days, then deleted unless a plan or written agreement sets another period",
+      "zdr": "No as shipped; opt in with CMD_ZDR=1 or the x-cmd-zdr header",
+      "hipaa": "Not offered; no BAA published",
+      "notes": "Default model is deepseek/deepseek-v4.1-flash, and no page names the upstream that serves it or a no-training agreement with that upstream. Without ZDR, some models run on providers that offer neither zero retention nor no training.",
+      "sourceUrl": "https://commandcode.ai/privacy"
+    },
+    {
+      "label": "ZDR sessions (CMD_ZDR=1 or x-cmd-zdr: 1)",
+      "processor": "Only upstreams with ZDR and no-training agreements; BYOK endpoints refused unless marked zdr",
+      "training": "Off: prompts and completions are never used for training on this route",
+      "retention": "None at the upstream; only billing and security metadata such as timestamps, token counts and model IDs",
+      "zdr": "Yes, self-serve on every plan",
+      "hipaa": "Not offered",
+      "notes": "Fails with 422 (cmd_zdr_no_providers) rather than falling back. Claude Fable 5 and 5.1 are always outside ZDR because Anthropic keeps their prompts for 30 days.",
+      "sourceUrl": "https://commandcode.ai/docs/resources/zdr"
+    },
+    {
+      "label": "Free models",
+      "processor": "Upstream providers behind the free or stealth entries",
+      "training": "Data from sessions on free models may be used to improve AI models",
+      "retention": "30 days by default; never stored under ZDR, but free models are excluded from ZDR",
+      "zdr": "No: free models will not run in a CMD_ZDR=1 session",
+      "hipaa": "Not offered",
+      "notes": "Six free entries as of 2026-12-10, two of them date-limited. The changelog says background tasks run on the active free model, which puts feature-model context on the same terms.",
+      "sourceUrl": "https://commandcode.ai/privacy"
+    },
+    {
+      "label": "Cloud sessions (beta, GOAT and above)",
+      "processor": "Command Code cloud machine with a GitHub clone of the repository",
+      "training": "Off: Command Code does not train on this data unless the user chooses to share it",
+      "retention": "Repository and conversation stored so the session can be reopened; idle sessions stop, unused sessions are archived, no deletion period published",
+      "zdr": "Inference ZDR applies only if enabled for the session; stored code is not covered",
+      "hipaa": "Not offered",
+      "notes": "Cloud starts from GitHub, works on a command-code/<id> branch and opens a draft pull request. It costs $0.10 per hour during the beta.",
+      "sourceUrl": "https://commandcode.ai/docs/cloud"
+    },
+    {
+      "label": "BYOK providers",
+      "processor": "The provider the user configures, including a local server",
+      "training": "Governed by that provider's terms",
+      "retention": "Governed by that provider's terms",
+      "zdr": "No: ZDR routing refuses BYOK endpoints unless the user marks the endpoint zdr in providers.json",
+      "hipaa": "Not covered",
+      "notes": "Requests go straight from the machine to the endpoint and never through Command Code's servers, so Command Code cannot enforce retention on this path.",
+      "sourceUrl": "https://commandcode.ai/docs/byok"
+    },
+    {
+      "label": "Taste learning",
+      "processor": "Command Code taste-1 decision model plus the feature model chosen for steps 1 and 3, which defaults to the model you are coding with",
+      "training": "Learned preferences are stored as rules, not code snippets; taste-1 processes structured signals, and the surrounding LLM calls follow the chosen model provider",
+      "retention": "Rules live in the project's .commandcode/taste directory and on the machine; optional sync stores them on commandcode.ai until removed",
+      "zdr": "Not addressed",
+      "hipaa": "Not offered",
+      "notes": "Prompt text, edits and correction diffs are processed by the feature model and taste-1 to derive the rules. Taste learning is off in cloud sessions, and disabling it stops the pipeline.",
+      "sourceUrl": "https://commandcode.ai/docs/taste"
+    },
+    {
+      "label": "Product telemetry",
+      "processor": "Command Code analytics",
+      "training": "Not used for training",
+      "retention": "30 days, then automatically deleted",
+      "zdr": "Not applicable",
+      "hipaa": "Not applicable",
+      "notes": "Anonymous session metrics, command names without arguments, sanitized error codes and timings. Turn it off with telemetry:false or DO_NOT_TRACK=1.",
+      "sourceUrl": "https://commandcode.ai/docs/troubleshooting/telemetry"
+    }
+  ],
+  "contractGaps": [
+    {
+      "topic": "The default route has no unconditional no-training promise",
+      "severity": "gap",
+      "summary": "A no-training setting is enabled only where the upstream offers one. The policy says some models are served by providers that offer neither zero retention nor no training, and that free or promotional models may run under different provider terms. The default model is deepseek/deepseek-v4.1-flash; no page names its upstream or an agreement that keeps it training-free, and this dataset's deepseek-api row (verified 2026-12-10) records that DeepSeek permits training on de-identified API inputs unless separately agreed in writing. A user on defaults therefore has no commitment that prompts are not trained on.",
+      "quote": "Where providers offer a no-training option, we enable it by default.",
+      "contractSource": "https://commandcode.ai/privacy",
+      "docSource": "https://commandcode.ai/docs/reference/cli/models"
+    },
+    {
+      "topic": "The in-house no-training promise has been removed",
+      "severity": "gap",
+      "summary": "The May 2026 security page said the product never trains on code and tabulated training by data type. The live page replaces that table with a storage-and-location table and the sentence that request content is retained as described in the Privacy Policy. The September Privacy Policy sentence that Command Code does not train its own models is also gone; the only surviving in-house statement covers cloud sessions. What remains is a conditional instruction to upstream providers, which is weaker than what the row currently records.",
+      "quote": "Request content is retained as described in our Privacy Policy.",
+      "contractSource": "https://commandcode.ai/privacy",
+      "docSource": "https://commandcode.ai/docs/resources/security"
+    },
+    {
+      "topic": "Free-model sessions may be used to improve AI models",
+      "severity": "carve-out",
+      "summary": "The 30-day retention paragraph now includes a sentence that free-model sessions may feed model improvement. Six free entries exist, free models are excluded from ZDR sessions, and the changelog says background tasks run on the active free model. A user who never picks a free model can still send feature-task context to one.",
+      "quote": "Data from sessions on free models may be used to improve AI models.",
+      "contractSource": "https://commandcode.ai/privacy",
+      "docSource": "https://commandcode.ai/docs/resources/pricing-limits"
+    },
+    {
+      "topic": "No-training upstream depends on what each provider offers",
+      "severity": "carve-out",
+      "summary": "Command Code enables a no-training option where the provider has one and falls back to the provider's own terms where it does not. The promise is contractual, because the Terms state that the Terms and the Privacy Policy together form the entire agreement. What it is not is unconditional: outside ZDR the training outcome is a property of the chosen model and route rather than a promise that every request is training-free.",
+      "quote": "Without it, some models are served by providers that do not offer zero data retention or no-training settings, and free or promotional models may run under different provider terms; in those cases, the provider's own policies apply.",
+      "contractSource": "https://commandcode.ai/privacy"
+    },
+    {
+      "topic": "ZDR coverage is incomplete and changes monthly",
+      "severity": "gap",
+      "summary": "ZDR fails closed, which is the right behaviour, but coverage is not universal: new models take time to gain ZDR upstreams, and Claude Fable 5 and 5.1 are always outside it because Anthropic retains their prompts for 30 days. A team that standardises on Fable cannot use ZDR at all.",
+      "quote": "New models can take time to gain ZDR coverage as provider agreements are renewed monthly.",
+      "docSource": "https://commandcode.ai/docs/resources/zdr"
+    },
+    {
+      "topic": "Cloud sessions have no deletion period",
+      "severity": "undefined-term",
+      "summary": "Cloud stores the repository and conversation on a private machine so a session can be reopened, and unused sessions are archived rather than deleted. Neither the docs nor the Privacy Policy says when an archived session, its branch or its stored conversation is removed.",
+      "quote": "Sessions you have not used in a while are archived. They take a little longer to reopen.",
+      "contractSource": "https://commandcode.ai/privacy",
+      "docSource": "https://commandcode.ai/docs/cloud"
+    },
+    {
+      "topic": "BYOK bypasses ZDR entirely",
+      "severity": "carve-out",
+      "summary": "A request sent with the user's own key goes from the machine to that endpoint and never passes through Command Code, so ZDR routing refuses the endpoint. The user can vouch for it by marking the endpoint zdr in providers.json, but Command Code cannot check the claim.",
+      "quote": "Your own BYOK providers go straight to your endpoint, outside Command Code's ZDR routing, so CMD_ZDR=1 refuses them.",
+      "docSource": "https://commandcode.ai/docs/resources/zdr"
+    },
+    {
+      "topic": "Telemetry is opt-out and the security page calls it optional",
+      "severity": "gap",
+      "summary": "The telemetry page says anonymous telemetry is collected to improve the product, with config-file, environment-variable and per-session opt-outs. The security page frames it as optional and says the CLI makes no tracking request without the user's knowledge. It is on by default, and the payload is described as free of file contents, paths, arguments and credentials.",
+      "quote": "Command Code collects anonymous telemetry to improve the product.",
+      "docSource": "https://commandcode.ai/docs/troubleshooting/telemetry"
+    }
+  ],
+  "subprocessors": {
+    "listType": "public",
+    "url": "https://commandcode.ai/privacy",
+    "count": 11,
+    "summary": "Listed in the Privacy Policy rather than on a separate page: Anthropic and OpenAI as direct model providers, GitHub, Vercel, Cloudflare and OpenRouter as gateways, and Supabase, Stripe, PostHog, Tinybird and Axiom for infrastructure and operations. Downstream model makers are described by example only, and the policy says the set changes over time. No notice period or objection right is published; changes are reflected on the page and advance notice is available only on request.",
+    "namedVendors": [
+      "Anthropic",
+      "OpenAI",
+      "GitHub",
+      "Vercel",
+      "Cloudflare",
+      "OpenRouter",
+      "Supabase",
+      "Stripe",
+      "PostHog",
+      "Tinybird",
+      "Axiom"
+    ]
+  },
+  "relays": [
+    {
+      "model": "Claude Fable 5.2, Opus 5.5, Sonnet 5.5, Haiku 5.5 and earlier Claude tiers",
+      "mode": "third-party",
+      "operator": "Anthropic",
+      "jurisdiction": "United States",
+      "notes": "Accessed directly through the Anthropic API. Fable 5 and 5.1 are always outside ZDR and Anthropic keeps their prompts for 30 days.",
+      "sourceUrl": "https://commandcode.ai/docs/resources/zdr"
+    },
+    {
+      "model": "GPT-6.2 Astra, GPT-6.2 Sol, GPT-6.1 Terra, GPT-6 Luna and earlier GPT tiers",
+      "mode": "third-party",
+      "operator": "OpenAI",
+      "jurisdiction": "United States",
+      "notes": "Accessed directly through the OpenAI API.",
+      "sourceUrl": "https://commandcode.ai/privacy"
+    },
+    {
+      "model": "Gemini 4 Carbon, Argon, Hydrogen and other Google models",
+      "mode": "third-party, gateway-routed",
+      "operator": "Google, reached through a gateway",
+      "jurisdiction": "United States",
+      "notes": "The privacy policy names Google as a provider example and lists gateways separately, so the exact route is not published per model.",
+      "sourceUrl": "https://commandcode.ai/privacy"
+    },
+    {
+      "model": "DeepSeek V4 Flash and V4.1 Flash",
+      "mode": "third-party, gateway-routed",
+      "operator": "DeepSeek, reached through a gateway",
+      "jurisdiction": "China",
+      "notes": "Default model family. No-training status depends on the upstream and is only guaranteed under ZDR.",
+      "sourceUrl": "https://commandcode.ai/docs/reference/cli/models"
+    },
+    {
+      "model": "Qwen 3.6, 3.7, 3.8 and Qwen 4 families",
+      "mode": "third-party, gateway-routed",
+      "operator": "Alibaba Qwen, reached through a gateway",
+      "jurisdiction": "China, with international endpoints",
+      "notes": "Largest model family in the registry. Downstream hosting is chosen by the gateway and not disclosed per model.",
+      "sourceUrl": "https://commandcode.ai/docs/reference/cli/models"
+    },
+    {
+      "model": "Kimi K2.5, K3 and K3.1 Pro",
+      "mode": "third-party, gateway-routed",
+      "operator": "Moonshot AI, reached through a gateway",
+      "jurisdiction": "China for the PRC platform; international routing not stated",
+      "notes": "The privacy policy names Moonshot/Kimi among the downstream model makers it forwards to.",
+      "sourceUrl": "https://commandcode.ai/privacy"
+    },
+    {
+      "model": "GLM, MiniMax, Llama, Muse, Grok, Mistral, Hunyuan, StepFun and Nemotron families",
+      "mode": "third-party, gateway-routed",
+      "operator": "Z AI, MiniMax, Meta, xAI, Mistral AI, Tencent, StepFun, NVIDIA and others",
+      "jurisdiction": "Varies by model maker; not enumerated by Command Code",
+      "notes": "The privacy policy describes these as downstream model providers reached through Vercel, Cloudflare or OpenRouter and says the set changes over time.",
+      "sourceUrl": "https://commandcode.ai/privacy"
+    },
+    {
+      "model": "Glyph Cluster, Crux Alpha, Flint 1.1, Beam 1.0 Contributor, SubQ Savant 1.4 and Muse Ember 1.1",
+      "mode": "free or stealth",
+      "operator": "Not disclosed",
+      "jurisdiction": "Not stated",
+      "notes": "Six free entries, two of them date-limited, excluded from ZDR sessions. The privacy policy says free-model sessions may be used to improve AI models.",
+      "sourceUrl": "https://commandcode.ai/docs/resources/pricing-limits"
+    }
+  ],
+  "changelog": [
+    {
+      "date": "2026-12-03",
+      "title": "Privacy Policy and Terms rewritten; in-house no-training sentence removed",
+      "summary": "Compared with the 2026-09-30 snapshot, both documents are dated 2026-12-03 and name Langbase, Inc. d/b/a Command Code. The September evidence sentence that Command Code does not train its own models no longer appears anywhere on the live site, and the security page's never-train claim and training column are gone. The revision narrows the promise to upstream providers that offer a no-training option, adds the free-model improvement sentence, the 422 ZDR failure mode and the 11-vendor subprocessor list. With the default model on a route that carries no such commitment, Caution replaces Guarded.",
+      "sourceUrl": "https://commandcode.ai/privacy",
+      "comparedTo": "2026-09-30",
+      "quotes": [
+        {
+          "label": "Privacy Policy, prompts and AI inputs",
+          "text": "These providers process this content under their own terms and privacy policies. We instruct providers, where available, not to use your content to train their models."
+        },
+        {
+          "label": "Privacy Policy, retention",
+          "text": "AI request content, including prompts, attached files, code snippets, model outputs, and related request data, is retained for up to thirty (30) days unless you enable zero data retention or a different retention period is required by your plan or written agreement."
+        },
+        {
+          "label": "Privacy Policy, zero data retention",
+          "text": "When you enable zero data retention, we enforce it with upstream providers, and a request that cannot be served that way fails rather than running without it."
+        }
+      ]
+    },
+    {
+      "date": "2026-12-10",
+      "title": "Security page drops the training table",
+      "summary": "The security page now opens with a storage and location table for source code, taste profile, conversation history, tokens and AGENTS.md, and says request content is handled under the Privacy Policy. The May 2026 version of the same page said the product never trains on code and had a Used for training? column. The page also still calls telemetry optional while the telemetry page documents an opt-out default.",
+      "sourceUrl": "https://commandcode.ai/docs/resources/security",
+      "quotes": [
+        {
+          "label": "Live page, privacy paragraph",
+          "text": "Request content is retained as described in our Privacy Policy."
+        },
+        {
+          "label": "Live page, telemetry paragraph",
+          "text": "Command Code does not make any network requests for telemetry or tracking without your knowledge."
+        }
+      ]
+    }
+  ]
+}

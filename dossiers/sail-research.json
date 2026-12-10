@@ -1,0 +1,315 @@
+{
+  "providerId": "sail-research",
+  "lastUpdated": "2026-12-10",
+  "summary": "Sail Research keeps its Guarded rating. The public Data Processing Agreement still carries the Zero Training Commitment and the ephemeral in-memory rule for inference, and both are written for the API rather than for the website: every prompt and output is processed only for the length of the request and neither Sail nor its subprocessors store or retain it. The Terms of Service carry a 29 October 2026 last-updated date, now identify themselves as self-service terms, and still say Sail may store responses with no way to disable that, which the DPA overrides for personal data under both documents' own precedence clauses. What the December review adds is scope. The security page now states plainly that zero retention does not cover files uploaded through the Files API, including LoRA adapter weights, images, and videos, which Sail stores for the organization with no published period, and that Sailboxes are stateful with a disk that lives as long as the box, 24 hours of migration data, and checkpoint handles that default to seven days. There is no separate ZDR policy: the ZDR page returns a redirect to the security page. The Privacy Policy is a website policy, hosted in the United States, with open-ended retention and no mention of training at all, so it is not the source for any API field. The API reference now declares that the store parameter accepts only true. Subprocessors are public for the first time and number ten, with AWS the only one listed for both the EU and the US. The Koah partnership is an advertising layer inside developers' own apps and does not change Sail's data path. Guarded remains correct because paid ZDR sits beside a contradictory storage clause, an unscheduled file store, and stateful sandboxes.",
+  "corporate": {
+    "entity": "Sail Research Co., a Delaware corporation",
+    "jurisdiction": "United States; California governing law and exclusive San Francisco venue",
+    "address": "327 Elizabeth Street, San Francisco, CA 94114, the postal address in the Privacy Policy",
+    "governingLaw": "California law, excluding conflict-of-laws rules and the United Nations Convention on Contracts for the International Sale of Goods; the EU Standard Contractual Clauses in the DPA are governed by Irish law",
+    "disputeResolution": "Exclusive jurisdiction of the state or federal courts in San Francisco, California, with no arbitration clause in the self-service Terms",
+    "euUkRep": "No EU or UK representative is named; the DPA appoints the Irish supervisory authority for EEA data subjects, the UK Information Commissioner for UK data subjects, and the Swiss commissioner for Swiss data subjects",
+    "privacyContact": "privacy@sailresearch.com for privacy requests and support@sailresearch.com for account and platform questions"
+  },
+  "sources": [
+    {
+      "title": "Self-Service Terms of Service",
+      "url": "https://www.sailresearch.com/terms",
+      "role": "terms",
+      "fetchMethod": "html",
+      "effectiveDate": "2026-10-29",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Last updated 29 October 2026, reissued as self-service terms between Sail Research Co., a Delaware corporation, and business customers. Section 3.3 carries the storage sentence and the no-training clause, 4 the Sailbox rules, 6.2 the licence over Customer Data, 13.4 the 30-day export window, 15 California law and San Francisco venue, and 16.1 the order of precedence that lets the DPA control for personal data."
+    },
+    {
+      "title": "Privacy Policy",
+      "url": "https://www.sailresearch.com/privacy",
+      "role": "privacy",
+      "fetchMethod": "html",
+      "effectiveDate": "2026-09-15",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Last updated 15 September 2026. Scope is the website, including www.sailresearch.com, and the page never mentions model training or the API. It says the website is hosted in the United States, gives open-ended retention, and names Clerk, PostHog, and GitHub as cookie or connector providers."
+    },
+    {
+      "title": "Data Processing Agreement",
+      "url": "https://docs.sailresearch.com/dpa",
+      "role": "dpa",
+      "fetchMethod": "native-md",
+      "effectiveDate": "2026-09-30",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Native markdown, last modified 30 September 2026 per the page metadata. Section 1.2 gives the DPA precedence over the Agreement, 2.4 the Zero Training Commitment extended to model provider subprocessors, 4.1 and 4.2 the subprocessor list and 15-day objection window, 6.2 the 72-hour incident notice, 7 the SCCs, and 8 the ephemeral in-memory rule. The page's own summary describes it as covering inference."
+    },
+    {
+      "title": "Security & compliance",
+      "url": "https://docs.sailresearch.com/security",
+      "role": "other",
+      "fetchMethod": "native-md",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "The operational data-handling page. Carries the SOC 2 Type I and Type II statements, the HIPAA BAA offer, the ZDR-by-default section with the Files API carve-out, the Sailbox state rules, the multi-region default, and the US-only inference pointer."
+    },
+    {
+      "title": "ZDR (Zero Data Retention)",
+      "url": "https://docs.sailresearch.com/zdr",
+      "role": "zdr",
+      "fetchMethod": "native-md",
+      "retrieved": "2026-12-10",
+      "status": "embedded",
+      "notes": "The docs navigation links this as a separate ZDR page, but the URL answers HTTP 308 and redirects to /security#zero-data-retention-zdr-by-default, and /zdr.md returns the security page byte for byte. Sail publishes no standalone zero-retention policy; the ZDR terms are the section on the security page and clause 8 of the DPA."
+    },
+    {
+      "title": "US-Only Inference",
+      "url": "https://docs.sailresearch.com/us-only-inference",
+      "role": "other",
+      "fetchMethod": "native-md",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Last modified 17 November 2026. Sets routing.allowed_countries to US, open to Pro and Enterprise with a 20 percent and 10 percent surcharge, and confirms that US-only requests never fall back outside the United States."
+    },
+    {
+      "title": "Chat Completions API reference",
+      "url": "https://docs.sailresearch.com/api-reference/chat-completions-api/create-a-chat-completion",
+      "role": "other",
+      "fetchMethod": "native-md",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "The request schema defines store as a boolean whose only permitted value is true. The earlier phrasing about temporary request and response storage no longer appears anywhere in the published documentation."
+    },
+    {
+      "title": "Trust Center subprocessors",
+      "url": "https://trust.sailresearch.com/?tab=subprocessors",
+      "role": "subprocessors",
+      "fetchMethod": "browser",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Rendered trust center, updated within the hour of retrieval. Ten subprocessors are listed with a stated purpose each: Amazon Web Services for model inputs and outputs, Cloudflare for domain, CoreWeave, Google Cloud Platform, Nebius, and Qumulus for GPUs or TPUs, Metronome for billing events, Signoz for metrics and metadata, Tailscale for VPN, and WarpStream for control-plane information. The processing-location filter returns AWS for both EU and US, and AWS, Metronome, Signoz, and WarpStream for US."
+    },
+    {
+      "title": "LoRAs",
+      "url": "https://docs.sailresearch.com/loras",
+      "role": "other",
+      "fetchMethod": "native-md",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Upload your own LoRA and call it through the same per-token API. The page documents upload, validation, and supported models but states no storage period for uploaded adapters."
+    },
+    {
+      "title": "Frontier intelligence for everyone",
+      "url": "https://www.sailresearch.com/blog/frontier-intelligence-for-everyone",
+      "role": "other",
+      "fetchMethod": "html",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Announcement dated 3 December 2026 of the Koah partnership for ad-supported inference. Describes Koah as an advertising layer inside the developer's own application, invite-only and focused on US consumer apps."
+    }
+  ],
+  "matrix": [
+    {
+      "label": "Inference API on every tier",
+      "processor": "Sail Research Co., with model provider subprocessors bound by the same no-training rule",
+      "training": "Off by contract. The DPA Zero Training Commitment bars training, fine-tuning, and improvement of any model without the customer's prior written consent, and the Terms repeat it with an opt-in and customer-directed fine-tuning carve-out",
+      "retention": "Processed only ephemerally in memory for the length of the request, with no persistent storage and no retention past that point",
+      "zdr": "Default on every tier for inference, described on the security page as ZDR by default and in clause 8.1 of the DPA",
+      "hipaa": "Enterprise customers can sign a BAA for HIPAA-regulated workloads; the Terms also bar submitting protected health information",
+      "notes": "This is the surface the rating rests on, and it is stated in an API-specific DPA rather than only in the website policy. The Terms still say Sail may store responses, which the DPA overrides for personal data.",
+      "sourceUrl": "https://docs.sailresearch.com/dpa"
+    },
+    {
+      "label": "Files API uploads, including LoRA adapters, images, and videos",
+      "processor": "Sail Research Co.",
+      "training": "The DPA no-training commitment covers Customer Data broadly, and no separate training statement appears for stored files",
+      "retention": "Stored for the organization with no published period; the security page says only that Sail stores each uploaded file",
+      "zdr": "Explicitly excluded from ZDR by the security page",
+      "hipaa": "Not stated",
+      "notes": "LoRA adapters are the practical case: the LoRA documentation describes self-serve uploads and says nothing about how long the adapter is kept. A customer relying on ZDR for a fine-tune needs the DPA carve-out read against the Files API.",
+      "sourceUrl": "https://docs.sailresearch.com/security"
+    },
+    {
+      "label": "Sailboxes (hosted sandboxes)",
+      "processor": "Sail Research Co.",
+      "training": "No training statement specific to Sailbox state; Customer Workloads are Customer Data under the Terms",
+      "retention": "The writable disk persists for the life of the Sailbox, migration data is kept for no more than 24 hours, and a checkpoint handle expires after seven days unless a TTL is set",
+      "zdr": "Excluded from ZDR; the state is the product",
+      "hipaa": "Not stated",
+      "notes": "Terms section 4.4 disclaims any guarantee that state survives host failure and says data may be permanently deleted when a Sailbox terminates. A checkpoint handle's expiry controls how long it can start a new box, not when the underlying data is deleted.",
+      "sourceUrl": "https://docs.sailresearch.com/security"
+    },
+    {
+      "label": "Batches, reserved throughput, and fine-tunes",
+      "processor": "Sail Research Co.",
+      "training": "Same DPA commitment; the Terms allow fine-tuning a model at the customer's direction for the customer's own use",
+      "retention": "No product-specific retention statement. Batch results can expire 10 minutes after first successful delivery per the reference, and fine-tuned adapter weights fall under the Files API rule",
+      "zdr": "No product-specific statement; the inference rule is the only one published",
+      "hipaa": "BAA available at the enterprise tier, not per product",
+      "notes": "The batch and LoRA pages document request shapes and prices only. Nothing on either page discusses what happens to the data after the call.",
+      "sourceUrl": "https://docs.sailresearch.com/batch"
+    },
+    {
+      "label": "US-only inference",
+      "processor": "Sail Research Co. on United States capacity",
+      "training": "Same DPA commitment",
+      "retention": "Same ephemeral rule; the routing restriction changes where a request runs, not how long anything is kept",
+      "zdr": "Same default ZDR, now with a country pin",
+      "hipaa": "BAA available at the enterprise tier",
+      "notes": "Open to Pro and Enterprise with a 20 percent and 10 percent surcharge. The page says US-only requests never fall back outside the United States and return a capacity error instead.",
+      "sourceUrl": "https://docs.sailresearch.com/us-only-inference"
+    },
+    {
+      "label": "Account, dashboard, and billing data",
+      "processor": "Sail Research Co. as controller",
+      "training": "Silent in the Privacy Policy, which never mentions model training in any form",
+      "retention": "As long as reasonably necessary to provide the website or support the business, with no fixed period; the Terms give a 30-day export window after termination before deletion",
+      "zdr": "Outside the inference rule",
+      "hipaa": "Not stated for account data",
+      "notes": "The Privacy Policy covers the website rather than the API. It names Clerk for authentication, PostHog for analytics, and a GitHub connector, and says the website is hosted in the United States.",
+      "sourceUrl": "https://www.sailresearch.com/privacy"
+    },
+    {
+      "label": "Koah ad-supported inference",
+      "processor": "The developer's own application, with Koah supplying the advertising layer",
+      "training": "Not addressed, because the ads never enter the model context",
+      "retention": "Not addressed by Sail's documents; Koah's own terms would govern its ad data",
+      "zdr": "Sail's inference ZDR is unaffected, since the ad layer sits outside the API call",
+      "hipaa": "Not stated",
+      "notes": "Announced 3 December 2026 and invite-only for US consumer applications. Sail describes Koah as matching sponsored placements inside the app interface, not in the conversation history.",
+      "sourceUrl": "https://www.sailresearch.com/blog/frontier-intelligence-for-everyone"
+    }
+  ],
+  "contractGaps": [
+    {
+      "topic": "Terms allow response storage while the DPA promises ephemeral processing",
+      "severity": "conflict",
+      "summary": "Section 3.3 of the Terms tells the customer that Sail may store responses and that the ability to disable that storage is not currently available. Clause 8.1 of the DPA says the opposite for inference prompts and outputs. Both documents resolve the clash in the DPA's favour: the Terms say the DPA controls for the processing of personal data, and the DPA says its terms control over the Agreement. The API reference backs the Terms' version by allowing only store: true, but it gives no retention period for a stored response, so the practical outside date comes from the DPA.",
+      "quote": "Customer acknowledges that, as described in the Documentation, Sail may store responses and that the ability to disable such storage is not currently available.",
+      "contractSource": "https://www.sailresearch.com/terms",
+      "docSource": "https://docs.sailresearch.com/dpa"
+    },
+    {
+      "topic": "Uploaded files sit outside zero retention with no stated period",
+      "severity": "carve-out",
+      "summary": "The security page lists the Files API as a ZDR exclusion in the same sentence that promises ZDR, and says Sail stores each uploaded file for the organization. Neither that page, the LoRA page, nor the DPA gives a retention period for those files, and the DPA's ephemeral clause speaks only about inference prompts and outputs. A customer who uploads a LoRA adapter has an indefinite store with no published deletion rule.",
+      "quote": "Sail stores each uploaded file for your organization.",
+      "contractSource": "https://docs.sailresearch.com/security",
+      "docSource": "https://docs.sailresearch.com/loras"
+    },
+    {
+      "topic": "Sailbox state is retained for the life of the box",
+      "severity": "carve-out",
+      "summary": "Sailboxes are sold as stateful machines, and the security page says the disk persists across pause, sleep, resume, migration, and recovery. Migration data is capped at 24 hours and checkpoint handles default to seven days, but neither figure is a deletion deadline for the data a live Sailbox holds. The Terms add that data may be deleted irretrievably when a box terminates and that no backup is guaranteed.",
+      "quote": "A Sailbox's writable disk persists for the life of the Sailbox, including across pause, sleep, resume, migration, and recovery.",
+      "contractSource": "https://docs.sailresearch.com/security",
+      "docSource": "https://www.sailresearch.com/terms"
+    },
+    {
+      "topic": "The DPA retention section promises deletion rules it does not contain",
+      "severity": "gap",
+      "summary": "Clause 8 is titled Storage, Deletion, and Retention but holds a single clause about ephemeral processing. There is no deletion deadline, no return-or-delete obligation at termination, and no retention schedule for account records or for the file store the security page carves out. The only deletion language elsewhere is the Terms' 30-day export window, after which Sail may delete Customer Data.",
+      "quote": "Sail and its Subprocessors do not persistently store these prompts or outputs or retain them beyond that duration.",
+      "contractSource": "https://docs.sailresearch.com/dpa",
+      "docSource": "https://www.sailresearch.com/terms"
+    },
+    {
+      "topic": "The Privacy Policy is a website policy and does not govern the API",
+      "severity": "gap",
+      "summary": "The Privacy Policy describes data collected from people who use the website, sets open-ended retention, and never mentions training, prompts, outputs, or the API. It also says the website is hosted in the United States, while the security page says customer data may be processed outside the United States by design. A reader who treats the policy as the API privacy statement will take away a US-hosting and indefinite-retention picture that the DPA contradicts.",
+      "quote": "We retain personal data about you for as long as reasonably necessary to provide you with our Website, or otherwise in support of our business or commercial purposes.",
+      "contractSource": "https://www.sailresearch.com/privacy",
+      "docSource": "https://docs.sailresearch.com/security"
+    },
+    {
+      "topic": "The no-training rule is extended to model providers whose agreements are not published",
+      "severity": "undefined-term",
+      "summary": "The DPA says Sail contractually extends the prohibition to its model provider subprocessors for Customer Data processed through their APIs, which is the strongest statement in the file and also the least verifiable. No document says which models or calls involve a model provider's API rather than Sail's own serving, and the subprocessor list does not label any vendor as a model provider. The Terms separately say third-party Model Terms apply to third-party and open-weight models.",
+      "quote": "Sail contractually extends this prohibition to its model provider Subprocessors for Customer Data processed through their APIs.",
+      "contractSource": "https://docs.sailresearch.com/dpa",
+      "docSource": "https://trust.sailresearch.com/?tab=subprocessors"
+    },
+    {
+      "topic": "Response storage cannot be disabled and has no retention period",
+      "severity": "undefined-term",
+      "summary": "The API reference restricts store to the value true, so a client cannot ask Sail not to store a response. Neither the reference, the Terms, nor the security page says how long a stored response lives, which makes the retention claim depend entirely on the DPA's ephemeral-processing clause rather than on a stated schedule.",
+      "quote": "Only true is supported.",
+      "contractSource": "https://docs.sailresearch.com/api-reference/chat-completions-api/create-a-chat-completion",
+      "docSource": "https://www.sailresearch.com/terms"
+    }
+  ],
+  "subprocessors": {
+    "listType": "public",
+    "url": "https://trust.sailresearch.com/?tab=subprocessors",
+    "noticeDays": 15,
+    "count": 10,
+    "summary": "The trust center now publishes ten subprocessors with a stated purpose each, and the DPA points customers to that page for the authoritative list. Amazon Web Services is listed for model inputs and outputs and is the only vendor the location filter returns for the EU; AWS, Metronome, Signoz, and WarpStream are returned for the US, while Cloudflare, CoreWeave, Google Cloud Platform, Nebius, Qumulus, and Tailscale carry no region label in the rendered view. The DPA commits Sail to reasonable advance notice of a new subprocessor through a subscription mechanism, with a 15-day objection window, and holds Sail responsible for its subprocessors' processing.",
+    "namedVendors": [
+      "Amazon Web Services",
+      "Cloudflare",
+      "CoreWeave",
+      "Google Cloud Platform",
+      "Metronome",
+      "Nebius",
+      "Qumulus",
+      "Signoz",
+      "Tailscale",
+      "WarpStream"
+    ]
+  },
+  "relays": [
+    {
+      "model": "DeepSeek V4.1 Flash, DeepSeek V4 Flash, Kimi K3.1 Pro, GLM-5.3, GLM-5.3-Flash, Gemma 4, and Qwen models in the public catalog",
+      "mode": "Sail-hosted open-weight inference",
+      "operator": "Sail Research Co.",
+      "jurisdiction": "United States capacity by default on a multi-region supplier footprint, with US-only routing available on Pro and Enterprise",
+      "notes": "The overview says Sail serves trillions of tokens and supports open-source models and customer LoRA fine-tunes, and the catalog lists the model authors' own names. No page shows prompts leaving Sail's stack, but the DPA's extension of the no-training rule to model provider subprocessors shows Sail anticipates that some Customer Data may pass through a model provider's API.",
+      "sourceUrl": "https://docs.sailresearch.com/"
+    },
+    {
+      "model": "Customer-uploaded LoRA adapters served alongside base models",
+      "mode": "Sail-hosted fine-tune serving, adapter stored through the Files API",
+      "operator": "Sail Research Co.",
+      "jurisdiction": "Unstated for stored artifacts; inference inherits the regional and US-only rules",
+      "notes": "Adapters are uploaded to Sail and called by name through the same per-token API. Storage location and retention for the adapter file itself are not documented.",
+      "sourceUrl": "https://docs.sailresearch.com/loras"
+    }
+  ],
+  "changelog": [
+    {
+      "date": "2026-12-10",
+      "title": "Core DPA promises reproduce; file store and Sailbox scope become explicit",
+      "summary": "Against the 2026-09-30 row, the Zero Training Commitment, the ephemeral in-memory sentence, the no-persistent-storage sentence, the multi-region default, the US-only availability note, and all three compliance statements reproduce on the same URLs. The drift is around them. The Terms show a 29 October 2026 last-updated date and identify themselves as self-service terms, keeping the storage caveat in section 3.3 while adding a customer-directed fine-tuning parenthetical to the no-training clause and a 30-day post-termination export window. The security page now states that ZDR excludes Files API uploads and that Sailboxes persist state by design. The API reference now permits only store: true and the earlier temporary request and response storage wording is gone. Subprocessors are public and number ten. The privacy policy remains a website-scoped document with no training or API language. Guarded stays: the inference promise is strong and API-specific, but a default ZDR promise sits beside a storage clause the provider has not removed, an unscheduled file store, and stateful sandboxes.",
+      "sourceUrl": "https://docs.sailresearch.com/dpa",
+      "comparedTo": "2026-09-30",
+      "quotes": [
+        {
+          "label": "Zero training",
+          "text": "Sail will not use Customer Data to train, fine-tune, or improve any artificial intelligence or machine learning models, including any models operated by Sail or accessible through the Services without prior written consent of Customer"
+        },
+        {
+          "label": "Ephemeral inference",
+          "text": "All prompts submitted to and outputs generated by the inference Services are Processed only ephemerally in memory, for the minimum duration necessary to fulfill each request and return its output."
+        },
+        {
+          "label": "Storage caveat in the Terms",
+          "text": "Customer acknowledges that, as described in the Documentation, Sail may store responses and that the ability to disable such storage is not currently available."
+        },
+        {
+          "label": "Files API carve-out",
+          "text": "ZDR does not cover files you upload through the Files API"
+        },
+        {
+          "label": "Retention depends on the product",
+          "text": "Retention depends on the Sail product and the data involved."
+        },
+        {
+          "label": "Store parameter",
+          "text": "Only true is supported."
+        },
+        {
+          "label": "Location default",
+          "text": "By default, Sail uses service providers in multiple regions, so customer data may be processed or stored outside the United States."
+        }
+      ]
+    }
+  ]
+}

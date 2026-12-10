@@ -1,0 +1,266 @@
+{
+  "providerId": "decart",
+  "lastUpdated": "2026-12-10",
+  "summary": "Decart's Cogito API keeps the June 2026 promise the row records: no training on Input or Output, and no retention for any other commercial purpose except as required by law. That promise does not sit well with the rest of the contract. Section 4.2 says Input and Output are not confidential, the DPA's retention annex says Personal Data is kept for as long as needed to provide the Services, and the privacy policy says Content is used for research. The only documented zero-retention claim is a sales-page statement that applies to the single-tenant enterprise deployment, not the self-serve API, and Decart says on the same pages that a HIPAA BAA is still in progress. Decart's wider business now runs three tiers (Standard, Ultra-fast, Enterprise) through the Cogito platform, and the company's own consumer terms at decart.ai cover its Lucy and Oasis products with a separate, much broader data-use clause; those terms never mention Cogito. The API row now covers only Cogito, and the consumer products are tracked separately as decart-consumer (Caution).",
+  "corporate": {
+    "entity": "Decart.ai, Inc. (written Decart.Ai, Inc. in the API Terms)",
+    "jurisdiction": "United States (Delaware)",
+    "address": "1007 N Orange St, Fl 10, Wilmington, Delaware, 19801, United States",
+    "governingLaw": "New York for the Cogito API Terms, resolved through AAA arbitration after a 30-day informal process; New York and the Federal Arbitration Act for the consumer Terms of Use",
+    "disputeResolution": "AAA Commercial Arbitration Rules, with state and federal courts in New York County for anything outside arbitration and for enforcement",
+    "privacyContact": "privacy@decart.ai; contact@decart.ai for rights requests; compliance@decart.ai for the agreement; dpo@decart.ai named in the DPA"
+  },
+  "sources": [
+    {
+      "title": "Cogito API Service Terms",
+      "url": "https://cogito.decart.ai/legal/terms.pdf",
+      "role": "terms",
+      "fetchMethod": "html",
+      "effectiveDate": "2026-06-01",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Last Updated 1 June 2026. Section 2.3 is the no-training and no-commercial-retention promise, 4.2 removes confidentiality from Input and Output, 5.8 and 6.4 hand marketplace purchases to the platform, 13-14 set AAA arbitration and New York law, and 15.1 sets precedence. The /legal/terms HTML page embeds this PDF; the PDF is the readable copy."
+    },
+    {
+      "title": "Cogito Privacy Policy",
+      "url": "https://cogito.decart.ai/legal/privacy.pdf",
+      "role": "privacy",
+      "fetchMethod": "html",
+      "effectiveDate": "2026-07-08",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Last Updated 8 July 2026. Keeps Personal Data until Decart deletes it or a valid request arrives, and says Content may be used for research. Self-certifies to the EU-US Data Privacy Framework alongside the SCCs."
+    },
+    {
+      "title": "Data Processing Agreement",
+      "url": "https://cogito.decart.ai/legal/dpa.pdf",
+      "role": "dpa",
+      "fetchMethod": "html",
+      "effectiveDate": "2026-06-01",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Last Updated 1 June 2026. Annex I restates the no-training rule with a service-necessity retention period; section 10.2 allows Decart to delete Developer Data 60 days after account deletion; Annex III lists 10 subprocessors; section 16 warrants SOC 2 Type 2, ISO 27001 and ISO 42001."
+    },
+    {
+      "title": "Acceptable Use Policy",
+      "url": "https://cogito.decart.ai/legal/aup.pdf",
+      "role": "other",
+      "fetchMethod": "html",
+      "effectiveDate": "2026-06-01",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Last Updated 1 June 2026. Covers all Decart offers, not just Cogito, and carries no data-handling terms."
+    },
+    {
+      "title": "Decart.ai Terms of Use (consumer platform)",
+      "url": "https://decart.ai/terms",
+      "role": "terms",
+      "fetchMethod": "html",
+      "effectiveDate": "2026-07-26",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Last updated 26 July 2026. Covers decart.ai, oasis.eu.decart.ai and the Decart app, with an age floor of 13, a marketing-use licence over Content and a class-action waiver. Does not mention Cogito. This row's consumer counterpart is decart-consumer, which covers this document in depth."
+    },
+    {
+      "title": "Cogito Enterprise",
+      "url": "https://cogito.decart.ai/enterprise",
+      "role": "catalog",
+      "fetchMethod": "browser",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Sales page. Claims zero retention by default for the single-tenant deployment, EU-region clusters on enterprise contracts, and a HIPAA BAA in progress."
+    },
+    {
+      "title": "Cogito Pricing",
+      "url": "https://cogito.decart.ai/pricing",
+      "role": "catalog",
+      "fetchMethod": "html",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Lists two self-serve tiers, Standard per-token and Ultra-fast reserved capacity, plus the Enterprise deployment block. Neither self-serve tier carries a retention statement."
+    },
+    {
+      "title": "Cogito platform home and model catalogue",
+      "url": "https://cogito.decart.ai/",
+      "role": "catalog",
+      "fetchMethod": "browser",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "States that Cogito serves third-party open-weight models (GPT-OSS, Kimi K2.6 and K2.7 Code, Qwen, GLM-5.2), so a prompt is handled by the named model provider as well as Decart."
+    },
+    {
+      "title": "Decart.ai home",
+      "url": "https://decart.ai/",
+      "role": "catalog",
+      "fetchMethod": "html",
+      "retrieved": "2026-12-10",
+      "status": "active",
+      "notes": "Positions Lucy as the live AI video model and Oasis as the world model, separate from the Cogito API Platform."
+    }
+  ],
+  "matrix": [
+    {
+      "label": "Cogito Standard tier (self-serve, per token)",
+      "processor": "Decart.ai, Inc., with third-party open-weight model providers",
+      "training": "No training on Input or Output, and no retention for any other commercial purpose except as required by law",
+      "retention": "No period published for self-serve; the DPA says as long as needed to provide the Services",
+      "zdr": "Not documented for this tier",
+      "hipaa": "BAA described as in progress; Input must not include health data",
+      "notes": "Governing terms are the Cogito API Terms. The privacy policy separately says Content may be used for research, which the contract's commercial-purpose limit does not match.",
+      "sourceUrl": "https://cogito.decart.ai/legal/terms.pdf"
+    },
+    {
+      "label": "Cogito Ultra-fast tier (reserved capacity)",
+      "processor": "Decart.ai, Inc.",
+      "training": "Same no-training rule as the API Terms",
+      "retention": "No period published",
+      "zdr": "Not documented for this tier",
+      "hipaa": "BAA described as in progress",
+      "notes": "Priced per workload on AWS Trainium and NVIDIA Blackwell. Sales page promises contractual time-to-first-token, not a data-handling term.",
+      "sourceUrl": "https://cogito.decart.ai/pricing"
+    },
+    {
+      "label": "Cogito Enterprise (single tenant, customer VPC)",
+      "processor": "Decart.ai, Inc., on a single-tenant cluster reached by VPC peering or PrivateLink",
+      "training": "Prompts and completions not used for training, per the sales page and the API Terms",
+      "retention": "Sales page: not retained; EU-region clusters only on enterprise contracts",
+      "zdr": "Sales-page claim of zero retention by default; no contract clause",
+      "hipaa": "BAA in progress, targeted H2 2026",
+      "notes": "Terms for this route come from the negotiated contract. The API Terms do not describe an enterprise retention commitment.",
+      "sourceUrl": "https://cogito.decart.ai/enterprise"
+    },
+    {
+      "label": "Third-party platform purchase",
+      "processor": "The marketplace or cloud platform, plus Decart",
+      "training": "Decart's no-training rule still governs its processing",
+      "retention": "Platform terms decide what the platform keeps",
+      "zdr": "Not addressed",
+      "hipaa": "Not addressed",
+      "notes": "The API Terms say they prevail over the platform's terms between Developer and Decart, but billing, refunds and suspension follow the platform.",
+      "sourceUrl": "https://cogito.decart.ai/legal/terms.pdf"
+    },
+    {
+      "label": "Beta Services",
+      "processor": "Decart.ai, Inc.",
+      "training": "Same no-training rule",
+      "retention": "No period published",
+      "zdr": "Not addressed",
+      "hipaa": "Not addressed",
+      "notes": "Provided as is with a zero-dollar liability cap and no indemnity.",
+      "sourceUrl": "https://cogito.decart.ai/legal/terms.pdf"
+    },
+    {
+      "label": "Decart consumer platform (Lucy, Oasis, app)",
+      "processor": "Decart.ai, Inc.",
+      "training": "No no-training promise; Decart may use Content to develop and improve the platform and for marketing and promotion",
+      "retention": "No period stated",
+      "zdr": "Not offered",
+      "hipaa": "Not offered; age floor of 13",
+      "notes": "Governed by the decart.ai Terms of Use and a separate consumer arbitration schedule, not the Cogito API Terms. Tracked as decart-consumer (Caution) at /p/decart-consumer.",
+      "sourceUrl": "https://decart.ai/terms"
+    }
+  ],
+  "contractGaps": [
+    {
+      "topic": "Input and Output are excluded from confidentiality",
+      "severity": "conflict",
+      "summary": "Section 4.2 says Input and Output are not confidential and tells developers not to send personal or sensitive information unless they accept the risk of disclosure. That sits beside section 2.3's promise not to retain Input or Output. The contract also tells developers not to include sensitive data at all, so the API is not intended for regulated data.",
+      "quote": "Input and Output are not considered confidential information.",
+      "contractSource": "https://cogito.decart.ai/legal/terms.pdf"
+    },
+    {
+      "topic": "Research use in the privacy policy",
+      "severity": "conflict",
+      "summary": "The privacy policy lists research as a purpose for Content processed through the platform, while the API Terms limit retention and use to providing the service, subject to law. The API Terms prevail as the contract, so the research wording has no contractual force, but it describes what Decart says it does with prompts.",
+      "quote": "To provide and maintain our Platform, products and services and to conduct research.",
+      "contractSource": "https://cogito.decart.ai/legal/privacy.pdf",
+      "docSource": "https://cogito.decart.ai/legal/terms.pdf"
+    },
+    {
+      "topic": "Retention period depends on service necessity",
+      "severity": "gap",
+      "summary": "The DPA's annex gives retention as service necessity, the security annex says Personal Data is kept only as long as needed, and the privacy policy keeps it until Decart deletes it. No document states how long a prompt is held, and none offers zero retention to self-serve customers.",
+      "quote": "Personal Data shall be retained for as long as it is necessary to provide the Services or as is required by applicable law.",
+      "contractSource": "https://cogito.decart.ai/legal/dpa.pdf",
+      "docSource": "https://cogito.decart.ai/legal/privacy.pdf"
+    },
+    {
+      "topic": "Zero retention is a sales-page claim for enterprise only",
+      "severity": "carve-out",
+      "summary": "The enterprise and pricing pages promise zero retention by default for the single-tenant deployment. Neither the API Terms nor the DPA carries a zero-retention clause, and the self-serve tiers get no such statement. The claim is marketing until it appears in a contract.",
+      "quote": "Zero retention by default.",
+      "docSource": "https://cogito.decart.ai/enterprise",
+      "contractSource": "https://cogito.decart.ai/enterprise"
+    },
+    {
+      "topic": "HIPAA is not available yet",
+      "severity": "gap",
+      "summary": "The enterprise page lists the BAA as in progress with a targeted H2 2026 date, and the API Terms require developers to keep health information out of Input. No HIPAA BAA can be signed today.",
+      "quote": "HIPAA BAA in active rollout.",
+      "docSource": "https://cogito.decart.ai/enterprise",
+      "contractSource": "https://cogito.decart.ai/enterprise"
+    },
+    {
+      "topic": "Consumer and API products sit under different contracts",
+      "severity": "carve-out",
+      "summary": "The consumer Terms of Use govern Lucy, Oasis and the app, let Decart use Content to develop and improve the platform and to market it, and contain no no-training promise. They do not mention Cogito, and the Cogito terms do not mention them, so a consumer who uses Lucy is not covered by the API row's protections. The consumer surface has its own row, decart-consumer, rated Caution.",
+      "quote": "You grant us the right to use the Content for marketing and/or promotional purposes",
+      "contractSource": "https://decart.ai/terms"
+    },
+    {
+      "topic": "Subprocessors and their locations are incomplete",
+      "severity": "gap",
+      "summary": "The DPA's Annex III lists ten subprocessors, all marked USA, and gives 30 days' notice of changes. The privacy policy carries no subprocessor table and offers a list of recipients only on request, so a reader of the policy alone would not learn that all ten sit in the US. Neither table names the open-weight model providers whose models Cogito serves.",
+      "quote": "If you want to receive the list of the current recipients of your Personal Data, please make your request by contacting us to privacy@Decart.ai.",
+      "contractSource": "https://cogito.decart.ai/legal/privacy.pdf",
+      "docSource": "https://cogito.decart.ai/legal/dpa.pdf"
+    }
+  ],
+  "subprocessors": {
+    "listType": "public",
+    "url": "https://cogito.decart.ai/legal/dpa.pdf",
+    "noticeDays": 30,
+    "count": 10,
+    "summary": "Ten subprocessors in the DPA's Annex III, every one located in the USA. Decart gives 30 days' notice of additions and replacements and treats silence as approval. The privacy policy gives no list of its own and offers recipients only on request. The open-weight model providers that Cogito serves are not in the table.",
+    "namedVendors": [
+      "Amazon Web Services",
+      "Google Cloud Platform (GCP)",
+      "CoreWeave",
+      "Vercel",
+      "Neon",
+      "Stripe",
+      "Resend",
+      "Slack",
+      "Google Sign-In",
+      "Datadog",
+      "PostHog"
+    ]
+  },
+  "changelog": [
+    {
+      "date": "2026-12-10",
+      "title": "Two self-serve tiers, an enterprise VPC route, and a separate consumer contract",
+      "summary": "Against the 30 September 2026 check, Cogito now sells a Standard per-token tier and an Ultra-fast reserved-capacity tier beside a single-tenant Enterprise deployment reached through the customer's VPC, and the sales pages promise zero retention only for that enterprise route. The API Terms, privacy policy and DPA keep their June and July 2026 dates, so the no-training rule is unchanged, but the DPA's retention annex and the Terms' confidentiality carve-out are now recorded as gaps. Decart.ai's consumer platform carries its own Terms of Use dated 26 July 2026 that allow improvement and marketing use of Content. The AUP is now served at /legal/aup.pdf, and the cited terms, privacy and DPA URLs all still resolve.",
+      "sourceUrl": "https://cogito.decart.ai/legal/terms.pdf",
+      "comparedTo": "2026-09-30",
+      "quotes": [
+        {
+          "label": "Live (Dec 2026), API Terms",
+          "text": "Decart.ai does not use Input or Output to train, fine-tune, or improve artificial intelligence or machine learning models"
+        },
+        {
+          "label": "Live (Dec 2026), enterprise page",
+          "text": "Zero retention by default."
+        },
+        {
+          "label": "Live (Dec 2026), consumer Terms of Use",
+          "text": "We may use Content to help develop and improve the Platform."
+        },
+        {
+          "label": "Live (Dec 2026), DPA Annex I",
+          "text": "Personal Data shall be retained for as long as it is necessary to provide the Services or as is required by applicable law."
+        }
+      ]
+    }
+  ]
+}

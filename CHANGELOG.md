@@ -3,6 +3,30 @@
 All policy changes, new providers, and corrections are logged here.
 Format: `[YYYY-MM-DD] Provider — what changed — source`
 
+## v1.24.0 — 2026-12-10
+
+**Wave 8: 17 more Guarded rows re-verified**, plus **three new surfaces** (104 → 107 rows) and **three rating changes**. 20 more deep dossiers, 83 in total.
+
+- **New row `seed-volcengine` — ByteDance Seed / Ark on Volcengine (China mainland), Caution.** A separate contract with 北京火山引擎科技有限公司, storage in mainland China, no ZDR, and retention stated only as "a reasonable time" or until an alarm clears. Rated Caution, matching `zhipu-bigmodel`; a literal reading of the README's China-storage rule would give High Risk.
+- **New row `tencent-cloud-cn` — Tencent Cloud TokenHub (China mainland), Caution.** The China service terms (effective 2026-09-14) bar training Tencent's own models, but give no ZDR and only a necessary-period retention rule, with processing on the China site. Same rating basis as `seed-volcengine`.
+- **New row `decart-consumer` — decart.ai apps (Lucy, Oasis), Caution.** Consumer Terms (2026-07-26): "We may use Content to help develop and improve the Platform", plus a marketing licence, with no opt-out. Training is never named, so Caution rather than High Risk under the 2026-09-30 precedent. Processing location not disclosed.
+- **Cloudflare Workers AI (`cloudflare-r2`) — Guarded → Clean.** The data-usage page (modified 2026-10-16) now documents zero retention for standard inference and states "Cloudflare does not use Customer Content processed by Workers AI to train AI models." Batch jobs publish no retention period and AI Gateway logs by default; both are named in the retention text. `retention.kind` → `transient`, `zdr.access` → `default`.
+- **Darkbloom — Guarded → Caution.** Retention exceptions for support, abuse review, legal compliance and disputes have no stated limit (`retention.kind` → `indefinite`), and the docs now agree with the Terms: "This is not end-to-end encryption." `zdr.status` → `none`.
+- **CommandCode — Guarded → Caution.** The Privacy Policy (2026-12-03) enables no-training only where the upstream provider offers it, free-model sessions "may be used to improve AI models", and the default model (deepseek/deepseek-v4.1-flash) has no published upstream or no-training agreement. ZDR stays self-serve and fails closed.
+- **Morph — Guarded, unchanged.** No-training now covers every tier; the support/debugging exception is withdrawn. Free-tier retention 90 → 30 days. The Privacy Policy's "zero-retention policy on every tier" contradicts its own tier table, and both legal pages call the SOC 2 Type II report in progress; both recorded in notes.
+- **Sail Research — Guarded.** ZDR excludes Files API uploads and Sailbox disks (`zdr.status` → `partial`); fine-tuning at the customer's direction is a named carve-out. Ten subprocessors with a 15-day objection window.
+- **Venice — Guarded.** Zero retention covers only models marked Private (68 of 138); Anonymized models follow each provider's policy. `zdr.access` → `self-serve`.
+- **AionLabs — Guarded.** New Terms (2026-10-17) forbid training; a public DPA (2026-12-08) says API content is not kept (`retention.kind` → `transient`, `dpa` → `public`, regions → US). The DPA joins the Terms on 2026-12-23.
+- **Modal — Guarded.** ZDR covers Servers, Endpoints and Model APIs; Functions keep data up to 7 days and logs follow the plan. EU Model API variants recorded.
+- **SambaNova — Guarded.** The DPA sets a 30-day abuse-monitoring window (`retention.kind` → `fixed`, 30 days) and bars training on personal data. `zdr.status` corrected `full` → `none`: no SambaCloud document promises zero retention. Regions now US, GB, EU, JP, AU (partner data centres, no region selector).
+- **Seed / BytePlus, Tencent Cloud, JarvisLabs — Guarded.** BytePlus DPA deletion timetable (30-day export, 180-day deletion) added; Tencent links moved to www.tencentcloud.com; JarvisLabs no-training and no-logging now cited from its data-privacy guide, while its binding Terms stay silent.
+- **AI21, Upstage, Decart (API) — Guarded.** AI21's source moves to the Terms of Use of 2026-08-02, which keep the "foundational or generally available" training limit. Upstage records Contributor-model opt-in training and 23 overseas subcontractors (regions GLOBAL, US, KR). Decart's zero retention appears only on a sales page.
+- **HyperAgent, Neuralwatt — Guarded.** HyperAgent's Terms now list 14 subprocessors. Neuralwatt's rewritten policy drops the cached-representations clause; a new subprocessors page says KV caches are never used for training.
+
+Version 1.23.0 → 1.24.0.
+
+---
+
 ## v1.23.0 — 2026-12-10
 
 **Wave 7: every Clean row re-verified**, plus the only Unverified row, **three new enterprise surfaces** (101 → 104 rows) and **four rating changes**. 13 more deep dossiers, 63 in total.
