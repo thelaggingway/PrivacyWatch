@@ -2,6 +2,12 @@
   "providerId": "inception-labs",
   "lastUpdated": "2026-12-10",
   "summary": "The Mercury API is being wound down. Inception's own documentation says the service stays fully available through December 28, 2026, and that after that date users lose access to the platform and to any data submitted to it. Until then the governing documents are the Terms of Use effective September 1, 2025 and the Privacy Policy effective April 4, 2025. The Terms licence User Submissions and say Inception may use them to \"train our models\", with a self-serve opt-out that is a single \"Improve the model for everyone\" toggle in the API Platform; the Privacy Policy lists \"including training and refining our models\" as an improvement purpose. No document gives a retention period for prompts or outputs: the Privacy Policy keeps personal data \"as long as necessary\", the FAQ says the prompt cache has no documented TTL, and account termination \"may result in destruction\" of content. Zero retention is not a published tier: the FAQ says zero-retention configurations for regulated workloads are handled case by case through support. The trust center names ten subprocessors, all in the United States, and offers SOC 2 Type I and Type II reports on request, while no DPA is published and the Terms' choice-of-law clause leaves the state blank. Caution: training is on by default behind a settings opt-out and retention has no published period.",
+  "keyPoints": [
+    "Mercury API Terms allow training on User Submissions; the API Platform's Improve the model for everyone toggle is the self-serve opt-out.",
+    "Personal data has no fixed retention period, the prompt cache has no documented TTL, and the training opt-out does not address earlier use.",
+    "Zero-retention configurations for regulated workloads are handled case by case through support, with no published tier or addendum.",
+    "The trust center lists ten subprocessors in the United States, no DPA is published, and API access ends on December 28, 2026 under the wind-down."
+  ],
   "corporate": {
     "entity": "INCEPTION AI, INC.",
     "jurisdiction": "United States (California)",

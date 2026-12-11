@@ -2,6 +2,12 @@
   "providerId": "cloudflare-r2",
   "lastUpdated": "2026-12-10",
   "summary": "The surface is still Workers AI, and the caveat that held it at Guarded has gone. The Workers AI data-usage page, last modified October 16, 2026, now states zero data retention for standard inference requests, with inputs and outputs not kept once the response is delivered, and it states that Cloudflare does not use Customer Content processed by Workers AI to train AI models. The exceptions are named rather than implied: storage services, AI Gateway logging or caching, application logs, asynchronous or batch work, and uploaded files or adapters. Two matter more than the rest. AI Gateway logs prompts and responses by default for each gateway, so a customer who puts a gateway in front of Workers AI stores payloads unless logging is turned off or suppressed per request. And the Service-Specific Terms, last updated September 28, 2026, still carries a sentence in the same section that lets Cloudflare use Customer Content as needed to provide and improve the Services, which does not mention training and reads looser than the no-training sentence a few paragraphs above it. On infrastructure, the subprocessor list, last updated October 1, 2025, names the two companies that run Workers AI inference: CoreWeave in the United States and Nebius in England. That is narrower than the global-network line the docs still use, and it is the first direct statement of where Workers AI compute sits. The default inference path meets the Clean criteria, and the row now carries Clean on the same basis as crusoe: batch is an opt-in persistence feature with no published period, so the row's retention text names batch and AI Gateway logging rather than claiming zero retention for every mode.",
+  "keyPoints": [
+    "Cloudflare does not use Customer Content processed by Workers AI to train AI models.",
+    "Standard inference requests are not retained after the response, so zero retention is the documented default.",
+    "AI Gateway logs prompts and responses by default, and batch, storage, uploads and adapters sit outside the zero-retention promise.",
+    "Workers AI capacity comes from CoreWeave in the United States and Nebius in England, on Cloudflare's global network."
+  ],
   "corporate": {
     "entity": "Cloudflare, Inc.",
     "jurisdiction": "United States (California)",

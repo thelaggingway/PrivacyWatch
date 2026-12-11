@@ -2,6 +2,12 @@
   "providerId": "gmicloud",
   "lastUpdated": "2026-12-10",
   "summary": "GMICloud sells two different services under one brand, and the contract that matters depends on which one a customer uses. The GPU Cloud Services Agreement for hourly remote GPUs says nothing about model training, prompt retention or zero retention; it makes the customer responsible for backups and defines Customer Data under the typo 'Customer Date'. The Console Terms of Service effective July 7, 2026 covers the MaaS aggregator and says GMI is a technical intermediary, that some third-party AI Models may store or train on inputs and may offer an opt-out only in their own terms, and that prompt and chat logging are opt-in. The Privacy Policy last updated February 26, 2025 covers personal data and usage logs, says logs may be used to 'refine our models', stores personal data in the US and Taiwan, and sets no fixed retention period. Prime Inference, the dedicated single-tenant inference tier, advertises zero-retention serving and region locking, but GMI's own September 25, 2026 article says the enforceable retention term belongs in the signed Order and the public SLA does not bind it. Caution stands: no public no-training promise covers the GPU service, and the MaaS path defers training to upstream models.",
+  "keyPoints": [
+    "GMICloud's GPU agreement is silent on training; the MaaS console defers to upstream models, which may train on inputs under their own terms.",
+    "GPU workloads have no retention or deletion period and backups are the customer's responsibility; personal data has no fixed period.",
+    "Prime Inference offers zero-retention serving, but the enforceable scope must be written into a signed Order rather than the public SLA.",
+    "Personal data is stored in the United States and Taiwan, Prime Inference publishes region pinning, and SOC 2 Type 2 is listed."
+  ],
   "corporate": {
     "entity": "GMI Cloud US Inc.",
     "jurisdiction": "United States (California); New York governing law",

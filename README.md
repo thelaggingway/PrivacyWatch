@@ -45,6 +45,8 @@ Vocabularies are defined in [`scripts/lib/v2-fields.mjs`](./scripts/lib/v2-field
 
 **Provider briefs:** every row has its own page at `/p/<id>` (e.g. [/p/openai-api](https://privacywatch.wyrdwerk.com/p/openai-api)) with a plain-English summary, the deep dossier, the evidence quotes and incidents.
 
+**One-pager cards:** every brief has a **Download image** button that saves a shareable card in one of three sizes: Portrait (1080 × 1350), Landscape (1200 × 630) or A4 (794 × 1123). Each card carries the rating, four plain-English tiles, the short version, contract warnings and the footer credit. The build writes the cards as SVG to `/cards/<id>-<shape>.svg`; the page draws that SVG on a canvas at 2x and downloads a PNG, falling back to the SVG when the browser cannot draw it. A dossier's optional `keyPoints` (3–4 bullets, 160 characters each) are the card's short version; without them the card uses the first two sentences of the overview.
+
 **For agents:** [/llms.txt](https://privacywatch.wyrdwerk.com/llms.txt) lists every surface with its rating and links to a Markdown copy of each brief at `/p/<id>.md`. Brief pages carry schema.org Dataset JSON-LD and `<link rel="alternate">` tags pointing at their Markdown and JSON forms. All of it is generated at build from `providers.json` and `dossiers/`; only the top of `llms.txt` is hand-written, in `llms-intro.md`.
 
 Public dataset: [`providers.json`](./providers.json) · Schema: [`providers.schema.json`](./providers.schema.json) · API: [`/api/v1`](#api) · Licence: CC BY 4.0

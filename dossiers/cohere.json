@@ -2,6 +2,12 @@
   "providerId": "cohere",
   "lastUpdated": "2026-12-10",
   "summary": "Cohere now runs two contracts in parallel: a 2022 clickwrap Terms of Use that still grants an irrevocable right to use Customer Data to improve the service and share API and fine-tuning data with third parties, and a Commercial SaaS Agreement dated 30 November 2026 that forbids training on inputs and outputs routed through Model Vault, accounts with ZDR, or accounts that have opted out. The Enterprise Data Commitments apply only to paying customers with a card on file, so the trial-versus-paid split the API row hides is contractual, not just operational. A public DPA and a public subprocessor list now exist, Model Vault turns ZDR on by default in the US, EU and Canada, and the trust centre states that SaaS hosting runs on Google Cloud in US-Central with no servers outside the US.",
+  "keyPoints": [
+    "Paid Cohere accounts train on API inputs and outputs unless the account opts out in the dashboard; trial keys sit under the 2022 Terms of Use.",
+    "Logged SaaS prompts and generations are deleted after 30 days, except where law, contract or a misuse flag requires longer.",
+    "Zero data retention needs enterprise approval and additional usage commitments; Model Vault has it on by default.",
+    "Hosted SaaS runs on Google Cloud in US-Central, and EU and Canada regions come only through Model Vault."
+  ],
   "corporate": {
     "entity": "Cohere Inc.",
     "jurisdiction": "Canada (Ontario)",

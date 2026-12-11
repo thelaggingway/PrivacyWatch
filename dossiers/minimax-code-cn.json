@@ -2,6 +2,12 @@
   "providerId": "minimax-code-cn",
   "lastUpdated": "2026-12-10",
   "summary": "MiniMax Code is the China-mainland agent and chat product that hailuo.ai now redirects to, operated by 上海稀宇科技有限公司 (Shanghai Xiyu Technology) under PRC law. Its Privacy Policy (updated December 3, effective December 10, 2026) says de-identified inputs, outputs and behaviour data may be used for model training, and the only way to withdraw is to write to the contact channel in section 7; there is no in-app switch. Personal information is stored in the PRC and kept for the period necessary to provide the service. Agent runs collect uploaded and created files, shell commands and their output, code and execution logs, and neither the policy nor the embedded data-processing clause sets a retention limit for that task data. The terms grant MiniMax and its affiliates a free worldwide right to use inputs and outputs for product improvement and brand promotion. The third-party sharing list the policy links to returns a 404. High Risk: default training with an email-only withdrawal and China-only storage, the same combination as the Kimi China app.",
+  "keyPoints": [
+    "MiniMax Code may use de-identified inputs, outputs and behaviour data for model training by default.",
+    "Withdrawal is only through the contact channel in section 7, with no in-app switch.",
+    "Data stays in mainland China and is kept for the period necessary to provide the service; no ZDR is offered.",
+    "Agent runs collect files, shell commands, code and logs with no stated retention limit."
+  ],
   "corporate": {
     "entity": "上海稀宇科技有限公司 (Shanghai Xiyu Technology Co., Ltd.)",
     "jurisdiction": "People's Republic of China",

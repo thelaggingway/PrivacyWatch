@@ -2,6 +2,12 @@
   "providerId": "inference-net",
   "lastUpdated": "2026-12-10",
   "summary": "Inference.net rates Guarded. Privacy Policy §4 says \"We do not use your data to train AI models.\" The Zero Data Retention Policy last modified October 16, 2026 is incorporated into the Terms and defines ZDR as transient processing with no logging or retention after the request; for covered requests it also bans training, fine-tuning, evaluation and benchmarking. The data-retention guide says new teams start with ZDR on, so the older row's unspecified general retention no longer describes the default. Synchronous request and response content is purged after processing, asynchronous content is held until webhook delivery and deleted within about five days at the outside, and observability traces are viewable for 30 days. Exceptions are explicit: third-party-hosted and BYOK passthrough routes follow the upstream provider's retention terms; ad-supported models send the full request and response to Gravity for a sample of calls even when team ZDR is on; batch and file endpoints return 403 under ZDR. The Terms retain a broad perpetual licence over User Content and Output, but the ZDR Policy says its restrictions control over conflicting Terms or Privacy Policy content licences for covered requests. The Terms place processing in the United States and an enterprise page documents a US-only endpoint. A DPA is available on request and SOC 2 Type II is documented.",
+  "keyPoints": [
+    "Privacy Policy §4 says Inference.net does not use your data to train AI models, and the ZDR Policy adds a training ban for covered requests.",
+    "New teams start with ZDR on, so request content is purged after processing; async results are held until webhook delivery, about five days at most.",
+    "Third-party-hosted and BYOK routes follow the upstream provider, and ad-supported models send full prompts and responses to Gravity even with ZDR on.",
+    "Processing is in the US, with a US-only endpoint for eligible models; the DPA is available on request, and SOC 2 Type II is documented."
+  ],
   "corporate": {
     "entity": "Inference R&D, Inc., doing business as Inference.net",
     "jurisdiction": "United States (Delaware)",

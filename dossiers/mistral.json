@@ -2,6 +2,12 @@
   "providerId": "mistral",
   "lastUpdated": "2026-12-10",
   "summary": "Mistral's Commercial Terms stop short of a blanket no-training promise: they bar training on Customer Data except for opt-in products, Feedback and Labs models, while the DPA separately authorises Mistral to train as controller unless the customer has opted out. Mistral does not publish which products are opt-in or opt-out by default, so the API default itself is unverified: neither the old no-training statement nor an on-by-default reading can be confirmed from a live source. The 30-day API retention figure sits in the Privacy Policy and the ZDR guide, not in the contract, and the docs page that once stated API data is not used for training now renders the ZDR page. The single API row also hides a consumer split: Vibe is governed by separate consumer terms that exclude the API and Studio and bar training only where the user has opted out, and Mistral's own help centre says the Vibe and API opt-out toggles are independent. New since the June snapshot: EU and US regional endpoints at a 10% upcharge, and Le Chat and Mistral Code renamed into Vibe and Vibe Code.",
+  "keyPoints": [
+    "Mistral does not publish whether the API trains by default, and the DPA permits training unless the customer opts out.",
+    "API inputs and outputs are held for the response plus 30 rolling days for abuse monitoring unless ZDR is active.",
+    "ZDR needs a request and approval, covers ten named stateless endpoints, and excludes Agents, Batch, Files and Labs or Preview models.",
+    "api.eu.mistral.ai and api.us.mistral.ai pin inference to the EU or US at 1.1x list price, while the global endpoint commits to no location."
+  ],
   "corporate": {
     "entity": "Mistral AI (French société par actions simplifiée)",
     "jurisdiction": "France",

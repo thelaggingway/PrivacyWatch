@@ -2,6 +2,12 @@
   "providerId": "runway",
   "lastUpdated": "2026-12-10",
   "summary": "The High Risk rating stays on the self-serve Runway API, and the December 2026 sources resolve both open questions. The Terms of Use were re-dated to October 23 2026 with the same section 4.4, which still lets the Company use Inputs and Outputs to train its models under a perpetual, irrevocable licence and states no opt-out. Those Terms explicitly govern APIs and are the contract a developer accepts when getting an API key through an ordinary account, so they govern the developer API by default. The Enterprise Services Terms, last updated June 1 2026, still forbid using Customer Content as training data, and they cover Runway APIs supplied under an Order. Runway now advertises zero data retention on Enterprise agreements only, while its self-serve API has no retention period and returns outputs as links that expire within 24 to 48 hours. A separate Enterprise page is warranted: under AGENTS.md rules the surface would move from High Risk to Guarded on Enterprise, the two contracts differ in governing law, data protection and subprocessors, and a reader on the ordinary API would otherwise never see the Enterprise terms. The evidence for an Enterprise page is public marketing and contract text, so the page must be labelled as the contract on offer rather than a verified setting on any account. Runway's public subprocessor list now names 30 vendors across six countries, which also updates the row's United States-only processing location.",
+  "keyPoints": [
+    "Self-serve Runway Terms let Inputs and Outputs train models under a perpetual licence with no opt-out; Enterprise orders bar training.",
+    "No retention period is published for self-serve content; output links expire within 24 to 48 hours and biometrics have a three-year cap.",
+    "Zero data retention is offered on Enterprise agreements only, with no public contract setting the deletion windows.",
+    "Services are controlled from the United States, with 30 subprocessors including vendors in the United Kingdom, Singapore, Canada, Spain and Germany."
+  ],
   "corporate": {
     "entity": "Runway AI, Inc., a Delaware corporation, with its Affiliates as the Runway party in the Enterprise Services Terms",
     "jurisdiction": "United States; incorporated in Delaware with offices at 18 West 18th Street, 11th Floor, New York, NY, and the Terms of Use say the Services are controlled and offered from facilities in the United States",

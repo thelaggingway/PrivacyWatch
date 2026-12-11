@@ -7,6 +7,7 @@ import { logoMap } from './lib/logos.mjs';
 import { renderBrief, renderSitemap } from './lib/briefs.mjs';
 import { renderHome, renderNotFound, renderLlmsTxt, renderBriefMarkdown } from './lib/site.mjs';
 import { loadDossiers } from './lib/dossiers.mjs';
+import { renderCard, renderPrintCard, renderLogoPng, printLogoHref, assertWellFormed, SHAPES } from './lib/cards.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const root = path.join(__dirname, '..');
@@ -96,6 +97,29 @@ for (const p of providers) {
   fs.writeFileSync(path.join(briefsDir, `${p.id}.md`), renderBriefMarkdown(p, briefMeta, dossiers.get(p.id) ?? null));
 }
 
+// One-pager cards: dist/cards/{id}-{shape}.svg (share) and -print.svg (the PNG
+// source), served at /cards/. The brief page draws the print SVG on a canvas.
+const cardsDir = path.join(dist, 'cards');
+fs.mkdirSync(cardsDir, { recursive: true });
+const logoCache = new Map();
+const logoFor = (name) => {
+  if (!logoCache.has(name)) logoCache.set(name, renderLogoPng(root, name));
+  return logoCache.get(name);
+};
+let cardCount = 0;
+for (const p of providers) {
+  const siblings = siblingsByName.get(p.name) || [];
+  const options = { dossier: dossiers.get(p.id) ?? null, siblings: siblings.filter((s) => s.id !== p.id) };
+  options.printLogo = printLogoHref(root, p.name, p.id, 'portrait');
+  for (const shape of Object.keys(SHAPES)) {
+    fs.writeFileSync(path.join(cardsDir, `${p.id}-${shape}.svg`), assertWellFormed(renderCard(p, shape, options)));
+    fs.writeFileSync(path.join(cardsDir, `${p.id}-${shape}-print.svg`), renderPrintCard(p, shape, options));
+    const png = logoFor(p.name);
+    if (png) fs.writeFileSync(path.join(cardsDir, `${p.id}-${shape}-logo.png`), Buffer.from(png, 'base64'));
+    cardCount += 1;
+  }
+}
+
 // Directory home page, llms.txt and 404, all static so agents read them without JavaScript.
 const siteMeta = { lastUpdated: dataset.meta?.lastUpdated, version: dataset.meta?.version };
 fs.writeFileSync(path.join(dist, 'index.html'), renderHome(providers, siteMeta));
@@ -106,4 +130,4 @@ fs.writeFileSync(path.join(dist, 'llms.txt'), renderLlmsTxt(providers, siteMeta,
 // Sitemap is generated here so it always covers the tracker plus every brief page.
 fs.writeFileSync(path.join(dist, 'sitemap.xml'), renderSitemap(providers, { lastUpdated: dataset.meta?.lastUpdated }));
 
-console.log(`Built production artifact in dist/ (${FILES.length} files + ${DIRS.length} dirs, home + 404 + llms.txt, ${providers.length} briefs + Markdown twins, ${dossiers.size} deep dossiers, watch manifest: ${manifest.urls.length} distinct URLs)`);
+console.log(`Built production artifact in dist/ (${FILES.length} files + ${DIRS.length} dirs, home + 404 + llms.txt, ${providers.length} briefs + Markdown twins, ${cardCount} cards, ${dossiers.size} deep dossiers, watch manifest: ${manifest.urls.length} distinct URLs)`);

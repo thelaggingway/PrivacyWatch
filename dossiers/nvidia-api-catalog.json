@@ -2,6 +2,12 @@
   "providerId": "nvidia-api-catalog",
   "lastUpdated": "2026-12-10",
   "summary": "The High Risk rating stays on the API Catalog trial: NVIDIA's current trial PDF still says it collects User Content and Generated Content to improve NVIDIA products and services, including AI models, and build.nvidia.com model cards identify the hosted endpoint as a trial governed by that PDF. The same PDF stores User Content for 30 days for certain services and Fine Tuning outputs for 90 days, bars sensitive and regulated content, and requires a separate subscription for production. Paid NIM, DGX Cloud and enterprise software use different instruments; the primary sources fetched do not state a universal default for training on inference prompts in those layers, so paid training and retention must be treated as tier-dependent rather than off.",
+  "keyPoints": [
+    "NVIDIA's API Catalog trial terms collect User Content and Generated Content to improve products and AI models, with no opt-out in that clause.",
+    "Covered trial services store User Content for 30 days and Fine Tuning outputs for 90 days; no trial zero-retention option is documented.",
+    "Production needs a separate subscription, and paid terms do not state a universal default for prompt training or retention.",
+    "The trial bars sensitive and regulated content, and NVIDIA says information is generally transferred to and stored in the United States."
+  ],
   "corporate": {
     "entity": "NVIDIA Corporation",
     "jurisdiction": "United States; the trial terms use Delaware substantive law and provide for JAMS arbitration in Santa Clara County, California",

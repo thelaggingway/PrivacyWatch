@@ -2,6 +2,12 @@
   "providerId": "amp",
   "lastUpdated": "2026-12-11",
   "summary": "Amp is a coding agent run by Amp Frontier Corporation, which spun out of Sourcegraph on 2025-12-02. The Terms make training opt-in: Amp does not use User Content to train models unless the user expressly opts in, and Enterprise workspaces cannot enable training at all. The Security Reference adds that neither Amp nor its subprocessors train on user data without opt-in, and that Workspace Admin approval is required to turn training on in a workspace. Managed inference uses Minimal Data Retention on Amp-managed connections for every plan, with safety, cached-token, 30-day model and legal exceptions; Zero Data Retention is an Enterprise contractual entitlement for eligible models and features, with Minimal Data Retention otherwise, though some models are not MDR-eligible. Threads, code context, tool results and attachments are stored until the thread or account is deleted, then purged within 30 days; idle orb filesystems are deleted after 7 days. Infrastructure and thread storage are on Google Cloud Platform in the US, inference providers are US-based, and Amp reports no China-based infrastructure or providers. Two ratings are recorded. Hobby, legacy Amp Free, Individual and Teams are Guarded because they have no documented ZDR option. Enterprise is Clean because training can never be enabled, ZDR is documented for eligible models, and a workspace can restrict model selection to ZDR-eligible models. Free and paid plans are not documented under separate data terms: Amp Free stopped requiring training opt-in on 2025-10-24 and stopped showing ads on 2026-03-30. Personal ChatGPT or Grok subscriptions and BYOK connections sit outside Amp's controls and follow the provider's terms.",
+  "keyPoints": [
+    "Amp trains only if you expressly opt in at Settings → Security; a workspace opt-in needs Workspace Admin approval.",
+    "Threads, code context and attachments stay until the thread or account is deleted, then are purged within 30 days.",
+    "Zero Data Retention is an Enterprise entitlement; Hobby, Individual and Teams rely on Minimal Data Retention with safety and 30-day exceptions.",
+    "Some models are not eligible for Minimal Data Retention, and infrastructure and thread storage are in the United States."
+  ],
   "corporate": {
     "entity": "Amp Frontier Corporation",
     "jurisdiction": "United States (California; San Francisco address)",

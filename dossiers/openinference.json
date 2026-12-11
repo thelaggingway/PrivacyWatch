@@ -2,6 +2,12 @@
   "providerId": "openinference",
   "lastUpdated": "2026-12-10",
   "summary": "Open Inference is Open Research, Inc.'s API for open models reshaped to run on non-GPU accelerators, and the company publishes engineering notes on making gpt-oss-120b TPU-native. Both documents are dated June 8, 2026, and they disagree about training. The Privacy Policy promises a zero-data-retention practice for prompts and the outputs generated from them, says Customer Content is not used to train or improve any model and is never shared with third parties for their own purposes, and names Google Cloud Platform as the host and Stripe as the payment processor, both in the United States. Section 8 of the Terms still tells users how to opt out of having Customer Content used to train Open Inference's models, grants a licence to use Customer Content to \"provide, maintain, develop, and improve the Services\", and allows Open Inference to access, preserve and disclose Customer Content for legal process. The opt-out instructions the Terms point to are not published anywhere on the site. The rating stays Caution: the privacy policy alone would support Guarded, but the corporate terms leave training and third-party sharing open and allow preservation of Customer Content for legal process, which the no-storage promise does not mention. No DPA, subprocessor list, trust centre or certification is published, and the Terms exclude HIPAA and FISMA workloads.",
+  "keyPoints": [
+    "The Privacy Policy says Customer Content is not used to train any model, while Terms §8 offers a training opt-out, implying training by default.",
+    "The Terms' opt-out instructions are not published on the site, so no reachable way to use that right is documented.",
+    "The Privacy Policy describes zero data retention for prompts and responses; account, billing and usage metadata are kept for the account's life.",
+    "The Platform is hosted on Google Cloud in the US, and HIPAA and FISMA workloads are excluded."
+  ],
   "corporate": {
     "entity": "Open Research, Inc., a Delaware corporation doing business as Open Inference",
     "jurisdiction": "United States (Delaware corporation; the Platform is hosted in the United States)",

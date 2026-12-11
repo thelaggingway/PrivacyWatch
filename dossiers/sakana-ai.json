@@ -2,6 +2,12 @@
   "providerId": "sakana-ai",
   "lastUpdated": "2026-12-10",
   "summary": "Sakana AI K.K. (Tokyo) reissued its API Platform Terms of Use on 2026-12-01. Training use is no longer stated as the platform default: whether Training Use applies, and its default setting, \"are displayed on the screen of that Individual Service\", with an opt-out in the product. The Sakana marketing page and FAQ say inputs and responses are \"not used to train, improve, or evaluate models\" and that a DPA is available, but the binding Terms still permit Training Use for AI models Sakana develops, permit human review of content, and say zero data retention, region-limited processing and a DPA each require a separate written agreement, which the public pages do not provide. The Privacy Policy publishes a retention table: API request metadata is kept at least one year, audit logs at least one year, billing records seven years, backups up to 31 days, and Customer Content only \"for the period necessary\" with deletion within a reasonable period after termination or on request. No public DPA, subprocessor list or model-level training default is published. Caution remains: no documented ZDR and no day-limited retention for content.",
+  "keyPoints": [
+    "Sakana API Platform terms allow Training Use where each service displays it as enabled, with an opt-out that may not reverse earlier use.",
+    "Customer Content is kept for the period necessary with no day limit; API request metadata and audit logs are kept at least one year.",
+    "ZDR, region-limited processing and a DPA require a separate written agreement, and no public DPA or self-serve ZDR is offered.",
+    "Requests are relayed to providers in Japan and the United States, and human review of content is permitted."
+  ],
   "corporate": {
     "entity": "Sakana AI K.K. (Sakana AI株式会社)",
     "jurisdiction": "Japan",

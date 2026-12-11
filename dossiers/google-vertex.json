@@ -2,6 +2,12 @@
   "providerId": "google-vertex",
   "lastUpdated": "2026-12-10",
   "summary": "Vertex AI (now documented as the Gemini platform / Gemini Enterprise Agent Platform) trains on nothing by default: Service Specific Terms §18 bars training without the customer's permission or instruction, and the Cloud Data Processing Addendum makes Google a processor. Since the 2026-05-27 snapshot the retention picture moved: Grounding with Google Search now keeps only de-identified query logs for 3 days (it was 30 days of prompts and output), Grounding with Google Maps still keeps 30 days, durable (at-rest) implicit caching was added for Gemini 4 models, and the Interactions API stores state by default. Abuse logging (90 days) and the Advanced AI addendum (30-day prompt/output logging with human review) remain the two main ZDR carve-outs. Rating unchanged.",
+  "keyPoints": [
+    "Service Specific Terms §18 bars training or fine-tuning on Vertex AI prompts and outputs without customer permission.",
+    "Prompts are cached in memory for up to 24 hours, and abuse-flagged prompts are kept up to 90 days.",
+    "A 90-day abuse-logging opt-out form gives ZDR, but Grounding with Google Search storage cannot be disabled.",
+    "Advanced AI features such as Claude Fable and Mythos store prompts for 30 days with review, overriding ZDR."
+  ],
   "corporate": {
     "entity": "Google LLC (Gemini API Paid Services and US billing addresses); Google Cloud EMEA Limited for EMEA billing addresses",
     "jurisdiction": "United States (Delaware; 1600 Amphitheatre Parkway, Mountain View, California 94043). Google Cloud EMEA Limited, 70 Sir John Rogerson's Quay, Dublin 2, Ireland, is the contracting entity for EMEA billing addresses outside France, Italy and Poland.",

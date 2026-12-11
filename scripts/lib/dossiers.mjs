@@ -15,6 +15,11 @@ export const DOSSIER_VOCAB = {
 
 const ISO_DATE = /^\d{4}-\d{2}-\d{2}$/;
 
+// keyPoints: 3-4 plain-English bullets for the brief page and the one-pager cards.
+export const KEY_POINTS_MIN = 3;
+export const KEY_POINTS_MAX = 4;
+export const KEY_POINT_MAX_CHARS = 160;
+
 function isHttpsUrl(value) {
   if (typeof value !== 'string' || !value) return false;
   try {
@@ -43,7 +48,7 @@ function checkOptionalStrings(obj, fields, prefix, errors) {
   }
 }
 
-const ROOT_KEYS = new Set(['providerId', 'lastUpdated', 'summary', 'corporate', 'sources', 'matrix', 'contractGaps', 'subprocessors', 'relays', 'changelog']);
+const ROOT_KEYS = new Set(['providerId', 'lastUpdated', 'summary', 'keyPoints', 'corporate', 'sources', 'matrix', 'contractGaps', 'subprocessors', 'relays', 'changelog']);
 const CORPORATE_KEYS = new Set(['entity', 'jurisdiction', 'address', 'parentEntity', 'governingLaw', 'disputeResolution', 'euUkRep', 'privacyContact']);
 const SOURCE_KEYS = new Set(['title', 'url', 'role', 'fetchMethod', 'effectiveDate', 'retrieved', 'status', 'notes']);
 const MATRIX_KEYS = new Set(['label', 'processor', 'training', 'retention', 'zdr', 'hipaa', 'notes', 'sourceUrl']);
@@ -77,6 +82,24 @@ export function validateDossier(dossier, { providerIds = null, filenameId = null
   }
   if (!nonEmpty(dossier.summary)) {
     errors.push(`${id}: missing summary`);
+  }
+
+  if (dossier.keyPoints !== undefined) {
+    const points = dossier.keyPoints;
+    if (!Array.isArray(points)) {
+      errors.push(`${id}: keyPoints must be an array`);
+    } else {
+      if (points.length < KEY_POINTS_MIN || points.length > KEY_POINTS_MAX) {
+        errors.push(`${id}: keyPoints must have ${KEY_POINTS_MIN}-${KEY_POINTS_MAX} entries (has ${points.length})`);
+      }
+      points.forEach((p, i) => {
+        if (!nonEmpty(p)) {
+          errors.push(`${id}: keyPoints[${i}] must be a non-empty string`);
+        } else if (p.trim().length > KEY_POINT_MAX_CHARS) {
+          errors.push(`${id}: keyPoints[${i}] is ${p.trim().length} characters (max ${KEY_POINT_MAX_CHARS})`);
+        }
+      });
+    }
   }
 
   if (!dossier.corporate || typeof dossier.corporate !== 'object' || Array.isArray(dossier.corporate)) {

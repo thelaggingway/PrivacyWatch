@@ -2,6 +2,12 @@
   "providerId": "openai-api",
   "lastUpdated": "2026-12-11",
   "summary": "The Services Agreement bars training on Customer Content unless the customer explicitly agrees, and the platform docs still promise 30-day abuse-log retention with ZDR available by approval. The Help Center (updated December 4, 2026) carves out safety-classifier training and safety evaluations for a limited subset of self-serve API customers without modified retention, framed as abuse prevention, separate from foundation model training and requiring no opt-in to model training. Since the May 2026 snapshot OpenAI split the retention-control offer into four named arrangements (ZDR, ZDR with Private Safety Processing, Private Retention with PSP, and Safety Retention), added Decisions, Agents, Audio Voices and GPT-Live session endpoints, and retired the Videos API. The sentence that required a Zero Data Retention amendment before using non-US data residency is gone, and Australia, India, Japan and the UAE now process in-region.",
+  "keyPoints": [
+    "Training is off by default for API data, and an opt-in is available if a customer explicitly requests it.",
+    "API inputs and outputs are auto-deleted after 30 days, and zero data retention needs OpenAI approval.",
+    "ZDR does not reach Assistants, Threads, Files, Batch or fine-tuning, which keep state until deleted.",
+    "Default processing is Global; residency is offered in 10 regions, and the UAE needs additional approval."
+  ],
   "corporate": {
     "entity": "OpenAI OpCo, LLC",
     "jurisdiction": "United States (Delaware; headquarters in California)",

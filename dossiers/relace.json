@@ -2,6 +2,12 @@
   "providerId": "relace",
   "lastUpdated": "2026-12-10",
   "summary": "Relace keeps its Clean rating. The Zero Data Retention Policy still says Covered Data is held only transiently in memory, discarded immediately after the request, never logged or persisted, never used to train, fine-tune, evaluate or otherwise improve any model, and never made available to personnel, and the Privacy Policy now repeats that API prompts and outputs are not retained and points to the ZDR Policy as controlling. The December 2026 review widened the scope rather than narrowing it. Relace now runs three code-model products on one base URL (Instant Apply, Compact, and Fast Agentic Search), plus eight open-weight models served in OpenAI and Anthropic dialects, and every one of them is an API-accessible model under the policy's own definition. Two limits remain. The Privacy Policy still trains on other Personal Information unless the user opts out, and the Terms of Use still grant a perpetual licence to content submitted through API calls, which the ZDR Policy overrides only for retention and training. Neither document states where data is processed, and the ZDR Policy's promise that subprocessors are configured for zero retention rests on a list that is available only on request.",
+  "keyPoints": [
+    "Relace's API ZDR policy bars using Covered Data to train, fine-tune, evaluate or improve models and overrides the privacy policy for that content.",
+    "API prompts and outputs stay only in memory for the request and are discarded after the response; caching is volatile and never persisted.",
+    "Zero retention is the default for every API-accessible model, including Instant Apply, Compact and Fast Agentic Search, with no opt-in.",
+    "Other personal information is trained on unless the user opts out; Jacq is outside the ZDR policy, and no processing location is stated."
+  ],
   "corporate": {
     "entity": "Squack, Inc., trading as Relace",
     "jurisdiction": "United States; San Francisco, California, with California governing law",

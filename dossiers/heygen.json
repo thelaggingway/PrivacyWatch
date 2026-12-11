@@ -2,6 +2,12 @@
   "providerId": "heygen",
   "lastUpdated": "2026-12-10",
   "summary": "HeyGen sells synthetic video through one set of Terms that covers the app and the API, contracted with HeyGen Technology Inc. in Los Angeles under California law. Outside Enterprise, the Terms license Your Content to “train or otherwise improve or modify our artificial intelligence and machine learning models”, and the Privacy Policy lists training as a controller purpose with an email-only opt-out. Enterprise accounts are the exception: the Security page and the Trust Center FAQ say their data is excluded from training by default. The Trust Center (SafeBase, read in the browser) lists 20 subprocessors, all in the United States except BytePlus in Singapore, and answers both training questions. The Enterprise compliance page now documents a ZDR addendum: covered API content in designated workspaces is deleted after a window of 24 hours to 100 days agreed with the account team, counted from its last use, with reusable avatars, voice clones, brand kits and templates excluded. Live content outside a ZDR workspace has no fixed storage limit beyond the 60-day backup purge after deletion. The rating stays Caution: the Enterprise path has documented no-training and a bounded retention window, but self-serve customers are trained on by default with an email-only opt-out. The consumer app uses the same documents, so a separate consumer page is not warranted.",
+  "keyPoints": [
+    "HeyGen's Terms allow training on Your Content outside Enterprise, with an email-only opt-out; Enterprise data is excluded from training by default.",
+    "Live content has no fixed storage limit outside a ZDR workspace; backups clear after 60 days and deletion requests are handled within 72 hours.",
+    "A signed ZDR addendum gives covered API content a 24-hour to 100-day deletion window; reusable assets and logs are excluded.",
+    "Services run on AWS in the United States with BytePlus in Singapore, and the public DPA, SOC 2 Type II and Enterprise BAA are listed."
+  ],
   "corporate": {
     "entity": "HeyGen Technology Inc. (the Privacy Policy also writes “HeyGen, Inc.” in one passage)",
     "jurisdiction": "United States (California); “We are a domestic corporation established in the United States.”",

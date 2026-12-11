@@ -2,6 +2,12 @@
   "providerId": "moonshot-kimi-consumer",
   "lastUpdated": "2026-12-11",
   "summary": "Mainland-China users sit under Beijing Moonshot's policy effective 12 November 2026: input and output are used to optimise models once encrypted and de-identified, the opt-out is a customer-service request to support@moonshot.cn with identity verification and a current 1-5 business-day registration SLA, data stays in the PRC, and retention is 'only for the period necessary'. Users outside the mainland are on a separate regime run by NOVASCENT PRIVATE LIMITED (formerly MOONSHOT AI, Singapore), whose 5 November 2026 terms train by default with a prospective-only e-mail opt-out to membership@moonshot.ai, whose privacy policy names no storage country, and whose terms add SIAC arbitration, a class-action waiver, and a one-year claim deadline.",
+  "keyPoints": [
+    "On kimi.com, inputs and outputs are used to optimise models after encryption and de-identification.",
+    "Opting out takes a customer-service request with identity verification, and there is no in-app training switch.",
+    "Retention is only as long as necessary with no fixed period, and no zero data retention is offered.",
+    "Data is stored in mainland China, and the app was named in 2025 by a Chinese regulator over personal data collection."
+  ],
   "corporate": {
     "entity": "Beijing Moonshot Technology Co., Ltd. (kimi.com, mainland China); NOVASCENT PRIVATE LIMITED (kimi.ai, outside mainland China)",
     "jurisdiction": "PRC (Beijing) / Singapore",

@@ -2,6 +2,12 @@
   "providerId": "mara",
   "lastUpdated": "2026-12-11",
   "summary": "MARA keeps its Clean rating, but every source URL in providers.json now returns 404. The live replacements are /legal/ai-policies and /legal/privacy-policy, and their content carries the original Clean claims: the Cloud Terms say “MARA may not train models on Customer Content from the Services.” The Cloud Privacy Policy says inference inputs and outputs are not retained, and the policy adds that MARA does not share User AI Data with third parties for training. The binding training ban sits in the Cloud Terms; the no-retention statement is repeated in the Cloud Privacy Policy incorporated into those Terms. Two caveats matter: MARA says it provides no proprietary generative models, so named third-party terms govern the actual models, and the separate website privacy policy gives a 12-month personal-information period that does not apply to inference content under the more specific Cloud policy. No DPA, subprocessor list, notice period, SOC 2 claim, or HIPAA BAA was found on the live legal pages. The Terms say users input data “into the models hosted by us”, so the provider's own no-training term covers hosted serving; no primary source shows prompts relayed to a downstream operator under unread training terms. If such a relay is established, the opacity rule would give Caution. No batch or fine-tuning API documentation appears in the live site map, so those paths could not be checked beyond the general Cloud Terms.",
+  "keyPoints": [
+    "Cloud Terms §2.2 say MARA may not train models on Customer Content from the Services, and it develops no proprietary generative models.",
+    "Inference inputs and generated outputs are not retained, and operational logs are deleted when no longer needed.",
+    "MARA does not share User AI Data with third parties for training, but each model carries its own third-party terms.",
+    "Data may be stored in the US and other countries; no DPA, subprocessor list, SOC 2 claim or HIPAA BAA is published."
+  ],
   "corporate": {
     "entity": "MARA Holdings, Inc.",
     "jurisdiction": "Nevada corporation, New York governing law and New York courts, with offices in Florida",

@@ -413,6 +413,11 @@ export function renderBriefMarkdown(row, meta = {}, dossier = null) {
   section('At a glance');
   for (const s of plainEnglish(row)) push(`- ${s}`);
 
+  if (dossier?.keyPoints?.length) {
+    section('The short version');
+    for (const p of dossier.keyPoints) push(`- ${oneLine(p)}`);
+  }
+
   if (dossier?.summary) { section('Overview'); push(oneLine(dossier.summary)); }
 
   for (const [title, f] of [['Training', row.training], ['Retention', row.retention], ['Zero data retention', row.zdr], ['Location', row.location]]) {

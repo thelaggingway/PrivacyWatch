@@ -2,6 +2,12 @@
   "providerId": "deepseek-consumer",
   "lastUpdated": "2026-12-11",
   "summary": "DeepSeek Chat stays high-risk: Inputs and Outputs may be used by default for de-identified service improvement, while the account-level toggle '\u6570\u636e\u7528\u4e8e\u4f18\u5316\u4f53\u9a8c' / 'Improve the model for everyone' stops training on inputs and outputs once it is off. Account, input and payment Personal Data are kept for the account lifetime, data is stored in mainland China, and no ZDR, DPA, SOC 2 report or HIPAA BAA is published. The February 10, 2026 Privacy Policy and March 27, 2026 English Terms are still current.",
+  "keyPoints": [
+    "DeepSeek may use your inputs and outputs, de-identified and to a minimal extent, to develop or improve its services.",
+    "The opt-out is the account-level 'Improve the model for everyone' toggle, plus privacy requests to privacy@deepseek.com.",
+    "Account, input and payment data are kept for as long as you have an account, and no zero data retention exists.",
+    "All data is stored in mainland China, and in 2025 a researcher found an exposed database holding chat history and API secrets."
+  ],
   "corporate": {
     "entity": "Hangzhou DeepSeek Artificial Intelligence Co., Ltd.",
     "jurisdiction": "China (mainland)",

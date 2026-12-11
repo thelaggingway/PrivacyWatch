@@ -2,6 +2,12 @@
   "providerId": "google-gemini-app",
   "lastUpdated": "2026-12-10",
   "summary": "The Gemini App and the free Gemini API / AI Studio train on what you submit by default, and paying for a Gemini AI plan does not change that. The consumer boundary is sharper than the row's label suggests: a paid Gemini API key through a billing-enabled Cloud project is governed by different terms (no training, CDPA processing), and so is AI Studio on a billing-enabled project. Gemini App chats are auto-deleted after 18 months, temporary and History-off chats after around two months, and human-reviewed chats after up to three years. No ZDR option exists for the consumer app. Rating unchanged.",
+  "keyPoints": [
+    "The Gemini App, free AI Studio and the unpaid Gemini API train on your content by default.",
+    "A paid Gemini AI plan does not change that; only a billing-enabled Cloud project gets the no-training paid API terms.",
+    "History is auto-deleted after 18 months by default, and temporary or History-off chats are kept around two months.",
+    "Human-reviewed chats are kept up to three years, and no zero data retention exists for the app."
+  ],
   "corporate": {
     "entity": "Google LLC (Gemini Apps outside the EEA and Switzerland; also the contracting entity under the Google Terms of Service)",
     "jurisdiction": "United States (Delaware; 1600 Amphitheatre Parkway, Mountain View, California 94043). Gemini Apps are provided by Google Ireland Limited in the EEA and Switzerland.",

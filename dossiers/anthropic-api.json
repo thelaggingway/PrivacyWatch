@@ -2,6 +2,12 @@
   "providerId": "anthropic-api",
   "lastUpdated": "2026-12-10",
   "summary": "Commercial Terms bar training on API content, but the 30-day auto-delete window and ZDR definitions live only in docs and Privacy Center articles. Since May 2026, Anthropic added a third data-handling tier (EFS ZDR beta) and a binding Covered Models class (Fable 5.x / Mythos 5.x) that overrides ZDR and requires 30-day retention.",
+  "keyPoints": [
+    "Commercial Terms bar training on API content; opt-in needs Development Partner Mode, fine-tuning or feedback.",
+    "Inputs and outputs are auto-deleted within 30 days, and partial zero data retention needs enterprise approval.",
+    "Covered Models (Fable 5.x, Mythos 5.x) require mandatory 30-day retention and override ZDR agreements.",
+    "Batch, Files and Code Execution are excluded from ZDR; data is stored in the US with global inference by default."
+  ],
   "corporate": {
     "entity": "Anthropic, PBC",
     "jurisdiction": "United States (California / Delaware)",

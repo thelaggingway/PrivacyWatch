@@ -53,9 +53,13 @@ test('llms.txt follows the spec order and links a Markdown brief for every surfa
 
 test('every Markdown brief renders its evidence and dossier with no undefined values', () => {
   for (const row of rows) {
-    const md = renderBriefMarkdown(row, meta, dossiers.get(row.id) ?? null);
+    const dossier = dossiers.get(row.id) ?? null;
+    const md = renderBriefMarkdown(row, meta, dossier);
     assert.ok(md.startsWith(`# ${row.name}`), `${row.id}: missing title`);
-    assert.ok(!/\bundefined\b|\[object Object\]|: null\b/.test(md), `${row.id}: leaked an empty value`);
+    for (const p of dossier?.keyPoints ?? []) assert.ok(md.includes(p), `${row.id}: missing key point`);
+    // The dossier may say a term "is undefined"; take its own text out first.
+    const own = (dossier?.keyPoints ?? []).reduce((h, p) => h.split(p).join(''), md);
+    assert.ok(!/\bundefined\b|\[object Object\]|: null\b/.test(own), `${row.id}: leaked an empty value`);
     for (const e of row.evidence ?? []) {
       if (e.quote) assert.ok(md.includes(e.quote.replace(/\s+/g, ' ').trim()), `${row.id}: missing evidence quote for ${e.field}`);
     }

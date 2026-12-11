@@ -2,6 +2,12 @@
   "providerId": "atlascloud",
   "lastUpdated": "2026-12-10",
   "summary": "AtlasCloud is a 400+ model AI API aggregation platform that now publishes the data terms its older Termly notice lacked. The Data Retention & Enterprise Zero Data Retention Policy, last updated June 2026, says Atlas does not use Customer Content to train, fine-tune, improve, evaluate, benchmark or develop Atlas-hosted models unless the customer authorises it in writing; standard services keep Customer Content for up to seven days, and approved Enterprise ZDR configurations keep none after processing. The same policy excludes third-party model providers, whose own terms govern; the Data Deletion Policy names OpenAI, Google, BytePlus, Alibaba Cloud and xAI as possible routes, and the Termly notice names DeepSeek. The Privacy & Terms page, last updated October 8, 2026, places the company at 1540 Broadway, New York, hosts the services in the United States, and says it does not tailor the service to HIPAA or FISMA. Guarded replaces Caution: the Atlas-hosted path has a documented no-training promise, a seven-day standard retention limit and an enterprise ZDR option, while third-party routes remain outside that promise.",
+  "keyPoints": [
+    "AtlasCloud bars training on Atlas-hosted models unless the customer authorizes it in writing; third-party routes follow their own terms.",
+    "Standard services keep Customer Content for up to 7 days; approved Enterprise ZDR configurations keep none after processing.",
+    "Enterprise ZDR needs a separate addendum and approved models and architectures; pay-as-you-go customers have no ZDR option.",
+    "Atlas-hosted services run in the United States, and the DPA, subprocessor list and security overview are available only on request."
+  ],
   "corporate": {
     "entity": "ATLAS CLOUD AI INC.",
     "jurisdiction": "United States (New York)",

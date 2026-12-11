@@ -2,6 +2,12 @@
   "providerId": "upstage",
   "lastUpdated": "2026-12-11",
   "summary": "Upstage's Terms take effect 30 November 2026 under Korean law, with a new arbitration provision for US customers and a named \"Data Usage Permission Option\" that is the only way API data is used for training. Standard API calls stay outside training, and the docs say the console has no other setting that allows it; Contributor models, whose names end in -contributor, store prompts and responses for a year and train Solar unless the Organisation Owner opts in. The free-tier training clause the row records has not gone away, but the documents now disagree on what it covers: the Terms apply it to services provided free of charge, while the FAQ says real-time and asynchronous API data is never used for training. The privacy policy now names 23 subcontractors across seven jurisdictions and Korean inference partners (NAVER Cloud, VESSL AI, Elice) and a routing partner (Timely), while the row's location now reads global (US and Korea) rather than US only. A Korea-only endpoint, kr.api.upstage.ai, is in closed beta and is the only way to keep processing inside Korea. Upstage's Console, playground and demo products carry the same business terms as the API but weaker data handling, which is a self-serve split rather than a consumer one.",
+  "keyPoints": [
+    "Paid Solar API input and output is not used for training or service improvement without prior separate consent.",
+    "Contributor models store prompts and responses for a year and train Solar when an Organisation Owner turns them on.",
+    "Free-of-charge services may be used for AI research and development including training, though the docs FAQ says otherwise.",
+    "The Company says it does not store Member Input/Output Data, async inference results last 30 days, and no named ZDR programme exists."
+  ],
   "corporate": {
     "entity": "Upstage Co., Ltd.",
     "jurisdiction": "Republic of Korea",

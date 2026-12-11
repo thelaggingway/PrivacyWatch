@@ -2,6 +2,12 @@
   "providerId": "voyage-ai",
   "lastUpdated": "2026-12-10",
   "summary": "Voyage AI's Terms were reissued on October 29, 2026. The default licence still covers use of Customer Content to train, improve and develop the Service, and the opt-out applies only to content submitted after the switch is flipped. The FAQ requires an organization Admin with a payment method on file and warns that free credits may be void; once opted out, the dashboard cannot turn training back on. For content submitted after opt-out, the Terms promise immediate deletion after processing and the FAQ calls the result zero-day retention on Voyage-hosted endpoints. No document gives a default request retention period, and the DPA's prompt deletion applies at termination rather than to an ordinary call. Payment-data processing and privacy statements still root in the US, with AWS, Google, Baseten and Modal named as subprocessors in the DPA and 30 days' notice of additions. The Terms now include Annex A, a BAA that applies automatically to covered entities handling PHI. Caution remains: training is on until the customer opts out and the opt-out has a payment gate, so neither the default Guarded bar nor the High Risk threshold for an unusable opt-out is met.",
+  "keyPoints": [
+    "Voyage AI's Terms allow Customer Content to be used to train, improve and develop the Service until the organization admin opts out.",
+    "The dashboard opt-out applies only to content submitted afterwards, requires a payment method on file and cannot be undone there.",
+    "No default request retention period is published; opted-out content is deleted immediately after processing, which the FAQ calls zero-day retention.",
+    "Payment and privacy data are based in the United States; a BAA in the Terms applies automatically to covered entities handling PHI."
+  ],
   "corporate": {
     "entity": "Voyage AI Innovations, Inc. (the contract uses both 'Voyage AI Innovations, Inc.' and 'Voyage AI Innovations Inc.')",
     "jurisdiction": "United States (California law; arbitration in San Francisco)",

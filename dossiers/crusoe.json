@@ -2,6 +2,12 @@
   "providerId": "crusoe",
   "lastUpdated": "2026-12-10",
   "summary": "Crusoe keeps its Clean rating, and the retention commitment now sits in a contract rather than only in a product terms page. The Data Processing Agreement reissued on November 9, 2026 has a heading called Zero Data Retention whose text says Crusoe does not store Inputs and Outputs to disk for the Managed Inference Service, and it binds through the OpenRouter terms that incorporate it by reference. The same sentence appears in the Service Specific Terms of the Crusoe Cloud Platform terms for customers who call the API directly, and the no-training promise appears in both contracts and in the DPA. The carve-out is explicit: asynchronous inference and any training or fine-tuning feature are outside zero retention. The product has also been renamed. The API is now the Crusoe Intelligence Foundry, served through Serverless Inference and Self-Serve Deployments, the old documentation path redirects, and the OpenRouter listing shows nine models. The Trust Center publishes six subprocessors, all in the United States, and the Cloud locations page names seven data centres across the United States, Iceland, and Norway. Two things a reader should carry away: the Privacy Notice covers Service Data only, so Inputs and Outputs rely on the contract, and the ZDR clause names a product the OpenRouter terms never define.",
+  "keyPoints": [
+    "Crusoe's Managed Inference terms bar using Inputs and Outputs to train models or improve services without explicit opt-in consent.",
+    "Requests are not written to disk and stay in memory only as long as needed; asynchronous inference is excluded from that promise.",
+    "Zero retention is default for Managed and Serverless Inference, not async jobs or fine-tuning; reserved Self-Serve Deployments are undocumented.",
+    "Crusoe and its partners operate data centers worldwide; the DPA lists six subprocessors, and public terms prohibit HIPAA workloads."
+  ],
   "corporate": {
     "entity": "Crusoe Technologies LLC",
     "jurisdiction": "United States; the contracting entity named in both inference contracts, with New York governing law",

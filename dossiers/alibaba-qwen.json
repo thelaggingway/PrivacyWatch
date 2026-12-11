@@ -2,6 +2,12 @@
   "providerId": "alibaba-qwen",
   "lastUpdated": "2026-12-10",
   "summary": "Qwen ships on two separate contracts. Alibaba Cloud International (Model Studio, DashScope international domains, regions in Singapore, Frankfurt, Tokyo, Hong Kong, US Virginia and Beijing) is governed by the Product Terms last updated 20 November 2026 and the Membership Agreement updated 10 September 2026: contracting entity Alibaba Cloud (Singapore) Private Limited for customers outside the EU, UK, Switzerland, US and Malaysia, Singapore law, and a §4.48 Model Studio clause that bars training on Member Content without separate consent. Aliyun Bailian (百炼 / Model Studio on the China site, DashScope China domains) is a different contract with 通义云启（杭州）信息技术有限公司 effective 2 September 2026, governed by mainland Chinese law with disputes at the Hangzhou Xihu court, and it is the only side with a written promise to keep dialogue data for the shortest period necessary to provide the service. Neither side publishes a zero-retention option for Model Studio, a China-side data processing agreement, or a China-side subprocessor notice mechanism. The international privacy policy still names China as a transfer destination.",
+  "keyPoints": [
+    "Model Studio terms bar training on your Member Content without separate consent, and the privacy notice says data is never used.",
+    "Data and results are stored in the region you select, but no retention period is published.",
+    "No zero data retention option is documented for Model Studio, on either the international or China contract.",
+    "Marketplace models sit outside the Model Studio training terms, and the contract still allows transfer to any country."
+  ],
   "corporate": {
     "entity": "Alibaba Cloud (Singapore) Private Limited (international Model Studio contract for customers outside the EU, UK, Switzerland, US and Malaysia); 通义云启（杭州）信息技术有限公司 (Tongyi Yunqi (Hangzhou) Information Technology Co., Ltd.) for Aliyun Bailian in mainland China",
     "jurisdiction": "Singapore for the international contract; China (mainland) for Aliyun Bailian",

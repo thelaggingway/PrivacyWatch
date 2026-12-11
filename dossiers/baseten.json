@@ -2,6 +2,12 @@
   "providerId": "baseten",
   "lastUpdated": "2026-12-10",
   "summary": "Clean remains warranted, with the incident flag kept separately. The current Security Practices are dated November 12, 2026 and forbid using Customer Content for training, fine-tuning or algorithm improvement; Terms section 6.3 and DPA section 4.4 make no-training contractual. Model APIs and synchronous Dedicated Inference are ZDR, while elective async inputs can queue for up to 72 hours though outputs are not stored. Self-hosted workloads keep inference payloads inside the customer's VPC, but Baseten's control plane still sees model code, images, metrics and billing data. The July 2026 exposed GitHub token is supported by Strix's primary disclosure and Baseten's own first-day response; no customer data exposure was reported, and that incident does not change the base Clean rating.",
+  "keyPoints": [
+    "Baseten's Security Practices and Terms say Customer Content is not used to train, fine-tune or improve models.",
+    "Model APIs and synchronous Dedicated Inference do not store prompts or outputs; elective async inputs can queue for up to 72 hours.",
+    "Zero data retention is the default for Model APIs and synchronous Dedicated Inference; async outputs are not stored after processing either.",
+    "A July 2026 report described an exposed GitHub token and admin-level access to internal repositories; Baseten reported no customer data exposure."
+  ],
   "corporate": {
     "entity": "Baseten Labs, Inc.",
     "jurisdiction": "United States; a Delaware corporation subject to California law for the online Terms",

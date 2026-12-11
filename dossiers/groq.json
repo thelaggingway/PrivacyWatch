@@ -2,6 +2,12 @@
   "providerId": "groq",
   "lastUpdated": "2026-12-10",
   "summary": "Groq keeps its Guarded rating. The Groq Services Agreement still bars using Inputs or Outputs to train or fine-tune any model, and the Your Data page still says inference content is not retained by default, with reliability and abuse logs capped at 30 days and a self-serve Zero Data Retention switch that disables batch, fine-tuning, and LoRA. The December 2026 review added detail rather than relief: prompt caching holds prefixes in volatile memory and expires them after two hours, built-in browser search is powered by Exa, code execution runs in an E2B sandbox, and the public subprocessor list now names 18 vendors including both. ZDR remains an opt-in control instead of the default, the Agreement qualifies it as a setting for eligible customers while the docs say all customers, and Groq describes US-only GCP storage while the DPA permits transfers to other countries.",
+  "keyPoints": [
+    "The GroqCloud Services Agreement bars Groq from using Inputs or Outputs to train or fine-tune any model without your explicit permission.",
+    "Inference is not retained by default, but reliability and abuse logs of inputs and outputs may be kept up to 30 days.",
+    "Zero Data Retention is a self-serve Data Controls setting; turning it on disables batch, fine-tuning and abuse-monitoring logs.",
+    "Storage is in US GCP buckets, though the DPA permits transfers to other countries where Groq or its subprocessors operate."
+  ],
   "corporate": {
     "entity": "Groq LLC",
     "jurisdiction": "United States; Groq LLC contracts for customers in the Americas, Asia, and Oceania under California law, with Groq UK Limited and Groq Limited as separate contracting parties",

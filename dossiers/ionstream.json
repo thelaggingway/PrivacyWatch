@@ -2,6 +2,12 @@
   "providerId": "ionstream",
   "lastUpdated": "2026-12-10",
   "summary": "Ionstream still merits Unverified, but on narrower grounds than in September 2026. The company publishes a revised Master Services Agreement (version 4, last updated October 7, 2026), a subprocessor list (version 1.0, July 30, 2026), an SLA (October 7, 2026), and a three-page privacy policy that is still dated September 2, 2010. The MSA now addresses customer data directly: Customer Data stays the customer's property, Ionstream may not use or disclose it except as materially required to perform the Services or as the law requires, and breaches must be reported within 24 hours. None of those documents mentions prompts, outputs, model training, a deletion period, or any processing location beyond the vendor list. The site markets GPUs for training and inference, but Ionstream sells bare-metal servers rather than a hosted model API, so customer workloads stay in the customer's own environment and the MSA's infrastructure terms are the relevant contract. That also makes the question this row exists to answer, whether Ionstream touches customer prompts and outputs, one the documents never answer.",
+  "keyPoints": [
+    "The MSA (version 4, October 7, 2026) bars use or disclosure of Customer Data beyond performing the Services, but never mentions training or prompts.",
+    "No auto-deletion period is published; the MSA covers infrastructure and backup integrity, not API data lifecycle.",
+    "No no-training or zero-retention arrangement is documented, and the privacy policy is a website notice dated 2010.",
+    "Data at rest is held by TRG Datacenters in Houston, Texas, with AWS backups in us-east-1."
+  ],
   "corporate": {
     "entity": "Ionstream LLC",
     "jurisdiction": "United States; Texas company with Delaware governing law",

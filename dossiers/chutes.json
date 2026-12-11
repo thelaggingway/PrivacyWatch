@@ -2,6 +2,12 @@
   "providerId": "chutes",
   "lastUpdated": "2026-12-10",
   "summary": "Clean no longer fits Chutes. The Terms and Privacy Policy were rewritten on November 1, 2026 and now split the platform into Confidential Compute models, which run in hardware trusted execution environments, and Standard models, which an unnamed Model Provider may serve on its own infrastructure. Training is still barred: Chutes promises not to train on content, its DPA repeats the promise as a processor obligation, and its agreements bar Model Providers from training without Chutes' separate consent. Retention is where the rating breaks. Chutes holds no API content beyond transient buffers of at most 24 hours, but a Model Provider may keep inputs and outputs for up to 30 days under its standard retention, and content its safety systems flag may be kept for up to two years. Only 19 of the 27 catalog entries carry the confidential-compute flag, and automatic or fallback routing may select a standard model. The row's two cited quotes are also gone from the live documents: the terms no longer carry the No Training on Your Data heading, and the privacy policy no longer says content exists only in memory for the duration of the request. Recommendation: Guarded, because training stays off and retention is documented precisely, while zero data retention is now a property of a model class a customer must choose rather than of the API as a whole.",
+  "keyPoints": [
+    "Chutes does not use Content to train, fine tune, distill, evaluate or otherwise improve any model, and its DPA repeats the bar.",
+    "Models in trusted execution environments (19 of 27 catalogue entries) get zero data retention; other models generally keep content up to 30 days.",
+    "Content flagged by safety systems may be kept up to two years, and fallback routing can send a request to a non-TEE model.",
+    "Processing runs in the US and other countries including Asia; the DPA is public, and the subprocessor list is confidential."
+  ],
   "corporate": {
     "entity": "Chutes Global Corp.",
     "jurisdiction": "United States; a Delaware corporation with Delaware governing law",

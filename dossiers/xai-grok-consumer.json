@@ -2,6 +2,12 @@
   "providerId": "xai-grok-consumer",
   "lastUpdated": "2026-12-10",
   "summary": "Consumer Grok still trains on conversations by default with an opt-out toggle, keeps chats until deleted, and offers no ZDR. The October 27, 2026 rewrite renamed the company to SpaceX Super Intelligence LLC and kept the same controls, but three things shifted: the no-sale promise is now limited to statutory definitions of 'sell', a separate X-Subscription terms document lets opted-out content still be used for safety and lets the toggle cover 'third-party models', and Grok on X remains governed by X Corp with its own data-sharing settings. The rating stays Caution.",
+  "keyPoints": [
+    "Grok.com conversations are used for training by default, and the opt-out toggle only affects future chats.",
+    "Chats are kept until deleted with a 30-day deletion queue, and no zero data retention is offered.",
+    "Grok on X shares public posts and Grok interactions with xAI for training under X Corp's policy.",
+    "Shared Grok chats became searchable in 2025, and Ireland's regulator has questioned training on EU posts."
+  ],
   "corporate": {
     "entity": "SpaceX Super Intelligence LLC (SpaceXSI; formerly SpaceXAI LLC and X.AI LLC)",
     "jurisdiction": "United States (Nevada LLC; principal place of business Austin, Texas)",

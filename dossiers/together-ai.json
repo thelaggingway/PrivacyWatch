@@ -2,6 +2,12 @@
   "providerId": "together-ai",
   "lastUpdated": "2026-12-10",
   "summary": "Together AI changes materially since the 2026-09-30 row: new organizations start with ZDR and prompt storage off, training remains a separate opt-in, and standard Responses requests are stateless. The Caution rating still fits. Prompt storage, when enabled, permits product-improvement use with no stated automatic cut-off; passthrough models deliberately forward content to third-party providers, batch and fine-tuning uploads persist even under ZDR, the DPA is request-only, and standard serverless inference still has no processing-region guarantee.",
+  "keyPoints": [
+    "Training on customer data is an opt-in that is off by default, with no training without explicit consent.",
+    "New organizations start with zero data retention and prompt storage off, but that is product documentation, not contract text.",
+    "When prompt storage is on, stored prompts and responses may be used for product improvement with no stated cut-off.",
+    "Passthrough models need prompt storage and send content to third parties; only 7 serverless models guarantee US processing."
+  ],
   "corporate": {
     "entity": "Together Computer, Inc. (Together AI)",
     "jurisdiction": "United States; Delaware corporation, California governing law",

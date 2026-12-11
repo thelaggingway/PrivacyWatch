@@ -2,6 +2,12 @@
   "providerId": "fireworks-ai",
   "lastUpdated": "2026-12-10",
   "summary": "Fireworks keeps its Clean rating. The July 2026 Terms now contractually promise no training on Content and no retention beyond delivering an inference response, and the public DPA prohibits using Covered Data to train shared or foundational models. ZDR remains the default for open-model inference, with explicit documentation for in-memory prompt caching, 30-day stored Responses API history, a paused Batch API, and training artifacts. A separate December 2026 Nexus product is ZDR on every plan, but closed-model calls using a customer's own keys follow that provider's terms and region, so the API rating should not be read as covering those calls.",
+  "keyPoints": [
+    "Fireworks contractually bars training on your content and keeps prompts only for the length of a request.",
+    "Zero data retention is the default on all tiers; the Responses API stores conversations up to 30 days unless store=false.",
+    "Batch, training and agent features sit outside the ZDR commitment, and Batch is currently paused.",
+    "Deployments run multi-region by default, and an enterprise location setting pins compute to the US but not stored data."
+  ],
   "corporate": {
     "entity": "Fireworks.ai, Inc.",
     "jurisdiction": "United States; Delaware governing law, San Mateo, California contact address",

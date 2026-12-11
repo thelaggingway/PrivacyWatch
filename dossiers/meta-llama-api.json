@@ -2,6 +2,12 @@
   "providerId": "meta-llama-api",
   "lastUpdated": "2026-12-10",
   "summary": "Meta's Model API splits training by model tier, not by customer: Standard Models carry a no-training promise, Contributor Models may train on Content, and a Coding Harness subscription starts on the Contributor side whatever model is selected. The Terms were rewritten on 2 December 2026 and now call the training tier Contributor, while the Data Commitments page still calls it Discounted, so the public documents disagree on the name. Retention has no ordinary maximum: Meta keeps Content as needed for the service, legal compliance, its own content-use rights, policy flags and safety review. Zero data retention now has full Supplemental Terms rather than the August blog's early sales request, but Meta must enable it, it is off by default, and it does not reach Contributor Services. The consumer product is a separate contract: Meta AI runs under the Meta AIs Terms and the Meta Privacy Policy, which list people's interactions with AI features as data used to train AI at Meta, with no self-serve training opt-out.",
+  "keyPoints": [
+    "The Meta Model API's Standard Services do not train on Content; Contributor Services may, with no way to exclude specific traffic.",
+    "Coding Harness subscriptions use Contributor Services by default whatever model is selected; switching to Standard affects only future traffic.",
+    "Content has no ordinary maximum retention period; ZDR is off by default, enabled only by Meta and excluded from Contributor Services.",
+    "Processing countries are not named, and the ZDR terms and help page give different flagged-content windows."
+  ],
   "corporate": {
     "entity": "Meta Platforms, Inc.",
     "jurisdiction": "United States (California; headquarters in Menlo Park)",

@@ -2,6 +2,12 @@
   "providerId": "venice",
   "lastUpdated": "2026-12-10",
   "summary": "Venice still bars training contractually, but its November 2026 privacy policy no longer makes zero data retention a blanket promise. The policy now says the zero-retention rule applies to models marked Private; models marked Anonymized go to third-party providers under their own policies and may store, retain or use prompts and outputs. The live API list has 138 text models, split into 68 private and 70 anonymized, with 10 carrying TEE and E2EE capabilities. The API docs describe four runtime modes and say Anonymized exposes prompt content to the provider, while the marketing page tells Anonymous users to assume the provider stores their content. The same Terms of Service govern the website, API and mobile app, so a separate surface rating is not supported; the handling differs by model mode and feature, not by contract. Venice-controlled Private infrastructure, unnamed frontier providers, NEAR AI Cloud and Phala Network TEE partners, and BytePlus for likeness work all sit behind one checkbox. Those partner names come from the marketing FAQ rather than the binding documents. The row's old zero-retention sentence has been narrowed and its ZDR access value is now self-serve with a model-dependent label. Guarded remains the right rating: training is still off by contract and retention limits are stated for Private models, but universal ZDR is no longer documented.",
+  "keyPoints": [
+    "Terms §10.2 bar Venice and third-party LLM providers from training on User Content; Anonymized providers may still use it under their own policies.",
+    "Private models (68 of 138 live text IDs) get zero data retention; Anonymized models (70) follow provider policies that may allow storage.",
+    "Service data is hosted and processed in the US; BytePlus in Singapore handles likeness images and video.",
+    "No DPA, SOC 2 statement or BAA appears in the Terms or Privacy Policy."
+  ],
   "corporate": {
     "entity": "Venice.ai",
     "jurisdiction": "United States; Wyoming governing law, exclusive venue in Sheridan County state courts and Natrona County federal courts",

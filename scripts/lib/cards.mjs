@@ -1,0 +1,740 @@
+// One-pager cards: one page per provider surface in three shapes, rendered as
+// SVG so the build needs no browser and no dependencies.
+//
+// The layout is HTML inside a <foreignObject>; system fonts only, and the
+// provider logo is inlined as a data URL so an <img> of the SVG never taints a
+// canvas. The brief page loads the same SVG, draws it on a 2x canvas and
+// downloads a PNG.
+//
+// Cards must never overflow. Every block's height is budgeted from estimated
+// line counts before it is placed, and warnings are trimmed (then the short
+// version) until the column fits.
+
+import fs from 'node:fs';
+import path from 'node:path';
+import { plainEnglish, RATING, GAP_SEVERITY, escapeHtml } from './briefs.mjs';
+import { logoMap } from './logos.mjs';
+import { KEY_POINTS_MIN, KEY_POINTS_MAX } from './dossiers.mjs';
+
+export const SHAPES = {
+  portrait: { width: 1080, height: 1350, label: 'Portrait', detail: '1080 × 1350' },
+  landscape: { width: 1200, height: 630, label: 'Landscape', detail: '1200 × 630' },
+  a4: { width: 794, height: 1123, label: 'A4', detail: '794 × 1123' },
+};
+
+export const CARD_SITE = 'privacywatch.wyrdwerk.com';
+
+// ── Content ──────────────────────────────────────────────────────────────────
+
+// Same light-theme colours as the brief page badges.
+const BADGE = {
+  clean: { bg: '#dcfce7', fg: '#15803d' },
+  guarded: { bg: '#fef9c3', fg: '#854d0e' },
+  caution: { bg: '#ffedd5', fg: '#9a3412' },
+  'high-risk': { bg: '#fee2e2', fg: '#991b1b' },
+  unverified: { bg: '#EDE6DC', fg: '#486680' },
+};
+const TONE = { good: '#16a34a', warn: '#ca8a04', bad: '#dc2626', neutral: '#64748b' };
+const TRAINING_TONE = { off: 'good', 'opt-in': 'good', on: 'bad', permitted: 'bad', conflicting: 'bad', 'tier-dependent': 'warn', silent: 'warn' };
+const RETENTION_TONE = { none: 'good', transient: 'good', fixed: 'good', 'until-deleted': 'warn', indefinite: 'bad', silent: 'bad' };
+const ZDR_TONE = { default: 'good', 'self-serve': 'good', approval: 'warn', enterprise: 'warn', none: 'bad', silent: 'bad' };
+
+const FALLBACK_SENTENCES = 2;
+const FALLBACK_MAX = 300;
+const FALLBACK_MIN = 40;
+
+// Abbreviations whose full stop does not end a sentence.
+const ABBREVIATIONS = new Set([
+  'inc', 'corp', 'ltd', 'co', 'llc', 'plc', 'gmbh', 'ag', 'sa', 'bv', 'pbc',
+  'e.g', 'i.e', 'etc', 'vs', 'v', 'no', 'nos', 'art', 'sec', 'fig', 'approx',
+  'u.s', 'u.k', 'e.u', 'st', 'jr', 'sr', 'dr', 'mr', 'mrs', 'ms',
+]);
+
+// Company suffixes end a sentence only before a word that opens one.
+const CORPORATE_SUFFIXES = new Set(['inc', 'corp', 'ltd', 'co', 'llc', 'plc', 'gmbh', 'ag', 'bv', 'pbc']);
+const STARTERS = new Set(['This', 'The', 'It', 'Its', 'They', 'Their', 'That', 'These', 'Those', 'Under', 'In', 'No', 'Data', 'Customers', 'Users', 'Our', 'All', 'Any', 'If', 'When', 'While']);
+
+function endsSentence(text, dot) {
+  if (dot + 1 < text.length && !/\s/.test(text[dot + 1])) return false;
+  const before = text.slice(0, dot);
+  const word = /([A-Za-z][A-Za-z.]*)$/.exec(before)?.[1] ?? '';
+  const nextWord = /^\s*([A-Z][a-z]+)\b/.exec(text.slice(dot + 1))?.[1] ?? '';
+  // "Inc." and friends usually continue a sentence ("… Inc. of San Francisco"),
+  // unless the next word starts a new one ("Inc. This dossier …").
+  if (ABBREVIATIONS.has(word.toLowerCase()) && !CORPORATE_SUFFIXES.has(word.toLowerCase())) return false;
+  if (CORPORATE_SUFFIXES.has(word.toLowerCase()) && !STARTERS.has(nextWord)) return false;
+  if (word.length === 1 && /[A-Z]/.test(word)) return false; // initials such as "J."
+  if (/^\d+$/.test(word) && /^\.\d/.test(text.slice(dot))) return false; // decimals
+  return true;
+}
+
+export function splitSentences(text) {
+  const s = String(text ?? '').replace(/\s+/g, ' ').trim();
+  const out = [];
+  let start = 0;
+  for (let i = 0; i < s.length; i += 1) {
+    if (!/[.!?]/.test(s[i])) continue;
+    const next = s[i + 1];
+    if (next !== undefined && !/\s/.test(next)) continue;
+    if (s[i] === '.' && !endsSentence(s, i)) continue;
+    const sentence = s.slice(start, i + 1).trim();
+    if (sentence) out.push(sentence);
+    start = i + 1;
+  }
+  const rest = s.slice(start).trim();
+  if (rest) out.push(rest);
+  return out;
+}
+
+function cap(text, max) {
+  if (text.length <= max) return text;
+  const cut = text.slice(0, max - 1);
+  const space = cut.lastIndexOf(' ');
+  return `${(space > max * 0.6 ? cut.slice(0, space) : cut).replace(/[\s,;:–-]+$/, '')}…`;
+}
+
+// The short version: the dossier's keyPoints when present, otherwise the first
+// two sentences of its summary (capped), otherwise the structured fields.
+export function shortVersion(row, dossier) {
+  // Only a complete, validated set is used; a partial draft falls back to the summary.
+  const points = Array.isArray(dossier?.keyPoints) ? dossier.keyPoints.filter((p) => typeof p === 'string' && p.trim()) : [];
+  if (points.length >= KEY_POINTS_MIN && points.length <= KEY_POINTS_MAX) return points.map((p) => p.trim());
+  const sentences = splitSentences(dossier?.summary ?? '');
+  // A short lead sentence ("Documents were replaced in 2026.") is not a summary;
+  // keep adding sentences until the fallback carries something to read.
+  const two = sentences.slice(0, FALLBACK_SENTENCES).join(' ');
+  const k = two.length < FALLBACK_MIN ? sentences.length : FALLBACK_SENTENCES;
+  if (sentences.length) {
+    const picked = sentences.slice(0, k).join(' ');
+    return [cap(picked, FALLBACK_MAX)];
+  }
+  const pe = plainEnglish(row);
+  return pe.length ? [cap(pe.slice(0, 2).join(' '), FALLBACK_MAX)] : [];
+}
+
+function tileValue(sentence, prefix) {
+  const text = String(sentence ?? '').replace(prefix, '');
+  return text ? text.charAt(0).toUpperCase() + text.slice(1) : 'Not disclosed';
+}
+
+export function cardModel(row, { dossier = null, siblings = [] } = {}) {
+  const pe = plainEnglish(row);
+  const incidentSentence = pe.find((s) => /incident|allegation/i.test(s))?.replace(/; see Incidents below/, '');
+  const tiles = [
+    ['Training', tileValue(pe[0], ''), TRAINING_TONE[row.training?.default]],
+    ['Retention', tileValue(pe[1], ''), RETENTION_TONE[row.retention?.kind]],
+    ['Zero data retention', tileValue(pe[2], 'Zero data retention: '), ZDR_TONE[row.zdr?.access]],
+    ['Location', tileValue(pe[3], 'Processing location: '), 'neutral'],
+  ];
+  const compliance = pe.slice(4).filter((s) => !/incident|allegation/i.test(s));
+  const gaps = (dossier?.contractGaps ?? []).map((g) => ({
+    label: GAP_SEVERITY[g.severity]?.label ?? String(g.severity),
+    topic: String(g.topic ?? ''),
+  }));
+  const family = siblings.length + 1;
+  return {
+    id: row.id,
+    name: row.name,
+    surface: row.surface,
+    category: row.categoryLabel,
+    rating: row.rating,
+    ratingLabel: RATING[row.rating]?.label ?? row.rating,
+    incident: Boolean(row.incident),
+    incidentLine: row.incident && incidentSentence ? incidentSentence : '',
+    tiles,
+    short: shortVersion(row, dossier),
+    gaps,
+    compliance,
+    sourceDate: row.sourceDate,
+    siblings: family > 1 ? `${row.name} has ${family} products rated separately` : '',
+  };
+}
+
+// ── Layout ───────────────────────────────────────────────────────────────────
+
+const FONT = 'font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif';
+
+const CSS = `*{box-sizing:border-box;margin:0;padding:0}
+.card{position:relative;line-height:1.35;background:#F8F5F0;color:#0D1725;${FONT};display:flex;flex-direction:column;overflow:hidden}
+.body{flex:1 1 auto;min-height:0;display:flex;flex-direction:column;overflow:hidden}
+.top{display:flex;gap:16px;align-items:center;flex:none}
+.logo{flex:none;border-radius:14px;background:#fff;object-fit:contain;box-shadow:0 1px 2px rgba(13,23,37,.08)}
+.titles{min-width:0}
+.name{font-weight:700;line-height:1.08;letter-spacing:-.01em;overflow-wrap:anywhere}
+.sub{color:#486680;margin-top:4px}
+.badge{flex:none;margin-left:auto;display:inline-flex;align-items:center;gap:8px;border-radius:999px;font-weight:700;white-space:nowrap}
+.badge i{border-radius:50%;background:currentColor;display:inline-block}
+.tiles{flex:none;display:grid}
+.tile{background:#fff;border:1px solid #E0D6CA;border-radius:12px;display:flex;gap:10px;min-width:0}
+.tile i{flex:none;border-radius:50%;margin-top:.4em}
+.tl{color:#486680;font-weight:600;line-height:1.2}
+.tv{font-weight:600;line-height:1.25}
+.h{flex:none;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:#1E6E8E}
+ul{flex:none;list-style:none}
+li{position:relative;line-height:1.35;padding-left:1.05em;overflow-wrap:anywhere}
+li::before{content:"";position:absolute;left:.15em;top:.62em;width:.36em;height:.36em;border-radius:50%;background:#1E6E8E}
+.gaps{flex:none;display:flex;flex-direction:column}
+.gap{display:flex;gap:8px;align-items:baseline;line-height:1.3}
+.gk{flex:none;font-weight:700;border-radius:6px;padding:1px 7px;background:#EDE6DC;color:#486680;white-space:nowrap}
+.more{color:#486680}
+.flag{flex:none;background:#fff1f2;border:1px solid #fecdd3;color:#9f1239;border-radius:10px;font-weight:600;line-height:1.3}
+.chips{flex:none;display:block}
+.chip{display:inline-block;vertical-align:top;margin:0 .6em .6em 0;background:#fff;border:1px solid #E0D6CA;border-radius:999px;line-height:1.3}
+.foot{flex:none;background:#0D1725;color:#F8F5F0;display:flex;justify-content:space-between;align-items:flex-end;gap:28px;line-height:1.4}
+.foot b{color:#4BA3C3}
+.foot .m{color:#9BB3C4}
+.foot .r{text-align:right;max-width:62%;flex:none}
+.foot .l{min-width:0}
+.foot .u{white-space:nowrap}`;
+
+// Estimated width of one character at a given size. Latin text averages under
+// 0.55em; CJK and full-width punctuation take a full em, so they count double.
+function charWidth(ch, size, weight) {
+  return /[\u2E80-\u9FFF\uAC00-\uD7AF\uFF00-\uFFEF\u3000-\u303F]/.test(ch)
+    ? size
+    : size * (weight >= 600 ? 0.54 : 0.52);
+}
+
+// Estimated line count for a block of text at a given size.
+function lines(text, size, width, weight = 600) {
+  if (!text) return 0;
+  return String(text).split('\n').reduce((n, part) => n + Math.max(1, Math.ceil([...part].reduce((w, ch) => w + charWidth(ch, size, weight), 0) / width)), 0);
+}
+
+function measure(m, L) {
+  const s = L.s;
+  const head = Math.max(s.logo, lines(m.name, s.name, L.headWidth, 700) * s.name * 1.08 + (s.small + 2) * 1.4 + 4 + 6);
+  const tileRows = Math.ceil(m.tiles.length / L.cols);
+  const tileH = Math.max(
+    s.pad * 2 + s.small * 1.4 + s.body * 1.5 + 4,
+    s.pad * 2 + Math.max(...m.tiles.map(([, v]) => lines(v, s.body, L.tileWidth, 600))) * s.body * 1.25 + s.small * 1.2,
+  );
+  const tilesH = tileRows * tileH + (tileRows - 1) * s.gap;
+  // A bullet's height is its wrapped lines plus the space below it; the last one
+  // has no space, so the block ends where the text does.
+  const shortH = (list) => (list.length ? s.small * 1.35 + 8 + list.reduce((h, p) => h + lines(p, s.body, L.textWidth - s.body * 1.05, 400) * s.body * 1.5 + s.body * 0.4, 0) - s.body * 0.4 : 0);
+  const gapsH = (list) => {
+    const shown = list.slice(0, L.gaps);
+    if (!shown.length) return 0;
+    // A row's height comes from its tag (bold, small) or its text, whichever is taller.
+    const rows = shown.reduce((h, g) => h + Math.max(Math.max(lines(g.topic, s.body, L.textWidth - s.body * 5, 400), 1) * s.body * 1.36 + 2, (s.small - 1) * 1.6) + s.body * 0.45, 0);
+    return s.small * 1.35 + 8 + rows + (list.length > shown.length ? s.small * 1.45 : 0);
+  };
+  const flagH = m.incidentLine ? lines(m.incidentLine, s.body, L.textWidth - s.pad * 2, 600) * s.body * 1.36 + s.pad * 1.6 + 2 : 0;
+  const chipH = (chips) => {
+    if (!chips.length) return 0;
+    let rowCount = 1;
+    let x = s.small * 0.6;
+    for (const c of chips) {
+      const w = chipWidth(c, s.small);
+      if (x > s.small * 0.6 && x + w > L.textWidth) { rowCount += 1; x = s.small * 0.6; }
+      x += w;
+    }
+    // Inline-block chips sit on the text baseline, so the box grows from the
+    // heading by about one line box per row regardless of the chip height.
+    // The last row adds its own line box below the chips, hence one extra row.
+    return s.small * 1.35 + 8 + (rowCount + 1) * (s.small * 1.3 + s.small * 0.6);
+  };
+  // Inline-block chips leave the chip box short by the descender line; the
+  // browser still lays that line box out below them, hence the extra row.
+  return {
+    head: head + 4,
+    tilesH: tilesH + 4,
+    shortH: (l) => shortH(l) + 4,
+    gapsH: (l) => gapsH(l) + 4,
+    flagH: flagH + 4,
+    chipH: (c) => (c.length ? chipH(c) + s.small * 2 : 0),
+  };
+}
+
+function layout(m, L) {
+  const s = L.s;
+  const mz = measure(m, L);
+  const gaps = s.gap;
+  // Header and tiles always show; everything below them is optional. The room is
+  // what is left under them, so it can be compared with the blocks directly.
+  const room = L.bodyHeight - mz.head - mz.tilesH - (L.chips && m.compliance.length ? s.small * 1.3 : 0);
+  const nShort = Math.min(L.short, m.short.length);
+  const chipH = L.chips && m.compliance.length ? mz.chipH(m.compliance) : 0;
+  // Height of the column below the header: only the blocks that are still drawn.
+  const drawn = (n, nGaps) => mz.shortH(m.short.slice(0, n)) + mz.gapsH(m.gaps.slice(0, nGaps)) + mz.flagH + chipH
+    + gaps * [n, nGaps, mz.flagH, chipH].filter(Boolean).length;
+  let nGaps = Math.min(L.gaps, m.gaps.length);
+  let n = nShort;
+  // The short version always shows at least one bullet: warnings go first, then
+  // its own bullets give way one at a time, and only then the chips and the
+  // incident line, until the column fits.
+  while (drawn(n, nGaps) > room && nGaps > 0) nGaps -= 1;
+  while (drawn(n, nGaps) > room && n > 1) n -= 1;
+  // Keep the short version whenever it fits on its own: it is the block right
+  // after the tiles, so it cannot run into the footer.
+  if (drawn(nShort, 0) <= room) n = nShort;
+  return { nShort: n, nGaps, withFlag: true, overflow: drawn(n, nGaps) > room };
+}
+
+const esc = escapeHtml;
+
+function header(m, L, logo = L.logo) {
+  const s = L.s;
+  const badge = BADGE[m.rating] ?? BADGE.unverified;
+  return `<div class="top">
+  <img class="logo" src="${logo}" alt="" style="width:${s.logo}px;height:${s.logo}px"/>
+  <div class="titles"><div class="name" style="font-size:${s.name}px">${esc(m.name)}${m.incident ? ' 🚩' : ''}</div>
+  <div class="sub" style="font-size:${s.small + 2}px">${esc(m.surface)} · ${esc(m.category)}</div></div>
+  <span class="badge" style="background:${badge.bg};color:${badge.fg};font-size:${s.badge}px;padding:${s.badge * 0.35}px ${s.badge * 0.8}px"><i style="width:${s.badge * 0.5}px;height:${s.badge * 0.5}px"></i>${esc(m.ratingLabel)}</span>
+</div>`;
+}
+
+function tiles(m, L) {
+  const s = L.s;
+  return `<div class="tiles" style="grid-template-columns:repeat(${L.cols},1fr);gap:${s.gap}px">${m.tiles.map(([label, value, tone]) =>
+    `<div class="tile" style="padding:${s.pad}px"><i style="background:${TONE[tone] ?? TONE.neutral};width:${s.small * 0.75}px;height:${s.small * 0.75}px"></i><div style="min-width:0"><div class="tl" style="font-size:${s.small}px">${esc(label)}</div><div class="tv" style="font-size:${s.body}px">${esc(value)}</div></div></div>`).join('')}</div>`;
+}
+
+function shortList(m, L, n) {
+  if (!n) return '';
+  const s = L.s;
+  return `<div class="h" style="font-size:${s.small}px">The short version</div><ul style="font-size:${s.body}px">${m.short.slice(0, n).map((p) => `<li style="margin-bottom:${s.body * 0.4}px">${esc(p)}</li>`).join('')}</ul>`;
+}
+
+function gaps(m, L, n) {
+  if (!n) return '';
+  const s = L.s;
+  const shown = m.gaps.slice(0, n);
+  const more = m.gaps.length - shown.length;
+  return `<div class="h" style="font-size:${s.small}px">Watch out for</div><div class="gaps" style="font-size:${s.body}px">${shown.map((g) =>
+    `<div class="gap" style="margin-bottom:${s.body * 0.45}px"><span class="gk" style="font-size:${s.small - 1}px">${esc(g.label)}</span><span>${esc(g.topic)}</span></div>`).join('')}${more > 0 ? `<div class="more" style="font-size:${s.small}px">+ ${more} more in the full dossier</div>` : ''}</div>`;
+}
+
+function flag(m, L) {
+  if (!m.incidentLine) return '';
+  const s = L.s;
+  return `<div class="flag" style="font-size:${s.body}px;padding:${s.pad * 0.8}px ${s.pad}px"><span>🚩&#160;${esc(m.incidentLine)}</span></div>`;
+}
+
+function chips(m, L) {
+  if (!L.chips || !m.compliance.length) return '';
+  const s = L.s;
+  const heading = L.chipsHeading ? `<div class="h" style="font-size:${s.small}px">Compliance</div>` : '';
+  return `${heading}<div class="chips" style="font-size:${s.small}px;gap:${s.small * 0.6}px">${m.compliance.map((c) => `<span class="chip" style="padding:${s.small * 0.18}px ${s.small * 0.7}px">${esc(c)}</span>`).join('')}</div>`;
+}
+
+function footer(m, L) {
+  const s = L.s;
+  const right = `Verified ${esc(m.sourceDate)} · CC BY 4.0<br/>Not legal advice${m.siblings ? ` · ${esc(m.siblings)}` : ''}`;
+  return `<div class="foot" style="padding:${s.pad * 1.1}px ${L.edge}px;font-size:${s.small}px"><div class="l"><b style="font-size:${s.small + 3}px">Privacy<span style="color:#F8F5F0">Watch</span></b> <span class="m">by WyrdWerk</span><div class="m u" style="font-size:${Math.min(s.small, (L.textWidth * 0.40) / Math.max(1, textWidth(`${CARD_SITE}/p/${m.id}`, 1, 400)))}px">${esc(CARD_SITE)}/p/${esc(m.id)}</div></div><div class="m r">${right}</div></div>`;
+}
+
+function columnBody(m, L, fit, logo) {
+  return `<div class="body" style="padding:${L.edge * 0.9}px ${L.edge}px ${L.s.space}px;gap:${L.s.space}px">
+  ${header(m, L, logo)}
+  ${tiles(m, L)}
+  ${shortList(m, L, fit.nShort)}
+  ${gaps(m, L, fit.nGaps)}
+  ${flag(m, L)}
+  ${chips(m, L)}
+</div>`;
+}
+
+// Landscape: header and tiles on the left, the short version and the incident
+// line on the right, no warnings. The right column's height is budgeted on its
+// own; bullets are dropped (never clipped) if they do not fit.
+function landscapeBody(m, L, fit, logo) {
+  const s = L.s;
+  const mz = measure(m, L);
+  const colW = L.textWidth / 2 - s.gap;
+  const shortH = (list) => (list.length ? s.small * 1.35 + 8 : 0) + list.reduce((h, p) => h + lines(p, s.body, colW - s.body * 1.05, 400) * s.body * 1.5, 0);
+  // The right column's share of the page: the body, minus the block gaps and the
+  // column's own share of the line box left below the columns.
+  const room = L.bodyHeight - Math.max(mz.head, s.logo) - s.space - s.body - 4 - 21;
+  // The short version always shows; the warnings and the incident line give way.
+  // The flag keeps its 🚩 on the first line, so it gets a little less width.
+  const flagBoxH = m.incidentLine ? lines(m.incidentLine, s.body, colW - s.pad * 2 - s.body * 1.6, 600) * s.body * 1.36 + s.pad * 1.6 + 2 + s.space : 0;
+  const warnH = (n) => (n ? s.small * 1.35 + 8 + m.gaps.slice(0, n).reduce((h, g) => h + Math.max(lines(g.topic, s.body, colW - s.body * 5, 400), 1) * s.body * 1.36 + s.body * 0.45, 0) + (m.gaps.length > n ? s.small * 1.45 : 0) : 0);
+  let n = Math.min(L.short, m.short.length);
+  while (n > 1 && shortH(m.short.slice(0, n)) > room) n -= 1;
+  let nGaps = Math.min(L.gaps, m.gaps.length);
+  while (nGaps > 0 && shortH(m.short.slice(0, n)) + warnH(nGaps) + flagBoxH > room) nGaps -= 1;
+  const withFlag = shortH(m.short.slice(0, n)) + warnH(nGaps) + flagBoxH <= room;
+  // One tile per row in the left column; the row shrinks if the column would run long.
+  const tileRow = Math.max(s.pad * 2 + s.small * 1.4 + s.body * 1.5 + 4,
+    s.pad * 2 + Math.max(...m.tiles.map(([, v]) => lines(v, s.body, L.textWidth / 2 - s.gap - s.pad * 2 - s.small * 0.75 - 10, 600))) * s.body * 1.25 + s.small * 1.2);
+  const rows = m.tiles.length;
+  const rowH = Math.min(tileRow, (room - (rows - 1) * s.gap) / rows);
+  const overflow = shortH(m.short.slice(0, n)) > room || rows * rowH + (rows - 1) * s.gap > room;
+  return `<div class="body" style="padding:${L.edge * 0.9}px ${L.edge}px ${L.s.space}px;gap:${L.s.space}px">
+  ${header(m, L, logo)}
+  <div class="cols" style="display:grid;grid-template-columns:${L.textWidth / 2 - s.gap}px ${colW}px;gap:${s.gap * 2}px;align-items:start;min-height:0;flex:1 1 auto">
+    <div>${tiles(m, { ...L, cols: 1 })}</div>
+    <div>${shortList(m, { ...L, textWidth: colW }, n)}${gaps(m, { ...L, textWidth: colW }, nGaps)}${withFlag ? flag(m, { ...L, textWidth: colW }) : ''}</div>
+  </div>
+  ${overflow ? `<div style="flex:none;color:#9f1239;font-size:12px">LAYOUT OVERFLOW</div>` : ''}
+</div>`;
+}
+
+const LAYOUTS = {
+  portrait: { cols: 2, short: 4, gaps: 4, chips: true, chipsHeading: false, edge: 56,
+    s: { logo: 88, name: 48, small: 18, body: 24, badge: 25, pad: 18, gap: 18, space: 18 }, body: columnBody },
+  landscape: { cols: 1, short: 2, gaps: 2, chips: false, chipsHeading: false, edge: 44,
+    s: { logo: 64, name: 38, small: 15, body: 20, badge: 21, pad: 13, gap: 14, space: 14 }, body: landscapeBody },
+  a4: { cols: 2, short: 4, gaps: 8, chips: true, chipsHeading: true, edge: 44,
+    s: { logo: 60, name: 32, small: 13, body: 16.5, badge: 17, pad: 13, gap: 13, space: 13 }, body: columnBody },
+};
+
+// Page budget: the footer keeps its own band at the bottom, the body gets the
+// rest. In landscape the footer is part of the flow instead.
+function layoutFor(shape) {
+  const base = LAYOUTS[shape];
+  const { width, height } = SHAPES[shape];
+  const edge = base.edge;
+  const textWidth = width - edge * 2;
+  const L = { ...base, width, height, textWidth, headWidth: textWidth - base.s.logo - 16 - base.s.badge * 7 };
+  L.tileWidth = (textWidth - (base.cols - 1) * base.s.gap) / base.cols - base.s.pad * 2 - base.s.small * 0.75 - 10;
+  L.footerH = Math.ceil(base.s.small * 1.4 * 2 + base.s.pad * 2.2);
+  L.bodyHeight = height - L.footerH - edge * 1.8 - base.s.space;
+  if (shape === 'landscape') L.bodyHeight = height - edge * 0.9 - base.s.space;
+  return L;
+}
+
+function fitCard(row, shape, options) {
+  const L = layoutFor(shape);
+  const m = cardModel(row, options);
+  const fit = layout(m, L);
+  return { L, m, fit };
+}
+
+// The SVG served at /cards/<id>-<shape>.svg: the approved HTML layout inside a
+// foreignObject, for sharing as an image and for browsers that save it directly.
+export function renderCard(row, shape, options = {}) {
+  if (!SHAPES[shape]) throw new Error(`unknown card shape: ${shape}`);
+  const { L, m, fit } = fitCard(row, shape, options);
+  const logo = options.logo ?? logoImagePath(m.id, shape);
+  L.logo = logo;
+  const overflow = LAYOUTS[shape].body === landscapeBody ? '' : (fit.overflow ? '<div style="position:absolute;left:8px;top:8px;color:#9f1239;font-size:12px">LAYOUT OVERFLOW</div>' : '');
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="${L.width}" height="${L.height}" viewBox="0 0 ${L.width} ${L.height}">
+<title>${esc(`${m.name} ${m.surface} — ${m.ratingLabel} — PrivacyWatch`)}</title>
+<foreignObject x="0" y="0" width="${L.width}" height="${L.height}">
+<div xmlns="http://www.w3.org/1999/xhtml"><style>${CSS}</style><div class="card" style="width:${L.width}px;height:${L.height}px">
+${LAYOUTS[shape].body(m, L, fit, logo)}
+${footer(m, L)}${overflow}
+</div></div>
+</foreignObject>
+</svg>`;
+}
+
+// The SVG the page draws onto a canvas for the PNG download. Chrome taints a
+// canvas for any SVG that contains a foreignObject, so this is the same card
+// built from SVG primitives and <text>, line-wrapped with the same estimates.
+const FONT_STACK = 'system-ui, -apple-system, Segoe UI, Roboto, sans-serif';
+
+function textWidth(text, size, weight) {
+  return [...text].reduce((w, ch) => w + charWidth(ch, size, weight), 0);
+}
+
+// Same greedy wrap as the browser: words keep their spaces; a word wider than
+// the line is broken between characters.
+function textLines(text, size, width, weight = 400) {
+  const out = [];
+  let line = '';
+  const push = () => { if (line) out.push(line); line = ''; };
+  for (const word of String(text).split(/\s+/).filter(Boolean)) {
+    const next = line ? `${line} ${word}` : word;
+    if (textWidth(next, size, weight) <= width) { line = next; continue; }
+    push();
+    let piece = '';
+    for (const ch of word) {
+      if (piece && textWidth(piece + ch, size, weight) > width) { out.push(piece); piece = ''; }
+      piece += ch;
+    }
+    line = piece;
+  }
+  push();
+  return out.length ? out : [''];
+}
+
+const fmt = (n) => Number(n.toFixed(2));
+
+
+// Chip width: text at the body's size ratio plus padding, then the row gap.
+function chipWidth(text, size) {
+  return textWidth(text, size, 400) + size * 1.4 + size * 0.6;
+}
+
+function svgText(x, y, text, { size, weight = 400, fill = '#0D1725', anchor = 'start', spacing } = {}) {
+  const extra = spacing ? ` letter-spacing="${spacing}"` : '';
+  return `<text x="${fmt(x)}" y="${fmt(y)}" font-family="${FONT_STACK}" font-size="${fmt(size)}" font-weight="${weight}" fill="${fill}"${anchor !== 'start' ? ` text-anchor="${anchor}"` : ''}${extra}>${esc(text)}</text>`;
+}
+
+export function renderPrintCard(row, shape, options = {}) {
+  if (!SHAPES[shape]) throw new Error(`unknown card shape: ${shape}`);
+  const { L, m } = fitCard(row, shape, options);
+  const s = L.s;
+  const { width: W, height: H } = L;
+  const parts = [`<rect x="0" y="0" width="${W}" height="${H}" fill="#F8F5F0"/>`];
+
+  const logo = options.printLogo ?? '';
+  if (logo) parts.push(`<image href="${esc(logo)}" x="${fmt(L.edge * 0.9)}" y="${fmt(L.edge * 0.9)}" width="${s.logo}" height="${s.logo}"/>`);
+
+  const header = (x, y, avail) => {
+    const nameLines = textLines(`${m.name}${m.incident ? ' 🚩' : ''}`, s.name, avail, 700).slice(0, 2);
+    const badge = RATING[m.rating] ? BADGE[m.rating] : BADGE.unverified;
+    const badgeLabel = m.ratingLabel;
+    const badgeW = badgeLabel.length * s.badge * 0.56 + s.badge * 2.4;
+    const badgeX = L.edge + L.textWidth - badgeW;
+    const badgeY = y + s.logo / 2 - s.badge * 0.85;
+    parts.push(`<rect x="${fmt(badgeX)}" y="${fmt(badgeY)}" width="${fmt(badgeW)}" height="${fmt(s.badge * 1.7)}" rx="${fmt(s.badge * 0.85)}" fill="${badge.bg}"/>`);
+    parts.push(`<circle cx="${fmt(badgeX + s.badge * 0.85)}" cy="${fmt(badgeY + s.badge * 0.85)}" r="${fmt(s.badge * 0.25)}" fill="${badge.fg}"/>`);
+    parts.push(svgText(badgeX + s.badge * 1.45, badgeY + s.badge * 1.15, badgeLabel, { size: s.badge, weight: 700, fill: badge.fg }));
+    nameLines.forEach((line, i) => parts.push(svgText(x, y + s.name * 1.02 + i * s.name * 1.08, line, { size: s.name, weight: 700 })));
+    const subY = y + s.name * 1.02 + nameLines.length * s.name * 1.08 + 2;
+    parts.push(svgText(x, subY, `${m.surface} · ${m.category}`, { size: s.small + 2, fill: '#486680' }));
+    return Math.max(s.logo, nameLines.length * s.name * 1.08 + (s.small + 2) * 1.4 + 10);
+  };
+
+  const drawTile = (x, y, w, h, [label, value, tone], rowH = tileH) => {
+    parts.push(`<rect x="${fmt(x)}" y="${fmt(y)}" width="${fmt(w)}" height="${fmt(h)}" rx="12" fill="#fff" stroke="#E0D6CA"/>`);
+    const r = s.small * 0.375;
+    parts.push(`<circle cx="${fmt(x + s.pad + r)}" cy="${fmt(y + s.pad + s.small * 0.6 + r)}" r="${fmt(r)}" fill="${TONE[tone] ?? TONE.neutral}"/>`);
+    const tx = x + s.pad + s.small * 0.75 + 10;
+    parts.push(svgText(tx, y + s.pad + s.small * 1.05, label, { size: s.small, weight: 600, fill: '#486680' }));
+    // A squeezed row shrinks its text a little rather than spilling into the footer.
+    const size = Math.min(s.body, (rowH - s.pad * 2 - s.small * 1.35 - 6) / 1.25 / Math.max(1, textLines(value, s.body, w - s.pad * 2 - s.small * 0.75 - 20, 600).length));
+    textLines(value, size, w - s.pad * 2 - s.small * 0.75 - 20, 600).forEach((line, i) =>
+      parts.push(svgText(tx, y + s.pad + s.small * 1.35 + size * 1.1 + i * size * 1.25, line, { size, weight: 600 })));
+  };
+
+  const tileW = shape === 'landscape' ? L.textWidth / 2 - s.gap : (L.textWidth - (L.cols - 1) * s.gap) / L.cols;
+  const tileH = Math.max(s.pad * 2 + s.small * 1.35 + s.body * 1.45 + 4,
+    s.pad * 2 + Math.max(...m.tiles.map(([, v]) => textLines(v, s.body, tileW - s.pad * 2 - s.small * 0.75 - 20, 600).length)) * s.body * 1.25 + s.small * 1.35 + 4);
+  // Landscape puts tiles and the short version side by side, so its tiles are half width.
+  const tiles = (x, y, cols = L.cols, rowH = tileH) => {
+    const rows = Math.ceil(m.tiles.length / cols);
+    m.tiles.forEach((t, i) => drawTile(x + (i % cols) * (tileW + s.gap), y + Math.floor(i / cols) * (rowH + s.gap), tileW, rowH, t, rowH));
+    return rows * rowH + (rows - 1) * s.gap;
+  };
+
+  const heading = (x, y, text) => {
+    parts.push(svgText(x, y + s.small * 1.0, text.toUpperCase(), { size: s.small, weight: 700, fill: '#1E6E8E', spacing: fmt(s.small * 0.06) }));
+    return s.small * 1.35;
+  };
+
+  const shortList = (x, y, width, n, maxLines = Infinity) => {
+    let cursor = y;
+    cursor += heading(x, cursor, 'The short version') + 8;
+    for (const point of m.short.slice(0, n)) {
+      let lines = textLines(point, s.body, width - s.body * 1.05);
+      if (lines.length > maxLines) lines = [...lines.slice(0, maxLines), `${lines[maxLines - 1].replace(/[\s,;:–-]+$/, '')}…`];
+      parts.push(`<circle cx="${fmt(x + s.body * 0.3)}" cy="${fmt(cursor + s.body * 0.62)}" r="${fmt(s.body * 0.18)}" fill="#1E6E8E"/>`);
+      lines.forEach((line, i) => parts.push(svgText(x + s.body * 1.05, cursor + s.body * 1.1 + i * s.body * 1.35, line, { size: s.body })));
+      cursor += lines.length * s.body * 1.35 + s.body * 0.4;
+    }
+    return cursor - y;
+  };
+
+  const gaps = (x, y, n) => {
+    if (!n) return 0;
+    let cursor = y;
+    cursor += heading(x, cursor, 'Watch out for') + 8;
+    for (const g of m.gaps.slice(0, n)) {
+      const label = g.label;
+      const tagW = textWidth(label, s.small - 1, 700) + 26;
+      parts.push(`<rect x="${fmt(x)}" y="${fmt(cursor + 1)}" width="${fmt(tagW)}" height="${fmt((s.small - 1) * 1.3 + 2)}" rx="6" fill="#EDE6DC"/>`);
+      parts.push(svgText(x + 10, cursor + (s.small - 1) * 1.1 + 1, label, { size: s.small - 1, weight: 700, fill: '#486680' }));
+      const lines = textLines(g.topic, s.body, L.textWidth - tagW - 16);
+      lines.forEach((line, i) => parts.push(svgText(x + tagW + 16, cursor + s.body * 1.05 + i * s.body * 1.3, line, { size: s.body })));
+
+      cursor += Math.max(lines.length * s.body * 1.3, 1) + s.body * 0.45;
+    }
+    const more = m.gaps.length - Math.min(n, m.gaps.length);
+    if (more > 0) {
+      parts.push(svgText(x, cursor + s.small * 0.9, `+ ${more} more in the full dossier`, { size: s.small, fill: '#486680' }));
+      cursor += s.small * 1.45;
+    }
+    return cursor - y;
+  };
+
+  const flag = (x, y, width = L.textWidth) => {
+    if (!m.incidentLine) return 0;
+    const lines = textLines(m.incidentLine, s.body, width - s.pad * 2 - s.body * 1.6, 600);
+    const h = lines.length * s.body * 1.3 + s.pad * 1.6 + 2;
+    parts.push(`<rect x="${fmt(x)}" y="${fmt(y)}" width="${fmt(width)}" height="${fmt(h)}" rx="10" fill="#fff1f2" stroke="#fecdd3"/>`);
+    lines.forEach((line, i) => parts.push(svgText(x + s.pad, y + s.pad * 0.8 + s.body * 1.05 + i * s.body * 1.3, line, { size: s.body, weight: 600, fill: '#9f1239' })));
+    return h;
+  };
+
+  // dry: measure only. A drawing pass keeps every chip, the last one included.
+  const chips = (x, y, withHeading, dry = false) => {
+    if (!L.chips || !m.compliance.length) return 0;
+    const mark = parts.length;
+    let cursor = y;
+    if (withHeading) cursor += heading(x, cursor, 'Compliance') + 8;
+    let cx = x;
+    let row = 0;
+    const gap = s.small * 0.6;
+    const h = s.small * 1.3 + s.small * 0.36;
+    for (const c of m.compliance) {
+      const w = chipWidth(c, s.small);
+      if (cx > x && cx + w > x + L.textWidth) { row += 1; cx = x; }
+      const cy = cursor + row * (h + gap);
+      parts.push(`<rect x="${fmt(cx)}" y="${fmt(cy)}" width="${fmt(w)}" height="${fmt(h)}" rx="${fmt(h / 2)}" fill="#fff" stroke="#E0D6CA"/>`);
+      parts.push(svgText(cx + s.small * 0.7, cy + s.small * 1.08, c, { size: s.small }));
+      cx += w + gap;
+    }
+    if (dry) parts.length = mark;
+    return cursor - y + (row + 1) * (h + gap) - gap;
+  };
+
+  const footH = L.footerH;
+  const footY = H - footH;
+  parts.push(`<rect x="0" y="${footY}" width="${W}" height="${footH}" fill="#0D1725"/>`);
+  const footBase = footY + s.pad * 1.1;
+  const brandSize = s.small + 3;
+  const privacyW = 7 * brandSize * 0.68;
+  const watchW = 5 * brandSize * 0.72;
+  parts.push(svgText(L.edge, footBase + brandSize * 1.0, 'Privacy', { size: brandSize, weight: 700, fill: '#4BA3C3' }));
+  parts.push(svgText(L.edge + privacyW, footBase + brandSize * 1.0, 'Watch', { size: brandSize, weight: 700, fill: '#F8F5F0' }));
+  parts.push(svgText(L.edge + privacyW + watchW + 10, footBase + brandSize * 1.0, 'by WyrdWerk', { size: s.small, fill: '#9BB3C4' }));
+  // Keep the whole watermark: shrink the URL line if the ID is long.
+  const url = `${CARD_SITE}/p/${m.id}`;
+  const urlSize = Math.min(s.small, (L.textWidth * 0.36) / Math.max(1, textWidth(url, 1, 400)));
+  parts.push(svgText(L.edge, footBase + (s.small + 3) * 1.0 + s.small * 1.4, url, { size: urlSize, fill: '#9BB3C4' }));
+  parts.push(svgText(W - L.edge, footBase + s.small * 1.0, `Verified ${m.sourceDate} · CC BY 4.0`, { size: s.small, fill: '#9BB3C4', anchor: 'end' }));
+  parts.push(svgText(W - L.edge, footBase + s.small * 1.0 + s.small * 1.4, `Not legal advice${m.siblings ? ` · ${m.siblings}` : ''}`, { size: s.small, fill: '#9BB3C4', anchor: 'end' }));
+
+  const left = L.edge;
+  const top = L.edge * 0.9;
+  const footerTop = H - L.footerH;
+  // Draw the card and report how far down the page it reached, so the fitting
+  // loop can tell whether anything ran into the footer.
+  const draw = (shortN, gapN, chipOn, flagOn, gap, keep = false, shortLines = Infinity) => {
+    const mark = parts.length;
+    let end = top;
+    if (shape === 'landscape') {
+      // Header spans the page; below it the tiles sit left and the short version right.
+      const headH = header(left + s.logo + 16, top, L.headWidth);
+      const colX = left + L.textWidth / 2 + s.gap;
+      const colW = L.textWidth / 2 - s.gap;
+      const bodyTop = top + Math.max(headH, s.logo) + s.space;
+      // One tile per row; shrink the row if a full-height column would reach the footer.
+      const room = H - L.footerH - s.space - bodyTop;
+      const rowH = Math.min(tileH, (room - (m.tiles.length - 1) * s.gap) / m.tiles.length);
+      tiles(left, bodyTop, 1, rowH);
+      let y = bodyTop;
+      if (shortN) y += shortList(colX, y, colW, shortN, shortLines) + gap;
+      if (gapN) y += gaps(colX, y, gapN) + gap;
+      if (flagOn && m.incidentLine) y += flag(colX, y, colW);
+      end = Math.max(end, y);
+    } else {
+      let y = top;
+      y += header(left + s.logo + 16, y, L.headWidth) + gap;
+      y += tiles(left, y) + gap;
+      if (shortN) y += shortList(left, y, L.textWidth, shortN, shortLines) + gap;
+      if (gapN) y += gaps(left, y, gapN) + gap;
+      if (flagOn && m.incidentLine) y += flag(left, y) + gap;
+      if (chipOn) y += chips(left, y, L.chipsHeading, !keep);
+      end = y;
+    }
+    if (!keep) parts.length = mark;
+    return end;
+  };
+  // The short version never disappears. When the card overflows, it loses one
+  // bullet at a time (keeping at least one), then the compliance chips, the
+  // incident line and the warnings give way in the order the fit chose. Only a
+  // card that still overflows with a single bullet grows smaller, down to 1.0.
+  const fit = layout(m, L);
+  const maxShort = Math.max(1, fit.nShort);
+  let shortN = maxShort;
+  let gapN = fit.nGaps;
+  let chipOn = true;
+  let flagOn = Boolean(fit.withFlag);
+  let gap = s.space;
+  let end = draw(shortN, gapN, chipOn, flagOn, gap);
+  while (end > footerTop && shortN > 1) { shortN -= 1; end = draw(shortN, gapN, chipOn, flagOn, gap); }
+  if (end > footerTop && chipOn) { chipOn = false; end = draw(shortN, gapN, chipOn, flagOn, gap); }
+  if (end > footerTop && flagOn) { flagOn = false; end = draw(shortN, gapN, chipOn, flagOn, gap); }
+  if (end > footerTop && gapN > 0) { gapN = 0; end = draw(shortN, gapN, chipOn, flagOn, gap); }
+  let cutLines = Infinity;
+  if (end > footerTop) {
+    // Shrink the spaces between blocks first.
+    gap = Math.max(6, s.space - (end - footerTop) / 4);
+    end = draw(shortN, gapN, chipOn, flagOn, gap);
+  }
+  if (end > footerTop) {
+    // One bullet left with nothing else to drop: cut it to the lines that fit.
+    const full = textLines(m.short[0], s.body, L.textWidth - s.body * 1.05).length;
+    for (let k = full - 1; k >= 1; k -= 1) {
+      cutLines = k;
+      end = draw(shortN, gapN, chipOn, flagOn, gap, false, k);
+      if (end <= footerTop) break;
+    }
+  }
+  draw(shortN, gapN, chipOn, flagOn, gap, true, cutLines);
+
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}">
+<title>${esc(`${m.name} ${m.surface} — ${m.ratingLabel} — PrivacyWatch`)}</title>
+${parts.join('\n')}
+</svg>`;
+}
+
+// ── Build helpers ────────────────────────────────────────────────────────────
+
+export function logoFile(root, name) {
+  const slug = logoMap()[name];
+  if (!slug) return '';
+  const file = path.join(root, 'assets', 'logos', `${slug}.png`);
+  return fs.existsSync(file) ? file : '';
+}
+
+// The build copies the provider logo beside each card, and the card points at
+// that same-origin file. An <img> inside a foreignObject taints the canvas in
+// some browsers (Chrome 159 taints data URLs there), a same-origin file does not.
+export function logoImagePath(id, shape) {
+  return `/cards/${id}-${shape}-logo.png`;
+}
+
+// The print card loads its logo only when the build wrote one.
+export function printLogoHref(root, name, id, shape) {
+  return logoFile(root, name) ? logoImagePath(id, shape) : '';
+}
+
+export function renderLogoPng(root, name) {
+  const file = logoFile(root, name);
+  return file ? fs.readFileSync(file).toString('base64') : '';
+}
+
+export function cardPath(id, shape) {
+  return `/cards/${id}-${shape}.svg`;
+}
+
+// The download uses the print SVG, so a missing print file falls back to the share card.
+export function printCardPath(id, shape) {
+  return `/cards/${id}-${shape}-print.svg`;
+}
+
+// A share card must parse as XML: one unescaped entity (&nbsp; and friends) in
+// the foreignObject makes browsers drop the rest of the page.
+const HTML_VOID = new Set(['br', 'img', 'input', 'meta', 'link', 'hr']);
+
+export function assertWellFormed(svg) {
+  const stack = [];
+  const body = svg.replace(/<svg[^>]*>/, '').replace(/<\/svg>\s*$/, '');
+  const re = /<(\/?)([a-zA-Z][\w:-]*)((?:[^>"']|"[^"]*"|'[^']*')*?)(\/?)>|&([#\da-zA-Z]+);/g;
+  let m;
+  let last = 0;
+  while ((m = re.exec(body))) {
+    const text = body.slice(last, m.index);
+    if (/&/.test(text)) throw new Error(`unescaped & before ${m[0].slice(0, 40)}`);
+    if (text.includes('<') && !/^<!\[CDATA\[/.test(text)) throw new Error(`stray < before ${m[0].slice(0, 40)}`);
+    last = re.lastIndex;
+    if (m[5] && !/^(amp|lt|gt|quot|#\d+|#x[\da-f]+)$/i.test(m[5])) throw new Error(`unescaped &${m[5]};`);
+    if (!m[2]) continue;
+    if (m[1] === '/') {
+      if (stack.pop() !== m[2]) throw new Error(`mismatched </${m[2]}>`);
+    } else if (!m[4] && !HTML_VOID.has(m[2].toLowerCase())) {
+      stack.push(m[2]);
+    }
+  }
+  if (stack.length) throw new Error(`unclosed <${stack[stack.length - 1]}>`);
+  if (/&/.test(body.slice(last))) throw new Error('unescaped & at the end');
+  return svg;
+}

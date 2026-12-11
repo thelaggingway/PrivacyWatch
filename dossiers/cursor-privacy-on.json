@@ -2,6 +2,12 @@
   "providerId": "cursor-privacy-on",
   "lastUpdated": "2026-12-10",
   "summary": "Privacy Mode ON is the strongest data position in this product, but it lives almost entirely in documentation: the Data Use page promises Cursor will not train on Customer Data and that AI providers hold ZDR agreements, while the Terms of Service, MSA, DPA and Privacy Policy never mention Privacy Mode at all. Three carve-outs limit it: Claude Fable 5.x sits outside the ZDR agreements and requires opting in to Anthropic's 30-day retained data, requests sent with your own API key fall back to the provider's policy, and Cloud Agents store the repository in Cursor's cloud regardless. Since the 2026-09-30 snapshot the product has rebranded as Grok Build under SpaceXSI, docs moved to docs.grok.com, and the Privacy Policy was rewritten effective 2026-11-06.",
+  "keyPoints": [
+    "With Privacy Mode on, Cursor does not train on customer data and its providers hold ZDR agreements.",
+    "That ZDR promise sits on a help page, not in the Terms, MSA, DPA or Privacy Policy.",
+    "Claude Fable 5.x models sit outside those agreements, with 30-day Anthropic retention and admin opt-in.",
+    "Your own API keys drop ZDR and US residency, and Cloud Agents keep snapshots for 30 days."
+  ],
   "corporate": {
     "entity": "Anysphere, Inc. (trading as Cursor, now branded Grok Build)",
     "jurisdiction": "United States (California)",

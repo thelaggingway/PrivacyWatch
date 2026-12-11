@@ -2,6 +2,12 @@
   "providerId": "decart",
   "lastUpdated": "2026-12-10",
   "summary": "Decart's Cogito API keeps the June 2026 promise the row records: no training on Input or Output, and no retention for any other commercial purpose except as required by law. That promise does not sit well with the rest of the contract. Section 4.2 says Input and Output are not confidential, the DPA's retention annex says Personal Data is kept for as long as needed to provide the Services, and the privacy policy says Content is used for research. The only documented zero-retention claim is a sales-page statement that applies to the single-tenant enterprise deployment, not the self-serve API, and Decart says on the same pages that a HIPAA BAA is still in progress. Decart's wider business now runs three tiers (Standard, Ultra-fast, Enterprise) through the Cogito platform, and the company's own consumer terms at decart.ai cover its Lucy and Oasis products with a separate, much broader data-use clause; those terms never mention Cogito. The API row now covers only Cogito, and the consumer products are tracked separately as decart-consumer (Caution).",
+  "keyPoints": [
+    "Cogito API Terms bar using Input or Output to train, fine-tune or improve models or for other commercial purposes except as required by law.",
+    "Personal Data is kept until Decart deletes it or the developer requests deletion; Decart may delete Developer Data 60 days after account deletion.",
+    "No zero retention is documented for self-serve; enterprise single-tenant sales pages claim it without a contract clause.",
+    "The DPA lists ten subprocessors in the United States, and Inputs and Outputs are not confidential under the API Terms."
+  ],
   "corporate": {
     "entity": "Decart.ai, Inc. (written Decart.Ai, Inc. in the API Terms)",
     "jurisdiction": "United States (Delaware)",

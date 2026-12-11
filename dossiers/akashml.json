@@ -2,6 +2,12 @@
   "providerId": "akashml",
   "lastUpdated": "2026-12-11",
   "summary": "AkashML holds its Guarded rating, and the December 2026 review found the no-training and no-retention statements unchanged on documents still dated June 3, 2026. The Privacy Policy bars training on prompts, outputs, and user content by AkashML or any third party, the Terms repeat the bar as a contractual promise, and the retention schedule now attaches numbers: prompts and transient API inputs are not kept beyond the request lifecycle except for transient error logs deleted within thirty days, with server and security logs at ninety days. The decentralised layer is the part that narrowed. Requests may be processed across multiple independent providers on the Akash Network, but the contractual arrangement that binds those providers to request-lifetime retention and a training ban is written for voice cloning, voice library, image generation, and transcription features only. Text prompts rest on AkashML's own promise plus a Privacy Policy sentence saying the user is sharing prompts with the third-party model provider, and no document binds that provider for text. There is no public DPA, the vendor list is an eight-name table inside the Privacy Policy rather than a subprocessor page with notice, the provider states it is not SOC 2 or HIPAA certified, and prompt caching is billed with no cache lifetime documented.",
+  "keyPoints": [
+    "The Privacy Policy bars training on prompts, outputs and user content by AkashML or any third party, and the Terms repeat the bar.",
+    "Prompts are not kept beyond the request; error logs are deleted within 30 days, and server and security logs within ninety days.",
+    "Text prompts run on independent Akash Network providers, but the operator contract covers only voice, image and transcription features.",
+    "There is no public DPA, and the provider states it is not SOC 2 or HIPAA certified yet."
+  ],
   "corporate": {
     "entity": "Overclock Labs Inc.",
     "jurisdiction": "United States; the operator is the Austin, Texas company named in the Terms and the Biometric Data Notice, with Delaware governing law",

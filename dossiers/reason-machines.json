@@ -2,6 +2,12 @@
   "providerId": "reason-machines",
   "lastUpdated": "2026-12-11",
   "summary": "Reason Machines is a coding agent sold by Ara Software, Inc. under the product name Reason, with reason.bot as the canonical site and older Ara-branded copies of the same policy on reasonmachines.ai and ara.so. One Session can run commands on the user's own computer through the CLI worker or on a Reason cloud computer, and a Workspace adds persistent agents called Reasons, scheduled Loops, MCP, ACP and an HTTP API. Cloud inference goes through the Concentrate gateway to OpenAI or Anthropic; users can also connect their own provider sign-in, API key or custom endpoint. The rating is Guarded and training is recorded as off: the documentation and Trust Center say no training happens and that provider agreements and zero-retention policies cover inference. The binding Terms license Reason to process content as needed to improve the Service without naming training, and both no-training pages defer to the legal documents where they differ. Zero data retention is Enterprise-only, which keeps the rating at Guarded. Retention is unusually specific for a coding agent: session content lasts until you delete it, zero data retention is an Enterprise agreement, and SOC 2 is recorded as none because the live Trust Center shows the audit in progress with no report published.",
+  "keyPoints": [
+    "Reason's security page and Trust Center say it does not train on code, prompts or Sessions, and that its model providers do not either.",
+    "The binding Terms license processing to improve the Service without naming training, and both no-training pages defer to them where they differ.",
+    "Session messages, files and the newest workspace copy stay until you delete them; recordings last 30 days and request traces 2 days.",
+    "Zero data retention is Enterprise-only, and SOC 2 is recorded as none because the live Trust Center shows the audit in progress."
+  ],
   "corporate": {
     "entity": "Ara Software, Inc. (d/b/a Reason Machines; product name Reason)",
     "jurisdiction": "United States (California governing law; San Francisco courts)",

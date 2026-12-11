@@ -2,6 +2,12 @@
   "providerId": "phala-redpill",
   "lastUpdated": "2026-12-10",
   "summary": "RedPill is Hashforest Technology LLC's confidential-AI gateway. The row stays Caution. The public Data Processing Agreement, effective January 1, 2026 and incorporated into the Terms, bars the processor from using Personal Data for model training without the controller's written authorisation, says operational logs carry no prompts or outputs and last no longer than 24 hours, and allows 30 days after termination for export. The Privacy Policy last updated December 4, 2026 adds that prompts sent to models in TEE production mode are not collected or stored. Terms §19 still lets RedPill use Input and Output to provide, develop and improve the Services; that sentence never names training, so it does not defeat the DPA promise or create a second training default. The ZDR guide is now explicit that provider.zdr=true restricts routing to upstream providers that do not retain the prompt or completion, fails closed when none qualify, and applies no constraint when omitted. It also warns that a TEE constrains execution, not storage, and that attestation receipts do not prove upstream retention. TEE claims in this dossier come from the Terms, DPA and trust-boundary documentation rather than from marketing pages: the binding documents say prompts are not collected or logged in TEE mode, while the trust-boundary page says plaintext is visible inside the attested gateway after TLS or field-level encryption is decrypted and that upstream evidence boundaries vary by provider. DPA Annex I places processing in the United States, India, France and other EEA jurisdictions. A Privacy Policy sentence claiming to supersede underlying third-party policies sits uneasily beside the ZDR guide's statement that retention rests on each provider's contract or published policy.",
+  "keyPoints": [
+    "The public DPA bars training on Personal Data without written authorisation; Terms §19 lets RedPill use Content to improve the Services.",
+    "Prompts in TEE production mode are not collected, logged or stored, and operational logs are capped at 24 hours without prompt content.",
+    "Zero retention needs provider.zdr=true; when omitted, no retention constraint applies to the upstream provider.",
+    "Processing runs in the US, India, France and other EEA jurisdictions; a DPA is public and healthcare BAAs are supported."
+  ],
   "corporate": {
     "entity": "Hashforest Technology LLC",
     "jurisdiction": "United States (California)",

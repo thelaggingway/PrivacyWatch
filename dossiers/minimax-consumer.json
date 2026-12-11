@@ -2,6 +2,12 @@
   "providerId": "minimax-consumer",
   "lastUpdated": "2026-12-10",
   "summary": "Hailuo AI is operated by Nanonoble Pte. Ltd. (Singapore) under a privacy policy last revised December 9, 2025 and a Terms of Service last modified August 19, 2026; neither changed in this review. The privacy policy never mentions model training or using prompts to improve models, and it lists only generic website purposes. The ToS grants a perpetual, irrevocable licence over user content that survives termination. The one firm no-retention commitment covers face data in uploaded photos. The unified MiniMax account also carries products with different terms (Audio, Agent), and a separate China product now sits at hailuo.ai. hailuo.ai now redirects to MiniMax Code (agent.minimax.cn, 上海稀宇科技有限公司), whose policy effective 2026-12-10 trains on de-identified inputs, outputs and behaviour by default with email-only withdrawal, stores data only in the PRC, and collects agent files, shell commands and logs with no retention limit.",
+  "keyPoints": [
+    "The Hailuo AI privacy policy never mentions model training, and its terms grant a perpetual licence over user content.",
+    "Retention is as long as necessary with no fixed period; uploaded photos and face data are deleted when a video completes.",
+    "No zero data retention option is offered, and data is generally kept in Singapore but may go to affiliates abroad.",
+    "One MiniMax account also reaches Audio and Agent products, each under its own terms."
+  ],
   "corporate": {
     "entity": "Nanonoble Pte. Ltd.",
     "jurisdiction": "Singapore",

@@ -2,6 +2,12 @@
   "providerId": "ai21",
   "lastUpdated": "2026-12-10",
   "summary": "AI21's Terms of Use dated 2 August 2026 now govern every self-serve, trial and API use unless a separate agreement exists. They replace the 2024 clickwrap, but they keep the same limit on training: AI21 will not train its \"foundational or generally available\" models on Customer Data, and that clause is the only training statement in the document. The Privacy Policy repeats the same limit. So the row's promise holds, with the carve-out intact: non-foundational models, such as customer-trained or custom models, are not covered by the text. Both agreements also let AI21 keep a perpetual licence over anonymised Customer Content for product improvement. Traceless Operations, the only retention control in the contract, still needs an Order and an agreed API parameter, and no AI21 document states a default API retention period. Four deployment routes now exist: AI21 SaaS, partner marketplaces, an AI21-managed single-tenant deployment where AI21 is described as having no data visibility, and a self-hosted deployment, the last two sold through sales. The consumer split is narrow: individual developers and the Studio playground run on the same business terms, and AI21 says its services are for business and developer use, so a separate consumer page is not warranted.",
+  "keyPoints": [
+    "AI21 will not train its foundational or generally available models on Customer Data unless otherwise agreed in writing.",
+    "Custom or non-foundational models are outside that promise, and both agreements keep a perpetual licence over anonymised Customer Content.",
+    "No AI21 document states a default API retention period; the Terms allow deletion after termination and a retrieval window.",
+    "Traceless Operations, the only retention control, needs an Order and an agreed API parameter on Completion requests."
+  ],
   "corporate": {
     "entity": "AI21 Labs Ltd.",
     "jurisdiction": "Israel",

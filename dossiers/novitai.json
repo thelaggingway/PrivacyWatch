@@ -2,6 +2,12 @@
   "providerId": "novitai",
   "lastUpdated": "2026-12-10",
   "summary": "Novita keeps its no-training and zero-retention promises for the models it runs itself, and the Terms updated November 30, 2026 now wall those promises off from the rest of the catalogue: both apply solely to Novita-Hosted Models, and for Third-Party APIs a Model Provider may log, retain, review, or use Inputs and Outputs, including for model training. That wall covers most of what Novita sells. Of 57 model cards on novita.ai/models on 2026-12-10, 53 carry the Third-Party API tag, four are hosted by Novita alone, and GLM 5.3 Flash carries both tags. Clean therefore describes the hosted slice rather than the API surface, and this review recommends Guarded with a tier-dependent training value unless the row is re-scoped to hosted models only. The Trust Center repeats the same split, keeps six-month operational metadata retention, and still offers SOC 2 Type II and an enterprise DPA. Novita publishes no legal entity name: the contract is with Novita AI, governed by Delaware law with Wilmington courts, and no page states where inference runs beyond AWS hosting for the platform and named third-party providers for partner models. No Novita document states a China link: the only China references are the PIPL in a list of regulations the Trust Center monitors and Alibaba Cloud as an infrastructure subprocessor with no stated region.",
+  "keyPoints": [
+    "Novita will not train its own models on Content by default, but only for Novita-Hosted Models; 53 of 57 catalogue models are Third-Party APIs.",
+    "Third-Party API providers may log, retain, review or use Inputs and Outputs, including for training, under their own Model Terms.",
+    "API content is not retained beyond output delivery for Novita-hosted models; operational metadata is kept six months.",
+    "Data may be transferred outside the user's region, including to the US; an enterprise DPA is offered and SOC 2 Type II is listed."
+  ],
   "corporate": {
     "entity": "Novita AI (no legal entity name appears in the Terms, Privacy Policy, Acceptable Use Policy, cookie policy, Trust Center, or site footer; the Terms name Novita AI as the contracting party)",
     "jurisdiction": "United States; Delaware governing law with exclusive jurisdiction in Wilmington, Delaware",

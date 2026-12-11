@@ -2,6 +2,12 @@
   "providerId": "dekallm",
   "lastUpdated": "2026-12-10",
   "summary": "Deka LLM is Lintasarta's inference-as-a-service API on Cloudeka, run by PT Aplikanusa Lintasarta from data centres in Indonesia on Indonesian law. Its EULA page states that \"Customer data is never used to train models, is temporarily stored for operational purposes only, and is permanently deleted according to a defined schedule\", and adds that the retention policy follows Lintasarta's ISO/IEC 42001:2023 AI management system. The schedule itself is not published, and no zero-retention option is offered. Lintasarta's Responsible AI page guarantees that data processed by the LLM service remains within Indonesian jurisdiction and enforces a Zero-Access policy against staff reading customer data. The general Lintasarta privacy notice sets a 10-year archive retention and allows third parties to store personal data, which sits uneasily with the EULA's \"temporarily stored\" wording. Caution remains: no documented ZDR and no published day count.",
+  "keyPoints": [
+    "Deka LLM's Scope of Work says customer data is never used to train models.",
+    "Customer data is temporarily stored for operational purposes and permanently deleted on a defined schedule whose duration is not published.",
+    "No zero-retention option is stated.",
+    "Prompts and outputs are processed in Lintasarta data centres in Indonesia, and a 2025 claim of stolen Cloudeka source code was unverified."
+  ],
   "corporate": {
     "entity": "PT Aplikanusa Lintasarta (trading as Lintasarta; Cloudeka is its cloud brand)",
     "jurisdiction": "Indonesia",

@@ -2,6 +2,12 @@
   "providerId": "cursor-privacy-off",
   "lastUpdated": "2026-12-10",
   "summary": "Privacy Mode OFF is the mode an individual account runs in unless the user switches Privacy Mode on, and the documents contradict each other about what it permits. The Data Use page says Cursor may use and store codebase data, prompts and editor actions to improve features and train models; the Terms of Service, MSA and the Privacy Policy revised 2026-11-06 all say no training happens without explicit agreement, an explicit report, or a security flag; the Trust Center FAQ describes collecting the same data to evaluate and improve features without saying it trains. No retention period is published for this mode, inference providers may temporarily store inputs and outputs, and Cursor's own 2026-11-06 policy keeps personal data for as long as it decides is necessary. Treat it as permission-to-use with unclear boundaries, not as a documented training pipeline.",
+  "keyPoints": [
+    "Cursor's Data Use page says Privacy Mode off allows training, while its Terms, MSA and Privacy Policy say no.",
+    "No document says whether switching Privacy Mode off counts as the explicit agreement those contracts require.",
+    "No retention period is published for this mode, and inference providers may temporarily store inputs and outputs.",
+    "Privacy Mode is a self-serve switch that is on by default for Enterprise teams and enables ZDR."
+  ],
   "corporate": {
     "entity": "Anysphere, Inc. (trading as Cursor, now branded Grok Build)",
     "jurisdiction": "United States (California)",

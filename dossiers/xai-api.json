@@ -2,6 +2,12 @@
   "providerId": "xai-api",
   "lastUpdated": "2026-12-10",
   "summary": "The API row still holds: inputs and outputs are deleted within 30 days by default, training is off, and ZDR is a team-wide self-serve toggle. Two things moved since May 2026. The contracting party is now SpaceX Super Intelligence LLC (formerly X.AI LLC), with Texas law and Wichita County venue, and the training bar gained a qualifier — 'subject to disclosures to Customer and Customer-controlled user settings' — which is how xAI sells training permission for free credits. The reissued DPA, effective September 22, 2026, states that same ZDR-only rule for Personal Data as a processing term.",
+  "keyPoints": [
+    "Business data, including API inputs and outputs, is not used for training; opting in earns free credits.",
+    "API inputs and outputs are auto-deleted within 30 days, and the ZDR-Enabled API is a self-serve team toggle.",
+    "On ZDR, content is deleted within an hour of inference or on delivery, with no logs or backups.",
+    "The default endpoint may route between regions; US-only processing at us.api.x.ai carries a 10% surcharge."
+  ],
   "corporate": {
     "entity": "SpaceX Super Intelligence LLC (SpaceXSI; formerly X.AI LLC)",
     "jurisdiction": "United States (Nevada LLC; principal place of business Austin, Texas)",

@@ -2,6 +2,12 @@
   "providerId": "meta-ai-consumer",
   "lastUpdated": "2026-12-10",
   "summary": "Meta AI in its own app and across Facebook, Instagram, WhatsApp and Messenger lists interactions among the data used for training and publishes no training toggle or default setting. Meta's Transparency Center lists people's interactions with AI features among the data used to develop and improve AI at Meta, Privacy Center says interactions can be used to train AI models, and the controls offered are export, public-vibe removal and deletion. Retention has no fixed period, the AI Terms warn that deleting messages or an account may not remove Meta's copy, and conversations can be reviewed manually by people. EU and UK users have a forward-looking objection route; other regions have no published equivalent. Meta names the United States, Ireland, Denmark and Sweden among processing locations. The rating is High Risk: training is on with no self-serve opt-out.",
+  "keyPoints": [
+    "Meta AI lists interactions with its features as data used for training AI at Meta and publishes no training toggle.",
+    "It keeps information case by case for as long as needed, with no fixed period, and deleting chats or an account may not remove Meta's copy.",
+    "No consumer zero data retention is offered; Private Processing makes some chats unreadable to Meta but is not a retention control.",
+    "Meta names the United States, Ireland, Denmark and Sweden among processing locations, and EU and UK users have a forward-looking objection route."
+  ],
   "corporate": {
     "entity": "Meta Platforms, Inc.",
     "jurisdiction": "United States (California; headquarters in Menlo Park)",

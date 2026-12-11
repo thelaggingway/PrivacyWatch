@@ -2,6 +2,12 @@
   "providerId": "ionet",
   "lastUpdated": "2026-12-11",
   "summary": "High Risk is not supported by the December 2026 documents. The Terms effective September 21, 2026 never name model training: section 9.1 designates submitted content as non-confidential and section 9.2 grants a perpetual, irrevocable, sublicensable licence to use and exploit it in connection with the Company's business, but no clause says the content is used to train models. The privacy policy's only related language is the generic 'develop, test, and improve our Services' line, which the 2026 audit precedent treats as Caution, not High Risk. Two things narrow the picture rather than widen it. First, IO Intelligence now documents Zero Data Retention for Confidential Inference and Secure AI models, so the row's blanket 'ZDR not documented' is out of date. Second, the terms name fifteen service providers in section 5 and authorise sharing with 'other service providers', with no notice period and no published DPA. The April 2024 GPU-metadata attack is confirmed by io.net's own report and stays an additive flag. Recommendation: Caution with the incident flag kept, because the rating basis in providers.json rests on a training use no document states.",
+  "keyPoints": [
+    "io.net's Terms grant a perpetual, sublicensable licence over submitted content but never name model training or an opt-out.",
+    "Account information is kept while the account is active, and public blockchain records cannot be changed or deleted.",
+    "Confidential Inference stores no prompts or responses and is the only documented zero data retention path; standard inference has none.",
+    "The privacy policy names the United States for stored data, and an April 2024 GPU-metadata attack is recorded as a confirmed incident."
+  ],
   "corporate": {
     "entity": "IO.NET Inc.",
     "jurisdiction": "United States; Delaware corporation, governed by Delaware law",

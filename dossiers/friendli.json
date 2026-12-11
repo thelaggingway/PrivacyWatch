@@ -2,6 +2,12 @@
   "providerId": "friendli",
   "lastUpdated": "2026-12-10",
   "summary": "FriendliAI rates Caution. The Terms of Service and Data Processing Agreement were both reissued on September 21, 2026. Exhibit 1 §1.1(c) still grants FriendliAI and its affiliates a licence over Customer Materials supplied through services provided free of charge for improving, developing, enhancing and providing products and services. That sentence never names model training and has no opt-out, so the statement supports Caution rather than High Risk. §1.1(d) excludes Customer Inputs, Customer Outputs and proprietary checkpoints from the separate inference-technology licence. The Data Privacy and Security guide says request and response contents are not used to train models by default, and the provider catalogue last modified December 2, 2026 lists every current model as Friendli-hosted with Zero Data Retention and says no externally served models are currently offered. The binding ZDR clause in Exhibit 1 still has two carve-outs: §1.1(c) free-of-charge activities and a customer opt-in for broader retention through the console. The public DPA allows 90 days to delete personal data after termination and Schedule 3 states a retention period ending at account deletion or contract end. The Privacy Policy, effective September 11, 2025, gives one day after organisation or project deletion for AI inference information. The trust center lists SOC 2 Type II 2025 and HIPAA; the DPA says a separate BAA is required. Fifteen subprocessors are published, with AWS locations in the United States, Europe and South Korea.",
+  "keyPoints": [
+    "A licence over Customer Materials supplied to free-of-charge services allows improvement and development, with no opt-out and no mention of training.",
+    "Paid Inputs and Outputs are excluded from that licence, and the data-handling guide says request and response contents are not trained on by default.",
+    "Every current hosted model is listed as zero data retention, but the binding ZDR clause carves out free services and a console opt-in.",
+    "US is the default, with AWS also listed for Europe and South Korea; the DPA is public, and SOC 2 Type II and HIPAA are offered."
+  ],
   "corporate": {
     "entity": "FriendliAI Corp.",
     "jurisdiction": "United States (California); the site also lists a Seoul, Korea hub",
