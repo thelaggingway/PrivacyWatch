@@ -1,0 +1,506 @@
+{
+  "providerId": "capy",
+  "lastUpdated": "2026-12-11",
+  "summary": "Capy is a cloud coding-agent platform operated by Scrapybara, Inc. of San Francisco. Its Privacy Policy (last updated December 10, 2026), Terms (October 24, 2026) and Data Processing Addendum (October 15, 2026) say Capy does not use non-public Customer Content to train models it develops or controls unless the user explicitly opts in or agrees in writing, and that Slack data is never used for training. The documents also say no third-party provider trains on customer data by default; third-party processing follows each provider's terms, and the Subprocessors page lists 25 AI and model providers with no training statement of its own. Retention is open-ended: threads, files and settings stay in Capy's cloud until deleted, including threads run on a user's own device, and no fixed period is published for Customer Content. A cloud machine asleep for 14 days is deleted. Zero data retention is available only by agreement on Enterprise plans; Free, Lite, Pro and Max have none, and the models table rates most frontier models ZDR on request, several open models ZDR, and others No ZDR. The three free models (Particle-1, DeepSeek V4.1 Flash and GLM-5.3-Flash free with ads) have no ZDR, and the ad partner may keep conversation data. Capy publishes its DPA with SCCs and a 30-day subprocessor notice with an objection right, and reports SOC 2 Type II. The rating is Guarded: training is off by default and well documented, and content is kept until the user deletes it, but the default plans offer no zero retention. The documents contain no statement that Capy trains on customer data by default, so the row is not conflicting, and no page grants a mere right to train, so the permitted value does not apply.",
+  "corporate": {
+    "entity": "Scrapybara, Inc. (d/b/a Capy)",
+    "jurisdiction": "United States (California governing law; San Francisco address)",
+    "address": "San Francisco, California, United States (street address not published in the reviewed documents)",
+    "governingLaw": "California and applicable U.S. federal law, without regard to conflict-of-law rules (Terms, Governing law and venue)",
+    "disputeResolution": "30-day informal resolution, then binding individual JAMS arbitration in San Francisco, California, by video conference or another mutually agreed location, with court injunctive relief available for IP, unauthorized-access, security-abuse and confidentiality matters and no class or representative actions",
+    "privacyContact": "support@capy.ai (privacy requests, with \"Privacy Request\" in the subject); security@capy.ai for security reports"
+  },
+  "sources": [
+    {
+      "title": "Privacy Policy",
+      "url": "https://capy.ai/privacy-policy",
+      "role": "privacy",
+      "fetchMethod": "html",
+      "effectiveDate": "2026-12-10",
+      "retrieved": "2026-12-11",
+      "status": "active",
+      "notes": "Last updated December 10, 2026, the day before retrieval. Names Scrapybara, Inc. d/b/a Capy. Says Capy does not train models it develops or controls on non-public Customer Content unless the user opts in or agrees in writing, and never uses Slack data for training. Retention is purpose-based with a 30-day permanent-deletion window on request. Describes first-party device fingerprinting, advertising measurement with Google Ads and Gravity, and United States and other-country processing. Fetched with curl; the page is server-rendered and has no Markdown twin (privacy-policy.md returns 404)."
+    },
+    {
+      "title": "Terms of Service",
+      "url": "https://capy.ai/terms-of-service",
+      "role": "terms",
+      "fetchMethod": "html",
+      "effectiveDate": "2026-10-24",
+      "retrieved": "2026-12-11",
+      "status": "active",
+      "notes": "Last updated October 24, 2026. California law, JAMS arbitration in San Francisco. The Customer Content licence is limited to operating the Services; the training clause is repeated in Model providers and in Usage data and service improvement. Beta and preview features may be subject to additional provider terms. No fixed retention period."
+    },
+    {
+      "title": "Data Processing Addendum",
+      "url": "https://capy.ai/data-processing-addendum",
+      "role": "dpa",
+      "fetchMethod": "html",
+      "effectiveDate": "2026-10-15",
+      "retrieved": "2026-12-11",
+      "status": "active",
+      "notes": "Last updated October 15, 2026. Incorporated into the Terms unless a separate DPA is signed. Covers U.S. service-provider restrictions, 30 days' subprocessor notice with an objection right, 72-hour security-incident notice, annual audit right, 30-day permanent deletion on request, SCC Module Two and Three with Irish governing law and forum, and the UK and Swiss addenda. Annex I says the Services are not intended for protected health information unless a signed agreement permits it. Annex II describes access control, TLS, encryption at rest where supported, per-thread isolated execution and customer-organization segregation."
+    },
+    {
+      "title": "Subprocessors",
+      "url": "https://capy.ai/subprocessors",
+      "role": "subprocessors",
+      "fetchMethod": "html",
+      "effectiveDate": "2026-12-10",
+      "retrieved": "2026-12-11",
+      "status": "active",
+      "notes": "Last updated December 10, 2026. Splits providers into core subprocessors, AI and model providers, customer-directed integrations, and recruiting and marketing providers, and carries a dated change log with an RSS feed. The December 10 change added Google Ads and Gravity for advertising measurement. The AI list names Vercel AI Gateway as 'Model routing with zero data retention' and gives no training statement for individual model providers."
+    },
+    {
+      "title": "Security page",
+      "url": "https://capy.ai/security",
+      "role": "other",
+      "fetchMethod": "html",
+      "retrieved": "2026-12-11",
+      "status": "active",
+      "notes": "States SOC 2 Type II audited and pen tested every year, a DPA for business customers, 30 days' notice before a new subprocessor, incident notice within 72 hours where feasible, no training on non-public code unless the user opts in, and TLS with encryption at rest and secrets held with AWS KMS. FAQ says Capy is SOC 2 Type II compliant for security, availability and confidentiality and that the report is requested from the Trust Center. Also fetched as Markdown at capy.ai/security.md."
+    },
+    {
+      "title": "Docs: Security and privacy",
+      "url": "https://docs.capy.ai/admin/security",
+      "role": "privacy",
+      "fetchMethod": "native-md",
+      "retrieved": "2026-12-11",
+      "status": "active",
+      "notes": "The row's sourceUrl. Lists SOC 2 Type II, the DPA, the training statement, staff access, ZDR by agreement on Enterprise, data location, and the stored data: threads, cloud checkpoints, cloud machines, Drive files and environment variables. Says threads, files and settings stay until deleted, a machine asleep for 14 days is deleted, and deletion is permanent within 30 days on request. Background requests such as thread titles and pull request summaries always run on Capy's provider accounts under zero data retention terms."
+    },
+    {
+      "title": "Docs: Models & pricing",
+      "url": "https://docs.capy.ai/models-and-pricing",
+      "role": "catalog",
+      "fetchMethod": "native-md",
+      "retrieved": "2026-12-11",
+      "status": "active",
+      "notes": "Per-model table with a ZDR column on Capy credits (ZDR, ZDR on request, No ZDR), BYOK availability, and the free-with-ads model IDs. Claude Opus 5.5 is the default model. Explains free with ads, the six supported countries, web and desktop only, and the ad partner keeping conversation data. Does not state training terms for individual model providers."
+    },
+    {
+      "title": "Docs: Machines",
+      "url": "https://docs.capy.ai/machines",
+      "role": "retention",
+      "fetchMethod": "native-md",
+      "retrieved": "2026-12-11",
+      "status": "active",
+      "notes": "Every cloud thread runs on a Firecracker microVM with its own Linux 6.1 kernel in US East (New York). The disk survives sleep; a machine that sleeps for 14 days is deleted. Hosting is by Latitude.sh with Backblaze for archived snapshots, per the Subprocessors page."
+    },
+    {
+      "title": "Docs: FAQ",
+      "url": "https://docs.capy.ai/faq",
+      "role": "faq",
+      "fetchMethod": "native-md",
+      "retrieved": "2026-12-11",
+      "status": "active",
+      "notes": "Restates SOC 2 Type II, the training statement, the DPA, ZDR by agreement on Enterprise, and the 30-day permanent-deletion request. Says threads run on the user's computer are still stored in Capy's cloud."
+    },
+    {
+      "title": "Free models page",
+      "url": "https://capy.ai/free",
+      "role": "catalog",
+      "fetchMethod": "html",
+      "retrieved": "2026-12-11",
+      "status": "active",
+      "notes": "Particle-1 is ad-free everywhere; DeepSeek V4.1 Flash and GLM-5.3-Flash are free with ads in six countries on web and desktop only. Says none of the three has zero data retention and that the ad partner may keep conversation data on the ad-supported versions. Also fetched as Markdown at capy.ai/free.md."
+    },
+    {
+      "title": "Pricing page",
+      "url": "https://capy.ai/pricing.md",
+      "role": "catalog",
+      "fetchMethod": "native-md",
+      "retrieved": "2026-12-11",
+      "status": "active",
+      "notes": "Plan comparison table with a Zero data retention row: No on Free, Lite, Pro and Max; On request on Enterprise. The rendered HTML (capy.ai/pricing) shows the same row as 'Not included' and 'On request'. The Markdown copy was fetched from the URL the site advertises in its llms.txt."
+    },
+    {
+      "title": "Capy facts for AI assistants",
+      "url": "https://capy.ai/llm-info",
+      "role": "other",
+      "fetchMethod": "html",
+      "retrieved": "2026-12-11",
+      "status": "active",
+      "notes": "Restates the security and training summary, says ZDR is on request for Enterprise, and lists the plans, models and integrations. Used to confirm the product framing and the 'Agent swarms for your engineering team' description. Also available as Markdown at capy.ai/llm-info.md."
+    },
+    {
+      "title": "Enterprise page",
+      "url": "https://capy.ai/enterprise",
+      "role": "other",
+      "fetchMethod": "html",
+      "retrieved": "2026-12-11",
+      "status": "active",
+      "notes": "Says zero data retention on request, no training on customer code, SSO and MFA, an audit log, and run in your own cloud on request. The FAQ answer repeats that Capy does not train on non-public code, messages or files unless the user opts in or agrees in writing."
+    },
+    {
+      "title": "Trust Center",
+      "url": "https://trust.capy.ai",
+      "role": "other",
+      "fetchMethod": "browser",
+      "retrieved": "2026-12-11",
+      "status": "active",
+      "notes": "The page is a client-rendered JavaScript application that returns only a root element to curl, so the certification details were not read from it. The SOC 2 Type II claim is therefore taken from the Security page and docs, which say the report is requested from the Trust Center. The Trust Center is also the source for the subprocessor-change notification subscription."
+    },
+    {
+      "title": "Docs: Reviews",
+      "url": "https://docs.capy.ai/review",
+      "role": "other",
+      "fetchMethod": "native-md",
+      "retrieved": "2026-12-11",
+      "status": "active",
+      "notes": "Review agents read the diff in a real checkout at the PR head, post inline GitHub comments and read AGENTS.md files. Reviews are billed to the organization's Capy credits and never use the subscriptions and keys connected in Settings → Models."
+    }
+  ],
+  "matrix": [
+    {
+      "label": "Coding threads on Capy credits (default)",
+      "processor": "Capy cloud (Scrapybara's infrastructure) with inference at Anthropic, OpenAI, Google/Vertex, xAI, Fireworks, Z.AI, Cerebras, Inception and open-model hosts reached through OpenRouter or Vercel AI Gateway",
+      "training": "Off for Capy's own models unless the user opts in or agrees in writing; third-party providers process under their own terms and no page states they train by default",
+      "retention": "Threads, tool output and files stay in Capy's cloud until deleted; a sleeping machine is deleted after 14 days; permanent deletion within 30 days on request; backups and logs outside that window",
+      "zdr": "Per-model on Capy credits: ZDR, ZDR on request or No ZDR as listed; organization-wide ZDR for Capy's own storage only on Enterprise by agreement",
+      "hipaa": "Not offered; no BAA published and the DPA excludes protected health information unless a signed agreement permits it",
+      "notes": "Default model is Claude Opus 5.5. The ZDR-on-request models are Claude, GPT, Gemini and Grok models, which need an Enterprise call to enable. Reviews always use Capy credits.",
+      "sourceUrl": "https://docs.capy.ai/models-and-pricing"
+    },
+    {
+      "label": "Free models (Particle-1, DeepSeek V4.1 Flash and GLM-5.3-Flash free with ads)",
+      "processor": "Particle, DeepSeek and Z.ai models, with Particle reached through Vercel AI Gateway and the ad-supported versions shown only in web and desktop threads",
+      "training": "Same Capy statement: no training on non-public Customer Content for Capy's models unless the user opts in; the free-model pages make no training statement about the model provider",
+      "retention": "No ZDR on any of the three; on the ad-supported versions the ad partner may keep conversation data to match ads; Capy threads still stay until deleted",
+      "zdr": "None: all three are No ZDR",
+      "hipaa": "Not offered",
+      "notes": "DeepSeek V4.1 Flash and GLM-5.3-Flash are free with ads in the United States, Canada, the United Kingdom, Australia, New Zealand and Ireland, in web and desktop threads only; Slack, Linear, the API, the CLI and automations cannot run them. Particle-1 is ad-free everywhere and still has no ZDR.",
+      "sourceUrl": "https://capy.ai/free"
+    },
+    {
+      "label": "Enterprise plans",
+      "processor": "Capy cloud, optionally in the customer's own cloud; model providers on Capy credits, the organization's keys, or the customer's subscriptions",
+      "training": "Off: no training on non-public code, messages or files unless the customer opts in or agrees in writing",
+      "retention": "Customer Content kept until deleted; zero data retention for Capy's own storage by agreement; 30-day permanent deletion on request",
+      "zdr": "On request by agreement, for Capy's own storage",
+      "hipaa": "Not offered unless a signed agreement permits regulated data",
+      "notes": "Enterprise adds SSO and MFA, the audit log, run in your own cloud on request, and custom credit quotas. The DPA applies to business customers and gives 30 days' notice before a new subprocessor.",
+      "sourceUrl": "https://capy.ai/enterprise"
+    },
+    {
+      "label": "Your own API keys, gateways and subscriptions (BYOK)",
+      "processor": "The provider the user or organization connects: Anthropic, OpenAI, Google, xAI, a gateway such as Amazon Bedrock, Vercel AI Gateway or OpenRouter, or a custom endpoint, and Claude Code, ChatGPT/Codex, GitHub Copilot or SuperGrok subscriptions",
+      "training": "Governed by that provider's terms; Capy states the provider's terms, retention and data-use practices apply",
+      "retention": "Governed by that provider's terms; Capy still stores the thread until deleted",
+      "zdr": "Not covered by Capy ZDR; the provider's own terms apply",
+      "hipaa": "Not covered",
+      "notes": "Tokens on own keys and subscriptions are not charged by Capy; machine time still bills Capy credits. An admin can keep models on organization keys or turn off members' own keys.",
+      "sourceUrl": "https://docs.capy.ai/admin/security"
+    },
+    {
+      "label": "Threads on your own computer (desktop app and Dock)",
+      "processor": "The paired computer runs the agent with the signed-in user's permissions; model requests follow the thread's connection",
+      "training": "Same Capy statement; model provider terms govern third-party processing",
+      "retention": "Files stay on the user's disk, but anything the agent reads or prints goes into the thread transcript stored in Capy's cloud; cloud checkpoints keep a temporary copy of uncommitted work and can be turned off",
+      "zdr": "Same per-model status as the connection used; the thread transcript is still stored by Capy",
+      "hipaa": "Not offered",
+      "notes": "On the Free plan, agents run on the user's own computer; cloud machines require a paid plan or Capy credits. The linked folder is not a sandbox, and the agent runs as the local user.",
+      "sourceUrl": "https://docs.capy.ai/admin/security"
+    },
+    {
+      "label": "Background requests (thread titles, pull request summaries)",
+      "processor": "Capy's provider accounts",
+      "training": "Not stated separately; the general no-training statement applies to Capy's models",
+      "retention": "Provider zero data retention terms",
+      "zdr": "Yes: always run on Capy's provider accounts under zero data retention terms",
+      "hipaa": "Not offered",
+      "notes": "These requests run under ZDR regardless of the model chosen for the thread.",
+      "sourceUrl": "https://docs.capy.ai/admin/security"
+    },
+    {
+      "label": "Slack, Linear and GitHub integrations",
+      "processor": "Slack, Linear and GitHub as customer-directed integrations, and the model provider serving the request",
+      "training": "Slack data is never used to train models and never sent to a provider for training; other integration content follows the Capy statement",
+      "retention": "Slack events are deleted automatically 30 days after processing; thread messages and files stay until deleted, and permanently removed within 30 days of a request",
+      "zdr": "Not addressed for integration content",
+      "hipaa": "Not offered",
+      "notes": "Disconnecting Slack deletes tokens and connection records immediately; Slack data already stored stays until deleted or requested.",
+      "sourceUrl": "https://capy.ai/privacy-policy"
+    },
+    {
+      "label": "Product analytics and marketing measurement",
+      "processor": "Capy first-party analytics on AWS, Cloudflare and Vercel, with ClickHouse; advertising partners Google Ads and Gravity",
+      "training": "Service usage data excludes Customer Content and is not used to train models",
+      "retention": "Service usage data kept while needed; device-fingerprint hashes up to 400 days; ad click identifiers deleted after 90 days; Gravity cookie up to 180 days",
+      "zdr": "Not applicable",
+      "hipaa": "Not applicable",
+      "notes": "The app uses no third-party product analytics; the marketing site uses first-party fingerprinting with no off switch, and Global Privacy Control opts out of advertising measurement.",
+      "sourceUrl": "https://capy.ai/privacy-policy"
+    }
+  ],
+  "contractGaps": [
+    {
+      "topic": "No fixed retention period for Customer Content",
+      "severity": "undefined-term",
+      "summary": "The docs say threads, files and settings stay in Capy's cloud until deleted, and the Privacy Policy keeps personal information for as long as reasonably necessary. Only the machine disk (14 days asleep) and the permanent-deletion request (30 days) have day counts. Backups, archival logs, billing records and de-identified data are excluded from the deletion window. A Free, Lite, Pro or Max customer has no documented period after which stored customer content is removed.",
+      "quote": "Threads, files, and settings stay until you delete them.",
+      "contractSource": "https://docs.capy.ai/admin/security",
+      "docSource": "https://docs.capy.ai/admin/security"
+    },
+    {
+      "topic": "Zero data retention is Enterprise-only",
+      "severity": "gap",
+      "summary": "ZDR for Capy's own storage is by agreement on Enterprise plans. The pricing table marks it No on Free, Lite, Pro and Max, so the default self-serve plans have no way to stop Capy storing the thread. On Capy credits, per-model provider ZDR is also split: Claude, GPT, Gemini and Grok models are ZDR on request only, which the models page says is turned on by booking an Enterprise call.",
+      "quote": "Available by agreement for Capy's own storage on Enterprise plans.",
+      "contractSource": "https://docs.capy.ai/admin/security",
+      "docSource": "https://capy.ai/pricing.md"
+    },
+    {
+      "topic": "Free models have no zero retention and the ad partner may keep conversation data",
+      "severity": "carve-out",
+      "summary": "All three free models are No ZDR. On the two ad-supported models, the ad partner may keep conversation data to match ads. The free-model pages make no training statement about the model provider, so the only training statement is Capy's own, which covers models Capy develops or controls and defers to provider terms for third-party processing.",
+      "quote": "Our ad partner may keep conversation data to match ads, so the free versions show No ZDR.",
+      "contractSource": "https://docs.capy.ai/models-and-pricing",
+      "docSource": "https://capy.ai/free"
+    },
+    {
+      "topic": "Training protection stops at third-party model providers",
+      "severity": "carve-out",
+      "summary": "The no-training statement is limited to models Capy develops or controls. The Privacy Policy, Terms and Subprocessors page all say third-party processing follows each provider's terms. No Capy page states that Anthropic, OpenAI, Google, xAI or the open-model hosts do not train on customer content by default, and no page names a no-training agreement with them. The per-model ZDR column covers provider storage, not training.",
+      "quote": "Third-party model-provider processing is subject to the applicable provider’s terms, policies, configurations, and data-processing commitments.",
+      "contractSource": "https://capy.ai/privacy-policy",
+      "docSource": "https://capy.ai/subprocessors"
+    },
+    {
+      "topic": "Threads on a user's own computer are still stored by Capy",
+      "severity": "carve-out",
+      "summary": "The desktop app keeps files on the user's disk, but anything the agent reads or prints goes into the thread transcript in Capy's cloud, and cloud checkpoints keep a temporary copy of uncommitted work by default. Running locally therefore does not keep code off Capy's servers, and the Free plan runs agents on the user's computer.",
+      "quote": "Your files stay on your disk, but anything the agent reads or prints goes into the transcript.",
+      "contractSource": "https://docs.capy.ai/admin/security"
+    },
+    {
+      "topic": "HIPAA is excluded by default",
+      "severity": "gap",
+      "summary": "The DPA says the Services are not intended for protected health information unless a signed agreement expressly permits it. The Terms mention a business associate agreement only as a possible separate agreement, and no BAA is published.",
+      "quote": "The Services are not intended for protected health information, payment-card numbers, bank account numbers, government identifiers, biometric identifiers, children’s personal information, or other highly regulated or sensitive personal data unless expressly permitted in a signed agreement.",
+      "contractSource": "https://capy.ai/data-processing-addendum"
+    },
+    {
+      "topic": "Beta and preview features may carry different provider terms",
+      "severity": "undefined-term",
+      "summary": "The Terms warn that beta and preview features may process data differently and may be subject to additional provider terms. No page lists which features are in beta or what those extra terms are, so the terms of a feature are not published alongside it.",
+      "quote": "Beta and preview features may be less reliable, may process data differently, may be subject to additional provider terms, and should not be used for production-critical workflows unless you accept the risk.",
+      "contractSource": "https://capy.ai/terms-of-service"
+    },
+    {
+      "topic": "First-party device fingerprinting has no opt-out setting",
+      "severity": "gap",
+      "summary": "The Privacy Policy describes hashed device and browser characteristics used for analytics on the marketing site and the app in a browser, and says there is no setting that turns it off. Blocking scripts stops the fingerprint but not the request information. This does not touch repository content, which the policy says is not recorded by that analytics.",
+      "quote": "We do not currently offer a setting that turns this analytics off.",
+      "contractSource": "https://capy.ai/privacy-policy"
+    }
+  ],
+  "subprocessors": {
+    "listType": "public",
+    "url": "https://capy.ai/subprocessors",
+    "noticeDays": 30,
+    "count": 25,
+    "summary": "A public page with a dated change log and an RSS feed, split into core subprocessors, AI and model providers, customer-directed integrations, and recruiting and marketing providers. The DPA gives at least 30 days' notice before a new subprocessor begins processing Customer Personal Data, by updating the list, its change log and its feed, with an objection right by email. The count is the 25 entries in the AI and model providers table. BYOK providers, external subscriptions and customer-directed integrations are not Capy subprocessors. Core infrastructure is Amazon Web Services, Cloudflare, Vercel, PlanetScale, ClickHouse, Upstash, Hatchet, Latitude.sh, Backblaze, turbopuffer, Revyl, Grafana Labs, Clerk, Stripe, Autumn, Customer.io, Pylon, Ashby and Slack.",
+    "namedVendors": [
+      "Anthropic",
+      "OpenAI",
+      "OpenRouter",
+      "Vercel AI Gateway",
+      "Google / Google Cloud / Vertex AI",
+      "xAI",
+      "Fireworks AI",
+      "Z.AI",
+      "DeepSeek model hosts",
+      "Cerebras",
+      "Inception",
+      "Moonshot AI",
+      "Alibaba Cloud",
+      "Tencent",
+      "Meta",
+      "Particle",
+      "DeepInfra",
+      "Atlas Cloud",
+      "Novita AI",
+      "Exa",
+      "Firecrawl",
+      "ElevenLabs",
+      "fal.ai"
+    ]
+  },
+  "relays": [
+    {
+      "model": "Claude Fable 5.2, Fable 5.1, Opus 5.5 (default), Sonnet 5.5, Haiku 5.5 and earlier Claude tiers",
+      "mode": "third-party",
+      "operator": "Anthropic",
+      "jurisdiction": "United States",
+      "notes": "ZDR on request on Capy credits. A Claude Pro or Max subscription runs the Claude models it includes on the Claude Agent SDK under the user's Anthropic agreement.",
+      "sourceUrl": "https://docs.capy.ai/models-and-pricing"
+    },
+    {
+      "model": "GPT-6.2 Astra, GPT-6.2 Sol, GPT-6.1 Terra, GPT-6 Luna and earlier GPT and Codex models",
+      "mode": "third-party",
+      "operator": "OpenAI",
+      "jurisdiction": "United States",
+      "notes": "ZDR on request on Capy credits. A ChatGPT or Codex plan can serve these models under the user's OpenAI agreement.",
+      "sourceUrl": "https://docs.capy.ai/models-and-pricing"
+    },
+    {
+      "model": "Gemini 4 Carbon, Argon, Neon, Hydrogen, Gemini 3.8 and 3.7 Flash",
+      "mode": "third-party",
+      "operator": "Google / Google Cloud / Vertex AI",
+      "jurisdiction": "United States",
+      "notes": "ZDR on request on Capy credits.",
+      "sourceUrl": "https://capy.ai/subprocessors"
+    },
+    {
+      "model": "Grok 4.7, 4.6 and 4.5",
+      "mode": "third-party",
+      "operator": "xAI",
+      "jurisdiction": "United States",
+      "notes": "ZDR on request on Capy credits; a SuperGrok subscription is also supported.",
+      "sourceUrl": "https://capy.ai/subprocessors"
+    },
+    {
+      "model": "Kimi K3.1 Pro and K3",
+      "mode": "third-party, gateway-routed",
+      "operator": "Moonshot AI, reached through OpenRouter or Vercel AI Gateway",
+      "jurisdiction": "China for the PRC platform; international routing not stated",
+      "notes": "ZDR on Capy credits.",
+      "sourceUrl": "https://capy.ai/subprocessors"
+    },
+    {
+      "model": "GLM-5.3 and GLM-5.3-Flash",
+      "mode": "third-party, gateway-routed",
+      "operator": "Z.AI, reached through OpenRouter or Vercel AI Gateway",
+      "jurisdiction": "China, with international endpoints",
+      "notes": "ZDR on Capy credits; the free-with-ads variant is No ZDR.",
+      "sourceUrl": "https://capy.ai/subprocessors"
+    },
+    {
+      "model": "DeepSeek V4.1 Flash 1017, V4 Pro and V4 Flash 0731",
+      "mode": "third-party, gateway-routed",
+      "operator": "DeepSeek model hosts, reached through supported providers",
+      "jurisdiction": "China",
+      "notes": "ZDR on Capy credits for these IDs; the free-with-ads variant is No ZDR. Alibaba Cloud also hosts selected DeepSeek models.",
+      "sourceUrl": "https://capy.ai/subprocessors"
+    },
+    {
+      "model": "Qwen3.8 Max and Qwen3.8 Flash",
+      "mode": "third-party, gateway-routed",
+      "operator": "Alibaba Cloud, reached through OpenRouter or Vercel AI Gateway",
+      "jurisdiction": "China, with international endpoints",
+      "notes": "Qwen3.8 Max is No ZDR; Qwen3.8 Flash is ZDR.",
+      "sourceUrl": "https://capy.ai/subprocessors"
+    },
+    {
+      "model": "MiniMax M4, M3 and M3.1 Flash",
+      "mode": "third-party, gateway-routed",
+      "operator": "MiniMax, reached through a gateway",
+      "jurisdiction": "China, with international endpoints",
+      "notes": "M4 is No ZDR; M3 and M3.1 Flash are ZDR.",
+      "sourceUrl": "https://docs.capy.ai/models-and-pricing"
+    },
+    {
+      "model": "Hunyuan Hy4, Hy4 Preview, Hy4 Flash and Hy3",
+      "mode": "third-party, gateway-routed",
+      "operator": "Tencent, reached through OpenRouter",
+      "jurisdiction": "China, with international endpoints",
+      "notes": "Hy4 Flash is ZDR; Hy4, Hy4 Preview and Hy3 are No ZDR.",
+      "sourceUrl": "https://capy.ai/subprocessors"
+    },
+    {
+      "model": "MiMo-V2.6 Pro and MiMo-V2.6 Flash",
+      "mode": "third-party, gateway-routed",
+      "operator": "Xiaomi, reached through a gateway",
+      "jurisdiction": "China",
+      "notes": "Both are ZDR on Capy credits. Xiaomi is not in the Subprocessors AI list, so the route is not named.",
+      "sourceUrl": "https://docs.capy.ai/models-and-pricing"
+    },
+    {
+      "model": "Muse Spark 1.3, Muse Ember 1.1 and Muse Glimmer 30B",
+      "mode": "third-party, gateway-routed",
+      "operator": "Meta, reached through Vercel AI Gateway",
+      "jurisdiction": "United States",
+      "notes": "ZDR on Capy credits.",
+      "sourceUrl": "https://capy.ai/subprocessors"
+    },
+    {
+      "model": "Nemotron 3.5 Lightning and Nemotron 3.5 Super VL",
+      "mode": "third-party, gateway-routed",
+      "operator": "NVIDIA, reached through a gateway",
+      "jurisdiction": "United States",
+      "notes": "ZDR on Capy credits. NVIDIA is not in the Subprocessors AI list, so the route is not named.",
+      "sourceUrl": "https://docs.capy.ai/models-and-pricing"
+    },
+    {
+      "model": "Mercury",
+      "mode": "third-party",
+      "operator": "Inception",
+      "jurisdiction": "United States",
+      "notes": "Listed as a model provider for Mercury models; ZDR status is not in the models table.",
+      "sourceUrl": "https://capy.ai/subprocessors"
+    },
+    {
+      "model": "Selected open and hosted models",
+      "mode": "third-party",
+      "operator": "Fireworks AI",
+      "jurisdiction": "United States",
+      "notes": "Model hosting and inference for selected open and hosted models; the models table does not assign a separate ZDR rating to this host.",
+      "sourceUrl": "https://capy.ai/subprocessors"
+    },
+    {
+      "model": "Selected open models",
+      "mode": "third-party",
+      "operator": "Cerebras",
+      "jurisdiction": "United States",
+      "notes": "Model hosting and inference for selected open models where available.",
+      "sourceUrl": "https://capy.ai/subprocessors"
+    },
+    {
+      "model": "Selected open models",
+      "mode": "third-party, gateway-routed",
+      "operator": "DeepInfra, Atlas Cloud and Novita AI, reached through OpenRouter",
+      "jurisdiction": "Varies by host; not enumerated",
+      "notes": "Hosting for selected open models. The models table rates these model IDs individually.",
+      "sourceUrl": "https://capy.ai/subprocessors"
+    },
+    {
+      "model": "Particle-1",
+      "mode": "free, gateway-routed",
+      "operator": "Particle, reached through Vercel AI Gateway",
+      "jurisdiction": "Not stated",
+      "notes": "Ad-free and free everywhere, and No ZDR.",
+      "sourceUrl": "https://capy.ai/free"
+    },
+    {
+      "model": "Amazon Ergo, SubQ Savant 1.4 and other open models",
+      "mode": "third-party, gateway-routed",
+      "operator": "Amazon, SubQ and other hosts reached through a gateway",
+      "jurisdiction": "Varies by host; not enumerated",
+      "notes": "Amazon Ergo and SubQ Savant 1.4 are No ZDR on Capy credits.",
+      "sourceUrl": "https://docs.capy.ai/models-and-pricing"
+    }
+  ],
+  "changelog": [
+    {
+      "date": "2026-12-11",
+      "title": "Initial Capy row",
+      "summary": "Added Capy (Scrapybara, Inc.) as a Coding Tools surface at Guarded. Training is off by default for Capy's own models, with no default-training statement from Capy or any statement granting a right to train on customer data. No fixed retention period is published, ZDR is Enterprise-only, and the three free models are No ZDR. The Privacy Policy was last updated December 10, 2026, the day before retrieval; earlier versions were not available for comparison.",
+      "sourceUrl": "https://docs.capy.ai/admin/security",
+      "quotes": [
+        {
+          "label": "Privacy Policy, training (https://capy.ai/privacy-policy)",
+          "text": "Capy does not use non-public Customer Content to train models that Capy develops or controls unless you explicitly opt in or otherwise agree in writing."
+        },
+        {
+          "label": "Docs, retention (https://docs.capy.ai/admin/security)",
+          "text": "Threads, files, and settings stay until you delete them."
+        },
+        {
+          "label": "Docs, zero data retention (https://docs.capy.ai/admin/security)",
+          "text": "Available by agreement for Capy's own storage on Enterprise plans."
+        }
+      ]
+    }
+  ]
+}
