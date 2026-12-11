@@ -29,7 +29,7 @@ Vocabularies are defined in [`scripts/lib/v2-fields.mjs`](./scripts/lib/v2-field
 
 ## Providers covered
 
-**113 tracked surfaces** across 91 provider families in 4 categories:
+**112 tracked surfaces** across 91 provider families in 4 categories:
 
 **US Frontier:** OpenAI · Anthropic · Google Gemini · xAI / Grok
 

@@ -3,6 +3,16 @@
 All policy changes, new providers, and corrections are logged here.
 Format: `[YYYY-MM-DD] Provider — what changed — source`
 
+## v1.35.0 — 2026-12-11
+
+**Wafer's two rows are now one Serverless surface, and AkashML's dossier says Guarded.** No rating changes: Wafer stays Caution and AkashML stays Guarded. All Wafer sources retrieved 2026-12-11.
+
+- [2026-12-11] Wafer AI — `wafer-ai-privacy` is removed and merged into `wafer-ai-standard`, which now describes **Serverless (pay-as-you-go credits)** as an `api` surface. Wafer sells prepaid credits only ("No subscription is required") and ZDR is the baseline for every request ("Every Wafer Serverless request uses Zero Data Retention (ZDR) by default, with no header required"), so `zdr` is `full`/`default` and `retention.kind` moves `transient` → `none`: prompt and completion content is processed in-memory only and never logged or stored, request metadata is kept about 365 days (365–400), and billing records 7 years. Training stays `silent`/`silent` because no live page states it; the Terms' "No competing-model training" clause restricts customers rather than promising provider-side no-training. The Nov 28, 2026 Terms still describe Wafer Pass billing and a 3-request Starter concurrency limit for legacy accounts, and Wafer has published no withdrawal date for either plan. `sourceDate` → 2026-12-11, and the YC-launch and retired-policy links are replaced with live pricing, docs, Terms, security-page and Privacy Policy quotes. Rating stays Caution, `incident` false — https://app.wafer.ai/pricing, https://docs.wafer.ai/serverless/zero-data-retention.md
+- **API note:** `/api/v1/providers/wafer-ai-privacy` no longer exists. `/p/wafer-ai-privacy` redirects 301 to `/p/wafer-ai-standard`, and `/p/wafer-ai-privacy.md` to `/p/wafer-ai-standard.md`. Dataset coverage is 112 surfaces across 91 families.
+- [2026-12-11] AkashML — dossier wording only: the summary now says it holds its Guarded rating, and its 2026-12-10 dossier entry ends "Guarded stays in place", matching the Clean → Guarded move recorded on Dec 10. No data change.
+
+Version 1.33.0 → 1.35.0.
+
 ## v1.33.0 — 2026-12-11
 
 **Seven rows corrected against their live documents, and five dossiers cleared of stale text.** No ratings change. All sources retrieved 2026-12-11.
