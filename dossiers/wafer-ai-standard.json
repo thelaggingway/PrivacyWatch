@@ -1,7 +1,7 @@
 {
   "providerId": "wafer-ai-standard",
-  "lastUpdated": "2026-12-10",
-  "summary": "The Standard surface is Wafer Pass, a flat-rate subscription into the same OpenAI- and Anthropic-compatible API as Serverless. Its Starter plan ($10/wk, 1,000 requests per 5 hours) is the non-ZDR tier. Wafer removed the separate Privacy plan ($25/wk, ZDR) and now applies ZDR to every Serverless request, but wafer.ai/pass returns 404 and the Terms still describe Wafer Pass, so whether Starter still exists and what handling it gets now is unverified. The last documented terms are the May 2026 policy: 30-day anonymized logs, draft-model training for speculative decoding only, and no served-model training.",
+  "lastUpdated": "2026-12-11",
+  "summary": "The Standard surface is Wafer Pass, a flat-rate subscription into the same OpenAI- and Anthropic-compatible API as Serverless. Its Starter plan ($10/wk, 1,000 requests per 5 hours) was the non-ZDR tier in May 2026. Wafer removed the separate Privacy plan ($25/wk, ZDR) and now applies ZDR to every Serverless request with no header or setting; wafer.ai/pass and wafer.ai/pricing return 404 and the Terms still describe Wafer Pass, so whether Starter still exists is unverified, but no live document carves its traffic out of the default. The last documented terms are the May 2026 policy: 30-day anonymized logs, draft-model training for speculative decoding only, and no served-model training.",
   "corporate": {
     "entity": "Herdora Corp (doing business as Wafer AI)",
     "jurisdiction": "United States (Delaware corporation; governing law and courts in Delaware)",
@@ -57,7 +57,7 @@
       "url": "https://docs.wafer.ai/serverless/zero-data-retention.md",
       "role": "zdr",
       "fetchMethod": "native-md",
-      "retrieved": "2026-12-10",
+      "retrieved": "2026-12-11",
       "status": "active",
       "notes": "Default ZDR for every serverless request; no plan tiers mentioned."
     },
@@ -66,7 +66,7 @@
       "url": "https://app.wafer.ai/pricing",
       "role": "catalog",
       "fetchMethod": "html",
-      "retrieved": "2026-12-10",
+      "retrieved": "2026-12-11",
       "status": "active",
       "notes": "States 'No subscription is required' and lists only pay-as-you-go token prices; no Starter or Privacy plan. No wafer.ai/pass equivalent page is live."
     },
@@ -113,8 +113,8 @@
       "label": "Wafer Pass Starter (legacy Standard surface; live status unverified)",
       "processor": "Herdora Corp dba Wafer AI",
       "training": "Last documented (May 2026): draft-model training for speculative decoding only, not served models. Live documents say nothing",
-      "retention": "Last documented (May 2026): 30-day anonymized request logs. No live document states Starter's current retention",
-      "zdr": "Was not included in May 2026; whether it now inherits the default ZDR is unverified",
+      "retention": "Content covered by the ZDR default; the 30-day anonymised-log rule survives only in the May 2026 archive. Metadata is kept for billing, security and operations",
+      "zdr": "ZDR applies by default to every Serverless request, with no header or setting; no live document carves out Wafer Pass, and the plan is no longer sold",
       "hipaa": "Not documented for Wafer Pass; BAA is offered at account level",
       "notes": "wafer.ai/pass returns 404 and the pricing page lists no subscription, but the Terms (Nov 28, 2026) still describe Starter with a 3-request concurrency limit.",
       "sourceUrl": "https://www.wafer.ai/pass"
@@ -152,7 +152,7 @@
     {
       "topic": "Data handling for the Standard surface is no longer documented",
       "severity": "gap",
-      "summary": "The May 2026 policy tied 30-day anonymized logs and draft-model training to Wafer Pass Starter, but that text survives only in the repo archive (policies/wafer-ai--2026-05-27.md, snapshot summary). The rewritten Privacy Policy never mentions Wafer Pass or plan tiers, so no live document says which handling Starter traffic gets now. Serverless ZDR is documented for 'serverless requests', not for subscriptions.",
+      "summary": "The May 2026 policy tied 30-day anonymized logs and draft-model training to Wafer Pass Starter, but that text survives only in the repo archive (policies/wafer-ai--2026-05-27.md, snapshot summary). The live ZDR page now covers every Serverless request and says no setting turns it off, and the live pricing page sells credits only. What remains undocumented is whether the legacy Starter subscription still exists, not how its traffic is handled.",
       "quote": "Wafer Pass Privacy (ZDR): Prompts and completions are not written to durable storage. Only operational metadata retained.",
       "docSource": "https://www.wafer.ai/privacy-policy"
     },
@@ -245,6 +245,23 @@
     }
   ],
   "changelog": [
+    {
+      "date": "2026-12-11",
+      "title": "ZDR covers every Serverless request; retention is transient",
+      "summary": "The live Zero Data Retention page says every Wafer Serverless request gets ZDR by default and no setting turns it off, and that Wafer rejects a model that does not support it. The live app pricing page sells pay-as-you-go credits only, so the Wafer Pass plans are no longer sold and no live document carves out a non-ZDR plan. The row moves from zdr partial/silent and retention silent to full/default and transient; Caution stands because training is still not stated in any live document.",
+      "sourceUrl": "https://docs.wafer.ai/serverless/zero-data-retention.md",
+      "quotes": [
+        {
+          "label": "Default ZDR",
+          "text": "You don't need a header or an account setting to get ZDR, and no setting turns it off."
+        },
+        {
+          "label": "Model support",
+          "text": "Wafer serves a model only if it supports ZDR."
+        }
+      ],
+      "comparedTo": "2026-12-10"
+    },
     {
       "date": "2026-12-10",
       "title": "Privacy plan withdrawn; Starter terms no longer published",

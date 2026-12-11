@@ -1,6 +1,6 @@
 {
   "providerId": "upstage",
-  "lastUpdated": "2026-12-10",
+  "lastUpdated": "2026-12-11",
   "summary": "Upstage's Terms take effect 30 November 2026 under Korean law, with a new arbitration provision for US customers and a named \"Data Usage Permission Option\" that is the only way API data is used for training. Standard API calls stay outside training, and the docs say the console has no other setting that allows it; Contributor models, whose names end in -contributor, store prompts and responses for a year and train Solar unless the Organisation Owner opts in. The free-tier training clause the row records has not gone away, but the documents now disagree on what it covers: the Terms apply it to services provided free of charge, while the FAQ says real-time and asynchronous API data is never used for training. The privacy policy now names 23 subcontractors across seven jurisdictions and Korean inference partners (NAVER Cloud, VESSL AI, Elice) and a routing partner (Timely), while the row's location now reads global (US and Korea) rather than US only. A Korea-only endpoint, kr.api.upstage.ai, is in closed beta and is the only way to keep processing inside Korea. Upstage's Console, playground and demo products carry the same business terms as the API but weaker data handling, which is a self-serve split rather than a consumer one.",
   "corporate": {
     "entity": "Upstage Co., Ltd.",
@@ -63,7 +63,7 @@
       "url": "https://console.upstage.ai/docs/resources/faq.md",
       "role": "faq",
       "fetchMethod": "native-md",
-      "retrieved": "2026-12-10",
+      "retrieved": "2026-12-11",
       "status": "active",
       "notes": "Not a contract. Says real-time and asynchronous API data is never used for training, Console and demo inputs may be, and Contributor models are used to train Solar. Also lists SOC 2, HIPAA and ISO/IEC 27001 and 27701 certifications."
     },
@@ -90,9 +90,18 @@
       "url": "https://www.upstage.ai/products/studio",
       "role": "catalog",
       "fetchMethod": "html",
-      "retrieved": "2026-12-10",
+      "retrieved": "2026-12-11",
       "status": "active",
       "notes": "Marketing page. States SOC 2 Type 1, ISO 27001 and ISO 27701 certification and HIPAA compliance, with no BAA or auditor detail."
+    },
+    {
+      "title": "Healthcare solutions page",
+      "url": "https://www.upstage.ai/solutions/healthcare",
+      "role": "other",
+      "fetchMethod": "html",
+      "retrieved": "2026-12-11",
+      "status": "active",
+      "notes": "States \"SOC 2, ISO 27001, ISO 27701, and HIPAA compliant, with audit logs for every user action\" and \"PHI protection, HIPAA compliant\", and carries HIPAA compliance badges. No BAA, BAA process or trust-centre link appears on it."
     }
   ],
   "matrix": [
@@ -102,7 +111,7 @@
       "training": "Not used for training without separate consent; the docs say standard API calls are never used for training",
       "retention": "Not stated for real-time calls; async results 30 days; stored per service otherwise",
       "zdr": "No named programme; the Terms say Input/Output is not stored except as needed to operate the service",
-      "hipaa": "Claimed as HIPAA compliant with no BAA published",
+      "hipaa": "Claimed as HIPAA compliant (FAQ certification claim plus HIPAA badges on the healthcare page) with no BAA published or described, so the row records hipaaBaa as silent",
       "notes": "Processed in the global region, which the docs do not map to a location; hosting and inference run on US cloud providers plus Korean inference partners.",
       "sourceUrl": "https://www.upstage.ai/terms-of-service"
     },
@@ -210,7 +219,7 @@
     {
       "topic": "No public DPA",
       "severity": "gap",
-      "summary": "The FAQ says Upstage provides data processing agreements, but no DPA URL appears in the Terms, the privacy policy, the site legal pages or the documentation index. Its content and subprocessor objection rights cannot be checked.",
+      "summary": "The FAQ says Upstage provides data processing agreements, and it also says Upstage is certified for HIPAA; the healthcare page carries HIPAA compliance badges. But no DPA or BAA URL appears in the Terms, the privacy policy, the site legal pages or the documentation, and no page describes a BAA process, which is why the row records hipaaBaa as silent.",
       "quote": "We follow GDPR principles and provide data processing agreements (DPAs), support data export, and honor deletion requests.",
       "docSource": "https://console.upstage.ai/docs/resources/faq.md",
       "contractSource": "https://console.upstage.ai/docs/resources/faq.md"
@@ -256,6 +265,19 @@
     ]
   },
   "changelog": [
+    {
+      "date": "2026-12-11",
+      "title": "HIPAA is claimed, but no BAA is published",
+      "summary": "The docs FAQ says Upstage is certified for HIPAA and the healthcare page says HIPAA compliant with badges, but no BAA or BAA request path appears in the Terms, the privacy policy, the documentation or the healthcare page; upstage.ai/trust redirects to a 404 and trust.upstage.ai does not resolve. The row already said hipaaBaa was omitted for that reason, so the structured value moves from available to silent to match.",
+      "sourceUrl": "https://console.upstage.ai/docs/resources/faq.md",
+      "quotes": [
+        {
+          "label": "FAQ, HIPAA certification claim",
+          "text": "Upstage is certified for SOC 2, HIPAA, and ISO/IEC 27001 & 27701, ensuring our systems meet rigorous international standards for information security and privacy."
+        }
+      ],
+      "comparedTo": "2026-12-10"
+    },
     {
       "date": "2026-12-10",
       "title": "New terms with US arbitration, Contributor mode, and a Korea-only endpoint",

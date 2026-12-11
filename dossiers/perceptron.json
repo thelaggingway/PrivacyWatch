@@ -1,6 +1,6 @@
 {
   "providerId": "perceptron",
-  "lastUpdated": "2026-12-10",
+  "lastUpdated": "2026-12-11",
   "summary": "Perceptron sells vision-language models for physical AI through one chat completions API at api.perceptron.inc, plus services for object detection and first-person video annotation. Its Terms of Use and Privacy Policy were both updated on July 10, 2026. The Consumer Use License governs every customer unless Perceptron designates an Enterprise Evaluation or Enterprise Production License, and under it the customer grants Perceptron \"a perpetual, irrevocable, worldwide, royalty-free license to use Customer Data and Customer Inputs to develop, train, test, validate, improve, and operate the AI\". The Privacy Policy limits that consumer training to data \"handled only in aggregated and anonymized form\", and the enterprise licences prohibit training foundation or customer-facing models without the customer's prior consent in writing. No consumer opt-out is stated: the only route to a no-training commitment is an enterprise licence. Service Data, including inputs, outputs and logs, is kept no longer than 30 days unless law, disputes, agreements, a security investigation or their own documentation require longer, and reduced or zero retention is available on request subject to approval. Media uploaded to the Files API has no published expiry. The row is High Risk: training is named and on by default under the consumer licence, and the only way out is a negotiated enterprise licence. The aggregated-and-anonymized condition limits how data is used, not whether it is used for training.",
   "corporate": {
     "entity": "Perceptron AI Inc. in the Terms of Use; the Privacy Policy says Perceptron, Inc. and the site footer reads © Perceptron Inc.",
@@ -107,7 +107,7 @@
     {
       "topic": "The ToS licences consumer data for training; the Privacy Policy limits it to aggregated, anonymized data",
       "severity": "conflict",
-      "summary": "The Consumer Use License grants a perpetual, irrevocable licence to use Customer Data and Customer Inputs to train and improve the AI, with no aggregation condition. The Privacy Policy describes the same consumer use but adds that data must be \"handled only in aggregated and anonymized form\". Both documents address training and they disagree about the form the training data may take, so the row records a conflict instead of an on-by-default rating. The licence is the broader instrument and is the one a customer agrees to.",
+      "summary": "The Consumer Use License grants a perpetual, irrevocable licence to use Customer Data and Customer Inputs to train and improve the AI, with no aggregation condition. The Privacy Policy describes the same consumer use but adds that data must be \"handled only in aggregated and anonymized form\". Both documents permit training and disagree only about the form the training data may take. The row therefore records training as on, not conflicting, and notes the aggregated-and-anonymized condition as a limit on how the data may be used. The licence is the broader instrument and is the one a customer agrees to.",
       "quote": "For Customers using a Consumer Use License, Customer grants Perceptron a perpetual, irrevocable, worldwide, royalty-free license to use Customer Data and Customer Inputs to develop, train, test, validate, improve, and operate the AI and the Perceptron Services.",
       "contractSource": "https://www.perceptron.inc/terms-of-use",
       "docSource": "https://www.perceptron.inc/privacy-policy"
@@ -170,6 +170,13 @@
     ]
   },
   "changelog": [
+    {
+      "date": "2026-12-11",
+      "title": "Gap text matches the row: training on, not conflicting",
+      "summary": "The row has recorded training as on since v1.26.0 and says both documents permit training, with the Privacy Policy conditioning only the form the data may take. The gap summary still described a conflict, so it is rewritten to match. Text only; no re-research and no value change.",
+      "sourceUrl": "https://www.perceptron.inc/terms-of-use",
+      "comparedTo": "2026-12-10"
+    },
     {
       "date": "2026-12-10",
       "title": "Terms and Privacy Policy reissued July 10, 2026; retention and ZDR wording replaced",

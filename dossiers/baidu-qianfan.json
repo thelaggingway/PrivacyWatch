@@ -1,6 +1,6 @@
 {
   "providerId": "baidu-qianfan",
-  "lastUpdated": "2026-12-10",
+  "lastUpdated": "2026-12-11",
   "summary": "Baidu's international Qianfan API sits on two documents that pull in opposite directions. The Baidu AI Cloud International Product and Service Terms, updated 2 September 2025, authorise Baidu to use and store AI Content to 'develop, enhance, and improve AI services and their underlying technologies' and to use non-personal AI Content to enhance its machine learning and AI technologies, with storage in data centres outside your region. The Qianfan User Agreement, updated 25 March 2026, says inputs and outputs are used only to perform your service requirements and that Baidu 'will not conduct any unauthorized use and disclosure'. Product Terms §1.1 makes a supplementary agreement win where the two conflict, so the narrower Qianfan text should govern inference traffic, yet the broader grant remains in the published set and no sentence anywhere says the models are not trained on inputs. Neither document gives an API retention period; the User Agreement disclaims any storage obligation. The international Privacy Policy adds a location fact the row did not carry: part of the personal data is stored on servers in China. Training is permitted with no documented opt-out, and the wording is improvement rather than a named training permission, which keeps the row at Caution.",
   "corporate": {
     "entity": "Baidu Holdings Limited",
@@ -64,7 +64,7 @@
     {
       "label": "Qianfan inference APIs (international)",
       "processor": "Baidu Holdings Limited (Hong Kong), with processing by affiliates and partners in other jurisdictions",
-      "training": "Conflicting. The Qianfan User Agreement §5.1(6) says inputs and outputs are your data, used only under your account, and that 'except for performing your service requirements, we will not conduct any unauthorized use and disclosure'. The Product and Service Terms §3A.3.1 authorise use and storage of AI Content 'to develop, enhance, and improve AI services and their underlying technologies', and §3A.3.2 authorises non-personal AI Content to 'enhance the machine learning and AI technologies'. §1.1 makes the Qianfan agreement prevail where the two conflict, but the broader grant is still published and neither document names model training.",
+      "training": "Permitted. The Qianfan User Agreement §5.1(6) says inputs and outputs are your data, used only under your account, and that 'except for performing your service requirements, we will not conduct any unauthorized use and disclosure'. The Product and Service Terms §3A.3.1 authorise use and storage of AI Content 'to develop, enhance, and improve AI services and their underlying technologies', and §3A.3.2 authorises non-personal AI Content to 'enhance the machine learning and AI technologies'. §1.1 makes the Qianfan agreement prevail where the two conflict, but the broader improvement grant is still published and neither document names model training, so the row records training as permitted.",
       "retention": "No period. The User Agreement says Baidu has no obligation to store, maintain or provide copies of Your Content, and the Privacy Policy keeps personal data while the account exists. Nothing states how long a completed inference request or its output is kept.",
       "zdr": "Not documented. No zero-retention tier, parameter or separate agreement is published, and the storage disclaimer is not a deletion commitment.",
       "hipaa": "No BAA or health-data addendum is published; the product terms put the compliance burden for end-user data on the customer.",
@@ -146,6 +146,13 @@
     "namedVendors": []
   },
   "changelog": [
+    {
+      "date": "2026-12-11",
+      "title": "Matrix records training as permitted, not conflicting",
+      "summary": "The row records training as permitted: the product terms grant an improvement use of AI Content, the Qianfan agreement limits use to performing the service, §1.1 makes the Qianfan agreement prevail, and neither names model training. The matrix cell still said Conflicting; it now matches the row. Text only; no re-research and no value change.",
+      "sourceUrl": "https://intl.cloud.baidu.com/en/doc/Agreements/s/bmesahnjh-intl-en",
+      "comparedTo": "2026-12-10"
+    },
     {
       "date": "2026-12-10",
       "title": "Two agreements grant and restrict improvement use of the same inputs",
