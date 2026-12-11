@@ -5,6 +5,7 @@ import { fileURLToPath } from 'url';
 import { buildManifest } from './lib/manifest.mjs';
 import { logoMap } from './lib/logos.mjs';
 import { renderBrief, renderSitemap } from './lib/briefs.mjs';
+import { renderHome, renderNotFound, renderLlmsTxt, renderBriefMarkdown } from './lib/site.mjs';
 import { loadDossiers } from './lib/dossiers.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
@@ -12,7 +13,7 @@ const root = path.join(__dirname, '..');
 const dist = path.join(root, 'dist');
 
 const FILES = [
-  'index.html',
+  'compare.html',
   'api-docs.html',
   'providers.json',
   'robots.txt',
@@ -39,7 +40,7 @@ function injectLogoMap(html) {
   const json = JSON.stringify(logoMap());
   const needle = /const LOGO_MAP = \/\*LOGO_MAP\*\/[\s\S]*?;/;
   if (!needle.test(html)) {
-    console.error('Failed to inject LOGO_MAP into index.html (marker missing)');
+    console.error('Failed to inject LOGO_MAP into compare.html (marker missing)');
     process.exit(1);
   }
   return html.replace(needle, `const LOGO_MAP = /*LOGO_MAP*/ ${json};`);
@@ -51,7 +52,7 @@ for (const file of FILES) {
     console.error(`Missing required file: ${file}`);
     process.exit(1);
   }
-  if (file === 'index.html') {
+  if (file === 'compare.html') {
     fs.writeFileSync(path.join(dist, file), injectLogoMap(fs.readFileSync(src, 'utf-8')));
   } else {
     fs.copyFileSync(src, path.join(dist, file));
@@ -92,9 +93,17 @@ for (const p of providers) {
   const siblings = siblingsByName.get(p.name) || [];
   const briefMeta = { lastUpdated: dataset.meta?.lastUpdated, siblings };
   fs.writeFileSync(path.join(briefsDir, `${p.id}.html`), renderBrief(p, briefMeta, dossiers.get(p.id) ?? null));
+  fs.writeFileSync(path.join(briefsDir, `${p.id}.md`), renderBriefMarkdown(p, briefMeta, dossiers.get(p.id) ?? null));
 }
+
+// Directory home page, llms.txt and 404, all static so agents read them without JavaScript.
+const siteMeta = { lastUpdated: dataset.meta?.lastUpdated, version: dataset.meta?.version };
+fs.writeFileSync(path.join(dist, 'index.html'), renderHome(providers, siteMeta));
+fs.writeFileSync(path.join(dist, '404.html'), renderNotFound(siteMeta));
+const llmsIntro = fs.readFileSync(path.join(root, 'llms-intro.md'), 'utf-8');
+fs.writeFileSync(path.join(dist, 'llms.txt'), renderLlmsTxt(providers, siteMeta, llmsIntro));
 
 // Sitemap is generated here so it always covers the tracker plus every brief page.
 fs.writeFileSync(path.join(dist, 'sitemap.xml'), renderSitemap(providers, { lastUpdated: dataset.meta?.lastUpdated }));
 
-console.log(`Built production artifact in dist/ (${FILES.length} files + ${DIRS.length} dirs, ${providers.length} briefs, ${dossiers.size} deep dossiers, watch manifest: ${manifest.urls.length} distinct URLs)`);
+console.log(`Built production artifact in dist/ (${FILES.length} files + ${DIRS.length} dirs, home + 404 + llms.txt, ${providers.length} briefs + Markdown twins, ${dossiers.size} deep dossiers, watch manifest: ${manifest.urls.length} distinct URLs)`);

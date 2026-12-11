@@ -6,7 +6,7 @@ Specifically within Amp environments, reusable global skills may be available un
 
 ## What this repo is
 
-PrivacyWatch tracks data privacy, retention, and model-training practices for 113 LLM provider surfaces (91 families): a static Cloudflare Pages site (`index.html`, vanilla JS/CSS) plus a public read-only JSON API at `/api/v1` (Pages Functions under `functions/`). Data licence CC BY 4.0 (`LICENSE-DATA.md`), code MIT (`LICENSE`).
+PrivacyWatch tracks data privacy, retention, and model-training practices for 113 LLM provider surfaces (91 families): a static Cloudflare Pages site (generated Directory home page, `compare.html` table, vanilla JS/CSS) plus a public read-only JSON API at `/api/v1` (Pages Functions under `functions/`). Data licence CC BY 4.0 (`LICENSE-DATA.md`), code MIT (`LICENSE`).
 
 ## Key files
 
@@ -15,7 +15,9 @@ PrivacyWatch tracks data privacy, retention, and model-training practices for 11
 | `providers.json` | The dataset — source of truth. Do not edit provider data without a research-backed reason. |
 | `providers.schema.json` | JSON schema for rows (mirrors the vocabularies). |
 | `scripts/lib/v2-fields.mjs` | Structured-field vocabularies (`VOCAB`) and validation/evidence rules — the source of truth for allowed values. |
-| `scripts/lib/briefs.mjs` | Per-provider brief pages (`/p/<id>`) and the sitemap, generated at build. |
+| `scripts/lib/briefs.mjs` | Per-provider brief pages (`/p/<id>`, with JSON-LD) and the sitemap, generated at build. |
+| `scripts/lib/site.mjs` | Directory home page (`/`), `/llms.txt`, Markdown briefs (`/p/<id>.md`) and `404.html`, generated at build. |
+| `compare.html`, `llms-intro.md` | The full comparison table at `/compare`; the hand-written top of `/llms.txt`. |
 | `scripts/lib/api.mjs` | API summaries/filters — shared by the `/api/v1` Pages Function and the build. |
 | `functions/` | Pages Functions: `/api/v1` (providers, meta, openapi) and `/api/search`. |
 | `worker/` | Watcher Worker: checks policy URLs on cron (3×/day) and reports changes to issue #2. |

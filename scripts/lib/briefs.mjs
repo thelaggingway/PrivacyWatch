@@ -1,7 +1,7 @@
 // Per-provider brief pages. Pure functions: rows in, HTML strings out. No I/O.
 //
 // One static page per providers.json row, generated at build into dist/p/{id}.html
-// and served at /p/{id}. The look matches index.html (same CSS variables, Inter,
+// and served at /p/{id}. The look matches compare.html (same CSS variables, Inter,
 // localStorage/data-theme theme toggle).
 
 import { EVIDENCE_FIELDS } from './v2-fields.mjs';
@@ -9,8 +9,8 @@ import { logoMap } from './logos.mjs';
 
 export const SITE = 'https://privacywatch.wyrdwerk.com';
 
-// Same badge colours/labels as index.html.
-const RATING = {
+// Same badge colours/labels as compare.html.
+export const RATING = {
   clean: { emoji: '🟢', label: 'Clean' },
   guarded: { emoji: '🟡', label: 'Guarded' },
   caution: { emoji: '🟠', label: 'Caution' },
@@ -274,14 +274,14 @@ const EVIDENCE_TITLE = {
   incidents: 'Incidents',
 };
 
-const GAP_SEVERITY = {
+export const GAP_SEVERITY = {
   conflict: { label: 'Conflict', cls: 'badge-high-risk', cardCls: 'gap-conflict' },
   gap: { label: 'Contract gap', cls: 'badge-caution', cardCls: 'gap-gap' },
   'carve-out': { label: 'Carve-out', cls: 'badge-guarded', cardCls: 'gap-carve-out' },
   'undefined-term': { label: 'Undefined term', cls: 'badge-unverified', cardCls: 'gap-term' },
 };
 
-const LIST_TYPE_LABEL = {
+export const LIST_TYPE_LABEL = {
   public: { label: 'Public list', cls: 'badge-clean' },
   'on-request': { label: 'Available on request', cls: 'badge-guarded' },
   silent: { label: 'Not disclosed', cls: 'badge-unverified' },
@@ -629,11 +629,44 @@ function head(row, meta) {
   <meta property="og:url" content="${attr(canonical)}" />
   <meta name="twitter:card" content="summary" />
   <meta name="theme-color" content="#F8F5F0" />
+  <link rel="alternate" type="text/markdown" href="/p/${attr(row.id)}.md" />
+  <link rel="alternate" type="application/json" href="/api/v1/providers/${attr(row.id)}" />
+  <link rel="describedby" href="/llms.txt" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />`;
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script type="application/ld+json">${jsonLd(briefJsonLd(row, site))}</script>`;
 }
 
-const THEME_SCRIPT = `  <script>
+// Escapes "<" so a value can never close the surrounding <script> element.
+export function jsonLd(value) {
+  return JSON.stringify(value).replace(/</g, '\\u003c');
+}
+
+// schema.org Dataset for one row, pointing agents at its JSON and Markdown forms.
+export function briefJsonLd(row, site = SITE) {
+  const rating = RATING[row.rating]?.label ?? row.rating;
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'Dataset',
+    name: `${row.name} ${row.surface}: privacy and data use`,
+    description: `${rating}. ${plainEnglish(row).join('. ')}.`,
+    url: `${site}/p/${row.id}`,
+    identifier: row.id,
+    dateModified: row.sourceDate,
+    keywords: [row.name, row.surface, row.categoryLabel, rating, 'LLM privacy', 'data retention', 'model training'],
+    isAccessibleForFree: true,
+    license: 'https://creativecommons.org/licenses/by/4.0/',
+    isPartOf: { '@type': 'Dataset', name: 'PrivacyWatch', url: `${site}/` },
+    creator: { '@type': 'Organization', name: 'WyrdWerk', url: 'https://wyrdwerk.com' },
+    citation: [row.sourceUrl, row.privacyUrl].filter(Boolean),
+    distribution: [
+      { '@type': 'DataDownload', encodingFormat: 'application/json', contentUrl: `${site}/api/v1/providers/${row.id}` },
+      { '@type': 'DataDownload', encodingFormat: 'text/markdown', contentUrl: `${site}/p/${row.id}.md` },
+    ],
+  };
+}
+
+export const THEME_SCRIPT = `  <script>
     (function () {
       try {
         var t = localStorage.getItem('pw-theme');
@@ -644,7 +677,7 @@ const THEME_SCRIPT = `  <script>
     })();
   </script>`;
 
-const HEADER = `<!-- HEADER -->
+export const HEADER = `<!-- HEADER -->
 <header class="header">
   <div class="header-inner">
     <a href="/" class="logo">
@@ -655,7 +688,9 @@ const HEADER = `<!-- HEADER -->
       <span class="logo-wordmark">Privacy<span>Watch</span></span>
     </a>
     <div class="header-meta">
-      <a href="/">All providers</a>
+      <a href="/">Directory</a>
+      <a href="/compare">Compare</a>
+      <a href="/api-docs">API</a>
       <a href="https://github.com/thelaggingway/PrivacyWatch" target="_blank" rel="noopener">GitHub ↗</a>
       <button type="button" class="theme-toggle" id="themeToggle" aria-label="Switch to light mode" title="Switch theme">
         <svg class="icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M21 14.3A9 9 0 1 1 9.7 3 7 7 0 0 0 21 14.3z"/></svg>
@@ -665,7 +700,7 @@ const HEADER = `<!-- HEADER -->
   </div>
 </header>`;
 
-const THEME_JS = `<script>
+export const THEME_JS = `<script>
 (function () {
   function currentTheme() {
     return document.documentElement.dataset.theme === 'dark' ? 'dark' : 'light';
@@ -689,12 +724,12 @@ const THEME_JS = `<script>
 })();
 </script>`;
 
-const STYLE = `<style>
+export const STYLE = `<style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
     :root {
       color-scheme: light;
-      /* WyrdWerk light palette — shared with index.html */
+      /* WyrdWerk light palette — shared with compare.html */
       --bg: #F8F5F0;
       --surface: #FFFFFF;
       --surface-hover: #F3F7FB;
@@ -1037,6 +1072,7 @@ export function renderSitemap(providers, meta = {}) {
   const site = meta.site || SITE;
   const rootLastmod = meta.lastUpdated || '';
   const urls = [`  <url>\n    <loc>${escapeHtml(site)}/</loc>\n    <lastmod>${escapeHtml(rootLastmod)}</lastmod>\n    <changefreq>weekly</changefreq>\n    <priority>1.0</priority>\n  </url>`];
+  urls.push(`  <url>\n    <loc>${escapeHtml(site)}/compare</loc>\n    <lastmod>${escapeHtml(rootLastmod)}</lastmod>\n    <changefreq>weekly</changefreq>\n    <priority>0.8</priority>\n  </url>`);
   urls.push(`  <url>\n    <loc>${escapeHtml(site)}/api-docs</loc>\n    <lastmod>${escapeHtml(rootLastmod)}</lastmod>\n    <changefreq>monthly</changefreq>\n    <priority>0.5</priority>\n  </url>`);
   for (const p of providers) {
     urls.push(`  <url>\n    <loc>${escapeHtml(site)}/p/${escapeHtml(p.id)}</loc>\n    <lastmod>${escapeHtml(p.sourceDate || rootLastmod)}</lastmod>\n    <changefreq>monthly</changefreq>\n    <priority>0.6</priority>\n  </url>`);

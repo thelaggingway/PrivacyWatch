@@ -3,17 +3,19 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>PrivacyWatch — LLM Data Privacy Tracker</title>
+  <title>Compare all providers — PrivacyWatch</title>
   <meta name="description" content="Compare data privacy, retention, and model training policies across major LLM providers, inference APIs, and AI coding tools." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="canonical" href="https://privacywatch.wyrdwerk.com" />
-  <meta property="og:title" content="PrivacyWatch — LLM Data Privacy Tracker" />
+  <link rel="canonical" href="https://privacywatch.wyrdwerk.com/compare" />
+  <link rel="describedby" href="/llms.txt" />
+  <link rel="alternate" type="application/json" href="/providers.json" />
+  <meta property="og:title" content="Compare all providers — PrivacyWatch" />
   <meta property="og:description" content="Compare data privacy, retention, and model training policies across major LLM providers, inference APIs, and AI coding tools." />
   <meta property="og:type" content="website" />
-  <meta property="og:url" content="https://privacywatch.wyrdwerk.com" />
+  <meta property="og:url" content="https://privacywatch.wyrdwerk.com/compare" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="PrivacyWatch — LLM Data Privacy Tracker" />
+  <meta name="twitter:title" content="Compare all providers — PrivacyWatch" />
   <meta name="twitter:description" content="Compare data privacy, retention, and model training policies across major LLM providers, inference APIs, and AI coding tools." />
   <meta name="theme-color" content="#F8F5F0" />
   <script>
@@ -25,22 +27,6 @@
         document.documentElement.dataset.theme = 'light';
       }
     })();
-  </script>
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "Dataset",
-    "name": "PrivacyWatch — LLM Data Privacy Tracker",
-    "description": "Data privacy, retention, and model training policies for 113 tracked provider surfaces across 4 categories (US Frontier, Chinese, Inference, Coding Tools). Tracks training use, retention, zero data retention, and data location.",
-    "url": "https://privacywatch.wyrdwerk.com",
-    "dateModified": "2026-09-30",
-    "keywords": ["LLM", "AI", "data retention", "privacy", "training data", "ZDR", "model training"],
-    "creator": {
-      "@type": "Organization",
-      "name": "WyrdWerk",
-      "url": "https://wyrdwerk.com"
-    }
-  }
   </script>
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
@@ -228,6 +214,8 @@
     /* ── FOOTER ── */
     footer { border-top: 1px solid var(--border); background: var(--surface); margin-top: 0; }
     .footer-inner { max-width: 1280px; margin: 0 auto; padding: 20px 24px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
+    .provider-link { color: inherit; text-decoration: none; }
+    .provider-link:hover { color: var(--accent); text-decoration: underline; }
     .footer-left { font-size: 12px; color: var(--text-muted); }
     .footer-left a { color: var(--text-muted); text-decoration: none; }
     .footer-left a:hover { color: var(--accent); }
@@ -329,6 +317,8 @@
     </a>
     <div class="header-meta">
       <span id="lastUpdated">Updated Sep 30, 2026</span>
+      <a href="/">Directory</a>
+      <a href="/api-docs">API</a>
       <a href="https://github.com/thelaggingway/PrivacyWatch" target="_blank" rel="noopener">GitHub ↗</a>
       <button type="button" class="theme-toggle" id="themeToggle" aria-label="Switch to light mode" title="Switch theme">
         <svg class="icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M21 14.3A9 9 0 1 1 9.7 3 7 7 0 0 0 21 14.3z"/></svg>
@@ -340,7 +330,7 @@
 
 <!-- HERO -->
 <div class="hero">
-  <h1>PrivacyWatch</h1>
+  <h1>Compare all providers</h1>
   <p id="heroText">Track data retention, training use, and zero-data-retention policies across major LLM providers, inference APIs, and AI coding tools.</p>
 </div>
 
@@ -352,7 +342,7 @@
       <div class="legend-item"><div class="legend-dot" style="background:#16a34a"></div>Clean — training off, ZDR available</div>
       <div class="legend-item"><div class="legend-dot" style="background:#ca8a04"></div>Guarded — safe with caveats</div>
       <div class="legend-item"><div class="legend-dot" style="background:#ea580c"></div>Caution — training on, vague retention, or opaque docs</div>
-      <div class="legend-item"><div class="legend-dot" style="background:#dc2626"></div>High Risk — data in China, breach, or gov bans</div>
+      <div class="legend-item"><div class="legend-dot" style="background:#dc2626"></div>High Risk — training on with a weak opt-out, a breach, or a government ban</div>
       <div class="legend-item"><div class="legend-dot" style="background:#94a3b8"></div>Unverified — docs never address API data</div>
     </div>
   </div>
@@ -689,7 +679,7 @@ function render() {
         <div class="provider-cell">
           <div class="provider-icon">${providerLogo(p.name)}</div>
           <div class="provider-info">
-            <div class="provider-name" title="${pName}">${pName}</div>
+            <div class="provider-name" title="${pName}"><a href="/p/${escapeHtml(p.id)}" class="provider-link" onclick="event.stopPropagation()">${pName}</a></div>
             <div class="provider-surface">${surfaceBadge(p.surfaceType, p.surface)}</div>
           </div>
         </div>
@@ -713,7 +703,7 @@ function render() {
           </div>
           ${p.incident && pIncidentDetail ? `<div class="detail-incident"><strong>🚩 Confirmed Incident / Government Action</strong>${pIncidentDetail}</div>` : ''}
           ${pNotes ? `<div class="detail-notes">📌 ${pNotes}</div>` : ''}
-          <div style="margin-top:10px;"><a class="source-link" href="/p/${escapeHtml(p.id)}" onclick="event.stopPropagation()">Full brief →</a></div>
+          <div style="margin-top:10px;"><a class="source-link" href="/p/${escapeHtml(p.id)}" onclick="event.stopPropagation()">Open full dossier →</a></div>
           <div class="detail-source-footer">
             Primary Source: <a class="source-link" href="${pSourceUrl}" target="_blank" rel="noopener noreferrer">${pSourceUrl}</a> — Verified ${pSourceDate}
             ${pRelatedUrls ? `<div style="margin-top:4px;">Related: ${pRelatedUrls.map(u => `<a class="source-link" href="${escapeHtml(u)}" target="_blank" rel="noopener">${escapeHtml(u)}</a>`).join(' · ')}</div>` : ''}

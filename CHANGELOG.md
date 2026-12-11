@@ -3,6 +3,18 @@
 All policy changes, new providers, and corrections are logged here.
 Format: `[YYYY-MM-DD] Provider — what changed — source`
 
+## v1.30.0 — 2026-12-11
+
+**Lighter home page and agent-readable site.** No provider data or ratings change.
+
+- **Directory home page.** `/` is now a static directory of every provider family, grouped by category, with rating chips per surface and a one-line summary generated from the structured fields (training, retention, ZDR). Provider names and chips link straight to `/p/<id>`. Search and category tabs filter it in the browser; the page works without JavaScript.
+- **`/compare`.** The previous full table moved here unchanged, except that provider names now link to their dossier and the expanded row says "Open full dossier".
+- **`/llms.txt`.** Generated at build from `providers.json` plus a hand-written intro in `llms-intro.md`: rating and training-value guide, data/API links, and one entry per surface linking to its Markdown brief.
+- **`/p/<id>.md`.** A Markdown copy of every brief and deep dossier, generated from the same sources as the HTML page.
+- **JSON-LD and link tags.** Each brief carries schema.org `Dataset` JSON-LD and `<link rel="alternate">`/`<link rel="describedby">` tags pointing at its Markdown, JSON and `llms.txt` forms.
+- **Real 404s.** Unknown URLs now return a 404 page instead of the home page.
+- **Legend fix.** The rating key no longer says "High Risk — data in China"; it now matches the rule since v1.27.0 (training on with a weak opt-out, a breach, or a government ban).
+
 ## v1.29.0 — 2026-12-11
 
 **Wave 11: five coding-agent providers, seven new surfaces, each with a deep dossier.** Coverage is now 113 surfaces across 91 families. All sources retrieved 2026-12-11.

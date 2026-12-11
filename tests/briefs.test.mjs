@@ -137,11 +137,12 @@ test('incident background renders inside the Incidents section', () => {
   assert.ok(bare.includes('Mar 2023: something happened.'));
 });
 
-test('sitemap lists the tracker root, /api-docs and every brief page', () => {
+test('sitemap lists the tracker root, /compare, /api-docs and every brief page', () => {
   const xml = renderSitemap(rows, meta);
   const locs = [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
   assert.ok(locs.includes(`${SITE}/api-docs`));
-  assert.equal(locs.length, 2 + rows.length);
+  assert.ok(locs.includes(`${SITE}/compare`));
+  assert.equal(locs.length, 3 + rows.length);
   assert.equal(locs[0], `${SITE}/`);
   for (const row of rows) {
     assert.ok(locs.includes(`${SITE}/p/${row.id}`), `${row.id}: missing from sitemap`);
