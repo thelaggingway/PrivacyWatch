@@ -144,6 +144,10 @@ Semantic search over the archived policy corpus (privacy policies, ToS, DPAs beh
 - `400` — `{"error": "missing q parameter"}`
 - `502` — embedding or index errors: `{"error": "embedding failed"}` / `{"error": "internal error"}`
 
+### `GET /llms.txt` and `GET /p/{id}.md`
+
+Agent-readable pages, generated at build. [`/llms.txt`](https://llmstxt.org) gives a short guide to the ratings and training values, then lists every surface with its rating and a one-line summary, linking to `/p/{id}.md`: the Markdown copy of that surface's brief and deep dossier (tier matrix, contract gaps, subprocessors, policy changes, evidence quotes). Each HTML brief at `/p/{id}` links to both through `<link rel="alternate" type="text/markdown">` and `<link rel="describedby">`, and carries schema.org `Dataset` JSON-LD. Unknown paths return `404`.
+
 ### `GET /providers.json`
 
 The full raw dataset — `meta` plus all 113 complete provider rows. Same data the API reads, served as a static file. Use it for bulk processing or offline analysis; use the API for filtered/point queries. CORS-enabled, cached for an hour.

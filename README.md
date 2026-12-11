@@ -41,7 +41,11 @@ Vocabularies are defined in [`scripts/lib/v2-fields.mjs`](./scripts/lib/v2-field
 
 (Crof AI was removed from the dataset in v1.9.0 as defunct; its snapshot stays in `policies/` for the record.)
 
-**Provider briefs:** every row has its own page at `/p/<id>` (e.g. [/p/openai-api](https://privacywatch.wyrdwerk.com/p/openai-api)) with a plain-English summary, the evidence quotes and incidents.
+**Site:** the home page is a directory of every provider family, grouped by category, with a one-line summary generated from the structured fields; [/compare](https://privacywatch.wyrdwerk.com/compare) keeps the full side-by-side table.
+
+**Provider briefs:** every row has its own page at `/p/<id>` (e.g. [/p/openai-api](https://privacywatch.wyrdwerk.com/p/openai-api)) with a plain-English summary, the deep dossier, the evidence quotes and incidents.
+
+**For agents:** [/llms.txt](https://privacywatch.wyrdwerk.com/llms.txt) lists every surface with its rating and links to a Markdown copy of each brief at `/p/<id>.md`. Brief pages carry schema.org Dataset JSON-LD and `<link rel="alternate">` tags pointing at their Markdown and JSON forms. All of it is generated at build from `providers.json` and `dossiers/`; only the top of `llms.txt` is hand-written, in `llms-intro.md`.
 
 Public dataset: [`providers.json`](./providers.json) · Schema: [`providers.schema.json`](./providers.schema.json) · API: [`/api/v1`](#api) · Licence: CC BY 4.0
 

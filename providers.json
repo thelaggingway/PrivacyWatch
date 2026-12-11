@@ -1,7 +1,7 @@
 {
   "meta": {
     "lastUpdated": "2026-12-11",
-    "version": "1.29.0",
+    "version": "1.30.0",
     "description": "PrivacyWatch — LLM data privacy, retention, and model training tracker",
     "maintainer": "WyrdWerk (github.com/thelaggingway/PrivacyWatch)",
     "license": "CC-BY-4.0",

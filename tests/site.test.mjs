@@ -1,0 +1,78 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { renderHome, renderLlmsTxt, renderBriefMarkdown, renderNotFound } from '../scripts/lib/site.mjs';
+import { renderBrief, SITE } from '../scripts/lib/briefs.mjs';
+import { loadDossiers } from '../scripts/lib/dossiers.mjs';
+
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
+const root = path.join(__dirname, '..');
+const dataset = JSON.parse(fs.readFileSync(path.join(root, 'providers.json'), 'utf-8'));
+const rows = dataset.providers;
+const meta = { lastUpdated: dataset.meta.lastUpdated, version: dataset.meta.version };
+const intro = fs.readFileSync(path.join(root, 'llms-intro.md'), 'utf-8');
+const dossiers = loadDossiers(root);
+
+const ldBlocks = (html) => [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map((m) => JSON.parse(m[1]));
+
+test('home page lists every provider and links every surface without running JavaScript', () => {
+  const html = renderHome(rows, meta);
+  const markup = html.replace(/<script[\s\S]*?<\/script>/g, '');
+  for (const row of rows) {
+    assert.ok(markup.includes(`href="/p/${row.id}"`), `${row.id}: no link on the home page`);
+  }
+  for (const name of new Set(rows.map((r) => r.name))) {
+    const escaped = name.replace(/&/g, '&amp;');
+    assert.ok(markup.includes(`>${escaped}</a>`), `${name}: name missing from the home page`);
+  }
+  assert.ok(html.includes('href="/compare"'));
+  const [ld] = ldBlocks(html);
+  assert.equal(ld.dateModified, meta.lastUpdated);
+  assert.ok(!html.includes('data in China'), 'legend must not say China storage alone is High Risk');
+});
+
+test('llms.txt follows the spec order and links a Markdown brief for every surface', () => {
+  const txt = renderLlmsTxt(rows, meta, intro);
+  const lines = txt.split('\n');
+  assert.equal(lines[0], '# PrivacyWatch', 'H1 must come first');
+  const firstH2 = lines.findIndex((l) => l.startsWith('## '));
+  assert.ok(lines.slice(1, firstH2).some((l) => l.startsWith('> ')), 'summary blockquote must precede the sections');
+  assert.ok(!lines.slice(1).some((l) => l.startsWith('# ')), 'only one H1');
+  for (const row of rows) {
+    const link = `](${SITE}/p/${row.id}.md)`;
+    const hits = lines.filter((l) => l.includes(link));
+    assert.equal(hits.length, 1, `${row.id}: expected exactly one llms.txt entry`);
+    assert.ok(lines.indexOf(hits[0]) > firstH2, `${row.id}: entry must sit in an H2 file-list section`);
+  }
+});
+
+test('every Markdown brief renders its evidence and dossier with no undefined values', () => {
+  for (const row of rows) {
+    const md = renderBriefMarkdown(row, meta, dossiers.get(row.id) ?? null);
+    assert.ok(md.startsWith(`# ${row.name}`), `${row.id}: missing title`);
+    assert.ok(!/\bundefined\b|\[object Object\]|: null\b/.test(md), `${row.id}: leaked an empty value`);
+    for (const e of row.evidence ?? []) {
+      if (e.quote) assert.ok(md.includes(e.quote.replace(/\s+/g, ' ').trim()), `${row.id}: missing evidence quote for ${e.field}`);
+    }
+    if (dossiers.has(row.id)) assert.ok(md.includes('## Overview'), `${row.id}: dossier summary missing`);
+  }
+});
+
+test('brief JSON-LD parses, points at the Markdown and JSON forms, and cannot close its script tag', () => {
+  const row = structuredClone(rows.find((r) => r.id === 'capy'));
+  row.surface = 'Evil </script><script>alert(1)</script>';
+  const html = renderBrief(row, meta, null);
+  assert.ok(!html.includes('</script><script>alert(1)'), 'raw value escaped its script element');
+  const [ld] = ldBlocks(html);
+  assert.equal(ld.identifier, 'capy');
+  assert.deepEqual(ld.distribution.map((d) => d.contentUrl), [`${SITE}/api/v1/providers/capy`, `${SITE}/p/capy.md`]);
+  assert.ok(html.includes('<link rel="alternate" type="text/markdown" href="/p/capy.md" />'));
+});
+
+test('404 page is not indexed and links back to the directory', () => {
+  const html = renderNotFound(meta);
+  assert.ok(html.includes('noindex'));
+  assert.ok(html.includes('href="/"'));
+});

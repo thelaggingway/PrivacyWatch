@@ -331,6 +331,9 @@ curl "https://privacywatch.wyrdwerk.com/api/v1/meta"</code></pre>
     <li><code>502</code> — embedding or index errors: <code>{"error": "embedding failed"}</code> / <code>{"error": "internal error"}</code></li>
   </ul>
 
+  <h3><code>GET /llms.txt</code> and <code>GET /p/{id}.md</code></h3>
+  <p>Agent-readable pages, generated at build. <a href="/llms.txt"><code>/llms.txt</code></a> (<a href="https://llmstxt.org">llmstxt.org</a> format) gives a short guide to the ratings and training values, then lists every surface with its rating and a one-line summary, linking to <code>/p/{id}.md</code>: the Markdown copy of that surface's brief and deep dossier. Each HTML brief at <code>/p/{id}</code> links to both through <code>&lt;link rel="alternate" type="text/markdown"&gt;</code> and <code>&lt;link rel="describedby"&gt;</code>, and carries schema.org <code>Dataset</code> JSON-LD. Unknown paths return <code>404</code>.</p>
+
   <h3><code>GET /providers.json</code></h3>
   <p>The full raw dataset — <code>meta</code> plus all 113 complete provider rows. Same data the API reads, served as a static file. Use it for bulk processing or offline analysis; use the API for filtered/point queries. CORS-enabled, cached for an hour.</p>
 
