@@ -214,7 +214,7 @@ GET /api/v1/providers?rating=great
 
 ### Ratings
 
-`rating` summarises the row: 🟢 **Clean** (training off by default, ZDR documented, clear policy), 🟡 **Guarded** (safe with documented caveats), 🟠 **Caution** (training on by default, vague retention, or docs that stay opaque after a live check), 🔴 **High Risk** (training on with weak opt-out, China storage, confirmed breach or government bans), ⚫ **Unverified** (the cited document never addresses API data at all). Full definitions with caveats: [README rating system](../README.md#rating-system). The 🚩 `incident` flag is additive on top of the base rating.
+`rating` summarises the row: 🟢 **Clean** (training off by default, ZDR documented, clear policy), 🟡 **Guarded** (safe with documented caveats), 🟠 **Caution** (training on by default, vague retention, or docs that stay opaque after a live check), 🔴 **High Risk** (training on with weak opt-out, confirmed breach or government bans), ⚫ **Unverified** (the cited document never addresses API data at all). Full definitions with caveats: [README rating system](../README.md#rating-system). The 🚩 `incident` flag is additive on top of the base rating.
 
 ## Versioning policy
 

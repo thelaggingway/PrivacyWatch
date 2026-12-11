@@ -1,7 +1,7 @@
 {
   "meta": {
-    "lastUpdated": "2026-12-10",
-    "version": "1.26.0",
+    "lastUpdated": "2026-12-11",
+    "version": "1.27.0",
     "description": "PrivacyWatch — LLM data privacy, retention, and model training tracker",
     "maintainer": "WyrdWerk (github.com/thelaggingway/PrivacyWatch)",
     "license": "CC-BY-4.0",
@@ -11187,14 +11187,15 @@
           "US"
         ]
       },
-      "sourceUrl": "https://www.morphllm.com/privacy/tos",
-      "privacyUrl": "https://www.morphllm.com/privacy",
+      "sourceUrl": "https://www.morphllm.com/privacy/tos.md",
+      "privacyUrl": "https://www.morphllm.com/privacy.md",
       "relatedUrls": [
         "https://www.morphllm.com/zdr",
-        "https://www.morphllm.com/privacy/tos.md"
+        "https://www.morphllm.com/privacy/tos",
+        "https://www.morphllm.com/privacy"
       ],
       "sourceDate": "2026-12-10",
-      "notes": "No-training clause covers every tier as of 2026-10-23 and the old support/debug exception is withdrawn; retention is tiered, 30 days on free and paid and full enterprise ZDR under a signed addendum. The Privacy Policy contradicts its own tier table: §6.1 says code and content are \"never shared with third parties and are subject to our zero-retention policy on every tier\", while §2.3 and §3.1 keep free and paid content for 30 days and say paid tiers are not ZDR; the tier sections and the ZDR page are binding. SOC 2 is recorded as type2 on the strength of the docs and pricing claims, but both legal pages describe the Type II report as in progress, so treat certification as unconfirmed. HIPAA is not offered in the legal pages; the enterprise docs advertise \"HIPAA compliant options\" and ToS §24.3 lists HIPAA certifications as an optional custom modification. The cited HTML URLs answer HTTP 429 behind a Vercel checkpoint to non-browser clients, so the markdown mirror is tracked alongside them. Re-verified 2026-12-10.",
+      "notes": "No-training clause covers every tier as of 2026-10-23 and the old support/debug exception is withdrawn; retention is tiered, 30 days on free and paid and full enterprise ZDR under a signed addendum. The Privacy Policy contradicts its own tier table: §6.1 says code and content are \"never shared with third parties and are subject to our zero-retention policy on every tier\", while §2.3 and §3.1 keep free and paid content for 30 days and say paid tiers are not ZDR; the tier sections and the ZDR page are binding. SOC 2 is recorded as type2 on the strength of the docs and pricing claims, but both legal pages describe the Type II report as in progress, so treat certification as unconfirmed. HIPAA is not offered in the legal pages; the enterprise docs advertise \"HIPAA compliant options\" and ToS §24.3 lists HIPAA certifications as an optional custom modification. The cited HTML URLs answer HTTP 429 behind a Vercel checkpoint to non-browser clients, so the markdown mirror is tracked alongside them. sourceUrl and privacyUrl point to Morph's own Markdown mirrors of the Terms and Privacy Policy, because the HTML pages answer automated requests with HTTP 429; the mirrors carry the same text, and the HTML pages stay in relatedUrls. Re-verified 2026-12-10.",
       "compliance": {
         "dpa": "enterprise",
         "soc2": "type2",

@@ -3,6 +3,15 @@
 All policy changes, new providers, and corrections are logged here.
 Format: `[YYYY-MM-DD] Provider — what changed — source`
 
+## v1.27.0 — 2026-12-11
+
+- **Rating rule corrected to match practice: China storage alone is not High Risk.** The README, API docs and AGENTS.md listed "China storage" as a High Risk criterion, but China-mainland rows have been rated on their training, retention and ZDR evidence: `zhipu-bigmodel`, `seed-volcengine` and `tencent-cloud-cn` are Caution, while `minimax-code-cn`, `deepseek-api` and `deepseek-consumer` are High Risk on training and incident grounds. The docs now say so. No rating changes.
+- **Morph watcher fix.** Morph's HTML Terms and Privacy pages return HTTP 429 to automated requests, so the watcher could not see changes. `sourceUrl` and `privacyUrl` now point to Morph's own Markdown mirrors (`/privacy/tos.md`, `/privacy.md`), which carry the same text; the HTML pages move to `relatedUrls`. Evidence quotes and values are unchanged.
+
+Version 1.26.0 → 1.27.0.
+
+---
+
 ## v1.26.0 — 2026-12-10
 
 **Wave 10: deep coverage complete.** The last 11 rows without dossiers are re-verified, so all 106 rows now have a deep dossier. **Two rating changes**, and **Poolside is removed as defunct** (107 → 106 rows, 87 → 86 families).
