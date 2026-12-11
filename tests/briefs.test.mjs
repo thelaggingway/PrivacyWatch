@@ -107,6 +107,9 @@ test('plainEnglish reads the structured fields', () => {
   row.training = { label: 'On', detail: 'd', default: 'on', optOut: 'setting' };
   assert.equal(plainEnglish(row)[0], 'Trains on your data by default; you can opt out in settings');
 
+  row.training = { label: 'Permitted', detail: 'd', default: 'permitted', optOut: 'none' };
+  assert.equal(plainEnglish(row)[0], "Terms allow training on your data but don't say it happens by default; there is no opt-out");
+
   row.training = { label: 'Off', detail: 'd', default: 'off', optOut: 'setting' };
   assert.equal(plainEnglish(row)[0], 'Does not train on your data by default');
 
