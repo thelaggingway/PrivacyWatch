@@ -1,6 +1,6 @@
 {
   "providerId": "akashml",
-  "lastUpdated": "2026-12-10",
+  "lastUpdated": "2026-12-11",
   "summary": "AkashML keeps its Clean rating, and the December 2026 review found the no-training and no-retention statements unchanged on documents still dated June 3, 2026. The Privacy Policy bars training on prompts, outputs, and user content by AkashML or any third party, the Terms repeat the bar as a contractual promise, and the retention schedule now attaches numbers: prompts and transient API inputs are not kept beyond the request lifecycle except for transient error logs deleted within thirty days, with server and security logs at ninety days. The decentralised layer is the part that narrowed. Requests may be processed across multiple independent providers on the Akash Network, but the contractual arrangement that binds those providers to request-lifetime retention and a training ban is written for voice cloning, voice library, image generation, and transcription features only. Text prompts rest on AkashML's own promise plus a Privacy Policy sentence saying the user is sharing prompts with the third-party model provider, and no document binds that provider for text. There is no public DPA, the vendor list is an eight-name table inside the Privacy Policy rather than a subprocessor page with notice, the provider states it is not SOC 2 or HIPAA certified, and prompt caching is billed with no cache lifetime documented.",
   "corporate": {
     "entity": "Overclock Labs Inc.",
@@ -27,7 +27,7 @@
       "role": "privacy",
       "fetchMethod": "html",
       "effectiveDate": "2026-06-03",
-      "retrieved": "2026-12-10",
+      "retrieved": "2026-12-11",
       "status": "active",
       "notes": "Last updated June 3, 2026. Section 1 carries the no-training sentence and the prompt-retention sentence, section 3 lists nine third-party service rows including an unnamed AI inference providers row, section 8 sets the international-transfer safeguards, and section 13 gives the retention schedule with day counts."
     },
@@ -84,7 +84,7 @@
       "label": "Text and vision inference on the OpenAI-compatible and Anthropic-compatible APIs",
       "processor": "Overclock Labs Inc. routing each request to an independent provider on the Akash Network",
       "training": "The Privacy Policy says prompts and user content are not used to train, fine-tune, or improve any model, whether AkashML's own or a third party's, and the Terms repeat the bar as a licence condition",
-      "retention": "Prompts and transient API inputs are not kept beyond the request lifecycle, with failed requests possibly sitting in a third-party error log that is deleted within thirty days",
+      "retention": "Prompts and transient API inputs are not kept beyond the request lifecycle, except for four carve-outs (saved voice data, saved Outputs, moderation review, legal obligations); failed requests may sit in a third-party error log deleted within thirty days",
       "zdr": "By design at the AkashML layer, with no customer setting to change it",
       "hipaa": "No HIPAA programme, and the provider states on its home page that it is not SOC 2 or HIPAA certified yet",
       "notes": "The binding provider arrangement quoted in the Terms names voice cloning, voice library, image generation, and transcription only, so text prompts sit on AkashML's own promise rather than a quoted operator contract.",
@@ -179,7 +179,7 @@
     {
       "topic": "Moderation review and error logs sit outside the request-lifetime promise",
       "severity": "carve-out",
-      "summary": "The Privacy Policy opens the retention sentence with an exception clause and then lists four carve-outs, including content submitted for moderation review and data kept for legal obligations. Failed requests can also land in a third-party error log for up to thirty days. The row's detail describes the exception as saved content only, which the live text no longer supports.",
+      "summary": "The Privacy Policy opens the retention sentence with an exception clause and then lists four carve-outs, including content submitted for moderation review and data kept for legal obligations. Failed requests can also land in a third-party error log for up to thirty days. The row's detail now lists all four carve-outs.",
       "quote": "If a request fails, inputs may be logged briefly by a third-party logging system we use to troubleshoot errors and are deleted in accordance with our retention schedule.",
       "contractSource": "https://akashml.com/privacy",
       "docSource": "https://akashml.com/terms"
@@ -228,6 +228,19 @@
     }
   ],
   "changelog": [
+    {
+      "date": "2026-12-11",
+      "title": "Retention text lists all four carve-outs",
+      "summary": "The live retention sentence excludes four categories from the request-lifetime promise: saved Voice Samples and Voiceprints, saved Outputs, content submitted for moderation review, and data kept for legal obligations or to investigate Terms violations. Failed requests can also sit in a third-party error log deleted within thirty days. The row detail described the exception as saved content only.",
+      "sourceUrl": "https://akashml.com/privacy",
+      "quotes": [
+        {
+          "label": "Retention table, exceptions",
+          "text": "The foregoing does not apply to (i) Voice Samples and Voiceprints you affirmatively save to your voice library, which are retained as described in Section 13; (ii) Outputs (including generated images, synthesized audio, and transcripts) that you affirmatively save to your User Account; (iii) content you submit to us for content moderation review; or (iv) any data we are required to retain to comply with legal obligations or to investigate suspected violations of our Terms of Service."
+        }
+      ],
+      "comparedTo": "2026-12-10"
+    },
     {
       "date": "2026-12-10",
       "title": "Training and retention quotes reproduce; operator clause and retention carve-outs mapped",

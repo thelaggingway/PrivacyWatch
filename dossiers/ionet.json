@@ -1,6 +1,6 @@
 {
   "providerId": "ionet",
-  "lastUpdated": "2026-12-10",
+  "lastUpdated": "2026-12-11",
   "summary": "High Risk is not supported by the December 2026 documents. The Terms effective September 21, 2026 never name model training: section 9.1 designates submitted content as non-confidential and section 9.2 grants a perpetual, irrevocable, sublicensable licence to use and exploit it in connection with the Company's business, but no clause says the content is used to train models. The privacy policy's only related language is the generic 'develop, test, and improve our Services' line, which the 2026 audit precedent treats as Caution, not High Risk. Two things narrow the picture rather than widen it. First, IO Intelligence now documents Zero Data Retention for Confidential Inference and Secure AI models, so the row's blanket 'ZDR not documented' is out of date. Second, the terms name fifteen service providers in section 5 and authorise sharing with 'other service providers', with no notice period and no published DPA. The April 2024 GPU-metadata attack is confirmed by io.net's own report and stays an additive flag. Recommendation: Caution with the incident flag kept, because the rating basis in providers.json rests on a training use no document states.",
   "corporate": {
     "entity": "IO.NET Inc.",
@@ -213,7 +213,7 @@
     {
       "topic": "The licence permits a training use that no document describes",
       "severity": "gap",
-      "summary": "Section 9.2 grants a perpetual, irrevocable, sublicensable licence to use and exploit submitted content in connection with the Company's business. The Terms never say whether prompts or outputs feed model training, so the contract allows the use while the documents stay silent on whether it happens. The row records training as on for this reason, and the gap is the absence of a stated practice either way.",
+      "summary": "Section 9.2 grants a perpetual, irrevocable, sublicensable licence to use and exploit submitted content in connection with the Company's business. The Terms never say whether prompts or outputs feed model training, so the contract allows the use while the documents stay silent on whether it happens. The row records training as silent for this reason: a licence that never names training is not a training statement, and the gap is the absence of a stated practice either way.",
       "quote": "You hereby grant to the Company an irrevocable, non-exclusive, royalty-free and fully paid, transferable, perpetual, and worldwide license to reproduce, distribute, publicly display and perform, prepare derivative works of, incorporate into other works, and otherwise use and exploit your User Content, and to grant sublicenses of the foregoing rights, in connection with the Services and the Company’s business",
       "contractSource": "https://io.net/terms",
       "docSource": "https://io.net/docs/guides/confidential-inference/overview"
@@ -333,6 +333,13 @@
     }
   ],
   "changelog": [
+    {
+      "date": "2026-12-11",
+      "title": "Gap text matches the row: training silent",
+      "summary": "The row records training as silent because the Terms grant a broad content licence but never name training. The gap summary still said the row recorded training as on, so it is rewritten to match. Text only; no re-research and no value change.",
+      "sourceUrl": "https://io.net/terms",
+      "comparedTo": "2026-12-10"
+    },
     {
       "date": "2026-12-10",
       "title": "No training statement, but confidential inference now documents zero retention",

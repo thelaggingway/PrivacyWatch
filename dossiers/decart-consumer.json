@@ -1,6 +1,6 @@
 {
   "providerId": "decart-consumer",
-  "lastUpdated": "2026-12-10",
+  "lastUpdated": "2026-12-11",
   "summary": "Decart's consumer apps run on decart.ai and are covered by a Terms of Use dated 26 July 2026 and a Privacy Policy dated 20 August 2026, separate from the Cogito API documents. The consumer terms let Decart use Content to \"develop and improve\" the Platform, to conduct research, and for marketing and promotion, and neither document offers a way to opt out. Neither document names model training, so the row is Caution under the 2026-09-30 audit precedent rather than High Risk. Personal Data is kept until Decart deletes it or the user sends a deletion request, public activity stays public after account deletion, and no zero-retention option exists. The consumer terms cover decart.ai, its subdomains and the app, which serve Lucy (live video) and Oasis (world model). The same company's Cogito API is tracked separately as decart (Guarded) because its API Terms bar training and use for other commercial purposes.",
   "corporate": {
     "entity": "Decart.AI, Inc.",
@@ -112,7 +112,7 @@
     {
       "topic": "Training is never named in either document",
       "severity": "undefined-term",
-      "summary": "Neither the Terms of Use nor the Privacy Policy says whether Content trains Decart's models. The row records the improvement wording as on-by-default and rates it Caution, not High Risk, because the documents never name training.",
+      "summary": "Neither the Terms of Use nor the Privacy Policy says whether Content trains Decart's models. The row records the improvement wording as permitted and rates it Caution, not High Risk, because the documents never name training.",
       "quote": "To improve and develop our Platform, our products and our services and to conduct research",
       "docSource": "https://decart.ai/privacy-policy"
     },
@@ -137,6 +137,13 @@
     "summary": "The consumer Privacy Policy names no subprocessor list and gives no notice period. It says Decart may share Personal Data with business partners and affiliated companies, and names Google Analytics and PostHog as analytics tools. The API DPA's ten subprocessors are part of the API contract and are not stated to cover the consumer apps."
   },
   "changelog": [
+    {
+      "date": "2026-12-11",
+      "title": "Gap text matches the row: training permitted",
+      "summary": "The row has recorded the improvement wording as permitted since v1.28.0, not as on-by-default, and rates it Caution because the documents never name training. The gap summary still said on-by-default, so it is rewritten to match. Text only; no re-research and no value change.",
+      "sourceUrl": "https://decart.ai/terms",
+      "comparedTo": "2026-12-10"
+    },
     {
       "date": "2026-12-10",
       "title": "Consumer apps split out from the Cogito API",

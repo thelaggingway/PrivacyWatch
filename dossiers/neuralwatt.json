@@ -1,6 +1,6 @@
 {
   "providerId": "neuralwatt",
-  "lastUpdated": "2026-12-10",
+  "lastUpdated": "2026-12-11",
   "summary": "Neuralwatt sells hosted inference on its own GPU capacity rather than reselling another lab's API: every entry in the public model list reports Neuralwatt as its owner, and the weights come from DeepSeek, Alibaba Qwen, ZhipuAI, Xiaomi, Moonshot, Google, Amazon, Thinking Machines and Base Labs. The Privacy Policy dated 2026-12-08 still says inputs and outputs are never used to train, fine-tune or improve any model, and it now has a companion subprocessors page that repeats the promise for prompts, responses and KV cache and lists 11 vendors. Retention is bounded and specific: transient processing, up to 24 hours of volatile context, 90 days of analytics, and billing records for the life of the account. The weaker points are that no zero-data-retention control exists, the optional hosted web search sends model-written queries to Brave for up to 90 days, and the model cards show US or EU regions while regional routing is disabled. Guarded stands because no documented ZDR caps the row there.",
   "corporate": {
     "entity": "Neuralwatt Corporation",
@@ -16,7 +16,7 @@
       "role": "privacy",
       "fetchMethod": "html",
       "effectiveDate": "2026-12-08",
-      "retrieved": "2026-12-10",
+      "retrieved": "2026-12-11",
       "status": "active",
       "notes": "Rewritten for 2026-12-08. Keeps the no-training section, replaces the old anonymized-representations clause with a 24-hour volatile context statement, and adds advertising tags for Reddit, X and LinkedIn on signed-out pages."
     },
@@ -102,6 +102,24 @@
       "retrieved": "2026-12-10",
       "status": "dead",
       "notes": "Kept in policies/neuralwatt--2026-05-27.md and dated April 5, 2026. It allowed anonymized numerical representations to be retained for cache performance; that clause no longer appears in the live policy."
+    },
+    {
+      "title": "Model catalogue",
+      "url": "https://neuralwatt.com/models",
+      "role": "catalog",
+      "fetchMethod": "html",
+      "retrieved": "2026-12-11",
+      "status": "active",
+      "notes": "Every model card states one \"Available regions\" value, US or EU: deepseek-v4.1-flash runs in the US and glm-5.3-flash in the EU. The customer-facing catalogue at portal.neuralwatt.com/models is the same list behind the account."
+    },
+    {
+      "title": "Models API reference",
+      "url": "https://docs.neuralwatt.com/api/models.md",
+      "role": "other",
+      "fetchMethod": "native-md",
+      "retrieved": "2026-12-11",
+      "status": "active",
+      "notes": "The list-models reference says region filtering is currently disabled and that GET /v1/models should be called without a region query parameter, so the per-model region is visible but not choosable."
     }
   ],
   "matrix": [
@@ -304,6 +322,23 @@
     }
   ],
   "changelog": [
+    {
+      "date": "2026-12-11",
+      "title": "Location is US or EU, fixed per model",
+      "summary": "Each model card states one “Available regions” value, US or EU, while the models API reference says region filtering is currently disabled, so the region is visible but not choosable. The policy itself still names no processing region and permits transfers outside the user’s jurisdiction. The row moves from Unknown with no regions to US and EU.",
+      "sourceUrl": "https://neuralwatt.com/models",
+      "quotes": [
+        {
+          "label": "deepseek-v4.1-flash model card",
+          "text": "Available regions US"
+        },
+        {
+          "label": "glm-5.3-flash model card",
+          "text": "Available regions EU"
+        }
+      ],
+      "comparedTo": "2026-12-10"
+    },
     {
       "date": "2026-12-08",
       "title": "Privacy Policy rewritten, subprocessors page published",

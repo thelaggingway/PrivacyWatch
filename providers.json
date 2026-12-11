@@ -1,7 +1,7 @@
 {
   "meta": {
     "lastUpdated": "2026-12-11",
-    "version": "1.32.0",
+    "version": "1.33.0",
     "description": "PrivacyWatch — LLM data privacy, retention, and model training tracker",
     "maintainer": "WyrdWerk (github.com/thelaggingway/PrivacyWatch)",
     "license": "CC-BY-4.0",
@@ -3528,15 +3528,15 @@
         "optOut": "silent"
       },
       "retention": {
-        "label": "Unconfirmed for Starter",
-        "detail": "Last documented (May 2026): anonymized request logs kept up to 30 days for abuse detection. The live Privacy Policy says all inference traffic is processed under Zero Data Retention but never mentions Wafer Pass or its plans, so Starter's current retention is unconfirmed.",
-        "kind": "silent"
+        "label": "Zero retention — every Serverless request",
+        "detail": "The content of requests and responses is processed in memory and not written to disk or logs; a stateless Cloudflare Worker buffers request bodies in memory for routing and never logs them. Request metadata (model, token counts, cost, latency, status, routing, API key ID, IP address) is kept for billing, security and operations, and prompt caches sit in GPU and server memory until evicted. Wafer Pass is no longer sold, so no current plan has a documented non-ZDR retention period.",
+        "kind": "transient"
       },
       "zdr": {
-        "label": "Unconfirmed for Starter",
-        "detail": "Starter did not include ZDR in May 2026. Serverless requests now get ZDR by default, but no live document says whether legacy Starter traffic does.",
-        "status": "partial",
-        "access": "silent"
+        "label": "Yes — every Serverless request",
+        "detail": "The Zero Data Retention page says “Every Wafer Serverless request uses Zero Data Retention (ZDR) by default, with no header required” and “no setting turns it off”; Wafer serves a model only if it supports ZDR and rejects a model that does not. The 2026 Pass plans are not sold on the live pricing page, which sells credits only, and no live document carves out a non-ZDR plan. The May 2026 Starter exception survives only in the archive.",
+        "status": "full",
+        "access": "default"
       },
       "location": {
         "label": "Global by default; US endpoint",
@@ -3549,8 +3549,8 @@
       },
       "sourceUrl": "https://www.wafer.ai/terms",
       "privacyUrl": "https://compliance.wafer.ai/en/documents/privacy-policy",
-      "sourceDate": "2026-12-10",
-      "notes": "Legacy Wafer Pass Starter plan ($10/week, 1,000 requests every 5 hours), launched Apr 30, 2026. wafer.ai/pass now returns 404 and the pricing page sells only pay-as-you-go credits, but the Terms (Nov 28, 2026) still describe Starter with a 3-request concurrency limit, so its live status is unconfirmed. Re-verified 2026-12-10: Privacy Policy v1.2 (Nov 23, 2026) dropped the training section and the 30-day log statement. No public DPA. Caution stands.",
+      "sourceDate": "2026-12-11",
+      "notes": "Legacy Wafer Pass Starter plan ($10/week, 1,000 requests every 5 hours), launched Apr 30, 2026. wafer.ai/pass and wafer.ai/pricing now return 404 and the live app pricing page sells only pay-as-you-go credits, but the Terms (Nov 28, 2026) still describe Wafer Pass and a 3-request Starter concurrency limit, so its live status is unconfirmed. Re-verified 2026-12-11: the Privacy Policy v1.2 (Nov 23, 2026) dropped the training section and the 30-day log statement, and the ZDR page now applies ZDR to every Serverless request by default with no setting to turn it off, so zdr is full/default and retention transient. Training is still not stated in any live document, so Caution stands. No public DPA.",
       "relatedUrls": [
         "https://www.ycombinator.com/launches/Q9i-wafer-pass-flat-rate-access-to-the-fastest-open-source-llms",
         "https://docs.wafer.ai/serverless/zero-data-retention.md"
@@ -3570,15 +3570,34 @@
         },
         {
           "field": "retention",
-          "url": "https://compliance.wafer.ai/en/documents/privacy-policy",
-          "quote": "All inference traffic is processed under Zero Data Retention: this content is processed in-memory only and is not logged or stored.",
-          "retrieved": "2026-12-10"
+          "url": "https://docs.wafer.ai/serverless/zero-data-retention.md",
+          "quote": "We keep request metadata, such as the model, token counts, cost, latency, status and routing details, together with account and network details such as your API key's ID and your IP address.",
+          "retrieved": "2026-12-11"
+        },
+        {
+          "field": "retention",
+          "url": "https://app.wafer.ai/pricing",
+          "quote": "Serverless is pay as you go: buy credits, then each request is charged for the tokens it uses. No subscription is required.",
+          "note": "Live app pricing page (HTTP 200); lists token prices only.",
+          "retrieved": "2026-12-11"
         },
         {
           "field": "zdr",
           "url": "https://docs.wafer.ai/serverless/zero-data-retention.md",
           "quote": "Every Wafer Serverless request uses Zero Data Retention (ZDR) by default, with no header required.",
-          "retrieved": "2026-12-10"
+          "retrieved": "2026-12-11"
+        },
+        {
+          "field": "zdr",
+          "url": "https://docs.wafer.ai/serverless/zero-data-retention.md",
+          "quote": "You don't need a header or an account setting to get ZDR, and no setting turns it off.",
+          "retrieved": "2026-12-11"
+        },
+        {
+          "field": "zdr",
+          "url": "https://docs.wafer.ai/serverless/zero-data-retention.md",
+          "quote": "Wafer serves a model only if it supports ZDR.",
+          "retrieved": "2026-12-11"
         }
       ]
     },
@@ -3609,15 +3628,18 @@
         "access": "silent"
       },
       "location": {
-        "label": "Unknown",
-        "flag": "❓",
-        "detail": "The live policy permits transfers outside a user’s jurisdiction but names no processing regions. Neuralwatt Deploy offers customer-controlled infrastructure for separate deployments.",
-        "regions": []
+        "label": "US or EU, fixed per model",
+        "flag": "🌐",
+        "detail": "Each model card lists one “Available regions” value, US or EU (deepseek-v4.1-flash in the US, glm-5.3-flash in the EU), and the API docs say “Region filtering is currently disabled”, so a customer can see where a model runs but cannot choose or filter by region. The Privacy Policy names no processing region and permits transfers outside the user’s jurisdiction. Neuralwatt Deploy offers customer-controlled infrastructure for separate deployments.",
+        "regions": [
+          "US",
+          "EU"
+        ]
       },
       "sourceUrl": "https://portal.neuralwatt.com/privacy",
       "privacyUrl": "https://portal.neuralwatt.com/privacy",
-      "sourceDate": "2026-12-10",
-      "notes": "Unique energy-based billing (kWh). The policy dated 2026-12-08 and a subprocessors page dated December 2026 name 11 vendors and state that prompts, responses and KV cache are not used to train or improve models. No compliance certifications documented and no ZDR control. Re-verified 2026-12-10.",
+      "sourceDate": "2026-12-11",
+      "notes": "Unique energy-based billing (kWh). The policy dated 2026-12-08 and a subprocessors page dated December 2026 name 11 vendors and state that prompts, responses and KV cache are not used to train or improve models. No compliance certifications documented and no ZDR control. Re-verified 2026-12-11.",
       "incidents": [],
       "evidence": [
         {
@@ -3657,9 +3679,29 @@
         },
         {
           "field": "location",
+          "url": "https://neuralwatt.com/models",
+          "quote": "Available regions US",
+          "note": "Model card for deepseek-v4.1-flash; the page renders the label and value on consecutive lines.",
+          "retrieved": "2026-12-11"
+        },
+        {
+          "field": "location",
+          "url": "https://neuralwatt.com/models",
+          "quote": "Available regions EU",
+          "note": "Model card for glm-5.3-flash.",
+          "retrieved": "2026-12-11"
+        },
+        {
+          "field": "location",
+          "url": "https://docs.neuralwatt.com/api/models.md",
+          "quote": "Region filtering is currently disabled. Use `GET /v1/models` without a `region` query parameter.",
+          "retrieved": "2026-12-11"
+        },
+        {
+          "field": "location",
           "url": "https://portal.neuralwatt.com/privacy",
           "quote": "Your information may be transferred to and maintained on computers located outside your state, province, country, or other governmental jurisdiction where the data protection laws may differ from those in your jurisdiction.",
-          "retrieved": "2026-12-10"
+          "retrieved": "2026-12-11"
         }
       ]
     },
@@ -5986,7 +6028,7 @@
       "incident": false,
       "training": {
         "label": "Permitted — AI Content may be used to improve services",
-        "detail": "International Product and Service Terms §3A.3 authorizes Baidu to use and store AI Content to 'develop, enhance, and improve AI services and their underlying technologies', and non-personal AI Content to 'enhance the machine learning and AI technologies of Baidu AI Cloud and its affiliates'. The Qianfan User Agreement §5.1(6) instead says inputs and outputs are used only to perform your service requirements and that Baidu will not conduct unauthorized use or disclosure, and §1.1 of the product terms makes that agreement prevail where the two conflict. Neither document names model training or offers a training opt-out; the conflict is recorded in the dossier. The documents grant this use but never say training happens by default, so training.default is permitted (added in v1.28.0).",
+        "detail": "International Product and Service Terms §3A.3 authorizes Baidu to use and store AI Content to 'develop, enhance, and improve AI services and their underlying technologies', and non-personal AI Content to 'enhance the machine learning and AI technologies of Baidu AI Cloud and its affiliates'. The Qianfan User Agreement §5.1(6) instead says inputs and outputs are used only to perform your service requirements and that Baidu will not conduct unauthorized use or disclosure, and §1.1 of the product terms makes that agreement prevail where the two conflict. Neither document names model training or offers a training opt-out, so the row records the improvement grant as permitted rather than conflicting. The documents grant this use but never say training happens by default, so training.default is permitted (added in v1.28.0).",
         "default": "permitted",
         "optOut": "none"
       },
@@ -6476,12 +6518,12 @@
         ]
       },
       "sourceUrl": "https://www.upstage.ai/terms-of-service",
-      "sourceDate": "2026-12-10",
-      "notes": "AI I/O rules in the Terms (Member Input/Output Data), revised 23 Nov 2026 and effective 30 Nov 2026; the Korean text controls. New US-customer AAA arbitration under California law. Privacy policy lists 23 subcontractors. Solar models are not listed on AWS Bedrock despite the docs heading; no public DPA URL found. Studio marketing page claims SOC 2 Type 1, ISO 27001/27701 and \"HIPAA compliant\" (BAA not evidenced — hipaaBaa omitted). Re-verified 2026-12-10.",
+      "sourceDate": "2026-12-11",
+      "notes": "AI I/O rules in the Terms (Member Input/Output Data), revised 23 Nov 2026 and effective 30 Nov 2026; the Korean text controls. New US-customer AAA arbitration under California law. Privacy policy lists 23 subcontractors. Solar models are not listed on AWS Bedrock despite the docs heading; no public DPA URL found. The FAQ says Upstage is “certified for SOC 2, HIPAA, and ISO/IEC 27001 & 27701” and its healthcare page carries HIPAA compliance badges, but no BAA is published or described, so hipaaBaa is silent; the Studio page claims SOC 2 Type 1. Re-verified 2026-12-11.",
       "privacyUrl": "https://upstage.ai/privacy-policy/updated-aug-26-2026",
       "compliance": {
         "soc2": "type1",
-        "hipaaBaa": "available"
+        "hipaaBaa": "silent"
       },
       "incidents": [],
       "evidence": [
@@ -6547,9 +6589,28 @@
         },
         {
           "field": "compliance",
+          "url": "https://console.upstage.ai/docs/resources/faq.md",
+          "quote": "Upstage is certified for SOC 2, HIPAA, and ISO/IEC 27001 & 27701, ensuring our systems meet rigorous international standards for information security and privacy.",
+          "note": "Markdown bold markers removed.",
+          "retrieved": "2026-12-11"
+        },
+        {
+          "field": "compliance",
+          "url": "https://www.upstage.ai/solutions/healthcare",
+          "quote": "SOC 2, ISO 27001, ISO 27701, and HIPAA compliant, with audit logs for every user action.",
+          "retrieved": "2026-12-11"
+        },
+        {
+          "field": "compliance",
+          "url": "https://www.upstage.ai/solutions/healthcare",
+          "quote": "PHI protection, HIPAA compliant",
+          "retrieved": "2026-12-11"
+        },
+        {
+          "field": "compliance",
           "url": "https://www.upstage.ai/products/studio",
           "quote": "Certified SOC 2 Type 1, ISO 27001, and ISO 27701. HIPAA compliant.",
-          "retrieved": "2026-12-10"
+          "retrieved": "2026-12-11"
         }
       ]
     },
@@ -9752,7 +9813,7 @@
       "incident": false,
       "training": {
         "label": "Off — Riverflow terms",
-        "detail": "The Riverflow Terms (last updated November 30, 2026) say User Materials and Results will not be used to train generative AI components of Riverflow or enter its public image index, except that Sourceful may use them on a statistical and anonymised basis to improve Riverflow. That exception is improvement, not training. The platform terms add the same no-training promise for Paid Subscriptions. The help-centre FAQ’s statement that free users’ inputs may train is older and contradicts the current terms.",
+        "detail": "The Riverflow Terms (last updated November 30, 2026) say User Materials and Results will not be used to train generative AI components of Riverflow or enter its public image index, except that Sourceful may use them on a statistical and anonymised basis to improve Riverflow; that exception is improvement, not training. The platform terms carry the same no-training promise for Paid Subscriptions only. The help-centre FAQ (December 5, 2025) is still live and unamended and still says free users’ inputs and outputs may be used for training and marketing. It describes the Sourceful platform, whose free-tier licence is limited to providing the platform and marketing display, so the free-tier question is an unresolved conflict rather than a withdrawn page. Free Riverflow users’ Results may also be shown on the website and used in marketing under section 4.4.2 unless they email an opt-out.",
         "default": "off",
         "optOut": "not-needed"
       },
@@ -9786,8 +9847,8 @@
         "https://www.sourceful.com/legal/platform-terms-of-use",
         "https://trust.sourceful.com/"
       ],
-      "sourceDate": "2026-12-10",
-      "notes": "Re-verified 2026-12-10. Rated Caution, unchanged. Riverflow now runs on riverflow.ai with its own Terms of Use (November 30, 2026) and Privacy Policy (November 27, 2026), both contracted with Sourceful Ltd. §4.10 says User Materials and Results will not train generative AI components of Riverflow or enter its public image index, with a statistical and anonymised improvement exception; §5 discloses unnamed third-party AI providers; the privacy policy adds US Google Cloud servers and deletes prompt personal data “as soon as reasonably practicable”. Retention stays open-ended. The help-centre FAQ saying free users’ inputs may train is older and contradicts the current Terms. Riverflow is for business and professional use only; the same documents cover the app and the API, so no separate consumer page applies.",
+      "sourceDate": "2026-12-11",
+      "notes": "Re-verified 2026-12-11. Rated Caution, unchanged. Riverflow now runs on riverflow.ai with its own Terms of Use (November 30, 2026) and Privacy Policy (November 27, 2026), both contracted with Sourceful Ltd. §4.10 says User Materials and Results will not train generative AI components of Riverflow or enter its public image index, with a statistical and anonymised improvement exception; §5 discloses unnamed third-party AI providers; the privacy policy adds US Google Cloud servers and deletes prompt personal data “as soon as reasonably practicable”. Retention stays open-ended. The help-centre FAQ (December 5, 2025) still says free users’ inputs and outputs may be used for training and marketing; it is live and unamended and describes the Sourceful platform, whose terms promise no training only to Paid Subscriptions, so the free-tier question is unresolved rather than superseded. Riverflow is for business and professional use only; the same documents cover the app and the API, so no separate consumer page applies.",
       "compliance": {
         "dpa": "silent",
         "soc2": "type2",
@@ -9797,15 +9858,42 @@
       "evidence": [
         {
           "field": "training",
+          "url": "https://help.sourceful.com/en/articles/10706189-faq",
+          "quote": "For free users, Sourceful has the right to use inputs and outputs for training and marketing purposes.",
+          "retrieved": "2026-12-11"
+        },
+        {
+          "field": "training",
+          "url": "https://help.sourceful.com/en/articles/10706189-faq",
+          "quote": "December 5, 2025",
+          "note": "Page date shown at the top of the article; the article is served with HTTP 200 today.",
+          "retrieved": "2026-12-11"
+        },
+        {
+          "field": "training",
           "url": "https://www.riverflow.ai/legal/riverflow-terms-of-use",
           "quote": "All User Materials uploaded by you and any and all Results generated by you will not be used by Sourceful to train generative AI components of Riverflow or in our public index of images, save that Sourceful may use such data on a statistical and anonymised basis for the purposes of improving Riverflow.",
-          "retrieved": "2026-12-10"
+          "retrieved": "2026-12-11"
+        },
+        {
+          "field": "training",
+          "url": "https://www.riverflow.ai/legal/riverflow-terms-of-use",
+          "quote": "the User acknowledges and agrees that Sourceful may use Results, including any User Materials (but excluding any personal data): (i) on its website in order for other users of Riverflow to use the same or similar designs to generate their own digital marketing assets; and (ii) for its own marketing and promotional purposes",
+          "note": "Section 4.4.2, free (non-Paid-Subscription) users.",
+          "retrieved": "2026-12-11"
         },
         {
           "field": "training",
           "url": "https://www.sourceful.com/legal/platform-terms-of-use",
           "quote": "If you have a Paid Subscription, any and all User Materials uploaded by you and any and all Results generated by you will not be used by Sourceful: (i) to train generative AI components of Sourceful Platform; (ii) in our public index of images.",
-          "retrieved": "2026-12-10"
+          "retrieved": "2026-12-11"
+        },
+        {
+          "field": "training",
+          "url": "https://www.sourceful.com/legal/platform-terms-of-use",
+          "quote": "the User hereby grants to Sourceful a fully paid up, non-exclusive, royalty free, non-transferable licence to copy and modify any of the User Materials provided by the User to Sourceful for: (i) the purpose of providing Sourceful Platform to the User; and (ii) for the purpose set out in clause 5.3(a) above.",
+          "note": "Section 5.3(b): the free-user licence does not extend to training.",
+          "retrieved": "2026-12-11"
         },
         {
           "field": "retention",
@@ -10228,13 +10316,13 @@
         "optOut": "not-needed"
       },
       "retention": {
-        "label": "Not retained post-request",
-        "detail": "Privacy Policy: prompts and transient API inputs are not retained beyond the request lifecycle, except transient error logs deleted within 30 days. Content the user saves, such as voice-library uploads, is kept until deleted.",
+        "label": "Not retained post-request, four carve-outs",
+        "detail": "Privacy Policy: prompts and transient API inputs are not retained beyond the request lifecycle, except that the promise does not apply to (i) Voice Samples and Voiceprints saved to the voice library, (ii) Outputs saved to the user account, (iii) content submitted for content moderation review, or (iv) data retained to comply with legal obligations or investigate suspected Terms violations. Failed requests may be logged briefly by a third-party logging system and deleted within 30 days.",
         "kind": "transient"
       },
       "zdr": {
         "label": "Yes — transient processing",
-        "detail": "Inputs are processed transiently, with error logs kept up to 30 days. Contractual no-retention and no-training terms bind the GPU providers only for voice cloning, voice library, image generation and transcription; text prompts run on independent Akash Network providers with no quoted operator contract.",
+        "detail": "Inputs are processed transiently, with error logs kept up to 30 days and the same four carve-outs (saved voice data, saved Outputs, moderation review, legal obligations). Contractual no-retention and no-training terms bind the GPU providers only for voice cloning, voice library, image generation and transcription; text prompts run on independent Akash Network providers with no quoted operator contract.",
         "status": "partial",
         "access": "default"
       },
@@ -10252,8 +10340,8 @@
       "relatedUrls": [
         "https://akashml.com/biometric-notice"
       ],
-      "sourceDate": "2026-12-10",
-      "notes": "Rated Guarded (was Clean until 2026-12-10): no-training and no-retention promises stand, but the operator contract that enforces them covers only voice, image and transcription features, and the Privacy Policy says prompts are shared with the third-party model provider. No public DPA; the provider says it is not yet SOC 2 or HIPAA certified. Re-verified 2026-12-10.",
+      "sourceDate": "2026-12-11",
+      "notes": "Rated Guarded (was Clean until 2026-12-10): no-training and no-retention promises stand, but the operator contract that enforces them covers only voice, image and transcription features, and the Privacy Policy says prompts are shared with the third-party model provider. No public DPA; the provider says it is not yet SOC 2 or HIPAA certified. Re-verified 2026-12-11.",
       "compliance": {
         "dpa": "silent",
         "soc2": "silent",
@@ -10282,8 +10370,20 @@
         {
           "field": "retention",
           "url": "https://akashml.com/privacy",
+          "quote": "The foregoing does not apply to (i) Voice Samples and Voiceprints you affirmatively save to your voice library, which are retained as described in Section 13; (ii) Outputs (including generated images, synthesized audio, and transcripts) that you affirmatively save to your User Account; (iii) content you submit to us for content moderation review; or (iv) any data we are required to retain to comply with legal obligations or to investigate suspected violations of our Terms of Service.",
+          "retrieved": "2026-12-11"
+        },
+        {
+          "field": "retention",
+          "url": "https://akashml.com/privacy",
+          "quote": "If a request fails, inputs may be logged briefly by a third-party logging system we use to troubleshoot errors and are deleted in accordance with our retention schedule.",
+          "retrieved": "2026-12-11"
+        },
+        {
+          "field": "retention",
+          "url": "https://akashml.com/privacy",
           "quote": "Prompts and transient API inputs (text, image, audio): not retained beyond the request lifecycle, except for transient error logs deleted within thirty (30) days.",
-          "retrieved": "2026-12-10"
+          "retrieved": "2026-12-11"
         },
         {
           "field": "zdr",
@@ -10853,6 +10953,8 @@
         "flag": "🌐",
         "detail": "Parasail says personal data may be stored and processed in the US, EU, or any other country where it or its service providers maintain facilities.",
         "regions": [
+          "US",
+          "EU",
           "GLOBAL"
         ]
       },
@@ -10862,8 +10964,8 @@
         "https://www.parasail.io/legal/dpa",
         "https://www.parasail.io/trust"
       ],
-      "sourceDate": "2026-12-10",
-      "notes": "A public DPA (Nov 4, 2026) names Parasail AI, Inc. and governs over the Terms, which name Parasail, Inc. Terms §2.9: hardware and networking come from unnamed third-party hosting partners that Parasail does not control, so where requests run is not public. Batch inputs are generally kept 30 days; Elastic Endpoints have no published data terms. trust.parasail.io now 404s; the trust page moved to parasail.io/trust. Re-verified 2026-12-10.",
+      "sourceDate": "2026-12-11",
+      "notes": "A public DPA (Nov 4, 2026) names Parasail AI, Inc. and governs over the Terms, which name Parasail, Inc. Terms §2.9: hardware and networking come from unnamed third-party hosting partners that Parasail does not control, so where requests run is not public. Batch inputs are generally kept 30 days; Elastic Endpoints have no published data terms. trust.parasail.io now 404s; the trust page moved to parasail.io/trust. Re-verified 2026-12-11.",
       "incidents": [],
       "compliance": {
         "dpa": "public",
@@ -10892,7 +10994,7 @@
           "field": "location",
           "url": "https://www.parasail.io/legal/privacy-policy",
           "quote": "Personal data we collect may be stored and processed in the United States, the European Union, or in any other country where Parasail or its affiliates, future subsidiaries or service providers maintain facilities.",
-          "retrieved": "2026-09-30"
+          "retrieved": "2026-12-11"
         },
         {
           "field": "retention",
@@ -12001,16 +12103,17 @@
       "location": {
         "label": "US + other countries",
         "flag": "🇺🇸",
-        "detail": "Cloud Privacy Policy: \"your data may be stored and processed in the United States and other countries outside the United States, which may have data protection laws that differ from the laws in your country\"; Cloud ToS governed by New York law.",
+        "detail": "Cloud Privacy Policy: \"your data may be stored and processed in the United States and other countries outside the United States, which may have data protection laws that differ from the laws in your country\"; the same section defers to a separate agreement. Cloud ToS governed by New York law. The receiving countries are not named, so the US is the only named location.",
         "regions": [
-          "US"
+          "US",
+          "GLOBAL"
         ]
       },
       "sourceUrl": "https://www.mara.com/legal/ai-policies",
       "privacyUrl": "https://www.mara.com/legal/privacy-policy",
       "relatedUrls": [],
-      "sourceDate": "2026-12-10",
-      "notes": "The old mara-legals URLs now 404; the AI Policies (Cloud ToS and Cloud Privacy Policy, effective Dec 8, 2025) moved to mara.com/legal/ai-policies. The website privacy policy keeps personal information up to 12 months from last engagement, but the Cloud policy, which says inference inputs and outputs are not retained, governs Cloud inference. The terms cover \"models hosted by us\"; third-party model terms were not readable. No DPA, SOC 2 or HIPAA mention. Re-verified 2026-12-10.",
+      "sourceDate": "2026-12-11",
+      "notes": "The old mara-legals URLs now 404; the AI Policies (Cloud ToS and Cloud Privacy Policy, effective Dec 8, 2025) moved to mara.com/legal/ai-policies. The website privacy policy keeps personal information up to 12 months from last engagement, but the Cloud policy, which says inference inputs and outputs are not retained, governs Cloud inference. The terms cover \"models hosted by us\"; third-party model terms were not readable. No DPA, SOC 2 or HIPAA mention. Re-verified 2026-12-11.",
       "compliance": {
         "dpa": "silent",
         "soc2": "silent",
@@ -12045,8 +12148,8 @@
         {
           "field": "location",
           "url": "https://www.mara.com/legal/ai-policies",
-          "quote": "your data may be stored and processed in the United States and other countries outside the United States, which may have data protection laws that differ from the laws in your country",
-          "retrieved": "2026-12-10"
+          "quote": "Except as otherwise agreed to in a separate agreement with you, your data may be stored and processed in the United States and other countries outside the United States, which may have data protection laws that differ from the laws in your country.",
+          "retrieved": "2026-12-11"
         },
         {
           "field": "compliance",

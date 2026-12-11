@@ -1,7 +1,7 @@
 {
   "providerId": "morph",
-  "lastUpdated": "2026-12-10",
-  "summary": "Morph keeps its Guarded rating, but the caveat behind it has changed. Version 4.3 of the Terms of Service, last updated 2 December 2026, and version 4.1 of the Privacy Policy, last updated 10 December 2026, both carry a data-retention amendment effective 23 October 2026 that withdraws the old support and debugging training exception. On every tier Morph now says it does not use Inputs or Outputs to train, fine-tune, or evaluate its models, and the old 90-day free-tier window is gone. Retention is set by tier instead. Free and paid customers get what Morph calls minimal retention of no more than 30 days, and the Terms say paid tiers are not ZDR. Enterprise customers get full zero data retention in volatile memory under a signed Zero Data Retention Addendum. Two documented limits keep the row at Guarded rather than Clean. The flagged-prompt safety path applies on every tier, including ZDR accounts, and survives the addendum. And the Privacy Policy contradicts its own tier table by saying code and content are never shared and sit under a zero-retention policy on every tier. The ZDR detail lives on an unlisted page that calls itself supplementary and says the signed agreement controls, and the addendum itself is not published. Subprocessors are offered only to enterprise customers on request, although the same policy names AWS, Google Cloud, and Stripe in prose. SOC 2 status is unresolved: both legal pages say Type II audit testing is complete with the report in progress, while the enterprise documentation and the pricing page call Morph SOC 2 Type II certified.",
+  "lastUpdated": "2026-12-11",
+  "summary": "Morph keeps its Guarded rating, but the caveat behind it has changed. Version 4.3 of the Terms of Service, last updated 2 December 2026, and version 4.1 of the Privacy Policy, last updated 10 December 2026, both carry a data-retention amendment effective 23 October 2026 that withdraws the old support and debugging training exception. On every tier Morph now says it does not use Inputs or Outputs to train, fine-tune, or evaluate its models, and the old 90-day free-tier window is gone. Retention is set by tier instead. Free and paid customers get what Morph calls minimal retention of no more than 30 days, and the Terms say paid tiers are not ZDR. Enterprise customers get full zero data retention in volatile memory under a signed Zero Data Retention Addendum. Two documented limits keep the row at Guarded rather than Clean. The flagged-prompt safety path applies on every tier, including ZDR accounts, and survives the addendum. And the Privacy Policy contradicts its own tier table by saying code and content are never shared and sit under a zero-retention policy on every tier. The ZDR detail lives on an unlisted page that calls itself supplementary and says the signed agreement controls, and the addendum itself is not published. Subprocessors are offered only to enterprise customers on request, although the same policy names AWS, Google Cloud, and Stripe in prose. SOC 2 status: the trust centre lists a 2025 SOC 2 Type 2 report and a Type I report, both request-gated, so the type2 value stands; both legal pages still say audit testing is complete with the report in progress, which now reads as a newer audit cycle.",
   "corporate": {
     "entity": "AutoInfra, Inc., trading as Morph",
     "jurisdiction": "United States; California governing law",
@@ -85,6 +85,15 @@
       "retrieved": "2026-12-10",
       "status": "active",
       "notes": "Native markdown index of the API documentation. Describes Fast Models as open-weight general models on Morph's own inference stack, and lists Fast Apply, WarpGrep, Compact, Router, Reflex, Prism, speech to text, dedicated endpoints, and dedicated compute."
+    },
+    {
+      "title": "Trust centre",
+      "url": "https://trust.delve.co/morph",
+      "role": "other",
+      "fetchMethod": "browser",
+      "retrieved": "2026-12-11",
+      "status": "active",
+      "notes": "Delve-hosted trust centre. Lists \"AutoInfra, Inc. SOC 2 Type 2 Report 2025\" and \"SOC 2 Type I Report\" under Resources, each behind a Request button, and badges the company SOC 2 Type II and Type I compliant. The page answers HTTP 429 with a Vercel Security Checkpoint to curl and to headless Chromium, so it was read through a rendering fetch."
     }
   ],
   "matrix": [
@@ -179,9 +188,9 @@
       "docSource": "https://www.morphllm.com/zdr"
     },
     {
-      "topic": "SOC 2 status differs between the legal pages and the product pages",
+      "topic": "SOC 2 report exists, but the legal pages still describe an audit in progress",
       "severity": "conflict",
-      "summary": "The Terms and the Privacy Policy both describe the Type II work as testing complete with the report still in progress. The enterprise documentation says Morph is SOC2 Type II certified and the pricing FAQ lists SOC2 Type II as available. The legal pages are binding and the product pages are marketing, so the honest reading is that an audit was completed but no report has been issued. Nothing published shows a certificate, report date, or auditor.",
+      "summary": "The Terms and the Privacy Policy both describe the Type II work as testing complete with the report still in progress. The enterprise documentation says Morph is SOC2 Type II certified, and the trust centre lists “AutoInfra, Inc. SOC 2 Type 2 Report 2025” plus a SOC 2 Type I report, both request-gated, which supports the certification claim. The legal pages have not been updated to say the report is available; read them as describing a later audit cycle rather than as evidence that no report exists.",
       "quote": "SOC 2 Type II audit testing complete, report in progress",
       "contractSource": "https://www.morphllm.com/privacy",
       "docSource": "https://docs.morphllm.com/enterprise"
@@ -247,6 +256,23 @@
     }
   ],
   "changelog": [
+    {
+      "date": "2026-12-11",
+      "title": "Trust centre lists a 2025 SOC 2 Type 2 report",
+      "summary": "The Delve trust centre lists “AutoInfra, Inc. SOC 2 Type 2 Report 2025” and a SOC 2 Type I report, both request-gated, and badges the company SOC 2 Type II compliant, which supports the type2 value the row already carried. Both legal pages still describe the Type II report as in progress, which now reads as a newer audit cycle rather than as evidence that no report exists. Text only; no value changed.",
+      "sourceUrl": "https://trust.delve.co/morph",
+      "quotes": [
+        {
+          "label": "Resource list",
+          "text": "AutoInfra, Inc. SOC 2 Type 2 Report 2025"
+        },
+        {
+          "label": "Badge",
+          "text": "SOC 2 Type II Compliant"
+        }
+      ],
+      "comparedTo": "2026-12-10"
+    },
     {
       "date": "2026-12-10",
       "title": "Support and debugging training exception withdrawn; retention recut by tier",
