@@ -2,6 +2,12 @@
   "providerId": "modal",
   "lastUpdated": "2026-12-10",
   "summary": "Modal keeps its Guarded rating, and the zero-retention promise has been rewritten around three serving products while leaving Functions where it was. The security and privacy page now says Servers, Endpoints and Model APIs have zero data retention, with request and response payloads never written to disk, while Functions inputs and outputs are still kept for up to 7 days. Application logs are a second store and they are plan-dependent: 1 day on Starter, 30 days on Team, configurable on Enterprise, and anything a Server writes to stdout or stderr lands there, which is why the docs tell customers not to log payloads. The contract has not moved in substance. The Software as a Service Agreement effective May 2026 still bars training on Customer Data and ingestion into large language models without prior written consent, the DPA still expunges Customer Data after processing, and the account is deleted within 60 days of termination. What did move is the evidence trail: the SOC 2 sentence the row quotes is gone and replaced by a pointer to the Trust Center, the HIPAA section now lists four products that are out of scope for protected health information, and the ZDR sentence was rewritten for the new product names. The Trust Center lists 26 subprocessors, 22 of them GPU or cloud hosts, so where a workload runs follows placement rather than one owned data centre. Model APIs add EU models that route through eu-west and run only in the EEA.",
+  "keyPoints": [
+    "Modal's SaaS Agreement bars training on Customer Data and sending it to large language models without prior written consent.",
+    "Servers, Endpoints and Model APIs do not store request or response payloads; Functions inputs and outputs are kept for up to 7 days.",
+    "Zero data retention is the default for those serving products, but application logs follow the plan and stdout or stderr is stored.",
+    "Compute comes from a global pool with default routing through Virginia, and the public DPA, SOC 2 Type II and Enterprise HIPAA are listed."
+  ],
   "corporate": {
     "entity": "Modal Labs, Inc., a Delaware corporation",
     "jurisdiction": "United States (California); the agreement is between the customer and Modal Labs, Inc., a Delaware corporation, and California law applies",

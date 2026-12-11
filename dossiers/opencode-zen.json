@@ -2,6 +2,12 @@
   "providerId": "opencode-zen",
   "lastUpdated": "2026-12-10",
   "summary": "The surface recorded as OpenCode Zen has been renamed in live docs to Console models or OpenCode Models, and its privacy page now states a US and EU hosting footprint with a provider-level zero-retention and no-training baseline. That baseline has broad exceptions: several free endpoints retain or use prompts to improve models, NVIDIA endpoints log sessions, and OpenAI, Anthropic, Google, xAI, Mistral, and batch relays have separate retention windows. The Terms also reserve an Anomaly-side right to use unpaid-account Content to improve its Services, which is distinct from provider model training but is not contractually displaced by the docs; Caution remains appropriate.",
+  "keyPoints": [
+    "The models page says providers do not train on data, except free endpoints and NVIDIA's free endpoints.",
+    "Zero retention is the stated provider baseline, but OpenAI, Anthropic and xAI keep 30 days and Google up to 55 days.",
+    "On unpaid accounts, OpenCode may use content to develop and improve its services, and batches are never ZDR.",
+    "NVIDIA free endpoints log use to improve NVIDIA products, and OpenCode warns against submitting confidential data."
+  ],
   "corporate": {
     "entity": "Anomaly Innovations, Inc. (OpenCode)",
     "jurisdiction": "United States; Delaware governing law, San Francisco contact address",

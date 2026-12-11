@@ -2,6 +2,12 @@
   "providerId": "aionlabs",
   "lastUpdated": "2026-12-10",
   "summary": "Aion Labs has rewritten its Public Terms, Privacy Policy and DPA since the September review, and the change runs in the pro-privacy direction. The current Terms, version 2026-10-17, contain an express promise not to use Input or Output for model training or sale. The Privacy Policy effective 16 November 2026 says API and browser-chat prompts and responses are processed and not stored, records only request metadata and says no advertising or analytics cookies are used. A public DPA versioned 8 December 2026 repeats the no-training and no-storage rules as processor duties, names the United States as the main processing country, offers SCCs and gives subscribers 14 days notice of new subprocessors. None of that makes this a Clean row yet. The DPA applies only where agreed, the Terms still say a business customer can request one, and a newer Terms version takes effect on 23 December 2026 before this dossier date. The DPA binds providers that run the Models but publishes no names, and Email Agents deliberately store configuration, tasks, messages and emails until deletion. The rating stays Guarded because the December Terms have not taken effect and upstream processors are not identified. One provider row is still enough: the API and Email Agent differences can sit in the matrix because the same entity and terms cover both.",
+  "keyPoints": [
+    "Terms §6 say Aion Labs does not use your Input or Output to train models and does not sell them.",
+    "API and browser-chat prompts and responses are processed and not stored, and the Privacy Policy adds no such content is written to databases or logs.",
+    "No zero-retention tier is named; Email Agent data is stored until deletion, and technical logs are kept up to 12 months.",
+    "Customer data is processed mainly in the United States; a public DPA is listed."
+  ],
   "corporate": {
     "entity": "Deep Forge sp. z o.o., operating under the brand Aion Labs",
     "jurisdiction": "Poland; registered in Warsaw under KRS 0001036658, NIP 1231533694 and REGON 525348120",

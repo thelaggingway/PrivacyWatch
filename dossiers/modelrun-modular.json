@@ -2,6 +2,12 @@
   "providerId": "modelrun-modular",
   "lastUpdated": "2026-12-10",
   "summary": "ModelRun is Modular's managed inference service, which served OpenRouter traffic under that name and is now sold as Modular Cloud through an OpenAI-compatible API at api.modular.com. runmodelrun.com returns a 301 to modular.com and modelrun.com does not resolve, so Modular Inc's Terms of Use (last modified August 17, 2026) and Privacy Policy (last updated August 15, 2026) are the governing documents. Neither names model training. The Terms let Modular compile \"Derivative Data\" from User Generated Content on the Platform, define it as data aggregated or anonymized by Modular, make Modular the owner, and allow it to \"use and disclose Derivative Data for any lawful purpose\"; a separate perpetual licence covers UGC \"incorporated within the Derivative Data\", and prompts and reference images for the Image Generation Service are UGC for \"moderation and service improvement\". No retention period is published for prompts or outputs: personal data is kept while the account is open, and no zero-retention option is offered. The service runs on US infrastructure with eight subprocessors listed at US data locations, a 2026 SOC 2 Type 2 report is available on request, and HIPAA and PCI-DSS data are prohibited. Qualcomm completed its acquisition of Modular on July 29, 2026. The row stays Caution: the improvement grant never names training and no prompt retention period is stated.",
+  "keyPoints": [
+    "Modular may compile Derivative Data from User Generated Content and use it for any lawful purpose, but neither document names model training.",
+    "Personal data is kept for as long as the account is open, and no retention period is published for prompts, outputs or Code.",
+    "No zero-retention option is offered, and Derivative Data, owned by Modular, survives account closure.",
+    "The service runs on US infrastructure; a SOC 2 Type 2 report is available on request, and HIPAA and PCI-DSS data are prohibited."
+  ],
   "corporate": {
     "entity": "Modular Inc",
     "jurisdiction": "United States (California law; offices in Los Altos, California)",

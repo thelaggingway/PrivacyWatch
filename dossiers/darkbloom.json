@@ -2,6 +2,12 @@
   "providerId": "darkbloom",
   "lastUpdated": "2026-12-10",
   "summary": "Darkbloom routes inference through an Eigen Labs coordinator and independently operated Apple Macs. The August 2026 Terms and Privacy Policy remain the live binding documents, and both are unchanged from the September review on the points the row cites. The privacy policy still says it grants no right to use Content for general-purpose model training, but that sentence is qualified by a future-change clause, while the Terms license Inputs and Outputs to improve the Services. There is still no end-to-end encryption: the coordinator opens requests in memory and the provider Mac decrypts them to run the model, exactly what the November 2026 security docs now say. A real conflict has appeared instead. The binding Terms and Privacy Policy describe ongoing MDM enrolment and MDM SecurityInfo queries, while the newer docs say Darkbloom no longer uses MDM and call that path historical. The docs also say AMD SEV rather than the row's SEV-SNP, and they warn that attestation does not stop a Mac owner reading process memory even though the Terms tell providers not to inspect content. Retention exceptions for support, abuse review, law and disputes still have no duration. On 10 December 2026 the public network endpoints showed 978 provider records and 15 model entries, with 947 provider locations unknown and five published regional rows across four countries. The row remains separate and now rates Caution (was Guarded until 2026-12-10): the caveat is now an open-ended retention carve-out plus a qualified training statement and an unresolved binding-document conflict, rather than a well-bounded documented caveat.",
+  "keyPoints": [
+    "The Privacy Policy does not grant a right to train on Content, but the Terms license Inputs and Outputs to improve the Services.",
+    "Content may be retained longer for support, abuse review, legal compliance or disputes, with no maximum period stated.",
+    "No zero-retention product or end-to-end encryption is offered; the coordinator opens requests in memory and the provider Mac decrypts them.",
+    "Data may be processed in the US and other jurisdictions; no DPA, SOC 2 report or BAA is offered."
+  ],
   "corporate": {
     "entity": "Eigen Labs, Inc., operating the Darkbloom platform",
     "jurisdiction": "United States; California governing law and exclusive venue in San Francisco courts for claims outside arbitration",

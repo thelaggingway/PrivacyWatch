@@ -2,6 +2,12 @@
   "providerId": "stepfun",
   "lastUpdated": "2026-12-10",
   "summary": "The international StepFun Open Platform is contracted with STEPFUN TECHNOLOGY (HK) LIMITED under Hong Kong law with HKIAC arbitration, but it serves the same 上海阶跃星辰智能科技股份有限公司 (Shanghai Jieyue Xingchen) models and its Privacy Policy says its servers are in the United States. The Terms of Service (effective 2026-08-07) grant StepFun a perpetual, irrevocable licence over Output, Prompts and API call logs \"for any purpose\", and name model training and fine-tuning explicitly for the Startup Program, Builder Program and other early-access programs, with the only choice being not to join. Section 8.1 then says the Services \"may be improved through the use of Usage Data for model training and fine-tuning\" without limiting that to programs. No document states a retention period for ordinary API content or offers zero data retention; the DPA covers only post-termination deletion within 30 days and names no subprocessors. The standard tier is therefore recorded as conflicting rather than silent: the documents address training but disagree on whether it applies. The mainland platform at platform.stepfun.com is a different contract with the Shanghai company, stores data in China with no outbound transfer, and never names training. The rating stays Caution: the training wording is now explicit, but the standard tier is not documented as training by default, so the High Risk criterion (training on with a weak opt-out) is not met on the documents alone.",
+  "keyPoints": [
+    "StepFun's Terms grant a perpetual, irrevocable licence over Output, Prompts and API call logs for any purpose.",
+    "Training and fine-tuning are named for early-access programs, while §8.1 extends training wording to the Services generally.",
+    "No document states how long API prompts and outputs are kept, ZDR is not offered, and standard use has no opt-out.",
+    "Servers are in the United States, and a CISA/NSA/FBI advisory alleges industrial-scale distillation without a reported breach."
+  ],
   "corporate": {
     "entity": "STEPFUN TECHNOLOGY (HK) LIMITED",
     "jurisdiction": "Hong Kong (contracting entity for platform.stepfun.ai); the models and the China-mainland platform are operated by 上海阶跃星辰智能科技股份有限公司, registered at 上海市徐汇区云锦路701号30层",

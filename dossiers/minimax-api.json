@@ -2,6 +2,12 @@
   "providerId": "minimax-api",
   "lastUpdated": "2026-12-10",
   "summary": "Nanonoble Pte. Ltd. replaced both the Open Platform Terms of Service and the API Privacy Policy on December 2, 2026. Training terms are unchanged in substance: the ToS lets MiniMax use inputs and outputs to \"develop, and improve our Services\", while the Privacy Policy only rules out consumer profiling and targeting. What did change is that the ToS now names its grounds for reading customer data (maintenance, troubleshooting, support, legal compliance) and that it explicitly says improving algorithms is not a confidentiality breach. Retention is still set only by a vague Privacy Policy formula plus per-endpoint API windows, and there is no public DPA, subprocessor list, ZDR option or SOC 2/ISO statement. The China-mainland platform (上海稀宇极智科技有限公司, effective 2026-11-13) stores data only in the PRC, limits reuse of prompts and outputs to de-identified service optimisation without naming training, requires real-name verification, and references a data privacy and security agreement it never publishes. Both versions rate Caution.",
+  "keyPoints": [
+    "MiniMax's terms let it use your inputs and outputs to develop and improve its services, with no documented opt-out.",
+    "Retention is as long as necessary with no fixed period; only audio URLs at 9 hours and files at 7 days have limits.",
+    "No zero data retention option, public DPA, subprocessor list or SOC 2 report is published.",
+    "Data is stored in a United States data center, and the US region refuses HIPAA and ITAR data."
+  ],
   "corporate": {
     "entity": "Nanonoble Pte. Ltd.",
     "jurisdiction": "Singapore",

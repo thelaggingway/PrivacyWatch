@@ -2,6 +2,12 @@
   "providerId": "mancer",
   "lastUpdated": "2026-12-10",
   "summary": "Mancer is a model inference API run by Sunlit Software Inc. dba Mancer AI, hosted in the United States under Maryland law. Its Terms of Use (updated June 6, 2024) define Input and Output as Customer Content and let Mancer use it to “provide, maintain, develop, and improve the Company Services”. The same section names training: users who do not want their content used “to train our models, or to provide third parties with access to the Customer Content for such third parties’ business purposes” must opt out through a setting “on the Platform”. No document explains where the setting is, whether the opt-out covers existing content, or what the third parties may do with it. Retention has no limit: Customer Content follows the privacy policy, and personal information is kept while the account is open and afterwards for as long as needed for claims and legal records. No zero-retention option, DPA, SOC 2 report or BAA is published. The rating stays Caution: training is on by default, but an in-product opt-out exists, which is how comparable rows are rated; the evidence is fuller quotes of clauses the row already cited. The Privacy Policy and Terms are still dated June 6, 2024; the evidence quotes are now full sentences from the same pages.",
+  "keyPoints": [
+    "Training is on by default: Customer Content may be used to provide, maintain, develop and improve the Services.",
+    "Users can opt out through a Platform setting whose location is not documented; the same clause lets Mancer share content with third parties.",
+    "Content is kept while the account is open and afterwards as long as needed for claims and legal records; no ZDR is offered.",
+    "The Platform is hosted in the US, and no DPA, SOC 2 report or BAA is published."
+  ],
   "corporate": {
     "entity": "Sunlit Software, Inc. dba Mancer AI",
     "jurisdiction": "United States; governed by Maryland law",

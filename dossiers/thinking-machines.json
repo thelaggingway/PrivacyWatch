@@ -2,6 +2,12 @@
   "providerId": "thinking-machines",
   "lastUpdated": "2026-12-10",
   "summary": "Thinking Machines runs two contracts that point in opposite directions. The Free Research API tier, the route to the Company Models through OpenRouter and OpenCode, keeps a perpetual, irrevocable licence to retain and exploit Customer Content, and the licence expressly reaches training: “including to train, fine-tune, evaluate, and improve the Company Models and other AI models.” The tier may also retain that content during and after the Term, with no end date. Tinker, the paid training and inference product, commits the other way. The Service Terms say Customer Content, including Customer Datasets, will not be used to train or fine-tune Thinking Machines’ models, and Tinker Serving’s documentation says prompts, outputs and checkpoints are not used for training and are not stored after a request apart from safety-classifier hits kept for 30 days. The free tier’s terms state that they, and not the Service Terms, apply when the models are reached through an API platform, so the surface decides which promise governs. No zero-retention option exists on the free tier, the tier has no data processing addendum, and the Enterprise Agreement that Tinker points to is not published.",
+  "keyPoints": [
+    "The Free Research API terms give Thinking Machines a perpetual licence to use Customer Content for training and model improvement, with no opt-out.",
+    "That tier may keep content during and after the term with no end date, and it offers no zero-retention option.",
+    "Tinker, the paid training and serving product, bars using Customer Content to train or fine-tune models under separate Service Terms.",
+    "Tinker Serving stores no prompts or outputs after a request, except safety-flagged requests kept for 30 days; serving runs in the US."
+  ],
   "corporate": {
     "entity": "Thinking Machines Lab, Inc.",
     "jurisdiction": "United States (California)",

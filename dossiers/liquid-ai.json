@@ -2,6 +2,12 @@
   "providerId": "liquid-ai",
   "lastUpdated": "2026-12-10",
   "summary": "Liquid AI replaced its short 2024 beta terms. The Terms of Service and the Privacy Policy are both dated September 30, 2026, and the training licence survived the rewrite: a customer grants Liquid a worldwide, non-exclusive, royalty-free licence to use Your Content to develop and improve its models, “including through training, fine-tuning, evaluation, and testing.” The 2024 perpetuity wording is gone from the content licence, and retention is now “as reasonably necessary” with no period, but there is still no training opt-out. Liquid publishes no data processing addendum and no subprocessor list: its trust centre returns no subprocessors and the privacy policy names only vendor categories. Two marketing pages offer more than the contract does. The API page advertises zero data retention for enterprise, and the pricing page says custom on-prem deployments never train on customer data, but neither promise is written into the Terms and the custom agreement is unpublished. Open-weight models run under the LFM Open License and the LEAP SDK is deprecated. Those local paths are not documented as sending prompts to Liquid, but the documents say nothing about telemetry, so only the hosted API and playground can be described with confidence.",
+  "keyPoints": [
+    "Liquid AI's Terms license Your Content for model improvement, including training, fine-tuning, evaluation and testing, with no opt-out.",
+    "Content is kept as reasonably necessary with no fixed deletion window, and neither the Terms nor the Privacy Policy documents zero retention.",
+    "API and pricing pages advertise enterprise zero retention and no training for custom deployments, but no published agreement carries those promises.",
+    "The hosted service runs on United States servers, and no DPA or subprocessor list is published."
+  ],
   "corporate": {
     "entity": "Liquid AI, Inc.",
     "jurisdiction": "United States (Delaware corporation; Cambridge, Massachusetts)",

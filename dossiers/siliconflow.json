@@ -2,6 +2,12 @@
   "providerId": "siliconflow",
   "lastUpdated": "2026-12-10",
   "summary": "SiliconFlow's international API is contracted with SILICONFLOW LABS PTE. LTD. in Singapore under Singapore law, and the 9 September 2026 Terms close the loop the Privacy Policy leaves open: Interaction Data is used 'solely for the purpose of providing Services to you', is not accessed, and is not stored as a matter of obligation. Training is never named, so the row reads off-by-implication rather than by promise. Retention has no day count in either document, there is no DPA, no subprocessor list, no zero-retention option and no named processing region; the Privacy Policy allows transfer 'whether within or outside Singapore'. The mainland service is a separate contract and entity: the siliconflow.cn Privacy Policy updated 30 July 2026 states outright that API inputs and outputs are processed only for the duration of the inference, are never stored long-term, are never used for pre-training or fine-tuning, and are destroyed on the compute node when the call completes, with personal information stored only in the PRC. That contrast is the strongest statement either SiliconFlow surface publishes, and it does not transfer to the .com API.",
+  "keyPoints": [
+    "Training is never named in the Terms or Privacy Policy; interaction data use is limited to providing the service.",
+    "Retention has no fixed period, and no zero data retention option or DPA is published.",
+    "The processing or storage region is not disclosed, and transfers are permitted within or outside Singapore.",
+    "Generated image links expire after one hour, and uploaded custom voices persist until deleted."
+  ],
   "corporate": {
     "entity": "SILICONFLOW LABS PTE. LTD.",
     "jurisdiction": "Singapore",

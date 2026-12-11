@@ -2,6 +2,12 @@
   "providerId": "perplexity-consumer",
   "lastUpdated": "2026-12-10",
   "summary": "Perplexity's consumer product runs the reverse of its API. AI Data Retention is on by default for Free, Pro and Max, the toggle collects data for AI training, and opting out reaches only data collected afterwards. Perplexity says previously collected training data cannot be deleted, gives no retention period beyond \"as long as necessary\" and 30 days after account deletion, and publishes no human-review statement in the consumer documents we read and no consumer zero-retention control. Comet is covered by the same Privacy Notice under separate Browser Terms. The Privacy Notice names the United States among processing countries and offers no residency commitment. Enterprise Pro and Enterprise Max sit under separate Enterprise Terms and are not part of this consumer page. The rating is Caution: training is on by default, but the opt-out is a real self-serve setting and no High Risk trigger is documented.",
+  "keyPoints": [
+    "AI Data Retention is on by default for Free, Pro and Max, and Perplexity says the toggle collects data for AI training.",
+    "Opting out stops future collection only; Perplexity says training data already collected cannot be deleted or removed.",
+    "Account data stays while the account is active and is removed within 30 days of deletion; uploaded files are kept 30 days.",
+    "No consumer zero data retention exists, and the Privacy Notice names the United States while allowing other countries."
+  ],
   "corporate": {
     "entity": "Perplexity AI, Inc.",
     "jurisdiction": "United States (California)",

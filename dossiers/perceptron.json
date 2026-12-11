@@ -2,6 +2,12 @@
   "providerId": "perceptron",
   "lastUpdated": "2026-12-11",
   "summary": "Perceptron sells vision-language models for physical AI through one chat completions API at api.perceptron.inc, plus services for object detection and first-person video annotation. Its Terms of Use and Privacy Policy were both updated on July 10, 2026. The Consumer Use License governs every customer unless Perceptron designates an Enterprise Evaluation or Enterprise Production License, and under it the customer grants Perceptron \"a perpetual, irrevocable, worldwide, royalty-free license to use Customer Data and Customer Inputs to develop, train, test, validate, improve, and operate the AI\". The Privacy Policy limits that consumer training to data \"handled only in aggregated and anonymized form\", and the enterprise licences prohibit training foundation or customer-facing models without the customer's prior consent in writing. No consumer opt-out is stated: the only route to a no-training commitment is an enterprise licence. Service Data, including inputs, outputs and logs, is kept no longer than 30 days unless law, disputes, agreements, a security investigation or their own documentation require longer, and reduced or zero retention is available on request subject to approval. Media uploaded to the Files API has no published expiry. The row is High Risk: training is named and on by default under the consumer licence, and the only way out is a negotiated enterprise licence. The aggregated-and-anonymized condition limits how data is used, not whether it is used for training.",
+  "keyPoints": [
+    "Under the Consumer Use License, customers grant a perpetual licence to use Customer Data and Inputs to train, test and improve the AI.",
+    "No consumer opt-out exists; Enterprise Evaluation and Production licences bar training without the customer's prior consent.",
+    "Service Data, including inputs and outputs, is kept no longer than 30 days; reduced or zero retention is available on request subject to approval.",
+    "Media uploaded to the Files API has no stated expiry, and no processing region is disclosed."
+  ],
   "corporate": {
     "entity": "Perceptron AI Inc. in the Terms of Use; the Privacy Policy says Perceptron, Inc. and the site footer reads © Perceptron Inc.",
     "jurisdiction": "United States. Washington law is chosen and no incorporation state or street address is published.",

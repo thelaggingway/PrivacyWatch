@@ -2,6 +2,12 @@
   "providerId": "coreweave",
   "lastUpdated": "2026-12-10",
   "summary": "CoreWeave now runs two different data contracts under one brand. The GPU infrastructure service (CKS, reserved and on-demand GPUs) is governed by the CoreWeave Terms of Service last modified June 30, 2022, a Privacy Policy last updated February 24, 2026, and a DPA revised November 25, 2024; the Terms licence Customer Data solely to provide the services, while the Privacy Policy separately lists customer inputs and outputs and permits their use to develop, improve and optimise the products, and neither names model training. The Forge Serverless Inference path sits under the W&B Master Service Agreement last updated September 30, 2026, which grants W&B the right to use Customer Data to provide and improve the W&B Assets and AI Features, even though the Serverless Inference privacy page says CoreWeave does not train on Inference Content and runs zero data retention by default. Deletion is bounded by a 180-day deadline after a customer instruction, with a 30-day recovery period on termination; Serverless Inference adds a default ZDR path, operational-metadata retention and 14-day diagnostic logs on errors. Compute runs in named availability zones in the United States, Canada, Sweden, Norway, Denmark, Spain and the UK, while Forge runs in Google Cloud's North America regions. Caution stands because the binding Forge contract permits improvement use and the GPU service has no ZDR.",
+  "keyPoints": [
+    "CoreWeave's GPU terms license inputs and outputs for product improvement but never name model training, and no training opt-out is documented.",
+    "GPU data has no default retention period; a deletion instruction is completed within 180 days, with up to 30 days of recovery on termination.",
+    "Zero data retention is the default for Serverless Inference on models CoreWeave hosts and serves directly, but not for GPU infrastructure or Forge.",
+    "Serverless diagnostic logs may hold Inference Content for up to 14 days, and Forge runs in Google Cloud's North America regions."
+  ],
   "corporate": {
     "entity": "CoreWeave, Inc.",
     "jurisdiction": "United States (New York governing law; the reviewed documents do not state the state of incorporation)",

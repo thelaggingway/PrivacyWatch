@@ -2,6 +2,12 @@
   "providerId": "sambanova",
   "lastUpdated": "2026-12-10",
   "summary": "SambaNova keeps Guarded, and the rating now rests on a written 30-day retention term rather than on a gap in the documents. The Data Processing Addendum, which the row never cited, states that prompts, inputs and completions are processed transiently and kept for no more than 30 days solely for security, fraud and abuse monitoring before deletion. The same DPA bars training and fine-tuning on Customer Personal Data, and it sets deletion from active systems within 30 days of termination and from backups within 90. There is no zero-retention commitment for the SambaCloud API. The only zero-retention claim in the reviewed pages is a bullet on the sovereign AI page, beside air-gapped operation, and it reads as deployment marketing. The SambaCloud product page goes further and says SambaCloud never sees or collects any data or prompt, which the DPA contradicts; the DPA is the binding document and the product page is a claim. On geography, SambaCloud exposes one base URL and AWS PrivateLink documents us-west-1 in Northern California as the primary region, with any additional region available only by asking. EU, UK, Japanese and Australian sites appear as partner data centres rather than as SambaCloud regions: Infercom in Munich and Argyll in the United Kingdom in the DPA's Annex III, Southern Cross in New South Wales and SoftBank in Japan on the live list. The live Trust Center lists 22 subprocessors while Annex III lists 24, and Argyll is one of the entries the live list drops. All four SambaCloud models are labelled Preview, and the docs say they should not be used in production.",
+  "keyPoints": [
+    "The DPA bars SambaNova from using Customer Personal Data to train or fine-tune any machine-learning or artificial-intelligence model.",
+    "Prompts, inputs and completions are kept no more than 30 days for security, fraud and abuse monitoring, then deleted.",
+    "No zero retention is promised for the SambaCloud API; the sovereign AI page's ZDR claim covers a different deployment.",
+    "SambaCloud exposes one base URL, AWS PrivateLink documents us-west-1, and EU, UK, Australian and Japanese sites are partner data centres."
+  ],
   "corporate": {
     "entity": "SambaNova Systems, Inc.",
     "jurisdiction": "United States (Delaware); the SambaCloud Terms name SambaNova Systems, Inc., a Delaware corporation with offices in San Jose, California",

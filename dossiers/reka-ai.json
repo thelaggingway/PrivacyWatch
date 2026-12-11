@@ -2,6 +2,12 @@
   "providerId": "reka-ai",
   "lastUpdated": "2026-12-10",
   "summary": "Reka now splits its legal worlds more sharply than the row suggested. The Individual Terms of Use, last updated September 2026, allow free use including promotional API credits to train models and say this may involve human review; a paid request is training-off unless the user explicitly opts in and consent can be withdrawn. The June 2026 Privacy Policy repeats both rules and adds a Google Drive exception. But the same Terms say the APIs are for individual, non-commercial use and send business callers to the January 2024 Business Terms. Those older terms license Customer Content 'as necessary for purposes of providing and/or improving the Services' and let Reka use aggregated data to improve its models, with no matching paid-request training exclusion and no published DPA even though one is required before personal data is sent. No reviewed document gives an API prompt or output retention period, names a ZDR tier, or commits to zero-retention processing: the 24-hour file-storage window and three-month inactivity deletion apply to defined stores only. Caution is the result in both directions. The paid-individual path has a real training exclusion, so High Risk is not supported, but no default no-training or ZDR promise spans the commercial API, so Guarded is unavailable.",
+  "keyPoints": [
+    "Reka's free use and promotional API credits may train models with human review; paid individual requests are training-off unless the user opts in.",
+    "Commercial API calls use older Business Terms allowing improvement use and aggregated model improvement without that paid-request exclusion.",
+    "No API prompt or output retention period is published; the 24-hour figure applies to short-term file storage, not inference requests.",
+    "Training consent is not zero retention, no ZDR tier is documented, and the DPA required for personal data is not published."
+  ],
   "corporate": {
     "entity": "Reka AI, Inc.",
     "jurisdiction": "United States (California)",

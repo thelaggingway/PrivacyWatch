@@ -2,6 +2,12 @@
   "providerId": "amazon-bedrock",
   "lastUpdated": "2026-12-10",
   "summary": "Bedrock gives customers the tightest retention control of any hyperscaler host we track: retention is a per-Region mode (none, default, aws_review), AWS states that no current mode shares content with model providers, and the abuse review that remains runs inside the AWS boundary. The December 2026 picture is more fragmented by model family than the row alone shows. Anthropic and OpenAI services on Bedrock are sold by those companies under their own terms while AWS still stores and reviews the content, Claude Fable 5/5.1/5.2 and OpenAI GPT-6 Cyber cannot be called at all unless the account accepts 30-day retention, and ZDR for those models now runs through the EFS/EDC and PSP previews rather than a self-serve switch. Training stays off and the rating stays Clean.",
+  "keyPoints": [
+    "Customer data is not shared with model providers and is not used to improve the base models.",
+    "Retention is a per-Region mode; an unconfigured Region inherits the model default, which is no storage for most models.",
+    "Zero retention is the documented default, and IAM or SCPs can lock an organization to mode none.",
+    "Claude Fable 5, 5.1 and 5.2 retain all traffic up to 30 days, and OpenAI GPT-6 Cyber has no ZDR path."
+  ],
   "corporate": {
     "entity": "Amazon Web Services, Inc.; AWS EMEA SARL for EMEA billing addresses",
     "jurisdiction": "United States (Washington); AWS EMEA SARL is established in the Grand Duchy of Luxembourg",

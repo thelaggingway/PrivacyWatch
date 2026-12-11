@@ -3,6 +3,14 @@
 All policy changes, new providers, and corrections are logged here.
 Format: `[YYYY-MM-DD] Provider — what changed — source`
 
+## v1.37.0 — 2026-12-11
+
+**Downloadable one-pager cards.** No provider data or ratings change.
+
+- **Three card sizes for every surface.** The build writes Portrait (1080 × 1350), Landscape (1200 × 630) and A4 (794 × 1123) cards for every surface to `/cards/<id>-<shape>.svg`: logo, name, surface, category, rating badge and incident flag; four plain-English tiles for training, retention, zero data retention and location; the short version; contract warnings with their severity labels; the incident line; compliance chips on Portrait and A4; and a footer with the source date, licence and the count of sibling products.
+- **"Download image" on every brief.** A menu on `/p/<id>` saves a 2x PNG drawn from a parallel print card built from SVG shapes and text, or the SVG itself when the browser cannot draw it.
+- **New optional dossier field `keyPoints`, filled for every surface.** Three or four plain-English bullets of at most 160 characters, validated by `npm run validate` and `dossier.schema.json`, shown on the brief above the deep dossier overview, in `/p/<id>.md` and as the card's short version. A dossier without them falls back to the first two sentences of its summary.
+
 ## v1.36.0 — 2026-12-11
 
 **Rating filter on the Directory home page.** No provider data or ratings change.

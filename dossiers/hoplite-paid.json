@@ -2,6 +2,12 @@
   "providerId": "hoplite-paid",
   "lastUpdated": "2026-12-11",
   "summary": "Hoplite is a cloud coding-agent and software-factory platform operated from the United States by Carbon Copy Markets Inc. The public Privacy Policy (effective 2026-11-23) and Terms (effective 2026-11-14) split cleanly by plan for one field: Free-plan Muse Spark requests use Meta's Muse Spark 1.3 Contributor route through OpenRouter and Meta may use the prompt and completion text there to train and improve its models, while paid plans use the standard route and are not sent to that Contributor route. Hoplite itself says it does not train or fine-tune models on Customer Content; the two statements concern different actors and are not a document conflict. Catering for that upstream permission requires two rows with the same name. Free is Caution because training is permitted on its route, Paid is Guarded because no training by default is documented but model providers retain under their own terms and no zero-retention control is published. Both rows record deletion of Customer Content when its thread or workspace is deleted, normally within a few hours, with backup and legal holds. Source documents were taken from hoplite.sh; hoplite.com serves the same homepage and calls hoplite.sh the canonical site.",
+  "keyPoints": [
+    "Hoplite says it does not train or fine-tune models on Customer Content, and paid plans avoid the Muse Spark Contributor route.",
+    "Model providers still process prompts, code and files under their own terms, which the documents do not promise are training-free.",
+    "Customer Content is kept for the life of its thread or workspace, then deleted normally within a few hours.",
+    "No zero data retention is promised unless agreed in writing, and the Privacy Policy's transfer safeguards are marked TO CONFIRM."
+  ],
   "corporate": {
     "entity": "Carbon Copy Markets Inc. d/b/a Hoplite",
     "jurisdiction": "United States; registered address in Wilmington, Delaware",

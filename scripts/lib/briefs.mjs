@@ -9,6 +9,13 @@ import { logoMap } from './logos.mjs';
 
 export const SITE = 'https://privacywatch.wyrdwerk.com';
 
+// Card shapes offered on each brief page; scripts/lib/cards.mjs renders them.
+export const CARD_SHAPES = [
+  { shape: 'portrait', label: 'Portrait', detail: '1080 × 1350' },
+  { shape: 'landscape', label: 'Landscape', detail: '1200 × 630' },
+  { shape: 'a4', label: 'A4', detail: '794 × 1123' },
+];
+
 // Same badge colours/labels as compare.html.
 export const RATING = {
   clean: { emoji: '🟢', label: 'Clean' },
@@ -339,6 +346,33 @@ function dossierSummarySection(dossier) {
       </div>
       <p>${escapeHtml(dossier.summary)}</p>
     </section>`;
+}
+
+// The dossier's keyPoints, shown above the overview; they are what the
+// one-pager cards print as "The short version".
+function shortVersionSection(dossier) {
+  const points = (dossier?.keyPoints ?? []).filter((p) => typeof p === 'string' && p.trim());
+  if (!points.length) return '';
+  return `<section class="short-version" aria-label="The short version">
+      <h2>The short version</h2>
+      <ul>
+        ${points.map((p) => `<li>${escapeHtml(p)}</li>`).join('\n        ')}
+      </ul>
+    </section>`;
+}
+
+function cardMenu(row) {
+  const items = CARD_SHAPES.map(({ shape, label, detail }) =>
+    `<button type="button" class="card-menu-item" role="menuitem" data-card-shape="${attr(shape)}"><span>${escapeHtml(label)}</span><span class="card-menu-detail">${escapeHtml(detail)}</span></button>`).join('\n        ');
+  return `<div class="card-menu">
+      <button type="button" class="card-menu-toggle" id="cardMenuToggle" aria-haspopup="true" aria-expanded="false" aria-controls="cardMenu" aria-label="Download image">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/></svg>
+        Download image
+      </button>
+      <div class="card-menu-list" id="cardMenu" role="menu" aria-label="Card shape" hidden>
+        ${items}
+      </div>
+    </div>`;
 }
 
 function matrixSection(dossier) {
@@ -700,6 +734,128 @@ export const HEADER = `<!-- HEADER -->
   </div>
 </header>`;
 
+// "Download image" menu: loads the same SVG the build writes to /cards/, draws it
+// on a 2x canvas and downloads a PNG. Safari has tainted canvases for SVG
+// images, and a browser can refuse toBlob, so both paths fall back to the SVG.
+export const CARD_JS = (id) => `<script>
+(function () {
+  var id = ${jsonLd(String(id))};
+  var wrap = document.querySelector('.card-menu');
+  var toggle = document.getElementById('cardMenuToggle');
+  var list = document.getElementById('cardMenu');
+  if (!wrap || !toggle || !list) return;
+  var lastFocus = false;
+
+  function setOpen(open) {
+    toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+    list.hidden = !open;
+    if (open) {
+      lastFocus = document.activeElement;
+      var first = list.querySelector('.card-menu-item');
+      if (first) first.focus();
+    } else if (lastFocus) {
+      lastFocus.focus();
+      lastFocus = false;
+    }
+  }
+
+  function closeIfOutside(event) {
+    if (!wrap.contains(event.target)) setOpen(false);
+  }
+
+  toggle.addEventListener('click', function () {
+    setOpen(list.hidden);
+  });
+  document.addEventListener('click', closeIfOutside);
+  document.addEventListener('keydown', function (event) {
+    if (event.key === 'Escape' && !list.hidden) {
+      event.preventDefault();
+      setOpen(false);
+      toggle.focus();
+    }
+  });
+  toggle.addEventListener('keydown', function (event) {
+    if (event.key === 'ArrowDown' && list.hidden) {
+      event.preventDefault();
+      setOpen(true);
+    }
+  });
+  list.addEventListener('keydown', function (event) {
+    var items = Array.prototype.slice.call(list.querySelectorAll('.card-menu-item'));
+    var i = items.indexOf(document.activeElement);
+    if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
+      event.preventDefault();
+      var next = event.key === 'ArrowDown' ? (i + 1) % items.length : (i - 1 + items.length) % items.length;
+      items[next].focus();
+    } else if (event.key === 'Tab') {
+      setOpen(false);
+    }
+  });
+
+  function save(blob, filename) {
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement('a');
+    a.href = url;
+    a.download = filename;
+    a.style.display = 'none';
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(function () { URL.revokeObjectURL(url); }, 4000);
+  }
+
+  function toPng(img, svgBlob) {
+    return new Promise(function (resolve, reject) {
+      var canvas = document.createElement('canvas');
+      canvas.width = img.naturalWidth * 2;
+      canvas.height = img.naturalHeight * 2;
+      var ctx = canvas.getContext('2d');
+      if (!ctx) { reject(new Error('no 2d context')); return; }
+      ctx.fillStyle = '#F8F5F0';
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+      ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+      try { canvas.toBlob(function (blob) { blob ? resolve(blob) : reject(new Error('toBlob failed')); }, 'image/png'); }
+      catch (err) { reject(err); }
+    }).catch(function () { return svgBlob; });
+  }
+
+  // The share card (foreignObject layout) is the fallback; the print card is drawn
+  // onto the canvas because browsers taint canvases for foreignObject SVGs.
+  function download(shape) {
+    var base = 'privacywatch-' + id + '-' + shape;
+    var share = '/cards/' + id + '-' + shape + '.svg';
+    toggle.setAttribute('aria-busy', 'true');
+    fetch('/cards/' + id + '-' + shape + '-print.svg', { credentials: 'same-origin' })
+      .then(function (res) { if (res.ok) return res.blob(); return fetch(share, { credentials: 'same-origin' }).then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.blob(); }); })
+      .then(function (svgBlob) {
+        var url = URL.createObjectURL(svgBlob);
+        var img = new Image();
+        img.onload = function () {
+          toPng(img, svgBlob).then(function (blob) {
+            URL.revokeObjectURL(url);
+            save(blob, base + (blob.type === 'image/png' ? '.png' : '.svg'));
+          });
+        };
+        img.onerror = function () {
+          URL.revokeObjectURL(url);
+          save(svgBlob, base + '.svg');
+        };
+        img.src = url;
+      })
+      .catch(function () { window.location.href = share; })
+      .then(function () { toggle.removeAttribute('aria-busy'); });
+  }
+
+  list.addEventListener('click', function (event) {
+    var item = event.target.closest('.card-menu-item');
+    if (!item) return;
+    setOpen(false);
+    toggle.focus();
+    download(item.getAttribute('data-card-shape'));
+  });
+})();
+</script>`;
+
 export const THEME_JS = `<script>
 (function () {
   function currentTheme() {
@@ -787,6 +943,7 @@ export const STYLE = `<style>
     .back:hover { text-decoration: underline; }
 
     .brief-head { display: flex; align-items: flex-start; gap: 14px; flex-wrap: wrap; }
+    .brief-head .card-menu { flex: none; }
     .brief-logo { width: 44px; height: 44px; border-radius: 9px; flex-shrink: 0; }
     .brief-title { min-width: 0; }
     .brief-title h1 { font-size: 22px; font-weight: 700; line-height: 1.2; }
@@ -810,6 +967,23 @@ export const STYLE = `<style>
     .sibling-pill:hover { border-color: var(--accent); color: var(--accent); background: var(--accent-faint); }
     .sibling-pill.sibling-active { border-color: var(--accent); background: var(--accent-faint); color: var(--text-primary); }
     .sibling-meta { font-size: 11px; color: var(--text-secondary); }
+
+    .card-menu { margin-left: auto; position: relative; }
+    .card-menu-toggle { display: inline-flex; align-items: center; gap: 6px; padding: 5px 11px; border-radius: var(--radius); border: 1px solid var(--border); background: var(--surface); color: var(--text-secondary); font: inherit; font-size: 12px; font-weight: 600; cursor: pointer; white-space: nowrap; }
+    .card-menu-toggle:hover, .card-menu-toggle[aria-expanded="true"] { border-color: var(--accent); color: var(--accent); background: var(--accent-faint); }
+    .card-menu-toggle:focus-visible, .card-menu-item:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+    .card-menu-toggle[aria-busy="true"] { opacity: .7; cursor: progress; }
+    .card-menu-list { position: absolute; right: 0; top: calc(100% + 4px); z-index: 20; min-width: 190px; padding: 4px; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); box-shadow: 0 6px 18px rgba(13,23,37,.12); }
+    .card-menu-list[hidden] { display: none; }
+    .card-menu-item { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; width: 100%; padding: 7px 9px; border: 0; border-radius: 4px; background: transparent; color: var(--text-primary); font: inherit; font-size: 13px; text-align: left; cursor: pointer; }
+    .card-menu-item:hover { background: var(--accent-faint); color: var(--accent); }
+    .card-menu-detail { font-size: 11px; color: var(--text-muted); font-variant-numeric: tabular-nums; }
+
+    .short-version { margin-top: 18px; padding: 14px 16px; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); box-shadow: var(--shadow-sm); }
+    .short-version h2 { font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: .5px; color: var(--accent); margin-bottom: 6px; }
+    .short-version ul { padding-left: 18px; }
+    .short-version li { font-size: 13px; line-height: 1.6; color: var(--text-primary); }
+    .short-version li::marker { color: var(--accent); }
 
     .dossier-nav { margin-top: 14px; display: flex; gap: 6px; flex-wrap: wrap; }
     .dossier-nav a { font-size: 12px; color: var(--text-secondary); background: var(--surface); border: 1px solid var(--border); border-radius: 999px; padding: 3px 10px; text-decoration: none; }
@@ -1001,11 +1175,13 @@ ${HEADER}
         ${dossierBadge}
       </div>
     </div>
+    ${cardMenu(row)}
   </div>
 
   ${siblingSwitcher(row, meta.siblings)}
   ${glanceBox(row)}
   ${dossierNav(dossier)}
+  ${shortVersionSection(dossier)}
   ${dossierSummarySection(dossier)}
 
   ${fieldSection('Training', row.training?.label, row.training?.detail)}
@@ -1050,6 +1226,7 @@ ${HEADER}
 </footer>
 
 ${THEME_JS}
+${CARD_JS(row.id)}
 </body>`;
 }
 

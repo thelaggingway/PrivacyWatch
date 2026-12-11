@@ -2,6 +2,12 @@
   "providerId": "wafer-ai-standard",
   "lastUpdated": "2026-12-11",
   "summary": "Wafer sells one product: Serverless inference on prepaid credits, through OpenAI- and Anthropic-compatible APIs, with no subscription. ZDR is not a plan tier any more — every Serverless request is processed in memory and never logged or stored, with no header or account setting, while request metadata is kept for about a year and billing records for seven years. The Wafer Pass Starter and Privacy plans no longer appear on the pricing page, but the Terms dated November 28, 2026 still describe Wafer Pass billing and a 3-request Starter concurrency limit, and Wafer has published no withdrawal date for either plan. No live page says whether Wafer trains on prompts: the Terms’ “No competing-model training” clause restricts customers rather than promising provider-side no-training, so training stays silent and the surface stays Caution.",
+  "keyPoints": [
+    "Wafer sells one product: Serverless inference on prepaid credits, with no subscription.",
+    "Every Serverless request is processed in memory and never logged or stored, with no header or account setting.",
+    "No live page says whether Wafer trains on prompts; the Terms only stop customers training competing models.",
+    "Wafer publishes no DPA, and the Terms still describe the retired Wafer Pass plans with no removal date."
+  ],
   "corporate": {
     "entity": "Herdora Corp (doing business as Wafer AI)",
     "jurisdiction": "United States (Delaware corporation; governing law and courts in Delaware)",

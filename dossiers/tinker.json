@@ -2,6 +2,12 @@
   "providerId": "tinker",
   "lastUpdated": "2026-12-10",
   "summary": "Tinker is Thinking Machines' paid fine-tuning and serving product, and it sits on the opposite side of the company's contract split from the Free Research API tier. The Service Terms of January 10, 2026 commit that Thinking Machines \"will not use, copy or share any of your Customer Content (including your Customer Datasets) to develop or improve our technologies,\" and the Tinker Serving Addendum of December 8, 2026 repeats the commitment for serving traffic. Tinker Serving documentation says prompts and outputs are not stored once a request completes, apart from a sample checked by safety classifiers and kept for 30 days when flagged. Anyone can sign up and pay for credits, so there is no order form or approval step to reach these terms. The Data Processing Agreement is Exhibit B to the Service Terms and lists four subcontractors, with 14 days' notice of changes. Datasets, fine-tuning inputs and checkpoints have no published expiry: they stay until the customer deletes them or sets a time-to-live. No zero-retention option is published, and the only route to opting out of safety retention is an email inquiry under an enterprise contract.",
+  "keyPoints": [
+    "Tinker's Service Terms and Serving Addendum bar using Customer Content, including Customer Datasets, to develop, improve, train or fine-tune models.",
+    "Serving stores no prompts or outputs after a request; safety-flagged requests are kept for 30 days and checkpoints stay until deleted.",
+    "Zero retention is partial and serving-only; opting out of the 30-day safety hold requires an enterprise-contract inquiry, not a setting.",
+    "Serving runs in the United States, fine-tuning datasets have no published expiry and the DPA lists four subcontractors with 14 days' notice."
+  ],
   "corporate": {
     "entity": "Thinking Machines Lab, Inc.",
     "jurisdiction": "United States (California)",

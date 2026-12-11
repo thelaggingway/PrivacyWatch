@@ -2,6 +2,12 @@
   "providerId": "opencode-go",
   "lastUpdated": "2026-12-10",
   "summary": "OpenCode Go is Anomaly Innovations' paid model relay: it forwards coding-agent traffic to third-party model labs under a per-model retention table and an API catalog that exposes training and ZDR flags. The December 2026 docs block training-capable paid endpoints and non-US regions by default, yet retention still ranges from 0 days to 30 and 55 days, and DeepSeek's ZDR agreement is renewed monthly through December 31, 2026. Those commitments live in product documentation and an NDA-gated DPA, while the Terms only say Anomaly does not control third-party model retention; the existing Guarded rating remains appropriate.",
+  "keyPoints": [
+    "Paid Go endpoints that train on request data are blocked by default; Contributor endpoints are the exception.",
+    "Retention runs from 0 days for most open-weight models to 30 days, and 55 days for Gemini 4 Argon.",
+    "ZDR is model-dependent and documented rather than contractual; DeepSeek's agreement runs through December 31, 2026.",
+    "Workspaces default to Europe and the United States, and Global must be enabled for DeepSeek and China-hosted LongCat."
+  ],
   "corporate": {
     "entity": "Anomaly Innovations, Inc. (OpenCode)",
     "jurisdiction": "United States; Delaware governing law, San Francisco contact address",

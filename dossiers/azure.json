@@ -2,6 +2,12 @@
   "providerId": "azure",
   "lastUpdated": "2026-12-10",
   "summary": "The Azure row covers Models sold by Azure, which now means every Azure OpenAI model plus Microsoft's own models and Azure-sold collections from Cohere, DeepSeek, Meta, Mistral and xAI. Microsoft is the processor for that whole family, prompts never reach the model provider, and the abuse-monitoring store is the only retention Microsoft documents. Two December 2026 changes matter. Modified abuse monitoring, the only route to zero retention, will not be available for models released on or after 1 November 2026 and Microsoft has not published what replaces it. And the same catalog now contains Anthropic Claude, where Anthropic is the seller and an independent processor and one deployment option processes prompts on Anthropic's own infrastructure, outside Azure and outside the chosen geography. Training stays off for the Azure-sold family and the rating stays Clean.",
+  "keyPoints": [
+    "Prompts, completions and training data on Models sold by Azure are not used to train foundation models without your permission or instruction.",
+    "Inference is stateless; flagged content for human abuse review is stored in the resource's geography with no stated period.",
+    "Modified abuse monitoring is the only documented ZDR path, and it will not be available for models released on or after Nov 1, 2026.",
+    "Microsoft has published no replacement, and Claude hosted on Anthropic infrastructure can process data outside Azure and the chosen geography."
+  ],
   "corporate": {
     "entity": "Microsoft Corporation (direct Azure purchases); Microsoft Ireland Operations Limited for customers contracting in Europe",
     "jurisdiction": "United States (Washington)",

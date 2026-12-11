@@ -2,6 +2,12 @@
   "providerId": "amp-enterprise",
   "lastUpdated": "2026-12-11",
   "summary": "The Enterprise workspace is Amp's strongest surface on the documents. The Terms state that Amp will not use, or permit a third party acting on its behalf to use, User Content to train models, and that training cannot be enabled for Enterprise workspaces; the Security Reference repeats that training can never be enabled on an Enterprise plan, paid or trial. Zero Data Retention is a contractual Enterprise entitlement for models and features the retention documentation lists as eligible, with Minimal Data Retention as the fallback; some models are not MDR-eligible either, and a workspace setting can restrict selection to ZDR-eligible models. Enterprise threads belong to the workspace, remain when a member leaves, and can be given a configured retention period on request. MSA, DPA and custom terms are available. The limits are that ZDR is not universal, MDR still carries safety, 30-day model, cached-token and legal exceptions, some models are not MDR-eligible, and the public documents do not state a default enterprise retention period. This surface is Clean; the non-Enterprise Hobby, Individual and Teams plans are recorded separately as amp and rated Guarded because they have no documented ZDR option and can enable training with Workspace Admin approval.",
+  "keyPoints": [
+    "Enterprise workspaces cannot enable training, paid or trial: Amp will not use User Content to train models.",
+    "Threads belong to the workspace, remain after a member leaves, and configurable thread retention is available on request.",
+    "Zero Data Retention covers eligible models and features; other requests fall back to Minimal Data Retention, and some models get neither.",
+    "MSA, DPA and custom terms are available only on Enterprise, and infrastructure and thread storage are in the United States."
+  ],
   "corporate": {
     "entity": "Amp Frontier Corporation",
     "jurisdiction": "United States (California; San Francisco address)",

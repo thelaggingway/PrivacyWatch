@@ -2,6 +2,12 @@
   "providerId": "deepseek-api",
   "lastUpdated": "2026-12-11",
   "summary": "The API is governed by a China-only open-platform privacy policy (effective 2026-11-11) that allows training on submitted inputs and outputs unless the developer has a separate written agreement. No API setting, parameter or email opt-out is documented for that carve-out, and the standard cooperation agreement cannot be modified and itself grants use of service-generated data, so there is no published practical no-training route. Stateless inference endpoints and 1-hour-to-30-day file expiry narrow server-side storage, but default input training, PRC-only storage, automatic on-disk context caching and no published DPA or ZDR keep the API high-risk.",
+  "keyPoints": [
+    "The China-scoped API privacy policy (effective 2026-11-11) expressly allows training on submitted inputs and outputs.",
+    "A no-training promise for the API needs a separate written agreement, and no API opt-out parameter is documented.",
+    "All data is collected, processed and stored in mainland China, and no DPA or zero data retention is published.",
+    "Inference endpoints are stateless and files expire after 1 hour to 30 days, but on-disk context caching is on by default."
+  ],
   "corporate": {
     "entity": "Hangzhou DeepSeek Artificial Intelligence Co., Ltd.",
     "jurisdiction": "China (mainland)",

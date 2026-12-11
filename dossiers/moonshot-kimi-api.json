@@ -2,6 +2,12 @@
   "providerId": "moonshot-kimi-api",
   "lastUpdated": "2026-12-10",
   "summary": "The Open Platform ToS (30 July 2026) still lets Moonshot use Customer Content to develop and improve the Services, including training, unless a separate written agreement says otherwise; the help-centre FAQ and the ZDR page say API data is not trained on, but neither is incorporated into the contract. Since 25 November 2026 the privacy policy the ToS incorporates is Novascent Private Limited's international policy, which excludes Open Platform processing and no longer states where API data is stored or how long it is kept, so default API retention is now undocumented; the only published expiry is the prompt cache's 5-minute or 1-hour inactivity TTL.",
+  "keyPoints": [
+    "The Open Platform terms permit training on API content unless a separate written agreement says otherwise.",
+    "The help centre says API data is not trained on, but that page is not incorporated into the contract.",
+    "No default API retention period is published since the November 2026 policy change; ZDR is enterprise only.",
+    "ZDR excludes the Batch API, Hosted Agents, uploads and third-party models, and no DPA is published."
+  ],
   "corporate": {
     "entity": "Moonshot AI PTE. LTD. (contracting party); NOVASCENT PRIVATE LIMITED (privacy-policy controller)",
     "jurisdiction": "Singapore; PRC parent Beijing Moonshot Technology Co., Ltd.",

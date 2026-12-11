@@ -2,6 +2,12 @@
   "providerId": "hyperagent",
   "lastUpdated": "2026-12-10",
   "summary": "Hyperagent, Inc. runs a general work-agent platform whose threads each get a private Linux sandbox with git, so repository work is one tool among many rather than the product's only surface. The Terms ban training on Input or Output without express consent and, in the revision dated 2026-12-04, name 14 subprocessors inside the contract itself: Anthropic, Fireworks, Google, OpenAI, OpenRouter and Vercel for in-product AI, plus infrastructure, browsing, search and support vendors. The weak points are retention and paperwork rather than training. Third-party AI providers may keep Input and Output for 30 days, prohibited content may be kept for as long as legal reporting requires, and neither the Terms nor the Privacy Policy states how long Hyperagent keeps Content or sandbox files. No zero-data-retention option is documented and no DPA is published, although the Terms refer to one. Guarded stands.",
+  "keyPoints": [
+    "Hyperagent will not use your inputs or outputs to train the models behind the service without your express consent.",
+    "Third-party AI providers may keep inputs and outputs for up to 30 days for safety and compliance moderation.",
+    "Hyperagent's own retention for threads and sandbox files is not specified, and no zero data retention is documented.",
+    "Prohibited content may be kept as long as legal reporting requires, and no DPA is published."
+  ],
   "corporate": {
     "entity": "Hyperagent, Inc.",
     "jurisdiction": "United States (California)",

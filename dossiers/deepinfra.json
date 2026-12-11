@@ -2,6 +2,12 @@
   "providerId": "deepinfra",
   "lastUpdated": "2026-12-10",
   "summary": "DeepInfra keeps its Clean rating, and the October 2026 Terms strengthen the basis for it. Section 7(b) now contracts Zero Data Retention for Customer Data, bars selling it or using it for training except as needed to serve the customer, and names the exceptions: support retention, operational metadata, legal and abuse records, and elected features such as batch, asynchronous media, third-party integrations, and paid cache retention. The inference privacy page still describes memory-only processing with encrypted disk for bulk jobs and short-lived image outputs. The provider-only caveat has widened: the live model catalog marks 107 partner entries, including every Anthropic, Google Gemini, ByteDance, and Qwen Max or Flash model, as outside ZDR, so the rating applies to the 309 DeepInfra-hosted entries and not to partner traffic. A separate DPA is referenced at trust.deepinfra.com, but that portal refused every request during this review, so its clauses were not read.",
+  "keyPoints": [
+    "DeepInfra does not train on your data, and standard inference is processed only in memory.",
+    "Zero data retention is the contractual default, with exceptions for batch, media outputs and paid cache retention.",
+    "Partner models such as Anthropic and Gemini sit outside that ZDR and follow the provider's own terms.",
+    "Data is described as stored and processed in the United States, though the pricing page says models run in multiple regions."
+  ],
   "corporate": {
     "entity": "Deep Infra Inc.",
     "jurisdiction": "United States; Delaware corporation, California governing law",

@@ -2,6 +2,12 @@
   "providerId": "tencent-cloud-cn",
   "lastUpdated": "2026-12-10",
   "summary": "Added 2026-12-10 as the China-mainland counterpart to the Guarded international Tencent Cloud TokenHub page. The September 14, 2026 China service terms contract with 腾讯云计算（北京）有限责任公司, place China-site processing generally in mainland China, bar use of inputs for Tencent's own model development without an opt-in exception, but promise only necessary-period retention with no ZDR option or fixed 30-day default. AGENTS.md's no-ZDR and vague-retention precedents therefore yield Caution, matching the zhipu-bigmodel China-page precedent. README's literal rule that China storage is High Risk would give High Risk; this page is rated Caution instead. The international page /p/tencent-cloud remains Guarded because it has contractual SG/DE/US ZDR and a 30-day default. FAQ wording about no outside use is non-contractual, and the privacy document linked from that FAQ could not be fetched, so the row's privacyUrl points to the binding service terms.",
+  "keyPoints": [
+    "China TokenHub terms bar Tencent from using your inputs to develop, train, fine-tune or improve its own algorithms, models or services.",
+    "Data is kept only for the period necessary to provide the service; no fixed day count or 30-day default is published.",
+    "No zero-retention option, region choice or API parameter appears in the China service terms or FAQ.",
+    "China-site processing is generally within mainland China, and third-party deployed models can set their own terms."
+  ],
   "corporate": {
     "entity": "腾讯云计算（北京）有限责任公司 (Tencent Cloud Computing (Beijing) Co., Ltd.)",
     "jurisdiction": "Mainland China",

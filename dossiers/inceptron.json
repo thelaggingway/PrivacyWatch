@@ -2,6 +2,12 @@
   "providerId": "inceptron",
   "lastUpdated": "2026-12-10",
   "summary": "Inceptron keeps its Clean rating. The live Terms of Service, last updated 9 October 2025, still make training off by default and put zero retention in the contract: prompts and outputs are not logged or stored, and request data is processed only for the request unless the customer enables logging in writing or through product settings. The Data and Privacy Policy still says API payloads are discarded after processing, telemetry logs are usually kept for 30 days, and Customer Content including payloads is processed only in the EU or EEA. Two limits are now clearer: the Privacy Policy says flatly that Inceptron does not train on customer data, while the Terms allow explicit opt-in or a separate agreement, and the contract governs because the customer accepts the Terms. The same Terms make a DPA and its subprocessor annex available on request but publish no DPA, subprocessor names, notice period, or product-specific retention rule for dedicated GPU capacity, fine-tuned weights, automatic prompt caching, or self-hosted runtimes. The API and models documentation contains no retention or training statement, so the contractual and privacy pages carry the rating; those pages do address API payloads directly. Third-party model terms govern conflicting calls, but the model page describes the served models as fully managed, optimized and hosted in Europe, and no source shows prompt relay to a model author whose training policy would govern. Under the repo's opacity precedent that leaves Clean in place; evidence of relay to an operator with unread training terms would move the row to Caution. No batch endpoint appears in the current site map or docs, so batch handling could not be verified.",
+  "keyPoints": [
+    "Terms §4.2 say Customer Content is not used to train foundation or fine-tuned models unless the customer opts in or signs a separate agreement.",
+    "Prompts and outputs are not logged or stored by default, with temporary payload retention only by opt-in for debugging; telemetry is kept 30 days.",
+    "Customer Content and API payloads are processed exclusively in the EU/EEA.",
+    "A DPA is available on request but not published."
+  ],
   "corporate": {
     "entity": "Inceptron AB, org. no. 559405-1236",
     "jurisdiction": "Sweden; Swedish governing law and exclusive Stockholm venue for business disputes",

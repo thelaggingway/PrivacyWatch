@@ -2,6 +2,12 @@
   "providerId": "perplexity-api",
   "lastUpdated": "2026-12-10",
   "summary": "Perplexity's API contract is the clean half of a split company: section 2.3.3 bars training on Customer Content, the DPA repeats the bar for personal data, and zero data retention is available only by account-level agreement. The consumer product runs the opposite default. Perplexity's own help centre says AI Data Retention is enabled by default for Free, Pro and Max, that the toggle collects data for AI training, and that previously collected training data cannot be deleted. The API Terms expressly exclude free users and the rest of Perplexity's products, and the consumer Privacy Notice excludes API and Enterprise data. Since the December 2026 check the consumer Terms page has moved to a January 1, 2027 version, Comet has its own Browser Terms, and the Comet privacy notice address redirects to the general Privacy Notice. The API side also has two carve-outs the row compresses: the Search API addendum permits improvement use of Search Data and disapplies zero data retention, and model providers can be swapped with notice but no objection right beyond stopping use of that model.",
+  "keyPoints": [
+    "API Terms §2.3.3 bar Perplexity from using Customer Content to train, retrain, fine-tune or improve any generative AI models.",
+    "Retention varies by API, model and account, and the docs no longer say Chat Completions data is not retained.",
+    "Zero Data Retention is not the default: it needs eligible accounts and a written agreement, and not every model supports it.",
+    "The Search API addendum allows improvement use of Search Data and disapplies the main ZDR terms, and API processing location is undisclosed."
+  ],
   "corporate": {
     "entity": "Perplexity AI, Inc.",
     "jurisdiction": "United States (California)",

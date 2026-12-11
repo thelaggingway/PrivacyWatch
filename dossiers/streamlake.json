@@ -2,6 +2,12 @@
   "providerId": "streamlake",
   "lastUpdated": "2026-12-10",
   "summary": "StreamLake is STREAMLAKE PTE. LTD., a Singapore company contracting under Singapore law, and after the 27 November 2026 rewrite of both documents it publishes no statement about what happens to Content at all. The clause that once let StreamLake use Content to train its models, with an email opt-out, is gone; the replacement says uploaded Content 'will be considered non-proprietary and non-confidential', and the only remaining use of the word train is a prohibition on the customer. The Privacy Policy says data is stored on servers in Singapore with support, engineering and moderation teams around the world, and sets retention at 'as long as necessary' with no period. There is no DPA, no subprocessor list and no zero-retention option. Training is undocumented rather than off, which is the Caution condition for a document that stays silent after a live check, not High Risk, which is reserved for a documented training permission or a named model-training use.",
+  "keyPoints": [
+    "The Terms (updated 2026-11-27) contain no grant to use Content for model development, so training is recorded as silent rather than off.",
+    "Uploaded Content is described as non-proprietary and non-confidential, and another user may extract it with prior approval.",
+    "Data is stored while needed with no fixed period and no zero-retention option, and no DPA or subprocessor list is published.",
+    "Data is stored on servers in Singapore, with support, engineering and moderation teams around the world."
+  ],
   "corporate": {
     "entity": "STREAMLAKE PTE. LTD.",
     "jurisdiction": "Singapore",

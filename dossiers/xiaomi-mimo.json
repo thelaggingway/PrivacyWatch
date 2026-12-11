@@ -2,6 +2,12 @@
   "providerId": "xiaomi-mimo",
   "lastUpdated": "2026-12-10",
   "summary": "MiMo runs two legally separate platforms behind one Xiaomi account. International service (mimo.mi.com, Base URL api.xiaomimimo.com) is operated by Xiaomi Technologies Singapore Pte. Ltd. under the Service Agreement updated 7 July 2026: Singapore law, SIAC arbitration, data stored in Europe and Singapore, and a privacy policy that says the content you provide is not used for training 'or any other purposes'. Mainland service (platform in China, China Base URLs) is contracted with 北京小米移动软件有限公司 under a separate Chinese agreement published on the Alibaba Cloud marketplace, governed by PRC law with the Beijing courts, storing data in mainland China with no cross-border transfer; its privacy policy (effective 4 November 2026) bans training only on text content without prior consent. The international platform publishes no subprocessor list; the mainland one publishes a two-vendor sharing list. Neither side offers zero retention, and the mainland agreement has no training clause at all.",
+  "keyPoints": [
+    "Xiaomi says it will not use the content you provide for model training or any other purposes.",
+    "The mainland policy is narrower: no training on text content without prior consent, so images and audio fall outside.",
+    "Data is kept until the purpose is fulfilled or you ask for deletion, and no zero data retention is offered.",
+    "Data is hosted in the Netherlands and Singapore, and a separate mainland platform stores data in China."
+  ],
   "corporate": {
     "entity": "Xiaomi Technologies Singapore Pte. Ltd. (international operator; with Xiaomi Technology Netherlands B.V. as EEA, UK and Swiss controller); 北京小米移动软件有限公司 (Beijing Xiaomi Mobile Software Co., Ltd.) for mainland China",
     "jurisdiction": "Singapore for the international contract; China (mainland) for the mainland contract; the Netherlands for EEA, UK and Swiss data",

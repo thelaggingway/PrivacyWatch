@@ -2,6 +2,12 @@
   "providerId": "nex-agi",
   "lastUpdated": "2026-12-10",
   "summary": "The hosted API surface behind this row is NorthGate, and its live policy still says Last Update: July 2025. It is provided and controlled by Shanghai Qiji Zhifeng Co., Ltd. in Shanghai, China. The same English policy is served at api.nex-agi.cn and api.nex-agi.com with identical rendered text; the .com host introduces no different controller, governing law, data region, training rule, or retention rule. The public model site at nex-agi.com has no legal links and returns 404 on its privacy, terms, and user-agreement paths. The gateway route at /terms now renders a page-not-found message, while /user-agreement is a real route that currently displays no agreement text. User Content explicitly helps optimize Nex-AGI models, and training and refining models is a stated purpose across account, user, communication, device, and log data. Retention runs while the account is active with open-ended business purposes, and collected data may be processed and stored on Shanghai servers. No DPA, subprocessor list, zero-retention tier, training opt-out, or API-versus-consumer legal split is published. Both hosts remain High Risk under the repo rules, and no separate international dossier is warranted because there is no distinct international policy to rate.",
+  "keyPoints": [
+    "The NorthGate policy says User Content helps optimize Nex-AGI models, and training and refining models is a stated purpose.",
+    "Information is stored while the account is active and as long as needed for open-ended purposes; no zero retention or training opt-out is published.",
+    "Account, input and payment information is stored in Shanghai, China, and the .com host serves the same policy.",
+    "No DPA, subprocessor list or certification is published."
+  ],
   "corporate": {
     "entity": "Shanghai Qiji Zhifeng Co., Ltd.; the page footer gives 上海奇绩智峰智能科技有限公司 [Shanghai Qiji Zhifeng Intelligent Technology Co., Ltd.]",
     "jurisdiction": "China (Shanghai)",

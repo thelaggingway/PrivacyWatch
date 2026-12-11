@@ -2,6 +2,12 @@
   "providerId": "seed-volcengine",
   "lastUpdated": "2026-12-10",
   "summary": "Added 2026-12-10 as the China-mainland counterpart to the Guarded BytePlus ModelArk API. Volcengine Ark is a separate service under 北京火山引擎科技有限公司 and has no ZDR tier, no fixed maximum for troubleshooting or abnormal-call data, and storage of China-service personal information in mainland China. It also promises not to store and use customer data for training or optimisation without separate consent, so the result is Caution under AGENTS.md's no-ZDR and vague-retention precedents, matching the zhipu-bigmodel China-page precedent. The README rule that lists China storage under High Risk would produce High Risk if applied literally; this page is rated Caution. The international page /p/seed-byteplus remains Guarded because its contractual no-training default, public DPA and MY/ID/EU regions differ materially. No parent or ownership link is asserted; the China documents name their own contracting entity and refer generally to affiliates.",
+  "keyPoints": [
+    "Without separate consent, Volcano Engine will not store and use your data to train or optimise models on China Ark.",
+    "Troubleshooting data is kept for a reasonable time and abnormal-call data until the alarm clears, with no maximum stated.",
+    "No zero-retention tier or API flag is published, and the general agreement gives 15 days after termination.",
+    "China-service personal information is stored in mainland China, and models without the high-security sandbox follow the provider's own rules."
+  ],
   "corporate": {
     "entity": "北京火山引擎科技有限公司 (Beijing Volcano Engine Technology Co., Ltd.)",
     "jurisdiction": "Mainland China",

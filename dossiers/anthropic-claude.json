@@ -2,6 +2,12 @@
   "providerId": "anthropic-claude",
   "lastUpdated": "2026-12-10",
   "summary": "Covers Anthropic's consumer surfaces (Claude.ai Free, Pro, Max, and Ultra, plus Claude Code when used via a consumer login). Model training is on by default unless opted out in Privacy Settings, and Consumer Terms §4 override the opt-out whenever you submit Feedback (including thumbs up/down) or trigger a safety flag. Incognito chats disable training via help-center policy only (not in the Consumer Terms) and are still kept 30 days.",
+  "keyPoints": [
+    "Claude.ai Free, Pro, Max and Ultra train on your inputs and outputs unless you opt out in Privacy Settings.",
+    "Deleted chats are removed within 30 days; opted-in training data and feedback are kept up to 5 years.",
+    "Thumbs up or down and safety-flagged chats override the opt-out and can be used for training.",
+    "Incognito chats are never trained on but still kept 30 days; no zero data retention, and data is stored in the US."
+  ],
   "corporate": {
     "entity": "Anthropic, PBC (Anthropic Ireland, Limited for EEA/UK/Switzerland)",
     "jurisdiction": "United States (California) / Ireland (EEA, UK, Switzerland)",

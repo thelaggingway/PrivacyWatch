@@ -5,10 +5,15 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { renderBrief, renderSitemap, plainEnglish, PLAIN, escapeHtml, SITE } from '../scripts/lib/briefs.mjs';
 import { VOCAB } from '../scripts/lib/v2-fields.mjs';
+import { loadDossiers } from '../scripts/lib/dossiers.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const dataset = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'providers.json'), 'utf-8'));
 const rows = dataset.providers;
+const root = path.join(__dirname, '..');
+// A dossier may say a term "is undefined"; only a leaked value is a bug, so the
+// dossier's own bullets are taken out before the check.
+const withoutDossierProse = (html, dossier) => (dossier?.keyPoints ?? []).reduce((h, p) => h.split(p).join(''), html);
 const meta = { lastUpdated: dataset.meta.lastUpdated };
 
 const base = () => ({
@@ -33,7 +38,7 @@ const base = () => ({
 
 test('every providers.json row renders a brief with no undefined/null text', () => {
   for (const row of rows) {
-    const html = renderBrief(row, meta);
+    const html = withoutDossierProse(renderBrief(row, meta), loadDossiers(root).get(row.id));
     assert.ok(html.startsWith('<!DOCTYPE html>'), `${row.id}: not a full document`);
     assert.ok(!/undefined/.test(html), `${row.id}: rendered "undefined"`);
     assert.ok(!/\bnull\b/.test(html), `${row.id}: rendered "null"`);

@@ -2,6 +2,12 @@
   "providerId": "cerebras",
   "lastUpdated": "2026-12-10",
   "summary": "Cerebras keeps its Clean rating. The Terms of Use still say they grant no right to train or fine-tune models on Service Content, the Privacy Policy still says inputs and outputs of its training, inference, and chatbot services are not retained, and the support article is even blunter, listing prompt content, API requests and responses, chat or transaction logs, and user input or model output as things Cerebras does not keep. Beyond those statements, the December 2026 review found a short but specific operational record: prompt caching runs in ephemeral memory with a guaranteed five-minute lifetime, batch results last seven days, the public subprocessor list names four US vendors, and the DPA is still gated behind an access request. The one wording this review could not reproduce is the SOC 2 Type 2 claim carried in providers.json; the Trust Center now shows SOC 2 without a type.",
+  "keyPoints": [
+    "The Terms grant Cerebras no right to use Service Content to train or fine-tune models.",
+    "Cerebras says it does not retain inference prompts or outputs, and deletes associated logs when they are no longer needed.",
+    "Prompt caching holds prefixes in ephemeral memory with a guaranteed five-minute lifetime, and batch results last seven days.",
+    "Subprocessors are four US vendors, the Privacy Policy allows processing in other countries, and the DPA is available only on request."
+  ],
   "corporate": {
     "entity": "Cerebras Systems Inc.",
     "jurisdiction": "United States; administered from California offices, with California governing law",

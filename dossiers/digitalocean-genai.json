@@ -2,6 +2,12 @@
   "providerId": "digitalocean-genai",
   "lastUpdated": "2026-12-10",
   "summary": "The Caution rating no longer rests on anything current. DigitalOcean now publishes GenAI service terms and a data-privacy page that names training and retention directly. The page, last verified November 10, 2026, says DigitalOcean does not use hosted-model data to train, retrain or fine-tune any model, does not store model inputs or outputs outside its opt-in Signals product, and routes OpenAI and Anthropic traffic under those providers' zero-retention arrangements. Momentum runs the other way too: the Terms scope the Services Content licence to providing the service 'and for no other reason', and Service Terms section 9 repeats the no-training promise for prompt caches. What remains are documented caveats rather than opacity: Claude Fable 5, 5.1 and 5.2 carry a mandatory 30-day retention, the Files API is outside ZDR and outside HIPAA, batch output files live 29 to 30 days, Service Terms section 4.5.2 lets DigitalOcean retain inputs and outputs to investigate violations, Managed Agents prohibit PHI, and no EU residency is offered. That profile fits Guarded. The April 2021 billing-profile breach stays an additive flag and does not move the base rating: DigitalOcean published no notice of its own, so the flag rests on the text of its customer email, reproduced in full by a recipient, and on its security chief speaking on the record.",
+  "keyPoints": [
+    "DigitalOcean's hosted-model data is not used to train, retrain or fine-tune models, and inputs and outputs are not stored by default.",
+    "Claude Fable 5.x keeps prompts and completions for 30 days, batch output files live 29 to 30 days, and Files API data persists until deleted.",
+    "Inference has default zero retention with those exceptions; opt-in Signals stores traces and abuse investigation can retain content.",
+    "Dedicated Inference runs in ATL1, NYC2 and TOR1 with no EU residency, and a 2021 billing-profile breach remains recorded."
+  ],
   "corporate": {
     "entity": "DigitalOcean, LLC",
     "jurisdiction": "United States; Delaware limited liability company, governed by Delaware law",

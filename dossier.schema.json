@@ -20,6 +20,13 @@
       "type": "string",
       "minLength": 1
     },
+    "keyPoints": {
+      "type": "array",
+      "description": "3-4 plain-English bullets: the short version shown on /p/{id} and printed on the one-pager cards.",
+      "minItems": 3,
+      "maxItems": 4,
+      "items": { "type": "string", "minLength": 1, "maxLength": 160 }
+    },
     "corporate": {
       "type": "object",
       "required": ["entity", "jurisdiction"],

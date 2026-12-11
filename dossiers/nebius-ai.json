@@ -2,6 +2,12 @@
   "providerId": "nebius-ai",
   "lastUpdated": "2026-12-11",
   "summary": "Nebius moves from Guarded to Caution: its binding Token Factory terms let it train small speculative-decoding draft models on inputs and outputs by default, even though its Legal Quick Guide calls this not training. Token Factory terms moved on September 28 into the Nebius Services Agreement plus Token Factory Supplemental Terms effective November 30, and the older Token Factory Terms of Service now apply only to customers with an active reserve as of September 15. The supplemental terms section 6.4 documents an opt-out in onboarding or by email to tokenfactory-support@nebius.com; the current Legal Quick Guide separately tells customers to enable ZDR on their account profile page, which stops speculative decoding and training. Both routes are current, not old versus new. The DPA confirms no training on customer content except when the customer requests fine-tuning, limits retention without ZDR to speculative decoding, and states that ZDR covers supported chat content but not metadata, observability data, or existing backups. Region handling is now explicit: public endpoints have no regional guarantee, dedicated endpoints are pinned to a chosen region as a contractual commitment, fine-tuning is processed in the customer's region but stored in the EU, and observability metrics are stored in the EU.",
+  "keyPoints": [
+    "Nebius may store inputs and outputs and train smaller models for speculative decoding unless you opt out.",
+    "Enabling zero data retention in account settings switches that off and stops input and output retention.",
+    "Without ZDR, inputs and outputs have no stated maximum retention, though the guide says they are stored in Finland.",
+    "ZDR covers chat content only; metadata, observability data and existing backups are kept."
+  ],
   "corporate": {
     "entity": "Nebius B.V. for customers outside the United States and Israel; Nebius Inc. for US Token Factory customers who registered on or after September 15, 2026; Nebius Israel Ltd. for Israeli Token Factory customers with a committed volume who registered on or after September 15, 2026",
     "jurisdiction": "Netherlands; Dutch law with disputes in the Amsterdam courts. US contracting entity: Delaware law with JAMS arbitration in New York. Israeli contracting entity: Israeli law with courts in Tel Aviv",

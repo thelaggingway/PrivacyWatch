@@ -2,6 +2,12 @@
   "providerId": "runway-enterprise",
   "lastUpdated": "2026-12-10",
   "summary": "Runway Enterprise Services is a different contract from the self-serve API. The Enterprise Services Terms of June 1, 2026, together with an Order, forbid Runway from using Customer Content as training data, and the same clause limits Customer Content to providing, maintaining and optimizing the Services. The Services definition reaches Runway APIs and every model on the platform, including models from other labs, so the Enterprise contract reverses the self-serve default that the Terms of Use still apply to the developer API. The customer gets onto it by buying an Enterprise subscription through an Order, which can be a signed form or the Runway webpage used to purchase the subscription. Zero data retention is offered only on Enterprise agreements, as a sales-page promise with custom deletion windows, and neither the Enterprise Terms nor the incorporated Data Processing Addendum defines a ZDR setting or its exceptions. The DPA is public, applies between the parties, and commits to SOC 2 Type II audits, a 48-hour breach notice and a 15-day objection window for the 30 published subprocessors, of which 10 sit outside the United States. No retention period for Enterprise Customer Content is published beyond purpose-based wording.",
+  "keyPoints": [
+    "Runway Enterprise Services Terms bar using Customer Content as training data, including Runway APIs and third-party models under an Order.",
+    "No retention period is published while the agreement runs; after termination Runway offers a 30-day export before deletion under its policies.",
+    "Zero retention is offered on Enterprise agreements with custom deletion windows, but the sales-page promise is not defined in the Terms or DPA.",
+    "The public DPA lists 30 subprocessors, 10 outside the United States, with a 15-day objection window and a 48-hour breach notice."
+  ],
   "corporate": {
     "entity": "Runway AI, Inc.",
     "jurisdiction": "Delaware corporation; principal address 18 West 18th Street, 11th Floor, New York, NY 10011",

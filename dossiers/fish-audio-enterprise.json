@@ -2,6 +2,12 @@
   "providerId": "fish-audio-enterprise",
   "lastUpdated": "2026-12-10",
   "summary": "Fish Audio's Customer Agreement of August 10, 2026 gives enterprise buyers a documented data-protection choice that the public Terms of Use do not. Without the Zero Data Retention setting, the agreement licenses Customer Materials to provide or improve the Services and lets Fish Audio build Aggregated Data and use it to improve its Models, but it never says that Customer Materials are used to train a model. The public Terms of Use that Authorised Users must accept do authorize training on Content, and neither document says which governs enterprise traffic, so the training position is conflicting rather than off. With ZDR enabled in the Services, section 4.4 bars retaining Customer Materials past the request, bars using them to train, fine-tune, develop, test or otherwise improve any model, and overrides the general licences for as long as the setting is on. ZDR covers only services Fish Audio designates as eligible, does not reach data derived before it was switched on, and is lost for any feature that needs retention. The agreement is reached by accepting it, buying or renewing a paid account, or signing an Order Form, and it requires each Authorised User to accept the public Platform Terms of Use as well. The enterprise page, which is marketing rather than a contract, says data stays in the United States by default, inference also runs from Asia-Pacific edge regions including Tokyo, the SOC 2 Type II audit is underway, and a BAA can be signed for qualifying healthcare workloads. No Data Processing Addendum or public subprocessor list is published.",
+  "keyPoints": [
+    "With ZDR on, the Customer Agreement bars training; without it, that agreement allows improvement use while the public Terms authorize training.",
+    "ZDR keeps Customer Materials only for request processing, with allowances for caches, hashes and backups; without it no period is published.",
+    "ZDR is a self-serve setting for eligible services, applies prospectively and excludes earlier Aggregated Data, Feedback and third-party tools.",
+    "The enterprise page says data stays in the United States by default with Tokyo edge inference, and cites an SOC 2 audit underway and BAA availability."
+  ],
   "corporate": {
     "entity": "Hanabi AI, Inc. dba Fish Audio",
     "jurisdiction": "Delaware, United States",

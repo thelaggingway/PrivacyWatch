@@ -2,6 +2,12 @@
   "providerId": "deepgram",
   "lastUpdated": "2026-12-10",
   "summary": "Deepgram's binding Terms were last updated August 6, 2026 and still license all Input and Output for service improvement, product development and model training. The API opt-out is a documented per-request flag, and the Your Data page calls the resulting state zero data retention; Saga users get a settings toggle for new content. What the default does is different: MIP requests are retained to improve models, no document states how long, retained data may be processed outside the chosen region, and request metadata plus summarized usage continue after the content is gone. Regional endpoints add a real residency boundary, but a full in-region guarantee needs both a regional host and mip_opt_out=true, while account and billing metadata always sit in the US. The global endpoint currently processes in the US and may move outside it after January 31, 2027. The subprocessor page also discloses occasional benchmarking by peer speech-recognition providers, with MIP opt-out or a restrictive DPA as the exits. Caution remains the right rating: the training default is on and default retention is unbounded, while the opt-out is clear, self-serve per request and backed by a documented ZDR statement, so neither High Risk nor Guarded is supported.",
+  "keyPoints": [
+    "Deepgram's Terms license Content to improve services and train models by default; that licence is perpetual and survives termination.",
+    "Default Model Improvement Program requests are retained with no published duration; mip_opt_out per request opts out of training.",
+    "mip_opt_out gives zero data retention for content after the response, but request metadata and usage logs stay retrievable for 90 days.",
+    "Regional endpoints cover US, EU, AU and IN; a full in-region guarantee also needs mip_opt_out, and billing metadata stays in the United States."
+  ],
   "corporate": {
     "entity": "Deepgram, Inc.",
     "jurisdiction": "United States (California)",

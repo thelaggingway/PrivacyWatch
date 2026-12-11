@@ -2,6 +2,12 @@
   "providerId": "sourceful",
   "lastUpdated": "2026-12-11",
   "summary": "Sourceful Ltd of Manchester operates Riverflow, its image, ad and video generation tool, which now runs on riverflow.ai with its own Terms of Use (November 30, 2026) and Privacy Policy (November 27, 2026). Both documents are contracted with the same Sourceful Ltd entity under England and Wales law. §4.10 says User Materials and Results will not be used to train generative AI components of Riverflow or enter its public image index, with an exception for statistical and anonymised use to improve Riverflow; the platform terms carry the same promise for Paid Subscriptions. Riverflow calls unnamed third-party AI providers for generation and says it may change them without notice. Data is hosted on Google Cloud in the UK, Europe and now the United States, and retention is open-ended (“as long as we need it”), though personal data found in a prompt is flagged for deletion “as soon as reasonably practicable”. No zero-retention option is documented. The rating stays Caution: training is off by contract, but retention has no limit and third-party routes are undisclosed. Riverflow is for business use only and the same documents govern the app and the API, so no separate consumer page is warranted.",
+  "keyPoints": [
+    "Riverflow Terms (November 30, 2026) bar training on User Materials and Results, except statistical and anonymised improvement.",
+    "Data is kept as long as needed, with no fixed period; prompt personal data is flagged for deletion, and no zero retention is offered.",
+    "Data sits on Google Cloud in the UK, Europe and the US, and unnamed third-party AI providers can change without notice.",
+    "No public DPA is linked, and an SOC 2 Type II report is listed; an older FAQ still says free inputs may train."
+  ],
   "corporate": {
     "entity": "Sourceful Ltd (company number 11260656)",
     "jurisdiction": "England and Wales (Manchester)",

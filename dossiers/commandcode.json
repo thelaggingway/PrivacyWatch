@@ -2,6 +2,12 @@
   "providerId": "commandcode",
   "lastUpdated": "2026-12-10",
   "summary": "Command Code is a terminal coding agent operated by Langbase, Inc. that routes each request to its own provider API or an upstream gateway, with 115 model IDs in the public registry. The Privacy Policy dated 2026-12-03 keeps the 30-day default retention and the self-serve ZDR switch, but it makes the no-training promise conditional: a no-training setting is enabled only where the upstream offers one, and some providers offer neither zero retention nor no training. The default model is deepseek/deepseek-v4.1-flash, and no page names its upstream or a no-training arrangement with it; DeepSeek's own API terms, recorded in this dataset, permit training on de-identified inputs unless separately agreed. Free-model sessions may be used to improve AI models outright. The security page that once said the product never trains on code now points to the Privacy Policy instead. Caution replaces Guarded: ZDR remains available and fails closed, but the default route has no unconditional no-training commitment.",
+  "keyPoints": [
+    "Command Code enables a no-training setting only where the upstream provider offers one; some models get neither no training nor zero retention.",
+    "Prompts, attachments and outputs are kept up to 30 days by default, and free-model sessions may be used to improve AI models.",
+    "ZDR is self-serve on every plan with CMD_ZDR=1 or the x-cmd-zdr header, and requests fail rather than fall back.",
+    "The default model is deepseek/deepseek-v4.1-flash, and no page names its upstream or a no-training agreement."
+  ],
   "corporate": {
     "entity": "Langbase, Inc. d/b/a Command Code",
     "jurisdiction": "United States (Delaware governing law; San Francisco address)",

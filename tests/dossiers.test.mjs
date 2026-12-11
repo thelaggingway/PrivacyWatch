@@ -24,7 +24,8 @@ test('all dossiers/*.json files pass validation and match providers.json ids', (
 test('every dossier renders cleanly into /p/<id> with no undefined/null text', () => {
   for (const [id, dossier] of dossiers.entries()) {
     const row = providerMap.get(id);
-    const html = renderBrief(row, { lastUpdated: dataset.meta.lastUpdated }, dossier);
+    // The dossier may say a term "is undefined"; take its own text out first.
+    const html = (dossier.keyPoints ?? []).reduce((h, p) => h.split(p).join(''), renderBrief(row, { lastUpdated: dataset.meta.lastUpdated }, dossier));
     assert.ok(html.includes('Deep dossier'), `${id}: missing Deep dossier badge`);
     assert.ok(html.includes('id="matrix"'), `${id}: missing matrix section`);
     assert.ok(html.includes('id="sources"'), `${id}: missing tracked sources section`);
@@ -131,4 +132,28 @@ test('renderBrief escapes HTML in every dossier field', () => {
   assert.ok(!/<svg onload/.test(html), 'raw svg onload leaked from dossier');
   assert.ok(html.includes('&lt;script&gt;alert(&quot;summary&quot;)&lt;/script&gt;'));
   assert.ok(html.includes('href="https://example.com/a?x=1&amp;y=2"'));
+});
+
+test('validateDossier accepts 3-4 keyPoints and rejects bad shapes', () => {
+  const base = providerMap.get('anthropic-api');
+  const dossier = {
+    providerId: base.id,
+    lastUpdated: '2026-12-10',
+    summary: 'ok',
+    corporate: { entity: 'Anthropic', jurisdiction: 'US' },
+    sources: [{ title: 'T', url: 'https://example.com', role: 'terms', fetchMethod: 'html', retrieved: '2026-12-10' }],
+    matrix: [{ label: 'API', training: 'off', retention: '30d' }],
+  };
+  assert.deepEqual(validateDossier({ ...dossier, keyPoints: ['One.', 'Two.', 'Three.'] }, { providerIds, filenameId: base.id }), []);
+  assert.deepEqual(validateDossier({ ...dossier, keyPoints: ['One.', 'Two.', 'Three.', 'Four.'] }, { providerIds, filenameId: base.id }), []);
+  const tooFew = validateDossier({ ...dossier, keyPoints: ['One.', 'Two.'] }, { providerIds, filenameId: base.id });
+  assert.ok(tooFew.some((e) => e.includes('keyPoints must have 3-4 entries')));
+  const tooMany = validateDossier({ ...dossier, keyPoints: ['a', 'b', 'c', 'd', 'e'] }, { providerIds, filenameId: base.id });
+  assert.ok(tooMany.some((e) => e.includes('keyPoints must have 3-4 entries')));
+  const tooLong = validateDossier({ ...dossier, keyPoints: ['a', 'b', 'x'.repeat(161)] }, { providerIds, filenameId: base.id });
+  assert.ok(tooLong.some((e) => e.includes('keyPoints[2] is 161 characters')));
+  const bad = validateDossier({ ...dossier, keyPoints: ['a', 'b', 42] }, { providerIds, filenameId: base.id });
+  assert.ok(bad.some((e) => e.includes('keyPoints[2] must be a non-empty string')));
+  const notArray = validateDossier({ ...dossier, keyPoints: 'Three bullets' }, { providerIds, filenameId: base.id });
+  assert.ok(notArray.some((e) => e.includes('keyPoints must be an array')));
 });

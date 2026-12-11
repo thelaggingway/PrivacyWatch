@@ -2,6 +2,12 @@
   "providerId": "openai-chatgpt",
   "lastUpdated": "2026-12-10",
   "summary": "Training is still on by default for Free, Plus and Pro, and the Terms of Use still only promise an opt-out rather than default-off. Since May 2026 OpenAI added a Go plan and Free/Go advertising that personalizes from past chats and memory, extended the account-level training setting to Codex conversations and to a new Daybreak Blue trusted-access program that is on by default, and folded the old Enterprise training article into a rewritten Data controls page. Managed workspaces stay training-off by default and Enterprise/Edu now get data and inference residency, but no ChatGPT plan offers Zero Data Retention, which remains an API control.",
+  "keyPoints": [
+    "Training is on by default for ChatGPT Free, Go, Plus and Pro, and you opt out in Settings under Data Controls.",
+    "Business, Enterprise, Edu and Healthcare workspaces are training-off by default.",
+    "Deleted chats are removed within 30 days, and no ChatGPT plan, including Enterprise, offers zero data retention.",
+    "Free and Go ads can personalize from past chats and memory, and EU residency is not available on consumer plans."
+  ],
   "corporate": {
     "entity": "OpenAI OpCo, LLC",
     "jurisdiction": "United States (Delaware; headquarters in California)",

@@ -2,6 +2,12 @@
   "providerId": "fish-audio",
   "lastUpdated": "2026-12-10",
   "summary": "Fish Audio has a documented contract split that the 2026-09-30 row does not capture. The public Terms of Use still authorize training on Usage Data and Content with no opt-out, and that remains the basis for the public API's High Risk rating. The Customer Agreement last updated August 10, 2026 does not expressly name model training on Customer Materials. It licenses those materials to provide or improve the Services, allows Aggregated Data to improve its Models, and adds opt-in Zero Data Retention for eligible services under which no training or model improvement is allowed. Section 4.4 expressly controls over the agreement's general improvement licences while ZDR is enabled. The enterprise FAQ, a marketing page rather than a contract, says data stays in the United States by default and inference runs from U.S. and Asia-Pacific edge regions including Tokyo. No primary source reviewed states a China processing, storage, or ownership link. Public retention remains purpose-based; the Customer Agreement gives request-only retention and deletion under ZDR, excludes several data classes, and offers self-hosted deployment where the customer sets its own retention policy.",
+  "keyPoints": [
+    "Fish Audio's public Terms allow Usage Data and Content to be used to develop, train or enhance models, and publish no opt-out.",
+    "Public retention is purpose-based with no API-specific deletion period, and some User Submissions may remain in records after account deletion.",
+    "No zero-retention option is documented for the public API; the Customer Agreement adds opt-in ZDR only for eligible enterprise services.",
+    "Processing locations are not stated in the public Terms, and Equity publicly alleged unauthorized cloned voices in June 2026."
+  ],
   "corporate": {
     "entity": "Hanabi AI Inc. (doing business as Fish Audio)",
     "jurisdiction": "Delaware, United States",

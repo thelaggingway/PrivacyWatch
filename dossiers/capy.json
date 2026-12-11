@@ -2,6 +2,12 @@
   "providerId": "capy",
   "lastUpdated": "2026-12-11",
   "summary": "Capy is a cloud coding-agent platform operated by Scrapybara, Inc. of San Francisco. Its Privacy Policy (last updated December 10, 2026), Terms (October 24, 2026) and Data Processing Addendum (October 15, 2026) say Capy does not use non-public Customer Content to train models it develops or controls unless the user explicitly opts in or agrees in writing, and that Slack data is never used for training. The documents also say no third-party provider trains on customer data by default; third-party processing follows each provider's terms, and the Subprocessors page lists 25 AI and model providers with no training statement of its own. Retention is open-ended: threads, files and settings stay in Capy's cloud until deleted, including threads run on a user's own device, and no fixed period is published for Customer Content. A cloud machine asleep for 14 days is deleted. Zero data retention is available only by agreement on Enterprise plans; Free, Lite, Pro and Max have none, and the models table rates most frontier models ZDR on request, several open models ZDR, and others No ZDR. The three free models (Particle-1, DeepSeek V4.1 Flash and GLM-5.3-Flash free with ads) have no ZDR, and the ad partner may keep conversation data. Capy publishes its DPA with SCCs and a 30-day subprocessor notice with an objection right, and reports SOC 2 Type II. The rating is Guarded: training is off by default and well documented, and content is kept until the user deletes it, but the default plans offer no zero retention. The documents contain no statement that Capy trains on customer data by default, so the row is not conflicting, and no page grants a mere right to train, so the permitted value does not apply.",
+  "keyPoints": [
+    "Capy does not train models it develops or controls on non-public Customer Content unless you opt in, and Slack data is never used for training.",
+    "Threads, files and settings stay in Capy's cloud until you delete them; no fixed retention period is published for Customer Content.",
+    "Zero data retention for Capy's own storage is Enterprise-only, and Free, Lite, Pro and Max have none.",
+    "The three free models have no ZDR, and on the ad-supported versions the ad partner may keep conversation data."
+  ],
   "corporate": {
     "entity": "Scrapybara, Inc. (d/b/a Capy)",
     "jurisdiction": "United States (California governing law; San Francisco address)",

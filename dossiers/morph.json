@@ -2,6 +2,12 @@
   "providerId": "morph",
   "lastUpdated": "2026-12-11",
   "summary": "Morph keeps its Guarded rating, but the caveat behind it has changed. Version 4.3 of the Terms of Service, last updated 2 December 2026, and version 4.1 of the Privacy Policy, last updated 10 December 2026, both carry a data-retention amendment effective 23 October 2026 that withdraws the old support and debugging training exception. On every tier Morph now says it does not use Inputs or Outputs to train, fine-tune, or evaluate its models, and the old 90-day free-tier window is gone. Retention is set by tier instead. Free and paid customers get what Morph calls minimal retention of no more than 30 days, and the Terms say paid tiers are not ZDR. Enterprise customers get full zero data retention in volatile memory under a signed Zero Data Retention Addendum. Two documented limits keep the row at Guarded rather than Clean. The flagged-prompt safety path applies on every tier, including ZDR accounts, and survives the addendum. And the Privacy Policy contradicts its own tier table by saying code and content are never shared and sit under a zero-retention policy on every tier. The ZDR detail lives on an unlisted page that calls itself supplementary and says the signed agreement controls, and the addendum itself is not published. Subprocessors are offered only to enterprise customers on request, although the same policy names AWS, Google Cloud, and Stripe in prose. SOC 2 status: the trust centre lists a 2025 SOC 2 Type 2 report and a Type I report, both request-gated, so the type2 value stands; both legal pages still say audit testing is complete with the report in progress, which now reads as a newer audit cycle.",
+  "keyPoints": [
+    "Morph does not use Inputs or Outputs to train, fine-tune or evaluate models on any tier, and the support and debugging exceptions ended on 2026-10-23.",
+    "Free and paid content is kept no more than 30 days, and backups go within 90 days; full zero retention needs an enterprise addendum.",
+    "The flagged-prompt safety path applies on every tier, including ZDR accounts, and flagged content is retained until the review closes.",
+    "Primary processing is in the US; a DPA is available for enterprise, and SOC 2 status is unresolved between the legal and product pages."
+  ],
   "corporate": {
     "entity": "AutoInfra, Inc., trading as Morph",
     "jurisdiction": "United States; California governing law",

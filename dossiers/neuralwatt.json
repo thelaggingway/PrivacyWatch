@@ -2,6 +2,12 @@
   "providerId": "neuralwatt",
   "lastUpdated": "2026-12-11",
   "summary": "Neuralwatt sells hosted inference on its own GPU capacity rather than reselling another lab's API: every entry in the public model list reports Neuralwatt as its owner, and the weights come from DeepSeek, Alibaba Qwen, ZhipuAI, Xiaomi, Moonshot, Google, Amazon, Thinking Machines and Base Labs. The Privacy Policy dated 2026-12-08 still says inputs and outputs are never used to train, fine-tune or improve any model, and it now has a companion subprocessors page that repeats the promise for prompts, responses and KV cache and lists 11 vendors. Retention is bounded and specific: transient processing, up to 24 hours of volatile context, 90 days of analytics, and billing records for the life of the account. The weaker points are that no zero-data-retention control exists, the optional hosted web search sends model-written queries to Brave for up to 90 days, and the model cards show US or EU regions while regional routing is disabled. Guarded stands because no documented ZDR caps the row there.",
+  "keyPoints": [
+    "Neuralwatt says it does not train, fine-tune or improve models on API inputs or outputs, and its subprocessors page repeats that for cached data.",
+    "Prompts are processed transiently; conversation context may sit in volatile memory for up to 24 hours.",
+    "No zero data retention control is documented, and the Terms never mention training, retention or data processing.",
+    "The optional web search tool sends model-written queries to Brave, which keeps them up to 90 days."
+  ],
   "corporate": {
     "entity": "Neuralwatt Corporation",
     "jurisdiction": "United States (Delaware governing law and Delaware courts)",

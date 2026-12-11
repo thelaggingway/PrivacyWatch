@@ -2,6 +2,12 @@
   "providerId": "parasail",
   "lastUpdated": "2026-12-11",
   "summary": "Parasail keeps its Clean rating, and December 2026 turned up a better paper trail than the September review found. A public Data Processing Agreement dated November 4, 2026 is incorporated into the Terms, names the processor and subprocessor roles, carries EU and UK Standard Contractual Clauses, and adds a deletion duty on termination. A Security page states a completed SOC 2 Type II examination, and the documentation repeats the no-training and no-retention rules for Serverless and Dedicated Instances. The Terms dated November 10, 2025 and the Privacy Policy dated September 8, 2026 are otherwise unchanged: Content is not used to train Parasail's own models, serverless and dedicated inputs are not stored or logged, and batch inputs are generally kept 30 days. Parasail says it hosts the models but does not own or control them, and it relies on unnamed hosting partners for the underlying hardware. Three caveats keep the dossier from being a clean sweep. The Terms and the Privacy Policy name Parasail, Inc. while the DPA names Parasail AI, Inc., and the DPA says it governs on conflict. The documentation permits optional model-training use with explicit customer agreement, which the absolute Terms wording does not describe. And Elastic Endpoints are sold today while the Terms still describe only three services, so their data handling is not written down anywhere.",
+  "keyPoints": [
+    "Terms §2.7 say Parasail will not use Customer Input to train its own models or to improve the Platform.",
+    "Serverless and dedicated inputs are not stored or logged; batch inputs are generally stored for 30 days.",
+    "Data may be stored in the US, EU or any other country where Parasail or its providers have facilities.",
+    "A public DPA (November 4, 2026) and a completed SOC 2 Type II examination are listed."
+  ],
   "corporate": {
     "entity": "Parasail, Inc. in the Terms and Privacy Policy; the Data Processing Agreement names Parasail AI, Inc.",
     "jurisdiction": "United States; California governing law, San Mateo address, arbitration seated in San Francisco",

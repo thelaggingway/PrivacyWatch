@@ -2,6 +2,12 @@
   "providerId": "krea",
   "lastUpdated": "2026-12-10",
   "summary": "Krea runs one legal set for the app and the API. The Terms of Use and Privacy Policy are both dated May 20, 2024, and the Terms define anything you upload or generate as a User Submission and licence it to Krea on a perpetual, transferable basis \"in connection with this site, the Services and our (and our successors' and assigns') businesses\", including after termination. Neither document names model training, and neither offers a self-serve training control. The no-training statements sit outside the Terms: the enterprise page says \"We never use customer data to train or improve our models, and we never will\", the Bots documentation says \"Krea does not use customer data to train or improve models\", and the site's agent index describes a never-train commitment as an Enterprise feature. The API has a real data control the app does not: Zero Data Retention, enabled by sales per workspace and then per request with X-Api-Zero-Data-Retention: 1, covering Krea 2 Medium, Krea 2 Large, Krea 2 Medium Turbo and Krea 3. Krea 3 under ZDR accepts only base64 inputs, drops ultra thinking mode and 4K output, and caps references at eight. Retention is unbounded in the published policy, the DPA is available only on request, and the trust center lists eight subprocessors, all in the United States, plus a SOC 2 Type 1 report. Caution: the self-serve Terms impose no training limit and retention has no published period, even though enterprise and Bots documentation promise no training.",
+  "keyPoints": [
+    "Krea's Terms never name training and grant a perpetual licence over generated content; enterprise and Bots pages promise no training.",
+    "No period is published for prompts, uploads or outputs; account termination may result in destruction of content.",
+    "Enterprise ZDR covers Krea 2 Medium, Krea 2 Large, Krea 2 Medium Turbo and Krea 3, enabled by sales per workspace and per request.",
+    "Under ZDR, Krea 3 drops ultra thinking mode and 4K output and caps references at eight; data is hosted on AWS in the United States."
+  ],
   "corporate": {
     "entity": "KREA.AI, INC.",
     "jurisdiction": "United States (San Francisco, California address; state of incorporation not stated)",

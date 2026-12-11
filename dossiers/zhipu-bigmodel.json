@@ -2,6 +2,12 @@
   "providerId": "zhipu-bigmodel",
   "lastUpdated": "2026-12-10",
   "summary": "BigModel (bigmodel.cn) is the PRC surface: Beijing Zhipu Huazhang Technology Co., Ltd. contracts under mainland Chinese law, stores data in China with no outbound transfer, and publishes no DPA or zero-retention option. API data is not used for training without separate consent, except legal compulsion and service necessity, and the User Agreement adds two explicit optimisation carve-outs (safety review, and troubleshooting or feedback you submit). Outside the Batch API (30 days) and stored Responses (7 days), retention has no day limit. Z.ai is a different contract with a Singapore entity under Singapore law.",
+  "keyPoints": [
+    "BigModel does not use API data for training without your separate consent, apart from legal requirements and service necessity.",
+    "Retention has no day limit beyond Batch uploads at 30 days and stored responses at 7 days.",
+    "No zero data retention option and no DPA are published, and all data is stored inside mainland China.",
+    "The service-necessity carve-out is undefined, the documents are Chinese only, and the operator is on the US Entity List."
+  ],
   "corporate": {
     "entity": "北京智谱华章科技股份有限公司 (Beijing Zhipu Huazhang Technology Co., Ltd.)",
     "jurisdiction": "China (mainland)",

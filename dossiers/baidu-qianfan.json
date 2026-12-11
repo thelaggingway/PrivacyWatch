@@ -2,6 +2,12 @@
   "providerId": "baidu-qianfan",
   "lastUpdated": "2026-12-11",
   "summary": "Baidu's international Qianfan API sits on two documents that pull in opposite directions. The Baidu AI Cloud International Product and Service Terms, updated 2 September 2025, authorise Baidu to use and store AI Content to 'develop, enhance, and improve AI services and their underlying technologies' and to use non-personal AI Content to enhance its machine learning and AI technologies, with storage in data centres outside your region. The Qianfan User Agreement, updated 25 March 2026, says inputs and outputs are used only to perform your service requirements and that Baidu 'will not conduct any unauthorized use and disclosure'. Product Terms §1.1 makes a supplementary agreement win where the two conflict, so the narrower Qianfan text should govern inference traffic, yet the broader grant remains in the published set and no sentence anywhere says the models are not trained on inputs. Neither document gives an API retention period; the User Agreement disclaims any storage obligation. The international Privacy Policy adds a location fact the row did not carry: part of the personal data is stored on servers in China. Training is permitted with no documented opt-out, and the wording is improvement rather than a named training permission, which keeps the row at Caution.",
+  "keyPoints": [
+    "The international product terms let Baidu use and store AI Content to develop, enhance and improve its AI services.",
+    "The Qianfan User Agreement instead limits inputs and outputs to performing your service requirements, and no document names model training.",
+    "No Qianfan document states a retention period, offers an opt-out or publishes a DPA or a zero-retention option.",
+    "Part of the personal data is stored on servers in China, and no document says where Qianfan prompts are processed."
+  ],
   "corporate": {
     "entity": "Baidu Holdings Limited",
     "jurisdiction": "Hong Kong",

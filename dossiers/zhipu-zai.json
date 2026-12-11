@@ -2,6 +2,12 @@
   "providerId": "zhipu-zai",
   "lastUpdated": "2026-12-10",
   "summary": "Z.ai replaced both its Terms of Use and Privacy Policy (with embedded DPA) on December 5, 2026, removing the prior real-time, no-storage API promise. Inputs and outputs may now be retained for service delivery and abuse/security review, implicit context caching stores request fragments with no announced TTL, and ZDR requires a separate written agreement.",
+  "keyPoints": [
+    "Z.ai's December 2026 terms bar training on business API content except for safety, abuse and troubleshooting needs.",
+    "The rewrite removed the real-time no-storage promise: retention is now as necessary, with no day limit.",
+    "Zero data retention needs a separate written agreement, and implicit context caching stores request content with no announced TTL.",
+    "Data is hosted in Singapore, and the documents do not say whether mainland China affiliates can reach it."
+  ],
   "corporate": {
     "entity": "JINGSHENG HENGXING TECHNOLOGY PTE.LTD",
     "jurisdiction": "Singapore",

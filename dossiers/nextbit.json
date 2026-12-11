@@ -2,6 +2,12 @@
   "providerId": "nextbit",
   "lastUpdated": "2026-12-10",
   "summary": "Nextbit keeps its Clean rating, and all three pillars are contractual on the API surface. Terms section 5.3 says Nextbit does not use Request Content to train, fine-tune, evaluate or otherwise develop any model and binds infrastructure providers to the same rule. The same section says the EU Endpoint discards content in memory with no persistent storage or logs and the Global Endpoint keeps nothing after completion except a legally required hold of at most 30 days. The Data Processing Agreement, effective 4 November 2026, repeats both rules and binds subprocessor inference providers. The location claim is now a choice of endpoint: EU inference runs in the European Union on owned and third-party servers, while Global inference runs on third-party nodes outside the EEA; the gateway for both sits in the EU. The cited URLs still resolve but serve a Spanish translation from the local environment, so the English replacements under /en/docs are now the readable canonical text. December drifts are dates and detail, not a rating reversal: the ZDR page is dated 4 November 2026 rather than June 2026 and is explicitly a non-binding attestation, prompt caching is a named carve-out, Request Metadata is broader than a token count, and new Remote Session and dedicated, fine-tuning, image and video products have their own handling. Only the API promise is Clean; a customer using a persistent Remote Session holds data on disk until deletion. No batch API appears in the current site map or docs, so batch handling could not be verified.",
+  "keyPoints": [
+    "Terms §5.3 bar training, fine-tuning, evaluation and development on Request Content by Nextbit and its infrastructure providers.",
+    "ZDR is the default on both endpoints: content is processed in memory, except prompt caching and a 30-day legal hold on the Global Endpoint.",
+    "EU Endpoint inference runs only in the EU; the Global Endpoint may run on cloud nodes outside the EEA.",
+    "A public DPA covers the API, but Remote Sessions keep Virtual Machine content on disk until termination."
+  ],
   "corporate": {
     "entity": "NEXTBIT 256, S.L.",
     "jurisdiction": "Spain; Spanish law and the courts of Valencia",
