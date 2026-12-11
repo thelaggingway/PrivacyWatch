@@ -157,7 +157,7 @@ All filters are optional and combine with **AND**. Within one filter, comma-sepa
 | `category` | `row.category` | `us-frontier`, `chinese`, `inference`, `coding` |
 | `rating` | `row.rating` | `clean`, `guarded`, `caution`, `high-risk`, `unverified` |
 | `surfaceType` | `row.surfaceType` | `api`, `consumer` |
-| `training` | `training.default` | `off`, `on`, `opt-in`, `tier-dependent`, `silent`, `conflicting` |
+| `training` | `training.default` | `off`, `on`, `permitted`, `opt-in`, `tier-dependent`, `silent`, `conflicting` |
 | `zdr` | `zdr.access` | `default`, `self-serve`, `approval`, `enterprise`, `none`, `silent` |
 | `retention` | `retention.kind` | `none`, `transient`, `fixed`, `until-deleted`, `indefinite`, `silent` |
 | `region` | value appears in `location.regions` | ISO 3166-1 alpha-2 code (e.g. `US`, `DE`), `EU`, or `GLOBAL` |
@@ -195,7 +195,7 @@ GET /api/v1/providers?rating=great
 
 | Field | Values | Meaning |
 |---|---|---|
-| `training.default` | `off` · `on` · `opt-in` · `tier-dependent` · `silent` · `conflicting` | Training use for a new account by default. `tier-dependent` = free/paid/enterprise differ (details in `training.detail`); `conflicting` = the provider's own documents disagree |
+| `training.default` | `off` · `on` · `permitted` · `opt-in` · `tier-dependent` · `silent` · `conflicting` | Training use for a new account by default. `on` = a document says training happens by default; `permitted` = the terms grant the right to train on (or "improve" with) your data but never say it happens by default; `tier-dependent` = free/paid/enterprise differ (details in `training.detail`); `conflicting` = the provider's own documents disagree |
 | `training.optOut` | `setting` · `api-param` · `email` · `contract` · `not-needed` · `none` · `silent` | How to opt out. `not-needed` pairs with `training.default: off`; `none` = training is on and there is no opt-out |
 | `retention.kind` | `none` · `transient` · `fixed` · `until-deleted` · `indefinite` · `silent` | How long inputs/outputs are kept. `transient` = only to serve the request |
 | `retention.days` | positive integer | Present only when `retention.kind` is `fixed` |
@@ -214,7 +214,7 @@ GET /api/v1/providers?rating=great
 
 ### Ratings
 
-`rating` summarises the row: 🟢 **Clean** (training off by default, ZDR documented, clear policy), 🟡 **Guarded** (safe with documented caveats), 🟠 **Caution** (training on by default, vague retention, or docs that stay opaque after a live check), 🔴 **High Risk** (training on with weak opt-out, China storage, confirmed breach or government bans), ⚫ **Unverified** (the cited document never addresses API data at all). Full definitions with caveats: [README rating system](../README.md#rating-system). The 🚩 `incident` flag is additive on top of the base rating.
+`rating` summarises the row: 🟢 **Clean** (training off by default, ZDR documented, clear policy), 🟡 **Guarded** (safe with documented caveats), 🟠 **Caution** (training on by default, vague retention, or docs that stay opaque after a live check), 🔴 **High Risk** (training on with weak opt-out, confirmed breach or government bans), ⚫ **Unverified** (the cited document never addresses API data at all). Full definitions with caveats: [README rating system](../README.md#rating-system). The 🚩 `incident` flag is additive on top of the base rating.
 
 ## Versioning policy
 

@@ -1,7 +1,7 @@
 {
   "meta": {
-    "lastUpdated": "2026-12-10",
-    "version": "1.26.0",
+    "lastUpdated": "2026-12-11",
+    "version": "1.28.0",
     "description": "PrivacyWatch — LLM data privacy, retention, and model training tracker",
     "maintainer": "WyrdWerk (github.com/thelaggingway/PrivacyWatch)",
     "license": "CC-BY-4.0",
@@ -1592,9 +1592,9 @@
       "rating": "caution",
       "incident": false,
       "training": {
-        "label": "On — ToS allows use to improve Services",
-        "detail": "Terms of Service (effective Dec 2, 2026; training clause unchanged): \"We may use the input and generated content to provide, maintain, develop, and improve our Services\". No opt-out mechanism is documented. The new ToS also says using Confidential Information \"for the purpose of improving algorithms or enhancing services does not constitute a breach of confidentiality obligations\".",
-        "default": "on",
+        "label": "Permitted — ToS allows use to improve Services",
+        "detail": "Terms of Service (effective Dec 2, 2026; training clause unchanged): \"We may use the input and generated content to provide, maintain, develop, and improve our Services\". No opt-out mechanism is documented. The new ToS also says using Confidential Information \"for the purpose of improving algorithms or enhancing services does not constitute a breach of confidentiality obligations\". The documents grant this use but never say training happens by default, so training.default is permitted (added in v1.28.0).",
+        "default": "permitted",
         "optOut": "silent"
       },
       "retention": {
@@ -3178,9 +3178,9 @@
       "rating": "caution",
       "incident": false,
       "training": {
-        "label": "Service improvement permitted; model training unspecified",
-        "detail": "The Terms (Nov 25, 2026) say unpaid accounts' Content may be used to \"further develop and improve\" Services (except Connected Service data), without naming model training. The Console models page says providers do not train on data, with exceptions for free models that may use data to improve the model and NVIDIA's free endpoints, which log use to improve NVIDIA products. No opt-out is documented.",
-        "default": "silent",
+        "label": "Permitted — improvement on unpaid accounts; training not named",
+        "detail": "The Terms (Nov 25, 2026) say unpaid accounts' Content may be used to \"further develop and improve\" Services (except Connected Service data), without naming model training. The Console models page says providers do not train on data, with exceptions for free models that may use data to improve the model and NVIDIA's free endpoints, which log use to improve NVIDIA products. No opt-out is documented. The documents grant this use but never say training happens by default, so training.default is permitted (added in v1.28.0).",
+        "default": "permitted",
         "optOut": "silent"
       },
       "retention": {
@@ -4905,9 +4905,9 @@
       "rating": "caution",
       "incident": false,
       "training": {
-        "label": "On by default — AI Content used to improve services",
-        "detail": "International Product and Service Terms §3A.3 authorizes Baidu to use and store AI Content to 'develop, enhance, and improve AI services and their underlying technologies', and non-personal AI Content to 'enhance the machine learning and AI technologies of Baidu AI Cloud and its affiliates'. The Qianfan User Agreement §5.1(6) instead says inputs and outputs are used only to perform your service requirements and that Baidu will not conduct unauthorized use or disclosure, and §1.1 of the product terms makes that agreement prevail where the two conflict. Neither document names model training or offers a training opt-out; the conflict is recorded in the dossier.",
-        "default": "on",
+        "label": "Permitted — AI Content may be used to improve services",
+        "detail": "International Product and Service Terms §3A.3 authorizes Baidu to use and store AI Content to 'develop, enhance, and improve AI services and their underlying technologies', and non-personal AI Content to 'enhance the machine learning and AI technologies of Baidu AI Cloud and its affiliates'. The Qianfan User Agreement §5.1(6) instead says inputs and outputs are used only to perform your service requirements and that Baidu will not conduct unauthorized use or disclosure, and §1.1 of the product terms makes that agreement prevail where the two conflict. Neither document names model training or offers a training opt-out; the conflict is recorded in the dossier. The documents grant this use but never say training happens by default, so training.default is permitted (added in v1.28.0).",
+        "default": "permitted",
         "optOut": "none"
       },
       "retention": {
@@ -6353,9 +6353,9 @@
       "rating": "caution",
       "incident": false,
       "training": {
-        "label": "On by default — I/O may be used to improve services",
-        "detail": "The Terms of Service grants CoreWeave a licence to use Customer Data \"solely and exclusively for the purpose of providing\" the services, but the Privacy Policy lists \"inputs and outputs from service tools and offerings\" and permits their use \"to develop, improve, and optimize products, services, features, and overall functionality\", and says AI/ML may be used to \"operate, maintain, improve, and develop\" the services. Neither sentence names model training. The W&B Master Service Agreement that governs Forge grants a right to use Customer Data to provide and improve the W&B Assets, develop new product offerings, and provide and improve AI Features, while the Serverless Inference page says CoreWeave does not use Inference Content to train models. No training opt-out is documented for the GPU service. Because only the Serverless page names training, the row keeps the earlier on-by-default reading of the improvement wording; it does not treat that page as conflicting evidence.",
-        "default": "on",
+        "label": "Permitted — I/O may be used to improve services",
+        "detail": "The Terms of Service grants CoreWeave a licence to use Customer Data \"solely and exclusively for the purpose of providing\" the services, but the Privacy Policy lists \"inputs and outputs from service tools and offerings\" and permits their use \"to develop, improve, and optimize products, services, features, and overall functionality\", and says AI/ML may be used to \"operate, maintain, improve, and develop\" the services. Neither sentence names model training. The W&B Master Service Agreement that governs Forge grants a right to use Customer Data to provide and improve the W&B Assets, develop new product offerings, and provide and improve AI Features, while the Serverless Inference page says CoreWeave does not use Inference Content to train models. No training opt-out is documented for the GPU service. Only the Serverless page names training, so the row does not treat it as conflicting evidence. The documents grant this use but never say training happens by default, so training.default is permitted (added in v1.28.0).",
+        "default": "permitted",
         "optOut": "none"
       },
       "retention": {
@@ -7791,9 +7791,9 @@
       "rating": "caution",
       "incident": false,
       "training": {
-        "label": "On by default — for improvement, not named as training",
-        "detail": "Terms of Use (26 Jul 2026) §8.5: \"We may use Content to help develop and improve the Platform.\" plus \"You grant us the right to use the Content for marketing and/or promotional purposes\". The Privacy Policy (20 Aug 2026) lists \"To improve and develop our Platform, our products and our services and to conduct research\" for pictures, videos and the live video model. Neither document names model training and neither offers an opt-out.",
-        "default": "on",
+        "label": "Permitted — improvement licence, training not named",
+        "detail": "Terms of Use (26 Jul 2026) §8.5: \"We may use Content to help develop and improve the Platform.\" plus \"You grant us the right to use the Content for marketing and/or promotional purposes\". The Privacy Policy (20 Aug 2026) lists \"To improve and develop our Platform, our products and our services and to conduct research\" for pictures, videos and the live video model. Neither document names model training and neither offers an opt-out. The documents grant this use but never say training happens by default, so training.default is permitted (added in v1.28.0).",
+        "default": "permitted",
         "optOut": "none"
       },
       "retention": {
@@ -9229,9 +9229,9 @@
       "rating": "caution",
       "incident": false,
       "training": {
-        "label": "Improvement rights; DPA no-train for personal data",
-        "detail": "The public DPA, part of the Terms, says the Processor must not use Personal Data for model training without the Controller's written authorisation. Terms §19 separately lets RedPill use Input and Output to maintain, develop and improve the Services; that sentence never names training and has no opt-out. TEE-mode prompts are not collected or logged, and upstream training is not covered by a blanket promise.",
-        "default": "on",
+        "label": "Permitted — improvement rights; DPA no-train for personal data",
+        "detail": "The public DPA, part of the Terms, says the Processor must not use Personal Data for model training without the Controller's written authorisation. Terms §19 separately lets RedPill use Input and Output to maintain, develop and improve the Services; that sentence never names training and has no opt-out. TEE-mode prompts are not collected or logged, and upstream training is not covered by a blanket promise. The documents grant this use but never say training happens by default, so training.default is permitted (added in v1.28.0).",
+        "default": "permitted",
         "optOut": "none"
       },
       "retention": {
@@ -11072,9 +11072,9 @@
       "rating": "caution",
       "incident": false,
       "training": {
-        "label": "On — improvement grant over prompts/UGC",
-        "detail": "ToS §3.5: \"Modular may compile Derivative Data based on User Generated Content input into, and transmitted via, the Modular Platform\", and it \"may use and disclose Derivative Data for any lawful purpose\". §4.2 grants a perpetual licence over User Generated Content \"incorporated within the Derivative Data\" and says prompts and uploaded reference images for the Image Generation Service are UGC for \"moderation and service improvement\". Neither the Terms (last modified August 17, 2026) nor the Privacy Policy (last updated August 15, 2026) names model training; Derivative Data is defined as data \"aggregated and/or anonymized by Modular\".",
-        "default": "on",
+        "label": "Permitted — improvement grant over prompts/UGC",
+        "detail": "ToS §3.5: \"Modular may compile Derivative Data based on User Generated Content input into, and transmitted via, the Modular Platform\", and it \"may use and disclose Derivative Data for any lawful purpose\". §4.2 grants a perpetual licence over User Generated Content \"incorporated within the Derivative Data\" and says prompts and uploaded reference images for the Image Generation Service are UGC for \"moderation and service improvement\". Neither the Terms (last modified August 17, 2026) nor the Privacy Policy (last updated August 15, 2026) names model training; Derivative Data is defined as data \"aggregated and/or anonymized by Modular\". The documents grant this use but never say training happens by default, so training.default is permitted (added in v1.28.0).",
+        "default": "permitted",
         "optOut": "silent"
       },
       "retention": {
@@ -11187,14 +11187,15 @@
           "US"
         ]
       },
-      "sourceUrl": "https://www.morphllm.com/privacy/tos",
-      "privacyUrl": "https://www.morphllm.com/privacy",
+      "sourceUrl": "https://www.morphllm.com/privacy/tos.md",
+      "privacyUrl": "https://www.morphllm.com/privacy.md",
       "relatedUrls": [
         "https://www.morphllm.com/zdr",
-        "https://www.morphllm.com/privacy/tos.md"
+        "https://www.morphllm.com/privacy/tos",
+        "https://www.morphllm.com/privacy"
       ],
       "sourceDate": "2026-12-10",
-      "notes": "No-training clause covers every tier as of 2026-10-23 and the old support/debug exception is withdrawn; retention is tiered, 30 days on free and paid and full enterprise ZDR under a signed addendum. The Privacy Policy contradicts its own tier table: §6.1 says code and content are \"never shared with third parties and are subject to our zero-retention policy on every tier\", while §2.3 and §3.1 keep free and paid content for 30 days and say paid tiers are not ZDR; the tier sections and the ZDR page are binding. SOC 2 is recorded as type2 on the strength of the docs and pricing claims, but both legal pages describe the Type II report as in progress, so treat certification as unconfirmed. HIPAA is not offered in the legal pages; the enterprise docs advertise \"HIPAA compliant options\" and ToS §24.3 lists HIPAA certifications as an optional custom modification. The cited HTML URLs answer HTTP 429 behind a Vercel checkpoint to non-browser clients, so the markdown mirror is tracked alongside them. Re-verified 2026-12-10.",
+      "notes": "No-training clause covers every tier as of 2026-10-23 and the old support/debug exception is withdrawn; retention is tiered, 30 days on free and paid and full enterprise ZDR under a signed addendum. The Privacy Policy contradicts its own tier table: §6.1 says code and content are \"never shared with third parties and are subject to our zero-retention policy on every tier\", while §2.3 and §3.1 keep free and paid content for 30 days and say paid tiers are not ZDR; the tier sections and the ZDR page are binding. SOC 2 is recorded as type2 on the strength of the docs and pricing claims, but both legal pages describe the Type II report as in progress, so treat certification as unconfirmed. HIPAA is not offered in the legal pages; the enterprise docs advertise \"HIPAA compliant options\" and ToS §24.3 lists HIPAA certifications as an optional custom modification. The cited HTML URLs answer HTTP 429 behind a Vercel checkpoint to non-browser clients, so the markdown mirror is tracked alongside them. sourceUrl and privacyUrl point to Morph's own Markdown mirrors of the Terms and Privacy Policy, because the HTML pages answer automated requests with HTTP 429; the mirrors carry the same text, and the HTML pages stay in relatedUrls. Re-verified 2026-12-10.",
       "compliance": {
         "dpa": "enterprise",
         "soc2": "type2",

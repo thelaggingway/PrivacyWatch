@@ -82,7 +82,7 @@ Filter values: comma-separate or repeat a parameter for OR; different parameters
 | 🟢 Clean | Training off by default, ZDR documented, clear policy |
 | 🟡 Guarded | Generally safe with documented caveats |
 | 🟠 Caution | Training on by default, vague retention, **or** published pages that stay silent/opaque after a live check (not evidence they train) |
-| 🔴 High Risk | Training on with weak opt-out, China storage, confirmed breach or gov bans |
+| 🔴 High Risk | Training on with weak opt-out, confirmed breach or gov bans |
 | ⚫ Unverified | We have a document but it never addresses API inputs/outputs at all — not a missing review, and not the same as Caution-for-opacity |
 
 A 🚩 incident flag is additive — it marks confirmed security breaches, regulatory actions, or government bans on top of the base rating.
@@ -93,6 +93,7 @@ A 🚩 incident flag is additive — it marks confirmed security breaches, regul
 - Export-control listings and parent-company content fines go in the row's notes, **not** the incident flag.
 - The incident flag is additive: it never changes the base rating.
 - No documented ZDR caps a row at **Guarded** at best.
+- China-mainland storage is recorded in `location` and weighed with training, retention and ZDR; on its own it does not make a row High Risk. China-mainland pages with vague retention and no ZDR rate **Caution** (e.g. `zhipu-bigmodel`, `seed-volcengine`, `tencent-cloud-cn`); those that also train by default with a weak opt-out rate High Risk (e.g. `minimax-code-cn`).
 - Vague or unbounded retention → **Caution**.
 - `silent` (we read the document and it doesn't say) is not the same as missing (not researched); ⚫ Unverified means the document never addresses API data at all.
 

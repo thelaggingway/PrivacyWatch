@@ -1,8 +1,8 @@
 {
   "name": "privacywatch",
-  "version": "1.26.0",
+  "version": "1.28.0",
   "private": false,
-  "description": "PrivacyWatch — track data retention, privacy, and model training policies",
+  "description": "PrivacyWatch \u2014 track data retention, privacy, and model training policies",
   "license": "MIT",
   "scripts": {
     "build": "node scripts/build.mjs",

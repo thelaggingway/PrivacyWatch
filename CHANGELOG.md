@@ -3,6 +3,26 @@
 All policy changes, new providers, and corrections are logged here.
 Format: `[YYYY-MM-DD] Provider — what changed — source`
 
+## v1.28.0 — 2026-12-11
+
+**New `training.default` value: `permitted`.** It marks terms that grant the right to use your content to improve or develop the service, without naming training and without saying it happens by default. Briefs show it as "Terms allow training on your data but don't say it happens by default". `on` now means a document says training happens, or offers an opt-out from it. No ratings change: these rows already sat at Caution under the 2026-09-30 "improve" precedent.
+
+- **Seven rows recoded `on`/`silent` → `permitted`:** `minimax-api`, `baidu-qianfan`, `coreweave`, `decart-consumer`, `phala-redpill`, `modelrun-modular` (were `on`) and `opencode-zen` (was `silent`; its Terms let unpaid accounts' Content "further develop and improve" the Services). Evidence is unchanged.
+- **API note:** `permitted` is an added value under the `/api/v1` policy. Clients that filter `training=on` to find rows that may train should add `training=permitted`; the seven rows above no longer match `training=on`. Broad licences that mention neither improvement nor training (`ionet`, `minimax-consumer`, `streamlake`) stay `silent`.
+
+Version 1.27.0 → 1.28.0.
+
+---
+
+## v1.27.0 — 2026-12-11
+
+- **Rating rule corrected to match practice: China storage alone is not High Risk.** The README, API docs and AGENTS.md listed "China storage" as a High Risk criterion, but China-mainland rows have been rated on their training, retention and ZDR evidence: `zhipu-bigmodel`, `seed-volcengine` and `tencent-cloud-cn` are Caution, while `minimax-code-cn`, `deepseek-api` and `deepseek-consumer` are High Risk on training and incident grounds. The docs now say so. No rating changes.
+- **Morph watcher fix.** Morph's HTML Terms and Privacy pages return HTTP 429 to automated requests, so the watcher could not see changes. `sourceUrl` and `privacyUrl` now point to Morph's own Markdown mirrors (`/privacy/tos.md`, `/privacy.md`), which carry the same text; the HTML pages move to `relatedUrls`. Evidence quotes and values are unchanged.
+
+Version 1.26.0 → 1.27.0.
+
+---
+
 ## v1.26.0 — 2026-12-10
 
 **Wave 10: deep coverage complete.** The last 11 rows without dossiers are re-verified, so all 106 rows now have a deep dossier. **Two rating changes**, and **Poolside is removed as defunct** (107 → 106 rows, 87 → 86 families).

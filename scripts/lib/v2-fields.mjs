@@ -6,7 +6,7 @@
 // A missing field = not researched yet. Never conflate the two.
 
 export const VOCAB = {
-  'training.default': ['off', 'on', 'opt-in', 'tier-dependent', 'silent', 'conflicting'],
+  'training.default': ['off', 'on', 'permitted', 'opt-in', 'tier-dependent', 'silent', 'conflicting'],
   'training.optOut': ['setting', 'api-param', 'email', 'contract', 'not-needed', 'none', 'silent'],
   'retention.kind': ['none', 'transient', 'fixed', 'until-deleted', 'indefinite', 'silent'],
   'zdr.access': ['default', 'self-serve', 'approval', 'enterprise', 'none', 'silent'],

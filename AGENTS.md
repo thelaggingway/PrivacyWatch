@@ -42,7 +42,8 @@ All three must pass before any data change ships.
   - the incident flag is additive and never changes the base rating;
   - no documented ZDR caps a row at Guarded;
   - vague retention → Caution;
-  - opaque-after-live-check → Caution for opacity, Unverified only when the document never addresses API data at all.
+  - opaque-after-live-check → Caution for opacity, Unverified only when the document never addresses API data at all;
+  - China-mainland storage alone is not High Risk: it is weighed with training, retention and ZDR (vague retention + no ZDR → Caution, as on `zhipu-bigmodel`).
 - Update both layers when data changes: the human-readable `label`/`detail` text **and** the structured fields, plus `sourceDate`, `meta.version` + `package.json` version, and a CHANGELOG entry.
 
 ## Processing issue #2
