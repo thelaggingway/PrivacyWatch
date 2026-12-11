@@ -1,1 +1,5 @@
 /data /providers.json 301
+
+# v1.35.0: the Wafer Pass Privacy row was merged into wafer-ai-standard.
+/p/wafer-ai-privacy /p/wafer-ai-standard 301
+/p/wafer-ai-privacy.md /p/wafer-ai-standard.md 301

@@ -1,6 +1,6 @@
 # PrivacyWatch API
 
-Read-only JSON API over the PrivacyWatch dataset: 113 LLM provider surfaces with data privacy, retention, model-training, and zero-data-retention fields, each backed by verbatim evidence quotes. No API key, no account, no writes.
+Read-only JSON API over the PrivacyWatch dataset: 112 LLM provider surfaces with data privacy, retention, model-training, and zero-data-retention fields, each backed by verbatim evidence quotes. No API key, no account, no writes.
 
 - **Base URL:** `https://privacywatch.wyrdwerk.com`
 - **CORS:** `Access-Control-Allow-Origin: *` on all API responses
@@ -28,7 +28,7 @@ Every response is JSON. List endpoints wrap rows in `{ "meta": { version, lastUp
 
 ### `GET /api/v1/providers`
 
-Summary rows for all 113 provider surfaces, filtered in memory. Use this for comparisons, dashboards, and "show me providers that…" queries.
+Summary rows for all 112 provider surfaces, filtered in memory. Use this for comparisons, dashboards, and "show me providers that…" queries.
 
 **Parameters:** see the [filters table](#filters) below. All are optional.
 
@@ -102,7 +102,7 @@ Dataset version, licence, counts by rating and category, the exact filter vocabu
 {
   "version": "1.13.0",
   "lastUpdated": "2026-09-30",
-  "count": 113,
+  "count": 112,
   "license": "CC-BY-4.0",
   "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
   "attribution": "PrivacyWatch by WyrdWerk (https://privacywatch.wyrdwerk.com)",
@@ -150,7 +150,7 @@ Agent-readable pages, generated at build. [`/llms.txt`](https://llmstxt.org) giv
 
 ### `GET /providers.json`
 
-The full raw dataset — `meta` plus all 113 complete provider rows. Same data the API reads, served as a static file. Use it for bulk processing or offline analysis; use the API for filtered/point queries. CORS-enabled, cached for an hour.
+The full raw dataset — `meta` plus all 112 complete provider rows. Same data the API reads, served as a static file. Use it for bulk processing or offline analysis; use the API for filtered/point queries. CORS-enabled, cached for an hour.
 
 ## Filters
 

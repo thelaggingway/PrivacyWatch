@@ -1,7 +1,7 @@
 {
   "meta": {
     "lastUpdated": "2026-12-11",
-    "version": "1.33.0",
+    "version": "1.35.0",
     "description": "PrivacyWatch — LLM data privacy, retention, and model training tracker",
     "maintainer": "WyrdWerk (github.com/thelaggingway/PrivacyWatch)",
     "license": "CC-BY-4.0",
@@ -3437,9 +3437,9 @@
       ]
     },
     {
-      "id": "wafer-ai-privacy",
+      "id": "wafer-ai-standard",
       "name": "Wafer AI",
-      "surface": "Privacy plan ($25/wk, withdrawn)",
+      "surface": "Serverless (pay-as-you-go credits)",
       "surfaceType": "api",
       "category": "coding",
       "categoryLabel": "Coding Tools",
@@ -3447,94 +3447,18 @@
       "incident": false,
       "training": {
         "label": "Not stated in live documents",
-        "detail": "The rewritten Privacy Policy (v1.2, Nov 23, 2026, issued by Herdora Corp dba Wafer AI) dropped the May 2026 training section, and no live document says whether Wafer trains on prompts. The Terms grant Wafer a licence to process prompts and completions only to operate, secure and bill the Service, which does not address training directly.",
+        "detail": "No live Wafer page says whether Wafer trains on prompts or completions. The Terms’ “No competing-model training” clause restricts customers: it forbids using outputs to train, fine-tune or develop a competing inference or model-hosting service, and promises nothing about provider-side training. The licence it grants Wafer covers processing only to operate, secure and bill the Service.",
         "default": "silent",
         "optOut": "silent"
       },
       "retention": {
         "label": "No content stored",
-        "detail": "The Privacy plan kept no prompts or completions. The live Privacy Policy now applies Zero Data Retention to all inference traffic: content is processed in memory and not logged or stored. Request metadata is kept 365–400 days and billing records 7 years.",
+        "detail": "Request and response content is processed in memory only and is not logged or stored. Request metadata (model, token counts, cost, latency, status, routing, API key ID, IP address) is kept for about 365 days — the Security page says up to about 13 months (365–400 days) — and billing records for 7 years under statutory retention requirements.",
         "kind": "none"
       },
       "zdr": {
-        "label": "Always on",
-        "detail": "The Privacy plan was the only Wafer Pass plan with ZDR. ZDR is now the default on every Serverless request with no header or setting, and nothing turns it off; the Wafer-ZDR header remains for compatibility only.",
-        "status": "full",
-        "access": "default"
-      },
-      "location": {
-        "label": "Global by default; US endpoint",
-        "flag": "🌐",
-        "detail": "The default pass.wafer.ai endpoint may run inference on GPU nodes in any country; us.pass.wafer.ai pins processing to the US. All models run on Wafer-operated deployments, with no relay to other inference providers.",
-        "regions": [
-          "GLOBAL",
-          "US"
-        ]
-      },
-      "sourceUrl": "https://www.wafer.ai/terms",
-      "privacyUrl": "https://compliance.wafer.ai/en/documents/privacy-policy",
-      "sourceDate": "2026-12-10",
-      "notes": "Legacy Wafer Pass Privacy plan ($25/week, 2,000 requests every 5 hours, ZDR), launched Apr 30, 2026 and no longer referenced by any live page; new customers get pay-as-you-go credits with ZDR always on. Re-verified 2026-12-10: Privacy Policy v1.2 (Nov 23, 2026) is issued by Herdora Corp dba Wafer AI while the Terms (Nov 28, 2026) say Wafer, Inc.; training is no longer addressed. 21 subprocessors in the trust center (Datadog, named in the policy, is missing); no public DPA (wafer.ai/dpa redirects to the policy). Caution stands: training unstated and no DPA.",
-      "relatedUrls": [
-        "https://www.ycombinator.com/launches/Q9i-wafer-pass-flat-rate-access-to-the-fastest-open-source-llms",
-        "https://docs.wafer.ai/serverless/zero-data-retention.md"
-      ],
-      "incidents": [],
-      "evidence": [
-        {
-          "field": "training",
-          "url": "https://compliance.wafer.ai/en/documents/privacy-policy",
-          "retrieved": "2026-12-10"
-        },
-        {
-          "field": "location",
-          "url": "https://compliance.wafer.ai/en/documents/privacy-policy",
-          "quote": "except GPU inference nodes, which may be located in any country",
-          "retrieved": "2026-12-10"
-        },
-        {
-          "field": "retention",
-          "url": "https://compliance.wafer.ai/en/documents/privacy-policy",
-          "quote": "All inference traffic is processed under Zero Data Retention: this content is processed in-memory only and is not logged or stored.",
-          "retrieved": "2026-12-10"
-        },
-        {
-          "field": "zdr",
-          "url": "https://docs.wafer.ai/serverless/zero-data-retention.md",
-          "quote": "Every Wafer Serverless request uses Zero Data Retention (ZDR) by default, with no header required.",
-          "retrieved": "2026-12-10"
-        },
-        {
-          "field": "zdr",
-          "url": "https://docs.wafer.ai/serverless/zero-data-retention.md",
-          "quote": "You don’t need a header or an account setting to get ZDR, and no setting turns it off.",
-          "retrieved": "2026-12-10"
-        }
-      ]
-    },
-    {
-      "id": "wafer-ai-standard",
-      "name": "Wafer AI",
-      "surface": "Starter plan ($10/wk, legacy)",
-      "surfaceType": "consumer",
-      "category": "coding",
-      "categoryLabel": "Coding Tools",
-      "rating": "caution",
-      "incident": false,
-      "training": {
-        "label": "Not stated in live documents",
-        "detail": "The rewritten Privacy Policy (v1.2, Nov 23, 2026, issued by Herdora Corp dba Wafer AI) dropped the May 2026 training section, and no live document says whether Wafer trains on prompts. The Terms grant Wafer a licence to process prompts and completions only to operate, secure and bill the Service, which does not address training directly.",
-        "default": "silent",
-        "optOut": "silent"
-      },
-      "retention": {
-        "label": "Zero retention — every Serverless request",
-        "detail": "The content of requests and responses is processed in memory and not written to disk or logs; a stateless Cloudflare Worker buffers request bodies in memory for routing and never logs them. Request metadata (model, token counts, cost, latency, status, routing, API key ID, IP address) is kept for billing, security and operations, and prompt caches sit in GPU and server memory until evicted. Wafer Pass is no longer sold, so no current plan has a documented non-ZDR retention period.",
-        "kind": "transient"
-      },
-      "zdr": {
-        "label": "Yes — every Serverless request",
-        "detail": "The Zero Data Retention page says “Every Wafer Serverless request uses Zero Data Retention (ZDR) by default, with no header required” and “no setting turns it off”; Wafer serves a model only if it supports ZDR and rejects a model that does not. The 2026 Pass plans are not sold on the live pricing page, which sells credits only, and no live document carves out a non-ZDR plan. The May 2026 Starter exception survives only in the archive.",
+        "label": "Always on — every request",
+        "detail": "Every Serverless request gets ZDR by default with no header or account setting, and nothing turns it off; the Wafer-ZDR header is accepted for compatibility only. Wafer routes ZDR requests only to ZDR-approved backends and rejects a model without ZDR support.",
         "status": "full",
         "access": "default"
       },
@@ -3550,35 +3474,36 @@
       "sourceUrl": "https://www.wafer.ai/terms",
       "privacyUrl": "https://compliance.wafer.ai/en/documents/privacy-policy",
       "sourceDate": "2026-12-11",
-      "notes": "Legacy Wafer Pass Starter plan ($10/week, 1,000 requests every 5 hours), launched Apr 30, 2026. wafer.ai/pass and wafer.ai/pricing now return 404 and the live app pricing page sells only pay-as-you-go credits, but the Terms (Nov 28, 2026) still describe Wafer Pass and a 3-request Starter concurrency limit, so its live status is unconfirmed. Re-verified 2026-12-11: the Privacy Policy v1.2 (Nov 23, 2026) dropped the training section and the 30-day log statement, and the ZDR page now applies ZDR to every Serverless request by default with no setting to turn it off, so zdr is full/default and retention transient. Training is still not stated in any live document, so Caution stands. No public DPA.",
+      "notes": "Wafer sells prepaid Serverless credits: no subscription is required, and the pricing page lists token prices with no Starter or Privacy plan. ZDR applies to every Serverless request. The Nov 28, 2026 Terms still describe Wafer Pass weekly, monthly and yearly billing and a 3-request Starter concurrency limit for legacy accounts, and the usage docs say Wafer Pass plan usage isn’t affected by the dynamic-pricing switch; Wafer has published no withdrawal or retirement date for either plan. Re-verified 2026-12-11: no live page states whether Wafer trains on prompts, so Caution stands. 21 subprocessors in the trust center (Datadog, named in the policy, is missing); no public DPA (wafer.ai/dpa redirects to the policy).",
       "relatedUrls": [
-        "https://www.ycombinator.com/launches/Q9i-wafer-pass-flat-rate-access-to-the-fastest-open-source-llms",
-        "https://docs.wafer.ai/serverless/zero-data-retention.md"
+        "https://app.wafer.ai/pricing",
+        "https://docs.wafer.ai/serverless/zero-data-retention.md",
+        "https://www.wafer.ai/terms"
       ],
       "incidents": [],
       "evidence": [
         {
           "field": "training",
-          "url": "https://compliance.wafer.ai/en/documents/privacy-policy",
-          "retrieved": "2026-12-10"
+          "url": "https://www.wafer.ai/terms",
+          "quote": "No competing-model training. You may not use outputs from the Service to train, fine-tune, or develop a competing inference or model-hosting service.",
+          "retrieved": "2026-12-11"
         },
         {
-          "field": "location",
-          "url": "https://compliance.wafer.ai/en/documents/privacy-policy",
-          "quote": "except GPU inference nodes, which may be located in any country",
-          "retrieved": "2026-12-10"
-        },
-        {
-          "field": "retention",
-          "url": "https://docs.wafer.ai/serverless/zero-data-retention.md",
-          "quote": "We keep request metadata, such as the model, token counts, cost, latency, status and routing details, together with account and network details such as your API key's ID and your IP address.",
+          "field": "training",
+          "url": "https://www.wafer.ai/terms",
+          "quote": "You retain ownership of the prompts you send and the completions you receive. You grant Wafer a limited license to process your prompts and completions solely as needed to operate, secure, and bill the Service, as described in our Privacy Policy.",
           "retrieved": "2026-12-11"
         },
         {
           "field": "retention",
-          "url": "https://app.wafer.ai/pricing",
-          "quote": "Serverless is pay as you go: buy credits, then each request is charged for the tokens it uses. No subscription is required.",
-          "note": "Live app pricing page (HTTP 200); lists token prices only.",
+          "url": "https://compliance.wafer.ai/en/documents/privacy-policy",
+          "quote": "All inference traffic is processed under Zero Data Retention: this content is processed in-memory only and is not logged or stored.",
+          "retrieved": "2026-12-11"
+        },
+        {
+          "field": "retention",
+          "url": "https://www.wafer.ai/security.md",
+          "quote": "Our central request logs keep this metadata for up to about 13 months (365-400 days), while billing and accounting records are retained for 7 years under statutory retention requirements.",
           "retrieved": "2026-12-11"
         },
         {
@@ -3594,9 +3519,9 @@
           "retrieved": "2026-12-11"
         },
         {
-          "field": "zdr",
-          "url": "https://docs.wafer.ai/serverless/zero-data-retention.md",
-          "quote": "Wafer serves a model only if it supports ZDR.",
+          "field": "location",
+          "url": "https://compliance.wafer.ai/en/documents/privacy-policy",
+          "quote": "except GPU inference nodes, which may be located in any country",
           "retrieved": "2026-12-11"
         }
       ]

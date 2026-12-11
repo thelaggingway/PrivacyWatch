@@ -1,7 +1,7 @@
 {
   "providerId": "wafer-ai-standard",
   "lastUpdated": "2026-12-11",
-  "summary": "The Standard surface is Wafer Pass, a flat-rate subscription into the same OpenAI- and Anthropic-compatible API as Serverless. Its Starter plan ($10/wk, 1,000 requests per 5 hours) was the non-ZDR tier in May 2026. Wafer removed the separate Privacy plan ($25/wk, ZDR) and now applies ZDR to every Serverless request with no header or setting; wafer.ai/pass and wafer.ai/pricing return 404 and the Terms still describe Wafer Pass, so whether Starter still exists is unverified, but no live document carves its traffic out of the default. The last documented terms are the May 2026 policy: 30-day anonymized logs, draft-model training for speculative decoding only, and no served-model training.",
+  "summary": "Wafer sells one product: Serverless inference on prepaid credits, through OpenAI- and Anthropic-compatible APIs, with no subscription. ZDR is not a plan tier any more — every Serverless request is processed in memory and never logged or stored, with no header or account setting, while request metadata is kept for about a year and billing records for seven years. The Wafer Pass Starter and Privacy plans no longer appear on the pricing page, but the Terms dated November 28, 2026 still describe Wafer Pass billing and a 3-request Starter concurrency limit, and Wafer has published no withdrawal date for either plan. No live page says whether Wafer trains on prompts: the Terms’ “No competing-model training” clause restricts customers rather than promising provider-side no-training, so training stays silent and the surface stays Caution.",
   "corporate": {
     "entity": "Herdora Corp (doing business as Wafer AI)",
     "jurisdiction": "United States (Delaware corporation; governing law and courts in Delaware)",
@@ -13,24 +13,14 @@
   },
   "sources": [
     {
-      "title": "Wafer Pass launch post (YC Launch)",
-      "url": "https://www.ycombinator.com/launches/Q9i-wafer-pass-flat-rate-access-to-the-fastest-open-source-llms",
-      "role": "other",
-      "fetchMethod": "html",
-      "effectiveDate": "2026-04-30",
-      "retrieved": "2026-12-10",
-      "status": "active",
-      "notes": "Posted by founder Emilio Andere on 2026-04-30. Defines the Starter and Privacy plans, prices, and states that the models sit behind the same OpenAI- and Anthropic-compatible API as Serverless. Secondary host, Wafer-authored."
-    },
-    {
       "title": "Terms of Service",
       "url": "https://www.wafer.ai/terms",
       "role": "terms",
       "fetchMethod": "html",
       "effectiveDate": "2026-11-28",
-      "retrieved": "2026-12-10",
+      "retrieved": "2026-12-11",
       "status": "active",
-      "notes": "Last updated November 28, 2026. Still defines Wafer Pass weekly/monthly/yearly subscriptions and a '3 on Starter' concurrency limit, but names no data terms. Names Wafer, Inc."
+      "notes": "Last updated November 28, 2026. Still describes Wafer Pass weekly, monthly and yearly billing and a '3 on Starter' concurrency limit for legacy accounts, but names no data terms. Its 'No competing-model training' clause restricts customers; its licence covers processing to operate, secure and bill the Service. Names Wafer, Inc."
     },
     {
       "title": "Privacy Policy v1.2",
@@ -38,9 +28,9 @@
       "role": "privacy",
       "fetchMethod": "browser",
       "effectiveDate": "2026-11-23",
-      "retrieved": "2026-12-10",
+      "retrieved": "2026-12-11",
       "status": "active",
-      "notes": "Published November 23, 2026. Never mentions Wafer Pass, Starter, or plan tiers; applies ZDR to all inference traffic. Read via the Probo portal's public GraphQL PDF export."
+      "notes": "Published November 23, 2026 (Classification PUBLIC). Applies ZDR to all inference traffic, which it says is processed in-memory and not logged or stored, and says GPU inference nodes may be located in any country. Never mentions Wafer Pass or plan tiers. Read in the Probo portal, whose PDF text layer breaks words across lines."
     },
     {
       "title": "Security page and disclosure policy",
@@ -48,9 +38,9 @@
       "role": "retention",
       "fetchMethod": "native-md",
       "effectiveDate": "2026-11-23",
-      "retrieved": "2026-12-10",
+      "retrieved": "2026-12-11",
       "status": "active",
-      "notes": "Says ZDR covers every serverless request and no account setting turns it off. Does not mention Wafer Pass."
+      "notes": "Says ZDR covers every serverless request and no account setting turns it off; request metadata is kept up to about 13 months (365-400 days) and billing records 7 years. Does not mention Wafer Pass."
     },
     {
       "title": "Zero Data Retention documentation",
@@ -59,7 +49,7 @@
       "fetchMethod": "native-md",
       "retrieved": "2026-12-11",
       "status": "active",
-      "notes": "Default ZDR for every serverless request; no plan tiers mentioned."
+      "notes": "ZDR is the default for every request with no header; the Wafer-ZDR header is accepted for compatibility only. Covers the Cloudflare Worker proxy, in-memory prompt cache, and regional/BAA routing."
     },
     {
       "title": "Serverless pricing (app.wafer.ai)",
@@ -68,16 +58,25 @@
       "fetchMethod": "html",
       "retrieved": "2026-12-11",
       "status": "active",
-      "notes": "States 'No subscription is required' and lists only pay-as-you-go token prices; no Starter or Privacy plan. No wafer.ai/pass equivalent page is live."
+      "notes": "Lists prepaid credits and token prices only; no subscription, Starter or Privacy plan. Credits are checked against a request's maximum cost before it runs."
     },
     {
-      "title": "Wafer Pass page (wafer.ai/pass)",
-      "url": "https://www.wafer.ai/pass",
+      "title": "Serverless documentation index",
+      "url": "https://docs.wafer.ai/serverless.md",
       "role": "catalog",
-      "fetchMethod": "html",
-      "retrieved": "2026-12-10",
-      "status": "dead",
-      "notes": "Returns 404. The subscription signup page linked from the April launch post no longer exists."
+      "fetchMethod": "native-md",
+      "retrieved": "2026-12-11",
+      "status": "active",
+      "notes": "Describes the product as OpenAI- and Anthropic-compatible APIs with credits and per-token billing."
+    },
+    {
+      "title": "Serverless usage documentation",
+      "url": "https://docs.wafer.ai/serverless/usage.md",
+      "role": "faq",
+      "fetchMethod": "native-md",
+      "retrieved": "2026-12-11",
+      "status": "active",
+      "notes": "Says Wafer Pass plan usage isn't affected by the dynamic-pricing switch and negotiated prices are kept, which leaves open whether legacy subscriptions still run."
     },
     {
       "title": "Model catalog (GET /v1/models)",
@@ -95,7 +94,7 @@
       "fetchMethod": "browser",
       "retrieved": "2026-12-10",
       "status": "active",
-      "notes": "21 public subprocessors; no DPA or audit report is public."
+      "notes": "21 public subprocessors; the documents list exposes only the Privacy Policy, so no DPA or audit report is public."
     },
     {
       "title": "Archived Privacy Policy (May 4, 2026)",
@@ -105,64 +104,46 @@
       "effectiveDate": "2026-05-04",
       "retrieved": "2026-12-10",
       "status": "dead",
-      "notes": "URL now redirects to the compliance portal. Text preserved at policies/wafer-ai--2026-05-27.md; the only source for the Starter 30-day logs, draft-model training, and the Privacy plan's ZDR."
+      "notes": "URL now redirects to the compliance portal. Text preserved at policies/wafer-ai--2026-05-27.md; it is the last published statement that Wafer does not train on prompts, and the only source for the Wafer Pass plans' 30-day logs."
+    },
+    {
+      "title": "Wafer Pass page (wafer.ai/pass)",
+      "url": "https://www.wafer.ai/pass",
+      "role": "catalog",
+      "fetchMethod": "html",
+      "retrieved": "2026-12-10",
+      "status": "dead",
+      "notes": "Returns 404. The subscription signup page no longer exists."
     }
   ],
   "matrix": [
     {
-      "label": "Wafer Pass Starter (legacy Standard surface; live status unverified)",
-      "processor": "Herdora Corp dba Wafer AI",
-      "training": "Last documented (May 2026): draft-model training for speculative decoding only, not served models. Live documents say nothing",
-      "retention": "Content covered by the ZDR default; the 30-day anonymised-log rule survives only in the May 2026 archive. Metadata is kept for billing, security and operations",
-      "zdr": "ZDR applies by default to every Serverless request, with no header or setting; no live document carves out Wafer Pass, and the plan is no longer sold",
-      "hipaa": "Not documented for Wafer Pass; BAA is offered at account level",
-      "notes": "wafer.ai/pass returns 404 and the pricing page lists no subscription, but the Terms (Nov 28, 2026) still describe Starter with a 3-request concurrency limit.",
-      "sourceUrl": "https://www.wafer.ai/pass"
-    },
-    {
-      "label": "Wafer Pass Privacy (legacy; withdrawn)",
-      "processor": "Herdora Corp dba Wafer AI",
-      "training": "May 2026: no served-model or draft-model training",
-      "retention": "May 2026: prompts and completions not written to durable storage",
-      "zdr": "Was the only plan with ZDR; now superseded by ZDR on every Serverless request",
-      "hipaa": "Not documented",
-      "notes": "No longer referenced by any live page; its ZDR is now the baseline.",
-      "sourceUrl": "https://www.ycombinator.com/launches/Q9i-wafer-pass-flat-rate-access-to-the-fastest-open-source-llms"
-    },
-    {
-      "label": "Serverless pay-as-you-go (what the API now sells)",
-      "processor": "Herdora Corp dba Wafer AI",
-      "training": "Not stated in live documents",
-      "retention": "Content never written to disk; metadata 365-400 days; billing 7 years",
-      "zdr": "Always on, no header or setting",
-      "hipaa": "BAA available on request",
-      "notes": "Listed so readers can see the current baseline, not as a substitute for the Pass terms, which are no longer published.",
+      "label": "Serverless (pay-as-you-go credits)",
+      "processor": "Herdora Corp dba Wafer AI (processor for prompt/completion content; controller for metadata)",
+      "training": "Not stated in live documents. The Terms' “No competing-model training” clause restricts customer use of outputs, not provider-side training",
+      "retention": "Content processed in memory only, not logged or stored. Metadata about 365 days (365-400); billing records 7 years",
+      "zdr": "Always on for every request, no header or setting",
+      "hipaa": "BAA available on request (hi@wafer.ai); BAA accounts must use the direct BAA base URL",
+      "notes": "Requests pass through a stateless Cloudflare Worker (wafer-pass) that buffers the body in memory for routing and retries. us.pass.wafer.ai pins serving to the US; the global endpoint may use GPU nodes in any country.",
       "sourceUrl": "https://docs.wafer.ai/serverless/zero-data-retention.md"
     }
   ],
   "contractGaps": [
     {
-      "topic": "Live status of the Standard (Starter) surface is unverified",
+      "topic": "No live no-training statement",
       "severity": "gap",
-      "summary": "The Terms (Nov 28, 2026) still define Wafer Pass and a Starter concurrency limit, but wafer.ai/pass returns 404 and the pricing page sells only pay-as-you-go credits. No live page says whether Starter still exists, is grandfathered, or was retired.",
+      "summary": "Neither Privacy Policy v1.2, the Terms, the Security page, nor the ZDR docs say whether Wafer trains served or draft models on prompts. The Terms' 'No competing-model training' clause is a restriction on customers' use of outputs, and the licence it grants Wafer covers processing to operate, secure and bill the Service; neither promises provider-side no-training. The only no-training text is the archived May 4, 2026 policy.",
+      "quote": "No competing-model training. You may not use outputs from the Service to train, fine-tune, or develop a competing inference or model-hosting service.",
+      "contractSource": "https://www.wafer.ai/terms",
+      "docSource": "https://compliance.wafer.ai/en/documents/privacy-policy"
+    },
+    {
+      "topic": "Terms still describe Wafer Pass and Starter; no removal date published",
+      "severity": "gap",
+      "summary": "The November 28, 2026 Terms still define Wafer Pass weekly, monthly and yearly billing and a Starter concurrency limit, and the usage docs say Wafer Pass plan usage isn't affected by the dynamic-pricing switch, so legacy accounts may still run plans that are no longer sold. The pricing page sells credits only, and Wafer has published no withdrawal or retirement date for either plan.",
       "quote": "Wafer Pass enforces a per-account concurrency limit on in-flight inference requests (3 on Starter, or the concurrency limit for your plan).",
       "contractSource": "https://www.wafer.ai/terms",
-      "docSource": "https://www.wafer.ai/pass"
-    },
-    {
-      "topic": "Data handling for the Standard surface is no longer documented",
-      "severity": "gap",
-      "summary": "The May 2026 policy tied 30-day anonymized logs and draft-model training to Wafer Pass Starter, but that text survives only in the repo archive (policies/wafer-ai--2026-05-27.md, snapshot summary). The live ZDR page now covers every Serverless request and says no setting turns it off, and the live pricing page sells credits only. What remains undocumented is whether the legacy Starter subscription still exists, not how its traffic is handled.",
-      "quote": "Wafer Pass Privacy (ZDR): Prompts and completions are not written to durable storage. Only operational metadata retained.",
-      "docSource": "https://www.wafer.ai/privacy-policy"
-    },
-    {
-      "topic": "No-training promise for the non-ZDR tier sits only in a retired page",
-      "severity": "gap",
-      "summary": "The Terms grant Wafer a limited processing license with no training or retention clause, and the live Privacy Policy says nothing about training. The only statement that draft models were the sole training use for non-ZDR traffic is the retired May 2026 policy.",
-      "quote": "You grant Wafer a limited license to process your prompts and completions solely as needed to operate, secure, and bill the Service, as described in our Privacy Policy.",
-      "contractSource": "https://www.wafer.ai/terms",
-      "docSource": "https://www.wafer.ai/privacy-policy"
+      "docSource": "https://app.wafer.ai/pricing"
     },
     {
       "topic": "Entity name differs between Terms and Privacy Policy",
@@ -171,13 +152,33 @@
       "quote": "This Privacy Policy explains how Herdora Corp, doing business as Wafer AI",
       "contractSource": "https://www.wafer.ai/terms",
       "docSource": "https://compliance.wafer.ai/en/documents/privacy-policy"
+    },
+    {
+      "topic": "No published DPA or SOC 2 report",
+      "severity": "gap",
+      "summary": "The trust center lists only the Privacy Policy as a public document. No DPA is published at wafer.ai/dpa (it redirects to the Privacy Policy), and Art. 28 terms are described only in the Privacy Policy narrative.",
+      "contractSource": "https://compliance.wafer.ai/",
+      "docSource": "https://www.wafer.ai/dpa"
+    },
+    {
+      "topic": "GPU inference location is unbounded",
+      "severity": "gap",
+      "summary": "The Privacy Policy says GPU nodes may be in any country, while the Security page and archived policy imply US serving. Only us.pass.wafer.ai pins serving to the US.",
+      "quote": "except GPU inference nodes, which may be located in any country",
+      "docSource": "https://compliance.wafer.ai/en/documents/privacy-policy"
+    },
+    {
+      "topic": "Subprocessor list conflicts with Privacy Policy recipients",
+      "severity": "conflict",
+      "summary": "The Privacy Policy names Datadog as a metadata recipient; the public subprocessor register lists Axiom and 19 other vendors but not Datadog, and includes CloudRift under a 'SALES' category with an unclarified description.",
+      "docSource": "https://compliance.wafer.ai/"
     }
   ],
   "subprocessors": {
     "listType": "public",
     "url": "https://compliance.wafer.ai/",
     "count": 21,
-    "summary": "21 subprocessors published in the Probo trust center; the Privacy Policy also names Datadog, which the register omits.",
+    "summary": "Wafer's Probo trust center publishes 21 subprocessors; the Privacy Policy names Stripe, Supabase, Google Workspace, Render, Axiom, Datadog, and GPU inference providers. Datadog appears in the policy but not the register.",
     "namedVendors": [
       "AWS (Amazon Web Services)",
       "Axiom",
@@ -208,7 +209,7 @@
       "mode": "serverless",
       "operator": "Z.ai (Zhipu AI)",
       "jurisdiction": "China (PRC)",
-      "notes": "Open weights served from Wafer-run deployments; no request is forwarded to Z.ai.",
+      "notes": "Open weights (Hugging Face zai-org, license 'other') served from Wafer-run deployments; no request is forwarded to Z.ai.",
       "sourceUrl": "https://docs.wafer.ai/serverless/zero-data-retention.md"
     },
     {
@@ -216,7 +217,7 @@
       "mode": "serverless",
       "operator": "DeepSeek",
       "jurisdiction": "China (PRC)",
-      "notes": "Open weights (MIT) served from Wafer-run deployments; no request is forwarded to DeepSeek.",
+      "notes": "Open weights (Hugging Face deepseek-ai, MIT) served from Wafer-run deployments; no request is forwarded to DeepSeek.",
       "sourceUrl": "https://docs.wafer.ai/serverless/zero-data-retention.md"
     },
     {
@@ -224,7 +225,7 @@
       "mode": "serverless",
       "operator": "Moonshot AI",
       "jurisdiction": "China (PRC)",
-      "notes": "Open weights served from Wafer-run deployments; no request is forwarded to Moonshot AI.",
+      "notes": "Open weights (Hugging Face moonshotai, Kimi K3 License) served from Wafer-run deployments; no request is forwarded to Moonshot AI.",
       "sourceUrl": "https://docs.wafer.ai/serverless/zero-data-retention.md"
     },
     {
@@ -232,7 +233,7 @@
       "mode": "serverless",
       "operator": "Alibaba Qwen",
       "jurisdiction": "China (PRC)",
-      "notes": "Open weights (Apache-2.0) served from Wafer-run deployments; no request is forwarded to Alibaba.",
+      "notes": "Open weights (Hugging Face Qwen, Apache-2.0) served from Wafer-run deployments; no request is forwarded to Alibaba.",
       "sourceUrl": "https://docs.wafer.ai/serverless/zero-data-retention.md"
     },
     {
@@ -240,64 +241,49 @@
       "mode": "serverless",
       "operator": "Not identified in public Wafer sources",
       "jurisdiction": "Unknown",
-      "notes": "Listed with owned_by: wafer; weights origin and license not published.",
+      "notes": "Listed in the catalog with owned_by: wafer; the weights' origin and license are not published.",
       "sourceUrl": "https://pass.wafer.ai/v1/models"
     }
   ],
   "changelog": [
     {
       "date": "2026-12-11",
-      "title": "ZDR covers every Serverless request; retention is transient",
-      "summary": "The live Zero Data Retention page says every Wafer Serverless request gets ZDR by default and no setting turns it off, and that Wafer rejects a model that does not support it. The live app pricing page sells pay-as-you-go credits only, so the Wafer Pass plans are no longer sold and no live document carves out a non-ZDR plan. The row moves from zdr partial/silent and retention silent to full/default and transient; Caution stands because training is still not stated in any live document.",
-      "sourceUrl": "https://docs.wafer.ai/serverless/zero-data-retention.md",
+      "title": "Two surfaces merged into one Serverless surface",
+      "summary": "Wafer no longer sells the Starter or Privacy plans, so the Privacy row is gone and its id redirects here. The surface is now prepaid Serverless credits with ZDR on every request and no header or account setting; prompt and completion content is processed in memory only, metadata is kept about 365 days and billing records 7 years. Training stays silent because no live page addresses it: the Terms' 'No competing-model training' clause restricts customers. The Terms dated November 28, 2026 still describe Wafer Pass and a Starter concurrency limit, and Wafer has published no withdrawal date for either plan. Caution stands.",
+      "sourceUrl": "https://app.wafer.ai/pricing",
+      "comparedTo": "2026-12-10",
       "quotes": [
+        {
+          "label": "Product sold today",
+          "text": "Serverless is pay as you go: buy credits, then each request is charged for the tokens it uses. No subscription is required."
+        },
         {
           "label": "Default ZDR",
-          "text": "You don't need a header or an account setting to get ZDR, and no setting turns it off."
+          "text": "Every Wafer Serverless request uses Zero Data Retention (ZDR) by default, with no header required."
         },
         {
-          "label": "Model support",
-          "text": "Wafer serves a model only if it supports ZDR."
-        }
-      ],
-      "comparedTo": "2026-12-10"
-    },
-    {
-      "date": "2026-12-10",
-      "title": "Privacy plan withdrawn; Starter terms no longer published",
-      "summary": "Compared against the 2026-05-27 snapshot: Wafer Pass launched 2026-04-30 with Starter ($10/wk, 1,000 requests per 5 hours) and Privacy ($25/wk, ZDR) plans on the same API as Serverless. The Privacy plan is gone and ZDR is now on for every Serverless request, so Starter has no documented data handling left. wafer.ai/pass returns 404 and the pricing page lists no subscription, while the Terms (Nov 28, 2026) still describe Starter; the live Privacy Policy never mentions Wafer Pass. The May 2026 30-day log retention and draft-model training note are the last published terms for this surface.",
-      "sourceUrl": "https://compliance.wafer.ai/en/documents/privacy-policy",
-      "comparedTo": "2026-05-27",
-      "quotes": [
-        {
-          "label": "Live (Dec 2026), Privacy Policy v1.2, §8",
+          "label": "Content handling",
           "text": "All inference traffic is processed under Zero Data Retention: this content is processed in-memory only and is not logged or stored."
-        },
-        {
-          "label": "May 2026 snapshot",
-          "text": "Request logs may be stored in anonymized form for up to 30 days for abuse detection, then deleted."
         }
       ]
     },
     {
-      "date": "2026-04-30",
-      "title": "Wafer Pass launched with Starter and Privacy plans",
-      "summary": "The founders' launch post defined the two plans the dataset calls Standard and Privacy, and placed them on the same OpenAI- and Anthropic-compatible API as Serverless.",
-      "sourceUrl": "https://www.ycombinator.com/launches/Q9i-wafer-pass-flat-rate-access-to-the-fastest-open-source-llms",
+      "date": "2026-12-10",
+      "title": "Privacy plan gone from the pricing page; ZDR made default",
+      "summary": "Compared against the 2026-05-27 snapshot: Wafer Pass launched 2026-04-30 with Starter ($10/wk) and Privacy ($25/wk, ZDR) plans on the same API as Serverless. Neither plan appears on the live pricing page, which sells prepaid credits only, and ZDR now applies to every Serverless request with no opt-out; no withdrawal date was published. The Privacy Policy was rewritten (v1.2, Nov 23, 2026) and now names Herdora Corp, drops the training and 30-day sections, and says GPU nodes may be in any country. The Terms (Nov 28, 2026) still describe Wafer Pass and a Starter concurrency limit but contain no data clauses. Metadata retention is documented as 365-400 days, and the security page is new.",
+      "sourceUrl": "https://docs.wafer.ai/serverless/zero-data-retention.md",
+      "comparedTo": "2026-05-27",
       "quotes": [
         {
-          "label": "Plan prices",
-          "text": "$10/week (Starter): 1,000 requests every 5 hours. All models."
+          "label": "Live (Dec 2026)",
+          "text": "Every Wafer Serverless request uses Zero Data Retention (ZDR) by default, with no header required."
         },
         {
-          "label": "Privacy plan",
-          "text": "$25/week (Privacy): 2,000 requests every 5 hours. All models. Zero Data Retention."
-        },
-        {
-          "label": "Same API as Serverless",
-          "text": "We put the result behind a single OpenAI- and Anthropic-compatible API."
+          "label": "Live (Dec 2026)",
+          "text": "You don't need a header or an account setting to get ZDR, and no setting turns it off."
         }
       ]
     }
   ]
 }
+
