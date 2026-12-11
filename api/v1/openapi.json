@@ -81,6 +81,7 @@
               "enum": [
                 "off",
                 "on",
+                "permitted",
                 "opt-in",
                 "tier-dependent",
                 "silent",
@@ -371,6 +372,7 @@
             "enum": [
               "off",
               "on",
+              "permitted",
               "opt-in",
               "tier-dependent",
               "silent",

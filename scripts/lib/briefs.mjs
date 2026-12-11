@@ -42,6 +42,7 @@ export const PLAIN = {
   'training.default': {
     off: () => 'Does not train on your data by default',
     on: () => 'Trains on your data by default',
+    permitted: () => "Terms allow training on your data but don't say it happens by default",
     'opt-in': () => 'Only trains on your data if you opt in',
     'tier-dependent': () => 'Whether they train on your data depends on your plan tier',
     silent: () => "Documents don't say whether they train on your data",
@@ -99,7 +100,7 @@ export const PLAIN = {
   },
 };
 
-const TRAINED_DEFAULTS = new Set(['on', 'tier-dependent', 'conflicting']);
+const TRAINED_DEFAULTS = new Set(['on', 'permitted', 'tier-dependent', 'conflicting']);
 
 function say(entry, row) {
   if (typeof entry !== 'function') return null;
