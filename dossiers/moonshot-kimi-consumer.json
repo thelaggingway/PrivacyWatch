@@ -1,7 +1,7 @@
 {
   "providerId": "moonshot-kimi-consumer",
-  "lastUpdated": "2026-12-10",
-  "summary": "Mainland-China users sit under Beijing Moonshot's policy effective 12 November 2026: input and output are used to optimise models once encrypted and de-identified, the only opt-out is a customer-service request after identity verification, data stays in the PRC, and retention is 'only for the period necessary'. Users outside the mainland are on a separate regime run by NOVASCENT PRIVATE LIMITED (formerly MOONSHOT AI, Singapore), whose 5 November 2026 terms train by default with an e-mail opt-out, whose privacy policy names no storage country, and whose terms add SIAC arbitration, a class-action waiver, and a one-year claim deadline.",
+  "lastUpdated": "2026-12-11",
+  "summary": "Mainland-China users sit under Beijing Moonshot's policy effective 12 November 2026: input and output are used to optimise models once encrypted and de-identified, the opt-out is a customer-service request to support@moonshot.cn with identity verification and a current 1-5 business-day registration SLA, data stays in the PRC, and retention is 'only for the period necessary'. Users outside the mainland are on a separate regime run by NOVASCENT PRIVATE LIMITED (formerly MOONSHOT AI, Singapore), whose 5 November 2026 terms train by default with a prospective-only e-mail opt-out to membership@moonshot.ai, whose privacy policy names no storage country, and whose terms add SIAC arbitration, a class-action waiver, and a one-year claim deadline.",
   "corporate": {
     "entity": "Beijing Moonshot Technology Co., Ltd. (kimi.com, mainland China); NOVASCENT PRIVATE LIMITED (kimi.ai, outside mainland China)",
     "jurisdiction": "PRC (Beijing) / Singapore",
@@ -37,9 +37,9 @@
       "url": "https://www.kimi.com/help/others/data-usage",
       "role": "faq",
       "fetchMethod": "browser",
-      "retrieved": "2026-12-10",
+      "retrieved": "2026-12-11",
       "status": "active",
-      "notes": "States the training opt-out is account-level only, takes 1-5 business days after identity verification, and covers both historical and future conversations."
+      "notes": "States the training opt-out is account-level only, takes 1-5 business days after identity verification, covers both historical and future conversations, and names support@moonshot.cn as the mainland contact. Page metadata dateModified is 2026-12-08; re-read 2026-12-11."
     },
     {
       "title": "Kimi Terms of Service (outside mainland China)",
@@ -84,7 +84,7 @@
     {
       "label": "Kimi app and kimi.com (mainland China)",
       "processor": "Beijing Moonshot Technology Co., Ltd. (controller)",
-      "training": "On: input and output used to optimise models after encryption and strict de-identification; opt-out only by customer-service request after identity verification",
+      "training": "On: input and output used to optimise models after encryption and strict de-identification; opt out by requesting customer service at support@moonshot.cn, with identity verification, a 1-5 business-day SLA and account-wide scope only",
       "retention": "Only for the period necessary to achieve the service purpose; no fixed period; history and account deletion in-app",
       "zdr": "Not available",
       "hipaa": "Not available",
@@ -149,7 +149,7 @@
     {
       "topic": "Mainland training is on by default with no in-product switch",
       "severity": "carve-out",
-      "summary": "The mainland policy says Moonshot will use input and output to optimise models once the data is encrypted and de-identified. The only exit is a request to customer service after identity verification, which the help centre says takes 1-5 business days and is account-wide only, with no per-conversation or per-file choice. The help centre's own wording is weaker than the policy's, saying the platform 'may' use conversations for training.",
+      "summary": "The mainland policy says Moonshot will use input and output to optimise models once the data is encrypted and de-identified. The only exit is a request to customer service at support@moonshot.cn after identity verification, which the help centre says takes 1-5 business days and is account-wide only, with no per-conversation or per-file choice. The help centre's own wording is weaker than the policy's, saying the platform 'may' use conversations for training. The e-mail address in the row therefore belongs to the mainland customer-service route as well as being the structured 'email' channel; membership@moonshot.ai is the separate international opt-out.",
       "quote": "在经安全加密技术处理、严格去标识化且无法重新识别特定个人的前提下，我们会将您输入输出的内容用来优化模型",
       "contractSource": "https://www.kimi.com/user/agreement/userPrivacy?version=v2",
       "docSource": "https://www.kimi.com/help/others/data-usage"
@@ -205,6 +205,23 @@
     ]
   },
   "changelog": [
+    {
+      "date": "2026-12-11",
+      "title": "Mainland opt-out address and timing confirmed",
+      "summary": "The current mainland help centre names support@moonshot.cn as the address for a training opt-out request and states that registration is completed within 1-5 business days after identity verification, account-wide with no per-conversation or per-file choice. The kimi.com privacy policy §11 already names support@moonshot.cn as the contact for policy and personal-information requests. kimi.ai remains a separate NOVASCENT PRIVATE LIMITED service whose opt-out is membership@moonshot.ai and applies prospectively only.",
+      "sourceUrl": "https://www.kimi.com/help/others/data-usage",
+      "comparedTo": "2026-12-10",
+      "quotes": [
+        {
+          "label": "Help centre, opt-out request",
+          "text": "如果你不希望对话数据用于训练，可以通过 support@moonshot.cn 联系客服并提出要求；我们将在验证您的身份后 1-5 个工作日内完成退出登记，停止将您的内容用于模型训练。"
+        },
+        {
+          "label": "Help centre, scope",
+          "text": "账号级统一退出：目前暂不支持按对话或按文件选择退出。"
+        }
+      ]
+    },
     {
       "date": "2026-11-12",
       "title": "Mainland consumer policy revised and extended to Kimi Work, Kimi Code, and Kimi Claw",

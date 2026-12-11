@@ -1,7 +1,7 @@
 {
   "meta": {
     "lastUpdated": "2026-12-11",
-    "version": "1.30.0",
+    "version": "1.32.0",
     "description": "PrivacyWatch — LLM data privacy, retention, and model training tracker",
     "maintainer": "WyrdWerk (github.com/thelaggingway/PrivacyWatch)",
     "license": "CC-BY-4.0",
@@ -18,8 +18,8 @@
       "rating": "clean",
       "incident": true,
       "training": {
-        "label": "Off by default",
-        "detail": "No training on API data since March 1, 2023. Opt-in available if customer explicitly requests.",
+        "label": "Off by default (safety-classifier carve-out)",
+        "detail": "As of March 1, 2023, API data is not used to train or improve OpenAI models unless the customer explicitly opts in. OpenAI's Help Center (updated Dec 4, 2026) adds a narrow carve-out: for a limited subset of self-serve API customers without modified retention and not managed by sales, API content may be used to train safety classifiers and conduct safety evaluations; OpenAI says this is separate from foundation model training and does not require an opt-in to model training.",
         "default": "off",
         "optOut": "not-needed"
       },
@@ -55,7 +55,7 @@
       },
       "sourceUrl": "https://developers.openai.com/api/docs/guides/your-data",
       "privacyUrl": "https://openai.com/policies/data-processing-addendum/",
-      "sourceDate": "2026-12-10",
+      "sourceDate": "2026-12-11",
       "notes": "API has been training-off by default since March 2023. Re-verified 2026-12-10: ZDR/modified retention split into 4 arrangements (ZDR, ZDR with Private Safety Processing, Private Retention with PSP, Safety Retention); non-US data residency no longer requires a Modified Retention amendment; /v1/videos retired Sep 24, 2026; 16 public sub-processors listed.",
       "compliance": {
         "hipaaBaa": "available"
@@ -73,8 +73,26 @@
         {
           "field": "training",
           "url": "https://developers.openai.com/api/docs/guides/your-data",
-          "quote": "As of March 1, 2023, data sent to the OpenAI API is not used to train or improve OpenAI models (unless you explicitly opt in to share data with us).",
-          "retrieved": "2026-09-30"
+          "quote": "Your data is your data. As of March 1, 2023, data sent to the OpenAI API is not used to train or improve OpenAI models (unless you explicitly opt in to share data with us).",
+          "retrieved": "2026-12-11"
+        },
+        {
+          "field": "training",
+          "url": "https://help.openai.com/en/articles/5722486-how-your-data-is-used-to-improve-model-performance",
+          "quote": "By default, we don’t use inputs or outputs from ChatGPT Business, ChatGPT Enterprise, ChatGPT Edu, or our API to improve our models. The same applies to content in ChatGPT for Academic Researchers workspaces.",
+          "retrieved": "2026-12-11"
+        },
+        {
+          "field": "training",
+          "url": "https://help.openai.com/en/articles/5722486-how-your-data-is-used-to-improve-model-performance",
+          "quote": "For a limited subset of API customers who do not have modified retention enabled and are not managed by our sales team, we may use API content to train safety classifiers and conduct safety evaluations that help detect and prevent abuse. This use is separate from foundation model training and does not require an opt-in to model training.",
+          "retrieved": "2026-12-11"
+        },
+        {
+          "field": "training",
+          "url": "https://openai.com/policies/services-agreement/",
+          "quote": "OpenAI will only use Customer Content as necessary to provide Customer with the Services, comply with applicable law, enforce the OpenAI Policies, and prevent abuse. OpenAI will not use Customer Content to develop or improve the Services, unless Customer explicitly agrees to such use.",
+          "retrieved": "2026-12-11"
         },
         {
           "field": "retention",
@@ -1236,7 +1254,7 @@
       "incident": true,
       "training": {
         "label": "On by default",
-        "detail": "kimi.com Privacy Policy (updated Nov 5, effective Nov 12, 2026; training clause unchanged): '在经安全加密技术处理、严格去标识化且无法重新识别特定个人的前提下，我们会将您输入输出的内容用来优化模型' [after encryption and strict de-identification, we will use your inputs and outputs to optimize models]. Opt-out: contact customer service and pass identity verification; account-level only. No in-app training toggle. Outside mainland China, kimi.ai runs under separate NOVASCENT PRIVATE LIMITED terms that also train by default, with an email opt-out.",
+        "detail": "kimi.com mainland policy (updated Nov 5, effective Nov 12, 2026; training wording unchanged) says: '在经安全加密技术处理、严格去标识化且无法重新识别特定个人的前提下，我们会将您输入输出的内容用来优化模型' [after secure encryption and strict de-identification so no individual can be re-identified, we will use your inputs and outputs to optimise models]. Opt-out is a customer-service request: the policy says to ask through the Section 11 contacts after identity verification, and the current mainland help centre names support@moonshot.cn and registration within 1-5 business days. It is account-wide, with no in-app or per-conversation training toggle. kimi.ai outside mainland China is a separate NOVASCENT PRIVATE LIMITED service with a prospective-only email opt-out to membership@moonshot.ai.",
         "default": "on",
         "optOut": "email"
       },
@@ -1261,7 +1279,7 @@
       },
       "sourceUrl": "https://www.kimi.com/user/agreement/userPrivacy?version=v2",
       "privacyUrl": "https://www.kimi.com/user/agreement/userPrivacy?version=v2",
-      "sourceDate": "2026-12-10",
+      "sourceDate": "2026-12-11",
       "notes": "This row rates kimi.com (mainland China); the deep dossier compares it with kimi.ai (international). Re-verified 2026-12-10: the kimi.com policy is now effective Nov 12, 2026 and extends to Kimi Claw, Kimi Work and Kimi Code; training, PRC storage and open-ended retention text are unchanged. The kimi.com user-terms URL now redirects to the homepage. kimi.ai is a separate regime under NOVASCENT PRIVATE LIMITED (Terms effective Nov 5, Privacy Policy Nov 25, 2026): training on by default with an email opt-out, no storage country named, SIAC arbitration with class-action and jury waivers. May 2025: Kimi app named by a Chinese regulator for collecting personal data unrelated to its functions. Sep 2026: alleged routing of user requests to Claude (Anthropic report) and reported CAC questioning.",
       "relatedUrls": [
         "https://www.kimi.ai/user/agreement/userPrivacy?version=v2",
@@ -1299,14 +1317,38 @@
         {
           "field": "training",
           "url": "https://www.kimi.com/user/agreement/userPrivacy?version=v2",
-          "quote": "在经安全加密技术处理、严格去标识化且无法重新识别特定个人的前提下，我们会将您输入输出的内容用来优化模型 [On the premise of secure encryption and strict de-identification such that no specific individual can be re-identified, we will use the content you input and output to optimize models]",
-          "retrieved": "2026-09-30"
+          "quote": "在经安全加密技术处理、严格去标识化且无法重新识别特定个人的前提下，我们会将您输入输出的内容用来优化模型，或将您对产品的访问和使用情况用来进行数据分析，进而增进您的服务体验。",
+          "retrieved": "2026-12-11"
         },
         {
           "field": "training",
           "url": "https://www.kimi.com/user/agreement/userPrivacy?version=v2",
-          "quote": "如您不希望您的内容被用于模型训练，您可以通过本协议第11节所载的联系方式联系我们的客服并提出要求；我们将在验证您的身份后，停止将您的内容用于模型训练。 [If you do not want your content used for model training, contact customer service via Section 11; after verifying your identity we will stop using your content for model training.]",
-          "retrieved": "2026-09-30"
+          "quote": "如您不希望您的内容被用于模型训练，您可以通过本政策第11节所载的联系方式联系我们的客服并提出要求；我们将在验证您的身份后，停止将您的内容用于模型训练。",
+          "retrieved": "2026-12-11"
+        },
+        {
+          "field": "training",
+          "url": "https://www.kimi.com/user/agreement/userPrivacy?version=v2",
+          "quote": "如果您对本政策内容或者个人信息管理操作有任何意见或要进行投诉、举报，可发送邮件至 support@moonshot.cn 。",
+          "retrieved": "2026-12-11"
+        },
+        {
+          "field": "training",
+          "url": "https://www.kimi.com/help/others/data-usage",
+          "quote": "如果你不希望对话数据用于训练，可以通过 support@moonshot.cn 联系客服并提出要求；我们将在验证您的身份后 1-5 个工作日内完成退出登记，停止将您的内容用于模型训练。",
+          "retrieved": "2026-12-11"
+        },
+        {
+          "field": "training",
+          "url": "https://www.kimi.com/help/others/data-usage",
+          "quote": "账号级统一退出：目前暂不支持按对话或按文件选择退出。",
+          "retrieved": "2026-12-11"
+        },
+        {
+          "field": "training",
+          "url": "https://www.kimi.ai/user/agreement/modelUse?version=v2",
+          "quote": "如果您不希望您的内容被用于训练本服务，可以通过 membership@moonshot.ai 联系我们。我们将按照适用法律尊重您的选择。退出仅对未来生效，我们无需删除或移除已在先前训练周期中使用的内容。",
+          "retrieved": "2026-12-11"
         },
         {
           "field": "retention",
@@ -1353,12 +1395,6 @@
           "url": "https://www.thestandard.com.hk/innovation/article/343563/DeepSeek-and-Moonshot-AI-face-Beijings-probe-over-potential-data-leaks-to-Anthropic",
           "quote": "China's internet regulator has investigated DeepSeek and Kimi chatbot creator Moonshot AI over accusations that the artificial intelligence companies are routing user prompts and data to Anthropic's Claude, according to The Information.",
           "retrieved": "2026-09-30"
-        },
-        {
-          "field": "training",
-          "url": "https://www.kimi.ai/user/agreement/userPrivacy?version=v2",
-          "quote": "You can opt out of allowing your Content to be used to train the Services by contacting us at membership@moonshot.ai.",
-          "retrieved": "2026-12-10"
         },
         {
           "field": "location",
@@ -1881,10 +1917,10 @@
       "incident": true,
       "incidentDetail": "Jan 2025: exposed ClickHouse DB (Wiz) leaked 1M+ log lines incl. chat history and API secrets. Jan 2025: Italy Garante limitation order blocks DeepSeek in Italy. Korea PIPC (Apr 2025): prompts and device data transferred to China/US firms incl. ByteDance-affiliated Volcano Engine without consent; corrective recommendations issued. Jun 2025: Berlin DPA reported the app to Apple/Google as illegal content under the DSA. Gov bans: NASA, Navy, Pentagon, House (US), Australia, Taiwan.",
       "training": {
-        "label": "On by default; opt-out via chat toggle or privacy email",
-        "detail": "Open Platform Terms (eff. Apr 29, 2026) remain a \"Specific Agreement\" to the Terms of Use with no no-training carve-out, and a new China-scoped Open Platform Privacy Policy (eff. Nov 11, 2026) explicitly permits training on de-identified API inputs/outputs unless separately agreed in writing. No API-parameter opt-out is documented; opt-out remains the account-level \"Improve the model for everyone\" toggle, privacy@deepseek.com, or a separate written agreement.",
+        "label": "On by default; opt-out only via separate written agreement",
+        "detail": "Open Platform Privacy Policy (published Nov 4, 2026; effective Nov 11, 2026; zh-CN only) §7.2 permits use of submitted inputs and outputs to develop, train, evaluate and improve models after encryption and de-identification '除与您另有书面约定外' (unless separately agreed with you in writing). No API parameter, console toggle or opt-out form is documented, and the policy excludes the DeepSeek chat products, so the chat 'Improve the model for everyone' / '数据用于优化体验' toggle does not cover API traffic. The Open Platform Terms (eff. Apr 29, 2026) are a Specific Agreement to the parent Terms of Use and are silent on training; DeepSeek's API FAQ says the off-platform cooperation agreement is 'a standard framework agreement and cannot be modified', and the published template (§四.3) instead grants DeepSeek use of data generated through the service to optimise platform functions. privacy@deepseek.com is a general rights channel, not a documented training opt-out.",
         "default": "on",
-        "optOut": "email"
+        "optOut": "contract"
       },
       "retention": {
         "label": "Stateless endpoints + on-disk cache; account-lifetime policy",
@@ -1907,7 +1943,7 @@
       },
       "sourceUrl": "https://cdn.deepseek.com/policies/en-US/deepseek-open-platform-terms-of-service.html",
       "privacyUrl": "https://cdn.deepseek.com/policies/en-US/deepseek-privacy-policy.html",
-      "sourceDate": "2026-12-10",
+      "sourceDate": "2026-12-11",
       "notes": "Re-verified 2026-12-10: new China-scoped Open Platform Privacy Policy (eff. 2026-11-11, zh-CN only) explicitly allows training on de-identified API inputs/outputs unless agreed otherwise in writing; unsigned Model Service Cooperation Agreement PDF has no DPA/ZDR. Inference API docs state endpoints are stateless and Files API adds configurable expiry (1h–30d), but on-disk Context Caching is default-on and global Privacy Policy keeps account/input data for account lifetime. Former chat.deepseek.com/downloads/ Terms URL now returns 403/redirects to sign-in; switched to canonical cdn.deepseek.com URLs.",
       "relatedUrls": [
         "https://cdn.deepseek.com/policies/en-US/deepseek-terms-of-use.html",
@@ -1972,33 +2008,51 @@
       "evidence": [
         {
           "field": "training",
-          "url": "https://cdn.deepseek.com/policies/en-US/deepseek-terms-of-use.html",
-          "quote": "use Inputs and Outputs to provide, maintain, operate, develop or improve the Services or the underlying technologies supporting the Services. If you refuse to allow us to process the data in the manner described above, you can opt out by turning off \"Improve the model for everyone\".",
-          "retrieved": "2026-09-30"
+          "url": "https://cdn.deepseek.com/policies/zh-CN/deepseek-open-platform-privacy-policy.html",
+          "quote": "2. 客户业务数据。除与您另有书面约定外，在经安全加密技术处理和去标识化前提下，我们可能将通过开放平台提交的输入和输出用于开发、训练、评估及改进模型、算法、安全系统和相关技术。",
+          "retrieved": "2026-12-11"
         },
         {
           "field": "training",
-          "url": "https://cdn.deepseek.com/policies/en-US/deepseek-privacy-policy.html",
-          "quote": "To improve and develop the Services and to train and improve our technology, such as our machine learning models and algorithms.",
-          "retrieved": "2026-09-30"
+          "url": "https://cdn.deepseek.com/policies/zh-CN/deepseek-open-platform-privacy-policy.html",
+          "quote": "本政策不适用于另有隐私政策的DeepSeek chat产品或服务（包括但不限于DeepSeek网页、应用程序、小程序）亦不适用于DeepSeek Harness相关产品或服务。",
+          "retrieved": "2026-12-11"
+        },
+        {
+          "field": "training",
+          "url": "https://cdn.deepseek.com/policies/zh-CN/deepseek-open-platform-privacy-policy.html",
+          "quote": "您可以通过开放平台实际提供的账号及相关设置查看、管理您的个人信息，或通过privacy@deepseek.com、平台“帮助与反馈”页面提出您的个人信息权利请求。",
+          "retrieved": "2026-12-11"
         },
         {
           "field": "training",
           "url": "https://cdn.deepseek.com/policies/en-US/deepseek-open-platform-terms-of-service.html",
           "quote": "serves as a Specific Agreement to the \"DeepSeek Terms of Use\" and specifically applies to your use of the application programming interface or other developer tools provided by this platform",
-          "retrieved": "2026-09-30"
+          "retrieved": "2026-12-11"
+        },
+        {
+          "field": "training",
+          "url": "https://cdn.deepseek.com/policies/en-US/deepseek-terms-of-use.html",
+          "quote": "use Inputs and Outputs to provide, maintain, operate, develop or improve the Services or the underlying technologies supporting the Services. If you refuse to allow us to process the data in the manner described above, you can opt out by turning off \"Improve the model for everyone\".",
+          "retrieved": "2026-12-11"
+        },
+        {
+          "field": "training",
+          "url": "https://static.deepseek.com/faq/index.html?lang=en#/question/cooperation-agreement",
+          "quote": "DeepSeek API is provided via a self-service and standardized model. If you have specific offline agreement needs (such as app filing or enterprise vendor onboarding), please fill out a 「Cooperation Agreement Application」ticket and submit the relevant information. We will assist you with the request. Note: The agreement is a standard framework agreement and cannot be modified. To view it, please log in to the 「Bank Transfer」page to download the template.",
+          "retrieved": "2026-12-11"
+        },
+        {
+          "field": "training",
+          "url": "https://cdn.deepseek.com/agreements/DeepSeek%E6%A8%A1%E5%9E%8B%E6%9C%8D%E5%8A%A1%E5%90%88%E4%BD%9C%E5%8D%8F%E8%AE%AE.pdf",
+          "quote": "甲方同意使用乙方服务产生的相关数据，乙方有权用于优化平台功能使用。",
+          "retrieved": "2026-12-11"
         },
         {
           "field": "training",
           "url": "https://cdn.deepseek.com/policies/en-US/deepseek-privacy-policy.html",
           "quote": "the right to opt-out of using your Personal Data for training our models or optimizing our technologies.",
-          "retrieved": "2026-09-30"
-        },
-        {
-          "field": "training",
-          "url": "https://cdn.deepseek.com/policies/en-US/deepseek-privacy-policy.html",
-          "quote": "To exercise your rights, you or an authorized agent may submit a request by emailing us at privacy@deepseek.com.",
-          "retrieved": "2026-09-30"
+          "retrieved": "2026-12-11"
         },
         {
           "field": "retention",
@@ -2098,7 +2152,7 @@
       "incidentDetail": "See API row — same incidents apply (Jan 2025 exposed database; Italy Garante limitation; Korea PIPC findings; Berlin DPA DSA notice; government bans in US, Australia, Taiwan).",
       "training": {
         "label": "On by default",
-        "detail": "Terms of Use §4.3 (Mar 27, 2026): DeepSeek \"may, to a minimal extent, use Inputs and Outputs to provide, maintain, operate, develop or improve the Services\" (after de-identification); \"you can opt out by turning off 'Improve the model for everyone'\". Privacy Policy: data used \"to train and improve our technology, such as our machine learning models\".",
+        "detail": "Terms of Use §4.3 (English, Mar 27, 2026): DeepSeek \"may, to a minimal extent, use Inputs and Outputs to provide, maintain, operate, develop or improve the Services\" after de-identification, and \"you can opt out by turning off 'Improve the model for everyone'\". The Chinese Terms of Use §4.3 (Sep 5, 2025) and Privacy Policy (Feb 10, 2026) name the same control '数据用于优化体验' (data used to optimise experience) and state that once it is off, inputs and outputs are no longer used for model training; the privacy policy gives the path avatar → Settings → Data management. Training is on by default, and the toggle covers the chat products only, not API inputs.",
         "default": "on",
         "optOut": "setting"
       },
@@ -2123,7 +2177,7 @@
       },
       "sourceUrl": "https://cdn.deepseek.com/policies/en-US/deepseek-privacy-policy.html",
       "privacyUrl": "https://cdn.deepseek.com/policies/en-US/deepseek-privacy-policy.html",
-      "sourceDate": "2026-12-10",
+      "sourceDate": "2026-12-11",
       "notes": "Not appropriate for sensitive or regulated data. Mobile app had hardcoded encryption keys and unencrypted data transmission (NowSecure, 2025). Re-verified 2026-12-10 against official Terms of Use (Mar 27, 2026) and Privacy Policy (Feb 10, 2026) on cdn.deepseek.com: live Privacy Policy adds third-party search API keyword sharing and violation-based retention; Model Algorithm Disclosure clarifies optimization training may use de-identified user input.",
       "relatedUrls": [
         "https://cdn.deepseek.com/policies/en-US/deepseek-terms-of-use.html"
@@ -2188,14 +2242,38 @@
         {
           "field": "training",
           "url": "https://cdn.deepseek.com/policies/en-US/deepseek-terms-of-use.html",
-          "quote": "use Inputs and Outputs to provide, maintain, operate, develop or improve the Services or the underlying technologies supporting the Services. If you refuse to allow us to process the data in the manner described above, you can opt out by turning off \"Improve the model for everyone\".",
-          "retrieved": "2026-09-30"
+          "quote": "Under the premise of secure encryption technology processing, strict de-identification rendering, and irreversibility to identify specific individuals, we may, to a minimal extent, use Inputs and Outputs to provide, maintain, operate, develop or improve the Services or the underlying technologies supporting the Services. If you refuse to allow us to process the data in the manner described above, you can opt out by turning off \"Improve the model for everyone\".",
+          "retrieved": "2026-12-11"
+        },
+        {
+          "field": "training",
+          "url": "https://cdn.deepseek.com/policies/zh-CN/deepseek-terms-of-use.html",
+          "quote": "在经安全加密技术处理、严格去标识化且无法重新识别特定个人的前提下，我们可能会将服务所收集的输入及对应输出，用于模型训练和服务的优化。",
+          "retrieved": "2026-12-11"
+        },
+        {
+          "field": "training",
+          "url": "https://cdn.deepseek.com/policies/zh-CN/deepseek-terms-of-use.html",
+          "quote": "如您拒绝将您的数据用于模型训练，可以在产品内通过关闭“数据用于优化体验”来选择退出，关闭后您的输入和输出不会再用于我们的模型训练。",
+          "retrieved": "2026-12-11"
+        },
+        {
+          "field": "training",
+          "url": "https://cdn.deepseek.com/policies/zh-CN/deepseek-privacy-policy.html",
+          "quote": "b.您可以通过点击头像区域--选择“设置”--选择“数据管理”--关闭“数据用于优化体验”，来拒绝您的数据用于模型训练。",
+          "retrieved": "2026-12-11"
         },
         {
           "field": "training",
           "url": "https://cdn.deepseek.com/policies/en-US/deepseek-privacy-policy.html",
           "quote": "To improve and develop the Services and to train and improve our technology, such as our machine learning models and algorithms.",
-          "retrieved": "2026-09-30"
+          "retrieved": "2026-12-11"
+        },
+        {
+          "field": "training",
+          "url": "https://cdn.deepseek.com/policies/en-US/deepseek-privacy-policy.html",
+          "quote": "To exercise your rights, you or an authorized agent may submit a request by emailing us at privacy@deepseek.com.",
+          "retrieved": "2026-12-11"
         },
         {
           "field": "retention",
@@ -2692,7 +2770,7 @@
       "incident": false,
       "training": {
         "label": "On by default (speculative-decoding models); opt-out",
-        "detail": "Token Factory Terms (effective Nov 30, 2026) let Nebius process Input and Output to \"train smaller Models used for Speculative Decoding\". Customers may opt out at any time, and enabling Zero Data Retention in account settings switches this off. Nebius's Legal Quick Guide says speculative decoding \"does not involve training any model\", but the binding terms use the word train. Nebius does not otherwise train, fine-tune or improve models on customer content.",
+        "detail": "Token Factory Supplemental Terms (effective Nov 30, 2026) let Nebius process Input and Output to \"train smaller Models used for Speculative Decoding\" by default. Section 6.4 says customers may opt out at any time through the onboarding form or by emailing tokenfactory-support@nebius.com. The current Legal Quick Guide also gives a self-serve route: enable Zero Data Retention on the account profile page; it says ZDR stops speculative decoding and training. The guide says speculative decoding \"does not involve training any model\", but the binding terms use \"train\" and govern. Nebius does not otherwise train, fine-tune or improve models on customer content.",
         "default": "on",
         "optOut": "setting"
       },
@@ -2720,7 +2798,7 @@
       },
       "sourceUrl": "https://docs.nebius.com/legal/token-factory",
       "privacyUrl": "https://docs.nebius.com/legal/privacy",
-      "sourceDate": "2026-12-10",
+      "sourceDate": "2026-12-11",
       "notes": "Rated Caution (was Guarded until 2026-12-10): the Token Factory Terms let Nebius train small speculative-decoding draft models on inputs and outputs by default, with a self-serve opt-out through ZDR. The Legal Quick Guide calls this not training; the binding terms govern. New customers sign the Services Agreement plus Token Factory Terms; the old Token Factory terms URL now applies only to customers with a reserve as of Sep 15, 2026. ZDR is self-serve. The guide documents a public DPA, SOC 2 Type II, and HIPAA workloads subject to a signed BAA.",
       "relatedUrls": [
         "https://docs.nebius.com/legal/studio/terms-of-use/"
@@ -2732,6 +2810,42 @@
       },
       "incidents": [],
       "evidence": [
+        {
+          "field": "training",
+          "url": "https://docs.nebius.com/legal/token-factory",
+          "quote": "Nebius may access, use, host, cache, store, copy, modify, and otherwise process Input and Output to (a) provide, maintain, monitor, protect, and support the Services, Token Factory Service or (b) train smaller Models used for Speculative Decoding.",
+          "retrieved": "2026-12-11"
+        },
+        {
+          "field": "training",
+          "url": "https://docs.nebius.com/legal/token-factory",
+          "quote": "Customer can indicate such preference through the opt-out mechanism available in the onboarding form or by submitting a request to Nebius’ support team via email at tokenfactory-support@nebius.com.",
+          "retrieved": "2026-12-11"
+        },
+        {
+          "field": "training",
+          "url": "https://docs.tokenfactory.nebius.com/legal/legal-quick-guide",
+          "quote": "For maximum privacy and control, you can enable Zero Data Retention in your account settings.",
+          "retrieved": "2026-12-11"
+        },
+        {
+          "field": "training",
+          "url": "https://docs.tokenfactory.nebius.com/legal/legal-quick-guide",
+          "quote": "How to enable it: activate Zero Data Retention on your account profile page.",
+          "retrieved": "2026-12-11"
+        },
+        {
+          "field": "training",
+          "url": "https://docs.tokenfactory.nebius.com/legal/legal-quick-guide",
+          "quote": "with ZDR enabled, your data is not used for Speculative Decoding and is not used to train, fine-tune or improve any model – whether ours or a third party’s.",
+          "retrieved": "2026-12-11"
+        },
+        {
+          "field": "training",
+          "url": "https://docs.tokenfactory.nebius.com/legal/legal-quick-guide",
+          "quote": "Unless you enable Zero Data Retention, we keep your inputs and outputs to speed up inference using the Speculative Decoding technique described in Section 3. Your content is not used to train any models in either mode.",
+          "retrieved": "2026-12-11"
+        },
         {
           "field": "retention",
           "url": "https://docs.tokenfactory.nebius.com/legal/legal-quick-guide",
@@ -2779,24 +2893,6 @@
           "url": "https://docs.nebius.com/legal/hipaa",
           "quote": "Use of Nebius products with Protected Health Information (PHI) or electronic Protected Health Information (ePHI) is subject to a signed Business Associate Agreement (BAA), the scope of services covered by that BAA, proper configuration, and customer responsibilities consistent with HIPAA.",
           "retrieved": "2026-09-30"
-        },
-        {
-          "field": "training",
-          "url": "https://docs.nebius.com/legal/token-factory",
-          "quote": "Nebius may access, use, host, cache, store, copy, modify, and otherwise process Input and Output to (a) provide, maintain, monitor, protect, and support the Services, Token Factory Service or (b) train smaller Models used for Speculative Decoding.",
-          "retrieved": "2026-12-10"
-        },
-        {
-          "field": "training",
-          "url": "https://docs.nebius.com/legal/token-factory",
-          "quote": "If Customer prefers that Nebius (i) does not store Customer’s Inputs and Outputs for the purposes of providing the Services, or (ii) does not collect and process them for Speculative Decoding, Customer may opt out at any time.",
-          "retrieved": "2026-12-10"
-        },
-        {
-          "field": "training",
-          "url": "https://docs.tokenfactory.nebius.com/legal/legal-quick-guide",
-          "quote": "with ZDR enabled, your data is not used for Speculative Decoding and is not used to train, fine-tune or improve any model",
-          "retrieved": "2026-12-10"
         }
       ]
     },

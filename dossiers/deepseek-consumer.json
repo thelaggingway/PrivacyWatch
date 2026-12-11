@@ -1,7 +1,7 @@
 {
   "providerId": "deepseek-consumer",
-  "lastUpdated": "2026-12-10",
-  "summary": "DeepSeek Chat stays high-risk: Inputs and Outputs may be used by default for de-identified service improvement, with an account-level toggle and a privacy email route for opt-out. Account, input and payment Personal Data are kept for the account lifetime, data is stored in mainland China, and no ZDR, DPA, SOC 2 report or HIPAA BAA is published. The February 10, 2026 Privacy Policy and March 27, 2026 Terms are still current; newer model and service-provider detail does not change the rating.",
+  "lastUpdated": "2026-12-11",
+  "summary": "DeepSeek Chat stays high-risk: Inputs and Outputs may be used by default for de-identified service improvement, while the account-level toggle '\u6570\u636e\u7528\u4e8e\u4f18\u5316\u4f53\u9a8c' / 'Improve the model for everyone' stops training on inputs and outputs once it is off. Account, input and payment Personal Data are kept for the account lifetime, data is stored in mainland China, and no ZDR, DPA, SOC 2 report or HIPAA BAA is published. The February 10, 2026 Privacy Policy and March 27, 2026 English Terms are still current.",
   "corporate": {
     "entity": "Hangzhou DeepSeek Artificial Intelligence Co., Ltd.",
     "jurisdiction": "China (mainland)",
@@ -78,17 +78,37 @@
       "retrieved": "2026-12-10",
       "status": "dead",
       "notes": "HTTP 404 via curl on 2026-12-10; the CDN policy is live."
+    },
+    {
+      "title": "DeepSeek \u7528\u6237\u534f\u8bae (Chinese Terms of Use)",
+      "url": "https://cdn.deepseek.com/policies/zh-CN/deepseek-terms-of-use.html",
+      "role": "terms",
+      "fetchMethod": "html",
+      "effectiveDate": "2025-09-05",
+      "retrieved": "2026-12-11",
+      "status": "active",
+      "notes": "Updated/effective 2025-09-05. \u00a74.3 names the training opt-out '\u6570\u636e\u7528\u4e8e\u4f18\u5316\u4f53\u9a8c' and states that after it is off inputs and outputs are no longer used for model training."
+    },
+    {
+      "title": "DeepSeek \u9690\u79c1\u653f\u7b56 (Chinese Privacy Policy)",
+      "url": "https://cdn.deepseek.com/policies/zh-CN/deepseek-privacy-policy.html",
+      "role": "privacy",
+      "fetchMethod": "html",
+      "effectiveDate": "2026-02-10",
+      "retrieved": "2026-12-11",
+      "status": "active",
+      "notes": "Updated/effective 2026-02-10. \u00a76.2.1 gives the toggle path avatar \u2192 Settings \u2192 Data management \u2192 turn off '\u6570\u636e\u7528\u4e8e\u4f18\u5316\u4f53\u9a8c'."
     }
   ],
   "matrix": [
     {
       "label": "DeepSeek Chat (web and app)",
       "processor": "Hangzhou DeepSeek Artificial Intelligence Co., Ltd.",
-      "training": "On by default. Terms section 4.3 permits minimal de-identified use of Inputs and Outputs; the stated opt-out is the account-level \"Improve the model for everyone\" toggle, with rights requests to privacy@deepseek.com.",
+      "training": "On by default. Terms section 4.3 permits minimal de-identified use of Inputs and Outputs; the opt-out is the account-level toggle, named 'Improve the model for everyone' in the English Terms (2026-03-27) and '\u6570\u636e\u7528\u4e8e\u4f18\u5316\u4f53\u9a8c' in the Chinese Terms (2025-09-05) and Privacy Policy (2026-02-10). The Chinese policy gives the path avatar \u2192 Settings \u2192 Data management and says inputs and outputs are no longer used for model training once it is off. privacy@deepseek.com is a general rights channel, not the training-specific opt-out.",
       "retention": "Account, input and payment Personal Data are kept for as long as the account exists; chat history can be copied or deleted in settings, ToU section 2.5 preserves legally required records, and violation records may be kept as necessary.",
       "zdr": "No ZDR tier, retention-control tier or enterprise agreement published for chat.",
       "hipaa": "No HIPAA BAA published.",
-      "notes": "The same account can also access the API; the chat toggle is not an API-parameter opt-out.",
+      "notes": "The same account can also access the API; the chat toggle is not an API-parameter opt-out, and the API-specific policy excludes chat and names only a written agreement as its training exception (see deepseek-api).",
       "sourceUrl": "https://cdn.deepseek.com/policies/en-US/deepseek-terms-of-use.html"
     },
     {
@@ -141,6 +161,23 @@
     "summary": "No named or versioned public subprocessor list, notice period or objection window was found. The Privacy Policy names vendor categories including communications, analytics, support and safety monitoring, and says third-party search APIs receive input keywords, without naming providers."
   },
   "changelog": [
+    {
+      "date": "2026-12-11",
+      "title": "Consumer toggle name, path and effect confirmed",
+      "summary": "The current Chinese Terms of Use and Privacy Policy name the training toggle '\u6570\u636e\u7528\u4e8e\u4f18\u5316\u4f53\u9a8c' and give the path avatar \u2192 Settings \u2192 Data management; the English Terms (2026-03-27) call it 'Improve the model for everyone'. The Chinese documents state that inputs and outputs stop being used for model training once it is off. The row keeps training.optOut=setting and the High Risk rating; privacy@deepseek.com is a general rights channel rather than the training opt-out.",
+      "sourceUrl": "https://cdn.deepseek.com/policies/zh-CN/deepseek-privacy-policy.html",
+      "comparedTo": "2026-12-10",
+      "quotes": [
+        {
+          "label": "Privacy Policy, opt-out path",
+          "text": "b.\u60a8\u53ef\u4ee5\u901a\u8fc7\u70b9\u51fb\u5934\u50cf\u533a\u57df--\u9009\u62e9\u201c\u8bbe\u7f6e\u201d--\u9009\u62e9\u201c\u6570\u636e\u7ba1\u7406\u201d--\u5173\u95ed\u201c\u6570\u636e\u7528\u4e8e\u4f18\u5316\u4f53\u9a8c\u201d\uff0c\u6765\u62d2\u7edd\u60a8\u7684\u6570\u636e\u7528\u4e8e\u6a21\u578b\u8bad\u7ec3\u3002"
+        },
+        {
+          "label": "Terms of Use 4.3, effect of the toggle",
+          "text": "\u5173\u95ed\u540e\u60a8\u7684\u8f93\u5165\u548c\u8f93\u51fa\u4e0d\u4f1a\u518d\u7528\u4e8e\u6211\u4eec\u7684\u6a21\u578b\u8bad\u7ec3\u3002"
+        }
+      ]
+    },
     {
       "date": "2026-12-10",
       "title": "Training disclosure clarifies data sources",

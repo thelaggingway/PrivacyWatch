@@ -1,7 +1,7 @@
 {
   "providerId": "openai-api",
-  "lastUpdated": "2026-12-10",
-  "summary": "The Services Agreement bars training on Customer Content unless the customer explicitly agrees, and the platform docs still promise 30-day abuse-log retention with ZDR available by approval. Since the May 2026 snapshot OpenAI split the retention-control offer into four named arrangements (ZDR, ZDR with Private Safety Processing, Private Retention with PSP, and Safety Retention), added Decisions, Agents, Audio Voices and GPT-Live session endpoints, and retired the Videos API. The sentence that required a Zero Data Retention amendment before using non-US data residency is gone, and Australia, India, Japan and the UAE now process in-region.",
+  "lastUpdated": "2026-12-11",
+  "summary": "The Services Agreement bars training on Customer Content unless the customer explicitly agrees, and the platform docs still promise 30-day abuse-log retention with ZDR available by approval. The Help Center (updated December 4, 2026) carves out safety-classifier training and safety evaluations for a limited subset of self-serve API customers without modified retention, framed as abuse prevention, separate from foundation model training and requiring no opt-in to model training. Since the May 2026 snapshot OpenAI split the retention-control offer into four named arrangements (ZDR, ZDR with Private Safety Processing, Private Retention with PSP, and Safety Retention), added Decisions, Agents, Audio Voices and GPT-Live session endpoints, and retired the Videos API. The sentence that required a Zero Data Retention amendment before using non-US data residency is gone, and Australia, India, Japan and the UAE now process in-region.",
   "corporate": {
     "entity": "OpenAI OpCo, LLC",
     "jurisdiction": "United States (Delaware; headquarters in California)",
@@ -85,20 +85,20 @@
       "url": "https://help.openai.com/en/articles/5722486",
       "role": "faq",
       "fetchMethod": "html",
-      "retrieved": "2026-12-10",
+      "retrieved": "2026-12-11",
       "status": "active",
-      "notes": "Only place that states the safety-classifier carve-out for a limited subset of self-serve API customers without modified retention."
+      "notes": "Only place that states the safety-classifier carve-out for a limited subset of self-serve API customers without modified retention; updated 2026-12-04 and explicitly says no opt-in to model training is required. Re-read 2026-12-11."
     }
   ],
   "matrix": [
     {
       "label": "Standard API, Global (api.openai.com)",
       "processor": "OpenAI",
-      "training": "Off by default since 2023-03-01; opt-in only",
+      "training": "Off for foundation-model training since 2023-03-01; opt-in only, with the Help Center's limited safety-classifier/safety-evaluation carve-out",
       "retention": "Abuse logs 30 days; application state per endpoint",
       "zdr": "Not applied until approved",
       "hipaa": "BAA via Healthcare Addendum, endpoint-dependent",
-      "notes": "Exception: a limited subset of self-serve API customers without modified retention may have content used for safety-classifier training and safety evaluations.",
+      "notes": "Exception: the Help Center (updated 2026-12-04) says a limited subset of self-serve API customers without modified retention and not managed by sales may have API content used to train safety classifiers and conduct safety evaluations; it says this is separate from foundation model training and does not require an opt-in to model training.",
       "sourceUrl": "https://developers.openai.com/api/docs/guides/your-data"
     },
     {
@@ -206,7 +206,7 @@
     {
       "topic": "Safety-classifier training on API content runs without opt-in",
       "severity": "carve-out",
-      "summary": "The Services Agreement bars use of Customer Content to develop or improve the Services absent explicit agreement. The help center carves out a limited subset of self-serve API customers without modified retention, whose content may train safety classifiers and feed safety evaluations, framed as abuse prevention rather than foundation-model training.",
+      "summary": "The Services Agreement bars use of Customer Content to develop or improve the Services absent explicit agreement. The Help Center (updated 2026-12-04) carves out a limited subset of self-serve API customers without modified retention and not managed by sales, whose content may train safety classifiers and feed safety evaluations. It explicitly says the use is separate from foundation model training and does not require an opt-in to model training.",
       "quote": "For a limited subset of API customers who do not have modified retention enabled and are not managed by our sales team, we may use API content to train safety classifiers and conduct safety evaluations that help detect and prevent abuse.",
       "contractSource": "https://openai.com/policies/services-agreement/",
       "docSource": "https://help.openai.com/en/articles/5722486"
@@ -259,6 +259,19 @@
     ]
   },
   "changelog": [
+    {
+      "date": "2026-12-11",
+      "title": "Safety-classifier carve-out added to the row",
+      "summary": "The Help Center (updated 2026-12-04) states that for a limited subset of self-serve API customers without modified retention and not managed by sales, API content may be used to train safety classifiers and conduct safety evaluations; it says this is separate from foundation model training and does not require an opt-in to model training. The API docs and Services Agreement continue to bar foundation-model training on API data without explicit agreement, so training.default stays off, training.optOut stays not-needed and the rating stays Clean.",
+      "sourceUrl": "https://help.openai.com/en/articles/5722486-how-your-data-is-used-to-improve-model-performance",
+      "comparedTo": "2026-12-10",
+      "quotes": [
+        {
+          "label": "Help Center, safety-classifier carve-out",
+          "text": "For a limited subset of API customers who do not have modified retention enabled and are not managed by our sales team, we may use API content to train safety classifiers and conduct safety evaluations that help detect and prevent abuse. This use is separate from foundation model training and does not require an opt-in to model training."
+        }
+      ]
+    },
     {
       "date": "2026-12-10",
       "title": "ZDR split into four arrangements and the non-US residency amendment requirement disappeared",
