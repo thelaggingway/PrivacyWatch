@@ -3,6 +3,18 @@
 All policy changes, new providers, and corrections are logged here.
 Format: `[YYYY-MM-DD] Provider — what changed — source`
 
+## v1.32.0 — 2026-12-11
+
+**Training opt-out wording corrected on five rows.** No ratings change: `deepseek-api`, `deepseek-consumer`, `moonshot-kimi-consumer`, `nebius-ai` and `openai-api` keep their current ratings. All sources retrieved 2026-12-11.
+
+- [2026-12-11] DeepSeek API — `training.optOut` `email` → `contract`. The Open Platform Privacy Policy (published 2026-11-04, effective 2026-11-11, zh-CN only) names a separate written agreement as the only training exception (§7.2: "除与您另有书面约定外", unless separately agreed in writing) and excludes the chat products, so the chat "Improve the model for everyone" / "数据用于优化体验" toggle does not cover API traffic. The API FAQ says the standard cooperation agreement cannot be modified, and the published template instead grants DeepSeek use of service-generated data (§四.3, corrected from "Article 7.3"). privacy@deepseek.com is a general rights channel. Rating stays High Risk — https://cdn.deepseek.com/policies/zh-CN/deepseek-open-platform-privacy-policy.html
+- [2026-12-11] DeepSeek Chat — the detail now names the current toggle ("Improve the model for everyone" / "数据用于优化体验") and its path (avatar → Settings → Data management), and records that inputs and outputs stop being used for training once it is off. `training.optOut` stays `setting`; rating stays High Risk — https://cdn.deepseek.com/policies/zh-CN/deepseek-privacy-policy.html
+- [2026-12-11] Moonshot AI / Kimi — the mainland opt-out is a support request to support@moonshot.cn with identity verification, registration within 1–5 business days and account-wide scope only; kimi.ai remains a separate NOVASCENT service with a prospective-only opt-out to membership@moonshot.ai. Values and rating unchanged — https://www.kimi.com/help/others/data-usage
+- [2026-12-11] Nebius — both current opt-out routes are recorded: ZDR on the account profile page (self-serve) and the Supplemental Terms §6.4 onboarding-form or tokenfactory-support@nebius.com request. Values and rating unchanged — https://docs.tokenfactory.nebius.com/legal/legal-quick-guide
+- [2026-12-11] OpenAI API — the row no longer says API data is never trained on. The Help Center (updated 2026-12-04) carves out safety-classifier training and safety evaluations for a limited subset of self-serve API customers without modified retention, separate from foundation-model training and requiring no training opt-in. `training.default` stays `off`, `training.optOut` stays `not-needed`; rating stays Clean — https://help.openai.com/en/articles/5722486-how-your-data-is-used-to-improve-model-performance
+
+Version 1.30.0 → 1.32.0.
+
 ## v1.30.0 — 2026-12-11
 
 **Lighter home page and agent-readable site.** No provider data or ratings change.
