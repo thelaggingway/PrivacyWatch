@@ -28,6 +28,9 @@ test('home page lists every provider and links every surface without running Jav
     assert.ok(markup.includes(`>${escaped}</a>`), `${name}: name missing from the home page`);
   }
   assert.ok(html.includes('href="/compare"'));
+  assert.match(html, /<select class="rating-filter" id="rating">[\s\S]*<option value="caution">🟠 Caution \(\d+\)<\/option>/);
+  assert.match(html, /<div class="fam" data-cat="[^"]*" data-search="[^"]*" data-ratings="[a-z -]+">/);
+  assert.match(html, /<a class="chip" href="\/p\/[^"]*" data-rating="[a-z-]+"/);
   const [ld] = ldBlocks(html);
   assert.equal(ld.dateModified, meta.lastUpdated);
   assert.ok(!html.includes('data in China'), 'legend must not say China storage alone is High Risk');
