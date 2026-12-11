@@ -1,6 +1,6 @@
 {
   "name": "privacywatch",
-  "version": "1.35.0",
+  "version": "1.36.0",
   "private": false,
   "description": "PrivacyWatch \u2014 track data retention, privacy, and model training policies",
   "license": "MIT",

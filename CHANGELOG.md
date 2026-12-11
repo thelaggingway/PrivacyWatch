@@ -3,6 +3,15 @@
 All policy changes, new providers, and corrections are logged here.
 Format: `[YYYY-MM-DD] Provider — what changed — source`
 
+## v1.36.0 — 2026-12-11
+
+**Rating filter on the Directory home page.** No provider data or ratings change.
+
+- **`/` feedback.** A rating dropdown now sits beside the search box and category tabs: All ratings plus Clean, Guarded, Caution, High Risk and Unverified, each showing how many products carry it. It ANDs with the search and category filters, hides non-matching product chips inside multi-product families, hides category sections that end up empty, and updates the section counts.
+- **`?rating=` links.** The dropdown reads and writes `?rating=caution` (and `high-risk`, `unverified`, …), the same parameter name and values `/compare` uses. Without JavaScript the page still lists every provider.
+
+Version 1.35.0 → 1.36.0.
+
 ## v1.35.0 — 2026-12-11
 
 **Wafer's two rows are now one Serverless surface, and AkashML's dossier says Guarded.** No rating changes: Wafer stays Caution and AkashML stays Guarded. All Wafer sources retrieved 2026-12-11.

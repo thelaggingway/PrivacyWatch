@@ -137,6 +137,8 @@ const HOME_STYLE = `<style>
     .toolbar { margin-top: 20px; display: flex; gap: 8px; flex-wrap: wrap; align-items: center; position: sticky; top: 56px; z-index: 5; background: var(--bg); padding: 8px 0; }
     .search { flex: 1 1 220px; max-width: 320px; padding: 7px 10px; border: 1px solid var(--border); border-radius: var(--radius); background: var(--input-bg); color: var(--text-primary); font: inherit; font-size: 13px; }
     .search:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+    .rating-filter { max-width: 100%; padding: 7px 10px; border: 1px solid var(--border); border-radius: var(--radius); background: var(--input-bg); color: var(--text-primary); font: inherit; font-size: 13px; cursor: pointer; }
+    .rating-filter:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
     .tabs { display: flex; gap: 2px; padding: 2px; background: var(--border-light); border-radius: var(--radius); flex-wrap: wrap; }
     .tabs button { font: inherit; font-size: 12px; border: 0; background: none; color: var(--text-secondary); padding: 4px 10px; border-radius: 4px; cursor: pointer; }
     .tabs button[aria-pressed="true"] { background: var(--surface); color: var(--text-primary); box-shadow: var(--shadow-sm); }
@@ -176,12 +178,13 @@ function familyHtml(fam) {
     ? ' <span class="incident-flag" title="Confirmed security incident or government action" aria-label="Confirmed security incident or government action">🚩</span>'
     : '';
   const search = [fam.name, fam.category, ...fam.rows.map((r) => r.surface)].join(' ').toLowerCase();
+  const ratings = [...new Set(fam.rows.map((r) => r.rating))].join(' ');
   const title = single
     ? `<a class="fam-name" href="/p/${attr(first.id)}">${escapeHtml(fam.name)}</a>${flag} ${badge(first.rating)} <span class="fam-surface">${escapeHtml(first.surface)}</span>`
     : `<a class="fam-name" href="/p/${attr(first.id)}">${escapeHtml(fam.name)}</a>${flag}`;
   const chips = single ? '' : `<div class="chips">${fam.rows.map((r) =>
-    `<a class="chip" href="/p/${attr(r.id)}" title="${attr(`${r.surface}: ${RATING[r.rating]?.label ?? r.rating}`)}"><i style="background:${DOT[r.rating] ?? DOT.unverified}" aria-hidden="true"></i>${escapeHtml(r.surface)}<span class="sr-only"> (${escapeHtml(RATING[r.rating]?.label ?? r.rating)})</span></a>`).join('')}</div>`;
-  return `<div class="fam" data-cat="${attr(fam.category)}" data-search="${attr(search)}">
+    `<a class="chip" href="/p/${attr(r.id)}" data-rating="${attr(r.rating)}" title="${attr(`${r.surface}: ${RATING[r.rating]?.label ?? r.rating}`)}"><i style="background:${DOT[r.rating] ?? DOT.unverified}" aria-hidden="true"></i>${escapeHtml(r.surface)}<span class="sr-only"> (${escapeHtml(RATING[r.rating]?.label ?? r.rating)})</span></a>`).join('')}</div>`;
+  return `<div class="fam" data-cat="${attr(fam.category)}" data-search="${attr(search)}" data-ratings="${attr(ratings)}">
         ${logo(fam.name)}
         <div class="fam-title">${title}</div>
         <a class="fam-more" href="/p/${attr(first.id)}">Dossier</a>
@@ -218,7 +221,7 @@ export function renderHome(providers, meta = {}) {
     const list = fams.filter((f) => f.category === c);
     const surfaces = list.reduce((n, f) => n + f.rows.length, 0);
     return `<section class="cat" data-cat="${attr(c)}">
-      <div class="cat-head"><h2>${escapeHtml(c)}</h2><span>${list.length} providers · ${surfaces} products</span></div>
+      <div class="cat-head"><h2>${escapeHtml(c)}</h2><span class="cat-count">${list.length} providers · ${surfaces} products</span></div>
       ${list.map(familyHtml).join('\n      ')}
     </section>`;
   }).join('\n    ');
@@ -256,13 +259,18 @@ ${HEADER}
       <button type="button" data-tab="" aria-pressed="true">All</button>
       ${cats.map((c) => `<button type="button" data-tab="${attr(c)}" aria-pressed="false">${escapeHtml(c)}</button>`).join('\n      ')}
     </div>
+    <label class="sr-only" for="rating">Filter by rating</label>
+    <select class="rating-filter" id="rating">
+      <option value="">All ratings</option>
+      ${RATING_ORDER.map((r) => `<option value="${attr(r)}">${escapeHtml(`${RATING[r].emoji} ${RATING[r].label} (${counts[r]})`)}</option>`).join('\n      ')}
+    </select>
     <span class="count" id="count" aria-live="polite"></span>
   </div>
 
   <div id="dir">
     ${sections}
   </div>
-  <p class="empty" id="empty" hidden>No provider matches. Try another name, or <a href="/compare">compare all products</a>.</p>
+  <p class="empty" id="empty" hidden>No provider matches. Try another name or rating, or <a href="/compare">compare all products</a>.</p>
 
   <p class="agents">For agents and scripts: <a href="/llms.txt">llms.txt</a> · <a href="/providers.json">providers.json</a> · <a href="/api-docs">JSON API</a> · every dossier also as Markdown at <code>/p/&lt;id&gt;.md</code>. Updated ${escapeHtml(formatDate(meta.lastUpdated))} · v${escapeHtml(meta.version)}</p>
 </main>
@@ -273,24 +281,52 @@ ${THEME_JS}
 <script>
 (function () {
   var q = document.getElementById('q');
+  var rating = document.getElementById('rating');
   var tabs = document.querySelectorAll('[data-tab]');
   var fams = document.querySelectorAll('.fam');
   var cats = document.querySelectorAll('.cat');
-  var state = { q: '', tab: '' };
+  var RATINGS = ['clean', 'guarded', 'caution', 'high-risk', 'unverified'];
+  var state = { q: '', tab: '', rating: '' };
+  function syncUrl() {
+    var params = new URLSearchParams(window.location.search);
+    if (state.rating) params.set('rating', state.rating);
+    else params.delete('rating');
+    var qs = params.toString();
+    history.replaceState(null, '', window.location.pathname + (qs ? '?' + qs : '') + window.location.hash);
+  }
   function apply() {
     var shown = 0;
     fams.forEach(function (f) {
-      var ok = (!state.tab || f.dataset.cat === state.tab) && (!state.q || f.dataset.search.indexOf(state.q) !== -1);
+      var ratings = ' ' + (f.dataset.ratings || '') + ' ';
+      var ok = (!state.tab || f.dataset.cat === state.tab) &&
+        (!state.q || f.dataset.search.indexOf(state.q) !== -1) &&
+        (!state.rating || ratings.indexOf(' ' + state.rating + ' ') !== -1);
       f.hidden = !ok;
+      f.querySelectorAll('.chip').forEach(function (chip) {
+        chip.hidden = !!state.rating && chip.dataset.rating !== state.rating;
+      });
       if (ok) shown++;
     });
-    cats.forEach(function (c) { c.hidden = !c.querySelector('.fam:not([hidden])'); });
+    cats.forEach(function (c) {
+      var visible = c.querySelectorAll('.fam:not([hidden])');
+      c.hidden = !visible.length;
+      var products = 0;
+      visible.forEach(function (f) {
+        products += f.querySelectorAll('.chip:not([hidden])').length || 1;
+      });
+      var count = c.querySelector('.cat-count');
+      if (count) count.textContent = visible.length + ' providers · ' + products + ' products';
+    });
     tabs.forEach(function (t) { t.setAttribute('aria-pressed', String(t.dataset.tab === state.tab)); });
     document.getElementById('empty').hidden = shown > 0;
     document.getElementById('count').textContent = shown === fams.length ? '' : shown + ' shown';
   }
   q.addEventListener('input', function () { state.q = q.value.trim().toLowerCase(); apply(); });
   tabs.forEach(function (t) { t.addEventListener('click', function () { state.tab = t.dataset.tab; apply(); }); });
+  rating.addEventListener('change', function () { state.rating = rating.value; apply(); syncUrl(); });
+  var initial = new URLSearchParams(window.location.search).get('rating');
+  if (RATINGS.indexOf(initial) !== -1) { state.rating = initial; rating.value = initial; }
+  apply();
 })();
 </script>
 </body>
