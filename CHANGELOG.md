@@ -3,6 +3,16 @@
 All policy changes, new providers, and corrections are logged here.
 Format: `[YYYY-MM-DD] Provider — what changed — source`
 
+## v1.29.0 — 2026-12-11
+
+**Wave 11: five coding-agent providers, seven new surfaces, each with a deep dossier.** Coverage is now 113 surfaces across 91 families. All sources retrieved 2026-12-11.
+
+- [2026-12-11] Amp — added `amp` (Hobby, Individual and Teams) at **Guarded** and `amp-enterprise` at **Clean**. The Terms say Amp does not train on User Content unless you expressly opt in, and that training cannot be enabled for Enterprise workspaces. Standard plans have no documented ZDR; Enterprise gets ZDR for eligible models with Minimal Data Retention as the fallback, a DPA and SOC 2 Type II — https://ampcode.com/terms, https://ampcode.com/security
+- [2026-12-11] Capy — added `capy` at **Guarded**. Capy does not train models it controls on non-public Customer Content without opt-in; threads and files stay until you delete them; ZDR is Enterprise-only. Two free ad-supported models have no ZDR and the ad partner may keep conversation data, which is noted on the row and does not change the rating. Public DPA, SOC 2 Type II — https://capy.ai/privacy-policy, https://docs.capy.ai/admin/security
+- [2026-12-11] Hoplite — added `hoplite-free` at **Caution** and `hoplite-paid` at **Guarded**. Free-plan Muse Spark requests go through Meta's Contributor route, where "Meta may use prompts and completions ... to train and improve its models", so training is `permitted` with no opt-out setting; paid plans avoid that route and Hoplite says it does not train on Customer Content. No public ZDR, DPA or SOC 2; the transfer-mechanism clauses are still marked "TO CONFIRM" — https://hoplite.sh/privacy, https://hoplite.sh/terms
+- [2026-12-11] Reason Machines — added `reason-machines` at **Guarded** with training `off`. The security docs and Trust Center say Reason and its model providers do not train on code, prompts or Sessions. The Terms' licence to process content to "improve the Service" never names training, and unlike the v1.28.0 `permitted` rows the provider states outright that it does not train, so the row is `off`. ZDR is Enterprise-only; SOC 2 is in progress with no report published — https://docs.reason.bot/docs/security, https://reasonmachines.com/terms-of-service
+- [2026-12-11] Replicas — added `replicas` at **Guarded**. The DPA says Replicas will not use Customer Personal Data to train models, but makes no commitment for the model providers customers choose, and no ZDR is offered. Public DPA, SOC 2 Type I (Type II in progress), HIPAA BAA on Enterprise — https://replicas.dev/dpa, https://replicas.dev/security
+
 ## v1.28.0 — 2026-12-11
 
 **New `training.default` value: `permitted`.** It marks terms that grant the right to use your content to improve or develop the service, without naming training and without saying it happens by default. Briefs show it as "Terms allow training on your data but don't say it happens by default". `on` now means a document says training happens, or offers an opt-out from it. No ratings change: these rows already sat at Caution under the 2026-09-30 "improve" precedent.

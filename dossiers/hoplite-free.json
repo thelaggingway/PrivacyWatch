@@ -1,0 +1,384 @@
+{
+  "providerId": "hoplite-free",
+  "lastUpdated": "2026-12-11",
+  "summary": "Hoplite is a cloud coding-agent and software-factory platform operated from the United States by Carbon Copy Markets Inc. This dossier covers the Free-plan surface. The Privacy Policy effective 2026-11-23 says Free-plan Muse Spark requests use Meta's Muse Spark 1.3 Contributor route through OpenRouter and that Meta may use prompt and completion text there to train and improve its models; it does not say that Meta trains on each request by default. Paid plans use the standard route and are not sent to the Contributor route, which is why the provider has two rows with the same display name. Hoplite itself says it does not train or fine-tune models on Customer Content; that statement and Meta's permission concern different actors and do not conflict. Free is Caution because a model route available on the default Free plan permits training and has no public ZDR. Customer Content is deleted normally within a few hours after its thread or workspace is deleted, with backup and legal holds. Source documents were taken from hoplite.sh; hoplite.com serves the same homepage and calls hoplite.sh the canonical site.",
+  "corporate": {
+    "entity": "Carbon Copy Markets Inc. d/b/a Hoplite",
+    "jurisdiction": "United States; registered address in Wilmington, Delaware",
+    "address": "2810 North Church Street, Wilmington, DE 19802, United States",
+    "parentEntity": "None named in the reviewed documents.",
+    "governingLaw": "State of Delaware, without regard to conflict-of-laws rules (Terms §19).",
+    "disputeResolution": "Exclusive state or federal courts in Delaware; urgent injunctive or equitable relief may be sought elsewhere (Terms §19).",
+    "euUkRep": "None appointed in the United Kingdom or European Union (Privacy Policy §1).",
+    "privacyContact": "support@hoplite.sh"
+  },
+  "sources": [
+    {
+      "title": "Privacy Policy",
+      "url": "https://hoplite.sh/privacy",
+      "role": "privacy",
+      "fetchMethod": "html",
+      "effectiveDate": "2026-11-23",
+      "retrieved": "2026-12-11",
+      "status": "active",
+      "notes": "Composio public_web_search was attempted first and failed with Unknown tool; Executor Keenable search_web_pages discovered the page. Fetched with curl -L and parsed only the rendered <main> text locally; cross-read with Executor Keenable tools.keenable.mcp.fetch_page_content. All evidence quotes were reconfirmed in the agent-browser rendered DOM. Effective November 23, 2026, version 2026-11-23. Sections 5, 6, 7 and 10 cover model processing, named service providers, transfers and retention. Section 6 names the free Muse Spark Contributor route; section 10 gives the thread/workspace deletion rule and backup caveat."
+    },
+    {
+      "title": "Terms of Service",
+      "url": "https://hoplite.sh/terms",
+      "role": "terms",
+      "fetchMethod": "html",
+      "effectiveDate": "2026-11-14",
+      "retrieved": "2026-12-11",
+      "status": "active",
+      "notes": "URL found from https://hoplite.sh/sitemap.xml with curl. Fetched with curl -L and parsed the <main> text; quotes reconfirmed in agent-browser. §2 restricts use to trade, business, craft, profession or organization use; §5 defines Customer Content and the limited processing licence; §6 states no Hoplite training and no ZDR promise absent a written agreement; §8 bars regulated health information without a written agreement; §19 selects Delaware law and courts. No separate DPA or SOC 2 report is linked from the Terms or the site footer."
+    },
+    {
+      "title": "Pricing",
+      "url": "https://hoplite.sh/pricing",
+      "role": "catalog",
+      "fetchMethod": "html",
+      "retrieved": "2026-12-11",
+      "status": "active",
+      "notes": "Fetched with curl -L, parsed from <main>, and checked in the rendered DOM with agent-browser. Lists Free at $0 forever, Team and Enterprise, and says Free includes every model with nothing charged. This establishes the two plan surfaces; the Contributor-route difference comes only from the Privacy Policy."
+    },
+    {
+      "title": "About Hoplite",
+      "url": "https://hoplite.sh/about",
+      "role": "other",
+      "fetchMethod": "html",
+      "retrieved": "2026-12-11",
+      "status": "active",
+      "notes": "Fetched with curl and cross-read with Executor Keenable tools.keenable.mcp.fetch_page_content. Names Carbon Copy Markets Inc. as the United States operator and describes cloud threads tied to repositories."
+    },
+    {
+      "title": "Contact Hoplite",
+      "url": "https://hoplite.sh/contact",
+      "role": "other",
+      "fetchMethod": "html",
+      "retrieved": "2026-12-11",
+      "status": "active",
+      "notes": "Fetched with curl and parsed from <main>. Routes privacy and security reports to support@hoplite.sh, sales to sales@hoplite.sh, and gives the Wilmington postal address. No data-processing agreement or certification report is offered."
+    },
+    {
+      "title": "Site index for agents and crawlers",
+      "url": "https://hoplite.sh/llms.txt",
+      "role": "catalog",
+      "fetchMethod": "html",
+      "retrieved": "2026-12-11",
+      "status": "active",
+      "notes": "Fetched with curl. Used with the XML sitemap to inventory the official pages; its Company and trust section links About, Contact and the Privacy Policy only. The sitemap and index were checked for a DPA, security page, subprocessor page or trust centre; none was listed."
+    },
+    {
+      "title": "hoplite.com homepage",
+      "url": "https://hoplite.com/",
+      "role": "other",
+      "fetchMethod": "html",
+      "retrieved": "2026-12-11",
+      "status": "active",
+      "notes": "Fetched with curl -L and rendered in agent-browser. The response was byte-identical to the https://hoplite.sh/ homepage fetched in the same check and its front matter sets url: \"https://hoplite.sh/\". Its robots.txt disallows crawling. Treated as an alias of the same product, not a second provider or a separate policy source; all legal quotes in this dossier use hoplite.sh."
+    },
+    {
+      "title": "Docs: Models and speed",
+      "url": "https://hoplite.sh/docs/agent/models",
+      "role": "catalog",
+      "fetchMethod": "native-md",
+      "retrieved": "2026-12-11",
+      "status": "active",
+      "notes": "Fetched with curl from the native Markdown endpoint declared on the page. Model availability depends on plan, provider and connected subscriptions; workspace keys, model gateways and personal Claude/ChatGPT subscriptions create separate routes. Current models are discoverable through the List models API."
+    },
+    {
+      "title": "Docs: Security boundaries",
+      "url": "https://hoplite.sh/docs/workspace/security",
+      "role": "other",
+      "fetchMethod": "native-md",
+      "retrieved": "2026-12-11",
+      "status": "active",
+      "notes": "Fetched with curl as native Markdown. Documents short-lived GitHub App tokens, KMS-encrypted MCP secrets, isolated sandboxes, preview and artifact access, and thread visibility. Every organization member can read a shared thread by default; private threads and agent-run token scopes narrow that access. No certification claim appears."
+    },
+    {
+      "title": "Docs: Build a software factory",
+      "url": "https://hoplite.sh/docs/factory",
+      "role": "other",
+      "fetchMethod": "native-md",
+      "retrieved": "2026-12-11",
+      "status": "active",
+      "notes": "Fetched with curl as native Markdown. The public API is hosted at https://api.hoplite.sh and uses organization-scoped keys or service accounts to create repository-backed threads, run agents, previews, diffs and pull requests. API runs use the same workspace billing and data handling as app threads."
+    },
+    {
+      "title": "Docs: CLI",
+      "url": "https://hoplite.sh/docs/cli",
+      "role": "other",
+      "fetchMethod": "native-md",
+      "retrieved": "2026-12-11",
+      "status": "active",
+      "notes": "Fetched with curl as native Markdown. Version 3 prompts run on cloud threads in the project sandbox; the CLI talks to the Hoplite API apart from a daily update check. Earlier commands can import local agent history or hand a local session to a cloud thread."
+    },
+    {
+      "title": "Docs: Desktop app",
+      "url": "https://hoplite.sh/docs/desktop",
+      "role": "other",
+      "fetchMethod": "native-md",
+      "retrieved": "2026-12-11",
+      "status": "active",
+      "notes": "Fetched with curl as native Markdown. Cloud threads use the same backend as the web app. Local Codex and Claude Code threads keep execution on the machine with local provider credentials; their messages, runs and approvals live in SQLite under ~/.hoplite and publish to the organization by default when the app is signed in."
+    },
+    {
+      "title": "Docs: Thread workspace lifecycle",
+      "url": "https://hoplite.sh/docs/sandboxes",
+      "role": "retention",
+      "fetchMethod": "native-md",
+      "retrieved": "2026-12-11",
+      "status": "active",
+      "notes": "Fetched with curl as native Markdown. Describes the isolated workspace, setup scripts, secrets and sandbox release. The Privacy Policy, not this page, supplies the deletion periods used in the row."
+    }
+  ],
+  "matrix": [
+    {
+      "label": "Paid plans, Hoplite-funded platform models",
+      "processor": "Carbon Copy Markets Inc. with Anthropic, OpenAI, OpenRouter and its listed model hosts processing prompts, code and outputs in the United States",
+      "training": "Off by Hoplite. Paid Muse Spark requests use the standard route, not the Contributor route, and the Terms and Privacy Policy both say Hoplite does not train or fine-tune on Customer Content.",
+      "retention": "Customer Content remains for the life of its thread or workspace and is deleted normally within a few hours after deletion; backups and legal holds can extend that.",
+      "zdr": "No public control. Hoplite does not promise provider ZDR unless expressly agreed in writing.",
+      "hipaa": "No public BAA. Terms bar regulated health information without a written agreement.",
+      "notes": "Sibling surface hoplite-paid. Provider retention practices vary by provider, model, account configuration and law, and Hoplite lists those providers without committing to their retention or training terms.",
+      "sourceUrl": "https://hoplite.sh/privacy"
+    },
+    {
+      "label": "Free plan, Muse Spark Contributor route",
+      "processor": "Meta Platforms, Inc. via OpenRouter for Free-plan Muse Spark requests; Hoplite for the workspace and thread",
+      "training": "Permitted, not documented as happening by default. Meta may use prompts and completions sent to the Contributor route to train and improve its models; Hoplite's own no-training statement concerns its own training.",
+      "retention": "Same thread/workspace lifecycle as paid, with Meta's own processing on the Contributor route.",
+      "zdr": "No public ZDR; no free-plan exclusion from the Contributor route is published.",
+      "hipaa": "No public BAA; Terms bar regulated health information without a written agreement.",
+      "notes": "This is the hoplite-free row. The Privacy Policy does not say that Meta trains on every free Muse Spark request; it grants the permission, which is why the row uses permitted rather than on. The sibling surface is hoplite-paid.",
+      "sourceUrl": "https://hoplite.sh/privacy"
+    },
+    {
+      "label": "BYOK keys, model gateways and connected subscriptions",
+      "processor": "The provider selected by the workspace or member, including Vercel AI Gateway, Cloudflare AI Gateway, Neon AI Gateway, an OpenAI-compatible endpoint, or a connected Claude or ChatGPT subscription",
+      "training": "Governed by the user's agreement with that provider; Hoplite's no-training statement does not extend to the third party.",
+      "retention": "Governed by that provider's terms, not by the Hoplite retention table.",
+      "zdr": "Not offered by Hoplite on this route. The Privacy Policy says requests go to the configured provider under the user's own agreement.",
+      "hipaa": "Not covered by a published Hoplite BAA.",
+      "notes": "Model availability and routing depend on plan, workspace connections and account order. This route is a matrix, not a separate row, because Hoplite does not set the training or retention default.",
+      "sourceUrl": "https://hoplite.sh/docs/agent/models"
+    },
+    {
+      "label": "Platform API and CLI threads",
+      "processor": "Hoplite cloud services at api.hoplite.sh and the same provider set as the chosen plan",
+      "training": "Follows the paid or free surface depending on the workspace plan.",
+      "retention": "Customer Content follows the thread/workspace lifecycle in the Privacy Policy.",
+      "zdr": "No separate API ZDR control; written agreement only.",
+      "hipaa": "No published BAA.",
+      "notes": "Organization-scoped API keys and service accounts perform the same repository-backed thread work as the web app, so the plan split rather than the client determines the rating.",
+      "sourceUrl": "https://hoplite.sh/docs/factory"
+    },
+    {
+      "label": "Desktop local-agent threads",
+      "processor": "Installed Codex or Claude Code on the user's machine; local provider login and configuration",
+      "training": "Governed by the local provider's terms.",
+      "retention": "Messages, runs and approvals live in SQLite under ~/.hoplite; signed-in projects publish threads to the organization by default.",
+      "zdr": "Not offered by Hoplite for local provider calls.",
+      "hipaa": "No published BAA.",
+      "notes": "Repository files and provider credentials stay on the machine for local execution, but publication to the organization makes the thread visible to teammates and other devices.",
+      "sourceUrl": "https://hoplite.sh/docs/desktop"
+    }
+  ],
+  "contractGaps": [
+    {
+      "topic": "Free-plan training permission stops short of a default",
+      "severity": "carve-out",
+      "summary": "The Privacy Policy says Free-plan Muse Spark requests use Meta's Contributor route and that Meta may use prompt and completion text there to train and improve its models. It never says that Meta trains on every such request. The row therefore records permitted training rather than on, and rates the Free surface Caution because the permission applies to a default model route with no self-serve ZDR.",
+      "quote": "Free-plan workspaces use Meta's Muse Spark 1.3 Contributor route through OpenRouter for Muse Spark requests; Meta may use prompts and completions sent to that route to train and improve its models.",
+      "contractSource": "https://hoplite.sh/privacy"
+    },
+    {
+      "topic": "The no-training promise covers Hoplite, not every model host",
+      "severity": "carve-out",
+      "summary": "The Terms and the Privacy Policy both deny that Hoplite trains or fine-tunes on Customer Content. They also say Hoplite sends prompts, code and files to selected model providers, which process the data under their own terms. The paid surface can record off only for Hoplite's own use; provider behavior remains contractually unspecified in these documents.",
+      "quote": "To perform agent requests, Hoplite sends prompts, instructions, code, files, repository context, tool results, outputs, and related metadata to the model provider selected or enabled for your workspace.",
+      "contractSource": "https://hoplite.sh/privacy",
+      "docSource": "https://hoplite.sh/terms"
+    },
+    {
+      "topic": "No public zero-retention control",
+      "severity": "gap",
+      "summary": "Both legal documents condition any ZDR representation on a written agreement. No self-serve toggle, enterprise page or API parameter is published, so the practical position is no ZDR unless separately contracted. Without documented ZDR this product cannot rate Clean.",
+      "quote": "Unless we expressly agree otherwise in writing, we do not represent that model-provider processing is subject to zero data retention.",
+      "contractSource": "https://hoplite.sh/privacy",
+      "docSource": "https://hoplite.sh/terms"
+    },
+    {
+      "topic": "Customer Content deletion depends on a lifecycle event and backup expiry",
+      "severity": "undefined-term",
+      "summary": "The Privacy Policy deletes Customer Content normally within a few hours after the user or organization deletes the containing thread or workspace, but live-system and backup deletion follow different schedules. No clock is given for backup expiry, and data can be held longer for law, disputes or contract enforcement.",
+      "quote": "Deletion from live systems and from backups happens on different schedules, and copies may persist in backups until those backups expire under our database provider's backup schedule.",
+      "contractSource": "https://hoplite.sh/privacy"
+    },
+    {
+      "topic": "International transfer safeguards remain marked to confirm",
+      "severity": "gap",
+      "summary": "Section 6 repeats a TO CONFIRM note for every listed provider, and section 7 leaves the mechanism for Carbon Copy Markets Inc. itself to confirm with counsel. The policy names SCCs, the UK Addendum/IDTA and the UK-US Data Bridge as possibilities but does not state which applies to each provider.",
+      "quote": "[TO CONFIRM WITH COUNSEL: the mechanism in force for each provider, and Carbon Copy Markets Inc.'s own mechanism for receiving UK and EEA data as controller.]",
+      "contractSource": "https://hoplite.sh/privacy"
+    },
+    {
+      "topic": "Organization members can read shared threads by default",
+      "severity": "carve-out",
+      "summary": "Content inside a thread is visible to every member of the organization by default on every plan. Private threads and agent-run token scopes limit access, but making a thread private does not recall content that was already shared.",
+      "quote": "Every organization member — owner, admin, member, or viewer — can read every shared thread published to that organization, including other members' thread history, on every plan.",
+      "docSource": "https://hoplite.sh/docs/workspace/security"
+    },
+    {
+      "topic": "The Customer Content licence uses an unqualified improve purpose",
+      "severity": "carve-out",
+      "summary": "The Terms grant a limited licence to process Customer Content to provide, secure, support, improve, comply with law and enforce the Terms. The improve wording never names model training, so it is recorded as a contractual carve-out rather than evidence of training by default.",
+      "quote": "You grant Hoplite a worldwide, non-exclusive, limited license to host, copy, transmit, modify, display, and otherwise process Customer Content only as needed to provide, secure, support, and improve the Service; comply with law; and enforce these Terms.",
+      "contractSource": "https://hoplite.sh/terms"
+    },
+    {
+      "topic": "Business-only terms and no published DPA, SOC 2 report or BAA",
+      "severity": "gap",
+      "summary": "The Terms require business, trade, craft, profession or organization use, and the acceptable-use list bars regulated health information without a written agreement. The Privacy Policy casts Hoplite as processor under the Terms for organization data, but the site publishes no DPA, SOC 2 report or BAA. Compliance values are therefore recorded as silent after checking the legal pages, contact page, sitemap and agent index, not as certifications that exist.",
+      "quote": "You represent that you use the Service for a trade, business, craft, profession, or organization and not as a consumer.",
+      "contractSource": "https://hoplite.sh/terms",
+      "docSource": "https://hoplite.sh/contact"
+    }
+  ],
+  "subprocessors": {
+    "listType": "public",
+    "url": "https://hoplite.sh/privacy",
+    "summary": "Section 6 of the Privacy Policy names providers by purpose and gives a United States processing location for nearly all of them: AWS, PlanetScale, Google, GitHub, Stripe, Resend, Modal, Daytona, Temporal, Anthropic, OpenAI, OpenRouter, Meta, Exa, the five connected-integration services, Fingerprint, Google reCAPTCHA, Axiom, Sentry, incident.io, PostHog, Dub and Context.dev. Customer-configured gateways are named separately and their location is chosen by the customer. The policy does not publish a change-notice period or an objection right.",
+    "namedVendors": [
+      "Amazon Web Services",
+      "PlanetScale",
+      "Google",
+      "GitHub",
+      "Stripe",
+      "Resend",
+      "Modal Labs",
+      "Daytona Platforms",
+      "Temporal Technologies",
+      "Anthropic",
+      "OpenAI",
+      "OpenRouter",
+      "Meta Platforms",
+      "Exa Labs",
+      "Linear",
+      "Slack",
+      "Photon",
+      "Sentry",
+      "GitCafe",
+      "FingerprintJS",
+      "Google reCAPTCHA",
+      "Axiom",
+      "Functional Software (Sentry)",
+      "incident.io",
+      "PostHog",
+      "Dub Technologies",
+      "Context.dev"
+    ]
+  },
+  "relays": [
+    {
+      "model": "Anthropic models selected in the workspace",
+      "mode": "direct inference",
+      "operator": "Anthropic, PBC",
+      "jurisdiction": "United States",
+      "notes": "Privacy Policy §6 lists prompts, instructions, code, files, repository context, tool results and outputs for the run.",
+      "sourceUrl": "https://hoplite.sh/privacy"
+    },
+    {
+      "model": "OpenAI models, including connected ChatGPT Codex subscription models",
+      "mode": "direct inference or subscription route",
+      "operator": "OpenAI, L.L.C.",
+      "jurisdiction": "United States",
+      "notes": "Subscription calls are billed to the user's or organization's connected account and follow that route's availability rules.",
+      "sourceUrl": "https://hoplite.sh/docs/agent/models"
+    },
+    {
+      "model": "Gemini, DeepSeek, Kimi, GLM and other models not served directly",
+      "mode": "gateway-routed inference",
+      "operator": "OpenRouter, Inc., routing to Google, DeepSeek, Moonshot AI, Z.ai, Meta and other hosts",
+      "jurisdiction": "United States, per the Privacy Policy's row for OpenRouter and the underlying hosts Hoplite uses",
+      "notes": "The model hosts are named; their individual retention and training terms are not published by Hoplite.",
+      "sourceUrl": "https://hoplite.sh/privacy"
+    },
+    {
+      "model": "Muse Spark 1.3 Contributor on Free",
+      "mode": "Contributor route through OpenRouter",
+      "operator": "Meta Platforms, Inc.",
+      "jurisdiction": "United States",
+      "notes": "Meta may use prompt and completion text to train and improve its models. Paid plans do not use this route.",
+      "sourceUrl": "https://hoplite.sh/privacy"
+    },
+    {
+      "model": "Muse Spark 1.3 on paid plans",
+      "mode": "standard route through OpenRouter",
+      "operator": "Meta Platforms, Inc.",
+      "jurisdiction": "United States",
+      "notes": "The Privacy Policy expressly says paid plans are not sent to the Contributor route.",
+      "sourceUrl": "https://hoplite.sh/privacy"
+    },
+    {
+      "model": "Workspace-configured gateways and OpenAI-compatible endpoints",
+      "mode": "customer gateway",
+      "operator": "Customer-selected gateway or endpoint",
+      "jurisdiction": "Determined by the configured gateway",
+      "notes": "Hoplite says these requests go to the customer's gateway under the customer's own agreement.",
+      "sourceUrl": "https://hoplite.sh/privacy"
+    }
+  ],
+  "changelog": [
+    {
+      "date": "2026-12-11",
+      "title": "New provider split on the Muse Spark Contributor route",
+      "summary": "The Privacy Policy ties a training permission to the Free plan and excludes paid plans from that route. One flat row would make the paid surface inherit a permission that its documented route does not use, so the provider is recorded as hoplite-free and hoplite-paid with the same display name. Free is Caution and Paid is Guarded.",
+      "sourceUrl": "https://hoplite.sh/privacy",
+      "quotes": [
+        {
+          "label": "AI model processing",
+          "text": "Free-plan workspaces use Meta's Muse Spark 1.3 Contributor route through OpenRouter for Muse Spark requests; Meta may use prompts and completions sent to that route to train and improve its models."
+        },
+        {
+          "label": "Paid exclusion",
+          "text": "Paid plans use the standard Muse Spark 1.3 route and are not sent to the Contributor route."
+        },
+        {
+          "label": "Hoplite's own training position",
+          "text": "Hoplite does not use Customer Content to train or fine-tune machine-learning models."
+        }
+      ]
+    },
+    {
+      "date": "2026-12-11",
+      "title": "Domain check: hoplite.com and hoplite.sh serve the same product",
+      "summary": "Both domains returned the same homepage bytes on 2026-12-11, and the page front matter sets the canonical URL to hoplite.sh. The source documents for this provider are therefore on hoplite.sh; no other company's policies were used for hoplite.com.",
+      "sourceUrl": "https://hoplite.com/",
+      "quotes": [
+        {
+          "label": "Homepage tagline",
+          "text": "Effortless cloud coding agents that feel good to use."
+        }
+      ]
+    },
+    {
+      "date": "2026-12-11",
+      "title": "Terms and Privacy effective dates and account classification",
+      "summary": "The Terms are effective 2026-11-14 and the Privacy Policy 2026-11-23. The Terms restrict the service to business or organizational use and the Privacy Policy names Carbon Copy Markets Inc. as controller and Hoplite as processor for organization content. Those documents, rather than marketing pages, set the values in the rows.",
+      "sourceUrl": "https://hoplite.sh/terms",
+      "comparedTo": "Privacy Policy effective 2026-11-23",
+      "quotes": [
+        {
+          "label": "Terms §6 no training and no ZDR promise",
+          "text": "Hoplite does not train or fine-tune models on Customer Content. Model providers may process and retain submitted data under their applicable service terms and data policies; unless we expressly agree otherwise in writing, Hoplite does not promise zero data retention by those providers."
+        },
+        {
+          "label": "Governing law",
+          "text": "These Terms are governed by the laws of the State of Delaware, without regard to conflict-of-laws rules."
+        }
+      ]
+    }
+  ]
+}

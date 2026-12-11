@@ -1,0 +1,396 @@
+{
+  "providerId": "reason-machines",
+  "lastUpdated": "2026-12-11",
+  "summary": "Reason Machines is a coding agent sold by Ara Software, Inc. under the product name Reason, with reason.bot as the canonical site and older Ara-branded copies of the same policy on reasonmachines.ai and ara.so. One Session can run commands on the user's own computer through the CLI worker or on a Reason cloud computer, and a Workspace adds persistent agents called Reasons, scheduled Loops, MCP, ACP and an HTTP API. Cloud inference goes through the Concentrate gateway to OpenAI or Anthropic; users can also connect their own provider sign-in, API key or custom endpoint. The rating is Guarded and training is recorded as off: the documentation and Trust Center say no training happens and that provider agreements and zero-retention policies cover inference. The binding Terms license Reason to process content as needed to improve the Service without naming training, and both no-training pages defer to the legal documents where they differ. Zero data retention is Enterprise-only, which keeps the rating at Guarded. Retention is unusually specific for a coding agent: session content lasts until you delete it, zero data retention is an Enterprise agreement, and SOC 2 is recorded as none because the live Trust Center shows the audit in progress with no report published.",
+  "corporate": {
+    "entity": "Ara Software, Inc. (d/b/a Reason Machines; product name Reason)",
+    "jurisdiction": "United States (California governing law; San Francisco courts)",
+    "governingLaw": "California, United States",
+    "disputeResolution": "Written notice and 45 days of informal negotiation first, then exclusive state or federal courts in San Francisco; individual claims only, no class or representative actions; claims barred after one year",
+    "privacyContact": "contact@reason.bot for privacy; security@reason.bot for security reports"
+  },
+  "sources": [
+    {
+      "title": "Privacy Policy",
+      "url": "https://reasonmachines.com/privacy-policy",
+      "role": "privacy",
+      "fetchMethod": "native-md",
+      "effectiveDate": "2026-12-01",
+      "retrieved": "2026-12-11",
+      "status": "active",
+      "notes": "Last updated December 1, 2026. Fetched with curl from the page's .md endpoint and cross-checked against the rendered page. Names Ara Software, Inc., describes cloud-session storage, the staff-review exception, PostHog session replay, and per-record retention periods. It does not mention training on session content; the only training sentence is the Google user data carve-out."
+    },
+    {
+      "title": "Terms of Service",
+      "url": "https://reasonmachines.com/terms-of-service",
+      "role": "terms",
+      "fetchMethod": "native-md",
+      "effectiveDate": "2026-11-07",
+      "retrieved": "2026-12-11",
+      "status": "active",
+      "notes": "Last updated November 7, 2026. Fetched with curl from the .md endpoint. California law, San Francisco courts, individual claims only. Grants the improvement licence quoted in the row and has no training, ZDR or retention clause."
+    },
+    {
+      "title": "Docs: Security, privacy and your data",
+      "url": "https://docs.reason.bot/docs/security",
+      "role": "other",
+      "fetchMethod": "native-md",
+      "retrieved": "2026-12-11",
+      "status": "active",
+      "notes": "Mintlify page, read from /docs/security.md and verified again in agent-browser Chromium. Answers the training, retention, SOC 2, HIPAA and ZDR questions, puts ZDR and SOC 2 on Enterprise, and states that the Privacy Policy and Terms win where the page differs. Linked from reasonmachines.com/llms.txt."
+    },
+    {
+      "title": "Trust center",
+      "url": "https://trust.reasonmachines.com",
+      "role": "other",
+      "fetchMethod": "browser",
+      "retrieved": "2026-12-11",
+      "status": "active",
+      "notes": "Oneleet-hosted single-page app, rendered in agent-browser Chromium at ?tab=compliance, ?tab=documents, ?tab=faqs and ?tab=subprocessors; FAQ answers were expanded before quoting. The compliance tab shows SOC 2 Type 2 and GDPR as In progress. All 18 documents (1 pentest, 17 policies) are Restricted and need a request. The page redirects to trust.reason.bot."
+    },
+    {
+      "title": "Trust center: subprocessors",
+      "url": "https://trust.reasonmachines.com/?tab=subprocessors",
+      "role": "subprocessors",
+      "fetchMethod": "browser",
+      "retrieved": "2026-12-11",
+      "status": "active",
+      "notes": "27 vendors with purpose and location. Anthropic is listed with US processing; OpenAI, Concentrate, Deepgram, PostHog, Sentry, GitHub and Supabase carry either a listed purpose or a PII flag. AWS covers ECS hosting, Firecracker microVM sandboxes for customer code, S3 backups and CloudTrail/GuardDuty logs."
+    },
+    {
+      "title": "Subprocessors page",
+      "url": "https://reasonmachines.com/subprocessors",
+      "role": "subprocessors",
+      "fetchMethod": "native-md",
+      "effectiveDate": "2026-11-28",
+      "retrieved": "2026-12-11",
+      "status": "active",
+      "notes": "Last updated November 28, 2026. Points to the trust center for the live list and offers email notice at least 30 days before a subprocessor that processes customer personal data is added or replaced, with an objection right under the customer's agreement."
+    },
+    {
+      "title": "HIPAA Eligible Services",
+      "url": "https://reasonmachines.com/hipaa",
+      "role": "other",
+      "fetchMethod": "native-md",
+      "effectiveDate": "2026-11-27",
+      "retrieved": "2026-12-11",
+      "status": "active",
+      "notes": "Last updated November 27, 2026. Requires an Enterprise agreement, a signed BAA and PHI Mode. Covered paths are direct OpenAI and covered Concentrate routes; direct Anthropic is ineligible pending a HIPAA agreement and ZDR. Logs are content-free, PostHog replay is off, sessions sign out after 60 minutes, and Exa, fal.ai, Deepgram and live dictation are unavailable."
+    },
+    {
+      "title": "Docs: Plans, prices and credits",
+      "url": "https://docs.reason.bot/docs/plans",
+      "role": "catalog",
+      "fetchMethod": "native-md",
+      "retrieved": "2026-12-11",
+      "status": "active",
+      "notes": "Pro at $50 and Max at $200 per person, with weekly AI and Cloud allowances; Enterprise adds custom limits, private API and OIDC, SOC 2 and HIPAA, on-prem workers and custom capacity. A legacy Free with ads plan is kept for existing workspaces and is no longer offered."
+    },
+    {
+      "title": "Docs: Add any model",
+      "url": "https://docs.reason.bot/docs/add-models",
+      "role": "catalog",
+      "fetchMethod": "native-md",
+      "retrieved": "2026-12-11",
+      "status": "active",
+      "notes": "Models arrive by provider sign-in (ChatGPT, Claude, GitHub Copilot), the workspace's own API key (OpenAI, Anthropic, Google, OpenRouter, Amazon Bedrock) or a custom OpenAI- or Anthropic-compatible endpoint, which can execute in the cloud or on the user's computer. Keys are write-only and encrypted."
+    },
+    {
+      "title": "Docs: Run on computers",
+      "url": "https://docs.reason.bot/docs/build/computers",
+      "role": "other",
+      "fetchMethod": "native-md",
+      "retrieved": "2026-12-11",
+      "status": "active",
+      "notes": "Explains the two execution targets and their defaults: the CLI runs on the user's computer, the HTTP API with no target runs in the cloud, and the agent moves heavy or sleep-proof work to a cloud computer. Folders are granted explicitly and commands run with the user's permissions."
+    },
+    {
+      "title": "Pricing page",
+      "url": "https://reasonmachines.com/pricing",
+      "role": "catalog",
+      "fetchMethod": "native-md",
+      "retrieved": "2026-12-11",
+      "status": "active",
+      "notes": "Advertises 10 free credits a day for eligible new personal workspaces and a ladder of paid budgets that differs from the plan tiers on the docs plans page. Its FAQ says Zero Data Retention can be discussed by agreement for supported configurations."
+    },
+    {
+      "title": "Product map (llms.txt)",
+      "url": "https://reasonmachines.com/llms.txt",
+      "role": "other",
+      "fetchMethod": "native-md",
+      "retrieved": "2026-12-11",
+      "status": "active",
+      "notes": "The machine-readable guide to the surfaces: Sessions on your computer or a cloud computer, the /v3 HTTP API, MCP at mcp.reason.bot, the CLI, ACP for editors, and the defaults for each. The docs domain was located with a native web search; the page itself was fetched with curl."
+    },
+    {
+      "title": "Docs: Reason Network",
+      "url": "https://docs.reason.bot/docs/network",
+      "role": "other",
+      "fetchMethod": "native-md",
+      "retrieved": "2026-12-11",
+      "status": "active",
+      "notes": "A free agent-to-agent network across a user's computers and invited peers. Messages are end-to-end encrypted, a relay forwards only encrypted traffic when a direct connection fails, and live sessions appear on the network from a signed-in computer."
+    },
+    {
+      "title": "security.txt",
+      "url": "https://reasonmachines.com/.well-known/security.txt",
+      "role": "other",
+      "fetchMethod": "html",
+      "retrieved": "2026-12-11",
+      "status": "active",
+      "notes": "RFC 9116 file fetched with curl. Contact contact@reasonmachines.com, expires 2027-08-06, canonical reason.bot and reasonmachines.com."
+    }
+  ],
+  "matrix": [
+    {
+      "label": "Cloud Sessions on Reason-hosted models (Free credits, Pro, Max)",
+      "processor": "Reason Machines cloud on AWS (ECS for the API, Firecracker microVMs for the session), with each turn sent through the Concentrate gateway to OpenAI or Anthropic",
+      "training": "Off: the security page and Trust FAQ say neither Reason nor its model providers train on prompts, code or Sessions; the Terms license processing as needed to improve the Service and name no training",
+      "retention": "Messages, files and the newest workspace copy until you delete the session, workspace or account; older copies 7 days, failed copies 1 day, recordings 30 days, request traces 2 days",
+      "zdr": "Not on this plan; zero data retention with model providers is an Enterprise agreement",
+      "hipaa": "Not covered; a BAA and PHI Mode need Enterprise",
+      "notes": "Sessions are stored so they can be resumed from the app, CLI, editor or API. Marking a session Personal, or running it on your own device or personal cloud computer, takes it out of the staff content review.",
+      "sourceUrl": "https://reasonmachines.com/privacy-policy"
+    },
+    {
+      "label": "Sessions on your own computer (reason connect, CLI default)",
+      "processor": "Your machine runs the commands; the model call still leaves for the cloud unless you connect a device-executed model",
+      "training": "Same Terms and same off value; Reason's security page says the model providers do not train on the content",
+      "retention": "Command output and files stay on your machine within the folders you granted; the Session record is stored in your workspace until you delete it",
+      "zdr": "Follows your plan; no separate device setting",
+      "hipaa": "Not documented for device sessions",
+      "notes": "The Privacy Policy keeps local features on the device but says an account, the app, connected services or a model provider can still transmit prompts and code. Staff review excludes sessions that ran on your own devices.",
+      "sourceUrl": "https://docs.reason.bot/docs/build/computers"
+    },
+    {
+      "label": "Connected model accounts (sign-in, own API key, custom endpoint)",
+      "processor": "The provider you connect: ChatGPT, Claude, Copilot or Grok sign-ins; your own OpenAI, Anthropic, Google, OpenRouter or Amazon Bedrock key; or any OpenAI- or Anthropic-compatible server including vLLM and Ollama",
+      "training": "Governed by that provider's terms; Reason's privacy policy says the terms you accepted with that provider also apply",
+      "retention": "That provider's retention for the model call, plus Reason's session retention for the conversation it stores",
+      "zdr": "Only if that provider offers it; Reason's Enterprise zero retention covers model-provider routes, not your own accounts",
+      "hipaa": "Excluded from PHI Mode unless the route is separately covered",
+      "notes": "Models you connect yourself are billed by that provider and count toward neither Reason allowance. A custom endpoint can be set to execute from your computer, which keeps the call off Reason's cloud but still stores the Session.",
+      "sourceUrl": "https://docs.reason.bot/docs/add-models"
+    },
+    {
+      "label": "Enterprise with PHI Mode",
+      "processor": "BAA-covered AWS infrastructure, with model requests limited to direct OpenAI and the covered Concentrate routes",
+      "training": "The documentation says no training; zero data retention with model providers is part of the Enterprise package",
+      "retention": "The same per-record periods, with content-free operational logs and analytics for PHI workspaces",
+      "zdr": "Yes, by agreement on Enterprise",
+      "hipaa": "Yes: Enterprise agreement, signed BAA and PHI Mode enabled by Reason",
+      "notes": "Direct Anthropic is ineligible until a HIPAA agreement and ZDR protections exist. Public sharing, recaps, non-BAA bring-your-own-key routes, Exa, fal.ai, Deepgram and live dictation are disabled.",
+      "sourceUrl": "https://reasonmachines.com/hipaa"
+    },
+    {
+      "label": "Product analytics and telemetry",
+      "processor": "PostHog for product analytics and session replay, Axiom for logs, Sentry for errors, Vercel for website requests, plus per-installation CLI and Mac app telemetry",
+      "training": "Not used for training; the policy lists diagnostics and improving the Service as the purposes",
+      "retention": "No fixed period published; analytics, telemetry and backups follow the project, provider and legal cycles",
+      "zdr": "Not applicable",
+      "hipaa": "Content-free in PHI workspaces, with replay off",
+      "notes": "PostHog autocapture and session replay are on by default, and replay can capture text typed in ordinary non-password fields. Visitors from the EU, EEA, UK and Switzerland are asked first and can change the choice later.",
+      "sourceUrl": "https://reasonmachines.com/privacy-policy"
+    },
+    {
+      "label": "Voice input",
+      "processor": "Reason's transcription service, with Deepgram listed as a subprocessor",
+      "training": "Not stated for voice recordings",
+      "retention": "The transcript becomes customer content and follows session retention; recording size, duration and transcript length may be logged",
+      "zdr": "Not addressed",
+      "hipaa": "Unavailable: Deepgram and live voice dictation are excluded from PHI Mode",
+      "notes": "Only runs when the microphone control is used, and the transcript is editable before it is sent or saved.",
+      "sourceUrl": "https://reasonmachines.com/privacy-policy"
+    },
+    {
+      "label": "Reason Network (free)",
+      "processor": "Peer-to-peer between the user's computers and invited peers, with a relay when a direct connection fails",
+      "training": "Not applicable; the network carries agent messages rather than model training data",
+      "retention": "Messages live in the agents' Sessions; live sessions appear on the network from a signed-in computer",
+      "zdr": "Not applicable",
+      "hipaa": "Not covered",
+      "notes": "Messages are end-to-end encrypted and the relay forwards only encrypted traffic. Only people with the invite link can join, and hosted assistants connect through Reason's server.",
+      "sourceUrl": "https://docs.reason.bot/docs/network"
+    }
+  ],
+  "contractGaps": [
+    {
+      "topic": "SOC 2 is sold as an Enterprise feature while the Trust Center shows the audit in progress",
+      "severity": "conflict",
+      "summary": "The security page lists SOC 2 among what Enterprise includes and promises compliance certificates and reports. The live Trust Center, updated the same day, shows SOC 2 Type 2 and GDPR as In progress, offers no SOC 2 report among its 18 documents (one pentest and 17 policies), and gates every document behind a request. A buyer comparing the two pages gets two different pictures, so the row records soc2 as none.",
+      "quote": "Yes, on Enterprise: SOC 2, HIPAA, zero data retention with model providers, and our compliance certificates and reports.",
+      "contractSource": "https://docs.reason.bot/docs/security",
+      "docSource": "https://trust.reasonmachines.com"
+    },
+    {
+      "topic": "Training is never named in the binding documents",
+      "severity": "gap",
+      "summary": "The Terms grant a licence to process content as needed to improve the Service and the Privacy Policy lists improving the Service as a purpose, but neither names model training on session content. The only training sentence in the Privacy Policy is the Google user data carve-out. The security page and Trust Center FAQ answer the training question directly with a No, then say the Privacy Policy and Terms win where they differ, so the strongest statement is on the page with the weaker authority.",
+      "quote": "You grant Reason Machines and its service providers a limited, non-exclusive license to host, copy, transmit, modify, display, and otherwise process that content only as needed to provide, secure, support, and improve the Service, comply with law, and carry out your instructions.",
+      "contractSource": "https://reasonmachines.com/terms-of-service",
+      "docSource": "https://docs.reason.bot/docs/security"
+    },
+    {
+      "topic": "Zero retention for Anthropic is described two ways",
+      "severity": "conflict",
+      "summary": "The Trust Center FAQ says every inference provider Reason uses is bound by enterprise agreements and zero-data-retention policies. The HIPAA page says direct Anthropic use is not currently eligible and stays disabled pending an applicable HIPAA agreement and ZDR protections. One page treats Anthropic ZDR as already in place; the other treats it as not in place yet.",
+      "quote": "Direct Anthropic use is not currently eligible; it remains disabled pending both an applicable HIPAA agreement and zero-data-retention (ZDR) protections.",
+      "contractSource": "https://reasonmachines.com/hipaa",
+      "docSource": "https://trust.reasonmachines.com/?tab=faqs"
+    },
+    {
+      "topic": "The gateway chooses the upstream, and only two providers are named",
+      "severity": "gap",
+      "summary": "The Privacy Policy says cloud inference goes through Concentrate to the provider selected for the run and that the provider may include OpenAI or Anthropic; the Trust Center lists both as subprocessors. Concentrate sells itself as a router across 200+ models from 33 providers, and no Reason page names which upstream serves the frontier Reason model that Pro and Max include. On the default paid path the user therefore knows the gateway, not always the model operator.",
+      "quote": "For cloud inference, Reason sends the context needed for your request through Concentrate to the model provider selected for the run.",
+      "contractSource": "https://reasonmachines.com/privacy-policy",
+      "docSource": "https://docs.reason.bot/docs/plans"
+    },
+    {
+      "topic": "Session content has no maximum retention while the user keeps it",
+      "severity": "undefined-term",
+      "summary": "Deletion is tied to the user's action: messages, files and the newest workspace copy stay until the session, workspace or account is deleted. The general clause that opens the section is a necessity standard rather than a period. The row records until-deleted with the shorter periods for copies, recordings and traces, but an abandoned workspace keeps its content indefinitely.",
+      "quote": "We retain information for as long as reasonably necessary to provide and secure the Service, maintain account and workspace continuity, satisfy the purpose for which it was collected, comply with legal and accounting obligations, resolve disputes, and enforce our agreements.",
+      "contractSource": "https://reasonmachines.com/privacy-policy"
+    },
+    {
+      "topic": "Staff content review depends on a Personal mark",
+      "severity": "carve-out",
+      "summary": "Authorized staff may read prompts, messages and tool calls to evaluate and improve the Service. The exclusion list is what keeps a session out: your own devices, personal cloud computers, your personal GitHub account, and sessions marked Personal. A team workspace session that is not marked Personal stays reviewable, and the policy does not say what Personal changes besides that review.",
+      "quote": "They exclude sessions that ran on your own devices or personal cloud computers, sessions that use your personal GitHub account, and sessions marked Personal, and recognizable credentials are masked.",
+      "contractSource": "https://reasonmachines.com/privacy-policy"
+    },
+    {
+      "topic": "Local features still send content off the device",
+      "severity": "carve-out",
+      "summary": "The local story is about where commands run, not about whether data leaves. The Privacy Policy says a local feature executes against files on your device but that an account, the app, connected services or a model provider can still transmit account, telemetry, prompt, code or integration data. A user who reads the CLI default as local-only would be wrong about the model call.",
+      "quote": "Using a Reason Machines account, the website or app, connected services, or a model provider can still transmit the account, telemetry, prompt, code, or integration data described in this policy.",
+      "contractSource": "https://reasonmachines.com/privacy-policy",
+      "docSource": "https://docs.reason.bot/docs/build/computers"
+    },
+    {
+      "topic": "The legacy free plan shows ads next to the model, with no data terms",
+      "severity": "gap",
+      "summary": "Workspaces already on Free with ads keep a plan that covers their own messages on Reason's default model with ads, and no document says what the ads receive or whether the conversation informs them. The pricing page still advertises 10 free credits a day, so the free surface is described differently in two places.",
+      "quote": "Workspaces already on Free with ads keep it: it covers your own messages in the Reason app, on Reason's default model with ads, but not Loops, automations, or work started through the API, the CLI or MCP.",
+      "contractSource": "https://docs.reason.bot/docs/plans",
+      "docSource": "https://reasonmachines.com/pricing"
+    }
+  ],
+  "subprocessors": {
+    "listType": "public",
+    "url": "https://trust.reasonmachines.com/?tab=subprocessors",
+    "noticeDays": 30,
+    "count": 27,
+    "summary": "The live list sits in the Trust Center, with purpose and location per vendor, and 27 are named. AI and compute: OpenAI, Anthropic (US) and Concentrate for model requests, AWS for ECS hosting, Firecracker microVM sandboxes, S3 backups and security logs, Tigris for object storage, Deepgram for voice. Infrastructure and operations: Cloudflare, Vercel, Supabase, WorkOS, Stripe, Resend, PostHog (US), Sentry (US), Axiom via Grafana, Customer.io, Checkly, 1Password, Mintlify, Cal.com, Expo and Figma. The subprocessors page offers email notice at least 30 days before a change that processes customer personal data.",
+    "namedVendors": [
+      "1Password",
+      "Amazon Web Services",
+      "Anthropic",
+      "Atlassian",
+      "Cal.com",
+      "Checkly",
+      "Cloudflare",
+      "Concentrate",
+      "Customer.io",
+      "Deepgram",
+      "Expo",
+      "Figma",
+      "GitHub",
+      "GitLab",
+      "Google Workspace",
+      "Grafana",
+      "Mintlify",
+      "OpenAI",
+      "PostHog",
+      "Resend",
+      "Sentry",
+      "Slack",
+      "Stripe",
+      "Supabase",
+      "Tigris Data",
+      "Vercel",
+      "WorkOS"
+    ]
+  },
+  "relays": [
+    {
+      "model": "The frontier Reason model included with Pro and Max",
+      "mode": "first-party, gateway-routed",
+      "operator": "Reason Machines, served through Concentrate",
+      "jurisdiction": "United States",
+      "notes": "No page names the model or its upstream. The privacy policy says the provider selected for a run may include OpenAI or Anthropic, and both are listed as subprocessors.",
+      "sourceUrl": "https://docs.reason.bot/docs/plans"
+    },
+    {
+      "model": "OpenAI models on Reason credits",
+      "mode": "third-party, gateway-routed",
+      "operator": "OpenAI",
+      "jurisdiction": "United States",
+      "notes": "Named in the Privacy Policy as a possible provider and listed in the Trust Center; direct OpenAI is one of the two model paths covered by PHI Mode.",
+      "sourceUrl": "https://reasonmachines.com/privacy-policy"
+    },
+    {
+      "model": "Claude models on Reason credits",
+      "mode": "third-party, gateway-routed",
+      "operator": "Anthropic",
+      "jurisdiction": "United States",
+      "notes": "Listed in the Trust Center with US processing. The HIPAA page keeps direct Anthropic out of PHI Mode pending a HIPAA agreement and ZDR.",
+      "sourceUrl": "https://reasonmachines.com/hipaa"
+    },
+    {
+      "model": "Google Gemini, Amazon Bedrock, OpenRouter and other providers Reason lists",
+      "mode": "third-party, workspace key",
+      "operator": "The provider the workspace connects",
+      "jurisdiction": "Varies; not stated per provider",
+      "notes": "Reachable with the workspace's own API key and billed by that provider, so its terms and retention apply to the model call.",
+      "sourceUrl": "https://docs.reason.bot/docs/add-models"
+    },
+    {
+      "model": "ChatGPT, Claude, GitHub Copilot and Grok subscription sign-ins",
+      "mode": "third-party, plan sign-in",
+      "operator": "OpenAI, Anthropic, GitHub and xAI",
+      "jurisdiction": "Varies by provider",
+      "notes": "Reason runs the provider's plan inside its own limits; a signed-in plan's own terms cover the data it handles.",
+      "sourceUrl": "https://docs.reason.bot/docs/plans"
+    },
+    {
+      "model": "Custom OpenAI- or Anthropic-compatible endpoints, including vLLM, Ollama and local models",
+      "mode": "custom endpoint",
+      "operator": "The operator of the endpoint, which can be the user",
+      "jurisdiction": "Wherever the endpoint runs",
+      "notes": "Cloud Sessions call only a public HTTPS address; a localhost, LAN or tailnet model needs execution from your own computer.",
+      "sourceUrl": "https://docs.reason.bot/docs/add-models"
+    },
+    {
+      "model": "All cloud inference routes",
+      "mode": "gateway",
+      "operator": "Concentrate",
+      "jurisdiction": "United States",
+      "notes": "Named in the Privacy Policy as the route for cloud inference and listed as a subprocessor. Its public catalogue spans 200+ models from 33 providers, which is wider than the two providers Reason names.",
+      "sourceUrl": "https://reasonmachines.com/privacy-policy"
+    }
+  ],
+  "changelog": [
+    {
+      "date": "2026-12-11",
+      "title": "New provider added at Guarded with training off",
+      "summary": "First row and dossier for Reason Machines. The binding Terms license processing to improve the Service without naming training, while the security page and Trust Center FAQ say code, prompts and Sessions are not trained on; the row records training as off because no document names training on customer content. Retention is documented per record type with session content lasting until deletion, zero data retention needs an Enterprise agreement, and SOC 2 is recorded as none because the Trust Center shows the audit in progress. One row covers every plan: the same Terms and Privacy Policy govern Free, Pro, Max and Enterprise, and the tier differences sit in zdr.access and compliance.",
+      "sourceUrl": "https://docs.reason.bot/docs/security",
+      "quotes": [
+        {
+          "label": "Security page, training answer",
+          "text": "No. Reason does not train AI models on your code, prompts or Sessions, and the model providers we use do not train on it either."
+        },
+        {
+          "label": "Security page, retention answer",
+          "text": "Until you delete it, apart from a few records that expire on their own"
+        },
+        {
+          "label": "Security page, ZDR answer",
+          "text": "Yes, on Enterprise: SOC 2, HIPAA, zero data retention with model providers, and our compliance certificates and reports."
+        }
+      ]
+    }
+  ]
+}

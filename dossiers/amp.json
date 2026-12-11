@@ -1,0 +1,403 @@
+{
+  "providerId": "amp",
+  "lastUpdated": "2026-12-11",
+  "summary": "Amp is a coding agent run by Amp Frontier Corporation, which spun out of Sourcegraph on 2025-12-02. The Terms make training opt-in: Amp does not use User Content to train models unless the user expressly opts in, and Enterprise workspaces cannot enable training at all. The Security Reference adds that neither Amp nor its subprocessors train on user data without opt-in, and that Workspace Admin approval is required to turn training on in a workspace. Managed inference uses Minimal Data Retention on Amp-managed connections for every plan, with safety, cached-token, 30-day model and legal exceptions; Zero Data Retention is an Enterprise contractual entitlement for eligible models and features, with Minimal Data Retention otherwise, though some models are not MDR-eligible. Threads, code context, tool results and attachments are stored until the thread or account is deleted, then purged within 30 days; idle orb filesystems are deleted after 7 days. Infrastructure and thread storage are on Google Cloud Platform in the US, inference providers are US-based, and Amp reports no China-based infrastructure or providers. Two ratings are recorded. Hobby, legacy Amp Free, Individual and Teams are Guarded because they have no documented ZDR option. Enterprise is Clean because training can never be enabled, ZDR is documented for eligible models, and a workspace can restrict model selection to ZDR-eligible models. Free and paid plans are not documented under separate data terms: Amp Free stopped requiring training opt-in on 2025-10-24 and stopped showing ads on 2026-03-30. Personal ChatGPT or Grok subscriptions and BYOK connections sit outside Amp's controls and follow the provider's terms.",
+  "corporate": {
+    "entity": "Amp Frontier Corporation",
+    "jurisdiction": "United States (California; San Francisco address)",
+    "address": "455 Market St Ste 1940 PMB 431018, San Francisco, CA 94105-2448",
+    "parentEntity": "None named. Amp spun out of Sourcegraph as an independent company on 2025-12-02.",
+    "governingLaw": "California, United States; San Francisco state and federal courts",
+    "disputeResolution": "Binding JAMS arbitration in Santa Clara County, California after 60 days of informal negotiation, with injunctive-relief exceptions",
+    "euUkRep": "None named in the Privacy Policy or Terms.",
+    "privacyContact": "privacy@ampcode.com"
+  },
+  "sources": [
+    {
+      "title": "Amp License Terms",
+      "url": "https://ampcode.com/terms",
+      "role": "terms",
+      "fetchMethod": "html",
+      "retrieved": "2026-12-11",
+      "status": "active",
+      "notes": "Fetched with curl and converted with a local HTML-to-text script. The live page prints no effective date. §2(b) defines Zero Data Retention and Minimal Data Retention; §2(d) requires express opt-in for training and bars training in Enterprise workspaces; §2(c) excludes Sensitive Data and HIPAA; governing law is California."
+    },
+    {
+      "title": "Privacy Policy",
+      "url": "https://ampcode.com/privacy-policy",
+      "role": "privacy",
+      "fetchMethod": "html",
+      "effectiveDate": "2026-12-01",
+      "retrieved": "2026-12-11",
+      "status": "active",
+      "notes": "Last updated December 1, 2026. Fetched with curl. Names Amp Frontier Corporation at 455 Market St Ste 1940 PMB 431018, San Francisco; describes website analytics and ad pixels, content categories and retention; §15 covers Google AI Ultra data. Content submitted to the Services is not shared with advertising partners."
+    },
+    {
+      "title": "Security Reference",
+      "url": "https://ampcode.com/security",
+      "role": "other",
+      "fetchMethod": "html",
+      "retrieved": "2026-12-11",
+      "status": "active",
+      "notes": "Fetched with curl. SOC 2 Type II, 20 infrastructure and service providers, MDR, thread and orb retention, training settings, Fireworks disabled 2026-11-09, no China-based providers."
+    },
+    {
+      "title": "Docs: Minimal Data Retention",
+      "url": "https://ampcode.com/docs/enterprise/minimal-data-retention",
+      "role": "retention",
+      "fetchMethod": "html",
+      "retrieved": "2026-12-11",
+      "status": "active",
+      "notes": "Fetched with curl. MDR is available to all users on Amp-managed connections and Amp credits; safety, 30-day model, cached-token and legal exceptions; some models are ineligible; Enterprise training can never be enabled."
+    },
+    {
+      "title": "Pricing",
+      "url": "https://ampcode.com/pricing",
+      "role": "catalog",
+      "fetchMethod": "html",
+      "retrieved": "2026-12-11",
+      "status": "active",
+      "notes": "Fetched with curl. Hobby is free; Individual Megawatt/Gigawatt is $20/mo; Teams has no extra charge; Enterprise is custom with MSA, DPA and custom terms."
+    },
+    {
+      "title": "Docs: Pricing",
+      "url": "https://ampcode.com/docs/pricing",
+      "role": "catalog",
+      "fetchMethod": "html",
+      "retrieved": "2026-12-11",
+      "status": "active",
+      "notes": "Fetched with curl. Adds Enterprise controls: configurable thread retention on request, regional endpoints for BYOK providers, minimal data retention."
+    },
+    {
+      "title": "Acceptable Use Policy",
+      "url": "https://ampcode.com/terms/aup",
+      "role": "terms",
+      "fetchMethod": "html",
+      "effectiveDate": "2026-09-10",
+      "retrieved": "2026-12-11",
+      "status": "active",
+      "notes": "Last updated September 10, 2026. Fetched with curl. Defines free credits, free tier and Amp Free usage; contains no training or retention terms."
+    },
+    {
+      "title": "News: Use Amp Free at Work",
+      "url": "https://ampcode.com/news/amp-free-no-training",
+      "role": "other",
+      "fetchMethod": "html",
+      "effectiveDate": "2025-10-24",
+      "retrieved": "2026-12-11",
+      "status": "active",
+      "notes": "Fetched with curl. Says Amp Free no longer requires training opt-in and that training was switched off for existing free users."
+    },
+    {
+      "title": "News: Amp Free Is Ad-Free",
+      "url": "https://ampcode.com/news/amp-free-is-ad-free",
+      "role": "other",
+      "fetchMethod": "html",
+      "effectiveDate": "2026-03-30",
+      "retrieved": "2026-12-11",
+      "status": "active",
+      "notes": "Fetched with curl. Says Amp Free no longer shows ads; the free daily grant continues for most users; a 2026-05-23 update pauses or reduces it for more users."
+    },
+    {
+      "title": "News: Free Agent",
+      "url": "https://ampcode.com/news/free-agent",
+      "role": "catalog",
+      "fetchMethod": "html",
+      "effectiveDate": "2026-09-13",
+      "retrieved": "2026-12-11",
+      "status": "active",
+      "notes": "Fetched with curl. Introduces the free Hobby tier and no-charge Teams tier; free to use with own compute and subscriptions or keys; extends the zero and minimal retention policy to all users."
+    },
+    {
+      "title": "News: Hot-Swappable Orbs",
+      "url": "https://ampcode.com/news/orb-cleanup",
+      "role": "retention",
+      "fetchMethod": "html",
+      "effectiveDate": "2026-12-03",
+      "retrieved": "2026-12-11",
+      "status": "active",
+      "notes": "Fetched with curl. Orb filesystem deleted after 7 days of inactivity; Git changes and .amp/in/orb-backup are restored into a fresh orb."
+    },
+    {
+      "title": "News: Amp Frontier Corporation",
+      "url": "https://ampcode.com/news/amp-frontier-corporation",
+      "role": "other",
+      "fetchMethod": "html",
+      "effectiveDate": "2025-12-02",
+      "retrieved": "2026-12-11",
+      "status": "active",
+      "notes": "Fetched with curl. Amp spun out of Sourcegraph as an independent company."
+    },
+    {
+      "title": "Amp Trust Center",
+      "url": "https://trust.ampcode.com/",
+      "role": "other",
+      "fetchMethod": "browser",
+      "retrieved": "2026-12-11",
+      "status": "active",
+      "notes": "Rendered in agent-browser. The public page is a gated access-request form for reports; no SOC 2 report or DPA is downloadable without a request."
+    },
+    {
+      "title": "Amp Status",
+      "url": "https://status.ampcode.com/",
+      "role": "other",
+      "fetchMethod": "html",
+      "retrieved": "2026-12-11",
+      "status": "active",
+      "notes": "Fetched with curl. Availability only; no security incident listed at retrieval. A native web_search sweep for Amp/Amp Frontier breach, regulatory action or ban found no confirmed event; the vendor Fireworks incident is recorded in the Security Reference as not affecting Amp customers."
+    },
+    {
+      "title": "Models",
+      "url": "https://ampcode.com/models",
+      "role": "catalog",
+      "fetchMethod": "html",
+      "retrieved": "2026-12-11",
+      "status": "active",
+      "notes": "Fetched with curl. Lists 134 model IDs and their labs; used only to identify relay families, not for privacy terms."
+    }
+  ],
+  "matrix": [
+    {
+      "label": "Hobby (free) and legacy Amp Free",
+      "processor": "Amp Frontier Corporation, with Amp-managed Google Cloud Platform infrastructure and US model providers",
+      "training": "Off by default; express opt-in at Settings → Security. Legacy Amp Free training was switched off on 2025-10-24.",
+      "retention": "Threads, code context and attachments until thread or account deletion, then within 30 days; MDR inference; some models are not MDR-eligible; idle orb filesystem deleted after 7 days.",
+      "zdr": "None; MDR only",
+      "hipaa": "Not offered; no BAA",
+      "notes": "Ads ended 2026-03-30. The legacy $10/day grant continues for some users without ads. Hobby is free to use with BYOK or paid Amp credits.",
+      "sourceUrl": "https://ampcode.com/security"
+    },
+    {
+      "label": "Individual (Megawatt/Gigawatt)",
+      "processor": "Amp Frontier Corporation, with Amp-managed Google Cloud Platform infrastructure and US model providers",
+      "training": "Off by default; express opt-in at Settings → Security.",
+      "retention": "Threads, code context and attachments until thread or account deletion, then within 30 days; MDR inference; some models are not MDR-eligible; idle orb filesystem deleted after 7 days.",
+      "zdr": "None; MDR only",
+      "hipaa": "Not offered; no BAA",
+      "notes": "$20/mo with $20 of credits and 45,000 orb minutes; same Standard Terms as Hobby and Teams.",
+      "sourceUrl": "https://ampcode.com/pricing"
+    },
+    {
+      "label": "Teams workspace (non-Enterprise)",
+      "processor": "Amp Frontier Corporation, with a shared workspace and Amp-managed inference",
+      "training": "Off by default; Workspace Admin approval is required to enable it.",
+      "retention": "Threads belong to the workspace and remain when a member leaves; configurable thread retention is Enterprise-only; MDR inference, with some models not MDR-eligible.",
+      "zdr": "None; MDR only",
+      "hipaa": "Not offered; no BAA",
+      "notes": "No extra charge; Standard Terms only; SAML/OIDC SSO is included when at least one member is on a paid tier.",
+      "sourceUrl": "https://ampcode.com/docs/pricing"
+    },
+    {
+      "label": "Enterprise workspace",
+      "processor": "Amp Frontier Corporation under an Enterprise Order Form, with Amp-managed GCP infrastructure and US model providers",
+      "training": "Never enabled by contract; Amp will not use, or permit a third party acting on its behalf to use, User Content for training.",
+      "retention": "Threads remain with the workspace; configurable retention on request; 30-day purge after deletion; ZDR for eligible models, otherwise MDR; some models are not MDR-eligible.",
+      "zdr": "ZDR for eligible models and features; Enterprise access",
+      "hipaa": "Not offered; Terms exclude PHI and disclaim Business Associate status",
+      "notes": "MSA, DPA and custom terms; SCIM, audit logs, IP allowlisting, and regional endpoints for BYOK providers. A workspace setting can restrict model selection to ZDR-eligible models.",
+      "sourceUrl": "https://ampcode.com/terms"
+    },
+    {
+      "label": "BYOK or personal model subscription",
+      "processor": "The customer's provider account, such as OpenAI, Anthropic, SpaceXAI, Google, Bedrock, Microsoft Foundry or OpenRouter",
+      "training": "Governed by the provider's terms; Amp cannot change the provider's controls and tells ChatGPT and Grok users to turn provider training off.",
+      "retention": "Governed by the provider's terms and account settings.",
+      "zdr": "Not covered by Amp ZDR; the provider's terms apply.",
+      "hipaa": "Not covered by Amp; the provider's terms apply.",
+      "notes": "Requests run on the customer's key or subscription, so Amp's training and retention settings do not apply.",
+      "sourceUrl": "https://ampcode.com/terms"
+    },
+    {
+      "label": "Public marketing website",
+      "processor": "Amp and advertising partners Google, Meta, LinkedIn, X and Reddit",
+      "training": "Not applicable; the policy describes analytics and ad measurement, not model training.",
+      "retention": "First-party analytics up to 13 months; signup attribution for the life of the account; ad click IDs up to 90 days; conversion events generally up to 30 days; anonymous page counts up to 13 months.",
+      "zdr": "Not applicable",
+      "hipaa": "Not applicable",
+      "notes": "Pixels load only on the public website for signed-out visitors, not inside the signed-in Services or enterprise-hosted domains. Content submitted to the Services is not shared with ad partners.",
+      "sourceUrl": "https://ampcode.com/privacy-policy"
+    }
+  ],
+  "contractGaps": [
+    {
+      "topic": "Personal subscriptions sit outside Amp's training and retention controls",
+      "severity": "carve-out",
+      "summary": "Amp supports personal ChatGPT and Grok subscriptions and BYOK connections, but the model provider's consumer account terms and data controls govern those requests. Amp's training setting cannot change them, and the Security Reference tells users to turn provider training off before linking a subscription. A user on this route does not get Amp's opt-in default.",
+      "quote": "When Amp uses a personal ChatGPT or Grok subscription, the model provider’s consumer account terms and data controls apply.",
+      "contractSource": "https://ampcode.com/terms",
+      "docSource": "https://ampcode.com/security"
+    },
+    {
+      "topic": "ZDR is Enterprise-only and model-dependent",
+      "severity": "gap",
+      "summary": "Zero Data Retention is a contractual Enterprise entitlement, not a feature of Hobby, Individual or Teams. Even on Enterprise it applies only to models and features the retention documentation lists as eligible; all other requests use Minimal Data Retention. Eligibility can change as provider terms change, and the public pages do not carry a per-model ZDR list.",
+      "quote": "If Your use is pursuant to an Enterprise Subscription, then for model inference through provider connections managed by Amp, Amp applies Zero Data Retention for models and features that Amp’s then-current data retention documentation identifies as eligible for Zero Data Retention, and otherwise applies Minimal Data Retention.",
+      "contractSource": "https://ampcode.com/terms",
+      "docSource": "https://ampcode.com/docs/enterprise/minimal-data-retention"
+    },
+    {
+      "topic": "The Terms and the MDR page disagree on the fallback for non-ZDR models",
+      "severity": "conflict",
+      "summary": "Section 2(b) says an Enterprise request that is not ZDR-eligible 'otherwise applies Minimal Data Retention'. The MDR page says some models and features are not eligible for MDR and identifies those exceptions only when the affected model or feature is enabled. For those models neither documented retention protection is guaranteed unless the workspace restricts selection to ZDR-eligible models.",
+      "quote": "Some models and features are not eligible for MDR. Amp identifies these exceptions where you enable the affected model or feature.",
+      "contractSource": "https://ampcode.com/terms",
+      "docSource": "https://ampcode.com/docs/enterprise/minimal-data-retention"
+    },
+    {
+      "topic": "Minimal Data Retention is not zero retention",
+      "severity": "carve-out",
+      "summary": "MDR limits ordinary prompt and response retention to the time needed to answer, but providers may keep safety and abuse data under their own policies, may keep some models' data up to 30 days, may store cached tokens and key-value tensors, and may retain data for legal process. Non-eligible models are identified only where the user enables them.",
+      "quote": "Under MDR, model providers retain ordinary prompts and responses only as long as needed to return a response.",
+      "contractSource": "https://ampcode.com/docs/enterprise/minimal-data-retention",
+      "docSource": "https://ampcode.com/docs/enterprise/minimal-data-retention"
+    },
+    {
+      "topic": "Enterprise thread retention defaults and periods are not published",
+      "severity": "undefined-term",
+      "summary": "Enterprise can configure thread retention on request, and members can opt out of workspace deletion if the workspace allows it. The public documents do not state a default retention period, what happens to threads after a workspace contract ends beyond a customer-requested deletion, or how an opt-out interacts with an admin-set period.",
+      "quote": "Configurable thread retention (on request)",
+      "contractSource": "https://ampcode.com/docs/pricing",
+      "docSource": "https://ampcode.com/security"
+    },
+    {
+      "topic": "The improvement purpose does not authorise model training",
+      "severity": "gap",
+      "summary": "The Privacy Policy lists improving the website and the Services as a use of personal information, and the Terms let Amp use Usage Data to develop and improve its products. The Terms exclude User Content from Usage Data, limit retention of User Content to providing the Services, and require express opt-in for model training. This is not a case for a 'permitted' training value: the documents state training is off unless opted in, rather than granting a right to train.",
+      "quote": "To measure website traffic and signup conversion, and to improve the website and the Services.",
+      "contractSource": "https://ampcode.com/terms",
+      "docSource": "https://ampcode.com/privacy-policy"
+    },
+    {
+      "topic": "No public DPA and no subprocessor notice period",
+      "severity": "gap",
+      "summary": "MSA, DPA and custom terms are available only on Enterprise. The Security Reference names 20 infrastructure and service providers but publishes no notice period, objection right or revision log for subprocessor changes, and the Trust Center gates its reports behind an access request.",
+      "quote": "MSA, DPA, and Custom Terms available",
+      "contractSource": "https://ampcode.com/docs/pricing",
+      "docSource": "https://ampcode.com/security"
+    },
+    {
+      "topic": "Advertising pixels cover the public site but not the product",
+      "severity": "carve-out",
+      "summary": "The Privacy Policy describes Google, Meta, LinkedIn, X and Reddit pixels and server-side conversion reporting on the public website for signed-out visitors. It says the pixels do not load inside the signed-in Services or on enterprise-hosted domains, and that content submitted to the Services is never shared with advertising partners. This is a website-privacy caveat, not a route for prompt or code data.",
+      "quote": "We load advertising pixels on our public website, for example our home, pricing and documentation pages, for visitors who are not signed in.",
+      "contractSource": "https://ampcode.com/privacy-policy"
+    }
+  ],
+  "subprocessors": {
+    "listType": "public",
+    "url": "https://ampcode.com/security",
+    "count": 20,
+    "summary": "Listed on the Security Reference rather than in a separate register. Google Cloud Platform hosts ampcode.com and thread data in the US; Anthropic, OpenAI, SpaceXAI, Meta, Google Cloud, AWS Bedrock and Baseten provide inference; TypeSafe supplies the Jev classifier; Fireworks is disabled since 2026-11-09 after its own security incident; e2b, Namespace and Pierre provide orbs, Mac satellites and code storage; LiveKit, Parallel, Cloudflare Email Service, WorkOS, Stripe, Google Workspace and Slack cover calls, web retrieval, email, authentication, billing and internal tools. No notice period or objection right is published.",
+    "namedVendors": [
+      "Google Cloud Platform",
+      "Anthropic",
+      "OpenAI",
+      "SpaceXAI",
+      "Meta",
+      "Google Cloud",
+      "Amazon Web Services (Bedrock)",
+      "Baseten",
+      "TypeSafe",
+      "Fireworks",
+      "e2b",
+      "Namespace",
+      "Pierre",
+      "LiveKit",
+      "Parallel",
+      "Cloudflare Email Service",
+      "WorkOS",
+      "Stripe",
+      "Google Workspace",
+      "Slack"
+    ]
+  },
+  "relays": [
+    {
+      "model": "Claude Fable 5.x, Opus 5.x, Sonnet 5.x and Haiku 5.x",
+      "mode": "third-party",
+      "operator": "Anthropic",
+      "jurisdiction": "United States",
+      "notes": "Hosted on Anthropic's US-based servers and used for the majority of LLM inference.",
+      "sourceUrl": "https://ampcode.com/security"
+    },
+    {
+      "model": "GPT-6 and GPT-5.x families",
+      "mode": "third-party",
+      "operator": "OpenAI",
+      "jurisdiction": "United States",
+      "notes": "Hosted on OpenAI's US-based servers and used for some inference.",
+      "sourceUrl": "https://ampcode.com/security"
+    },
+    {
+      "model": "Grok families",
+      "mode": "third-party",
+      "operator": "SpaceXAI",
+      "jurisdiction": "United States",
+      "notes": "Hosted on SpaceXAI's US-based servers and used for some inference.",
+      "sourceUrl": "https://ampcode.com/security"
+    },
+    {
+      "model": "Meta Muse Spark 1.3 and other Meta models",
+      "mode": "third-party",
+      "operator": "Meta",
+      "jurisdiction": "United States",
+      "notes": "Hosted on Meta's US-based servers and used for some inference.",
+      "sourceUrl": "https://ampcode.com/security"
+    },
+    {
+      "model": "Gemini families",
+      "mode": "third-party",
+      "operator": "Google Cloud",
+      "jurisdiction": "United States",
+      "notes": "Hosted on Gemini Enterprise Agent Platform (formerly Vertex) on US servers.",
+      "sourceUrl": "https://ampcode.com/security"
+    },
+    {
+      "model": "Claude models through Bedrock",
+      "mode": "third-party, cloud-hosted",
+      "operator": "Amazon Web Services (Bedrock)",
+      "jurisdiction": "United States",
+      "notes": "Bedrock on US servers may be used for some Anthropic Claude inference.",
+      "sourceUrl": "https://ampcode.com/security"
+    },
+    {
+      "model": "Open-weight models",
+      "mode": "third-party",
+      "operator": "Baseten",
+      "jurisdiction": "United States",
+      "notes": "Hosted on Baseten's US-based servers. Amp moved open-weight inference here after disabling Fireworks.",
+      "sourceUrl": "https://ampcode.com/security"
+    },
+    {
+      "model": "Open-weight models (disabled)",
+      "mode": "third-party",
+      "operator": "Fireworks",
+      "jurisdiction": "United States",
+      "notes": "Disabled on 2026-11-09 after Fireworks' own security incident. Amp says its Fireworks inference used ZDR and customers were not affected.",
+      "sourceUrl": "https://ampcode.com/security"
+    }
+  ],
+  "changelog": [
+    {
+      "date": "2026-12-11",
+      "title": "Initial dossier: training opt-in only, ZDR reserved for Enterprise",
+      "summary": "Amp enters the dataset with a two-surface split. Hobby, legacy Amp Free, Individual and Teams are Guarded: training is off by default and requires express opt-in, but no ZDR is offered, so inference relies on Minimal Data Retention. Enterprise is Clean: training can never be enabled and Zero Data Retention applies to eligible models, with Minimal Data Retention otherwise. Amp Free stopped requiring training opt-in on 2025-10-24 and stopped showing ads on 2026-03-30, so free and paid share the same terms. No confirmed breach, regulatory action or ban was found; the Fireworks incident affected a vendor and Amp says customer data was not affected.",
+      "sourceUrl": "https://ampcode.com/security",
+      "comparedTo": "none (new provider)",
+      "quotes": [
+        {
+          "label": "Terms, model training",
+          "text": "Amp does not use User Content to train AI models unless You have expressly opted in to such use through the Services."
+        },
+        {
+          "label": "Terms, Enterprise ZDR",
+          "text": "If Your use is pursuant to an Enterprise Subscription, then for model inference through provider connections managed by Amp, Amp applies Zero Data Retention for models and features that Amp’s then-current data retention documentation identifies as eligible for Zero Data Retention, and otherwise applies Minimal Data Retention."
+        },
+        {
+          "label": "Security Reference, Fireworks",
+          "text": "Fireworks has informed us that its recent security incident did not affect Amp customers, as all Amp inference on Fireworks uses zero data retention (ZDR)."
+        }
+      ]
+    }
+  ]
+}

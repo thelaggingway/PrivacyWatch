@@ -1,7 +1,7 @@
 {
   "meta": {
     "lastUpdated": "2026-12-11",
-    "version": "1.28.0",
+    "version": "1.29.0",
     "description": "PrivacyWatch — LLM data privacy, retention, and model training tracker",
     "maintainer": "WyrdWerk (github.com/thelaggingway/PrivacyWatch)",
     "license": "CC-BY-4.0",
@@ -3644,6 +3644,990 @@
           "url": "https://commandcode.ai/security",
           "quote": "We follow SOC 2-aligned security practices and procedures, implementing the same rigorous standards for data protection, confidentiality, and operational integrity as we work towards formal certification.",
           "retrieved": "2026-12-10"
+        }
+      ]
+    },
+    {
+      "id": "amp",
+      "name": "Amp",
+      "surface": "Hobby (Free), Individual & Teams",
+      "surfaceType": "consumer",
+      "category": "coding",
+      "categoryLabel": "Coding Tools",
+      "rating": "guarded",
+      "incident": false,
+      "training": {
+        "label": "Off by default; opt-in only",
+        "detail": "The Terms say Amp does not use User Content to train models unless the user expressly opts in through the Services. Training is off by default and toggled at Settings → Security; in a workspace, enabling it needs Workspace Admin approval. Personal ChatGPT or Grok subscriptions follow that provider's consumer data controls.",
+        "default": "off",
+        "optOut": "setting"
+      },
+      "retention": {
+        "label": "Threads until deleted; 30-day purge; MDR inference",
+        "detail": "Threads, messages, code context, tool results and attachments are kept until the thread or account is deleted, then removed within 30 days. Managed inference uses Minimal Data Retention: providers keep ordinary prompts only as long as needed to answer, with safety, cached-token, 30-day model and legal exceptions; some models and features are not eligible for MDR. Idle orb filesystems are deleted after 7 days.",
+        "kind": "until-deleted"
+      },
+      "zdr": {
+        "label": "Enterprise only",
+        "detail": "Zero Data Retention is an Enterprise contractual entitlement for eligible models and features; otherwise Enterprise falls back to Minimal Data Retention. Hobby, Individual and Teams have no documented ZDR option. BYOK and personal subscriptions follow the provider's retention terms.",
+        "status": "none",
+        "access": "none"
+      },
+      "location": {
+        "label": "United States",
+        "flag": "🇺🇸",
+        "detail": "Primary infrastructure and thread storage run on Google Cloud Platform in the US, and the listed inference providers use US-based servers. Amp says it has no infrastructure or service providers in China. BYOK and personal subscriptions may process elsewhere under the provider's terms.",
+        "regions": [
+          "US"
+        ]
+      },
+      "sourceUrl": "https://ampcode.com/security",
+      "privacyUrl": "https://ampcode.com/privacy-policy",
+      "relatedUrls": [
+        "https://ampcode.com/terms",
+        "https://ampcode.com/docs/enterprise/minimal-data-retention",
+        "https://ampcode.com/pricing",
+        "https://ampcode.com/news/amp-free-is-ad-free"
+      ],
+      "sourceDate": "2026-12-11",
+      "notes": "Added 2026-12-11. Rated Guarded: training is off by default and requires an express opt-in, but ZDR is reserved for Enterprise and the consumer plans have no documented ZDR option, so they rely on Minimal Data Retention with safety, cached-token, 30-day model and legal exceptions, and some models are not MDR-eligible. Thread data is deleted within 30 days of thread or account deletion. Amp Free no longer requires training opt-in (2025-10-24) and stopped showing ads (2026-03-30); the current Hobby tier and legacy free grants are not documented under separate data terms, so free and paid do not split. Enterprise differs on training (never), ZDR (eligible models), DPA/MSA and configurable thread retention; it is recorded separately as amp-enterprise. Personal ChatGPT/Grok subscriptions sit outside Amp's controls and follow the provider's consumer terms. SOC 2 Type II certified; DPA available on Enterprise only; no HIPAA BAA. US infrastructure with no China-based providers. A vendor incident at Fireworks led Amp to disable that provider on 2026-11-09; Amp says customer data was not affected. Verified 2026-12-11.",
+      "compliance": {
+        "dpa": "enterprise",
+        "soc2": "type2",
+        "hipaaBaa": "none"
+      },
+      "incidents": [],
+      "evidence": [
+        {
+          "field": "training",
+          "url": "https://ampcode.com/terms",
+          "quote": "Amp does not use User Content to train AI models unless You have expressly opted in to such use through the Services.",
+          "retrieved": "2026-12-11"
+        },
+        {
+          "field": "training",
+          "url": "https://ampcode.com/security",
+          "quote": "Neither Amp nor our subprocessors train models on your data, unless you have explicitly opted into training.",
+          "retrieved": "2026-12-11"
+        },
+        {
+          "field": "training",
+          "url": "https://ampcode.com/security",
+          "quote": "If you’re on an Amp workspace, turning training on requires the approval of the Workspace Admin.",
+          "retrieved": "2026-12-11"
+        },
+        {
+          "field": "training",
+          "url": "https://ampcode.com/security",
+          "quote": "To enable or disable training, go to Settings → Security.",
+          "retrieved": "2026-12-11"
+        },
+        {
+          "field": "training",
+          "url": "https://ampcode.com/security",
+          "quote": "When Amp uses a personal ChatGPT or Grok subscription, the model provider’s consumer account terms and data controls apply.",
+          "retrieved": "2026-12-11"
+        },
+        {
+          "field": "retention",
+          "url": "https://ampcode.com/security",
+          "quote": "When a thread is explicitly deleted, all data for that thread is removed within 30 days of thread deletion.",
+          "retrieved": "2026-12-11"
+        },
+        {
+          "field": "retention",
+          "url": "https://ampcode.com/security",
+          "quote": "When you request account deletion, Amp deletes your account information and any threads you own within 30 days.",
+          "retrieved": "2026-12-11"
+        },
+        {
+          "field": "retention",
+          "url": "https://ampcode.com/docs/enterprise/minimal-data-retention",
+          "quote": "Under MDR, model providers retain ordinary prompts and responses only as long as needed to return a response.",
+          "retrieved": "2026-12-11"
+        },
+        {
+          "field": "retention",
+          "url": "https://ampcode.com/news/orb-cleanup",
+          "quote": "Temporary means Amp deletes an orb's file system after 7 days of inactivity.",
+          "retrieved": "2026-12-11"
+        },
+        {
+          "field": "zdr",
+          "url": "https://ampcode.com/security",
+          "quote": "If you need specific retention terms, contact us to upgrade to Amp Enterprise or bring your own model provider key in Amp (BYOK).",
+          "retrieved": "2026-12-11"
+        },
+        {
+          "field": "zdr",
+          "url": "https://ampcode.com/docs/enterprise/minimal-data-retention",
+          "quote": "Minimal Data Retention (MDR) is available to all Amp users when Amp sends requests through model provider connections managed by Amp and using Amp credits.",
+          "retrieved": "2026-12-11"
+        },
+        {
+          "field": "zdr",
+          "url": "https://ampcode.com/docs/enterprise/minimal-data-retention",
+          "quote": "Some models and features are not eligible for MDR. Amp identifies these exceptions where you enable the affected model or feature.",
+          "retrieved": "2026-12-11"
+        },
+        {
+          "field": "zdr",
+          "url": "https://ampcode.com/terms",
+          "quote": "Model inference through a Customer-managed provider account, API key, or endpoint, or through a Customer-provided subscription, is governed by the retention terms and settings of the applicable provider account.",
+          "retrieved": "2026-12-11"
+        },
+        {
+          "field": "location",
+          "url": "https://ampcode.com/security",
+          "quote": "Our primary infrastructure is hosted on Google Cloud Platform in the US.",
+          "retrieved": "2026-12-11"
+        },
+        {
+          "field": "location",
+          "url": "https://ampcode.com/security",
+          "quote": "We have no infrastructure or service providers based in China.",
+          "retrieved": "2026-12-11"
+        },
+        {
+          "field": "location",
+          "url": "https://ampcode.com/security",
+          "quote": "Anthropic's Claude models hosted on Anthropic's US-based servers are currently used for the majority of LLM inference.",
+          "retrieved": "2026-12-11"
+        },
+        {
+          "field": "compliance",
+          "url": "https://ampcode.com/security",
+          "quote": "Amp is SOC 2 Type II certified, and we perform annual pentesting of our entire stack, covering clients, backend, and infrastructure.",
+          "retrieved": "2026-12-11"
+        },
+        {
+          "field": "compliance",
+          "url": "https://ampcode.com/docs/pricing",
+          "quote": "MSA, DPA, and Custom Terms available",
+          "retrieved": "2026-12-11"
+        },
+        {
+          "field": "compliance",
+          "url": "https://ampcode.com/docs/pricing",
+          "quote": "Standard Terms of Service only",
+          "retrieved": "2026-12-11"
+        },
+        {
+          "field": "compliance",
+          "url": "https://ampcode.com/terms",
+          "quote": "we are not a Business Associate as defined under HIPAA",
+          "retrieved": "2026-12-11"
+        }
+      ]
+    },
+    {
+      "id": "amp-enterprise",
+      "name": "Amp",
+      "surface": "Enterprise workspace",
+      "surfaceType": "api",
+      "category": "coding",
+      "categoryLabel": "Coding Tools",
+      "rating": "clean",
+      "incident": false,
+      "training": {
+        "label": "Never enabled",
+        "detail": "Enterprise workspaces cannot enable training: the Terms say Amp will not use, or permit a third party acting on its behalf to use, User Content to train models, and the Security Reference says training can never be enabled on an Enterprise plan, paid or trial.",
+        "default": "off",
+        "optOut": "not-needed"
+      },
+      "retention": {
+        "label": "Threads until deleted or workspace policy; ZDR inference",
+        "detail": "Enterprise threads belong to the workspace and remain after a member leaves or deletes their account. A workspace retention setting can delete older threads; where the workspace allows it, members can opt out, and admins can see and remove those opt-outs. Configurable thread retention is available on request. Inference uses Zero Data Retention for eligible models and features; other requests use Minimal Data Retention, though some models and features are not eligible for that either.",
+        "kind": "until-deleted"
+      },
+      "zdr": {
+        "label": "ZDR for eligible models",
+        "detail": "The Terms apply Zero Data Retention to Enterprise model inference through Amp-managed connections for models and features the retention documentation lists as eligible; other requests use Minimal Data Retention. A workspace setting can restrict model selection to ZDR-eligible models, in which case ZDR applies across the workspace. Eligibility varies by model and feature, and the Terms say Amp maintains documentation identifying which are eligible. BYOK and customer subscriptions follow the provider's terms.",
+        "status": "partial",
+        "access": "enterprise"
+      },
+      "location": {
+        "label": "United States",
+        "flag": "🇺🇸",
+        "detail": "Primary infrastructure and thread storage run on Google Cloud Platform in the US; inference providers use US-based servers and Amp reports no China-based infrastructure or providers. Enterprise includes regional endpoint support for BYOK providers.",
+        "regions": [
+          "US"
+        ]
+      },
+      "sourceUrl": "https://ampcode.com/terms",
+      "privacyUrl": "https://ampcode.com/privacy-policy",
+      "relatedUrls": [
+        "https://ampcode.com/security",
+        "https://ampcode.com/docs/enterprise/minimal-data-retention",
+        "https://ampcode.com/docs/pricing"
+      ],
+      "sourceDate": "2026-12-11",
+      "notes": "Added 2026-12-11. Rated Clean on the ZDR-eligible route: Enterprise training can never be enabled, a workspace can restrict model selection to ZDR-eligible models, thread retention is configurable, and MSA/DPA terms are available. ZDR is not universal; non-eligible requests fall back to Minimal Data Retention, and some models or features are not eligible for MDR either. MDR keeps safety, cached-token, 30-day model and legal exceptions. The Enterprise row is split from amp because Hobby, Individual and Teams do not get ZDR and can enable training with Workspace Admin approval. US infrastructure; no China-based providers. SOC 2 Type II certified; DPA available on Enterprise; no HIPAA BAA. Verified 2026-12-11.",
+      "compliance": {
+        "dpa": "enterprise",
+        "soc2": "type2",
+        "hipaaBaa": "none"
+      },
+      "incidents": [],
+      "evidence": [
+        {
+          "field": "training",
+          "url": "https://ampcode.com/terms",
+          "quote": "If Your use is pursuant to an Enterprise Subscription, Amp will not use, and will not permit any third party acting on Amp’s behalf to use, User Content to train AI models, and training cannot be enabled for Enterprise workspaces.",
+          "retrieved": "2026-12-11"
+        },
+        {
+          "field": "training",
+          "url": "https://ampcode.com/security",
+          "quote": "On an Amp Enterprise workspace plan (paid or trial) training can never be enabled.",
+          "retrieved": "2026-12-11"
+        },
+        {
+          "field": "training",
+          "url": "https://ampcode.com/security",
+          "quote": "Neither Amp nor our subprocessors train models on your data, unless you have explicitly opted into training.",
+          "retrieved": "2026-12-11"
+        },
+        {
+          "field": "retention",
+          "url": "https://ampcode.com/docs/pricing",
+          "quote": "Configurable thread retention (on request)",
+          "retrieved": "2026-12-11"
+        },
+        {
+          "field": "retention",
+          "url": "https://ampcode.com/security",
+          "quote": "When a thread is explicitly deleted, all data for that thread is removed within 30 days of thread deletion.",
+          "retrieved": "2026-12-11"
+        },
+        {
+          "field": "retention",
+          "url": "https://ampcode.com/docs/enterprise/minimal-data-retention",
+          "quote": "Under MDR, model providers retain ordinary prompts and responses only as long as needed to return a response.",
+          "retrieved": "2026-12-11"
+        },
+        {
+          "field": "zdr",
+          "url": "https://ampcode.com/terms",
+          "quote": "If Your use is pursuant to an Enterprise Subscription, then for model inference through provider connections managed by Amp, Amp applies Zero Data Retention for models and features that Amp’s then-current data retention documentation identifies as eligible for Zero Data Retention, and otherwise applies Minimal Data Retention.",
+          "retrieved": "2026-12-11"
+        },
+        {
+          "field": "zdr",
+          "url": "https://ampcode.com/docs/enterprise/minimal-data-retention",
+          "quote": "Some models and features are not eligible for MDR. Amp identifies these exceptions where you enable the affected model or feature.",
+          "retrieved": "2026-12-11"
+        },
+        {
+          "field": "zdr",
+          "url": "https://ampcode.com/terms",
+          "quote": "Model inference through a Customer-managed provider account, API key, or endpoint, or through a Customer-provided subscription, is governed by the retention terms and settings of the applicable provider account.",
+          "retrieved": "2026-12-11"
+        },
+        {
+          "field": "location",
+          "url": "https://ampcode.com/security",
+          "quote": "Our primary infrastructure is hosted on Google Cloud Platform in the US.",
+          "retrieved": "2026-12-11"
+        },
+        {
+          "field": "location",
+          "url": "https://ampcode.com/security",
+          "quote": "We have no infrastructure or service providers based in China.",
+          "retrieved": "2026-12-11"
+        },
+        {
+          "field": "location",
+          "url": "https://ampcode.com/docs/pricing",
+          "quote": "Regional endpoint support for bring-your-own-key model providers",
+          "retrieved": "2026-12-11"
+        },
+        {
+          "field": "compliance",
+          "url": "https://ampcode.com/security",
+          "quote": "Amp is SOC 2 Type II certified, and we perform annual pentesting of our entire stack, covering clients, backend, and infrastructure.",
+          "retrieved": "2026-12-11"
+        },
+        {
+          "field": "compliance",
+          "url": "https://ampcode.com/docs/pricing",
+          "quote": "MSA, DPA, and Custom Terms available",
+          "retrieved": "2026-12-11"
+        },
+        {
+          "field": "compliance",
+          "url": "https://ampcode.com/terms",
+          "quote": "we are not a Business Associate as defined under HIPAA",
+          "retrieved": "2026-12-11"
+        }
+      ]
+    },
+    {
+      "id": "capy",
+      "name": "Capy",
+      "surface": "Coding Agent Platform",
+      "surfaceType": "api",
+      "category": "coding",
+      "categoryLabel": "Coding Tools",
+      "rating": "guarded",
+      "incident": false,
+      "training": {
+        "label": "Off — consent required; upstream terms govern",
+        "detail": "The Privacy Policy (last updated Dec 10, 2026), the Terms (Oct 24, 2026) and the DPA say Capy does not use non-public Customer Content to train models it develops or controls unless the user explicitly opts in or agrees in writing, and Slack data is never used for training. Third-party model processing follows each provider's own terms, and the docs state no default training by those providers. No page states that Capy trains on customer data by default.",
+        "default": "off",
+        "optOut": "not-needed"
+      },
+      "retention": {
+        "label": "Until deleted; machines deleted after 14 days asleep",
+        "detail": "Threads, messages, tool output and files are kept in Capy's cloud, including threads run on a user's own device, until deleted or configured otherwise; the policy states no fixed period for Customer Content. A cloud machine asleep for 14 days is deleted with unpushed work, and deleted data is permanently removed within 30 days on request. Backups, logs and de-identified data fall outside that window.",
+        "kind": "until-deleted"
+      },
+      "zdr": {
+        "label": "On request — Enterprise",
+        "detail": "Zero data retention for Capy's own storage is available by agreement on Enterprise plans; the pricing table marks it On request for Enterprise and No on Free, Lite, Pro and Max. Per-model provider ZDR on Capy credits is listed in the models table: many models are ZDR, Claude, GPT, Gemini and Grok models are ZDR on request, and several open models are No ZDR.",
+        "status": "partial",
+        "access": "enterprise"
+      },
+      "location": {
+        "label": "US first; other countries",
+        "flag": "🌐",
+        "detail": "Capy is based in the United States, and it and its subprocessors process data in the United States and other countries. Cloud machines run in US East (New York); most core subprocessors list the United States, while Cloudflare, Vercel, Stripe and Vercel AI Gateway are listed as global.",
+        "regions": [
+          "US",
+          "GLOBAL"
+        ]
+      },
+      "sourceUrl": "https://docs.capy.ai/admin/security",
+      "privacyUrl": "https://capy.ai/privacy-policy",
+      "relatedUrls": [
+        "https://capy.ai/terms-of-service",
+        "https://capy.ai/data-processing-addendum",
+        "https://capy.ai/subprocessors",
+        "https://capy.ai/security",
+        "https://docs.capy.ai/models-and-pricing"
+      ],
+      "sourceDate": "2026-12-11",
+      "notes": "Added 2026-12-11. Capy is operated by Scrapybara, Inc. of San Francisco; the Privacy Policy (Dec 10, 2026), Terms (Oct 24, 2026), DPA (Oct 15, 2026) and Subprocessors page (Dec 10, 2026) are public. Capy reports SOC 2 Type II audited yearly and publishes a DPA that includes SCCs and a 30-day subprocessor notice with an objection right. No HIPAA BAA is published, and the DPA says the Services are not intended for protected health information unless a signed agreement permits it. ZDR is Enterprise by request; the default Free, Lite, Pro and Max plans have none, and free models (Particle-1, DeepSeek V4.1 Flash and GLM-5.3-Flash free with ads) have no ZDR, with the ad partner possibly keeping conversation data. Claude, GPT, Gemini and Grok models are ZDR on request on Capy credits, and several open models are No ZDR. On a user's own API key or subscription, the provider's terms govern. Rated Guarded: training is off by default and content is kept until the user deletes it, but the default plans offer no ZDR. The ad partner on the free ad-supported models is a retention concern, not a training one, so it does not change the rating. Verified 2026-12-11.",
+      "compliance": {
+        "dpa": "public",
+        "soc2": "type2",
+        "hipaaBaa": "none"
+      },
+      "incidents": [],
+      "evidence": [
+        {
+          "field": "training",
+          "url": "https://capy.ai/privacy-policy",
+          "quote": "Capy does not use non-public Customer Content to train models that Capy develops or controls unless you explicitly opt in or otherwise agree in writing.",
+          "retrieved": "2026-12-11"
+        },
+        {
+          "field": "training",
+          "url": "https://capy.ai/terms-of-service",
+          "quote": "Capy does not use non-public Customer Content to train models that Capy develops or controls unless you explicitly opt in or separately agree in writing. Third-party model-provider processing is subject to the applicable provider’s terms, policies, configurations, and data-processing commitments as described above.",
+          "retrieved": "2026-12-11"
+        },
+        {
+          "field": "training",
+          "url": "https://capy.ai/privacy-policy",
+          "quote": "Capy never uses Slack data to train models, and never sends it to a provider for training.",
+          "retrieved": "2026-12-11"
+        },
+        {
+          "field": "retention",
+          "url": "https://docs.capy.ai/admin/security",
+          "quote": "Threads, files, and settings stay until you delete them.",
+          "retrieved": "2026-12-11"
+        },
+        {
+          "field": "retention",
+          "url": "https://capy.ai/privacy-policy",
+          "quote": "We retain personal information for as long as reasonably necessary for the purposes described in this Policy, including to provide the Services, maintain business records, comply with law, resolve disputes, enforce agreements, secure the Services, prevent abuse, and maintain backups.",
+          "retrieved": "2026-12-11"
+        },
+        {
+          "field": "retention",
+          "url": "https://docs.capy.ai/machines",
+          "quote": "A machine that sleeps for 14 days is deleted.",
+          "retrieved": "2026-12-11"
+        },
+        {
+          "field": "retention",
+          "url": "https://docs.capy.ai/admin/security",
+          "quote": "Deleted data can be restored. On request, Capy permanently deletes it within 30 days.",
+          "retrieved": "2026-12-11"
+        },
+        {
+          "field": "zdr",
+          "url": "https://docs.capy.ai/admin/security",
+          "quote": "Available by agreement for Capy's own storage on Enterprise plans.",
+          "retrieved": "2026-12-11"
+        },
+        {
+          "field": "zdr",
+          "url": "https://capy.ai/pricing.md",
+          "quote": "| Zero data retention | No | No | No | No | On request |",
+          "retrieved": "2026-12-11"
+        },
+        {
+          "field": "zdr",
+          "url": "https://docs.capy.ai/models-and-pricing",
+          "quote": "ZDR on request means zero data retention is available for your organization; book a call to turn it on. No ZDR means the provider may keep prompts and outputs under its own retention policy.",
+          "retrieved": "2026-12-11"
+        },
+        {
+          "field": "zdr",
+          "url": "https://docs.capy.ai/models-and-pricing",
+          "quote": "Our ad partner may keep conversation data to match ads, so the free versions show No ZDR.",
+          "retrieved": "2026-12-11"
+        },
+        {
+          "field": "location",
+          "url": "https://capy.ai/privacy-policy",
+          "quote": "We are based in the United States, and we and our service providers may process personal information in the United States and other countries.",
+          "retrieved": "2026-12-11"
+        },
+        {
+          "field": "location",
+          "url": "https://docs.capy.ai/machines",
+          "quote": "| Region | US East (New York) |",
+          "retrieved": "2026-12-11"
+        },
+        {
+          "field": "compliance",
+          "url": "https://docs.capy.ai/admin/security",
+          "quote": "| SOC 2 | Type II. Request the report from the Trust Center. |",
+          "retrieved": "2026-12-11"
+        },
+        {
+          "field": "compliance",
+          "url": "https://docs.capy.ai/admin/security",
+          "quote": "The Data Processing Addendum in the Terms of Service covers business customers when Capy processes personal data for them.",
+          "retrieved": "2026-12-11"
+        },
+        {
+          "field": "compliance",
+          "url": "https://capy.ai/data-processing-addendum",
+          "quote": "The Services are not intended for protected health information, payment-card numbers, bank account numbers, government identifiers, biometric identifiers, children’s personal information, or other highly regulated or sensitive personal data unless expressly permitted in a signed agreement.",
+          "retrieved": "2026-12-11"
+        }
+      ]
+    },
+    {
+      "id": "hoplite-free",
+      "name": "Hoplite",
+      "surface": "Free plan (Muse Spark Contributor route)",
+      "surfaceType": "api",
+      "category": "coding",
+      "categoryLabel": "Coding Tools",
+      "rating": "caution",
+      "incident": false,
+      "training": {
+        "label": "Permitted on the free Muse Spark Contributor route",
+        "detail": "Free-plan Muse Spark requests go through Meta's Muse Spark 1.3 Contributor route. The Privacy Policy says Meta may use prompts and completions sent to that route to train and improve its models, but does not say that training happens on every request by default. Hoplite separately says it does not train or fine-tune models on Customer Content, and paid plans are not sent to the Contributor route. No setting turns the Contributor route off; choosing a model other than Muse Spark, or a paid plan, avoids it.",
+        "default": "permitted",
+        "optOut": "none"
+      },
+      "retention": {
+        "label": "Until the thread or workspace is deleted",
+        "detail": "Customer Content stays for the life of its thread or workspace and is deleted normally within a few hours after the user or organization deletes it. Deep backups can persist until the database provider's backup schedule expires; model providers have their own retention practices.",
+        "kind": "until-deleted"
+      },
+      "zdr": {
+        "label": "No public ZDR; written agreement only",
+        "detail": "The Terms say Hoplite does not promise zero data retention by model providers unless expressly agreed otherwise in writing. No self-serve ZDR control is published for either free or paid workspaces.",
+        "status": "none",
+        "access": "enterprise"
+      },
+      "location": {
+        "label": "United States; global edge delivery",
+        "flag": "🇺🇸🌐",
+        "detail": "AWS processing is in us-east-1, with CloudFront edge locations worldwide; the listed providers process data in the United States. A customer's own gateway can send requests elsewhere under that customer's agreement.",
+        "regions": [
+          "US",
+          "GLOBAL"
+        ]
+      },
+      "sourceUrl": "https://hoplite.sh/docs/api",
+      "privacyUrl": "https://hoplite.sh/privacy",
+      "relatedUrls": [
+        "https://hoplite.sh/terms",
+        "https://hoplite.sh/pricing",
+        "https://hoplite.sh/docs/agent/models",
+        "https://hoplite.sh/docs/workspace/security"
+      ],
+      "sourceDate": "2026-12-11",
+      "notes": "Added 2026-12-11. This is the Free-plan surface; its sibling hoplite-paid covers paid plans. The Privacy Policy routes Free-plan Muse Spark requests through Meta's Contributor route and says Meta may use prompts and completions there to train and improve its models without stating a default, so training is recorded as permitted and the row is Caution. Hoplite's own no-training statement and paid plans' exclusion from that route do not negate that separate upstream permission. Content is kept for the life of the thread or workspace and deleted normally within a few hours afterward; no public ZDR is offered, though a written agreement can change provider handling. Primary documents come from hoplite.sh; hoplite.com serves the same homepage bytes and identifies hoplite.sh as the canonical URL. No public DPA or SOC 2 report appears in the reviewed pages. The Privacy Policy's transfer table still marks each transfer mechanism \"TO CONFIRM\", so the legal basis for UK and EU transfers to the US is unpublished. Verified 2026-12-11.",
+      "compliance": {
+        "dpa": "silent",
+        "soc2": "silent"
+      },
+      "incidents": [],
+      "evidence": [
+        {
+          "field": "training",
+          "url": "https://hoplite.sh/privacy",
+          "quote": "Free-plan workspaces use Meta's Muse Spark 1.3 Contributor route through OpenRouter for Muse Spark requests; Meta may use prompts and completions sent to that route to train and improve its models.",
+          "retrieved": "2026-12-11"
+        },
+        {
+          "field": "training",
+          "url": "https://hoplite.sh/privacy",
+          "quote": "Hoplite does not use Customer Content to train or fine-tune machine-learning models.",
+          "retrieved": "2026-12-11"
+        },
+        {
+          "field": "training",
+          "url": "https://hoplite.sh/privacy",
+          "quote": "Paid plans use the standard Muse Spark 1.3 route and are not sent to the Contributor route.",
+          "retrieved": "2026-12-11"
+        },
+        {
+          "field": "training",
+          "url": "https://hoplite.sh/terms",
+          "quote": "Hoplite does not train or fine-tune models on Customer Content.",
+          "retrieved": "2026-12-11"
+        },
+        {
+          "field": "retention",
+          "url": "https://hoplite.sh/privacy",
+          "quote": "Customer Content you upload or create in Hoplite (messages, prompts, outputs, attachments)",
+          "retrieved": "2026-12-11"
+        },
+        {
+          "field": "retention",
+          "url": "https://hoplite.sh/privacy",
+          "quote": "For the life of the thread or workspace that contains it, until you or your organization deletes it, then deleted, normally within a few hours.",
+          "retrieved": "2026-12-11"
+        },
+        {
+          "field": "retention",
+          "url": "https://hoplite.sh/privacy",
+          "quote": "Deletion from live systems and from backups happens on different schedules, and copies may persist in backups until those backups expire under our database provider's backup schedule.",
+          "retrieved": "2026-12-11"
+        },
+        {
+          "field": "zdr",
+          "url": "https://hoplite.sh/terms",
+          "quote": "Model providers may process and retain submitted data under their applicable service terms and data policies; unless we expressly agree otherwise in writing, Hoplite does not promise zero data retention by those providers.",
+          "retrieved": "2026-12-11"
+        },
+        {
+          "field": "zdr",
+          "url": "https://hoplite.sh/privacy",
+          "quote": "Unless we expressly agree otherwise in writing, we do not represent that model-provider processing is subject to zero data retention.",
+          "retrieved": "2026-12-11"
+        },
+        {
+          "field": "location",
+          "url": "https://hoplite.sh/privacy",
+          "quote": "United States (us-east-1); CloudFront edge locations worldwide.",
+          "retrieved": "2026-12-11"
+        },
+        {
+          "field": "location",
+          "url": "https://hoplite.sh/privacy",
+          "quote": "Hoplite is based in the United States and most of the providers in section 6 process data there.",
+          "retrieved": "2026-12-11"
+        },
+        {
+          "field": "compliance",
+          "url": "https://hoplite.sh/terms",
+          "retrieved": "2026-12-11"
+        }
+      ]
+    },
+    {
+      "id": "hoplite-paid",
+      "name": "Hoplite",
+      "surface": "Paid plans",
+      "surfaceType": "api",
+      "category": "coding",
+      "categoryLabel": "Coding Tools",
+      "rating": "guarded",
+      "incident": false,
+      "training": {
+        "label": "Off by Hoplite; provider terms still apply",
+        "detail": "Hoplite says it does not train or fine-tune models on Customer Content, and paid plans are not sent to the Muse Spark Contributor route used by Free. Model providers process data under their business or API terms; the documents do not state that those providers train on paid-plan content by default.",
+        "default": "off",
+        "optOut": "not-needed"
+      },
+      "retention": {
+        "label": "Until the thread or workspace is deleted",
+        "detail": "Customer Content stays for the life of its thread or workspace and is deleted normally within a few hours after the user or organization deletes it. Backups can persist until the database provider's backup schedule expires; model-provider retention varies.",
+        "kind": "until-deleted"
+      },
+      "zdr": {
+        "label": "No public ZDR; written agreement only",
+        "detail": "The Terms and Privacy Policy say Hoplite does not promise zero data retention by model providers unless expressly agreed otherwise in writing. No self-serve ZDR control is published for either free or paid workspaces.",
+        "status": "none",
+        "access": "enterprise"
+      },
+      "location": {
+        "label": "United States; global edge delivery",
+        "flag": "🇺🇸🌐",
+        "detail": "AWS processing is in us-east-1, with CloudFront edge locations worldwide; the listed providers process data in the United States. A customer's own gateway can send requests elsewhere under that customer's agreement.",
+        "regions": [
+          "US",
+          "GLOBAL"
+        ]
+      },
+      "sourceUrl": "https://hoplite.sh/docs/api",
+      "privacyUrl": "https://hoplite.sh/privacy",
+      "relatedUrls": [
+        "https://hoplite.sh/terms",
+        "https://hoplite.sh/pricing",
+        "https://hoplite.sh/docs/agent/models",
+        "https://hoplite.sh/docs/workspace/security"
+      ],
+      "sourceDate": "2026-12-11",
+      "notes": "Added 2026-12-11. This is the paid-plan surface; its sibling hoplite-free covers the Free plan. Paid plans use the standard Muse Spark route and are not sent to the Contributor route where Meta may use prompts and completions to train, and Hoplite says it does not train or fine-tune models on Customer Content. Model providers process data under their own terms, and Hoplite does not promise zero retention without a written agreement, so Guarded records those caveats. Customer Content is kept for the life of the thread or workspace and deleted normally within a few hours afterward. Primary documents come from hoplite.sh; hoplite.com serves the same homepage bytes and identifies hoplite.sh as the canonical URL. No public DPA or SOC 2 report appears in the reviewed pages. The Privacy Policy's transfer table still marks each transfer mechanism \"TO CONFIRM\", so the legal basis for UK and EU transfers to the US is unpublished. Verified 2026-12-11.",
+      "compliance": {
+        "dpa": "silent",
+        "soc2": "silent"
+      },
+      "incidents": [],
+      "evidence": [
+        {
+          "field": "training",
+          "url": "https://hoplite.sh/terms",
+          "quote": "Hoplite does not train or fine-tune models on Customer Content.",
+          "retrieved": "2026-12-11"
+        },
+        {
+          "field": "training",
+          "url": "https://hoplite.sh/privacy",
+          "quote": "Hoplite does not use Customer Content to train or fine-tune machine-learning models.",
+          "retrieved": "2026-12-11"
+        },
+        {
+          "field": "training",
+          "url": "https://hoplite.sh/privacy",
+          "quote": "Paid plans use the standard Muse Spark 1.3 route and are not sent to the Contributor route.",
+          "retrieved": "2026-12-11"
+        },
+        {
+          "field": "retention",
+          "url": "https://hoplite.sh/privacy",
+          "quote": "Customer Content you upload or create in Hoplite (messages, prompts, outputs, attachments)",
+          "retrieved": "2026-12-11"
+        },
+        {
+          "field": "retention",
+          "url": "https://hoplite.sh/privacy",
+          "quote": "For the life of the thread or workspace that contains it, until you or your organization deletes it, then deleted, normally within a few hours.",
+          "retrieved": "2026-12-11"
+        },
+        {
+          "field": "retention",
+          "url": "https://hoplite.sh/privacy",
+          "quote": "Deletion from live systems and from backups happens on different schedules, and copies may persist in backups until those backups expire under our database provider's backup schedule.",
+          "retrieved": "2026-12-11"
+        },
+        {
+          "field": "zdr",
+          "url": "https://hoplite.sh/terms",
+          "quote": "Model providers may process and retain submitted data under their applicable service terms and data policies; unless we expressly agree otherwise in writing, Hoplite does not promise zero data retention by those providers.",
+          "retrieved": "2026-12-11"
+        },
+        {
+          "field": "zdr",
+          "url": "https://hoplite.sh/privacy",
+          "quote": "Unless we expressly agree otherwise in writing, we do not represent that model-provider processing is subject to zero data retention.",
+          "retrieved": "2026-12-11"
+        },
+        {
+          "field": "location",
+          "url": "https://hoplite.sh/privacy",
+          "quote": "United States (us-east-1); CloudFront edge locations worldwide.",
+          "retrieved": "2026-12-11"
+        },
+        {
+          "field": "location",
+          "url": "https://hoplite.sh/privacy",
+          "quote": "Hoplite is based in the United States and most of the providers in section 6 process data there.",
+          "retrieved": "2026-12-11"
+        },
+        {
+          "field": "compliance",
+          "url": "https://hoplite.sh/terms",
+          "retrieved": "2026-12-11"
+        }
+      ]
+    },
+    {
+      "id": "reason-machines",
+      "name": "Reason Machines",
+      "surface": "Coding Agent (cloud and local)",
+      "surfaceType": "api",
+      "category": "coding",
+      "categoryLabel": "Coding Tools",
+      "rating": "guarded",
+      "incident": false,
+      "training": {
+        "label": "Off: security docs and Trust Center say no training",
+        "detail": "The security page and the Trust Center FAQ both say Reason does not train on code, prompts or Sessions and that its model providers do not either. The Terms license Reason Machines to process your content as needed to \"improve the Service\" without naming model training, and the Privacy Policy's use list includes improving the Service through limited staff review of session content; both no-training pages defer to the Terms and Privacy Policy where they differ. Reason-paid model requests are routed through the Concentrate gateway to OpenAI or Anthropic; with your own provider key, that provider's terms also apply.",
+        "default": "off",
+        "optOut": "not-needed"
+      },
+      "retention": {
+        "label": "Until deleted; several records expire sooner",
+        "detail": "Session messages, files and the newest saved copy of a session's workspace are kept until you delete the session, its workspace or your account. Older workspace copies are deleted after 7 days, copies that failed to save after 1 day, run recordings after 30 days, and model request traces after 2 days. Analytics, telemetry and backups follow the provider and legal cycles, and content written to a connected service is not deleted with your account.",
+        "kind": "until-deleted"
+      },
+      "zdr": {
+        "label": "Enterprise only",
+        "detail": "Zero data retention with model providers is listed as an Enterprise feature, and the pricing page says it can be discussed by agreement for supported configurations. No zero-retention switch is documented on the free, Pro or Max plans.",
+        "status": "partial",
+        "access": "enterprise"
+      },
+      "location": {
+        "label": "United States",
+        "flag": "🇺🇸",
+        "detail": "Production workloads run on US cloud infrastructure, and cloud computers are Firecracker microVM sandboxes on AWS. The Privacy Policy says providers may process information in countries other than your own, and each turn is routed through the Concentrate gateway to the model provider you picked.",
+        "regions": [
+          "US"
+        ]
+      },
+      "sourceUrl": "https://docs.reason.bot/docs/security",
+      "privacyUrl": "https://reasonmachines.com/privacy-policy",
+      "relatedUrls": [
+        "https://reasonmachines.com/terms-of-service",
+        "https://trust.reasonmachines.com",
+        "https://reasonmachines.com/hipaa",
+        "https://reasonmachines.com/subprocessors"
+      ],
+      "sourceDate": "2026-12-11",
+      "notes": "Added 2026-12-11. Reason Machines (reason.bot) is Ara Software, Inc.'s coding agent: persistent agents called Reasons, cloud computers and a local CLI worker, with model requests routed through the Concentrate gateway. Training is recorded as off: the security page and Trust Center FAQ say no training happens and that provider agreements and zero-retention policies cover it, and the Terms' licence to process content to improve the Service never names training. Both pages defer to the Terms and Privacy Policy where they differ. The row is Guarded because zero data retention is Enterprise-only. Retention is documented per record type. SOC 2 is recorded as none: the privacy docs list SOC 2 among Enterprise features, but the live Trust Center shows SOC 2 Type 2 and GDPR as in progress, publishes no report, and gates all 18 documents behind a request. HIPAA needs an Enterprise agreement, a signed BAA and PHI Mode. Curl to the sites' .md endpoints and agent-browser for the Trust Center were used; no incident was found, and an October 2026 moderate advisory in the open-source Reason Network engine (GHSA-84r9-56w3-xqp9) was fixed in a release without a reported breach of customer data. Verified 2026-12-11.",
+      "compliance": {
+        "dpa": "on-request",
+        "soc2": "none",
+        "hipaaBaa": "enterprise"
+      },
+      "incidents": [],
+      "evidence": [
+        {
+          "field": "training",
+          "url": "https://docs.reason.bot/docs/security",
+          "quote": "No. Reason does not train AI models on your code, prompts or Sessions, and the model providers we use do not train on it either.",
+          "retrieved": "2026-12-11"
+        },
+        {
+          "field": "training",
+          "url": "https://reasonmachines.com/terms-of-service",
+          "quote": "You grant Reason Machines and its service providers a limited, non-exclusive license to host, copy, transmit, modify, display, and otherwise process that content only as needed to provide, secure, support, and improve the Service, comply with law, and carry out your instructions.",
+          "retrieved": "2026-12-11"
+        },
+        {
+          "field": "training",
+          "url": "https://trust.reasonmachines.com/?tab=faqs",
+          "quote": "No. Reason Machines never trains foundational AI models on your code, prompts, repository contents, or proprietary data.",
+          "retrieved": "2026-12-11"
+        },
+        {
+          "field": "training",
+          "url": "https://reasonmachines.com/privacy-policy",
+          "quote": "Diagnose errors, monitor reliability and security, and improve the Service, including through the limited staff review of session content described below",
+          "retrieved": "2026-12-11"
+        },
+        {
+          "field": "retention",
+          "url": "https://reasonmachines.com/privacy-policy",
+          "quote": "Session messages, files, and the most recent saved copy of a session’s workspace are kept until you delete the session, its workspace, or your account; older saved copies of a session’s workspace are deleted after 7 days, and copies that failed to save after 1 day.",
+          "retrieved": "2026-12-11"
+        },
+        {
+          "field": "retention",
+          "url": "https://reasonmachines.com/privacy-policy",
+          "quote": "Certain run recordings are scheduled for deletion after 30 days, and model request traces after 2 days.",
+          "retrieved": "2026-12-11"
+        },
+        {
+          "field": "retention",
+          "url": "https://docs.reason.bot/docs/security",
+          "quote": "Until you delete it, apart from a few records that expire on their own",
+          "retrieved": "2026-12-11"
+        },
+        {
+          "field": "zdr",
+          "url": "https://docs.reason.bot/docs/security",
+          "quote": "Yes, on Enterprise: SOC 2, HIPAA, zero data retention with model providers, and our compliance certificates and reports.",
+          "retrieved": "2026-12-11"
+        },
+        {
+          "field": "zdr",
+          "url": "https://reasonmachines.com/pricing",
+          "quote": "Zero Data Retention can be discussed by agreement for supported configurations.",
+          "retrieved": "2026-12-11"
+        },
+        {
+          "field": "location",
+          "url": "https://trust.reasonmachines.com/?tab=faqs",
+          "quote": "Reason Machines's production workloads run on secure, SOC 2-compliant cloud infrastructure in the United States.",
+          "retrieved": "2026-12-11"
+        },
+        {
+          "field": "location",
+          "url": "https://reasonmachines.com/privacy-policy",
+          "quote": "Providers may process information in countries other than your own.",
+          "retrieved": "2026-12-11"
+        },
+        {
+          "field": "compliance",
+          "url": "https://docs.reason.bot/docs/security",
+          "quote": "Go to the Trust center. For anything it does not cover, email contact@reasonmachines.com.",
+          "retrieved": "2026-12-11"
+        },
+        {
+          "field": "compliance",
+          "url": "https://trust.reasonmachines.com/?tab=faqs",
+          "quote": "You can request access to our penetration test reports, full policy documents, and compliance evidence directly through the Documents tab in this Trust Center, or by emailing security@reasonmachines.com.",
+          "retrieved": "2026-12-11"
+        },
+        {
+          "field": "compliance",
+          "url": "https://trust.reasonmachines.com/?tab=faqs",
+          "quote": "Reason Machines actively maintains continuous compliance monitoring via Oneleet for SOC 2 Type 2 and GDPR frameworks.",
+          "retrieved": "2026-12-11"
+        },
+        {
+          "field": "compliance",
+          "url": "https://reasonmachines.com/hipaa",
+          "quote": "HIPAA-regulated use requires an Enterprise agreement and a signed Business Associate Agreement (BAA) with Reason Machines, and PHI Mode enabled for the workspace by Reason Machines.",
+          "retrieved": "2026-12-11"
+        }
+      ]
+    },
+    {
+      "id": "replicas",
+      "name": "Replicas",
+      "surface": "Cloud Coding Agent",
+      "surfaceType": "api",
+      "category": "coding",
+      "categoryLabel": "Coding Tools",
+      "rating": "guarded",
+      "incident": false,
+      "training": {
+        "label": "Off at Replicas; provider-dependent",
+        "detail": "The DPA says Replicas will not use customer personal data to train, develop or improve machine learning models. The security page repeats that promise for every plan and says the chosen model provider's own terms govern what agents send it. Replicas makes no blanket no-training commitment for independently chosen providers, and its docs say some OpenCode Zen free models use providers that keep prompts to improve the model. No opt-out is needed for Replicas' own use.",
+        "default": "off",
+        "optOut": "not-needed"
+      },
+      "retention": {
+        "label": "Until deletion; saved history persists",
+        "detail": "Source code and workspace files live in an isolated VM until it is deleted. Replicas saves chats, Canvas files, diffs, logs and temporary artifacts for the workspace's life and deletes the saved copies within about 30 minutes after workspace deletion; permanent artifacts and the session-history copy stay until deleted or until the account or shared organization is deleted. Account deletion is completed within 30 days.",
+        "kind": "until-deleted"
+      },
+      "zdr": {
+        "label": "No ZDR for model calls",
+        "detail": "No zero-retention control is published for prompts sent to the customer's chosen coding agent or model provider; Replicas says the recipient's processing is governed by the customer's arrangements and makes no blanket retention commitment. The DPA requires zero data retention only for OpenAI's background summaries, naming, triage and command checks, and Enterprise BYOC can keep the stack and an in-cloud model inside the customer's own VPC. Neither extends to ordinary coding-agent model calls.",
+        "status": "none",
+        "access": "none"
+      },
+      "location": {
+        "label": "US storage; provider-dependent inference",
+        "flag": "🇺🇸🌐",
+        "detail": "AWS and Supabase primary hosting, workspace VMs and credential storage are in Ohio or the United States. The DPA instructs US processing but allows other disclosed locations and promises no exclusive country; connected model providers can run elsewhere. SCCs, the UK Addendum and Swiss terms cover restricted transfers.",
+        "regions": [
+          "US",
+          "GLOBAL"
+        ]
+      },
+      "sourceUrl": "https://replicas.dev/dpa",
+      "privacyUrl": "https://replicas.dev/privacy",
+      "relatedUrls": [
+        "https://replicas.dev/security",
+        "https://replicas.dev/terms",
+        "https://docs.replicas.dev/admin/data-retention",
+        "https://replicas.dev/bring-your-own-key",
+        "https://replicas.dev/enterprise/byoc"
+      ],
+      "sourceDate": "2026-12-11",
+      "notes": "Added 2026-12-11. Rated Guarded: Replicas' DPA prohibits training on customer personal data and the security page repeats it for every plan, but no ZDR applies to coding-agent calls sent to customer-chosen providers, and saved history and session-history copies persist until deletion. The DPA limits Replicas to documented instructions, lists subprocessors, gives 30 days' notice of changes and includes SCCs, the UK Addendum and Swiss transfer terms. SOC 2 Type I is available on request with Type II in progress, and Enterprise can sign a BAA. No separate rating surface was created: the free trial and paid plans share the same privacy terms, and BAA or BYOC add deployment and compliance choices without changing the training or retention defaults. Verified 2026-12-11.",
+      "compliance": {
+        "dpa": "public",
+        "soc2": "type1",
+        "hipaaBaa": "enterprise"
+      },
+      "incidents": [],
+      "evidence": [
+        {
+          "field": "training",
+          "url": "https://replicas.dev/dpa",
+          "quote": "Replicas will not use Customer Personal Data to train, develop or improve machine learning models or algorithms.",
+          "retrieved": "2026-12-11"
+        },
+        {
+          "field": "training",
+          "url": "https://replicas.dev/security",
+          "quote": "No. Our Data Processing Addendum says Replicas will not use customer personal data to train, develop, or improve machine learning models. Your model provider’s own terms apply to what agents send it.",
+          "retrieved": "2026-12-11"
+        },
+        {
+          "field": "training",
+          "url": "https://docs.replicas.dev/features/coding-agents/opencode",
+          "quote": "Some of their providers keep prompts to improve the model",
+          "retrieved": "2026-12-11"
+        },
+        {
+          "field": "retention",
+          "url": "https://replicas.dev/privacy",
+          "quote": "A workspace's virtual machine, including the code, files, environment variables, and credentials in it, is permanently deleted when the workspace is deleted, or earlier when an archived workspace's virtual machine expires.",
+          "retrieved": "2026-12-11"
+        },
+        {
+          "field": "retention",
+          "url": "https://replicas.dev/privacy",
+          "quote": "They are deleted within about 30 minutes after the workspace is deleted.",
+          "retrieved": "2026-12-11"
+        },
+        {
+          "field": "retention",
+          "url": "https://replicas.dev/privacy",
+          "quote": "Permanent artifacts (every version) are kept until someone deletes the artifact.",
+          "retrieved": "2026-12-11"
+        },
+        {
+          "field": "zdr",
+          "url": "https://replicas.dev/dpa",
+          "quote": "Replicas does not make a blanket commitment about independently selected providers' training or retention practices.",
+          "retrieved": "2026-12-11"
+        },
+        {
+          "field": "zdr",
+          "url": "https://replicas.dev/dpa",
+          "quote": "OpenAI OpCo, LLC — summaries, naming, triage and command checks, with zero data retention; United States.",
+          "retrieved": "2026-12-11"
+        },
+        {
+          "field": "location",
+          "url": "https://replicas.dev/dpa",
+          "quote": "This DPA does not promise exclusive storage or access within a particular country.",
+          "retrieved": "2026-12-11"
+        },
+        {
+          "field": "location",
+          "url": "https://replicas.dev/dpa",
+          "quote": "primary hosting in Ohio, United States.",
+          "retrieved": "2026-12-11"
+        },
+        {
+          "field": "compliance",
+          "url": "https://replicas.dev/dpa",
+          "quote": "This is Replicas' standard, non-negotiable online DPA;",
+          "retrieved": "2026-12-11"
+        },
+        {
+          "field": "compliance",
+          "url": "https://replicas.dev/security",
+          "quote": "Type I, Type II in progress",
+          "retrieved": "2026-12-11"
+        },
+        {
+          "field": "compliance",
+          "url": "https://replicas.dev/security",
+          "quote": "We sign a HIPAA Business Associate Agreement on Enterprise plans.",
+          "retrieved": "2026-12-11"
         }
       ]
     },

@@ -1,0 +1,361 @@
+{
+  "providerId": "replicas",
+  "lastUpdated": "2026-12-11",
+  "summary": "Replicas is a cloud coding-agent platform built by Replicas Group Inc., a Delaware company based in San Francisco. Teams start Claude Code, Codex, Cursor, Gemini, Opencode or Pi in isolated Linux VMs from the dashboard, Slack, Linear, GitHub, GitLab, CLI, public API or automations; model calls go to a provider on the customer's own account. The live Privacy Policy is dated December 7, 2026, the Terms November 26, 2026 and the DPA December 7, 2026. Those documents belong to replicas.dev: the site footer links them from the product, the About page names Replicas Group Inc. as the builder, and the DPA names the same company with a Newark, Delaware address. The site's assistant facts explicitly say Replicas is unrelated to Kubernetes replicas or database replication. The DPA prohibits using customer personal data to train, develop or improve machine learning models and limits software improvement to the customer's instructions; the rendered security FAQ repeats the no-training answer and adds that the chosen model provider's terms govern what agents receive. Workspace code stays in a VM, while chats, diffs, logs and temporary artifacts are saved in AWS Ohio storage and removed about 30 minutes after workspace deletion; permanent artifacts and the agent-memory copy of chats last until someone deletes them or the account or shared organization is deleted. No ZDR control covers ordinary coding-agent model calls: the DPA's zero-retention sentence applies only to OpenAI background features, and the provider chosen by the customer is governed by that customer's arrangements. The row is Guarded because Replicas' own no-training promise is explicit but there is no ZDR for prompts sent to the selected model provider and some supported OpenCode Zen free models run on providers that keep prompts. One surface covers the platform: the free trial and paid tiers use the same documents, and Enterprise BAA and BYOC options change deployment and compliance, not the training or retention defaults.",
+  "corporate": {
+    "entity": "Replicas Group, Inc. (written Replicas Group Inc. on the About page and site footer)",
+    "jurisdiction": "Delaware, United States; the company is based in San Francisco and was founded there in 2026",
+    "address": "131 Continental Drive, Suite 305, Newark, Delaware 19713, United States (DPA Appendix A.2)",
+    "parentEntity": "None named. The About page identifies Replicas Group Inc. as the builder and founders Connor Loi and Saai Arora; no parent-company relationship is stated in the reviewed documents.",
+    "governingLaw": "Not stated for the main Terms or DPA. DPA Appendix D selects Irish law and Irish courts for EU SCC claims, and the UK Addendum applies the laws and courts of England and Wales to its mandatory clauses.",
+    "disputeResolution": "Not stated in the reviewed Terms or DPA. The Terms provide only a contact section; the DPA preserves data-subject forums under the transfer terms.",
+    "euUkRep": "No Article 27 representative is named. DPA A.7 describes how the competent supervisory authority is chosen under the SCCs.",
+    "privacyContact": "founders@replicas.dev (privacy, security and DPA requests); the DPA names Saai Arora, CTO, as technical contact and Connor Loi, CEO, as business contact"
+  },
+  "sources": [
+    {
+      "title": "Privacy Policy",
+      "url": "https://replicas.dev/privacy",
+      "role": "privacy",
+      "fetchMethod": "html",
+      "effectiveDate": "2026-12-07",
+      "retrieved": "2026-12-11",
+      "status": "active",
+      "notes": "Last updated December 7, 2026. Read with curl and read_web_page from the product's footer link. Describes workspace data, AI agent processing, PostHog analytics and session replay, website identification tools, in-chat media, S3 retention, 30-minute deletion after workspace deletion, persistent artifacts and 30-day account deletion. Product identity is confirmed by the linked Terms, DPA and Replicas site."
+    },
+    {
+      "title": "Terms of Service",
+      "url": "https://replicas.dev/terms",
+      "role": "terms",
+      "fetchMethod": "html",
+      "effectiveDate": "2026-11-26",
+      "retrieved": "2026-12-11",
+      "status": "active",
+      "notes": "Last updated November 26, 2026. Fetched with curl and read with read_web_page. Defines the Service as workspace virtual machines for AI coding agents, incorporates the Privacy Policy and DPA, requires sanctioned API or Automations channels for programmatic use, and gives account, billing, acceptable-use and 30-day deletion clauses. No training clause and no governing-law or forum clause appear in the live text."
+    },
+    {
+      "title": "Data Processing Addendum",
+      "url": "https://replicas.dev/dpa",
+      "role": "dpa",
+      "fetchMethod": "html",
+      "effectiveDate": "2026-12-07",
+      "retrieved": "2026-12-11",
+      "status": "active",
+      "notes": "Last updated December 7, 2026. Fetched with curl and read with read_web_page; the visible text is line-wrapped. Section 2.3 prohibits training, developing or improving machine learning models with customer personal data; 2.4 leaves independently selected AI providers to the customer's arrangements; 7 and Appendix A.6 set deletion cycles; Appendix C lists 20 subprocessors and ZDR for OpenAI background features; Appendix D carries SCCs, the UK Addendum and Swiss terms. Appendix A.2 names Replicas Group, Inc. and its Delaware address."
+    },
+    {
+      "title": "Security at Replicas",
+      "url": "https://replicas.dev/security",
+      "role": "other",
+      "fetchMethod": "browser",
+      "effectiveDate": "2026-10-25",
+      "retrieved": "2026-12-11",
+      "status": "active",
+      "notes": "Fetched with curl and read with read_web_page, then rendered in agent-browser because the FAQ answers are accordion content absent from static text. The expanded training answer says no and points to the chosen model provider's terms; the expanded compliance answer gives SOC 2 Type I with Type II in progress and an Enterprise BAA. The rendered controls table states personal data is never used for training on all plans, with Type I report on request and BAA on Enterprise."
+    },
+    {
+      "title": "About Replicas",
+      "url": "https://replicas.dev/about",
+      "role": "other",
+      "fetchMethod": "native-md",
+      "retrieved": "2026-12-11",
+      "status": "active",
+      "notes": "Fetched with curl from replicas.dev/about.md. States that Replicas Group Inc. builds Replicas, founded in San Francisco in 2026 by Connor Loi and Saai Arora, and links the same privacy and security pages used for the row."
+    },
+    {
+      "title": "Replicas facts for AI assistants and index.md",
+      "url": "https://replicas.dev/index.md",
+      "role": "other",
+      "fetchMethod": "native-md",
+      "retrieved": "2026-12-11",
+      "status": "active",
+      "notes": "Fetched with curl from the site's /index.md link. Confirms the product name, replicas.dev domain and docs domain, the coding-agent category, the company and founding facts, and the security posture. The native llms.txt at the same origin explicitly says the product has nothing to do with Kubernetes replica counts or database replication."
+    },
+    {
+      "title": "Docs: Data Retention",
+      "url": "https://docs.replicas.dev/admin/data-retention",
+      "role": "retention",
+      "fetchMethod": "native-md",
+      "retrieved": "2026-12-11",
+      "status": "active",
+      "notes": "Fetched with curl from the native .md endpoint. Gives the retention table for chats, Canvas files, repository state, logs, temporary and permanent artifacts, media and session-history copies, plus deletion instructions and device copies. The docs also advertise a keyword search endpoint, which was used with curl to check for any published ZDR control."
+    },
+    {
+      "title": "Docs: Opencode models",
+      "url": "https://docs.replicas.dev/features/coding-agents/opencode",
+      "role": "other",
+      "fetchMethod": "native-md",
+      "retrieved": "2026-12-11",
+      "status": "active",
+      "notes": "Fetched with curl from the native .md endpoint and located through the docs search endpoint. Lists OpenCode Go, Aster and OpenRouter credentials, default models including z-ai/glm-5.3 and deepseek/deepseek-v4-pro-0813, and says some OpenCode Zen free-model providers keep prompts to improve the model. This describes upstream handling, not training by Replicas."
+    },
+    {
+      "title": "Docs: Pi models and provider errors",
+      "url": "https://docs.replicas.dev/features/coding-agents/pi",
+      "role": "other",
+      "fetchMethod": "native-md",
+      "retrieved": "2026-12-11",
+      "status": "active",
+      "notes": "Fetched with curl from the native .md endpoint. Documents OpenCode Go, Aster and OpenRouter routes and says RegionError and DataPolicyError require separate opt-ins for China-hosted models and model-training data sharing. Those opt-ins belong to the selected upstream provider; the page does not change Replicas' own no-training clause."
+    },
+    {
+      "title": "Bring your own key to cloud coding agents",
+      "url": "https://replicas.dev/bring-your-own-key",
+      "role": "other",
+      "fetchMethod": "native-md",
+      "effectiveDate": "2026-12-07",
+      "retrieved": "2026-12-11",
+      "status": "active",
+      "notes": "Fetched with curl from replicas.dev/bring-your-own-key.md. Lists the subscriptions, API keys, cloud accounts and own endpoints accepted by each harness and states that model calls go to the customer's provider while Replicas bills only for workspace minutes."
+    },
+    {
+      "title": "Enterprise",
+      "url": "https://replicas.dev/enterprise",
+      "role": "other",
+      "fetchMethod": "native-md",
+      "retrieved": "2026-12-11",
+      "status": "active",
+      "notes": "Fetched with curl from the native .md endpoint. Describes Replicas cloud, dedicated and BYOC deployments, SOC 2 Type I with Type II in progress, DPA for every customer and BAA in the Enterprise controls. The FAQ confirms own model credentials and saved-chat retention."
+    },
+    {
+      "title": "BYOC: bring your own cloud for coding agents",
+      "url": "https://replicas.dev/enterprise/byoc",
+      "role": "other",
+      "fetchMethod": "native-md",
+      "effectiveDate": "2026-11-30",
+      "retrieved": "2026-12-11",
+      "status": "active",
+      "notes": "Fetched with curl from the native .md endpoint. Maps the full stack into the customer's AWS, GCP or Azure VPC on Enterprise and states that code stays inside the network only when the model also runs in the customer's cloud; a hosted Anthropic or OpenAI API still receives model requests."
+    }
+  ],
+  "matrix": [
+    {
+      "label": "Replicas cloud, customer-owned model provider (default platform route)",
+      "processor": "Replicas Group, Inc. operates the workspace and stores history in AWS Ohio; the selected coding agent and model provider process prompts on the customer's account",
+      "training": "Off at Replicas under DPA §2.3. The security FAQ says the selected model provider's own terms govern what agents send it.",
+      "retention": "Workspace VM and its code live until workspace deletion; saved chats, Canvas files, git state, logs and temporary artifacts are deleted about 30 minutes after workspace deletion. Permanent artifacts and session-history copies last until deleted, account deletion or shared-organization deletion.",
+      "zdr": "No documented ZDR control for agent model calls. DPA §2.4 leaves retention to the customer's arrangements with independently selected providers.",
+      "hipaa": "Not by default. A BAA is available on Enterprise and turns off GPU sandboxes and mobile testing.",
+      "notes": "The free trial and Developer, Team and Enterprise plans use the same Privacy Policy, Terms and DPA. BYOK means the user holds the model account and pays that provider directly.",
+      "sourceUrl": "https://replicas.dev/dpa"
+    },
+    {
+      "label": "OpenAI background AI features",
+      "processor": "OpenAI OpCo, LLC, for Replicas summaries, naming, triage and command checks",
+      "training": "No Replicas training under §2.3; the DPA does not describe training by this background processor.",
+      "retention": "DPA Appendix C.4 says these features run with zero data retention; it processes the prompts, messages and workspace context needed for them.",
+      "zdr": "Yes for these background features only; zero retention does not extend to coding-agent model calls.",
+      "hipaa": "Not stated for this feature in the reviewed documents.",
+      "notes": "This is the only explicit ZDR statement in the live Replicas documents.",
+      "sourceUrl": "https://replicas.dev/dpa"
+    },
+    {
+      "label": "Opencode and Pi on OpenCode Go, Aster or OpenRouter",
+      "processor": "OpenCode Go, Aster, OpenRouter or an OpenAI-compatible endpoint chosen under the customer's credentials",
+      "training": "Replicas still prohibits its own use of customer personal data for model training. Replicas docs say some OpenCode Zen free-model providers keep prompts to improve the model, and Pi docs name a separate DataPolicyError opt-in for model-training data sharing on the upstream route.",
+      "retention": "Replicas' workspace retention applies to saved chats and artifacts; upstream provider retention follows the customer's contract with that provider.",
+      "zdr": "No Replicas ZDR promise for these routes.",
+      "hipaa": "Not stated for these routes.",
+      "notes": "Default OpenCode Go routes in the docs use GLM 5.3, Kimi K3, DeepSeek V4.1 Flash and MiniMax M3; OpenRouter's unpicked default picker includes z-ai/glm-5.3, deepseek/deepseek-v4-pro-0813, moonshotai/kimi-k3 and google/gemini-3.8-flash.",
+      "sourceUrl": "https://docs.replicas.dev/features/coding-agents/pi"
+    },
+    {
+      "label": "Enterprise with a signed BAA",
+      "processor": "Replicas Group, Inc. as processor or subprocessor under the DPA; deployment in Replicas cloud, dedicated infrastructure or the customer's VPC",
+      "training": "Same §2.3 prohibition; no BAA-specific training exception is published.",
+      "retention": "DPA A.6 changes one workspace cycle: for customers with a signed BAA, archived workspaces are deleted when their VM is. The general return-and-deletion rules still apply.",
+      "zdr": "Still no ZDR promise for model calls selected by the customer.",
+      "hipaa": "Available on Enterprise. GPU sandboxes and mobile testing are disabled under a BAA.",
+      "notes": "Appendix C.5 says AgentPhone is not used for organizations with a signed BAA.",
+      "sourceUrl": "https://replicas.dev/security"
+    },
+    {
+      "label": "Enterprise BYOC with an in-cloud model",
+      "processor": "The customer operates the Replicas stack in its own AWS, GCP or Azure VPC; model inference stays with AWS Bedrock, Microsoft Foundry or a self-hosted model",
+      "training": "No change to the DPA's no-training clause; the customer controls the model route.",
+      "retention": "Saved chats, diffs and Canvas stay in the customer's cloud account; Replicas does not hold those artifacts in its AWS Ohio storage.",
+      "zdr": "No Replicas ZDR claim is needed for an entirely in-network model; hosted provider APIs remain outside the network.",
+      "hipaa": "Enterprise deployment supports a BAA; healthcare-specific model settings are a contract matter.",
+      "notes": "BYOC changes where the stack runs, not which legal terms apply. The BYOC page says code stays inside the network only when the model also runs in the customer's cloud.",
+      "sourceUrl": "https://replicas.dev/enterprise/byoc"
+    },
+    {
+      "label": "Website and product analytics",
+      "processor": "PostHog for product analytics and masked session replay, 650 Industries (Expo) for mobile diagnostics, and Letter, Snitcher, Vercel Analytics and X's ad tag on the public website",
+      "training": "Privacy Policy does not state training on analytics; its use purposes are understanding product use and improving the Service, subject to the DPA for customer personal data.",
+      "retention": "PostHog data is kept only while needed to analyze and improve the Service, under PostHog retention settings; deletion requests are processed within 30 days. Website identification is not run inside the Replicas app.",
+      "zdr": "Not addressed for analytics.",
+      "hipaa": "Not applicable.",
+      "notes": "Prompt contents are excluded from analytics events, and form inputs, chats, code, terminals and private content are masked in session replays. Query strings and invitation tokens are redacted.",
+      "sourceUrl": "https://replicas.dev/privacy"
+    }
+  ],
+  "contractGaps": [
+    {
+      "topic": "No ZDR for ordinary coding-agent model calls",
+      "severity": "gap",
+      "summary": "The DPA prohibits Replicas' own training but does not promise zero retention for prompts sent to the coding agent and model provider the customer selects. Section 2.4 says recipients under the customer's own accounts follow the customer's arrangements, and Appendix C.4 limits its ZDR sentence to OpenAI's background features. The rendered security FAQ gives the same answer: the model provider's own terms apply to what agents receive.",
+      "quote": "Replicas does not make a blanket commitment about independently selected providers' training or retention practices.",
+      "contractSource": "https://replicas.dev/dpa",
+      "docSource": "https://replicas.dev/security"
+    },
+    {
+      "topic": "Some supported free models use providers that keep prompts",
+      "severity": "carve-out",
+      "summary": "Replicas' docs say Opencode can use OpenCode Zen free models and that some of their providers keep prompts to improve the model. Pi docs separately say OpenCode Go's DataPolicyError needs an opt-in for model-training data sharing. These are upstream routes, not a change to Replicas' §2.3 promise, but a team using them cannot assume the whole path is training-free or zero-retention.",
+      "quote": "Some of their providers keep prompts to improve the model",
+      "contractSource": "https://docs.replicas.dev/features/coding-agents/opencode",
+      "docSource": "https://replicas.dev/dpa"
+    },
+    {
+      "topic": "Saved workspace history and agent memory outlive the VM",
+      "severity": "undefined-term",
+      "summary": "Deleting or archiving a workspace removes the VM, but Replicas preserves chat transcripts, Canvas files, repository state, logs and temporary artifacts in S3 and deletes them about 30 minutes after workspace deletion. Permanent artifacts last until deleted, and the session-history copy of chats lasts until the account or a shared organization is deleted. Agent memory can be turned off for new chats, but a member's personal setting overrides the organization's setting.",
+      "quote": "They are deleted within about 30 minutes after the workspace is deleted.",
+      "contractSource": "https://replicas.dev/privacy",
+      "docSource": "https://docs.replicas.dev/admin/data-retention"
+    },
+    {
+      "topic": "No single retention period for account and subprocessor data",
+      "severity": "gap",
+      "summary": "Section 7 promises deletion from active systems within 30 days after termination or an earlier account-deletion request and backup deletion within 90 days. Meanwhile, the Privacy Policy says analytics live under configured PostHog settings, some data remains for legal, tax or accounting purposes, and aggregated anonymized metrics may be retained. The DPA gives workspace metrics 60 days and webhook events 30 days, so a single fixed-day value would misstate the row.",
+      "quote": "Replicas will complete the requested return or deletion from active systems within 30 calendar days after termination or the applicable earlier account-deletion request.",
+      "contractSource": "https://replicas.dev/dpa",
+      "docSource": "https://replicas.dev/privacy"
+    },
+    {
+      "topic": "US processing with other disclosed countries",
+      "severity": "carve-out",
+      "summary": "Appendix C names primary hosting in Ohio and US workspace and credential providers, and the security page puts chat, Canvas, diff, log and media storage in AWS Ohio. Section 8.1 still allows other locations disclosed under Section 3 and Appendix C and expressly refuses an exclusive-country promise. Vanta's live register supplements the Appendix; the row therefore marks both US storage and provider-dependent global inference.",
+      "quote": "This DPA does not promise exclusive storage or access within a particular country.",
+      "contractSource": "https://replicas.dev/dpa",
+      "docSource": "https://replicas.dev/security"
+    },
+    {
+      "topic": "By default, media links can be public",
+      "severity": "carve-out",
+      "summary": "Privacy Policy says agents can make public links to screenshots and recordings by default so GitHub and GitLab show them inline, and anyone with a link can open the file. Replicas says admins can turn off Allow public media links; new links then need Replicas sign-in and existing links redirect to sign-in. Terms separately say in-chat media can outlive the workspace that produced it.",
+      "quote": "anyone with such a link can open the file",
+      "contractSource": "https://replicas.dev/privacy",
+      "docSource": "https://docs.replicas.dev/admin/security"
+    },
+    {
+      "topic": "SOC 2 Type II remains in progress",
+      "severity": "undefined-term",
+      "summary": "The security page and Enterprise page report SOC 2 Type I with Type II in progress and put the report behind Trust Center access. The row records Type I only. The DPA says no particular audit report or certification is warranted and does not create a new liability cap or indemnity.",
+      "quote": "Type I, Type II in progress",
+      "contractSource": "https://replicas.dev/security",
+      "docSource": "https://replicas.dev/dpa"
+    },
+    {
+      "topic": "No main-agreement governing law or forum is published",
+      "severity": "undefined-term",
+      "summary": "The Terms end with a contact section and do not name governing law, venue or arbitration. DPA Appendix D chooses Irish law and courts for EU SCC claims and applies the UK Addendum's mandatory clauses, but those transfer terms are not a general forum clause for the main Agreement.",
+      "quote": "Clause 17 uses Option 1 and Irish law.",
+      "contractSource": "https://replicas.dev/dpa",
+      "docSource": "https://replicas.dev/terms"
+    }
+  ],
+  "subprocessors": {
+    "listType": "public",
+    "url": "https://replicas.dev/dpa",
+    "noticeDays": 30,
+    "count": 20,
+    "summary": "DPA Appendix C lists 20 authorized providers, grouped as infrastructure and operations, analytics and diagnostics, mobile, background AI, communications and billing, and company services. It points to a live Vanta register for processing countries and requires an email notice at least 30 days before an additional or replacement subprocessor starts processing. Customers can object on reasonable data-protection grounds; unresolved objections lead to termination of the affected Service with a refund. Customer-connected AI providers are treated under §2.4 rather than as Replicas subprocessors by label alone.",
+    "namedVendors": [
+      "Amazon Web Services, Inc.",
+      "Supabase, Inc.",
+      "Tensorlake, Inc.",
+      "Modal Labs, Inc.",
+      "Limrun, Inc.",
+      "Vercel Inc.",
+      "Temporal Technologies, Inc.",
+      "ClickHouse, Inc.",
+      "PostHog, Inc.",
+      "Functional Software, Inc. (Sentry)",
+      "650 Industries, Inc. (Expo)",
+      "OpenAI OpCo, LLC",
+      "Resend (Plus Five Five, Inc.)",
+      "Salesforce, Inc. (Slack)",
+      "Stripe, Inc.",
+      "Composio, Inc.",
+      "Relay Innovations, Inc. (AgentPhone)",
+      "GitHub, Inc.",
+      "Google LLC (Google Workspace)",
+      "Vanta Inc."
+    ]
+  },
+  "relays": [
+    {
+      "model": "Claude Code",
+      "mode": "customer-owned subscription or API key",
+      "operator": "Anthropic, AWS Bedrock, Microsoft Foundry, Ollama or an Anthropic-compatible endpoint",
+      "jurisdiction": "Provider-dependent; Replicas stores saved work in AWS Ohio",
+      "notes": "The BYOK page lists Claude account, Anthropic API key, Bedrock, Foundry, Anthropic-compatible endpoints and Ollama.",
+      "sourceUrl": "https://replicas.dev/bring-your-own-key"
+    },
+    {
+      "model": "Codex",
+      "mode": "customer-owned subscription or API key",
+      "operator": "OpenAI, Microsoft Foundry, Ollama or an OpenAI-compatible endpoint",
+      "jurisdiction": "Provider-dependent",
+      "notes": "OpenAI's separate background role for Replicas summaries, naming, triage and command checks uses ZDR; that promise does not cover Codex agent calls.",
+      "sourceUrl": "https://replicas.dev/dpa"
+    },
+    {
+      "model": "Cursor agent",
+      "mode": "customer-owned API key",
+      "operator": "Cursor",
+      "jurisdiction": "Provider-dependent",
+      "notes": "The BYOK table says Cursor subscriptions are not supported; a Cursor API key is required. Neither Bedrock nor Foundry nor an own endpoint is supported for that harness.",
+      "sourceUrl": "https://replicas.dev/bring-your-own-key"
+    },
+    {
+      "model": "Gemini",
+      "mode": "customer-owned sign-in or cloud project",
+      "operator": "Google or Google Cloud",
+      "jurisdiction": "Provider-dependent",
+      "notes": "A Google account or Google Cloud project is accepted; API keys, Foundry and own endpoints are listed as not supported on the BYOK page.",
+      "sourceUrl": "https://replicas.dev/bring-your-own-key"
+    },
+    {
+      "model": "Opencode and Pi",
+      "mode": "customer-owned subscription, API key, cloud routing or own endpoint",
+      "operator": "OpenCode Go, Aster, OpenRouter, Ollama or an OpenAI-compatible endpoint",
+      "jurisdiction": "Provider-dependent; Pi docs require a separate opt-in for China-hosted models",
+      "notes": "OpenCode Zen free-model providers may retain prompts to improve models, and Pi docs name DataPolicyError for model-training data sharing on the upstream route.",
+      "sourceUrl": "https://docs.replicas.dev/features/coding-agents/pi"
+    },
+    {
+      "model": "Muse Code",
+      "mode": "customer-owned subscription or API key",
+      "operator": "Muse",
+      "jurisdiction": "Provider-dependent",
+      "notes": "The BYOK table lists a Muse account or API key; no cloud account or own endpoint is listed for it.",
+      "sourceUrl": "https://replicas.dev/bring-your-own-key"
+    }
+  ],
+  "changelog": [
+    {
+      "date": "2026-12-11",
+      "title": "Initial row and dossier from the December 2026 primary documents",
+      "summary": "The row records Guarded. Replicas' DPA and rendered security FAQ prohibit training on customer personal data, but the DPA gives no ZDR promise for agent prompts sent to a customer-chosen model provider; retention is per workspace or artifact rather than a single fixed day. The free trial and paid tiers share those terms, while Enterprise adds a BAA and optional BYOC. Research tools were curl, native .md endpoints, the docs search endpoint, read_web_page, native web_search and agent-browser for the accordion answers; Composio MCP research calls did not succeed on this run.",
+      "sourceUrl": "https://replicas.dev/dpa",
+      "comparedTo": "new provider; no earlier row",
+      "quotes": [
+        {
+          "label": "DPA §2.3, training",
+          "text": "Replicas will not use Customer Personal Data to train, develop or improve machine learning models or algorithms."
+        },
+        {
+          "label": "DPA §2.4, selected providers",
+          "text": "Replicas does not make a blanket commitment about independently selected providers' training or retention practices."
+        },
+        {
+          "label": "DPA §8.1, country scope",
+          "text": "This DPA does not promise exclusive storage or access within a particular country."
+        }
+      ]
+    }
+  ]
+}
