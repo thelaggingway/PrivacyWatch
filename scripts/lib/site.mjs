@@ -12,6 +12,7 @@ import {
   SITE, RATING, STYLE, THEME_SCRIPT, THEME_JS, HEADER,
   escapeHtml, plainEnglish, formatDate, jsonLd, GAP_SEVERITY, LIST_TYPE_LABEL,
 } from './briefs.mjs';
+import { socialMeta, selectDirectoryCard, DEFAULT_DIRECTORY_CARD } from './social.mjs';
 
 export const CATEGORY_ORDER = ['US Frontier', 'Chinese', 'Inference', 'Coding Tools'];
 
@@ -95,17 +96,18 @@ function logo(name) {
     : '<span class="fam-logo" aria-hidden="true"></span>';
 }
 
-function pageHead({ title, description, canonical, extra = '' }) {
+function pageHead({
+  site, title, description, canonical,
+  imagePath = DEFAULT_DIRECTORY_CARD.imagePath,
+  imageAlt = DEFAULT_DIRECTORY_CARD.imageAlt,
+  extra = '',
+}) {
   return `  <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>${escapeHtml(title)}</title>
   <meta name="description" content="${attr(description)}" />
   <link rel="canonical" href="${attr(canonical)}" />
-  <meta property="og:title" content="${attr(title)}" />
-  <meta property="og:description" content="${attr(description)}" />
-  <meta property="og:type" content="website" />
-  <meta property="og:url" content="${attr(canonical)}" />
-  <meta name="twitter:card" content="summary" />
+${socialMeta({ title, description, canonical, site, imagePath, imageAlt })}
   <meta name="theme-color" content="#F8F5F0" />
   <link rel="describedby" href="/llms.txt" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -195,6 +197,7 @@ function familyHtml(fam) {
 
 export function renderHome(providers, meta = {}) {
   const site = meta.site || SITE;
+  const card = meta.directoryCard || selectDirectoryCard(providers);
   const fams = families(providers);
   const providerCount = new Set(providers.map((p) => p.name)).size;
   const cats = CATEGORY_ORDER.filter((c) => fams.some((f) => f.category === c));
@@ -230,9 +233,12 @@ export function renderHome(providers, meta = {}) {
 <html lang="en" data-theme="light">
 <head>
 ${pageHead({
+    site,
     title: 'PrivacyWatch — LLM Data Privacy Tracker',
     description,
     canonical: `${site}/`,
+    imagePath: card.imagePath,
+    imageAlt: card.imageAlt,
     extra: `  <link rel="alternate" type="text/markdown" href="/llms.txt" />
   <link rel="alternate" type="application/json" href="/providers.json" />
   <script type="application/ld+json">${jsonLd(ld)}</script>`,
@@ -338,10 +344,11 @@ ${THEME_JS}
 
 export function renderNotFound(meta = {}) {
   const site = meta.site || SITE;
+  const card = meta.directoryCard || DEFAULT_DIRECTORY_CARD;
   return `<!DOCTYPE html>
 <html lang="en" data-theme="light">
 <head>
-${pageHead({ title: 'Not found — PrivacyWatch', description: 'This page does not exist.', canonical: `${site}/`, extra: '  <meta name="robots" content="noindex" />' })}
+${pageHead({ site, title: 'Not found — PrivacyWatch', description: 'This page does not exist.', canonical: `${site}/`, imagePath: card.imagePath, imageAlt: card.imageAlt, extra: '  <meta name="robots" content="noindex" />' })}
 ${THEME_SCRIPT}
 ${STYLE}
 </head>
