@@ -4,10 +4,15 @@ import path from 'path';
 import { fileURLToPath } from 'url';
 import { buildManifest } from './lib/manifest.mjs';
 import { logoMap } from './lib/logos.mjs';
-import { renderBrief, renderSitemap } from './lib/briefs.mjs';
+import { renderBrief, renderSitemap, SITE } from './lib/briefs.mjs';
 import { renderHome, renderNotFound, renderLlmsTxt, renderBriefMarkdown } from './lib/site.mjs';
 import { loadDossiers } from './lib/dossiers.mjs';
 import { renderCard, renderPrintCard, renderLogoPng, printLogoHref, assertWellFormed, SHAPES } from './lib/cards.mjs';
+import { renderCompare } from './lib/compare.mjs';
+import {
+  checkSocialMeta, selectDirectoryCard, applyDirectoryCard,
+  DIRECTORY_CARD_TIERS, OG_IMAGE_COMPARE_PATH, OG_IMAGE_COMPARE_ALT, OG_IMAGE_WIDTH, OG_IMAGE_HEIGHT,
+} from './lib/social.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const root = path.join(__dirname, '..');
@@ -22,7 +27,7 @@ const FILES = [
   '_redirects',
 ];
 
-const DIRS = ['assets', 'api'];
+const DIRS = ['assets', 'api', 'og'];
 
 function copyDir(src, dest) {
   fs.mkdirSync(dest, { recursive: true });
@@ -78,8 +83,17 @@ fs.writeFileSync(specPath, JSON.stringify(spec, null, 2) + '\n');
 
 // Derived watch manifest for the watcher Worker — always in sync with providers.json.
 const providers = dataset.providers || [];
+const directoryCard = selectDirectoryCard(providers);
+if (directoryCard.note) console.log(directoryCard.note);
+if (directoryCard.warning) console.warn(directoryCard.warning);
 const manifest = buildManifest(providers);
 fs.writeFileSync(path.join(dist, 'watch-urls.json'), JSON.stringify(manifest, null, 2) + '\n');
+
+// Static pages carry the directory card; stamp the tier selected for this build.
+for (const file of ['compare.html', 'api-docs.html']) {
+  const filePath = path.join(dist, file);
+  fs.writeFileSync(filePath, applyDirectoryCard(fs.readFileSync(filePath, 'utf-8'), directoryCard, SITE));
+}
 
 // Per-provider brief pages: dist/p/{id}.html, served at /p/{id}.
 const dossiers = loadDossiers(root);
@@ -92,7 +106,7 @@ const briefsDir = path.join(dist, 'p');
 fs.mkdirSync(briefsDir, { recursive: true });
 for (const p of providers) {
   const siblings = siblingsByName.get(p.name) || [];
-  const briefMeta = { lastUpdated: dataset.meta?.lastUpdated, siblings };
+  const briefMeta = { lastUpdated: dataset.meta?.lastUpdated, siblings, directoryCard };
   fs.writeFileSync(path.join(briefsDir, `${p.id}.html`), renderBrief(p, briefMeta, dossiers.get(p.id) ?? null));
   fs.writeFileSync(path.join(briefsDir, `${p.id}.md`), renderBriefMarkdown(p, briefMeta, dossiers.get(p.id) ?? null));
 }
@@ -121,13 +135,67 @@ for (const p of providers) {
 }
 
 // Directory home page, llms.txt and 404, all static so agents read them without JavaScript.
-const siteMeta = { lastUpdated: dataset.meta?.lastUpdated, version: dataset.meta?.version };
+const siteMeta = { lastUpdated: dataset.meta?.lastUpdated, version: dataset.meta?.version, directoryCard };
 fs.writeFileSync(path.join(dist, 'index.html'), renderHome(providers, siteMeta));
 fs.writeFileSync(path.join(dist, '404.html'), renderNotFound(siteMeta));
+
+// Focused ChatGPT vs OpenAI API comparison, generated from the existing dossiers.
+const compareDir = path.join(dist, 'compare');
+fs.mkdirSync(compareDir, { recursive: true });
+fs.writeFileSync(path.join(compareDir, 'chatgpt-vs-api.html'), renderCompare(providers, dossiers, siteMeta));
+
 const llmsIntro = fs.readFileSync(path.join(root, 'llms-intro.md'), 'utf-8');
 fs.writeFileSync(path.join(dist, 'llms.txt'), renderLlmsTxt(providers, siteMeta, llmsIntro));
 
 // Sitemap is generated here so it always covers the tracker plus every brief page.
 fs.writeFileSync(path.join(dist, 'sitemap.xml'), renderSitemap(providers, { lastUpdated: dataset.meta?.lastUpdated }));
 
-console.log(`Built production artifact in dist/ (${FILES.length} files + ${DIRS.length} dirs, home + 404 + llms.txt, ${providers.length} briefs + Markdown twins, ${cardCount} cards, ${dossiers.size} deep dossiers, watch manifest: ${manifest.urls.length} distinct URLs)`);
+// Every server-rendered HTML page must carry one complete social card. This is
+// the build-time SEO guard so a page or static file cannot ship without it.
+function htmlFiles(dir, base = '') {
+  const out = [];
+  for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+    const rel = base ? `${base}/${entry.name}` : entry.name;
+    const full = path.join(dir, entry.name);
+    if (entry.isDirectory()) out.push(...htmlFiles(full, rel));
+    else if (entry.name.endsWith('.html')) out.push(rel);
+  }
+  return out.sort();
+}
+function pngSize(file) {
+  const buf = fs.readFileSync(file);
+  if (buf.length < 24 || buf.toString('ascii', 1, 4) !== 'PNG') return null;
+  return { width: buf.readUInt32BE(16), height: buf.readUInt32BE(20) };
+}
+const socialErrors = [];
+const htmlPages = htmlFiles(dist);
+for (const rel of htmlPages) {
+  const html = fs.readFileSync(path.join(dist, rel), 'utf-8');
+  const expected = rel === 'compare/chatgpt-vs-api.html'
+    ? { imagePath: OG_IMAGE_COMPARE_PATH, imageAlt: OG_IMAGE_COMPARE_ALT }
+    : { imagePath: directoryCard.imagePath, imageAlt: directoryCard.imageAlt };
+  socialErrors.push(...checkSocialMeta(html, {
+    file: rel, site: SITE,
+    expectedImagePath: expected.imagePath,
+    expectedImageAlt: expected.imageAlt,
+  }));
+}
+for (const imagePath of [...DIRECTORY_CARD_TIERS.map((tier) => tier.imagePath), OG_IMAGE_COMPARE_PATH]) {
+  const file = path.join(dist, imagePath.replace(/^\//, ''));
+  if (!fs.existsSync(file)) {
+    socialErrors.push(`missing built preview image ${imagePath}`);
+    continue;
+  }
+  const size = pngSize(file);
+  if (!size) socialErrors.push(`${imagePath} is not a PNG`);
+  else if (size.width !== OG_IMAGE_WIDTH || size.height !== OG_IMAGE_HEIGHT) {
+    socialErrors.push(`${imagePath} is ${size.width}×${size.height}, expected ${OG_IMAGE_WIDTH}×${OG_IMAGE_HEIGHT}`);
+  }
+}
+if (socialErrors.length) {
+  console.error(`❌ social preview check failed (${socialErrors.length} issue(s)):`);
+  for (const error of socialErrors) console.error(' -', error);
+  process.exit(1);
+}
+
+console.log(`Built production artifact in dist/ (${FILES.length} files + ${DIRS.length} dirs, home + 404 + llms.txt, ${providers.length} briefs + Markdown twins, ${cardCount} cards, ${dossiers.size} deep dossiers, ChatGPT comparison, watch manifest: ${manifest.urls.length} distinct URLs, social cards verified for ${htmlPages.length} HTML pages, directory card ${directoryCard.key})`);

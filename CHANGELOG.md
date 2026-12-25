@@ -3,6 +3,16 @@
 All policy changes, new providers, and corrections are logged here.
 Format: `[YYYY-MM-DD] Provider — what changed — source`
 
+## v1.38.0 — 2026-12-25
+
+**Shareable link cards and a ChatGPT vs OpenAI API comparison.** No provider data or ratings change.
+
+- **Tiered directory cards.** Four 1200 × 630 cards choose the highest applicable count tier at build time: 120+/100+, 110+/90+, 100+/80+, and a no-count fallback. The build warns on fallback, notes when the top tier qualifies, stamps static pages with the selected card, and checks the image path and alt text across every HTML page.
+- **Default social cards everywhere.** Every server-rendered page now sends complete Open Graph and Twitter `summary_large_image` tags, including an absolute versioned image URL and matching title, description and alt text.
+- **`/compare/chatgpt-vs-api`.** A new comparison page built from the existing `openai-chatgpt` and `openai-api` dossiers, with switchable plan and API settings panels, training/retention/ZDR/HIPAA details, dated sources, contract gaps and explicit unknowns. It is linked from `/compare`, added to the sitemap, and uses its own card.
+
+Version 1.37.0 → 1.38.0.
+
 ## v1.37.0 — 2026-12-11
 
 **Downloadable one-pager cards.** No provider data or ratings change.

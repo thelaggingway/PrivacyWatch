@@ -6,6 +6,7 @@
 
 import { EVIDENCE_FIELDS } from './v2-fields.mjs';
 import { logoMap } from './logos.mjs';
+import { socialMeta, DEFAULT_DIRECTORY_CARD } from './social.mjs';
 
 export const SITE = 'https://privacywatch.wyrdwerk.com';
 
@@ -649,6 +650,7 @@ function glanceBox(row) {
 
 function head(row, meta) {
   const site = meta.site || SITE;
+  const card = meta.directoryCard || DEFAULT_DIRECTORY_CARD;
   const canonical = `${site}/p/${row.id}`;
   const title = `${row.name} ${row.surface} — privacy brief — PrivacyWatch`;
   const description = `${row.name} ${row.surface}: model training, data retention, zero data retention and processing location, with sources. Last verified ${row.sourceDate}.`;
@@ -657,11 +659,10 @@ function head(row, meta) {
   <title>${escapeHtml(title)}</title>
   <meta name="description" content="${attr(description)}" />
   <link rel="canonical" href="${attr(canonical)}" />
-  <meta property="og:title" content="${attr(title)}" />
-  <meta property="og:description" content="${attr(description)}" />
-  <meta property="og:type" content="article" />
-  <meta property="og:url" content="${attr(canonical)}" />
-  <meta name="twitter:card" content="summary" />
+${socialMeta({
+    title, description, canonical, site, type: 'article',
+    imagePath: card.imagePath, imageAlt: card.imageAlt,
+  })}
   <meta name="theme-color" content="#F8F5F0" />
   <link rel="alternate" type="text/markdown" href="/p/${attr(row.id)}.md" />
   <link rel="alternate" type="application/json" href="/api/v1/providers/${attr(row.id)}" />
@@ -1250,6 +1251,7 @@ export function renderSitemap(providers, meta = {}) {
   const rootLastmod = meta.lastUpdated || '';
   const urls = [`  <url>\n    <loc>${escapeHtml(site)}/</loc>\n    <lastmod>${escapeHtml(rootLastmod)}</lastmod>\n    <changefreq>weekly</changefreq>\n    <priority>1.0</priority>\n  </url>`];
   urls.push(`  <url>\n    <loc>${escapeHtml(site)}/compare</loc>\n    <lastmod>${escapeHtml(rootLastmod)}</lastmod>\n    <changefreq>weekly</changefreq>\n    <priority>0.8</priority>\n  </url>`);
+  urls.push(`  <url>\n    <loc>${escapeHtml(site)}/compare/chatgpt-vs-api</loc>\n    <lastmod>${escapeHtml(rootLastmod)}</lastmod>\n    <changefreq>weekly</changefreq>\n    <priority>0.7</priority>\n  </url>`);
   urls.push(`  <url>\n    <loc>${escapeHtml(site)}/api-docs</loc>\n    <lastmod>${escapeHtml(rootLastmod)}</lastmod>\n    <changefreq>monthly</changefreq>\n    <priority>0.5</priority>\n  </url>`);
   for (const p of providers) {
     urls.push(`  <url>\n    <loc>${escapeHtml(site)}/p/${escapeHtml(p.id)}</loc>\n    <lastmod>${escapeHtml(p.sourceDate || rootLastmod)}</lastmod>\n    <changefreq>monthly</changefreq>\n    <priority>0.6</priority>\n  </url>`);

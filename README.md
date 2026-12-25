@@ -49,6 +49,8 @@ Vocabularies are defined in [`scripts/lib/v2-fields.mjs`](./scripts/lib/v2-field
 
 **For agents:** [/llms.txt](https://privacywatch.wyrdwerk.com/llms.txt) lists every surface with its rating and links to a Markdown copy of each brief at `/p/<id>.md`. Brief pages carry schema.org Dataset JSON-LD and `<link rel="alternate">` tags pointing at their Markdown and JSON forms. All of it is generated at build from `providers.json` and `dossiers/`; only the top of `llms.txt` is hand-written, in `llms-intro.md`.
 
+**Link previews and focused comparison:** every HTML page sends Open Graph and Twitter `summary_large_image` tags with a versioned 1200 × 630 card. The directory card is picked from four count tiers at build time; `/compare/chatgpt-vs-api` has its own card and compares the existing ChatGPT and OpenAI API dossiers with switchable plans and dated sources.
+
 Public dataset: [`providers.json`](./providers.json) · Schema: [`providers.schema.json`](./providers.schema.json) · API: [`/api/v1`](#api) · Licence: CC BY 4.0
 
 **Data sources:** Primary research from provider privacy policies, ToS, DPAs, and API docs — every structured value carries a verbatim evidence quote with its source URL and retrieval date. Cross-referenced with [OpenRouter](https://openrouter.ai)'s curated ToS index. A Cloudflare Worker watches every `sourceUrl` 3× a day and reports detected changes to [issue #2](https://github.com/thelaggingway/PrivacyWatch/issues/2) (see [Contributing data updates](#contributing-data-updates)). Brand marks are local PNGs in `assets/logos/`, refreshed from [Logo.dev](https://www.logo.dev/docs/logo-images/introduction) via `npm run logos` (publishable key, never shipped to the browser).
