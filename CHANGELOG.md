@@ -3,6 +3,17 @@
 All policy changes, new providers, and corrections are logged here.
 Format: `[YYYY-MM-DD] Provider — what changed — source`
 
+## v1.38.1 — 2026-12-25
+
+**Refresh X link cards after 1.38.0.** No provider data or ratings change.
+
+- **New homepage metadata.** `<title>` is now “Who trains on your prompts? | PrivacyWatch”, with “Who trains on your prompts?” as `og:title` and `twitter:title`, and a new description so X sees a changed page.
+- **Fresh image URLs.** All tiered directory cards and the comparison card moved to `-v2` filenames that had never been served, with tier selection unchanged.
+- **TokenWatch tag parity.** Added `og:site_name`, `og:image:type` and `twitter:image:alt` alongside the existing Open Graph and Twitter tags, enforced by the build check.
+- **Single HTML Cache-Control.** `_headers` now gives HTML routes one `Cache-Control: public, max-age=0, must-revalidate` value and keeps separate caching rules for `/assets/*`, `/og/*` and `/cards/*`.
+
+Version 1.38.0 → 1.38.1.
+
 ## v1.38.0 — 2026-12-25
 
 **Shareable link cards and a ChatGPT vs OpenAI API comparison.** No provider data or ratings change.

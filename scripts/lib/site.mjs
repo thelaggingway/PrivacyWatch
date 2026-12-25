@@ -97,7 +97,7 @@ function logo(name) {
 }
 
 function pageHead({
-  site, title, description, canonical,
+  site, title, ogTitle = title, description, canonical,
   imagePath = DEFAULT_DIRECTORY_CARD.imagePath,
   imageAlt = DEFAULT_DIRECTORY_CARD.imageAlt,
   extra = '',
@@ -107,7 +107,7 @@ function pageHead({
   <title>${escapeHtml(title)}</title>
   <meta name="description" content="${attr(description)}" />
   <link rel="canonical" href="${attr(canonical)}" />
-${socialMeta({ title, description, canonical, site, imagePath, imageAlt })}
+${socialMeta({ title, ogTitle, description, canonical, site, imagePath, imageAlt })}
   <meta name="theme-color" content="#F8F5F0" />
   <link rel="describedby" href="/llms.txt" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -202,7 +202,7 @@ export function renderHome(providers, meta = {}) {
   const providerCount = new Set(providers.map((p) => p.name)).size;
   const cats = CATEGORY_ORDER.filter((c) => fams.some((f) => f.category === c));
   const counts = Object.fromEntries(RATING_ORDER.map((r) => [r, providers.filter((p) => p.rating === r).length]));
-  const description = `Who stores your prompts? Who trains on them? ${providerCount} LLM providers and ${providers.length} products, each with an in-depth privacy dossier researched from primary sources.`;
+  const description = `Track model training, data retention, and zero data retention across ${providerCount} LLM providers and ${providers.length} products, with evidence quoted from primary sources.`;
   const ld = {
     '@context': 'https://schema.org',
     '@type': 'Dataset',
@@ -234,7 +234,8 @@ export function renderHome(providers, meta = {}) {
 <head>
 ${pageHead({
     site,
-    title: 'PrivacyWatch — LLM Data Privacy Tracker',
+    title: 'Who trains on your prompts? | PrivacyWatch',
+    ogTitle: 'Who trains on your prompts?',
     description,
     canonical: `${site}/`,
     imagePath: card.imagePath,

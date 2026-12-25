@@ -56,7 +56,7 @@ test('directory card tiers pick the highest tier with both thresholds met, inclu
   assert.equal(today.key, '110-90');
   assert.equal(today.products, 112);
   assert.equal(today.providers, 91);
-  assert.equal(today.imagePath, '/og/og-directory-110-90-v1.png');
+  assert.equal(today.imagePath, '/og/og-directory-110-90-v2.png');
   assert.equal(today.imageAlt, 'PrivacyWatch: Who trains on your prompts? 110+ products · 90+ providers');
   assert.equal(today.note, null);
   assert.equal(today.warning, null);
@@ -73,9 +73,39 @@ test('all four directory card images exist at 1200x630', () => {
   }
 });
 
+test('homepage title and description differ from the pre-refresh card', () => {
+  const html = renderHome(rows, meta);
+  const providers = new Set(rows.map((r) => r.name)).size;
+  assert.ok(html.includes('<title>Who trains on your prompts? | PrivacyWatch</title>'));
+  assert.ok(html.includes('<meta property="og:title" content="Who trains on your prompts?" />'));
+  assert.ok(html.includes('<meta name="twitter:title" content="Who trains on your prompts?" />'));
+  assert.ok(html.includes(`<meta name="description" content="Track model training, data retention, and zero data retention across ${providers} LLM providers and ${rows.length} products, with evidence quoted from primary sources." />`));
+  assert.ok(!html.includes(`Who stores your prompts? Who trains on them? ${providers} LLM providers`));
+});
+
+test('_headers gives HTML routes one Cache-Control value and separate asset caching', () => {
+  const headers = fs.readFileSync(path.join(root, '_headers'), 'utf-8');
+  const blocks = new Map(headers.split(/\n\s*\n/).map((block) => {
+    const lines = block.trim().split('\n');
+    return [lines[0].trim(), lines.slice(1)];
+  }));
+  assert.ok(!blocks.get('/*').some((line) => /^\s*Cache-Control:/i.test(line)), 'global block must not add Cache-Control');
+  for (const route of ['/', '/index.html', '/compare', '/compare.html', '/compare/*', '/api-docs', '/api-docs.html', '/p/*', '/404.html']) {
+    const lines = blocks.get(route);
+    assert.ok(lines, `${route}: missing rule`);
+    const values = lines.filter((line) => /^\s*Cache-Control:/i.test(line));
+    assert.equal(values.length, 1, `${route}: expected one Cache-Control`);
+    assert.match(values[0], /public, max-age=0, must-revalidate/);
+  }
+  for (const route of ['/assets/*', '/og/*', '/cards/*']) {
+    assert.ok(blocks.get(route)?.some((line) => /^\s*Cache-Control:/i.test(line)), `${route}: missing Cache-Control`);
+  }
+});
+
 test('socialMeta emits one complete large-card set with an absolute versioned image URL', () => {
   const html = socialMeta({
-    title: 'Title & test',
+    title: 'Page title',
+    ogTitle: 'Title & test',
     description: 'A "quoted" description',
     canonical: `${SITE}/example`,
     site: SITE,
@@ -83,10 +113,14 @@ test('socialMeta emits one complete large-card set with an absolute versioned im
     imageAlt: DEFAULT_DIRECTORY_CARD.imageAlt,
   });
   assert.ok(html.includes('<meta name="twitter:card" content="summary_large_image" />'));
+  assert.ok(html.includes('<meta property="og:title" content="Title &amp; test" />'));
+  assert.ok(html.includes('<meta name="twitter:title" content="Title &amp; test" />'));
   assert.ok(html.includes(`<meta property="og:image" content="${SITE}${DEFAULT_DIRECTORY_CARD.imagePath}" />`));
   assert.ok(html.includes(`<meta name="twitter:image" content="${SITE}${DEFAULT_DIRECTORY_CARD.imagePath}" />`));
   assert.ok(html.includes(`<meta property="og:image:alt" content="${DEFAULT_DIRECTORY_CARD.imageAlt}" />`));
-  assert.ok(html.includes('content="Title &amp; test"'));
+  assert.ok(html.includes(`<meta name="twitter:image:alt" content="${DEFAULT_DIRECTORY_CARD.imageAlt}" />`));
+  assert.ok(html.includes('<meta property="og:site_name" content="PrivacyWatch" />'));
+  assert.ok(html.includes('<meta property="og:image:type" content="image/png" />'));
   assert.ok(html.includes('content="A &quot;quoted&quot; description"'));
   assert.ok(!html.includes('<meta name="twitter:card" content="summary" />'));
   assert.equal(OG_IMAGE_ALT, 'PrivacyWatch: Who trains on your prompts?');
@@ -95,16 +129,34 @@ test('socialMeta emits one complete large-card set with an absolute versioned im
 test('checkSocialMeta enforces required tags, consistency, absolute image and expected page image and alt', () => {
   const card = selectDirectoryCard(rows);
   const valid = renderHome(rows, meta);
-  assert.deepEqual(checkSocialMeta(valid, {
+  const homeOpts = {
     file: 'index.html', site: SITE,
     expectedImagePath: card.imagePath, expectedImageAlt: card.imageAlt,
-  }), []);
+    expectedTitle: 'Who trains on your prompts? | PrivacyWatch',
+    expectedOgTitle: 'Who trains on your prompts?',
+  };
+  assert.deepEqual(checkSocialMeta(valid, homeOpts), []);
 
   const missingImage = valid.replace(/  <meta name="twitter:image"[^\n]*\n/, '');
-  assert.ok(checkSocialMeta(missingImage, { file: 'x', site: SITE }).some((e) => e.includes('missing twitter:image')));
+  assert.ok(checkSocialMeta(missingImage, homeOpts).some((e) => e.includes('missing twitter:image')));
 
   const missingAlt = valid.replace(/  <meta property="og:image:alt"[^\n]*\n/, '');
-  assert.ok(checkSocialMeta(missingAlt, { file: 'x', site: SITE }).some((e) => e.includes('missing og:image:alt')));
+  assert.ok(checkSocialMeta(missingAlt, homeOpts).some((e) => e.includes('missing og:image:alt')));
+
+  const missingSiteName = valid.replace(/  <meta property="og:site_name"[^\n]*\n/, '');
+  assert.ok(checkSocialMeta(missingSiteName, homeOpts).some((e) => e.includes('missing og:site_name')));
+
+  const missingImageType = valid.replace(/  <meta property="og:image:type"[^\n]*\n/, '');
+  assert.ok(checkSocialMeta(missingImageType, homeOpts).some((e) => e.includes('missing og:image:type')));
+
+  const missingTwitterAlt = valid.replace(/  <meta name="twitter:image:alt"[^\n]*\n/, '');
+  assert.ok(checkSocialMeta(missingTwitterAlt, homeOpts).some((e) => e.includes('missing twitter:image:alt')));
+
+  const wrongTitle = valid.replace('<title>Who trains on your prompts? | PrivacyWatch</title>', '<title>Old title</title>');
+  assert.ok(checkSocialMeta(wrongTitle, homeOpts).some((e) => e.includes('does not match expected title')));
+
+  const wrongOgTitle = valid.replace('<meta property="og:title" content="Who trains on your prompts?"', '<meta property="og:title" content="Old social title"');
+  assert.ok(checkSocialMeta(wrongOgTitle, homeOpts).some((e) => e.includes('does not match expected social title')));
 
   const summary = valid.replace('content="summary_large_image"', 'content="summary"');
   assert.ok(checkSocialMeta(summary, { file: 'x', site: SITE }).some((e) => e.includes('summary_large_image')));
@@ -115,14 +167,14 @@ test('checkSocialMeta enforces required tags, consistency, absolute image and ex
   const wrongPageImage = checkSocialMeta(valid, { file: 'x', site: SITE, expectedImagePath: OG_IMAGE_COMPARE_PATH });
   assert.ok(wrongPageImage.some((e) => e.includes('does not match expected')));
 
-  const wrongAlt = checkSocialMeta(valid, { file: 'x', site: SITE, expectedImageAlt: OG_IMAGE_COMPARE_ALT });
+  const wrongAlt = checkSocialMeta(valid, { ...homeOpts, expectedImageAlt: OG_IMAGE_COMPARE_ALT });
   assert.ok(wrongAlt.some((e) => e.includes('og:image:alt does not match')));
 
   const duplicate = valid.replace('  <meta property="og:image"', `  <meta property="og:image" content="${SITE}${OG_IMAGE_COMPARE_PATH}" />\n  <meta property="og:image"`);
-  assert.ok(checkSocialMeta(duplicate, { file: 'x', site: SITE }).some((e) => e.includes('duplicate og:image')));
+  assert.ok(checkSocialMeta(duplicate, homeOpts).some((e) => e.includes('duplicate og:image')));
 
   const titleMismatch = valid.replace('<meta property="og:title" content="', '<meta property="og:title" content="Wrong — ');
-  assert.ok(checkSocialMeta(titleMismatch, { file: 'x', site: SITE }).some((e) => e.includes('og:title does not match')));
+  assert.ok(checkSocialMeta(titleMismatch, homeOpts).some((e) => e.includes('og:title does not match')));
 });
 
 test('applyDirectoryCard stamps static pages with the selected tier and alt', () => {
@@ -131,10 +183,10 @@ test('applyDirectoryCard stamps static pages with the selected tier and alt', ()
   const stamped = applyDirectoryCard(staticHtml, lowerTier, SITE);
   assert.ok(stamped.includes(`content="${SITE}${lowerTier.imagePath}"`));
   assert.ok(stamped.includes(`content="${lowerTier.imageAlt}"`));
-  assert.ok(!stamped.includes('og-directory-110-90-v1.png'));
+  assert.ok(!stamped.includes('og-directory-110-90-v2.png'));
   const noCount = selectDirectoryCard(makeProviders(99, 79));
   const stampedNoCount = applyDirectoryCard(staticHtml, noCount, SITE);
-  assert.ok(stampedNoCount.includes(`content="${SITE}/og/og-directory-nocount-v1.png"`));
+  assert.ok(stampedNoCount.includes(`content="${SITE}/og/og-directory-nocount-v2.png"`));
   assert.ok(stampedNoCount.includes(`content="${OG_IMAGE_ALT}"`));
 });
 
@@ -142,25 +194,27 @@ test('every generated page and both static pages carry the intended card image a
   const card = selectDirectoryCard(rows);
   const row = rows.find((r) => r.id === 'openai-api');
   const pages = [
-    ['index.html', renderHome(rows, meta), card],
-    ['404.html', renderNotFound({ ...meta, directoryCard: card }), card],
-    ['p.js', renderBrief(row, { ...meta, directoryCard: card }, dossiers.get(row.id)), card],
-    ['compare/chatgpt-vs-api.html', renderCompare(rows, dossiers, { ...meta, directoryCard: card }), { imagePath: OG_IMAGE_COMPARE_PATH, imageAlt: OG_IMAGE_COMPARE_ALT }],
-    ['compare.html', fs.readFileSync(path.join(root, 'compare.html'), 'utf-8'), card],
-    ['api-docs.html', fs.readFileSync(path.join(root, 'api-docs.html'), 'utf-8'), card],
+    { file: 'index.html', html: renderHome(rows, meta), expected: card, expectedTitle: 'Who trains on your prompts? | PrivacyWatch', expectedOgTitle: 'Who trains on your prompts?' },
+    { file: '404.html', html: renderNotFound({ ...meta, directoryCard: card }), expected: card },
+    { file: 'p.js', html: renderBrief(row, { ...meta, directoryCard: card }, dossiers.get(row.id)), expected: card },
+    { file: 'compare/chatgpt-vs-api.html', html: renderCompare(rows, dossiers, { ...meta, directoryCard: card }), expected: { imagePath: OG_IMAGE_COMPARE_PATH, imageAlt: OG_IMAGE_COMPARE_ALT } },
+    { file: 'compare.html', html: fs.readFileSync(path.join(root, 'compare.html'), 'utf-8'), expected: card },
+    { file: 'api-docs.html', html: fs.readFileSync(path.join(root, 'api-docs.html'), 'utf-8'), expected: card },
   ];
-  for (const [file, html, expected] of pages) {
+  for (const { file, html, expected, expectedTitle, expectedOgTitle } of pages) {
     assert.deepEqual(checkSocialMeta(html, {
       file, site: SITE,
       expectedImagePath: expected.imagePath,
       expectedImageAlt: expected.imageAlt,
+      expectedTitle,
+      expectedOgTitle,
     }), [], file);
     assert.ok(html.includes('<meta name="twitter:card" content="summary_large_image" />'), `${file}: large card missing`);
   }
   const compare = renderCompare(rows, dossiers, { ...meta, directoryCard: card });
   assert.ok(compare.includes(OG_IMAGE_COMPARE_PATH), 'comparison page must use its own card');
   assert.ok(!compare.includes(`content="${SITE}${card.imagePath}"`), 'comparison page must not use the default card');
-  for (const [file, html] of pages.filter(([file]) => file !== 'compare/chatgpt-vs-api.html')) {
+  for (const { file, html } of pages.filter((entry) => entry.file !== 'compare/chatgpt-vs-api.html')) {
     assert.ok(!html.includes(OG_IMAGE_COMPARE_PATH), `${file}: must not use the comparison card`);
   }
 });
