@@ -10,6 +10,12 @@
 /index.html
   Cache-Control: public, max-age=0, must-revalidate
 
+/directory
+  Cache-Control: public, max-age=0, must-revalidate
+
+/directory.html
+  Cache-Control: public, max-age=0, must-revalidate
+
 /compare
   Cache-Control: public, max-age=0, must-revalidate
 

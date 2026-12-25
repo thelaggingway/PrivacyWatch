@@ -71,6 +71,7 @@ export function socialMeta({
   ogTitle = title,
   description,
   canonical,
+  ogUrl = canonical,
   site,
   imagePath = DEFAULT_DIRECTORY_CARD.imagePath,
   imageAlt = DEFAULT_DIRECTORY_CARD.imageAlt,
@@ -81,7 +82,7 @@ export function socialMeta({
   <meta property="og:description" content="${attr(description)}" />
   <meta property="og:type" content="${attr(type)}" />
   <meta property="og:site_name" content="${OG_SITE_NAME}" />
-  <meta property="og:url" content="${attr(canonical)}" />
+  <meta property="og:url" content="${attr(ogUrl)}" />
   <meta property="og:image" content="${attr(image)}" />
   <meta property="og:image:type" content="${OG_IMAGE_TYPE}" />
   <meta property="og:image:width" content="${OG_IMAGE_WIDTH}" />
@@ -125,6 +126,7 @@ export function checkSocialMeta(html, {
   expectedImageAlt,
   expectedTitle,
   expectedOgTitle,
+  expectedOgUrl,
 } = {}) {
   const errors = [];
   const { title, entries } = metaEntries(html);
@@ -139,11 +141,12 @@ export function checkSocialMeta(html, {
 
   if (!title) errors.push(`${file}: missing <title>`);
   need('description');
-  for (const key of ['og:title', 'og:description', 'og:type', 'og:site_name', 'og:image', 'og:image:type', 'og:image:alt', 'twitter:card', 'twitter:title', 'twitter:description', 'twitter:image', 'twitter:image:alt']) {
+  for (const key of ['og:title', 'og:description', 'og:type', 'og:site_name', 'og:url', 'og:image', 'og:image:type', 'og:image:alt', 'twitter:card', 'twitter:title', 'twitter:description', 'twitter:image', 'twitter:image:alt']) {
     need(key);
   }
 
   if (expectedTitle !== undefined && title !== attr(expectedTitle)) errors.push(`${file}: <title> does not match expected title`);
+  if (expectedOgUrl !== undefined && get('og:url') !== attr(expectedOgUrl)) errors.push(`${file}: og:url does not match expected URL`);
   if (get('og:site_name') && get('og:site_name') !== OG_SITE_NAME) errors.push(`${file}: og:site_name must be ${OG_SITE_NAME}`);
   if (get('og:image:type') && get('og:image:type') !== OG_IMAGE_TYPE) errors.push(`${file}: og:image:type must be ${OG_IMAGE_TYPE}`);
   if (get('twitter:card') && get('twitter:card') !== 'summary_large_image') {

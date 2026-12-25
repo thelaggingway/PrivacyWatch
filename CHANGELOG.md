@@ -3,6 +3,15 @@
 All policy changes, new providers, and corrections are logged here.
 Format: `[YYYY-MM-DD] Provider — what changed — source`
 
+## v1.38.2 — 2026-12-25
+
+**Clean `/directory` alias for link sharing.** No provider data or ratings change.
+
+- **`/directory`.** Serves the homepage directory content under a clean, query-free URL, with canonical `/` and its own `og:url` (`https://privacywatch.wyrdwerk.com/directory`) so X treats it as a fresh page and shows the current card.
+- **Headers.** Added `/directory` and `/directory.html` to the single `Cache-Control: public, max-age=0, must-revalidate` HTML rules.
+
+Version 1.38.1 → 1.38.2.
+
 ## v1.38.1 — 2026-12-25
 
 **Refresh X link cards after 1.38.0.** No provider data or ratings change.

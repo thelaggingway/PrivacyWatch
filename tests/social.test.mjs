@@ -90,7 +90,7 @@ test('_headers gives HTML routes one Cache-Control value and separate asset cach
     return [lines[0].trim(), lines.slice(1)];
   }));
   assert.ok(!blocks.get('/*').some((line) => /^\s*Cache-Control:/i.test(line)), 'global block must not add Cache-Control');
-  for (const route of ['/', '/index.html', '/compare', '/compare.html', '/compare/*', '/api-docs', '/api-docs.html', '/p/*', '/404.html']) {
+  for (const route of ['/', '/index.html', '/directory', '/directory.html', '/compare', '/compare.html', '/compare/*', '/api-docs', '/api-docs.html', '/p/*', '/404.html']) {
     const lines = blocks.get(route);
     assert.ok(lines, `${route}: missing rule`);
     const values = lines.filter((line) => /^\s*Cache-Control:/i.test(line));
@@ -100,6 +100,23 @@ test('_headers gives HTML routes one Cache-Control value and separate asset cach
   for (const route of ['/assets/*', '/og/*', '/cards/*']) {
     assert.ok(blocks.get(route)?.some((line) => /^\s*Cache-Control:/i.test(line)), `${route}: missing Cache-Control`);
   }
+});
+
+test('clean /directory alias keeps home canonical but gives the card its own og:url', () => {
+  const card = selectDirectoryCard(rows);
+  const html = renderHome(rows, { ...meta, canonical: `${SITE}/`, ogUrl: `${SITE}/directory` });
+  assert.ok(html.includes(`<link rel="canonical" href="${SITE}/" />`));
+  assert.ok(html.includes(`<meta property="og:url" content="${SITE}/directory" />`));
+  assert.ok(html.includes('<title>Who trains on your prompts? | PrivacyWatch</title>'));
+  assert.ok(html.includes('<meta property="og:title" content="Who trains on your prompts?" />'));
+  assert.deepEqual(checkSocialMeta(html, {
+    file: 'directory.html', site: SITE,
+    expectedImagePath: card.imagePath,
+    expectedImageAlt: card.imageAlt,
+    expectedTitle: 'Who trains on your prompts? | PrivacyWatch',
+    expectedOgTitle: 'Who trains on your prompts?',
+    expectedOgUrl: `${SITE}/directory`,
+  }), []);
 });
 
 test('socialMeta emits one complete large-card set with an absolute versioned image URL', () => {
@@ -194,20 +211,22 @@ test('every generated page and both static pages carry the intended card image a
   const card = selectDirectoryCard(rows);
   const row = rows.find((r) => r.id === 'openai-api');
   const pages = [
-    { file: 'index.html', html: renderHome(rows, meta), expected: card, expectedTitle: 'Who trains on your prompts? | PrivacyWatch', expectedOgTitle: 'Who trains on your prompts?' },
+    { file: 'index.html', html: renderHome(rows, meta), expected: card, expectedTitle: 'Who trains on your prompts? | PrivacyWatch', expectedOgTitle: 'Who trains on your prompts?', expectedOgUrl: `${SITE}/` },
+    { file: 'directory.html', html: renderHome(rows, { ...meta, canonical: `${SITE}/`, ogUrl: `${SITE}/directory` }), expected: card, expectedTitle: 'Who trains on your prompts? | PrivacyWatch', expectedOgTitle: 'Who trains on your prompts?', expectedOgUrl: `${SITE}/directory` },
     { file: '404.html', html: renderNotFound({ ...meta, directoryCard: card }), expected: card },
     { file: 'p.js', html: renderBrief(row, { ...meta, directoryCard: card }, dossiers.get(row.id)), expected: card },
     { file: 'compare/chatgpt-vs-api.html', html: renderCompare(rows, dossiers, { ...meta, directoryCard: card }), expected: { imagePath: OG_IMAGE_COMPARE_PATH, imageAlt: OG_IMAGE_COMPARE_ALT } },
     { file: 'compare.html', html: fs.readFileSync(path.join(root, 'compare.html'), 'utf-8'), expected: card },
     { file: 'api-docs.html', html: fs.readFileSync(path.join(root, 'api-docs.html'), 'utf-8'), expected: card },
   ];
-  for (const { file, html, expected, expectedTitle, expectedOgTitle } of pages) {
+  for (const { file, html, expected, expectedTitle, expectedOgTitle, expectedOgUrl } of pages) {
     assert.deepEqual(checkSocialMeta(html, {
       file, site: SITE,
       expectedImagePath: expected.imagePath,
       expectedImageAlt: expected.imageAlt,
       expectedTitle,
       expectedOgTitle,
+      expectedOgUrl,
     }), [], file);
     assert.ok(html.includes('<meta name="twitter:card" content="summary_large_image" />'), `${file}: large card missing`);
   }

@@ -137,6 +137,10 @@ for (const p of providers) {
 // Directory home page, llms.txt and 404, all static so agents read them without JavaScript.
 const siteMeta = { lastUpdated: dataset.meta?.lastUpdated, version: dataset.meta?.version, directoryCard };
 fs.writeFileSync(path.join(dist, 'index.html'), renderHome(providers, siteMeta));
+// Clean alias for sharing: same directory page, canonical home, distinct og:url.
+fs.writeFileSync(path.join(dist, 'directory.html'), renderHome(providers, {
+  ...siteMeta, canonical: `${SITE}/`, ogUrl: `${SITE}/directory`,
+}));
 fs.writeFileSync(path.join(dist, '404.html'), renderNotFound(siteMeta));
 
 // Focused ChatGPT vs OpenAI API comparison, generated from the existing dossiers.
@@ -174,13 +178,14 @@ for (const rel of htmlPages) {
   const expected = rel === 'compare/chatgpt-vs-api.html'
     ? { imagePath: OG_IMAGE_COMPARE_PATH, imageAlt: OG_IMAGE_COMPARE_ALT }
     : { imagePath: directoryCard.imagePath, imageAlt: directoryCard.imageAlt };
-  const homePage = rel === 'index.html';
+  const homePage = rel === 'index.html' || rel === 'directory.html';
   socialErrors.push(...checkSocialMeta(html, {
     file: rel, site: SITE,
     expectedImagePath: expected.imagePath,
     expectedImageAlt: expected.imageAlt,
     expectedTitle: homePage ? 'Who trains on your prompts? | PrivacyWatch' : undefined,
     expectedOgTitle: homePage ? 'Who trains on your prompts?' : undefined,
+    expectedOgUrl: rel === 'index.html' ? `${SITE}/` : rel === 'directory.html' ? `${SITE}/directory` : undefined,
   }));
 }
 for (const imagePath of [...DIRECTORY_CARD_TIERS.map((tier) => tier.imagePath), OG_IMAGE_COMPARE_PATH]) {
