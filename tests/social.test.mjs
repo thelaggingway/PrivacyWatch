@@ -90,7 +90,7 @@ test('_headers gives HTML routes one Cache-Control value and separate asset cach
     return [lines[0].trim(), lines.slice(1)];
   }));
   assert.ok(!blocks.get('/*').some((line) => /^\s*Cache-Control:/i.test(line)), 'global block must not add Cache-Control');
-  for (const route of ['/', '/index.html', '/directory', '/directory.html', '/compare', '/compare.html', '/compare/*', '/api-docs', '/api-docs.html', '/p/*', '/404.html']) {
+  for (const route of ['/', '/index.html', '/directory', '/directory.html', '/ai-privacy', '/ai-privacy.html', '/compare', '/compare.html', '/compare/*', '/api-docs', '/api-docs.html', '/p/*', '/404.html']) {
     const lines = blocks.get(route);
     assert.ok(lines, `${route}: missing rule`);
     const values = lines.filter((line) => /^\s*Cache-Control:/i.test(line));
@@ -102,21 +102,23 @@ test('_headers gives HTML routes one Cache-Control value and separate asset cach
   }
 });
 
-test('clean /directory alias keeps home canonical but gives the card its own og:url', () => {
+test('clean share aliases keep home canonical but give the card their own og:url', () => {
   const card = selectDirectoryCard(rows);
-  const html = renderHome(rows, { ...meta, canonical: `${SITE}/`, ogUrl: `${SITE}/directory` });
-  assert.ok(html.includes(`<link rel="canonical" href="${SITE}/" />`));
-  assert.ok(html.includes(`<meta property="og:url" content="${SITE}/directory" />`));
-  assert.ok(html.includes('<title>Who trains on your prompts? | PrivacyWatch</title>'));
-  assert.ok(html.includes('<meta property="og:title" content="Who trains on your prompts?" />'));
-  assert.deepEqual(checkSocialMeta(html, {
-    file: 'directory.html', site: SITE,
-    expectedImagePath: card.imagePath,
-    expectedImageAlt: card.imageAlt,
-    expectedTitle: 'Who trains on your prompts? | PrivacyWatch',
-    expectedOgTitle: 'Who trains on your prompts?',
-    expectedOgUrl: `${SITE}/directory`,
-  }), []);
+  for (const [file, path] of [['directory.html', '/directory'], ['ai-privacy.html', '/ai-privacy']]) {
+    const html = renderHome(rows, { ...meta, canonical: `${SITE}/`, ogUrl: `${SITE}${path}` });
+    assert.ok(html.includes(`<link rel="canonical" href="${SITE}/" />`), `${file}: canonical`);
+    assert.ok(html.includes(`<meta property="og:url" content="${SITE}${path}" />`), `${file}: og:url`);
+    assert.ok(html.includes('<title>Who trains on your prompts? | PrivacyWatch</title>'));
+    assert.ok(html.includes('<meta property="og:title" content="Who trains on your prompts?" />'));
+    assert.deepEqual(checkSocialMeta(html, {
+      file, site: SITE,
+      expectedImagePath: card.imagePath,
+      expectedImageAlt: card.imageAlt,
+      expectedTitle: 'Who trains on your prompts? | PrivacyWatch',
+      expectedOgTitle: 'Who trains on your prompts?',
+      expectedOgUrl: `${SITE}${path}`,
+    }), [], file);
+  }
 });
 
 test('socialMeta emits one complete large-card set with an absolute versioned image URL', () => {
@@ -213,6 +215,7 @@ test('every generated page and both static pages carry the intended card image a
   const pages = [
     { file: 'index.html', html: renderHome(rows, meta), expected: card, expectedTitle: 'Who trains on your prompts? | PrivacyWatch', expectedOgTitle: 'Who trains on your prompts?', expectedOgUrl: `${SITE}/` },
     { file: 'directory.html', html: renderHome(rows, { ...meta, canonical: `${SITE}/`, ogUrl: `${SITE}/directory` }), expected: card, expectedTitle: 'Who trains on your prompts? | PrivacyWatch', expectedOgTitle: 'Who trains on your prompts?', expectedOgUrl: `${SITE}/directory` },
+    { file: 'ai-privacy.html', html: renderHome(rows, { ...meta, canonical: `${SITE}/`, ogUrl: `${SITE}/ai-privacy` }), expected: card, expectedTitle: 'Who trains on your prompts? | PrivacyWatch', expectedOgTitle: 'Who trains on your prompts?', expectedOgUrl: `${SITE}/ai-privacy` },
     { file: '404.html', html: renderNotFound({ ...meta, directoryCard: card }), expected: card },
     { file: 'p.js', html: renderBrief(row, { ...meta, directoryCard: card }, dossiers.get(row.id)), expected: card },
     { file: 'compare/chatgpt-vs-api.html', html: renderCompare(rows, dossiers, { ...meta, directoryCard: card }), expected: { imagePath: OG_IMAGE_COMPARE_PATH, imageAlt: OG_IMAGE_COMPARE_ALT } },

@@ -3,6 +3,14 @@
 All policy changes, new providers, and corrections are logged here.
 Format: `[YYYY-MM-DD] Provider — what changed — source`
 
+## v1.38.3 — 2026-12-25
+
+**Fresh clean share alias for X cards.** No provider data or ratings change.
+
+- Added a second clean alias file for link sharing, with canonical `/` and its own `og:url`, plus single HTML `Cache-Control` rules. The exact URL is intentionally not repeated here before deployment.
+
+Version 1.38.2 → 1.38.3.
+
 ## v1.38.2 — 2026-12-25
 
 **Clean `/directory` alias for link sharing.** No provider data or ratings change.
