@@ -97,7 +97,7 @@ function logo(name) {
 }
 
 function pageHead({
-  site, title, ogTitle = title, description, canonical,
+  site, title, ogTitle = title, description, canonical, ogUrl = canonical,
   imagePath = DEFAULT_DIRECTORY_CARD.imagePath,
   imageAlt = DEFAULT_DIRECTORY_CARD.imageAlt,
   extra = '',
@@ -107,7 +107,7 @@ function pageHead({
   <title>${escapeHtml(title)}</title>
   <meta name="description" content="${attr(description)}" />
   <link rel="canonical" href="${attr(canonical)}" />
-${socialMeta({ title, ogTitle, description, canonical, site, imagePath, imageAlt })}
+${socialMeta({ title, ogTitle, description, canonical, ogUrl, site, imagePath, imageAlt })}
   <meta name="theme-color" content="#F8F5F0" />
   <link rel="describedby" href="/llms.txt" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -197,6 +197,8 @@ function familyHtml(fam) {
 
 export function renderHome(providers, meta = {}) {
   const site = meta.site || SITE;
+  const canonical = meta.canonical || `${site}/`;
+  const ogUrl = meta.ogUrl || canonical;
   const card = meta.directoryCard || selectDirectoryCard(providers);
   const fams = families(providers);
   const providerCount = new Set(providers.map((p) => p.name)).size;
@@ -208,7 +210,7 @@ export function renderHome(providers, meta = {}) {
     '@type': 'Dataset',
     name: 'PrivacyWatch — LLM Data Privacy Tracker',
     description: `Data privacy, retention, and model training policies for ${providers.length} provider surfaces across ${cats.length} categories (${cats.join(', ')}). Tracks training use, retention, zero data retention, and data location, with verbatim evidence quotes.`,
-    url: `${site}/`,
+    url: canonical,
     dateModified: meta.lastUpdated,
     version: meta.version,
     keywords: ['LLM', 'AI', 'data retention', 'privacy', 'training data', 'ZDR', 'model training'],
@@ -237,7 +239,8 @@ ${pageHead({
     title: 'Who trains on your prompts? | PrivacyWatch',
     ogTitle: 'Who trains on your prompts?',
     description,
-    canonical: `${site}/`,
+    canonical,
+    ogUrl,
     imagePath: card.imagePath,
     imageAlt: card.imageAlt,
     extra: `  <link rel="alternate" type="text/markdown" href="/llms.txt" />
