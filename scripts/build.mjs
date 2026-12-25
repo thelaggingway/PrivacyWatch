@@ -27,6 +27,11 @@ const FILES = [
   '_redirects',
 ];
 
+const HOME_ALIASES = [
+  { file: 'directory.html', path: '/directory' },
+  { file: 'ai-privacy.html', path: '/ai-privacy' },
+];
+
 const DIRS = ['assets', 'api', 'og'];
 
 function copyDir(src, dest) {
@@ -137,10 +142,12 @@ for (const p of providers) {
 // Directory home page, llms.txt and 404, all static so agents read them without JavaScript.
 const siteMeta = { lastUpdated: dataset.meta?.lastUpdated, version: dataset.meta?.version, directoryCard };
 fs.writeFileSync(path.join(dist, 'index.html'), renderHome(providers, siteMeta));
-// Clean alias for sharing: same directory page, canonical home, distinct og:url.
-fs.writeFileSync(path.join(dist, 'directory.html'), renderHome(providers, {
-  ...siteMeta, canonical: `${SITE}/`, ogUrl: `${SITE}/directory`,
-}));
+// Clean aliases for sharing: same directory page, canonical home, distinct og:url.
+for (const alias of HOME_ALIASES) {
+  fs.writeFileSync(path.join(dist, alias.file), renderHome(providers, {
+    ...siteMeta, canonical: `${SITE}/`, ogUrl: `${SITE}${alias.path}`,
+  }));
+}
 fs.writeFileSync(path.join(dist, '404.html'), renderNotFound(siteMeta));
 
 // Focused ChatGPT vs OpenAI API comparison, generated from the existing dossiers.
@@ -178,14 +185,15 @@ for (const rel of htmlPages) {
   const expected = rel === 'compare/chatgpt-vs-api.html'
     ? { imagePath: OG_IMAGE_COMPARE_PATH, imageAlt: OG_IMAGE_COMPARE_ALT }
     : { imagePath: directoryCard.imagePath, imageAlt: directoryCard.imageAlt };
-  const homePage = rel === 'index.html' || rel === 'directory.html';
+  const alias = HOME_ALIASES.find((candidate) => candidate.file === rel);
+  const homePage = rel === 'index.html' || Boolean(alias);
   socialErrors.push(...checkSocialMeta(html, {
     file: rel, site: SITE,
     expectedImagePath: expected.imagePath,
     expectedImageAlt: expected.imageAlt,
     expectedTitle: homePage ? 'Who trains on your prompts? | PrivacyWatch' : undefined,
     expectedOgTitle: homePage ? 'Who trains on your prompts?' : undefined,
-    expectedOgUrl: rel === 'index.html' ? `${SITE}/` : rel === 'directory.html' ? `${SITE}/directory` : undefined,
+    expectedOgUrl: rel === 'index.html' ? `${SITE}/` : alias ? `${SITE}${alias.path}` : undefined,
   }));
 }
 for (const imagePath of [...DIRECTORY_CARD_TIERS.map((tier) => tier.imagePath), OG_IMAGE_COMPARE_PATH]) {

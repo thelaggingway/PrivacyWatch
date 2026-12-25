@@ -16,6 +16,12 @@
 /directory.html
   Cache-Control: public, max-age=0, must-revalidate
 
+/ai-privacy
+  Cache-Control: public, max-age=0, must-revalidate
+
+/ai-privacy.html
+  Cache-Control: public, max-age=0, must-revalidate
+
 /compare
   Cache-Control: public, max-age=0, must-revalidate
 
