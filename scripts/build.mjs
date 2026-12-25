@@ -174,10 +174,13 @@ for (const rel of htmlPages) {
   const expected = rel === 'compare/chatgpt-vs-api.html'
     ? { imagePath: OG_IMAGE_COMPARE_PATH, imageAlt: OG_IMAGE_COMPARE_ALT }
     : { imagePath: directoryCard.imagePath, imageAlt: directoryCard.imageAlt };
+  const homePage = rel === 'index.html';
   socialErrors.push(...checkSocialMeta(html, {
     file: rel, site: SITE,
     expectedImagePath: expected.imagePath,
     expectedImageAlt: expected.imageAlt,
+    expectedTitle: homePage ? 'Who trains on your prompts? | PrivacyWatch' : undefined,
+    expectedOgTitle: homePage ? 'Who trains on your prompts?' : undefined,
   }));
 }
 for (const imagePath of [...DIRECTORY_CARD_TIERS.map((tier) => tier.imagePath), OG_IMAGE_COMPARE_PATH]) {

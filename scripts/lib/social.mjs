@@ -2,9 +2,11 @@
 // that enforces it. X's crawler does not run JavaScript, so these tags must be
 // in the server-rendered head.
 
+export const OG_SITE_NAME = 'PrivacyWatch';
+export const OG_IMAGE_TYPE = 'image/png';
 export const OG_IMAGE_WIDTH = 1200;
 export const OG_IMAGE_HEIGHT = 630;
-export const OG_IMAGE_COMPARE_PATH = '/og/og-chatgpt-vs-api-v1.png';
+export const OG_IMAGE_COMPARE_PATH = '/og/og-chatgpt-vs-api-v2.png';
 export const OG_IMAGE_COMPARE_ALT = 'PrivacyWatch: ChatGPT vs OpenAI API — Which uses your chats to train models?';
 export const OG_IMAGE_ALT = 'PrivacyWatch: Who trains on your prompts?';
 
@@ -14,22 +16,22 @@ export const OG_IMAGE_ALT = 'PrivacyWatch: Who trains on your prompts?';
 export const DIRECTORY_CARD_TIERS = [
   {
     key: '120-100', minProducts: 120, minProviders: 100,
-    imagePath: '/og/og-directory-120-100-v1.png',
+    imagePath: '/og/og-directory-120-100-v2.png',
     imageAlt: `${OG_IMAGE_ALT} 120+ products · 100+ providers`,
   },
   {
     key: '110-90', minProducts: 110, minProviders: 90,
-    imagePath: '/og/og-directory-110-90-v1.png',
+    imagePath: '/og/og-directory-110-90-v2.png',
     imageAlt: `${OG_IMAGE_ALT} 110+ products · 90+ providers`,
   },
   {
     key: '100-80', minProducts: 100, minProviders: 80,
-    imagePath: '/og/og-directory-100-80-v1.png',
+    imagePath: '/og/og-directory-100-80-v2.png',
     imageAlt: `${OG_IMAGE_ALT} 100+ products · 80+ providers`,
   },
   {
     key: 'nocount', minProducts: 0, minProviders: 0,
-    imagePath: '/og/og-directory-nocount-v1.png',
+    imagePath: '/og/og-directory-nocount-v2.png',
     imageAlt: OG_IMAGE_ALT,
   },
 ];
@@ -66,6 +68,7 @@ const attr = (value) => String(value ?? '').replace(/[&<>"']/g, (c) => ESCAPES[c
 
 export function socialMeta({
   title,
+  ogTitle = title,
   description,
   canonical,
   site,
@@ -74,28 +77,32 @@ export function socialMeta({
   type = 'website',
 }) {
   const image = /^https?:\/\//.test(imagePath) ? imagePath : `${site}${imagePath}`;
-  return `  <meta property="og:title" content="${attr(title)}" />
+  return `  <meta property="og:title" content="${attr(ogTitle)}" />
   <meta property="og:description" content="${attr(description)}" />
   <meta property="og:type" content="${attr(type)}" />
+  <meta property="og:site_name" content="${OG_SITE_NAME}" />
   <meta property="og:url" content="${attr(canonical)}" />
   <meta property="og:image" content="${attr(image)}" />
+  <meta property="og:image:type" content="${OG_IMAGE_TYPE}" />
   <meta property="og:image:width" content="${OG_IMAGE_WIDTH}" />
   <meta property="og:image:height" content="${OG_IMAGE_HEIGHT}" />
   <meta property="og:image:alt" content="${attr(imageAlt)}" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="${attr(title)}" />
+  <meta name="twitter:title" content="${attr(ogTitle)}" />
   <meta name="twitter:description" content="${attr(description)}" />
-  <meta name="twitter:image" content="${attr(image)}" />`;
+  <meta name="twitter:image" content="${attr(image)}" />
+  <meta name="twitter:image:alt" content="${attr(imageAlt)}" />`;
 }
 
 // Static HTML pages carry the current directory-card URL and alt; stamp them
 // with the tier selected for this build so every page matches the dataset.
 export function applyDirectoryCard(html, card, site = 'https://privacywatch.wyrdwerk.com') {
   const escapedSite = site.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-  const pathRe = new RegExp(`${escapedSite}/og/og-directory-(?:100-80|110-90|120-100|nocount)-v1\\.png`, 'g');
+  const pathRe = new RegExp(`${escapedSite}/og/og-directory-(?:100-80|110-90|120-100|nocount)-v\\d+\\.png`, 'g');
   return html
     .replace(pathRe, `${site}${card.imagePath}`)
-    .replace(/<meta property="og:image:alt" content="[^"]*" \/>/g, `<meta property="og:image:alt" content="${attr(card.imageAlt)}" />`);
+    .replace(/<meta property="og:image:alt" content="[^"]*" \/>/g, `<meta property="og:image:alt" content="${attr(card.imageAlt)}" />`)
+    .replace(/<meta name="twitter:image:alt" content="[^"]*" \/>/g, `<meta name="twitter:image:alt" content="${attr(card.imageAlt)}" />`);
 }
 
 function metaEntries(html) {
@@ -116,6 +123,8 @@ export function checkSocialMeta(html, {
   site = 'https://privacywatch.wyrdwerk.com',
   expectedImagePath,
   expectedImageAlt,
+  expectedTitle,
+  expectedOgTitle,
 } = {}) {
   const errors = [];
   const { title, entries } = metaEntries(html);
@@ -130,20 +139,30 @@ export function checkSocialMeta(html, {
 
   if (!title) errors.push(`${file}: missing <title>`);
   need('description');
-  for (const key of ['og:title', 'og:description', 'og:image', 'og:image:alt', 'twitter:card', 'twitter:title', 'twitter:description', 'twitter:image']) {
+  for (const key of ['og:title', 'og:description', 'og:type', 'og:site_name', 'og:image', 'og:image:type', 'og:image:alt', 'twitter:card', 'twitter:title', 'twitter:description', 'twitter:image', 'twitter:image:alt']) {
     need(key);
   }
 
+  if (expectedTitle !== undefined && title !== attr(expectedTitle)) errors.push(`${file}: <title> does not match expected title`);
+  if (get('og:site_name') && get('og:site_name') !== OG_SITE_NAME) errors.push(`${file}: og:site_name must be ${OG_SITE_NAME}`);
+  if (get('og:image:type') && get('og:image:type') !== OG_IMAGE_TYPE) errors.push(`${file}: og:image:type must be ${OG_IMAGE_TYPE}`);
   if (get('twitter:card') && get('twitter:card') !== 'summary_large_image') {
     errors.push(`${file}: twitter:card must be summary_large_image`);
   }
-  if (title && get('og:title') && get('og:title') !== title) errors.push(`${file}: og:title does not match <title>`);
-  if (title && get('twitter:title') && get('twitter:title') !== title) errors.push(`${file}: twitter:title does not match <title>`);
+  const ogTitle = get('og:title');
+  if (ogTitle && get('twitter:title') && get('twitter:title') !== ogTitle) errors.push(`${file}: twitter:title does not match og:title`);
+  if (expectedOgTitle !== undefined) {
+    if (ogTitle !== attr(expectedOgTitle)) errors.push(`${file}: og:title does not match expected social title`);
+  } else if (title && ogTitle && ogTitle !== title) {
+    errors.push(`${file}: og:title does not match <title>`);
+  }
   const description = get('description');
   if (description && get('og:description') && get('og:description') !== description) errors.push(`${file}: og:description does not match meta description`);
   if (description && get('twitter:description') && get('twitter:description') !== description) errors.push(`${file}: twitter:description does not match meta description`);
 
-  if (expectedImageAlt !== undefined && get('og:image:alt') && get('og:image:alt') !== attr(expectedImageAlt)) {
+  const imageAlt = get('og:image:alt');
+  if (imageAlt && get('twitter:image:alt') && get('twitter:image:alt') !== imageAlt) errors.push(`${file}: twitter:image:alt does not match og:image:alt`);
+  if (expectedImageAlt !== undefined && imageAlt && imageAlt !== attr(expectedImageAlt)) {
     errors.push(`${file}: og:image:alt does not match expected image`);
   }
 
