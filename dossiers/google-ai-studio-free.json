@@ -1,0 +1,101 @@
+{
+  "providerId": "google-ai-studio-free",
+  "lastUpdated": "2026-12-29",
+  "summary": "Before pasting code into AI Studio, check the account and the country, not just the price. Under the unpaid developer terms, Google uses inputs and responses to improve products and machine learning technologies. Reviewers can read and annotate the material after Google disconnects it from the account, API key and project. That step does not remove secrets written into the prompt itself. Google explicitly warns against sending sensitive, confidential or personal information. A free interaction can instead receive paid data treatment because of the user's location, Workspace account or Cloud Billing access. That changes the improvement rule without promising immediate deletion. The unpaid terms give no general lifetime for ordinary prompts. Tuning and grounding have separate rules, and the consumer Gemini app's history controls do not govern this developer service.",
+  "keyPoints": [
+    "Google uses unpaid inputs and replies to improve its products. People may review them. Keep secrets and personal data out.",
+    "The EEA, UK and Switzerland get paid data terms even on free quota. Billing access or Workspace enterprise can also change AI Studio coverage.",
+    "Search and Maps grounding store content for 30 days. That is not a deletion deadline for every prompt."
+  ],
+  "corporate": {
+    "entity": "Google LLC under the Google APIs Terms, unless additional terms specify otherwise",
+    "jurisdiction": "United States",
+    "address": "1600 Amphitheatre Parkway, Mountain View, California 94043, United States",
+    "governingLaw": "California, subject to the government exceptions in the API Terms",
+    "disputeResolution": "State or federal courts in Santa Clara County, California, subject to the same exceptions"
+  },
+  "sources": [
+    {
+      "title": "Gemini API Additional Terms of Service: unpaid use, regional exceptions and tuning",
+      "url": "https://aistudio.google.com/docs/terms",
+      "role": "terms",
+      "fetchMethod": "browser",
+      "effectiveDate": "2026-03-23",
+      "retrieved": "2026-12-29"
+    },
+    {
+      "title": "Gemini API: zero data retention and feature storage",
+      "url": "https://aistudio.google.com/docs/zdr",
+      "role": "zdr",
+      "fetchMethod": "browser",
+      "retrieved": "2026-12-29"
+    },
+    {
+      "title": "Google APIs Terms of Service: contracting party and dispute rules",
+      "url": "https://developers.google.com/terms",
+      "role": "terms",
+      "fetchMethod": "browser",
+      "retrieved": "2026-12-29"
+    }
+  ],
+  "matrix": [
+    {
+      "label": "Unpaid AI Studio prompt or Gemini API quota",
+      "processor": "Google; human reviewers may see inputs and outputs",
+      "training": "Product and machine learning improvement permitted. The terms do not say every prompt enters a training run.",
+      "retention": "No general expiry in the unpaid clause.",
+      "zdr": "No guaranteed ZDR",
+      "sourceUrl": "https://aistudio.google.com/docs/terms"
+    },
+    {
+      "label": "Free use in the EEA, Switzerland or UK",
+      "processor": "Google",
+      "training": "Paid data-use rules exclude product improvement with prompts and replies.",
+      "retention": "Paid rules still allow abuse logging for a limited period without a numerical cap.",
+      "zdr": "The exception changes data use, not the guarantee of deletion.",
+      "sourceUrl": "https://aistudio.google.com/docs/terms"
+    },
+    {
+      "label": "Tuning uploads",
+      "processor": "Google",
+      "training": "Only for the requested tuning purpose, including re-tuning when supported models change.",
+      "retention": "May stay with the tuned model. Deleting that model deletes the related tuning content.",
+      "zdr": "Stored with the model where retained",
+      "sourceUrl": "https://aistudio.google.com/docs/terms"
+    },
+    {
+      "label": "Grounding with Google Search or Maps",
+      "processor": "Google",
+      "training": "Grounding terms also allow debugging and testing of the supporting systems.",
+      "retention": "30 days for prompts, context and generated output.",
+      "zdr": "Avoid these features if storage is unacceptable.",
+      "sourceUrl": "https://aistudio.google.com/docs/zdr"
+    }
+  ],
+  "contractGaps": [
+    {
+      "topic": "Reviewers see content",
+      "severity": "carve-out",
+      "summary": "Removing account and project identifiers before review is not the same as redacting customer details or credentials inside an example.",
+      "quote": "To help with quality and improve our products, human reviewers may read, annotate, and process your API input and output.",
+      "contractSource": "https://aistudio.google.com/docs/terms"
+    },
+    {
+      "topic": "Free price, different rules",
+      "severity": "carve-out",
+      "summary": "Check the signed-in AI Studio account for access to any actively billed project or Workspace enterprise status. For an API key, check the project actually making the call. The regional rule applies separately.",
+      "contractSource": "https://aistudio.google.com/docs/terms"
+    },
+    {
+      "topic": "Ordinary prompt expiry",
+      "severity": "gap",
+      "summary": "Neither deleting a tuned model nor waiting out the grounding period establishes when an unrelated unpaid prompt disappears. Google points to a separate product for guaranteed ZDR.",
+      "quote": "If your workload requires guaranteed zero data retention or enterprise data processing agreements, use Vertex AI.",
+      "docSource": "https://aistudio.google.com/docs/zdr"
+    }
+  ],
+  "subprocessors": {
+    "listType": "silent",
+    "summary": "The unpaid terms describe human review without naming the review organizations or their locations. The processor addendum linked under Paid Services does not identify who reviews unpaid requests."
+  }
+}

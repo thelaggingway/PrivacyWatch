@@ -1,6 +1,6 @@
 {
   "name": "privacywatch",
-  "version": "1.41.0",
+  "version": "1.42.0",
   "private": false,
   "description": "The Fine Print \u2014 track data retention, privacy, and model training policies",
   "license": "AGPL-3.0-only",

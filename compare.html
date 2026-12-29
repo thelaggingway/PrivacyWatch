@@ -16,16 +16,16 @@
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="The Fine Print" />
   <meta property="og:url" content="https://thefineprint.dev/compare" />
-  <meta property="og:image" content="https://thefineprint.dev/og/og-directory-110-90-v2.png" />
+  <meta property="og:image" content="https://thefineprint.dev/og/og-directory-120-100-v2.png" />
   <meta property="og:image:type" content="image/png" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
-  <meta property="og:image:alt" content="The Fine Print: Who trains on your prompts? 110+ products · 90+ providers" />
+  <meta property="og:image:alt" content="The Fine Print: Who trains on your prompts? 120+ products · 100+ providers" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Compare all providers — The Fine Print" />
   <meta name="twitter:description" content="Compare data privacy, retention, and model training policies across major LLM providers, inference APIs, and AI coding tools." />
-  <meta name="twitter:image" content="https://thefineprint.dev/og/og-directory-110-90-v2.png" />
-  <meta name="twitter:image:alt" content="The Fine Print: Who trains on your prompts? 110+ products · 90+ providers" />
+  <meta name="twitter:image" content="https://thefineprint.dev/og/og-directory-120-100-v2.png" />
+  <meta name="twitter:image:alt" content="The Fine Print: Who trains on your prompts? 120+ products · 100+ providers" />
   <meta name="theme-color" content="#FBFAF7" />
   <script>
     (function () {
@@ -128,6 +128,7 @@
     .rating-pill[data-rating="caution"] { color: var(--caution-text); }
     .rating-pill[data-rating="high-risk"] { color: var(--high-risk-text); }
     .rating-pill[data-rating="unverified"] { color: var(--unverified-text); }
+    #region { width: 140px; padding: 8px; font: inherit; font-size: 14px; color: var(--text-primary); background: var(--input-bg); border: 1.5px solid var(--rule-strong); border-radius: var(--radius); }
     .rating-pill[aria-pressed="true"] { box-shadow: inset 0 0 0 1px currentColor; }
     .rating-pill.inactive { opacity: .4; text-decoration: line-through; }
 
@@ -162,7 +163,7 @@
     .provider-info { min-width: 0; }
     .provider-name { font-weight: 600; font-size: 14.5px; color: var(--text-primary); line-height: 1.25; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 170px; }
     .provider-surface { margin-top: 3px; }
-    .provider-surface .badge { max-width: 170px; overflow: hidden; text-overflow: ellipsis; display: inline-block; white-space: nowrap; vertical-align: middle; }
+    .provider-surface .badge { max-width: 170px; display: inline-block; white-space: normal; overflow-wrap: anywhere; vertical-align: middle; }
 
     /* ── STAMPS ── */
     .badge { display: inline-flex; align-items: center; gap: 4px; padding: 2px 7px; border: 1.5px solid currentColor; border-radius: var(--radius); font-family: var(--font-mono); font-size: 10.5px; font-weight: 600; letter-spacing: .07em; text-transform: uppercase; line-height: 1.35; white-space: nowrap; color: var(--text-muted); }
@@ -302,6 +303,8 @@
       .toolbar { padding-block: 8px; gap: 8px; }
       .search-wrap { flex: 1 1 100%; }
       .filter-tabs, .rating-filters { width: 100%; }
+      .filter-tabs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1px; background: var(--rule-strong); }
+      .filter-tabs .tab { border: 0; }
       .tab, .rating-pill { flex: 1 1 auto; padding: 7px 4px; letter-spacing: 0; white-space: normal; }
       .rating-filters { gap: 4px; }
       .col-category, .col-source { display: none; }
@@ -373,12 +376,14 @@
     <input class="search-input" type="search" id="searchInput" placeholder="Search providers…" autocomplete="off" aria-label="Search providers" />
     <button class="search-clear" id="searchClear" aria-label="Clear search" type="button">×</button>
   </div>
+  <!--REGION_FILTER-->
   <div class="filter-tabs" id="categoryTabs" role="tablist" aria-label="Filter by category">
     <button class="tab active" type="button" role="tab" aria-selected="true" data-cat="all">All <span id="countAll"></span></button>
-    <button class="tab" type="button" role="tab" aria-selected="false" data-cat="us-frontier">US Frontier</button>
-    <button class="tab" type="button" role="tab" aria-selected="false" data-cat="chinese">Chinese</button>
-    <button class="tab" type="button" role="tab" aria-selected="false" data-cat="inference">Inference</button>
     <button class="tab" type="button" role="tab" aria-selected="false" data-cat="coding">Coding Tools</button>
+    <button class="tab" type="button" role="tab" aria-selected="false" data-cat="inference">Inference</button>
+    <button class="tab" type="button" role="tab" aria-selected="false" data-cat="gateways">Gateways</button>
+    <button class="tab" type="button" role="tab" aria-selected="false" data-cat="apps">Apps &amp; Agents</button>
+    <button class="tab" type="button" role="tab" aria-selected="false" data-cat="compute">Compute</button>
   </div>
   <div class="rating-filters" id="ratingFilters">
     <button class="rating-pill" type="button" data-rating="clean" aria-pressed="true">Clean</button>
@@ -456,7 +461,9 @@ let LOADED = false;
 
 // ── STATE ─────────────────────────────────────────────────────────────────────
 let activeCategory = 'all';
-let activeRatings = new Set(['clean','guarded','caution','high-risk','unverified']);
+const region = document.getElementById('region');
+const VALID_RATINGS = new Set(Array.from(document.querySelectorAll('.rating-pill'), p => p.dataset.rating));
+let activeRatings = new Set(VALID_RATINGS);
 let searchQuery = '';
 let sortKey = 'rating';
 let sortDir = 1;
@@ -465,8 +472,7 @@ let expandedId = null;
 let META = { lastUpdated: "2026-09-30", version: "1.13.0" };
 let LOAD_ERROR = null;
 
-const VALID_CATEGORIES = new Set(['all', 'us-frontier', 'chinese', 'inference', 'coding']);
-const VALID_RATINGS = new Set(['clean', 'guarded', 'caution', 'high-risk', 'unverified']);
+const VALID_CATEGORIES = new Set(['all', 'us-frontier', 'chinese', 'inference', 'coding', 'apps', 'gateways', 'compute']);
 const VALID_SORT_KEYS = new Set(['name', 'category', 'rating', 'training', 'retention', 'zdr', 'location']);
 
 function formatDate(dateStr) {
@@ -474,8 +480,8 @@ function formatDate(dateStr) {
   return d.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC' });
 }
 
-const RATING_ORDER = { 'clean':0, 'guarded':1, 'caution':2, 'high-risk':3, 'unverified':4 };
-const CAT_ORDER = { 'us-frontier':0, 'chinese':1, 'inference':2, 'coding':3 };
+const RATING_ORDER = Object.fromEntries([...VALID_RATINGS].map((r, i) => [r, i]));
+const CAT_ORDER = { coding:0, inference:1, gateways:2, apps:3, compute:4 };
 
 function escapeHtml(str) {
   if (typeof str !== 'string') return str;
@@ -590,11 +596,13 @@ function providerLogo(name) {
 
 function filtered() {
   return PROVIDERS.filter(p => {
-    if (activeCategory !== 'all' && p.category !== activeCategory) return false;
+    if (activeCategory !== 'all' && p.category !== activeCategory && p.legacyCategory !== activeCategory) return false;
+    if (region?.value && !p.location.regions?.includes(region.value)) return false;
     if (!activeRatings.has(p.rating)) return false;
     if (searchQuery) {
       const q = searchQuery.toLowerCase();
       if (!p.name.toLowerCase().includes(q) &&
+          !p.aliases?.some(alias => alias.toLowerCase().includes(q)) &&
           !p.surface.toLowerCase().includes(q) &&
           !p.categoryLabel.toLowerCase().includes(q) &&
           !p.training.label.toLowerCase().includes(q)) return false;
@@ -621,7 +629,8 @@ const evidenceCues = /*EVIDENCE_CUES*/ {};
 function syncUrl() {
   const params = new URLSearchParams();
   if (activeCategory !== 'all') params.set('cat', activeCategory);
-  if (activeRatings.size < 5) params.set('rating', [...activeRatings].join(','));
+  if (region?.value) params.set('region', region.value);
+  if (activeRatings.size < VALID_RATINGS.size) params.set('rating', [...activeRatings].join(','));
   if (sortKey !== 'rating') params.set('sort', sortKey);
   if (sortDir !== 1) params.set('dir', sortDir.toString());
   if (searchQuery) params.set('q', searchQuery);
@@ -658,7 +667,7 @@ function render() {
   if (loading) loading.style.display = 'none';
   if (error) error.style.display = 'none';
   const data = filtered();
-  if (countEl) countEl.textContent = `Showing ${data.length} of ${PROVIDERS.length} providers`;
+  if (countEl) countEl.textContent = `Showing ${data.length} of ${PROVIDERS.length} products`;
   const countAll = document.getElementById('countAll');
   if (countAll) countAll.textContent = `(${PROVIDERS.length})`;
 
@@ -703,7 +712,7 @@ function render() {
         </div>
       </td>
       <td class="col-category"><span class="cell-label">${pCatLabel}</span></td>
-      <td><div class="rating-cell">${ratingBadge(p.rating, p.incident)}</div></td>
+      <td><div class="rating-cell">${ratingBadge(p.rating, p.incident)}</div>${p.clientOnly ? '<span class="evidence-cue">Vendor content only. Assumes upstream ZDR.</span>' : ''}</td>
       <td><span class="cell-label">${pTrainingLabel}</span>${cue('training')}</td>
       <td><span class="cell-label">${pRetentionLabel}</span>${cue('retention')}</td>
       <td>${zdrCell(p.zdr)}${cue('zdr')}</td>
@@ -768,6 +777,7 @@ document.getElementById('categoryTabs').addEventListener('click', e => {
   showFilteredResults();
 });
 
+region?.addEventListener('change', () => render());
 document.getElementById('ratingFilters').addEventListener('click', e => {
   const pill = e.target.closest('.rating-pill');
   if (!pill) return;
@@ -864,10 +874,20 @@ document.getElementById('tableBody').addEventListener('click', e => {
 // ── INIT ──────────────────────────────────────────────────────────────────────
 function restoreUrlState() {
   const params = new URLSearchParams(window.location.search);
+  if (region) {
+    region.value = params.get('region') || '';
+    if (region.selectedIndex < 0) region.selectedIndex = 0;
+  }
 
   if (params.has('cat')) {
     const cat = params.get('cat');
     if (VALID_CATEGORIES.has(cat)) activeCategory = cat;
+    if (cat === 'us-frontier' || cat === 'chinese') {
+      const tab = document.querySelector('.tab').cloneNode(false);
+      tab.dataset.cat = cat;
+      tab.textContent = cat === 'chinese' ? 'Chinese (legacy)' : 'US Frontier (legacy)';
+      document.getElementById('categoryTabs').append(tab);
+    }
   }
   document.querySelectorAll('.tab').forEach(t => {
     const active = t.dataset.cat === activeCategory;

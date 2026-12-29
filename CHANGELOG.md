@@ -3,6 +3,15 @@
 All policy changes, new providers, and corrections are logged here.
 Format: `[YYYY-MM-DD] Provider — what changed — source`
 
+## v1.42.0 — 2026-12-29
+
+Added 26 products across 21 coding tools and five model services. Separate entries cover different terms for personal and commercial accounts, local and hosted agents, and free and funded requests. Each entry links to the vendor clauses in [providers.json](providers.json). Eight configurable tools carry a `clientOnly` flag. Their ratings assume upstream ZDR and assess vendor retention of prompts, code, files and replies. User-controlled local history and content-free metrics are separate.
+
+- Added [deep dossiers](dossiers/) for all 36 new profiles. The HTML briefs, Markdown copies and downloadable cards use the same short findings. Each dossier links its comparisons and policy exceptions to primary sources.
+- Moved [NeuralWatt](https://docs.neuralwatt.com/api/chat-completions) and [Wafer](https://docs.wafer.ai/serverless/zero-data-retention.md) to Inference. OpenCode Go and Models are Gateways. [OpenCode Agent](https://opencode.ai/legal/privacy-policy) has separate local and hosted profiles. HyperAgent is under Apps & Agents. Compute covers infrastructure and training platforms.
+- Separated [Gemini App](https://support.google.com/gemini/answer/13594961), [unpaid AI Studio and paid Developer API terms](https://aistudio.google.com/docs/terms), and Vertex AI. Split [Comet browsing](https://www.perplexity.ai/hub/legal/privacy-notice) from Perplexity chat. Windsurf finds Devin without assigning cloud terms to Desktop.
+- All existing IDs remain valid. The `category` field groups products by function. The old `us-frontier` and `chinese` filters still match the original groups via `legacyCategory`. Use `region` for documented processing locations.
+
 ## v1.41.0 — 2026-12-29
 
 **Provider policy audit.** The [source audit](docs/bloodrunner-audit.md) records the baseline, the documents that could not be verified and links to primary sources. Current evidence is attached to each provider; historical quotations remain dated.

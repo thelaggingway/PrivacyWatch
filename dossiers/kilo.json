@@ -1,0 +1,143 @@
+{
+  "providerId": "kilo",
+  "lastUpdated": "2026-12-29",
+  "summary": "This dossier covers Kilo's consumer iOS and Android companion app, not every IDE, CLI, cloud or enterprise deployment. The Apps Privacy Hub makes the content route concrete: prompts pass through OpenRouter to the chosen model provider, while Kilo Gateway receives account and request metadata for routing and billing. The app's first-launch consent and revocation controls are not a universal upstream training opt-out. Kilo promises removal of prompts, history and account metadata after confirmed account deletion, but gives no completion deadline and leaves copies already sent to AI providers under their policies. A material drafting tension remains: app notices say content is used only to generate responses, whereas the general Terms grant broad perpetual improvement rights and contemplate model-training permissions. Kilo Code, Inc. is now identified as an Anaconda subsidiary; organization Customer Data is governed separately.",
+  "keyPoints": [
+    "Mobile prompts travel through OpenRouter to the selected AI provider; Kilo Gateway handles account and request metadata.",
+    "Account deletion removes Kilo's prompts and history after confirmation, not copies already sent to model providers.",
+    "App response-only wording sits uneasily with the Terms' broad improvement license and model-training clauses.",
+    "Sentry diagnostics and AppsFlyer attribution exclude prompt content; their retention is not prompt retention."
+  ],
+  "corporate": {
+    "entity": "Kilo Code, Inc.; general Terms contract with Anaconda, Inc. on behalf of itself and affiliates including Kilo Code Inc.",
+    "jurisdiction": "United States; Privacy Policy expressly describes Kilo Code as a US company",
+    "parentEntity": "Anaconda, Inc.",
+    "address": "Anaconda, Inc., Attn: Privacy, 1108 Lavaca Street, Suite 110-645, Austin, TX 78701, United States",
+    "privacyContact": "hi@kilo.ai; Apps Privacy Hub also provides support@kilo.ai"
+  },
+  "sources": [
+    {
+      "title": "Kilo Privacy Policy: mobile consent, corporate identity and deletion",
+      "url": "https://kilo.ai/privacy",
+      "role": "privacy",
+      "fetchMethod": "browser",
+      "effectiveDate": "2026-12-16",
+      "retrieved": "2026-12-29",
+      "status": "active"
+    },
+    {
+      "title": "Kilo Apps Privacy Hub: OpenRouter, Sentry and AppsFlyer data flows",
+      "url": "https://kilo.ai/privacy/apps",
+      "role": "subprocessors",
+      "fetchMethod": "browser",
+      "retrieved": "2026-12-29",
+      "status": "active",
+      "notes": "Supplement separately reviewed for this dossier. It says it governs where it and the main Privacy Policy address the same topic; that priority statement does not expressly resolve conflicts with the Terms."
+    },
+    {
+      "title": "Kilo Terms of Service: Anaconda contracting party and Customer Data license",
+      "url": "https://kilo.ai/terms",
+      "role": "terms",
+      "fetchMethod": "browser",
+      "retrieved": "2026-12-29",
+      "status": "active",
+      "notes": "Checked the complete rendered document. New-user effectiveness and transitional rules for existing users mean the version applicable to a particular account must be confirmed."
+    }
+  ],
+  "matrix": [
+    {
+      "label": "Mobile chat content",
+      "processor": "OpenRouter, then the per-request selected AI provider",
+      "training": "Apps notice says response-only use; no unconditional cross-provider training default inferred",
+      "retention": "Provider copies follow provider retention policies; Kilo-side history is subject to account/purpose-based retention",
+      "zdr": "No end-to-end mobile ZDR option established",
+      "notes": "First-launch consent precedes third-party sharing; revocation is available in Settings → Privacy & data sharing.",
+      "sourceUrl": "https://kilo.ai/privacy/apps"
+    },
+    {
+      "label": "Kilo account, routing and billing metadata",
+      "processor": "Kilo Gateway",
+      "training": "Authentication, routing and billing reconciliation; no model-training claim inferred",
+      "retention": "Active-account / purpose-based retention with legal and dispute extensions; no fixed maximum",
+      "notes": "Main policy describes Germany hosting and a duplicate US database, with additional global processing. That is not a per-model inference-region promise.",
+      "sourceUrl": "https://kilo.ai/privacy"
+    },
+    {
+      "label": "Confirmed account deletion",
+      "processor": "Kilo",
+      "training": "Does not establish erasure of any previously permitted downstream use",
+      "retention": "Kilo account, prompts, conversation history and metadata removed after confirmation; no completion period stated",
+      "zdr": "Deletion on request is not zero retention during use",
+      "sourceUrl": "https://kilo.ai/privacy"
+    },
+    {
+      "label": "Mobile crash / performance diagnostics",
+      "processor": "Sentry",
+      "training": "No prompt or conversation content included",
+      "retention": "Hub describes data-type and plan-dependent Sentry periods; these are diagnostics, not prompt-retention deadlines",
+      "sourceUrl": "https://kilo.ai/privacy/apps"
+    },
+    {
+      "label": "Mobile attribution and app events",
+      "processor": "AppsFlyer",
+      "training": "No prompt or conversation content included",
+      "retention": "Hub describes a typical 90-day raw-data access window and up to 25 months for aggregate data; neither is conversation retention",
+      "notes": "Declining iOS IDFA permission prevents advertising-identifier linkage, not all aggregate measurement.",
+      "sourceUrl": "https://kilo.ai/privacy/apps"
+    },
+    {
+      "label": "Organization Customer Data — outside consumer row scope",
+      "processor": "As specified in the organization's service agreement",
+      "training": "Review the separate Enterprise Agreement / DPA; no consumer-to-enterprise inference",
+      "retention": "Main Privacy Policy excludes data processed on an organization's behalf",
+      "sourceUrl": "https://kilo.ai/privacy"
+    }
+  ],
+  "contractGaps": [
+    {
+      "topic": "Response-only app wording versus general Terms' improvement rights",
+      "severity": "conflict",
+      "summary": "The app notice limits the stated content use to generating a response, but the Terms grant Kilo perpetual, irrevocable rights over Customer Data to provide and improve its and other products, subject to a DPA where entered. The Terms also say some models may be unavailable if a training license is withheld. This is a scope/priority tension, not proof Kilo actually trains on app prompts. The app supplement resolves overlap with the Privacy Policy, not expressly with the Terms; obtain clarification for the account's applicable version.",
+      "quote": "This information is used only to generate the response.",
+      "contractSource": "https://kilo.ai/terms",
+      "docSource": "https://kilo.ai/privacy/apps"
+    },
+    {
+      "topic": "Deletion does not recall upstream copies",
+      "severity": "carve-out",
+      "summary": "Kilo's deletion promise covers its systems after confirmation. It supplies no universal provider deletion period or automatic upstream deletion propagation. The explicit provider-policy boundary remains even though the Apps Hub describes equivalent data-protection terms for OpenRouter and downstream providers.",
+      "quote": "Data already shared with third-party AI providers to generate responses is governed by those providers' retention policies.",
+      "docSource": "https://kilo.ai/privacy"
+    },
+    {
+      "topic": "Account lifetime and purpose-based retention have no fixed completion clock",
+      "severity": "undefined-term",
+      "summary": "An active account, service needs, legal obligations, disputes and rights preservation can justify retention. Removal after confirmed deletion has no stated maximum turnaround. Limited indefinite personal-data retention is described separately and should not be misreported as indefinite storage of every prompt.",
+      "quote": "Kilo Code will retain your information for as long as your account is active",
+      "docSource": "https://kilo.ai/privacy"
+    },
+    {
+      "topic": "Consent to sharing is not an upstream training opt-out",
+      "severity": "gap",
+      "summary": "The mobile consent screen and revocation control determine sharing, while the selected provider's terms and retention remain relevant. The notices do not identify a single control that guarantees training opt-out and zero retention across every OpenRouter model route.",
+      "quote": "Users can revoke consent at any time in Settings → Privacy & data sharing.",
+      "docSource": "https://kilo.ai/privacy"
+    }
+  ],
+  "subprocessors": {
+    "listType": "public",
+    "url": "https://kilo.ai/privacy/apps",
+    "summary": "The Apps Privacy Hub names OpenRouter and example downstream model providers for chat, Sentry for diagnostics, and AppsFlyer for mobile attribution. It describes equivalent protection obligations and limits providers to performing services for Kilo. This is an app-specific service-provider disclosure, not a complete company-wide DPA roster or a frozen model-host inventory. Sentry and AppsFlyer are expressly outside the prompt-content path.",
+    "namedVendors": ["OpenRouter", "Anthropic", "OpenAI", "Google", "xAI", "Mistral", "Meta", "Sentry", "AppsFlyer"]
+  },
+  "relays": [
+    {
+      "model": "Mobile chat: user-selected model",
+      "mode": "Gateway-routed",
+      "operator": "OpenRouter, then the selected downstream AI provider",
+      "jurisdiction": "Per-request model processing country not specified in the Apps Hub",
+      "notes": "Examples include Anthropic, OpenAI, Google, xAI, Mistral and Meta. Model-maker identity alone does not establish the host, country or retention setting for a request.",
+      "sourceUrl": "https://kilo.ai/privacy/apps"
+    }
+  ]
+}

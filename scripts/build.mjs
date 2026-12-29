@@ -6,7 +6,7 @@ import { buildManifest } from './lib/manifest.mjs';
 import { logoMap } from './lib/logos.mjs';
 import { evidenceCues } from './lib/evidence.mjs';
 import { renderBrief, renderSitemap, SITE } from './lib/briefs.mjs';
-import { homeSeo, renderHome, renderNotFound, renderLlmsTxt, renderBriefMarkdown } from './lib/site.mjs';
+import { homeSeo, regionFilter, renderHome, renderNotFound, renderLlmsTxt, renderBriefMarkdown } from './lib/site.mjs';
 import { loadDossiers } from './lib/dossiers.mjs';
 import { renderCard, renderPrintCard, renderLogoPng, printLogoHref, assertWellFormed, SHAPES } from './lib/cards.mjs';
 import { renderCompare } from './lib/compare.mjs';
@@ -59,6 +59,7 @@ function injectComparisonData(html) {
     process.exit(1);
   }
   return html.replace(needle, `const LOGO_MAP = /*LOGO_MAP*/ ${json};`)
+    .replace('<!--REGION_FILTER-->', () => regionFilter(dataset.providers))
     .replace('/*EVIDENCE_CUES*/ {}', () => JSON.stringify(cues).replace(/</g, '\\u003c'));
 }
 

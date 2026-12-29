@@ -1,0 +1,129 @@
+{
+  "providerId": "aider",
+  "lastUpdated": "2026-12-29",
+  "summary": "Aider's standard text workflow is a local terminal client, not a vendor-hosted conversation service. Its analytics documentation says it never collects code, chat messages, keys or personal information, and analytics require opt-in. For this client-only assessment, the selected upstream is assumed ZDR: local input history, chat transcripts and optional LLM logs are not counted as Aider-vendor retention, and content-free PostHog metrics do not change that result. The useful boundaries are optional voice transcription, deliberate support submissions and the user's chosen remote endpoint. The general website/services Privacy Policy identifies Aider AI LLC and US hosting, but must not be read as evidence that normal local code chats are uploaded to Aider or that inference always occurs in the United States.",
+  "keyPoints": [
+    "Normal text use leaves no Aider-vendor copy of code or chats; local history is not vendor retention.",
+    "Analytics are opt-in and exclude code, chats, keys and personal information.",
+    "This client-only assessment assumes a ZDR upstream; it does not audit every endpoint you can configure.",
+    "Voice transcription and voluntarily supplied support content need separate review."
+  ],
+  "corporate": {
+    "entity": "Aider AI LLC",
+    "jurisdiction": "United States services context in the Privacy Policy; state of LLC formation not established by the reviewed policy",
+    "privacyContact": "privacy@aider.chat"
+  },
+  "sources": [
+    {
+      "title": "Aider analytics: opt-in collection and content exclusions",
+      "url": "https://aider.chat/docs/more/analytics.html",
+      "role": "privacy",
+      "fetchMethod": "browser",
+      "retrieved": "2026-12-29",
+      "status": "active"
+    },
+    {
+      "title": "Aider Privacy Policy: legal operator and third-party boundaries",
+      "url": "https://aider.chat/docs/legal/privacy.html",
+      "role": "privacy",
+      "fetchMethod": "browser",
+      "retrieved": "2026-12-29",
+      "status": "active",
+      "notes": "No current Terms document was established: /docs/legal/terms.html returned HTTP 404. No governing-law or arbitration claim is inferred."
+    },
+    {
+      "title": "Aider options reference: local chat, input history and optional LLM logs",
+      "url": "https://aider.chat/docs/config/options.html",
+      "role": "retention",
+      "fetchMethod": "browser",
+      "retrieved": "2026-12-29",
+      "status": "active"
+    },
+    {
+      "title": "Aider voice-to-code guide: transcription as a separate content path",
+      "url": "https://aider.chat/docs/usage/voice.html",
+      "role": "faq",
+      "fetchMethod": "browser",
+      "retrieved": "2026-12-29",
+      "status": "active"
+    }
+  ],
+  "matrix": [
+    {
+      "label": "Standard text coding — client-only rated surface",
+      "processor": "Local Aider process and user-selected inference endpoint",
+      "training": "Aider does not collect code or chat to train on; upstream ZDR assumed for this assessment",
+      "retention": "No Aider-vendor content copy in normal use",
+      "zdr": "Client-side non-collection; assumed ZDR at selected upstream",
+      "sourceUrl": "https://aider.chat/docs/more/analytics.html"
+    },
+    {
+      "label": "Local history and optional LLM log",
+      "processor": "User's filesystem",
+      "training": "Not vendor training collection",
+      "retention": "Local .aider.input.history, .aider.chat.history.md and optional LLM conversation file; no automatic expiry established in the options reference",
+      "notes": "These are device/workspace copies to manage locally, not a downgrade to vendor ZDR.",
+      "sourceUrl": "https://aider.chat/docs/config/options.html"
+    },
+    {
+      "label": "Opt-in anonymous analytics",
+      "processor": "PostHog; custom project or host can be configured",
+      "training": "No code, chat, keys or personal information collected",
+      "retention": "Content-free metrics are separate from prompt retention; no content copy inferred",
+      "notes": "Uses a randomly generated UUID4 identifier; the invitation is not automatic consent.",
+      "sourceUrl": "https://aider.chat/docs/more/analytics.html"
+    },
+    {
+      "label": "Voice-to-code — optional, outside standard text assessment",
+      "processor": "Transcription path; processor not identified in the reviewed voice guide",
+      "training": "Not established for audio by this guide",
+      "retention": "No transcription retention period established in the reviewed guide",
+      "zdr": "Not inferred from text-chat non-collection",
+      "notes": "The guide says voice is transcribed into the chat session; it does not establish local-only transcription.",
+      "sourceUrl": "https://aider.chat/docs/usage/voice.html"
+    },
+    {
+      "label": "Website and voluntarily submitted service information",
+      "processor": "Aider AI LLC and described service providers",
+      "training": "No general model-training claim established by the policy",
+      "retention": "Separate policy-covered information, not evidence of normal chat upload",
+      "sourceUrl": "https://aider.chat/docs/legal/privacy.html"
+    }
+  ],
+  "contractGaps": [
+    {
+      "topic": "Non-collection is a product finding, not a negotiated training contract",
+      "severity": "gap",
+      "summary": "The strong text-chat result follows from the documented absence of content collection. The reviewed material does not supply a separate negotiated DPA or enforceable provider-wide no-training covenant; that absence does not turn local files into vendor storage or weaken the client-only non-collection finding.",
+      "quote": "Aider respects your privacy and never collects your code, chat messages, keys or personal info.",
+      "docSource": "https://aider.chat/docs/more/analytics.html"
+    },
+    {
+      "topic": "Audio transcription is not covered by the text-only conclusion",
+      "severity": "gap",
+      "summary": "The voice guide describes recording and transcription without identifying a processor or deletion schedule in the reviewed text. Treat audio as a separate optional boundary rather than claiming a local-only or ZDR transcription guarantee.",
+      "quote": "Your voice coding instructions will be transcribed, as if you had typed them into the aider chat session.",
+      "docSource": "https://aider.chat/docs/usage/voice.html"
+    },
+    {
+      "topic": "Third-party endpoints remain a separate agreement boundary",
+      "severity": "carve-out",
+      "summary": "Upstream ZDR is an explicit assumption of this client-only assessment, not a claim that every model endpoint available in Aider has it. The Privacy Policy itself excludes information disclosed to third-party services. This boundary does not reduce the assessed client's non-collection finding.",
+      "quote": "Please be aware that this Privacy Policy does not apply to your activities on these third-party services or any information you disclose to these third parties.",
+      "docSource": "https://aider.chat/docs/legal/privacy.html"
+    },
+    {
+      "topic": "Local history requires local disposal, not a vendor deletion request",
+      "severity": "carve-out",
+      "summary": "The options reference documents persistent local files without an expiry. Local history is excluded from vendor retention; deleting a vendor account or disabling analytics is not represented as deleting files in the working directory.",
+      "quote": "Specify the chat history file (default: .aider.chat.history.md)",
+      "docSource": "https://aider.chat/docs/config/options.html"
+    }
+  ],
+  "subprocessors": {
+    "listType": "silent",
+    "url": "https://aider.chat/docs/more/analytics.html",
+    "summary": "PostHog is named for optional, content-excluding analytics and can be redirected to a custom project or host. No complete formal subprocessor roster or notice period was established in the reviewed material. User-configured inference endpoints are not silently treated as an Aider-operated relay; the transcription processor remains unidentified in the reviewed voice guide.",
+    "namedVendors": ["PostHog"]
+  }
+}

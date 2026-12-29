@@ -1,0 +1,131 @@
+{
+  "providerId": "continue",
+  "lastUpdated": "2026-12-29",
+  "summary": "Continue's standard hosted-service Terms are broader than its offline extension architecture. They grant a perpetual, irrevocable license to Customer Content for specified service purposes and continuing rights to anonymized or aggregated derived data; the current provider row also records a broad Output business-purpose license. Those rights are not proof of actual model training or permanent storage of every raw prompt, but neither document reviewed establishes a clear hosted training default, universal opt-out or end-to-end ZDR. Personal-data retention is purpose-based with legal extensions and possible backup isolation. A Service Order may change the contract. Running the extension without internet, using a local default model and disabling PostHog telemetry is a distinct deployment, not a way to reinterpret an online hosted account as local-only.",
+  "keyPoints": [
+    "Standard hosted Terms grant broad content and derived-data rights without expressly resolving model-training defaults.",
+    "Purpose-based personal-data retention supplies no single prompt/output deletion deadline.",
+    "A Service Order can change the standard contract; review it rather than assuming one policy covers every organization.",
+    "Offline use requires a local model and telemetry disabled; that deployment is separate from hosted-service handling."
+  ],
+  "corporate": {
+    "entity": "Continue Dev, Inc. in the Terms and Privacy Notice; privacy-page footer instead says Continue, Inc.",
+    "jurisdiction": "United States; Terms deem Services based in California, with Delaware substantive law",
+    "governingLaw": "Delaware substantive law; Federal Arbitration Act for arbitration",
+    "disputeResolution": "JAMS binding arbitration in San Francisco unless otherwise agreed, after a 60-day informal process, with stated exceptions",
+    "privacyContact": "privacy@continue.dev"
+  },
+  "sources": [
+    {
+      "title": "Continue Terms of Service: Customer Content, derived data and Service Orders",
+      "url": "https://continue.dev/terms-conditions/",
+      "role": "terms",
+      "fetchMethod": "browser",
+      "effectiveDate": "2025-10-13",
+      "retrieved": "2026-12-29",
+      "status": "active"
+    },
+    {
+      "title": "Continue Privacy Notice: controller scope and purpose-based retention",
+      "url": "https://continue.dev/privacy/",
+      "role": "privacy",
+      "fetchMethod": "browser",
+      "effectiveDate": "2026-02-05",
+      "retrieved": "2026-12-29",
+      "status": "active"
+    },
+    {
+      "title": "Running Continue without internet: local model and telemetry controls",
+      "url": "https://docs.continue.dev/guides/running-continue-without-internet",
+      "role": "faq",
+      "fetchMethod": "browser",
+      "retrieved": "2026-12-29",
+      "status": "active"
+    }
+  ],
+  "matrix": [
+    {
+      "label": "Standard hosted Customer Content",
+      "processor": "Continue and service providers engaged for the online service",
+      "training": "Broad service development/improvement license, but no express model-training default established",
+      "retention": "No fixed raw prompt/output deletion deadline established; a perpetual license is not a storage measurement",
+      "zdr": "Not documented for this standard hosted surface",
+      "sourceUrl": "https://continue.dev/terms-conditions/"
+    },
+    {
+      "label": "Anonymized / aggregated derived data",
+      "processor": "Continue; Terms allow sharing with affiliates and business partners",
+      "training": "Continuing business-purpose reuse rights; actual training not established by the clause alone",
+      "retention": "Perpetual rights to derived data, including after the term",
+      "notes": "Terms require derivation that makes identification of customers, users and third parties impossible; this category must not be conflated with identifiable raw prompts.",
+      "sourceUrl": "https://continue.dev/terms-conditions/"
+    },
+    {
+      "label": "Controller personal data / account and support information",
+      "processor": "Continue; Stripe identified for payments",
+      "training": "Notice does not supply a universal hosted model-training default",
+      "retention": "Reasonably necessary for purposes, with legal, dispute and rights-protection extensions; backups may be isolated pending deletion",
+      "notes": "The notice excludes customer-directed processor handling, so it is not a complete enterprise content-processing contract.",
+      "sourceUrl": "https://continue.dev/privacy/"
+    },
+    {
+      "label": "Offline extension — comparison only, outside hosted row scope",
+      "processor": "User-controlled local model",
+      "training": "Local processing configured by the user, not a hosted no-training covenant",
+      "retention": "Local deployment; no online-service deletion guarantee inferred",
+      "notes": "Guide requires disabling Allow Anonymous Telemetry to stop PostHog requests and selecting a local default model.",
+      "sourceUrl": "https://docs.continue.dev/guides/running-continue-without-internet"
+    },
+    {
+      "label": "Negotiated Service Order",
+      "processor": "As specified in the order and incorporated agreements",
+      "training": "Check any overriding negotiated restrictions",
+      "retention": "Check the actual order for deletion periods; none assumed from its existence",
+      "sourceUrl": "https://continue.dev/terms-conditions/"
+    }
+  ],
+  "contractGaps": [
+    {
+      "topic": "Service-improvement rights do not resolve model training",
+      "severity": "gap",
+      "summary": "Content and Output licenses cover broad development and business purposes without an express hosted training default or universal opt-out. This warrants clarification, not a claim that Continue has been shown to train on prompts.",
+      "quote": "for our business purposes, including improvement of our products and services.",
+      "contractSource": "https://continue.dev/terms-conditions/"
+    },
+    {
+      "topic": "Derived-data rights survive the service term",
+      "severity": "carve-out",
+      "summary": "Anonymized or aggregated derived data may be used after the term under perpetual rights. Deleting an account should not be represented as revoking this clause. Conversely, the clause is not proof that every identifiable source prompt is retained forever.",
+      "quote": "Customer further agrees that we will have the perpetual right to use, store, transmit, distribute, modify, copy, display, sublicense, and create derivative works of such derived data.",
+      "contractSource": "https://continue.dev/terms-conditions/"
+    },
+    {
+      "topic": "Purpose-based retention supplies no content clock",
+      "severity": "undefined-term",
+      "summary": "The controller notice ties retention to purposes and legitimate interests, with further legal and dispute exceptions. It neither fixes an inference deletion period nor replaces the separate agreement for customer-directed processing.",
+      "quote": "no longer than reasonably necessary to fulfil the purposes for which it was collected",
+      "docSource": "https://continue.dev/privacy/"
+    },
+    {
+      "topic": "Offline controls are not hosted contractual safeguards",
+      "severity": "carve-out",
+      "summary": "The offline guide is an operational recipe for a different deployment. Disabling analytics does not narrow licenses over content submitted to the hosted service or establish ZDR for an online account.",
+      "quote": "Turn off \"Allow Anonymous Telemetry\" in the user settings.",
+      "contractSource": "https://continue.dev/terms-conditions/",
+      "docSource": "https://docs.continue.dev/guides/running-continue-without-internet"
+    },
+    {
+      "topic": "Legal name differs from the privacy-page footer",
+      "severity": "conflict",
+      "summary": "The substantive Terms and Privacy Notice identify Continue Dev, Inc., while the privacy-page footer says Continue, Inc. No reorganization date or legal succession is inferred. Confirm the contracting entity on a Service Order rather than silently treating footer text as a new legal party.",
+      "docSource": "https://continue.dev/privacy/",
+      "contractSource": "https://continue.dev/terms-conditions/"
+    }
+  ],
+  "subprocessors": {
+    "listType": "silent",
+    "url": "https://continue.dev/privacy/",
+    "summary": "The reviewed notice identifies Stripe for payment processing and the offline guide identifies PostHog for extension telemetry. These disclosures are not a complete hosted-model subprocessor list, model-to-host routing map, or contractual advance-notice mechanism. No unreviewed enterprise DPA roster is assumed.",
+    "namedVendors": ["Stripe", "PostHog"]
+  }
+}

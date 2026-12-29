@@ -12,11 +12,11 @@ import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
 import { RATING, escapeHtml, formatDate } from './briefs.mjs';
-import { ANSWER } from './site.mjs';
+import { trainingAnswer } from './site.mjs';
 import { logoMap } from './logos.mjs';
 
 export const OG_CARD_DIR = 'og/cards';
-const RATING_ORDER = ['clean', 'guarded', 'caution', 'high-risk', 'unverified'];
+const RATING_ORDER = Object.keys(RATING);
 const INK = { clean: '#15803D', guarded: '#A16207', caution: '#C2410C', 'high-risk': '#B91C1C', unverified: '#62626A' };
 const ANSWER_INK = { no: '#15803D', yes: '#C2410C', maybe: '#3C3C44' };
 
@@ -104,7 +104,7 @@ ${foot('OpenAPI 3.1 · CC BY-SA 4.0 data')}`);
 
 function chatgptVsApiCard(chatgpt, api) {
   const side = (row, label) => {
-    const [answer, kind] = ANSWER[row.training?.default] ?? ['Not stated', 'maybe'];
+    const [answer, kind] = trainingAnswer(row);
     return `<div style="flex:1;border-top:3px solid #15151A;padding-top:18px">
       <div class="mono">${escapeHtml(label)}</div>
       <div style="display:flex;align-items:baseline;justify-content:space-between;margin-top:14px">
@@ -121,7 +121,7 @@ function chatgptVsApiCard(chatgpt, api) {
 }
 
 function briefCard(row, root) {
-  const [answer, kind] = ANSWER[row.training?.default] ?? ['Not stated', 'maybe'];
+  const [answer, kind] = trainingAnswer(row);
   const logo = logoDataUrl(root, row.name);
   const rating = RATING[row.rating]?.label ?? row.rating;
   const cell = (label, value) => `<div style="flex:1;min-width:0;border-top:1.5px solid #15151A;padding-top:12px"><div class="mono" style="font-size:15px">${escapeHtml(label)}</div><div class="clamp" style="margin-top:6px;font-size:25px;font-weight:600;line-height:1.25">${escapeHtml(value || 'Not stated')}</div></div>`;
@@ -136,7 +136,7 @@ function briefCard(row, root) {
 </div>
 <div style="display:flex;align-items:flex-end;justify-content:space-between;margin-top:30px">
   <div>
-    <div class="mono">Trains on your prompts?</div>
+    <div class="mono">${row.clientOnly ? 'Does the client train on your prompts?' : 'Trains on your prompts?'}</div>
     <div style="font-family:Fraunces,serif;font-weight:800;font-size:104px;line-height:1;letter-spacing:-.03em;margin-top:8px;color:${ANSWER_INK[kind]}">${escapeHtml(answer)}</div>
   </div>
   <div style="text-align:right">
@@ -146,7 +146,7 @@ function briefCard(row, root) {
 </div>
 <div style="display:flex;gap:32px;margin-top:auto">
   ${cell('Retention', row.retention?.label)}
-  ${cell('Zero data retention', row.zdr?.label)}
+  ${cell(row.clientOnly ? 'Vendor content ZDR' : 'Zero data retention', row.zdr?.label)}
   ${cell('Location', row.location?.label)}
 </div>`);
 }
@@ -165,7 +165,7 @@ export function ogCards(providers, root) {
     cards.push({ key: 'chatgpt-vs-api', pages: ['compare/chatgpt-vs-api.html'], html: chatgptVsApiCard(chatgpt, api), alt: 'The Fine Print: ChatGPT vs OpenAI API — which one trains on your chats?' });
   }
   for (const row of providers) {
-    const [answer] = ANSWER[row.training?.default] ?? ['Not stated'];
+    const [answer] = trainingAnswer(row);
     cards.push({
       key: `p-${row.id}`, pages: [`p/${row.id}.html`], html: briefCard(row, root),
       alt: `The Fine Print brief: ${row.name} ${row.surface}. Trains on your prompts? ${answer}. Rated ${RATING[row.rating]?.label ?? row.rating}.`,

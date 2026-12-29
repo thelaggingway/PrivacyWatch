@@ -1,0 +1,42 @@
+{
+  "providerId": "codex",
+  "lastUpdated": "2026-12-29",
+  "summary": "This Caution assessment covers Codex cloud tasks signed in with a personal ChatGPT account, not API-key sessions or a managed business workspace. OpenAI runs the task on its computers and the personal ChatGPT training preference follows the user into Codex. Turning training off does not turn cloud execution into a no-storage service. The seven-day recovery window describes saved VM state, not how long OpenAI keeps task conversations. Repository permissions, task credentials and feedback sharing therefore matter alongside the account's training setting.",
+  "keyPoints": [
+    "Personal ChatGPT training preferences also apply to Codex tasks; either account opt-out route is sufficient.",
+    "Seven days is a VM recovery window, not a deadline for deleting task history.",
+    "Feedback can make the associated conversation available for training even after opting out.",
+    "No personal-cloud ZDR or selectable residency region is established by the reviewed sources."
+  ],
+  "corporate": {
+    "entity": "OpenAI OpCo, LLC; OpenAI Ireland Limited for EEA and Swiss residents",
+    "jurisdiction": "United States (Delaware); Ireland for the regional entity",
+    "address": "US entity: 1455 Third Street, San Francisco, California 94158; Irish entity: 1st Floor, The Liffey Trust Centre, 117-126 Sheriff Street Upper, Dublin 1, D01 YC43",
+    "privacyContact": "privacy@openai.com; dpo@openai.com for the Data Protection Officer",
+    "governingLaw": "Regional terms apply; do not treat the Europe Terms returned by the generic URL as a worldwide contract."
+  },
+  "sources": [
+    { "title": "Using Codex Cloud", "url": "https://help.openai.com/en/articles/20001545-using-codex-cloud", "role": "retention", "fetchMethod": "browser", "retrieved": "2026-12-29" },
+    { "title": "How your data is used to improve model performance", "url": "https://help.openai.com/en/articles/5722486-how-your-data-is-used-to-improve-model-performance?map=1", "role": "faq", "fetchMethod": "browser", "retrieved": "2026-12-29" },
+    { "title": "OpenAI Privacy Policy — regional controller and retention", "url": "https://openai.com/policies/privacy-policy/", "role": "privacy", "fetchMethod": "browser", "retrieved": "2026-12-29", "notes": "Bloodrunner returned the Europe privacy policy. Its controller section distinguishes EEA/Switzerland from other residents." },
+    { "title": "OpenAI Terms of Use — regional contracting entities", "url": "https://openai.com/policies/terms-of-use/", "role": "terms", "fetchMethod": "browser", "retrieved": "2026-12-29", "notes": "Returned Europe Terms; linked rest-of-world terms were not independently assessed." },
+    { "title": "OpenAI Sub-processor list — business scope only", "url": "https://openai.com/policies/sub-processor-list/", "role": "subprocessors", "fetchMethod": "browser", "retrieved": "2026-12-29", "notes": "Lists processing of Customer Data under the DPA, not a personal Codex task-routing inventory." }
+  ],
+  "matrix": [
+    { "label": "Personal Free / Plus / Pro cloud tasks", "processor": "OpenAI", "training": "Permitted subject to the personal ChatGPT training preference.", "retention": "No fixed task-conversation lifetime established.", "zdr": "Not documented for this surface.", "sourceUrl": "https://help.openai.com/en/articles/5722486-how-your-data-is-used-to-improve-model-performance?map=1" },
+    { "label": "Training disabled in ChatGPT or Privacy Portal", "processor": "OpenAI", "training": "Either opt-out route is sufficient for Codex tasks; both are not required.", "retention": "Opt-out does not establish a shorter cloud-history lifetime or disable service storage.", "sourceUrl": "https://help.openai.com/en/articles/5722486-how-your-data-is-used-to-improve-model-performance?map=1" },
+    { "label": "Saved cloud workspace / VM recovery", "processor": "OpenAI-managed computers", "training": "Same account preference; VM recovery is not a training control.", "retention": "Saved VM state recoverable up to seven days after the last turn start or task resume; conversation retention is separate.", "notes": "Continuing the original task recovers that task's workspace; starting another task does not recover its uncommitted work.", "sourceUrl": "https://help.openai.com/en/articles/20001545-using-codex-cloud" },
+    { "label": "Feedback on a conversation", "processor": "OpenAI", "training": "Entire associated conversation may be used despite an earlier opt-out.", "retention": "No separate Codex feedback deadline established in the reviewed evidence.", "sourceUrl": "https://help.openai.com/en/articles/5722486-how-your-data-is-used-to-improve-model-performance?map=1" },
+    { "label": "Deletion under the general privacy policy", "processor": "OpenAI", "training": "Already de-identified and disassociated content can fall outside account-linked deletion.", "retention": "Normally removed within 30 days after deletion, with safety, legal and other stated exceptions; not an automatic 30-day task expiry.", "sourceUrl": "https://openai.com/policies/privacy-policy/" }
+  ],
+  "contractGaps": [
+    { "topic": "VM recovery versus conversation history", "severity": "gap", "summary": "A precise infrastructure recovery window cannot fill the missing task-history deadline. Ask separately when task transcripts, attachments and backups expire.", "quote": "This recovery window describes saved VM state; it is not a conversation-history retention period.", "docSource": "https://help.openai.com/en/articles/20001545-using-codex-cloud" },
+    { "topic": "Feedback overrides the ordinary training choice", "severity": "carve-out", "summary": "Do not attach confidential task context to feedback merely because training is disabled in account settings.", "quote": "If you choose to provide feedback, the entire conversation associated with that feedback may be used to train our models.", "docSource": "https://help.openai.com/en/articles/5722486-how-your-data-is-used-to-improve-model-performance?map=1" },
+    { "topic": "Deletion exceptions", "severity": "carve-out", "summary": "The privacy policy's need-based retention covers safety, disputes and legal obligations. It is not a fixed Codex content-retention cap.", "quote": "We’ll retain your Personal Data for only as long as we need in order to provide our Services to you, or for other legitimate business purposes such as resolving disputes, safety and security reasons, or complying with our legal obligations.", "contractSource": "https://openai.com/policies/privacy-policy/" }
+  ],
+  "subprocessors": {
+    "listType": "public",
+    "url": "https://openai.com/policies/sub-processor-list/",
+    "summary": "OpenAI publishes a DPA-scoped business list, including Microsoft and Amazon Web Services for infrastructure and Cloudflare for delivery. It does not identify which vendors handle personal Codex tasks. No personal-task vendor count or business notice right is inferred."
+  }
+}

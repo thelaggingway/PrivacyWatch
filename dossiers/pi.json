@@ -1,0 +1,39 @@
+{
+  "providerId": "pi",
+  "lastUpdated": "2026-12-29",
+  "summary": "Pi and Pi Roam are self-run clients developed by Earendil Inc., with subsidiary Earendil Works Co. helping develop the software and operate some integrations. The December 21 policy makes a specific architectural promise: ordinary prompts, responses, code and files do not reach Earendil; inference goes directly to the selected provider. For this client-only assessment, assuming upstream ZDR, that means no vendor content retention by default, even though sessions and credentials remain on the machine running Pi. Earendil also expressly disclaims using your data to train AI models. This is not a promise about Radius, extensions, recipients of shared sessions or remote-access configurations. Version, release-manifest and model-list requests still disclose basic technical metadata; the CLI can disable automatic checks with --offline, but Roam has no equivalent switch. The short Terms defer to the MIT license and third-party agreements rather than offering a separate enterprise retention or residency contract.",
+  "keyPoints": [
+    "Ordinary prompts, code and responses bypass Earendil; local session history does not defeat vendor-side ZDR.",
+    "Radius, extensions, sharing and remote access introduce separate recipients and policies.",
+    "Version and model-list requests send technical metadata; --offline disables automatic checks in the CLI, not Roam.",
+    "Delete local Pi folders for history and remove provider credentials separately; upstream revocation is its own step."
+  ],
+  "corporate": {
+    "entity": "Earendil Inc.; subsidiary Earendil Works Co. helps develop Pi and operates certain services and integrations",
+    "jurisdiction": "Not specified in the reviewed Pi Privacy Policy or Terms of Use",
+    "privacyContact": "support@earendil.com"
+  },
+  "sources": [
+    { "title": "Pi Privacy Policy — CLI, Roam and connected-service boundaries", "url": "https://pi.dev/privacy", "role": "privacy", "fetchMethod": "browser", "effectiveDate": "2026-12-21", "retrieved": "2026-12-29", "status": "active", "notes": "Verified with Executor Bloodrunner blood-browser. Identifies Earendil Inc. and subsidiary Earendil Works Co.; distinguishes default local data from voluntarily shared content and separate services." },
+    { "title": "Pi Terms of Use — MIT license and third-party terms", "url": "https://pi.dev/terms", "role": "terms", "fetchMethod": "browser", "effectiveDate": "2026-12-21", "retrieved": "2026-12-29", "status": "active", "notes": "Verified with Executor Bloodrunner blood-browser. No governing-law, corporate-address or dispute-forum clause is stated on this short page." }
+  ],
+  "matrix": [
+    { "label": "CLI or Roam — ordinary direct inference", "processor": "Machine running Pi and chosen model provider", "training": "Earendil says it does not use your data to train AI models; the model provider has separate terms.", "retention": "No default Earendil copy of prompts, responses, code or files. Sessions, files and credentials stay on the running device.", "zdr": "Vendor content ZDR by default under the client-only assessment, assuming upstream ZDR; not a universal upstream contractual promise.", "sourceUrl": "https://pi.dev/privacy" },
+    { "label": "CLI offline checks versus Roam", "processor": "Earendil online version, manifest and model-list services", "training": "Metadata is used to run services and for basic analytics, not AI training.", "retention": "Technical app/platform details accompany requests; raw IP addresses are never stored. No general metadata expiry is stated.", "notes": "pi --offline disables automatic startup checks and model-list refreshes; Roam does not have this option. These requests are not prompt retention.", "sourceUrl": "https://pi.dev/privacy" },
+    { "label": "Bug reports and intentionally shared content", "processor": "Earendil or the recipients selected by the user", "training": "Pi's no-training statement is explicit; a separate service's own policy governs that service.", "retention": "Earendil may receive content supplied in a bug report. Sharing or remote access may send information to other recipients; no common content expiry is stated.", "zdr": "Outside the ordinary non-receipt finding.", "sourceUrl": "https://pi.dev/privacy" },
+    { "label": "Radius, extensions and third-party tools", "processor": "Chosen service, extension, MCP server or model provider", "training": "Governed by each connected party's own terms, not inferred from Pi's policy.", "retention": "Separate data boundary; the Pi policy does not establish these parties' retention periods.", "notes": "These services are not required merely to run the open-source client.", "sourceUrl": "https://pi.dev/terms" }
+  ],
+  "contractGaps": [
+    { "topic": "Default non-receipt has an explicit voluntary-sharing boundary", "severity": "carve-out", "summary": "Do not apply the default no-vendor-copy conclusion to an uploaded bug report or another Earendil service. The Pi policy does not give those content copies a shared deletion deadline.", "quote": "We may receive them if you choose to share them with us, for example in a bug report, or use a separate Earendil service that processes them under its own privacy policy.", "contractSource": "https://pi.dev/privacy" },
+    { "topic": "Local deletion is not provider-side revocation", "severity": "carve-out", "summary": "Deleting local history or credentials does not establish deletion by the chosen inference provider. Treat the upstream as ZDR only for this assessment's stated assumption, not as a promise made by Earendil.", "quote": "When you use a model, Pi sends your requests directly to the provider you choose.", "contractSource": "https://pi.dev/privacy" },
+    { "topic": "No single processing jurisdiction or enterprise deletion undertaking", "severity": "gap", "summary": "The reviewed Pi pages name the developer and subsidiary but do not specify incorporation jurisdiction, a processing region, or a negotiated enterprise deletion schedule. Local architecture is the evidence for vendor non-retention, not an unpublished DPA.", "quote": "When you connect a model provider, extension, MCP server or other third-party tool to Pi, your use of it is governed by its own terms, which you accept directly with that third party.", "contractSource": "https://pi.dev/terms" }
+  ],
+  "subprocessors": {
+    "listType": "silent",
+    "url": "https://pi.dev/privacy",
+    "summary": "The reviewed Pi policy does not publish a named infrastructure-subprocessor register or change-notice period. It names subsidiary Earendil Works Co. and identifies Radius, model providers and extensions as separate-policy services; those are not presented as a fixed processor list."
+  },
+  "relays": [
+    { "model": "User-selected model", "mode": "direct", "operator": "Provider chosen by the user", "jurisdiction": "Depends on selected provider and configuration", "notes": "Ordinary inference goes directly from the running device to the provider, not through an Earendil prompt gateway. Optional remote access or separate services are outside this direct route.", "sourceUrl": "https://pi.dev/privacy" }
+  ]
+}

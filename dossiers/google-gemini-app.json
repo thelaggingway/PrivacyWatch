@@ -1,10 +1,10 @@
 {
   "providerId": "google-gemini-app",
   "lastUpdated": "2026-12-29",
-  "summary": "The Gemini App and the free Gemini API / AI Studio train on what you submit by default, and paying for a Gemini AI plan does not change that. The consumer boundary is sharper than the row's label suggests: a paid Gemini API key through a billing-enabled Cloud project is governed by different terms (no training, CDPA processing), and so is AI Studio on a billing-enabled project. Gemini App chats are auto-deleted after 18 months, temporary and History-off chats after around two months, and human-reviewed chats after up to three years. No ZDR option exists for the consumer app. Rating unchanged.",
+  "summary": "Gemini App history settings govern whether Google can use chats for model training. A paid consumer subscription does not by itself switch training off. History defaults to 18 months. Temporary and History-off chats can remain for around two months, and human-reviewed copies for up to three years. AI Studio and the Gemini Developer API have separate terms.",
   "keyPoints": [
-    "The Gemini App, free AI Studio and the unpaid Gemini API train on your content by default.",
-    "A paid Gemini AI plan does not change that; only a billing-enabled Cloud project gets the no-training paid API terms.",
+    "Google may train on Gemini App chats when History is on, including on paid personal plans.",
+    "Turning History off does not prevent Google from using feedback for improvement.",
     "History is auto-deleted after 18 months by default, and temporary or History-off chats are kept around two months.",
     "Human-reviewed chats are kept up to three years, and no zero data retention exists for the app."
   ],
@@ -30,16 +30,6 @@
       "notes": "Privacy Notice last updated 16 November 2026; Questions section last updated 2 December 2026. Accordion text is present in the static HTML, so no browser expansion was needed."
     },
     {
-      "title": "Gemini API Additional Terms of Service",
-      "url": "https://ai.google.dev/gemini-api/terms",
-      "role": "terms",
-      "fetchMethod": "native-md",
-      "effectiveDate": "2026-03-23",
-      "retrieved": "2026-12-10",
-      "status": "active",
-      "notes": "Same document as https://aistudio.google.com/docs/terms. Unpaid Services train and face human review; Paid Services (billing-enabled Cloud project) do not."
-    },
-    {
       "title": "Google Terms of Service",
       "url": "https://policies.google.com/terms",
       "role": "terms",
@@ -47,24 +37,6 @@
       "retrieved": "2026-12-10",
       "status": "active",
       "notes": "Google LLC, Delaware; California law; Santa Clara County courts. Gemini Apps are covered by these terms and the Generative AI Prohibited Use Policy."
-    },
-    {
-      "title": "Gemini API billing tiers",
-      "url": "https://ai.google.dev/gemini-api/docs/billing",
-      "role": "faq",
-      "fetchMethod": "native-md",
-      "retrieved": "2026-12-10",
-      "status": "active",
-      "notes": "Free Tier is the default for new accounts; linking a billing account moves the project to the Paid Tier, which the terms call enterprise-grade data privacy."
-    },
-    {
-      "title": "Zero data retention in the Gemini Developer API",
-      "url": "https://ai.google.dev/gemini-api/docs/zdr",
-      "role": "zdr",
-      "fetchMethod": "native-md",
-      "retrieved": "2026-12-10",
-      "status": "active",
-      "notes": "Covers the developer API only. Paid Services are never trained on and log prompts briefly for abuse detection; ZDR requires Vertex AI. The Gemini App is not covered."
     }
   ],
   "matrix": [
@@ -76,24 +48,6 @@
       "zdr": "None",
       "notes": "Feedback submitted while History is off is still used to improve Gemini Apps and kept up to 3 years.",
       "sourceUrl": "https://support.google.com/gemini/answer/13594961"
-    },
-    {
-      "label": "Gemini API / AI Studio, free tier (no billing account)",
-      "processor": "Google",
-      "training": "On. Content and responses are used to improve products and machine learning technologies.",
-      "retention": "Not published in the terms; logs kept for a limited period for abuse detection",
-      "zdr": "None",
-      "notes": "Human reviewers may read API input and output, disconnected from the account, API key and project. EEA, Switzerland and UK users get the Paid Services data rules instead.",
-      "sourceUrl": "https://ai.google.dev/gemini-api/terms"
-    },
-    {
-      "label": "Gemini API / AI Studio, paid (billing-enabled Cloud project)",
-      "processor": "Google (processor under the Data Processing Addendum)",
-      "training": "Off",
-      "retention": "Brief logging solely for Prohibited Use Policy enforcement, legal or regulatory disclosure; may be cached in any country where Google or its agents operate",
-      "zdr": "Not guaranteed on Gemini API; the ZDR doc points customers who need it to Vertex AI",
-      "notes": "AI Studio is a Paid Service when the account has access to a billing-enabled Cloud project or is a Workspace enterprise account.",
-      "sourceUrl": "https://ai.google.dev/gemini-api/terms"
     },
     {
       "label": "Gemini App while signed out",
@@ -110,7 +64,7 @@
       "topic": "Paid Gemini App plans get the same training rules as free",
       "severity": "gap",
       "summary": "The Privacy Hub conditions training on the History setting, not on the plan. A subscriber to a paid Gemini AI plan is still trained on, so the only lever is the setting.",
-      "quote": "Depending on your settings, Google also uses your history to train generative AI models and\u00a0personalize your experience.",
+      "quote": "Depending on your settings, Google also uses your history to train generative AI models and personalize your experience.",
       "docSource": "https://support.google.com/gemini/answer/13594961",
       "contractSource": "https://policies.google.com/terms"
     },
@@ -137,14 +91,6 @@
       "quote": "If History is off and you don’t submit feedback, Google also does not use your future chats to train generative AI models.",
       "contractSource": "https://policies.google.com/terms",
       "docSource": "https://support.google.com/gemini/answer/13594961"
-    },
-    {
-      "topic": "Free-tier API content faces human review",
-      "severity": "gap",
-      "summary": "Unpaid Gemini API and AI Studio input and output may be read by human reviewers to improve products, with an explicit warning not to submit sensitive data.",
-      "quote": "To help with quality and improve our products, human reviewers may read, annotate, and process your API input and output.",
-      "docSource": "https://ai.google.dev/gemini-api/terms",
-      "contractSource": "https://ai.google.dev/gemini-api/terms"
     },
     {
       "topic": "Coming-soon Search personalisation can train on and ad-target Gemini chats",

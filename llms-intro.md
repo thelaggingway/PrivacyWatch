@@ -11,7 +11,8 @@ This file is generated at build. The sections below list every tracked surface w
 - Clean: training off by default, ZDR documented, clear policy.
 - Guarded: generally safe with documented caveats. No documented ZDR caps a surface at Guarded.
 - Caution: training on by default, terms that allow training without saying it happens, vague or unbounded retention, or documents that stay opaque after a live check.
-- High Risk: training on with a weak opt-out, a confirmed breach, or a government ban.
+- High Risk: training on with a weak opt-out or other serious documented data-use risks.
+- Client-only ratings assume upstream ZDR. Retention covers prompts, code, files and replies kept by the tool vendor or its processors. Local history and content-free usage metrics do not count as vendor content retention. Check the provider and optional hosted features separately.
 - Unverified: the documents never address API data at all.
 - "Incident on record" marks a confirmed security breach, regulatory action or government ban. It is additive and does not change the rating.
 - Data stored in mainland China is recorded as a location and weighed with training, retention and ZDR; on its own it does not make a surface High Risk.

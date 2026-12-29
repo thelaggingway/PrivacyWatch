@@ -1,0 +1,155 @@
+{
+  "providerId": "augment-code",
+  "lastUpdated": "2026-12-29",
+  "summary": "Augment's published agreements make the privacy outcome tier-dependent. Its security page broadly says proprietary customer data is never used for training, while the Community contract grants training rights over Customer Code, Output and Usage Data and permits licensing or selling anonymized training data to third parties. Professional and Enterprise contracts instead prohibit training the company's Models on Customer Code or Output and require protective terms for third-party model context. None of these no-training provisions establishes service-wide zero retention: uploaded context is cloud processed, personal-data retention is necessity-based and the default US location permits international service providers.",
+  "keyPoints": [
+    "Community permits code/output training and licensing or selling anonymized training data, despite the broad security-page no-training claim.",
+    "Professional and Enterprise prohibit training company Models on Customer Code or Output; check the agreement attached to the account.",
+    "No-training and non-extractable architecture are not local-only processing or service-wide ZDR.",
+    "Retention is necessity-based; US default storage and processing still permits international providers."
+  ],
+  "corporate": {
+    "entity": "Augment Computing, Inc.",
+    "jurisdiction": "United States headquarters, as stated in the Privacy Policy; incorporation state not specified in reviewed sources",
+    "governingLaw": "California under the published Community, Professional and Enterprise agreements",
+    "disputeResolution": "Exclusive jurisdiction and venue in state and federal courts in Santa Clara County, California, under the published agreements",
+    "privacyContact": "privacy@augmentcode.com"
+  },
+  "sources": [
+    {
+      "title": "Augment Security: proprietary-data no-training statement",
+      "url": "https://www.augmentcode.com/security",
+      "role": "other",
+      "fetchMethod": "browser",
+      "retrieved": "2026-12-29",
+      "notes": "Rendered Bloodrunner Chromium verification. Broad no-training claim must be qualified by Community contractual permissions; SOC 2 Type II and non-extractable authorization are not ZDR claims."
+    },
+    {
+      "title": "Community Terms of Service v1.9",
+      "url": "https://www.augmentcode.com/legal/community-terms-of-service",
+      "role": "terms",
+      "fetchMethod": "browser",
+      "effectiveDate": "2026-01-14",
+      "retrieved": "2026-12-29",
+      "notes": "Names Augment Computing, Inc.; opening grant and section 1.8 permit training and anonymized-data licensing/sale. Section 9.4 supplies California law and Santa Clara venue."
+    },
+    {
+      "title": "Professional Terms of Service v1.9",
+      "url": "https://www.augmentcode.com/legal/professional-terms-of-service",
+      "role": "terms",
+      "fetchMethod": "browser",
+      "effectiveDate": "2025-08-28",
+      "retrieved": "2026-12-29",
+      "notes": "No training of company Models on Customer Code or Output; third-party model context must be on terms at least as protective. Supports corporate entity, governing law, venue and published privacy contact."
+    },
+    {
+      "title": "Enterprise Terms of Service v1.9",
+      "url": "https://www.augmentcode.com/legal/enterprise-terms-of-service",
+      "role": "terms",
+      "fetchMethod": "browser",
+      "effectiveDate": "2025-08-28",
+      "retrieved": "2026-12-29",
+      "notes": "Published Enterprise no-training and protective model-context terms; customer-specific orders should be checked rather than inferred from plan branding."
+    },
+    {
+      "title": "Augment Privacy Policy v1.2",
+      "url": "https://www.augmentcode.com/legal/privacy-policy",
+      "role": "privacy",
+      "fetchMethod": "browser",
+      "effectiveDate": "2025-08-28",
+      "retrieved": "2026-12-29",
+      "notes": "US headquarters/default processing, international service-provider allowance, necessity-based personal-data retention and on-request subprocessor/DPA information."
+    }
+  ],
+  "matrix": [
+    {
+      "label": "Community contractual use",
+      "processor": "Augment and its third-party or potential model providers",
+      "training": "Contract permits training on Customer Code, Output and Usage Data for improvements and research",
+      "retention": "No universal numeric content cap; privacy policy sets necessity-based personal-data retention",
+      "zdr": "No service-wide ZDR documented",
+      "notes": "Training rights are a condition of Community use, not a documented settings opt-out. Do not replace these terms with the security page's broad assurance.",
+      "sourceUrl": "https://www.augmentcode.com/legal/community-terms-of-service"
+    },
+    {
+      "label": "Community anonymized Training Data",
+      "processor": "Augment and third-party recipients or licensees",
+      "training": "Anonymized code, Usage Data and Output may be used, shared, licensed or sold for Augment or third-party model training",
+      "retention": "The published grant does not supply a fixed deletion or license-expiry period",
+      "zdr": "No; a separately permitted derivative-data use",
+      "notes": "Section 1.8 describes removing direct identifiers and reducing re-identification risk as technically feasible and deemed appropriate; anonymized is not the same as never transmitted.",
+      "sourceUrl": "https://www.augmentcode.com/legal/community-terms-of-service"
+    },
+    {
+      "label": "Professional agreement",
+      "processor": "Augment and model providers receiving context on protective terms",
+      "training": "Company will not train its Models using Customer Code or Output",
+      "retention": "No fixed universal code/prompt retention cap supplied by the reviewed public policy",
+      "zdr": "No-training does not establish zero storage",
+      "notes": "Third-party model context is subject to terms at least as protective as the agreement; this is not evidence of local inference or a named upstream ZDR contract.",
+      "sourceUrl": "https://www.augmentcode.com/legal/professional-terms-of-service"
+    },
+    {
+      "label": "Enterprise agreement",
+      "processor": "Augment and contractually protected model-context providers",
+      "training": "Published agreement prohibits training company Models using Customer Code or Output",
+      "retention": "Check the signed order/DPA for any stronger deletion schedule; no universal numeric cap established here",
+      "zdr": "No end-to-end ZDR mode established by the reviewed public materials",
+      "notes": "The public Enterprise terms are stronger than Community on training. Do not infer that every organization account has the same signed terms.",
+      "sourceUrl": "https://www.augmentcode.com/legal/enterprise-terms-of-service"
+    },
+    {
+      "label": "Default cloud storage and international service providers",
+      "processor": "Augment and service providers, which may operate in other countries",
+      "training": "Governed by applicable Community, Professional or Enterprise agreement; geography does not decide training rights",
+      "retention": "Personal data retained as necessary for service, law, disputes or agreement enforcement, then deleted or anonymized",
+      "zdr": "No; default US cloud processing is not local-only or zero-retention",
+      "notes": "International transfers use appropriate mechanisms. The US default is not an exclusive US-only processing guarantee.",
+      "sourceUrl": "https://www.augmentcode.com/legal/privacy-policy"
+    }
+  ],
+  "contractGaps": [
+    {
+      "topic": "Community training rights conflict with a blanket reading of the security page",
+      "severity": "conflict",
+      "summary": "The security page says proprietary customer data is never trained on. The Community agreement nevertheless makes anonymized code/output/usage training rights a condition of use and permits third-party licensing or sale. The safe reading is tier-specific: do not apply the broad security assurance to Community without contractual clarification.",
+      "quote": "We never train on our customer's proprietary data.",
+      "contractSource": "https://www.augmentcode.com/legal/community-terms-of-service",
+      "docSource": "https://www.augmentcode.com/security"
+    },
+    {
+      "topic": "Community includes downstream training-data licensing and sale",
+      "severity": "carve-out",
+      "summary": "Section 1.8 is not limited to using data to answer the customer's request. It permits anonymized Customer Code, Usage Data and Output to be licensed or sold for Augment and third-party training. No general Community settings opt-out or fixed derivative-data expiry is established by the reviewed agreement.",
+      "quote": "Augment may use, share, license, or sell anonymized versions of your Customer Code, Usage Data, and Output",
+      "contractSource": "https://www.augmentcode.com/legal/community-terms-of-service"
+    },
+    {
+      "topic": "Professional and Enterprise no-training is not ZDR",
+      "severity": "gap",
+      "summary": "These contracts prohibit training company Models with Customer Code or Output and require protective terms for third-party context. They do not turn cloud processing into local-only inference or provide a universal zero-retention control.",
+      "quote": "Company will not train its Models, using the Customer Code or Output.",
+      "contractSource": "https://www.augmentcode.com/legal/professional-terms-of-service",
+      "docSource": "https://www.augmentcode.com/security"
+    },
+    {
+      "topic": "Personal-data retention is purpose-based, not a prompt deletion schedule",
+      "severity": "undefined-term",
+      "summary": "The privacy policy uses service necessity and legal, dispute and enforcement needs. It does not publish a numeric retention ceiling for every uploaded code fragment, generated output or prompt.",
+      "quote": "Retention periods vary depending on the nature of the data and why we collect it.",
+      "contractSource": "https://www.augmentcode.com/legal/privacy-policy"
+    },
+    {
+      "topic": "Default US processing permits international providers",
+      "severity": "carve-out",
+      "summary": "US default storage and processing is qualified by the allowance for providers in other countries and transfer mechanisms. It is not a promise that all customer data or every inference operation remains exclusively in the US.",
+      "quote": "We may use service providers that operate in other countries",
+      "contractSource": "https://www.augmentcode.com/legal/privacy-policy"
+    }
+  ],
+  "subprocessors": {
+    "listType": "on-request",
+    "url": "https://www.augmentcode.com/legal/privacy-policy",
+    "summary": "The Privacy Policy asks customers to contact Augment for more details about subprocessors or DPAs. No complete named inventory, count, notice period or per-model host/jurisdiction mapping was verified. Published contracts address third-party model context, but do not by themselves identify the actual serving relay for each request."
+  }
+}

@@ -1,0 +1,145 @@
+{
+  "providerId": "devin",
+  "lastUpdated": "2026-12-29",
+  "summary": "Hosted Devin is a Cognition service, not a local-only coding agent. Self-serve Customer Data can be used for training unless a paid subscriber opts out; Teams requires an administrator to make that election. The opt-out also enables zero data retention with model providers, but Cognition still hosts customer sessions and retains feedback and interaction data under separate, non-numeric rules. Enterprise has a stronger no-training default, subject to its signed agreement. Devin Desktop and the separate Devin EU offering should not inherit the general hosted service's settings or geography by assumption.",
+  "keyPoints": [
+    "Hosted self-serve data can train models by default; paid users can opt out, and Teams needs an administrator.",
+    "The opt-out enables model-provider ZDR, not deletion of Cognition-hosted sessions.",
+    "Feedback and interaction data have no published numeric deletion deadline.",
+    "Enterprise needs express written consent for training; Desktop and Devin EU have separate scope."
+  ],
+  "corporate": {
+    "entity": "Cognition AI, Inc.; some unassigned legacy licenses remain with Exafunction, Inc.",
+    "jurisdiction": "United States; New York governing law is specified, not a statement of incorporation",
+    "governingLaw": "New York, under the Platform Terms",
+    "disputeResolution": "Binding AAA International Centre for Dispute Resolution arbitration in English in New York after a 30-day settlement period; class-action waiver and an injunctive-relief exception",
+    "privacyContact": "privacy@cognition.ai"
+  },
+  "sources": [
+    {
+      "title": "Cognition Platform Terms of Service",
+      "url": "https://cognition.com/legal/platform-terms-of-service",
+      "role": "terms",
+      "fetchMethod": "browser",
+      "effectiveDate": "2026-11-16",
+      "retrieved": "2026-12-29",
+      "notes": "Names Cognition AI, Inc. and the Exafunction license exception. Sections 3.3, 11 and 12.6 support the training/ZDR qualifications and corporate dispute-law facts. Verified rendered page with Bloodrunner Chromium."
+    },
+    {
+      "title": "Cognition Privacy Policy",
+      "url": "https://cognition.com/legal/privacy-policy",
+      "role": "privacy",
+      "fetchMethod": "browser",
+      "effectiveDate": "2026-10-26",
+      "retrieved": "2026-12-29",
+      "notes": "Names the privacy contact and worldwide processing; enterprise organization data is governed by its agreement. Devin EU has a separate notice and Cognition AI Labs Ireland Limited controller."
+    },
+    {
+      "title": "Security at Cognition: retention, training and integrations",
+      "url": "https://docs.devin.ai/admin/security.md",
+      "role": "retention",
+      "fetchMethod": "native-md",
+      "retrieved": "2026-12-29",
+      "notes": "Paid Allow training control, administrator-only Teams election, enterprise consent rule, customer-relationship retention and feedback exception. Names AWS as cloud infrastructure, not the serving model provider."
+    },
+    {
+      "title": "Devin Desktop FAQ",
+      "url": "https://docs.devin.ai/desktop/devin-desktop-faq.md",
+      "role": "faq",
+      "fetchMethod": "native-md",
+      "retrieved": "2026-12-29",
+      "notes": "Desktop rename and separate Cloud SKU; local-only agents and unchanged legacy Windsurf Enterprise plans are not a hosted-inference privacy guarantee."
+    }
+  ],
+  "matrix": [
+    {
+      "label": "Hosted self-serve on defaults",
+      "processor": "Cognition and its model providers",
+      "training": "Customer Data may be used to train models and improve the service",
+      "retention": "Customer relationship unless otherwise specified; feedback and interactions separately retained as Cognition determines necessary",
+      "zdr": "No blanket hosted ZDR promise",
+      "notes": "The contractual opt-out is available to paid Service Tiers, not established for free access.",
+      "sourceUrl": "https://cognition.com/legal/platform-terms-of-service"
+    },
+    {
+      "label": "Paid hosted plan with Allow training off",
+      "processor": "Cognition-hosted service; upstream model providers under ZDR",
+      "training": "Opted-out Customer Data is not used for training",
+      "retention": "Upstream ZDR does not remove Cognition's hosted-session or feedback retention",
+      "zdr": "Model-provider ZDR, with contractual abuse, safety and legal exceptions",
+      "notes": "Turn off Allow training under Data controls & privacy in Settings > General. Existing opt-outs remain off.",
+      "sourceUrl": "https://docs.devin.ai/admin/security.md"
+    },
+    {
+      "label": "Teams administration",
+      "processor": "Cognition and model providers",
+      "training": "Only an administrator can exercise the paid training opt-out",
+      "retention": "Same hosted retention distinction as other self-serve plans",
+      "zdr": "Upstream ZDR follows the opt-out election",
+      "notes": "A team member cannot establish the organization's election merely by wanting a private session.",
+      "sourceUrl": "https://docs.devin.ai/admin/security.md"
+    },
+    {
+      "label": "Enterprise agreement",
+      "processor": "Cognition under the customer's enterprise agreement",
+      "training": "No training without express prior written consent",
+      "retention": "Customer agreement and specified customer requirements; no universal numeric period in the public security page",
+      "zdr": "Confirm the signed agreement and model-route exceptions; no-training alone is not ZDR",
+      "sourceUrl": "https://docs.devin.ai/admin/security.md"
+    },
+    {
+      "label": "Desktop shell and local-only agents",
+      "processor": "Depends on the selected agent and endpoint; Cloud remains a separate SKU",
+      "training": "Do not transfer hosted self-serve settings or legacy Enterprise terms to every Desktop agent",
+      "retention": "Local execution does not establish whether a configured model endpoint stores requests",
+      "zdr": "Not established simply by installing Desktop",
+      "sourceUrl": "https://docs.devin.ai/desktop/devin-desktop-faq.md"
+    },
+    {
+      "label": "Feedback and User Interaction Data",
+      "processor": "Cognition",
+      "training": "Training election and contractual data definitions must be considered separately",
+      "retention": "As long as needed and as determined by Cognition",
+      "zdr": "Not covered by a published universal hosted deletion deadline",
+      "sourceUrl": "https://docs.devin.ai/admin/security.md"
+    }
+  ],
+  "contractGaps": [
+    {
+      "topic": "The training opt-out is a paid-tier entitlement",
+      "severity": "carve-out",
+      "summary": "Default hosted use permits training. The public contract makes opting out conditional on a paid Service Tier; Teams adds administrator control. This is not an unconditional no-training promise for all users.",
+      "quote": "If you subscribe to a paid Service Tier, you may opt out of this use (“Opt-Out”).",
+      "contractSource": "https://cognition.com/legal/platform-terms-of-service",
+      "docSource": "https://docs.devin.ai/admin/security.md"
+    },
+    {
+      "topic": "Upstream ZDR is narrower than hosted zero retention",
+      "severity": "gap",
+      "summary": "The documentation attaches ZDR to model providers after opt-out, while describing Cognition retention for the customer relationship. A stored Devin session is not erased merely because its inference request used an upstream ZDR route.",
+      "quote": "After you opt out, your data will not be used for training and Zero Data Retention will be enabled with our model providers.",
+      "contractSource": "https://cognition.com/legal/platform-terms-of-service",
+      "docSource": "https://docs.devin.ai/admin/security.md"
+    },
+    {
+      "topic": "Safety and legal retention survive ZDR",
+      "severity": "carve-out",
+      "summary": "The Platform Terms expressly preserve retention or disclosure for classifier flags, safety/security/AUP review and legal process. They do not supply a numeric deletion deadline for these exceptions.",
+      "quote": "ZDR does not preclude retention or disclosure of Customer Data (i) flagged on automated safety and abuse-detection classifiers; (ii) to perform safety, security, and AUP compliance review; or (iii) as compelled by applicable law or legal process.",
+      "contractSource": "https://cognition.com/legal/platform-terms-of-service"
+    },
+    {
+      "topic": "Feedback has a separate discretionary retention rule",
+      "severity": "undefined-term",
+      "summary": "The customer-relationship rule is qualified by a separate feedback and interaction-data provision. Neither the relationship rule nor this exception establishes a universal numeric content-deletion deadline.",
+      "quote": "Any Feedback Data and User Interaction Data are retained as long as needed and as determined by Cognition.",
+      "docSource": "https://docs.devin.ai/admin/security.md"
+    }
+  ],
+  "subprocessors": {
+    "listType": "silent",
+    "summary": "The reviewed privacy policy describes service-provider categories and the security documentation names AWS infrastructure and links a Trust Center. No complete named model-host/subprocessor inventory was verified in those documents. A guessed /legal/subprocessors URL returned 404; that is not evidence no list exists. No provider-specific inference relays or notice period are asserted.",
+    "url": "https://cognition.com/legal/privacy-policy",
+    "namedVendors": ["AWS"]
+  }
+}

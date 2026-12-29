@@ -15,7 +15,16 @@ import {
 } from './briefs.mjs';
 import { socialMeta, selectDirectoryCard, DEFAULT_DIRECTORY_CARD } from './social.mjs';
 
-export const CATEGORY_ORDER = ['US Frontier', 'Chinese', 'Inference', 'Coding Tools'];
+export const CATEGORY_ORDER = ['Coding Tools', 'Inference', 'Gateways', 'Apps & Agents', 'Compute'];
+
+export function regionFilter(providers) {
+  const regions = [...new Set(providers.flatMap(p => p.location?.regions ?? []))].sort();
+  const names = new Intl.DisplayNames(['en'], { type: 'region' });
+  return `<select id="region" aria-label="Processing region">
+    <option value="">All regions</option>
+    ${regions.map(r => `<option value="${escapeHtml(r)}">${escapeHtml(r === 'GLOBAL' ? 'Global' : names.of(r))}</option>`).join('')}
+  </select>`;
+}
 
 // ── One-line gist from the structured fields ─────────────────────────────────
 
@@ -35,6 +44,7 @@ const ZDR = {
 };
 
 export function gist(row) {
+  if (row.clientOnly) return `Vendor content ZDR: ${row.zdr.label}. ${row.retention.label}. Assumes upstream ZDR`;
   const scoped = scopedDefaults(row);
   if (scoped) return scoped.join('. ');
   const parts = [
@@ -61,7 +71,7 @@ export function families(providers) {
 // ── Shared HTML bits ──────────────────────────────────────────────────────────
 
 const attr = escapeHtml;
-const RATING_ORDER = ['clean', 'guarded', 'caution', 'high-risk', 'unverified'];
+const RATING_ORDER = Object.keys(RATING);
 
 // Every rating, as the legend shows it. Kept in sync with README "Rating system".
 export const RATING_LEGEND = [
@@ -84,11 +94,15 @@ export function homeSeo(providers) {
   };
 }
 
-export const ANSWER = {
+const ANSWER = {
   off: ['No', 'no'], on: ['Yes', 'yes'], permitted: ['Allowed', 'yes'],
   'opt-in': ['Opt-in only', 'maybe'], 'tier-dependent': ['Depends', 'maybe'],
   conflicting: ['Unclear', 'maybe'], silent: ['Not stated', 'maybe'],
 };
+
+export function trainingAnswer(row) {
+  return ANSWER[row.training?.default] ?? ['Not stated', 'maybe'];
+}
 
 function badge(rating) {
   const r = RATING[rating];
@@ -169,7 +183,8 @@ const HOME_STYLE = `<style>
     .toolbar { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; padding: 10px 0; border-bottom: 1px solid var(--border); }
     .search { flex: 1 1 220px; max-width: 320px; padding: 8px 12px; border: 1px solid var(--border); border-radius: var(--radius); background: var(--input-bg); color: var(--text-primary); font: inherit; font-size: 14px; }
     .search:focus-visible, .rating-filter:focus-visible, .tabs button:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
-    .rating-filter { max-width: 100%; padding: 8px 10px; border: 1px solid var(--border); border-radius: var(--radius); background: var(--input-bg); color: var(--text-primary); font: inherit; font-size: 14px; cursor: pointer; }
+    .toolbar select { max-width: 100%; padding: 8px 10px; border: 1px solid var(--border); border-radius: var(--radius); background: var(--input-bg); color: var(--text-primary); font: inherit; font-size: 14px; cursor: pointer; }
+    #region { width: 140px; }
     .tabs { display: flex; gap: 6px; flex-wrap: wrap; }
     .tabs button { font: inherit; font-size: 13.5px; border: 1px solid var(--border); background: var(--surface); color: var(--text-primary); padding: 6px 12px; border-radius: var(--radius); cursor: pointer; }
     .tabs button[aria-pressed="true"] { background: var(--text-primary); border-color: var(--text-primary); color: var(--bg); }
@@ -238,15 +253,15 @@ function familyHtml(fam) {
   const flag = fam.rows.some((r) => r.incident)
     ? ' <span class="incident-flag" title="Confirmed security incident or government action">▲ Incident</span>'
     : '';
-  const search = [fam.name, fam.category, ...fam.rows.map((r) => r.surface)].join(' ').toLowerCase();
+  const search = [fam.name, fam.category, ...fam.rows.flatMap(r => [r.surface, ...(r.aliases ?? [])])].join(' ').toLowerCase();
   const ratings = [...new Set(fam.rows.map((r) => r.rating))].join(' ');
   const chips = fam.rows.map((r) => {
-    const [answer, kind] = ANSWER[r.training?.default] ?? ['Not stated', 'maybe'];
+    const [answer, kind] = trainingAnswer(r);
     const cues = Object.entries(evidenceCues(r.id)).map(([field, cue]) => {
       const name = field === 'zdr' ? 'ZDR' : field[0].toUpperCase() + field.slice(1);
       return `<span data-field="${field}"><b>${name}:</b> ${escapeHtml(cue.replaceAll(' evidence', ''))}</span>`;
     }).join('');
-    return `<a class="chip" href="/p/${attr(r.id)}" data-rating="${attr(r.rating)}">
+    return `<a class="chip" href="/p/${attr(r.id)}" data-rating="${attr(r.rating)}" data-regions="${attr((r.location?.regions ?? []).join(' '))}">
           <span class="chip-surface">${escapeHtml(r.surface)}</span>
           <span class="ans ans-${kind}" title="Does it train on my prompts?">${escapeHtml(answer)}</span>
           <span class="chip-why">${badge(r.rating)}<span>${escapeHtml(gist(r))}<span class="evidence-cues">Evidence ${cues}</span></span></span>
@@ -368,6 +383,7 @@ ${header('Directory')}
       <option value="">All ratings</option>
       ${RATING_ORDER.map((r) => `<option value="${attr(r)}">${escapeHtml(`${RATING[r].emoji} ${RATING[r].label} (${counts[r]})`)}</option>`).join('\n      ')}
     </select>
+    ${regionFilter(providers)}
     <span class="count" id="count" aria-live="polite"></span>
   </div>
 
@@ -391,27 +407,31 @@ ${THEME_JS}
   var tabs = document.querySelectorAll('[data-tab]');
   var fams = document.querySelectorAll('.fam');
   var cats = document.querySelectorAll('.cat');
-  var RATINGS = ['clean', 'guarded', 'caution', 'high-risk', 'unverified'];
+  var region = document.getElementById('region');
   var state = { q: '', tab: '', rating: '' };
   function syncUrl() {
     var params = new URLSearchParams(window.location.search);
     if (state.rating) params.set('rating', state.rating);
     else params.delete('rating');
+    if (region.value) params.set('region', region.value);
+    else params.delete('region');
     var qs = params.toString();
     history.replaceState(null, '', window.location.pathname + (qs ? '?' + qs : '') + window.location.hash);
   }
   function apply() {
     var shown = 0;
     fams.forEach(function (f) {
-      var ratings = ' ' + (f.dataset.ratings || '') + ' ';
-      var ok = (!state.tab || f.dataset.cat === state.tab) &&
-        (!state.q || f.dataset.search.indexOf(state.q) !== -1) &&
-        (!state.rating || ratings.indexOf(' ' + state.rating + ' ') !== -1);
-      f.hidden = !ok;
       f.querySelectorAll('.chip').forEach(function (chip) {
-        chip.hidden = !!state.rating && chip.dataset.rating !== state.rating;
+        chip.hidden = (!!state.rating && chip.dataset.rating !== state.rating) ||
+          (!!region.value && !chip.dataset.regions.split(' ').includes(region.value));
       });
-      if (ok) shown++;
+      var first = f.querySelector('.chip:not([hidden])');
+      f.hidden = !first || (!!state.tab && f.dataset.cat !== state.tab) ||
+        (!!state.q && !f.dataset.search.includes(state.q));
+      if (!f.hidden) {
+        f.querySelector('.fam-name').href = first.href;
+        shown++;
+      }
     });
     cats.forEach(function (c) {
       var visible = c.querySelectorAll('.fam:not([hidden])');
@@ -430,8 +450,13 @@ ${THEME_JS}
   q.addEventListener('input', function () { state.q = q.value.trim().toLowerCase(); apply(); });
   tabs.forEach(function (t) { t.addEventListener('click', function () { state.tab = t.dataset.tab; apply(); }); });
   rating.addEventListener('change', function () { state.rating = rating.value; apply(); syncUrl(); });
-  var initial = new URLSearchParams(window.location.search).get('rating');
-  if (RATINGS.indexOf(initial) !== -1) { state.rating = initial; rating.value = initial; }
+  region.addEventListener('change', function () { apply(); syncUrl(); });
+  var initial = new URLSearchParams(window.location.search);
+  rating.value = initial.get('rating') || '';
+  if (rating.selectedIndex < 0) rating.selectedIndex = 0;
+  state.rating = rating.value;
+  region.value = initial.get('region') || '';
+  if (region.selectedIndex < 0) region.selectedIndex = 0;
   apply();
 })();
 </script>

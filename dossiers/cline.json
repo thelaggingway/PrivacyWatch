@@ -1,0 +1,118 @@
+{
+  "providerId": "cline",
+  "lastUpdated": "2026-12-29",
+  "summary": "Cline has two materially different content paths. With Cline-issued keys, Cline receives user content and model output and forwards requests to third-party model providers. With personal keys, its notice says those inputs and outputs pass directly between the user and provider without Cline collecting them. This dossier's rated surface is the first path. The hosted-key Terms explicitly warn that providers may train unless an available opt-out is exercised, disclaim responsibility for provider-policy representations, and explain that Cline, not the end user, is the provider's direct customer. No hosted prompt/output deletion deadline or end-to-end ZDR option is established in the reviewed documents. General service-improvement language is not treated as evidence that Cline itself trains models.",
+  "keyPoints": [
+    "Cline-issued keys put Cline in the prompt and output path; personal API keys use a separate direct-provider path.",
+    "The Terms permit upstream training unless an available provider opt-out is exercised.",
+    "No hosted content deletion deadline or end-to-end ZDR option is documented in the reviewed notice.",
+    "Hosted-key users are not the upstream provider's direct customer unless they establish a separate relationship."
+  ],
+  "corporate": {
+    "entity": "Cline Bot Inc.",
+    "jurisdiction": "United States; Terms deem the Service based in Delaware, without establishing incorporation or inference location.",
+    "governingLaw": "Delaware substantive law; Federal Arbitration Act for arbitration",
+    "disputeResolution": "JAMS binding arbitration after a 60-day informal process, with stated exceptions and a 30-day new-user arbitration opt-out"
+  },
+  "sources": [
+    {
+      "title": "Cline Privacy Notice: hosted keys versus personal keys",
+      "url": "https://cline.bot/privacy",
+      "role": "privacy",
+      "fetchMethod": "browser",
+      "effectiveDate": "2025-09-24",
+      "retrieved": "2026-12-29",
+      "status": "active"
+    },
+    {
+      "title": "Cline Terms of Service: AI provider relationship and liability",
+      "url": "https://cline.bot/tos",
+      "role": "terms",
+      "fetchMethod": "browser",
+      "retrieved": "2026-12-29",
+      "status": "active",
+      "notes": "The working Terms link is /tos; /terms returned HTTP 404 and was not used as substantive evidence."
+    }
+  ],
+  "matrix": [
+    {
+      "label": "Cline-provided API keys — rated surface",
+      "processor": "Cline, then third-party AI model providers",
+      "training": "No uniform no-training commitment; providers may train unless users explicitly opt out where offered",
+      "retention": "Cline collects input and receives output; no content deletion deadline in the reviewed notice",
+      "zdr": "No end-to-end option documented here",
+      "sourceUrl": "https://cline.bot/privacy"
+    },
+    {
+      "label": "Personal API keys — separate comparison path",
+      "processor": "The user's selected model provider directly",
+      "training": "Provider terms apply; Cline says it does not collect this user content or output",
+      "retention": "Not Cline-hosted content retention; evaluate the chosen provider independently",
+      "zdr": "Direct routing is not a promise of provider ZDR",
+      "sourceUrl": "https://cline.bot/privacy"
+    },
+    {
+      "label": "Feedback and support submissions",
+      "processor": "Cline and its support service providers",
+      "training": "Used to investigate inquiries and improve products; no model-training default expressly stated",
+      "retention": "Separate voluntarily supplied content; no fixed deadline identified",
+      "notes": "Includes messages and, where permitted, recordings of calls. Avoid attaching secrets simply because inference uses a personal key.",
+      "sourceUrl": "https://cline.bot/privacy"
+    },
+    {
+      "label": "Account billing and website analytics",
+      "processor": "Stripe for payments; Google Analytics identified for analytics",
+      "training": "Not evidence of code or prompt training",
+      "retention": "Separate account/device/website information; not a prompt-retention schedule",
+      "notes": "Cookie and marketing preferences do not establish an inference training opt-out.",
+      "sourceUrl": "https://cline.bot/privacy"
+    }
+  ],
+  "contractGaps": [
+    {
+      "topic": "Provider training permission survives hosted routing",
+      "severity": "carve-out",
+      "summary": "The notice and Terms agree that upstream training is possible. Neither identifies a universal setting that opts every hosted provider out, so a model selection or paid Cline account alone does not establish training-free handling.",
+      "quote": "Some AI model providers may use content for training unless you have explicitly opted out where such an option is offered by that AI model provider.",
+      "contractSource": "https://cline.bot/tos",
+      "docSource": "https://cline.bot/privacy"
+    },
+    {
+      "topic": "The upstream customer is Cline, while users bear a provider-policy disclaimer",
+      "severity": "gap",
+      "summary": "The hosted-key Terms say users have no direct contractual relationship with the AI providers unless separately established, disclaim responsibility for errors in provider-policy representations, and disclaim provider acts or omissions. A procurement review therefore needs Cline's actual pass-through safeguards, not just a provider's generic public API page.",
+      "quote": "Your relationship with AI Model Providers is indirect",
+      "contractSource": "https://cline.bot/tos"
+    },
+    {
+      "topic": "Direct-key non-collection cannot prove hosted-key ZDR",
+      "severity": "carve-out",
+      "summary": "The direct-key promise expressly contrasts with Cline collecting content for Cline-provided keys. No content deletion period or equivalent hosted non-collection commitment accompanies that distinction.",
+      "quote": "if you use API keys provided by Cline rather than your own, we collect this information in order to facilitate your requests to third-party AI model providers on your behalf.",
+      "docSource": "https://cline.bot/privacy"
+    },
+    {
+      "topic": "The Privacy Notice disclaims contractual status",
+      "severity": "gap",
+      "summary": "The notice describes practices but expressly says it is not a contract. The Terms' upstream warnings are contractual; an organization needing an enforceable deletion or no-training undertaking should not assume the notice supplies it.",
+      "quote": "This Privacy Notice is not a contract and does not create any legal rights or obligations not otherwise provided by law.",
+      "docSource": "https://cline.bot/privacy"
+    }
+  ],
+  "subprocessors": {
+    "listType": "silent",
+    "url": "https://cline.bot/privacy",
+    "summary": "The reviewed notice names Stripe and Google Analytics and describes AI model providers and other service-provider categories. It does not supply a complete hosted-model subprocessor roster, per-model routing map or change-notice period. These named operational services are not evidence that they receive code content.",
+    "namedVendors": ["Stripe", "Google Analytics"]
+  },
+  "relays": [
+    {
+      "model": "Models accessed with Cline-provided keys",
+      "mode": "Cline-managed hosted routing",
+      "operator": "Cline, then the selected AI model provider; complete host mapping not stated in the notice",
+      "jurisdiction": "Processing countries not specified in the reviewed notice",
+      "notes": "Location-based latency routing is mentioned but does not identify a country or residency guarantee.",
+      "sourceUrl": "https://cline.bot/privacy"
+    }
+  ]
+}

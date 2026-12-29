@@ -8,7 +8,7 @@
 export const VOCAB = {
   'training.default': ['off', 'on', 'permitted', 'opt-in', 'tier-dependent', 'silent', 'conflicting'],
   'training.optOut': ['setting', 'api-param', 'email', 'contract', 'not-needed', 'none', 'silent'],
-  'retention.kind': ['none', 'transient', 'fixed', 'until-deleted', 'indefinite', 'silent'],
+  'retention.kind': ['none', 'transient', 'fixed', 'until-deleted', 'indefinite', 'variable', 'silent'],
   'zdr.access': ['default', 'self-serve', 'approval', 'enterprise', 'none', 'silent'],
   'compliance.dpa': ['public', 'on-request', 'enterprise', 'none', 'silent'],
   'compliance.soc2': ['type1', 'type2', 'none', 'silent'],

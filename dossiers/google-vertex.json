@@ -9,12 +9,12 @@
     "Advanced AI features such as Claude Fable and Mythos store prompts for 30 days with review; partner ZDR needs Anthropic EFS or OpenAI approval."
   ],
   "corporate": {
-    "entity": "Google LLC (Gemini API Paid Services and US billing addresses); Google Cloud EMEA Limited for EMEA billing addresses",
+    "entity": "Google LLC for US billing addresses; Google Cloud EMEA Limited for EMEA outside France, Italy and Poland",
     "jurisdiction": "United States (Delaware; 1600 Amphitheatre Parkway, Mountain View, California 94043). Google Cloud EMEA Limited, 70 Sir John Rogerson's Quay, Dublin 2, Ireland, is the contracting entity for EMEA billing addresses outside France, Italy and Poland.",
     "address": "1600 Amphitheatre Parkway, Mountain View, California 94043, United States",
     "parentEntity": "Alphabet Inc.",
-    "governingLaw": "Google Cloud Terms of Service Section 15 (Regional Modifications) governs governing law and dispute resolution; the Gemini API Additional Terms route payment and dispute terms to GCP Terms Sections 2 and 14",
-    "disputeResolution": "Google Cloud Terms of Service Section 15 (Regional Modifications) applies through Gemini API Additional Terms Section 'Payment Terms'",
+    "governingLaw": "Google Cloud Terms of Service Section 15 (Regional Modifications)",
+    "disputeResolution": "Depends on the contracting entity under Google Cloud Terms of Service Section 15.",
     "privacyContact": "legal-notices@google.com (CDPA Section 12.1)"
   },
   "sources": [
@@ -88,7 +88,7 @@
       "fetchMethod": "html",
       "retrieved": "2026-12-10",
       "status": "active",
-      "notes": "Gemini API Paid Services: Google LLC for US and other uncovered addresses; Google Cloud EMEA Limited for EMEA except France, Italy and Poland."
+      "notes": "Google LLC for US billing addresses; Google Cloud EMEA Limited for EMEA outside France, Italy and Poland."
     },
     {
       "title": "Google Cloud HIPAA compliance",

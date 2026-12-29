@@ -1,0 +1,133 @@
+{
+  "providerId": "perplexity-comet",
+  "lastUpdated": "2026-12-29",
+  "summary": "Reading a page and asking Comet Assistant to summarize it create different records. Ordinary browsing history, cookies and autofill stay local by default. An Assistant request can send the relevant page, tab or history context to Perplexity, which can keep that context for up to 30 days for the Library and query history. You can delete a Temporary Session earlier or remove its expiration timer. Clearing the browser on one device does not clear the account. Free, Pro and Max accounts start with AI Data Retention enabled. That setting governs training on data Perplexity collects; it does not mean the company receives every page you read. Turning it off is prospective. Incognito with that setting off keeps AI interactions out of account history, but the request still reaches Perplexity and server security records can remain. Those server-side practices, not the existence of local history, drive the Caution rating.",
+  "keyPoints": [
+    "Browsing stays local by default. Asking Assistant about a page can send its contents to Perplexity, even in Incognito.",
+    "Assistant context can stay for up to 30 days. Delete the Temporary Session in your Library or leave its expiration timer in place.",
+    "Free, Pro and Max enable training by default. Turn off AI Data Retention in Settings → Preferences for future data.",
+    "Clearing local history does not clear synced settings, your account or server security logs."
+  ],
+  "corporate": {
+    "entity": "Perplexity AI, Inc.",
+    "jurisdiction": "United States (California)",
+    "euUkRep": "VeraSafe Ireland Ltd. and VeraSafe United Kingdom Ltd.",
+    "privacyContact": "Perplexity Help Center or the Data Request Form linked in the Privacy Notice"
+  },
+  "sources": [
+    {
+      "title": "Comet Terms of Service",
+      "url": "https://www.perplexity.ai/hub/legal/comet-terms-of-service",
+      "role": "terms",
+      "fetchMethod": "browser",
+      "retrieved": "2026-12-29",
+      "notes": "Updated July 8, 2025. Separates browser use from account, API and Enterprise Pro terms."
+    },
+    {
+      "title": "Perplexity Privacy Notice, including Comet local data",
+      "url": "https://www.perplexity.ai/hub/legal/privacy-notice",
+      "role": "privacy",
+      "fetchMethod": "browser",
+      "retrieved": "2026-12-29",
+      "notes": "Updated October 23, 2026. Covers consumer services, including Comet."
+    },
+    {
+      "title": "Comet Assistant: privacy and data use",
+      "url": "https://www.perplexity.ai/help-center/comet/en/articles/12867415-comet-assistant-privacy-data-use",
+      "role": "retention",
+      "fetchMethod": "browser",
+      "retrieved": "2026-12-29"
+    },
+    {
+      "title": "Local data, device storage and Incognito",
+      "url": "https://www.perplexity.ai/help-center/comet/en/articles/11740986-local-data-device-storage",
+      "role": "retention",
+      "fetchMethod": "browser",
+      "retrieved": "2026-12-29"
+    },
+    {
+      "title": "Data collection at Perplexity: consumer account training settings",
+      "url": "https://www.perplexity.ai/help-center/en/articles/11564572-data-collection-at-perplexity",
+      "role": "privacy",
+      "fetchMethod": "browser",
+      "retrieved": "2026-12-29"
+    },
+    {
+      "title": "Comet browsing privacy and safety: site controls",
+      "url": "https://www.perplexity.ai/help-center/comet/en/articles/12867356-browsing-privacy-safety",
+      "role": "faq",
+      "fetchMethod": "browser",
+      "retrieved": "2026-12-29"
+    },
+    {
+      "title": "Perplexity Trust Center: company-wide subprocessors",
+      "url": "https://trust.perplexity.ai/subprocessors",
+      "role": "subprocessors",
+      "fetchMethod": "browser",
+      "retrieved": "2026-12-29"
+    }
+  ],
+  "matrix": [
+    {
+      "label": "Browse without asking Assistant",
+      "processor": "Comet on your device",
+      "training": "The account training setting does not by itself upload local browsing history.",
+      "retention": "History, cookies, downloads and other browser records remain local by default. Sync is a separate choice.",
+      "zdr": "Local history does not count as vendor storage.",
+      "sourceUrl": "https://www.perplexity.ai/help-center/comet/en/articles/11740986-local-data-device-storage"
+    },
+    {
+      "label": "Ask about a page, open tabs or past browsing",
+      "processor": "Perplexity Assistant",
+      "training": "Check the account setting for submitted content. The notice excludes email content from model training.",
+      "retention": "Relevant context can remain for up to 30 days by default. Removing the timer changes that limit.",
+      "zdr": "No. Delete the Temporary Session in the Library to remove it early.",
+      "sourceUrl": "https://www.perplexity.ai/help-center/comet/en/articles/12867415-comet-assistant-privacy-data-use"
+    },
+    {
+      "label": "Free, Pro or Max account",
+      "processor": "Perplexity",
+      "training": "Enabled unless you opt out. The opt-out covers data collected afterwards.",
+      "retention": "The account switch does not set a universal server deletion deadline.",
+      "zdr": "The switch alone does not promise ZDR.",
+      "sourceUrl": "https://www.perplexity.ai/help-center/en/articles/11564572-data-collection-at-perplexity"
+    },
+    {
+      "label": "Incognito with AI Data Retention off",
+      "processor": "Perplexity for AI requests",
+      "training": "Off via the account setting, not via Incognito itself.",
+      "retention": "AI interactions are not saved to account history in this combination. Security and abuse records still exist.",
+      "zdr": "No blanket guarantee for server records",
+      "sourceUrl": "https://www.perplexity.ai/help-center/comet/en/articles/11740986-local-data-device-storage"
+    }
+  ],
+  "contractGaps": [
+    {
+      "topic": "Temporary does not always mean 30 days",
+      "severity": "carve-out",
+      "summary": "The context deadline assumes the expiration timer remains active. Check individual sessions before relying on automatic deletion.",
+      "quote": "where you can remove expiration timer or delete a session.",
+      "docSource": "https://www.perplexity.ai/help-center/comet/en/articles/12867415-comet-assistant-privacy-data-use"
+    },
+    {
+      "topic": "Local clearing and server deletion",
+      "severity": "gap",
+      "summary": "Use the account controls for server data. The general Privacy Notice permits longer retention for legal reasons and does not set a common expiry for security records.",
+      "quote": "This action clears only local data. It does not affect your Perplexity account or synced settings.",
+      "docSource": "https://www.perplexity.ai/help-center/comet/en/articles/11740986-local-data-device-storage",
+      "contractSource": "https://www.perplexity.ai/hub/legal/privacy-notice"
+    },
+    {
+      "topic": "Earlier training data",
+      "severity": "carve-out",
+      "summary": "Changing the account preference today does not revoke use of earlier submissions. Check the setting before asking about a private page.",
+      "quote": "Opt-outs only apply to data collected after the opt-out date",
+      "docSource": "https://www.perplexity.ai/help-center/en/articles/11564572-data-collection-at-perplexity"
+    }
+  ],
+  "subprocessors": {
+    "listType": "public",
+    "url": "https://trust.perplexity.ai/subprocessors",
+    "summary": "Perplexity publishes a company-wide register. It does not map a particular Comet request to a model provider. The consumer notice permits international processing, including in the United States."
+  }
+}

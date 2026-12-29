@@ -76,11 +76,24 @@
           "category": {
             "type": "string",
             "enum": [
-              "us-frontier",
-              "chinese",
               "inference",
-              "coding"
+              "coding",
+              "gateways",
+              "apps",
+              "compute"
             ]
+          },
+          "clientOnly": {
+            "type": "boolean",
+            "description": "Rates the client alone assuming upstream zero retention is enabled."
+          },
+          "legacyCategory": {
+            "enum": ["us-frontier", "chinese"]
+          },
+          "aliases": {
+            "type": "array",
+            "items": { "type": "string", "minLength": 1 },
+            "uniqueItems": true
           },
           "categoryLabel": {
             "type": "string"
@@ -161,6 +174,7 @@
                   "fixed",
                   "until-deleted",
                   "indefinite",
+                  "variable",
                   "silent"
                 ]
               },

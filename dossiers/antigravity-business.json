@@ -1,0 +1,47 @@
+{
+  "providerId": "antigravity-business",
+  "lastUpdated": "2026-12-29",
+  "summary": "Antigravity business plans promise no model training on business data by default, but that does not settle how long every content copy lives. Team and Workspace pay-as-you-go access, Gemini-administered plans and Google Cloud-managed deployments follow different privacy and administration paths. Cloud-managed deployments can use regional inference endpoints and optional prompt/response logging in the customer's Cloud project; those controls are not a universal ZDR or all-data residency commitment. This remains Caution for retention opacity, without importing either consumer training permission or another Google product's API ZDR arrangement.",
+  "keyPoints": [
+    "Business data is not used for model training by default; that does not mean zero retention.",
+    "Team / Workspace and Cloud-managed Enterprise have different terms and privacy paths.",
+    "US/EU inference endpoints are deployment-specific; sign-in and model discovery still use global services.",
+    "No universal content-retention deadline or end-to-end business ZDR option is established."
+  ],
+  "corporate": {
+    "entity": "Google; the applicable business or Google Cloud agreement determines the contracting entity",
+    "jurisdiction": "Contract- and region-dependent; the reviewed general consumer terms name Google LLC, a Delaware entity",
+    "privacyContact": "Use the administrator's applicable Google business / Cloud agreement and privacy channel; antigravity-support@google.com is the product-terms Interaction deletion route",
+    "governingLaw": "Determined by the administrator's accepted or signed business / Cloud agreement, not universally by the consumer terms."
+  },
+  "sources": [
+    { "title": "Antigravity for business — IP and training promise", "url": "https://antigravity.google/business/", "role": "faq", "fetchMethod": "browser", "retrieved": "2026-12-29" },
+    { "title": "Antigravity Additional Terms — business routing and exceptions", "url": "https://antigravity.google/terms/", "role": "terms", "fetchMethod": "browser", "retrieved": "2026-12-29" },
+    { "title": "Antigravity privacy policies by subscription", "url": "https://antigravity.google/privacy/", "role": "privacy", "fetchMethod": "browser", "retrieved": "2026-12-29" },
+    { "title": "Business security — optional customer-project logs", "url": "https://antigravity.google/docs/business/security/", "role": "retention", "fetchMethod": "browser", "retrieved": "2026-12-29" },
+    { "title": "Business networking — deployment-specific regions", "url": "https://antigravity.google/docs/business/networking/", "role": "other", "fetchMethod": "browser", "retrieved": "2026-12-29" },
+    { "title": "Google Cloud Platform Subprocessors — Cloud scope", "url": "https://cloud.google.com/terms/subprocessors", "role": "subprocessors", "fetchMethod": "browser", "retrieved": "2026-12-29", "notes": "Automated extraction exposed headings and archive links but not a reliable expanded vendor inventory; no count inferred." },
+    { "title": "Google general Terms of Service — entity context only", "url": "https://policies.google.com/terms", "role": "terms", "fetchMethod": "browser", "retrieved": "2026-12-29" }
+  ],
+  "matrix": [
+    { "label": "Team / Workspace pay-as-you-go business access", "processor": "Google and selected model routes", "training": "Business no-training default; Team clarification expressly excludes ordinary improvement use by default.", "retention": "Stored Interactions and deletion controls do not establish a finite plan-wide lifetime.", "zdr": "No end-to-end option documented.", "notes": "Google Privacy Policy applies on the product's designated Team / pay-as-you-go privacy path.", "sourceUrl": "https://antigravity.google/terms/" },
+    { "label": "Gemini for business — privacy notice routing", "processor": "Google", "training": "Business no-training assurance; analytics must be assessed separately.", "retention": "No universal vendor-content deadline follows from the privacy routing page.", "notes": "Other designated Gemini business plans use Google Cloud Privacy Notice; all subscription analytics use Google Privacy Policy.", "sourceUrl": "https://antigravity.google/privacy/" },
+    { "label": "Google Cloud-managed Enterprise / project deployments", "processor": "Google Cloud-managed inference", "training": "Business no-training baseline; do not import this promise into unrelated API-key billing routes.", "retention": "Regional endpoints do not establish a universal content-deletion cap.", "notes": "Eligible deployments support US/EU multi-region endpoints and Private Service Connect; sign-in/license discovery and model catalog still contact global endpoints.", "sourceUrl": "https://antigravity.google/docs/business/networking/" },
+    { "label": "Optional developer prompt / response logging", "processor": "Customer's Google Cloud project", "training": "Logging is not model-training consent.", "retention": "Logs can contain prompts, responses and token consumption. Their configured lifetime is separate from vendor retention.", "notes": "Cloud prompt/response logging is optional and disabled by default in the current provider assessment; enabling it creates a deliberate content copy.", "sourceUrl": "https://antigravity.google/docs/business/security/" },
+    { "label": "Marketplace / selected third-party models", "processor": "Marketplace or model operator as applicable", "training": "Review applicable third-party terms rather than assume that every extension inherits the business promise.", "retention": "No blanket downstream retention deadline established.", "notes": "The additional terms expressly keep Marketplace under their own terms even when access uses a business or Cloud agreement.", "sourceUrl": "https://antigravity.google/terms/" }
+  ],
+  "contractGaps": [
+    { "topic": "No-training does not fill the retention gap", "severity": "gap", "summary": "The quoted business promise is meaningful for training but does not specify a content expiry, deletion SLA or ZDR service.", "quote": "Keep complete ownership of your IP, with zero model training on your business data.", "docSource": "https://antigravity.google/business/" },
+    { "topic": "Analytics remain a separate policy path", "severity": "carve-out", "summary": "Do not translate no-training on business data into a promise of no operational data processing.", "quote": "Regardless of subscription type, all product analytics data (e.g., general usage patterns such as feature adoption and active user counts) is handled in accordance with the [Google Privacy Policy](https://policies.google.com/privacy).", "contractSource": "https://antigravity.google/privacy/" },
+    { "topic": "Regional inference is not all-data residency", "severity": "carve-out", "summary": "The US/EU inference path still needs global discovery. Confirm coverage for remote sessions, account data, logs and partner models separately.", "quote": "Even when using the `us` or `eu` multi-region location, the client connects to the global endpoints (`businessaicode.googleapis.com` and `cloudcode-pa.googleapis.com`) during sign-in to discover assigned licenses and load the model catalog before routing inference traffic to `*.<location>.rep.googleapis.com`.", "docSource": "https://antigravity.google/docs/business/networking/" },
+    { "topic": "Customer logging is not a vendor-retention promise", "severity": "gap", "summary": "A customer-owned prompt log is another content store to govern, not evidence that all Google-held session content is deleted.", "quote": "Store prompt, response, and token consumption logs directly inside your organization’s Google Cloud project for security and compliance reviews.", "docSource": "https://antigravity.google/docs/business/security/" }
+  ],
+  "subprocessors": {
+    "listType": "public",
+    "url": "https://cloud.google.com/terms/subprocessors",
+    "summary": "A public Google Cloud list exists for Cloud-covered processing. The automated extraction did not expose a reliable expanded inventory, and its applicability to Team / Workspace routes must be checked against the actual agreement. No product-wide count, named-vendor inventory or notice period is inferred."
+  },
+  "relays": [
+    { "model": "Third-party or open-source agent models", "mode": "Administrator-enabled / user-selected model", "operator": "Selected model provider", "jurisdiction": "Model- and deployment-dependent; not comprehensively specified", "notes": "Additional model terms apply. The reviewed sources do not establish one processor chain for every business deployment.", "sourceUrl": "https://antigravity.google/terms/" }
+  ]
+}

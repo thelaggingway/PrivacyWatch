@@ -1,0 +1,166 @@
+{
+  "providerId": "github-copilot",
+  "lastUpdated": "2026-12-29",
+  "summary": "Copilot Business and Enterprise have an explicit GitHub no-training commitment, but their hosted model menu is not a single retention product. Requests still pass through GitHub's content filters before reaching model hosts. OpenAI and most generally available Anthropic routes have documented ZDR arrangements; designated Claude models require organization-specific approval, and some preview features remain outside those arrangements. Gemini uses encrypted durable caching for up to 24 hours. This dossier covers organizational subscriptions, not individual Free, Pro, Pro+ or Max accounts. The general Terms' individual training license must not be substituted for the customer agreement governing an organization, nor should upstream ZDR be mistaken for a deadline covering every GitHub-side feature or account record.",
+  "keyPoints": [
+    "Business and Enterprise customer data is not used by GitHub to train models; individual subscriptions are a different surface.",
+    "Some Claude models retain prompts and outputs by default; eligible organizations need approval for ZDR access.",
+    "Gemini caches encrypted request data for up to 24 hours without training on it.",
+    "Provider ZDR agreements do not establish one deletion deadline for every GitHub feature."
+  ],
+  "corporate": {
+    "entity": "GitHub, Inc.; the Privacy Statement also identifies GitHub B.V. as a controller",
+    "jurisdiction": "United States; Netherlands for GitHub B.V. Controller identity is not an inference-region guarantee.",
+    "address": "88 Colin P. Kelly Jr. St., San Francisco, CA 94107, United States",
+    "privacyContact": "privacy@github.com",
+    "governingLaw": "General Terms specify US federal and California law, subject to applicable-law exceptions; an organization's customer or volume agreement must be checked separately."
+  },
+  "sources": [
+    {
+      "title": "Copilot model hosting: providers, caching and training commitments",
+      "url": "https://docs.github.com/en/copilot/reference/ai-models/model-hosting",
+      "role": "retention",
+      "fetchMethod": "browser",
+      "retrieved": "2026-12-29",
+      "status": "active"
+    },
+    {
+      "title": "GitHub Terms of Service: AI Features and customer-agreement exclusions",
+      "url": "https://docs.github.com/en/site-policy/github-terms/github-terms-of-service",
+      "role": "terms",
+      "fetchMethod": "browser",
+      "retrieved": "2026-12-29",
+      "status": "active",
+      "notes": "Section J distinguishes individual training rights from uses governed by a GitHub Customer Agreement or volume licensing agreement. This is not a review of an organization's signed agreement."
+    },
+    {
+      "title": "GitHub General Privacy Statement: controllers, address and general retention",
+      "url": "https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement",
+      "role": "privacy",
+      "fetchMethod": "browser",
+      "retrieved": "2026-12-29",
+      "status": "active"
+    },
+    {
+      "title": "GitHub Subprocessors: enterprise DPA list and advance notice",
+      "url": "https://docs.github.com/en/site-policy/privacy-policies/github-subprocessors",
+      "role": "subprocessors",
+      "fetchMethod": "browser",
+      "retrieved": "2026-12-29",
+      "status": "active"
+    }
+  ],
+  "matrix": [
+    {
+      "label": "Business / Enterprise organizational data",
+      "processor": "GitHub and the host selected for the requested model",
+      "training": "GitHub explicitly does not train on these plans' customer data; provider commitments are separately documented.",
+      "retention": "No single GitHub-wide prompt/output deadline in the hosting reference.",
+      "zdr": "Model- and feature-dependent, not plan-wide end-to-end ZDR",
+      "sourceUrl": "https://docs.github.com/en/copilot/reference/ai-models/model-hosting"
+    },
+    {
+      "label": "OpenAI models",
+      "processor": "Microsoft Azure and OpenAI hosting paths described in the reference",
+      "training": "No training on customer business data",
+      "retention": "GitHub documents an OpenAI ZDR agreement; this does not describe every GitHub-side record.",
+      "zdr": "Upstream arrangement documented",
+      "sourceUrl": "https://docs.github.com/en/copilot/reference/ai-models/model-hosting"
+    },
+    {
+      "label": "Claude Fable 5.1 / 5.2 and Opus 5.6",
+      "processor": "Anthropic model hosting, with AWS / Anthropic / Google Cloud paths described by GitHub",
+      "training": "Provider agreements prohibit training",
+      "retention": "Anthropic retains prompts and outputs by default for safety classifiers; no universal deletion period is supplied here.",
+      "zdr": "Approval for eligible Business / Enterprise organizations; contact the GitHub account team, not Support",
+      "notes": "Approved ZDR use is restricted to internal operations, including developing and evaluating products for customers; endpoints or outputs may not be made available externally under that approval.",
+      "sourceUrl": "https://docs.github.com/en/copilot/reference/ai-models/model-hosting"
+    },
+    {
+      "label": "Other generally available Anthropic features / previews",
+      "processor": "Anthropic model hosting",
+      "training": "No-training agreements remain separate from retention exceptions",
+      "retention": "Other Claude models continue under ZDR; certain beta/public-preview features, including Messages API tool search, are excluded.",
+      "zdr": "Generally available coverage is not blanket preview coverage",
+      "sourceUrl": "https://docs.github.com/en/copilot/reference/ai-models/model-hosting"
+    },
+    {
+      "label": "Gemini durable caching",
+      "processor": "Google Cloud Platform",
+      "training": "Cached data is not used to train or fine-tune models",
+      "retention": "Encrypted cache held for up to 24 hours",
+      "zdr": "Not literal zero retention while durable caching is used",
+      "sourceUrl": "https://docs.github.com/en/copilot/reference/ai-models/model-hosting"
+    },
+    {
+      "label": "Individual Free / Pro / Pro+ / Max — comparison only, outside row scope",
+      "processor": "GitHub and hosted model providers",
+      "training": "GitHub may use interaction data for training subject to account settings; opt-out available",
+      "retention": "Do not import organizational handling into an individual account",
+      "notes": "Paying for an individual plan does not make it Business or Enterprise.",
+      "sourceUrl": "https://docs.github.com/en/copilot/reference/ai-models/model-hosting"
+    }
+  ],
+  "contractGaps": [
+    {
+      "topic": "Approval is narrower than universal Claude ZDR",
+      "severity": "carve-out",
+      "summary": "Eligibility, approval and administrator model enablement are separate gates. The documented exception cannot be generalized to every Business or Enterprise organization, and some preview capabilities remain excluded even where generally available Anthropic features are covered.",
+      "quote": "Certain eligible Copilot Business and Copilot Enterprise customers may be approved for zero data retention (ZDR) access.",
+      "docSource": "https://docs.github.com/en/copilot/reference/ai-models/model-hosting"
+    },
+    {
+      "topic": "No-training does not remove the Gemini cache",
+      "severity": "carve-out",
+      "summary": "The no-training promise survives caching, but encrypted storage for up to a day is still retention. A model menu that includes this path cannot be described as uniformly zero-retention.",
+      "quote": "Cached data is encrypted and held for up to 24 hours. Cached data is never used to train or fine-tune models.",
+      "docSource": "https://docs.github.com/en/copilot/reference/ai-models/model-hosting"
+    },
+    {
+      "topic": "The general training license has an organizational agreement boundary",
+      "severity": "carve-out",
+      "summary": "The general Terms expressly limit Section J.3's training provisions to individual licenses and defer customer/volume-agreement uses to those agreements. Reading the broad individual license as proof of Business / Enterprise training would contradict the hosting reference. Verify the signed organizational agreement rather than claiming every general-policy permission applies.",
+      "quote": "GitHub does not use Copilot Business or Copilot Enterprise customer data to train AI models.",
+      "contractSource": "https://docs.github.com/en/site-policy/github-terms/github-terms-of-service",
+      "docSource": "https://docs.github.com/en/copilot/reference/ai-models/model-hosting"
+    },
+    {
+      "topic": "A model-host agreement is not a GitHub-side deletion schedule",
+      "severity": "gap",
+      "summary": "Requests and responses still pass through GitHub filtering systems. The reviewed reference gives provider arrangements but no single deadline covering GitHub-side feature state, account records, support submissions and all inference paths. Neither a host's ZDR nor the general account-cancellation clause fills that feature-level gap.",
+      "docSource": "https://docs.github.com/en/copilot/reference/ai-models/model-hosting"
+    }
+  ],
+  "subprocessors": {
+    "listType": "public",
+    "url": "https://docs.github.com/en/site-policy/privacy-policies/github-subprocessors",
+    "noticeDays": 30,
+    "summary": "GitHub publishes an enterprise DPA-wide list, not a per-request Copilot routing trace. It includes AI hosts, infrastructure, support/security vendors and subsidiaries. Processing locations vary: for example, Fireworks lists the United States, Germany and Iceland, and Google Cloud lists the United States, Belgium and Singapore. These list-level locations do not prove which country serves a particular Copilot request. New online-service subprocessors are published at least 30 days before authorization.",
+    "namedVendors": ["Amazon Web Services", "Anthropic", "Cerebras", "Fireworks AI", "Google Cloud Platform", "Microsoft Azure", "OpenAI", "xAI"]
+  },
+  "relays": [
+    {
+      "model": "OpenAI models",
+      "mode": "GitHub-hosted access through contracted infrastructure",
+      "operator": "Microsoft Azure / OpenAI, depending on the documented model path",
+      "jurisdiction": "Route-specific processing region not established by the hosting reference",
+      "sourceUrl": "https://docs.github.com/en/copilot/reference/ai-models/model-hosting"
+    },
+    {
+      "model": "Anthropic Claude models",
+      "mode": "Third-party hosting",
+      "operator": "Amazon Web Services, Anthropic PBC and Google Cloud Platform",
+      "jurisdiction": "Per-request region not specified in the hosting reference",
+      "notes": "Safety retention and ZDR eligibility vary by model and feature; a host name alone does not settle either.",
+      "sourceUrl": "https://docs.github.com/en/copilot/reference/ai-models/model-hosting"
+    },
+    {
+      "model": "Google Gemini",
+      "mode": "Third-party hosting with durable caching",
+      "operator": "Google Cloud Platform",
+      "jurisdiction": "Per-request region not specified in the hosting reference",
+      "notes": "Prompts and metadata are sent to GCP; durable caching can retain encrypted data up to 24 hours.",
+      "sourceUrl": "https://docs.github.com/en/copilot/reference/ai-models/model-hosting"
+    }
+  ]
+}

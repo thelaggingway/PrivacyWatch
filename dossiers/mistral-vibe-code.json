@@ -1,0 +1,47 @@
+{
+  "providerId": "mistral-vibe-code",
+  "lastUpdated": "2026-12-29",
+  "summary": "Vibe CLI remains Guarded under the explicit assumption that every upstream inference route is already ZDR. This dossier counts vendor-held content, not local session history or content-free usage metrics. In that scope, the default CLI telemetry sends no prompts, file contents or model outputs, and content-bearing OpenTelemetry tracing is off. The important exception is enabling traces: prompts, answers and tool calls can then go to Mistral, a dedicated deployment or a chosen collector. Main, vision and utility model routes must all satisfy the upstream assumption; the CLI's configurable endpoint is not itself a provider retention contract.",
+  "keyPoints": [
+    "Assuming upstream ZDR, normal CLI use adds no vendor content through default usage telemetry.",
+    "Content traces are off by default; enabling them can export prompts, answers and tool calls.",
+    "Check main, vision and utility model routes: they need not use the same provider.",
+    "Local session history and content-free metrics are excluded from this vendor-content assessment."
+  ],
+  "corporate": {
+    "entity": "Mistral AI, French simplified joint-stock company, Paris registration 952 418 325",
+    "jurisdiction": "France",
+    "address": "15 rue des Halles, 75001 Paris, France",
+    "privacyContact": "Privacy Requests form at https://mistral.ai/en/contact; post to Mistral AI, Attn: DPO, at the registered address; DPA contact: privacy@mistral.ai"
+  },
+  "sources": [
+    { "title": "Vibe CLI configuration — telemetry and content tracing", "url": "https://docs.mistral.ai/vibe/code/cli/configuration.md", "role": "retention", "fetchMethod": "native-md", "retrieved": "2026-12-29" },
+    { "title": "Vibe CLI configuration reference — providers, auxiliary models and defaults", "url": "https://docs.mistral.ai/vibe/code/cli/configuration-reference.md", "role": "zdr", "fetchMethod": "native-md", "retrieved": "2026-12-29" },
+    { "title": "Mistral Privacy Policy — entity and DPO contact", "url": "https://legal.mistral.ai/terms/privacy-policy/?lang=en", "role": "privacy", "fetchMethod": "browser", "retrieved": "2026-12-29", "notes": "Corporate facts only here; not substituted for a configured upstream's ZDR agreement." },
+    { "title": "Mistral EU Consumer Terms — legal entity and feedback exception", "url": "https://legal.mistral.ai/terms/eu-consumers-terms-of-service", "role": "terms", "fetchMethod": "browser", "retrieved": "2026-12-29", "notes": "Regional terms; not an inference guarantee for all CLI providers." },
+    { "title": "Mistral Trust Center — linked public subprocessor inventory", "url": "https://trust.mistral.ai/subprocessors", "role": "subprocessors", "fetchMethod": "browser", "retrieved": "2026-12-29", "notes": "Inventory URL verified through the privacy policy and DPA. Direct rendered inventory retrieval did not return a usable result; no vendor names or count are asserted." },
+    { "title": "Mistral Data Processing Addendum — processor list and contact", "url": "https://legal.mistral.ai/terms/data-processing-addendum", "role": "dpa", "fetchMethod": "browser", "retrieved": "2026-12-29" }
+  ],
+  "matrix": [
+    { "label": "Normal CLI use; all upstream routes assumed ZDR", "processor": "Configured inference provider", "training": "Default usage telemetry contains no prompts, files or outputs. Inference protection is the stated upstream assumption, not a universal CLI contract.", "retention": "No additional vendor content in default usage telemetry; local history excluded.", "zdr": "Conditional on upstream ZDR and content tracing remaining off.", "sourceUrl": "https://docs.mistral.ai/vibe/code/cli/configuration.md" },
+    { "label": "OpenTelemetry enabled; no custom collector", "processor": "Mistral, or dedicated / self-hosted Mistral deployment", "training": "Content-bearing traces are separate from anonymous metrics; no trace-specific no-training promise established here.", "retention": "Prompts, answers and tool calls exported; no trace-store lifetime specified in the configuration reference.", "zdr": "Do not claim vendor-content ZDR from the inference arrangement alone.", "sourceUrl": "https://docs.mistral.ai/vibe/code/cli/configuration-reference.md" },
+    { "label": "OpenTelemetry with otel_endpoint", "processor": "Configured OTLP collector", "training": "Collector terms and redaction controls govern the separate export.", "retention": "Collector lifetime is configuration- or contract-dependent; not established by the CLI docs.", "notes": "Trace export needs enable_telemetry. Project config can turn traces off, not on; changes to endpoint or redaction need restart.", "sourceUrl": "https://docs.mistral.ai/vibe/code/cli/configuration.md" },
+    { "label": "Vision and utility models", "processor": "Main provider or separately configured auxiliary provider", "training": "Each auxiliary inference route must satisfy the same upstream ZDR assumption.", "retention": "No additional CLI-vendor content store established with tracing off; inference terms remain route-specific.", "notes": "Vision can use another provider. Unset utility models may use a small Mistral model when available, otherwise the session model.", "sourceUrl": "https://docs.mistral.ai/vibe/code/cli/configuration-reference.md" },
+    { "label": "MCP servers / connected tools", "processor": "Configured tool operator", "training": "No inherited Mistral or inference-provider promise for external tools.", "retention": "External tool stores must be assessed separately if content is sent to them.", "notes": "This is an integration boundary, not a reason to count local logs or content-free metrics as vendor content.", "sourceUrl": "https://docs.mistral.ai/vibe/code/cli/configuration-reference.md" }
+  ],
+  "contractGaps": [
+    { "topic": "Content traces change the assessed configuration", "severity": "carve-out", "summary": "Keeping anonymous telemetry enabled is compatible with the content-only assessment; enabling OpenTelemetry is a different decision and creates a content export.", "quote": "Exports OpenTelemetry traces of each turn, with its prompts, answers, and tool calls. Requires `enable_telemetry`.", "docSource": "https://docs.mistral.ai/vibe/code/cli/configuration-reference.md" },
+    { "topic": "An empty trace endpoint is not no export", "severity": "carve-out", "summary": "If tracing is enabled, leaving the collector blank routes traces to Mistral or the configured deployment rather than disabling them.", "quote": "When empty, Vibe sends traces to Mistral, or to your deployment when your Mistral provider points to a dedicated or self-hosted server.", "docSource": "https://docs.mistral.ai/vibe/code/cli/configuration-reference.md" },
+    { "topic": "Auxiliary-model route drift", "severity": "gap", "summary": "A ZDR main model is insufficient if vision or utility calls take another route. Verify those routes rather than treating the upstream assumption as automatically satisfied.", "quote": "When a key is unset, Vibe uses a small, fast Mistral model if your Mistral provider serves one, and the session's model otherwise.", "docSource": "https://docs.mistral.ai/vibe/code/cli/configuration-reference.md" },
+    { "topic": "Scope of the no-content statement", "severity": "gap", "summary": "This sentence supports excluding default usage reports from vendor content. It does not certify trace collectors, tool operators or arbitrary inference providers.", "quote": "No prompts, file contents, or model outputs are sent.", "docSource": "https://docs.mistral.ai/vibe/code/cli/configuration.md" }
+  ],
+  "subprocessors": {
+    "listType": "public",
+    "url": "https://trust.mistral.ai/subprocessors",
+    "summary": "Mistral's policy and DPA point to a public Trust Center list. A complete list was not verified in this run, and it cannot enumerate user-selected inference providers, MCP services or trace collectors. No vendor count is inferred."
+  },
+  "relays": [
+    { "model": "Main / vision / utility model", "mode": "Configured api_base, including dedicated or self-hosted deployment", "operator": "Configured provider", "jurisdiction": "Deployment-dependent", "notes": "Upstream ZDR is assumed for every inference route in this dossier, not established merely by using Vibe.", "sourceUrl": "https://docs.mistral.ai/vibe/code/cli/configuration-reference.md" },
+    { "model": "Content-bearing trace export, not model inference", "mode": "Optional OpenTelemetry", "operator": "Mistral, configured deployment or chosen OTLP collector", "jurisdiction": "Collector-dependent", "notes": "Off by default. This is a separate content recipient when enabled.", "sourceUrl": "https://docs.mistral.ai/vibe/code/cli/configuration.md" }
+  ]
+}

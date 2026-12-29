@@ -53,12 +53,12 @@ test('directory card tiers pick the highest tier with both thresholds met, inclu
     assert.equal(directoryImageAlt(makeProviders(products, providers)), card.imageAlt);
   }
   const today = selectDirectoryCard(rows);
-  assert.equal(today.key, '110-90');
-  assert.equal(today.products, 111);
-  assert.equal(today.providers, 90);
-  assert.equal(today.imagePath, '/og/og-directory-110-90-v2.png');
-  assert.equal(today.imageAlt, 'The Fine Print: Who trains on your prompts? 110+ products · 90+ providers');
-  assert.equal(today.note, null);
+  assert.equal(today.key, '120-100');
+  assert.equal(today.products, 147);
+  assert.equal(today.providers, 115);
+  assert.equal(today.imagePath, '/og/og-directory-120-100-v2.png');
+  assert.equal(today.imageAlt, 'The Fine Print: Who trains on your prompts? 120+ products · 100+ providers');
+  assert.ok(today.note);
   assert.equal(today.warning, null);
 });
 
@@ -79,7 +79,7 @@ test('homepage title and description differ from the pre-refresh card', () => {
   assert.ok(html.includes('<title>Which AI tools train on your data? Privacy ratings for 100+ AI products | The Fine Print</title>'));
   assert.ok(html.includes('<meta property="og:title" content="Who trains on your prompts?" />'));
   assert.ok(html.includes('<meta name="twitter:title" content="Who trains on your prompts?" />'));
-  assert.ok(html.includes('<meta name="description" content="Does ChatGPT, Claude, Gemini or DeepSeek train on your prompts? We rate 100+ AI products from 90+ providers on training, data retention and zero data retention (ZDR), quoting their own policies." />'));
+  assert.ok(html.includes('<meta name="description" content="Does ChatGPT, Claude, Gemini or DeepSeek train on your prompts? We rate 100+ AI products from 110+ providers on training, data retention and zero data retention (ZDR), quoting their own policies." />'));
   assert.ok(!html.includes(`Who stores your prompts? Who trains on them? ${providers} LLM providers`));
 });
 

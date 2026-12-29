@@ -14,6 +14,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { plainEnglish, RATING, GAP_SEVERITY, escapeHtml } from './briefs.mjs';
 import { logoMap } from './logos.mjs';
+import { evidenceTopics } from './evidence.mjs';
 import { KEY_POINTS_MIN, KEY_POINTS_MAX } from './dossiers.mjs';
 
 export const SHAPES = {
@@ -90,7 +91,7 @@ function cap(text, max) {
 }
 
 // The short version: the dossier's keyPoints when present, otherwise the first
-// two sentences of its summary (capped), otherwise the structured fields.
+// two sentences of its summary, then the reviewed findings or structured fields.
 export function shortVersion(row, dossier) {
   // Only a complete, validated set is used; a partial draft falls back to the summary.
   const points = Array.isArray(dossier?.keyPoints) ? dossier.keyPoints.filter((p) => typeof p === 'string' && p.trim()) : [];
@@ -104,8 +105,9 @@ export function shortVersion(row, dossier) {
     const picked = sentences.slice(0, k).join(' ');
     return [cap(picked, FALLBACK_MAX)];
   }
-  const pe = plainEnglish(row);
-  return pe.length ? [cap(pe.slice(0, 2).join(' '), FALLBACK_MAX)] : [];
+  const findings = evidenceTopics(row, dossier).flatMap(topic => topic.claims)
+    .filter(claim => claim.label !== 'Not reviewed').map(claim => claim.reason);
+  return findings.length ? findings : plainEnglish(row).slice(0, 2);
 }
 
 function tileValue(sentence, prefix) {
@@ -117,8 +119,8 @@ export function cardModel(row, { dossier = null, siblings = [] } = {}) {
   const pe = plainEnglish(row);
   const incidentSentence = pe.find((s) => /incident|allegation/i.test(s))?.replace(/; see Incidents below/, '');
   const tiles = [
-    ['Training', tileValue(pe[0], ''), TRAINING_TONE[row.training?.default]],
-    ['Retention', tileValue(pe[1], ''), RETENTION_TONE[row.retention?.kind]],
+    ['Training', tileValue(pe[0], 'Training: '), TRAINING_TONE[row.training?.default]],
+    ['Retention', tileValue(pe[1], 'Retention: '), RETENTION_TONE[row.retention?.kind]],
     ['Zero data retention', tileValue(pe[2], 'Zero data retention: '), ZDR_TONE[row.zdr?.access]],
     ['Location', tileValue(pe[3], 'Processing location: '), 'neutral'],
   ];
@@ -131,7 +133,7 @@ export function cardModel(row, { dossier = null, siblings = [] } = {}) {
   return {
     id: row.id,
     name: row.name,
-    surface: row.surface,
+    surface: row.clientOnly ? 'Vendor content only, assuming upstream ZDR' : row.surface,
     category: row.categoryLabel,
     rating: row.rating,
     ratingLabel: RATING[row.rating]?.label ?? row.rating,
@@ -407,12 +409,12 @@ const LAYOUTS = {
 
 // Page budget: the footer keeps its own band at the bottom, the body gets the
 // rest. In landscape the footer is part of the flow instead.
-function layoutFor(shape) {
+function layoutFor(shape, ratingLabel) {
   const base = LAYOUTS[shape];
   const { width, height } = SHAPES[shape];
   const edge = base.edge;
   const textWidth = width - edge * 2;
-  const L = { ...base, width, height, textWidth, headWidth: textWidth - base.s.logo - 16 - stampWidth('Unverified', base.s.badge) - 16 };
+  const L = { ...base, width, height, textWidth, headWidth: textWidth - base.s.logo - 16 - stampWidth(ratingLabel, base.s.badge) - 16 };
   L.tileWidth = (textWidth - (base.cols - 1) * base.s.gap) / base.cols - base.s.pad * 2 - base.s.small * 0.75 - 10;
   L.footerH = Math.ceil((base.s.small + 5) * 1.4 + base.s.small * 1.4 + base.s.pad * 2.2);
   L.bodyHeight = height - L.footerH - edge * 1.8 - base.s.space;
@@ -421,8 +423,8 @@ function layoutFor(shape) {
 }
 
 function fitCard(row, shape, options) {
-  const L = layoutFor(shape);
   const m = cardModel(row, options);
+  const L = layoutFor(shape, m.ratingLabel);
   const fit = layout(m, L);
   return { L, m, fit };
 }

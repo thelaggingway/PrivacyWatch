@@ -1,0 +1,125 @@
+{
+  "providerId": "openhands",
+  "lastUpdated": "2026-12-29",
+  "summary": "OpenHands Cloud and the open-source agent are different data paths. The hosted Privacy Policy expressly permits training and tuning on content and feedback, as well as licensing or selling de-identified content and agent-session records to third parties for model training. Account deletion does not undo those already-created or licensed datasets. Agent Canvas runs on the user's machine, and Enterprise runs on customer infrastructure, but neither deployment choice by itself makes a separately connected LLM provider local or zero-retention. The hosted policy supplies no fixed retention cap or processing-region guarantee.",
+  "keyPoints": [
+    "Cloud content and feedback may train models; de-identified session data may also be licensed or sold for third-party training.",
+    "Deleting your data does not affect de-identified data already created or licensed.",
+    "Agent Canvas and self-hosted Enterprise are separate from Cloud; configured LLM endpoints still need review.",
+    "The hosted policy provides no fixed retention cap, general training opt-out or content-residency guarantee."
+  ],
+  "corporate": {
+    "entity": "All Hands AI, as named in the OpenHands Privacy Policy",
+    "jurisdiction": "United States mailing address; incorporation jurisdiction is not specified in the reviewed policy",
+    "address": "24 Oak Street, Unit 2, Cambridge, MA 02139, United States",
+    "privacyContact": "privacy@openhands.dev for statutory rights; contact@all-hands.dev for policy questions"
+  },
+  "sources": [
+    {
+      "title": "OpenHands Privacy Policy",
+      "url": "https://www.openhands.dev/privacy",
+      "role": "privacy",
+      "fetchMethod": "browser",
+      "effectiveDate": "2026-12-10",
+      "retrieved": "2026-12-29",
+      "notes": "Bloodrunner Chromium verified the rendered policy. Supports the All Hands AI name, Cambridge mailing address and contacts, hosted training, anonymous-data licensing and deletion exception. No governing-law or incorporation fact is inferred from the address."
+    },
+    {
+      "title": "Quick Start: Cloud, Agent Canvas and Enterprise",
+      "url": "https://docs.openhands.dev/overview/quickstart.md",
+      "role": "catalog",
+      "fetchMethod": "native-md",
+      "retrieved": "2026-12-29",
+      "notes": "Separates hosted Cloud, local open-source workspace, customer-hosted Enterprise and the Python SDK."
+    },
+    {
+      "title": "OpenHands Enterprise deployment overview",
+      "url": "https://docs.openhands.dev/enterprise/overview.md",
+      "role": "other",
+      "fetchMethod": "native-md",
+      "retrieved": "2026-12-29",
+      "notes": "Own-infrastructure application, PostgreSQL, Redis and sandboxes; customer connects its own LLM provider. Docker Compose evaluation and Kubernetes production deployments are distinct."
+    }
+  ],
+  "matrix": [
+    {
+      "label": "OpenHands Cloud content and agent sessions",
+      "processor": "All Hands AI and third-party AI service providers under its agreements",
+      "training": "Content and feedback may train or tune models; policy does not publish a general training opt-out",
+      "retention": "Reasonable necessity, business need or legal requirement, whichever is longer; no fixed cap",
+      "zdr": "No hosted ZDR commitment documented",
+      "notes": "Content includes code, prompts, outputs, session steps, tool calls and results, not just text typed directly by the user.",
+      "sourceUrl": "https://www.openhands.dev/privacy"
+    },
+    {
+      "label": "De-identified content and session datasets",
+      "processor": "All Hands AI and third-party licensees, including AI model developers",
+      "training": "Policy permits sharing, licensing and selling for model training and other lawful business purposes",
+      "retention": "Already-created or licensed de-identified data is unaffected by user-data deletion",
+      "zdr": "No; this is an expressly permitted derivative-data path",
+      "sourceUrl": "https://www.openhands.dev/privacy"
+    },
+    {
+      "label": "Agent Canvas on the user's machine",
+      "processor": "User-operated open-source workspace and any configured model endpoint",
+      "training": "No blanket endpoint guarantee established by the local-install quick start",
+      "retention": "Local workspace storage and model-provider storage must be assessed separately",
+      "zdr": "Local execution is not proof of local inference or endpoint ZDR",
+      "notes": "Installation via npm, npx or Docker is a deployment choice, not a hosted Cloud privacy switch.",
+      "sourceUrl": "https://docs.openhands.dev/overview/quickstart.md"
+    },
+    {
+      "label": "Self-hosted Enterprise",
+      "processor": "Customer-operated application, database, cache and sandboxes; customer-selected LLM provider",
+      "training": "Review the Enterprise agreement and the selected endpoint; do not apply Cloud permissions to every self-hosted request",
+      "retention": "Customer infrastructure policies for application records; separate model-provider terms for inference",
+      "zdr": "Own infrastructure is not a promise that an external LLM endpoint retains nothing",
+      "notes": "The overview says code, conversations and LLM traffic stay in the customer's environment while also requiring a customer-connected LLM provider. That provider's destination and terms remain in scope.",
+      "sourceUrl": "https://docs.openhands.dev/enterprise/overview.md"
+    },
+    {
+      "label": "Analytics and advertising",
+      "processor": "Analytics and advertising partners described in the policy",
+      "training": "Advertising opt-outs are not a published model-training opt-out",
+      "retention": "General necessity/business/legal retention rule applies; no separate fixed cap given",
+      "notes": "The policy says submitted content is not used for advertising. Named analytics examples are not a complete AI-host inventory.",
+      "sourceUrl": "https://www.openhands.dev/privacy"
+    }
+  ],
+  "contractGaps": [
+    {
+      "topic": "Hosted content can train models without a general published training switch",
+      "severity": "gap",
+      "summary": "The policy explicitly permits content and feedback training. Its deletion, marketing and statutory privacy choices do not establish a general no-training election for Cloud users.",
+      "quote": "As part of these activities, we may use content and feedback from your use of the Services to train and tune our AI models to improve the capabilities of our Services.",
+      "contractSource": "https://www.openhands.dev/privacy"
+    },
+    {
+      "topic": "Anonymous-data licensing survives deletion",
+      "severity": "carve-out",
+      "summary": "The permission to license or sell de-identified content and session records to model developers is separate from account-data storage. Requesting deletion cannot retract already-created or licensed de-identified material under this policy.",
+      "quote": "Deleting your data does not affect de-identified data that we have already created or licensed.",
+      "contractSource": "https://www.openhands.dev/privacy"
+    },
+    {
+      "topic": "Business need can extend retention beyond reasonable necessity",
+      "severity": "undefined-term",
+      "summary": "The longest of the policy's necessity, business-need and legal periods controls. There is no fixed hosted prompt/session deletion period against which a customer can check compliance.",
+      "quote": "whichever is longer.",
+      "contractSource": "https://www.openhands.dev/privacy"
+    },
+    {
+      "topic": "Customer-hosted does not identify the external model's terms",
+      "severity": "gap",
+      "summary": "Enterprise documentation describes code and conversations staying in the customer's environment, then says customers connect their own LLM provider. That architectural claim does not identify the provider, inference region, training election or retention contract for a configured external endpoint.",
+      "quote": "You connect it to your own LLM provider and source control.",
+      "docSource": "https://docs.openhands.dev/enterprise/overview.md"
+    }
+  ],
+  "subprocessors": {
+    "listType": "silent",
+    "url": "https://www.openhands.dev/privacy",
+    "summary": "The reviewed policy describes hosting, IT, support, analytics, advertising and third-party AI service-provider categories, but does not enumerate a complete AI-host/subprocessor list or change-notice period. Posthog and Google Analytics are analytics examples, not evidence that either receives code for inference. No specific model-serving relay is asserted.",
+    "namedVendors": ["Posthog", "Google Analytics"]
+  }
+}

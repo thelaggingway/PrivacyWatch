@@ -1,0 +1,44 @@
+{
+  "providerId": "paseo-hub",
+  "lastUpdated": "2026-12-29",
+  "summary": "Hosted Paseo Hub is a workflow service, not an inference API or a no-storage relay. Mohamed Boudra Ziani, operating as Paseo in Barcelona, processes account and organization information, connected-service credentials, webhook messages and context, workflow inputs/outputs/state, and activity/audit records. Hub instructs agents running on the user's infrastructure; repositories, local files and model credentials stay there unless a workflow explicitly sends information elsewhere. Both the policy and Terms reject model training on the operator's data/content, but that does not establish the policies of models invoked by an agent. Retention is as-needed for workflow, operational and audit records rather than a fixed content expiry, so Hub does not meet content ZDR. Account deletion is available by email, subject to legal records and another organization's legitimate audit history. Fly.io, Stripe and GitHub are named service providers; no fixed Hub processing country or comprehensive contractual processor-change regime is published in the reviewed pages.",
+  "keyPoints": [
+    "Hub stores workflow inputs, outputs, state and audit history; the relay's in-memory promise does not apply.",
+    "Hub provides no inference, and local files stay on your infrastructure unless a workflow explicitly sends them.",
+    "Paseo prohibits training on your content, but connected services and agent model providers have their own terms.",
+    "Workflow retention is as-needed with no fixed deletion deadline; request account deletion by email."
+  ],
+  "corporate": {
+    "entity": "Mohamed Boudra Ziani, operating as Paseo; NIF/VAT ID ES26617095T",
+    "jurisdiction": "Spain; individual operator identified by the Privacy Policy and Terms",
+    "address": "Roc Boronat 48, Bajos 2, 08005 Barcelona, Spain",
+    "governingLaw": "Spanish law; mandatory consumer protections where the consumer lives remain",
+    "disputeResolution": "Mandatory consumer court rights preserved; no arbitration clause is stated in the reviewed Terms",
+    "privacyContact": "hello@moboudra.com"
+  },
+  "sources": [
+    { "title": "Paseo Privacy Policy — hosted Hub data inventory and controller/processor roles", "url": "https://paseo.sh/privacy", "role": "privacy", "fetchMethod": "browser", "effectiveDate": "Last updated 2026-08-29", "retrieved": "2026-12-29", "status": "active", "notes": "Verified with Executor Bloodrunner blood-browser. Lists workflow/credential records, service providers and as-needed retention. Paseo controls account/billing/security data and processes organizational workflow personal data on that organization's behalf." },
+    { "title": "Paseo Terms of Service — hosted Hub content, subscriptions and Spanish law", "url": "https://paseo.sh/terms", "role": "terms", "fetchMethod": "browser", "effectiveDate": "Last updated 2026-08-29", "retrieved": "2026-12-29", "status": "active", "notes": "Verified with Executor Bloodrunner blood-browser. Content ownership stays with the user; operational processing permission and express no-training clause. No different retention tier is established for trial versus subscription." }
+  ],
+  "matrix": [
+    { "label": "Hosted Hub account and organization", "processor": "Paseo as controller for account, billing, security and service-operation data", "training": "Paseo does not use personal data to train AI models.", "retention": "Account and organization data remain while active; billing follows statutory accounting/tax requirements. Short-lived authorization codes and sessions expire automatically.", "notes": "Includes memberships, roles, invitations, daemon registrations and Stripe customer/subscription identifiers. Billing retention is not the workflow-content retention rule.", "sourceUrl": "https://paseo.sh/privacy" },
+    { "label": "Workflow execution, webhooks and audit history", "processor": "Paseo processing organizational workflow personal data on the organization's behalf", "training": "Terms prohibit training on prompts, workflow configuration, code, messages and outputs.", "retention": "Webhook messages/comments/context, workflow inputs/outputs/state and activity/audit records are stored while needed to provide and protect the service; no fixed-day deadline.", "zdr": "No documented content ZDR option; hosted workflow state is stored.", "sourceUrl": "https://paseo.sh/privacy" },
+    { "label": "Connected services and agents on your infrastructure", "processor": "Paseo Hub plus services authorized by the organization; selected local agents and model providers", "training": "Hub provides no inference. The model/agent provider's own agreement governs inference training.", "retention": "Hub stores connected-service identifiers and credentials and relevant received context. Repositories, files and agent-provider credentials stay on user infrastructure unless explicitly sent by a workflow.", "notes": "Integration permissions and workflow payload design determine what leaves the local environment.", "sourceUrl": "https://paseo.sh/privacy" },
+    { "label": "Trial, paid subscription and cancellation", "processor": "Paseo; Stripe for payments", "training": "The Terms' content no-training statement is not limited to a paid tier.", "retention": "The reviewed Terms do not establish a shorter workflow-retention tier or automatic content erasure on subscription cancellation; deletion is a separate email request.", "zdr": "Payment does not establish a documented ZDR plan.", "notes": "Cancellation normally takes effect at the end of the paid period. Official relay non-storage remains a separate feature, not a Hub retention promise.", "sourceUrl": "https://paseo.sh/terms" }
+  ],
+  "contractGaps": [
+    { "topic": "No fixed workflow-content expiry", "severity": "gap", "summary": "The service needs workflow state, but the policy does not define a maximum lifetime, account-inactivity deadline or configurable zero-retention mode for inputs and outputs.", "quote": "We retain operational, workflow, and audit records while needed to provide and protect the service.", "contractSource": "https://paseo.sh/privacy" },
+    { "topic": "Deletion can preserve cross-organization audit history", "severity": "carve-out", "summary": "An account deletion request is not a promise to erase every event in another organization's legitimate audit history; distinguish that exception from billing-law retention.", "quote": "Some records may remain where the law requires it or where they form part of another organization's legitimate audit history.", "contractSource": "https://paseo.sh/privacy" },
+    { "topic": "No published contractual processor register or fixed residency", "severity": "gap", "summary": "The policy identifies on-behalf-of processing and names service providers, but the reviewed pages do not supply a full DPA, per-provider processing regions or processor-change notice period. Do not infer those terms from the Spanish controller address.", "quote": "Some providers may process data outside the European Economic Area.", "contractSource": "https://paseo.sh/privacy" },
+    { "topic": "No inference does not mean no workflow content", "severity": "carve-out", "summary": "Hub's no-inference statement must not be read as no data collection. It stores webhook and workflow records and can direct agents whose upstream data policies remain separate.", "quote": "Hub does not provide AI inference.", "contractSource": "https://paseo.sh/privacy" }
+  ],
+  "subprocessors": {
+    "listType": "public",
+    "url": "https://paseo.sh/privacy",
+    "summary": "The policy publicly names Fly.io hosted infrastructure, Stripe subscriptions/payments and GitHub releases/connected features, without publishing an exhaustive formal subprocessor register or change-notice period. Slack, Discord, Linear and other services receive data when the user connects or uses them; they are not automatically all subprocessors for every workflow.",
+    "namedVendors": ["Fly.io", "Stripe", "GitHub"]
+  },
+  "relays": [
+    { "model": "Workflow-triggered agent inference", "mode": "agent on user infrastructure; no Hub inference", "operator": "Agent/model providers chosen by the organization", "jurisdiction": "Depends on chosen agents, infrastructure and providers", "notes": "Hub can send workflow context to connected services or local agents. The official client/daemon relay's encrypted in-memory forwarding pledge does not cover stored Hub workflow records.", "sourceUrl": "https://paseo.sh/privacy" }
+  ]
+}

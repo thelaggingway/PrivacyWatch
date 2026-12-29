@@ -1,0 +1,170 @@
+{
+  "providerId": "kiro-enterprise",
+  "lastUpdated": "2026-12-29",
+  "summary": "Kiro Enterprise excludes enterprise content from service improvement, including model training, and automatically opts enterprise users out of AWS telemetry/content collection. Enterprise status is an administrator-provisioned access category, not merely an individual paid subscription. This no-training default is not ZDR: Bedrock abuse mechanisms still apply, including 30-day retention of all traffic for the named Claude Fable models. Administrators can separately enable prompt logs and daily usage reports in their own S3 bucket. Profile-region storage, customer-managed logs and model-dependent or global inference are three distinct boundaries.",
+  "keyPoints": [
+    "Enterprise content is not used for service improvement, including training; no user opt-out is needed.",
+    "No-training is not ZDR: named Claude models retain all traffic for abuse checks, and GPT retains flagged traffic for up to 30 days.",
+    "Optional administrator-enabled prompt logs and usage reports live in customer-selected S3 under customer retention controls.",
+    "Profile-region storage does not prevent model-dependent cross-region or global inference."
+  ],
+  "corporate": {
+    "entity": "Amazon Web Services; the customer's applicable AWS contracting party or other signed agreement governs",
+    "jurisdiction": "United States for Amazon Web Services, Inc.; other regional AWS entities apply according to account country",
+    "address": "Amazon Web Services, Inc., 410 Terry Avenue North, Seattle, WA 98109-5210, United States (US entity mailing address)",
+    "governingLaw": "Contracting-party dependent; standard Customer Agreement specifies Washington law for Amazon Web Services, Inc.",
+    "disputeResolution": "AWS Customer Agreement section 11.5 and regional tables, subject to any other written agreement; not a single worldwide forum"
+  },
+  "sources": [
+    {
+      "title": "Kiro data protection: enterprise handling and model abuse checks",
+      "url": "https://kiro.dev/docs/privacy-and-security/data-protection.md",
+      "role": "privacy",
+      "fetchMethod": "native-md",
+      "retrieved": "2026-12-29",
+      "notes": "Last-commit date shown as 2026-11-23. Enterprise no-improvement rule, automatic collection opt-out, optional customer S3 logs, customer-managed KMS option and model-specific retention."
+    },
+    {
+      "title": "Kiro Enterprise concepts: enterprise user and profile",
+      "url": "https://kiro.dev/docs/enterprise/concepts.md",
+      "role": "faq",
+      "fetchMethod": "native-md",
+      "retrieved": "2026-12-29",
+      "notes": "Enterprise users are subscribed or added to a pool through the AWS console. Describes IAM Identity Center, Okta, Microsoft Entra ID and GovCloud custom OIDC access, and distinguishes profile and identity regions."
+    },
+    {
+      "title": "Kiro IDE and CLI license",
+      "url": "https://kiro.dev/license.md",
+      "role": "terms",
+      "fetchMethod": "native-md",
+      "retrieved": "2026-12-29",
+      "notes": "Amazon copyright and AWS Content licensing under Customer Agreement or other written AWS agreement."
+    },
+    {
+      "title": "AWS Customer Agreement: regional contracting entities and law",
+      "url": "https://aws.amazon.com/agreement/",
+      "role": "terms",
+      "fetchMethod": "browser",
+      "effectiveDate": "2026-10-29",
+      "retrieved": "2026-12-29",
+      "notes": "Rendered Bloodrunner verification of entity, governing-law and dispute tables. Corporate facts are qualified by applicable contracting party and any other written agreement."
+    },
+    {
+      "title": "AWS Privacy Notice: corporate contacts and controllers",
+      "url": "https://aws.amazon.com/privacy/",
+      "role": "privacy",
+      "fetchMethod": "browser",
+      "retrieved": "2026-12-29",
+      "notes": "Supports the US entity location and mailing address; not used to override the more specific Kiro content-handling statements."
+    }
+  ],
+  "matrix": [
+    {
+      "label": "Administrator-provisioned Enterprise IDE/CLI access",
+      "processor": "AWS Kiro and Amazon Bedrock",
+      "training": "Enterprise content is not used for service improvement, including model training",
+      "retention": "Model-specific abuse retention remains; public page does not give one cap for every operational record",
+      "zdr": "Not universal ZDR",
+      "notes": "Users are automatically opted out of AWS telemetry/content collection; administrator-controlled reporting is a separate feature.",
+      "sourceUrl": "https://kiro.dev/docs/privacy-and-security/data-protection.md"
+    },
+    {
+      "label": "Claude Fable 5.2 and 5.1",
+      "processor": "AWS through Amazon Bedrock",
+      "training": "Enterprise no-service-improvement rule remains; abuse review is separate",
+      "retention": "All traffic retained up to 30 days for automated offline abuse detection unless law requires otherwise",
+      "zdr": "No for this documented abuse-retention path",
+      "notes": "Classifier-flagged traffic is subject to potential AWS human review. Enterprise is not excluded from this model rule.",
+      "sourceUrl": "https://kiro.dev/docs/privacy-and-security/data-protection.md"
+    },
+    {
+      "label": "OpenAI GPT models",
+      "processor": "AWS through Amazon Bedrock",
+      "training": "Enterprise content is not used for service improvement",
+      "retention": "Classifier-flagged traffic retained up to 30 days for automated offline abuse detection unless law requires otherwise",
+      "zdr": "No universal guarantee; absence of a flag is not a service-wide all-records deletion promise",
+      "notes": "The additional Free-tier 60-day input rule is not an Enterprise rule.",
+      "sourceUrl": "https://kiro.dev/docs/privacy-and-security/data-protection.md"
+    },
+    {
+      "label": "Optional prompt logging and daily usage reporting",
+      "processor": "Customer-selected Amazon S3 bucket in the customer's AWS account",
+      "training": "Not used for service improvement under the Enterprise content rule",
+      "retention": "Customer controls log retention; the model abuse window is not a limit on S3 objects",
+      "zdr": "No; enabling these features deliberately creates stored customer logs",
+      "notes": "Administrators control user-activity telemetry settings; end users cannot configure those reports themselves.",
+      "sourceUrl": "https://kiro.dev/docs/privacy-and-security/data-protection.md"
+    },
+    {
+      "label": "Profile-region storage and customer-managed encryption keys",
+      "processor": "AWS Kiro with optional customer-managed KMS key",
+      "training": "Encryption and profile region do not alter the Enterprise no-improvement rule",
+      "retention": "Content may be stored in the configured profile Region; no single numeric operational-data cap given",
+      "zdr": "Encryption-key control is not non-storage",
+      "notes": "Enterprise administrators may configure symmetric customer-managed KMS keys. Profile region can differ from IAM Identity Center region.",
+      "sourceUrl": "https://kiro.dev/docs/privacy-and-security/data-protection.md"
+    },
+    {
+      "label": "Cross-region and Global inference",
+      "processor": "Amazon Bedrock across supported AWS Regions",
+      "training": "Enterprise no-service-improvement rule continues across these documented routes",
+      "retention": "Cross-region inference does not change content-storage Region; model-specific abuse retention still applies",
+      "zdr": "Region selection is not ZDR",
+      "notes": "Designated Global models/capabilities can process outside the profile geography. Global routing does not apply to AWS GovCloud (US).",
+      "sourceUrl": "https://kiro.dev/docs/privacy-and-security/data-protection.md"
+    }
+  ],
+  "contractGaps": [
+    {
+      "topic": "Enterprise no-training is not an abuse-retention exemption",
+      "severity": "carve-out",
+      "summary": "No enterprise service-improvement use is promised, but the same page makes Bedrock abuse detection applicable to every Kiro user and model. The named Claude all-traffic and GPT flagged-traffic 30-day rules therefore remain in scope.",
+      "quote": "The abuse detection mechanisms implemented through Amazon Bedrock apply to all Kiro users across all models.",
+      "docSource": "https://kiro.dev/docs/privacy-and-security/data-protection.md"
+    },
+    {
+      "topic": "Automatic opt-out does not disable administrator reports",
+      "severity": "carve-out",
+      "summary": "The automatic AWS telemetry/content-collection opt-out should not be read as no activity records anywhere. Administrators separately control reports and prompt logging into customer S3, with customer-chosen retention.",
+      "quote": "Telemetry collection settings for [user activity reports](https://kiro.dev/docs/enterprise/monitor-and-track/user-activity.md) are controlled by the administrator in the Kiro console and cannot be configured by Kiro enterprise users.",
+      "docSource": "https://kiro.dev/docs/privacy-and-security/data-protection.md"
+    },
+    {
+      "topic": "Profile-region storage is not inference residency",
+      "severity": "gap",
+      "summary": "Enterprise content may be stored in the profile region, but model routing can be cross-region or worldwide. Procurement requirements for inference geography need a model/capability-specific answer, not only a storage setting.",
+      "quote": "When Global routing applies, requests may be processed in supported commercial AWS Regions worldwide, including Regions outside your Kiro profile's geography.",
+      "docSource": "https://kiro.dev/docs/privacy-and-security/data-protection.md"
+    },
+    {
+      "topic": "The 30-day abuse period is not a universal records cap",
+      "severity": "undefined-term",
+      "summary": "The stated windows cover specified model-abuse traffic and carry a legal exception. They do not fix a deletion date for all operational signals, customer S3 reports or enterprise account records.",
+      "quote": "For OpenAI GPT models, classifier-flagged traffic will be retained for up to 30 days (unless otherwise required by law) for automated offline abuse detection.",
+      "docSource": "https://kiro.dev/docs/privacy-and-security/data-protection.md"
+    }
+  ],
+  "subprocessors": {
+    "listType": "silent",
+    "url": "https://kiro.dev/docs/privacy-and-security/data-protection.md",
+    "summary": "The reviewed Kiro documentation names AWS Bedrock for inference and customer S3/KMS for optional storage and key control. It is not a complete Kiro-specific subprocessor inventory, and no count or notification period was verified. Identity-provider options in the concepts page are integration choices, not automatically inference subprocessors."
+  },
+  "relays": [
+    {
+      "model": "Anthropic Claude, including Fable 5.2 and 5.1",
+      "mode": "Amazon Bedrock with model/profile-dependent inference routing",
+      "operator": "AWS through Amazon Bedrock",
+      "jurisdiction": "Supported US, European or other global commercial AWS Regions according to model/profile; Global excludes GovCloud",
+      "notes": "No direct Anthropic API hop is established. Named Fable versions retain all traffic for up to 30 days for abuse detection, subject to law.",
+      "sourceUrl": "https://kiro.dev/docs/privacy-and-security/data-protection.md"
+    },
+    {
+      "model": "OpenAI GPT models",
+      "mode": "Amazon Bedrock",
+      "operator": "AWS through Amazon Bedrock",
+      "jurisdiction": "Model/profile-dependent AWS inference Regions, not determined solely by content-storage Region",
+      "notes": "Classifier-flagged traffic has a documented 30-day abuse-retention window. Model maker is not assumed to be the direct serving infrastructure.",
+      "sourceUrl": "https://kiro.dev/docs/privacy-and-security/data-protection.md"
+    }
+  ]
+}

@@ -1,0 +1,141 @@
+{
+  "providerId": "google-developer-paid",
+  "lastUpdated": "2026-12-29",
+  "summary": "Google excludes paid Gemini developer prompts and responses from product improvement, including system instructions, cached context and uploaded files. It still logs requests for abuse prevention and required disclosures without giving a general number of days. That gap drives the Caution rating. For the API, check the billing account attached to the project sending the request. For AI Studio, access to a billed project or a Workspace enterprise account can qualify even when the interface costs nothing. Users in the EEA, Switzerland and UK receive the same data-use rules for free quota. A developer can disable individual kinds of storage, but those switches do not remove every copy. Google can cache data wherever it or its agents have facilities. A regional Vertex AI endpoint and its contractual controls are a different offering.",
+  "keyPoints": [
+    "No training on paid prompts or replies. Abuse logs have no stated deadline.",
+    "Search and Maps grounding keep content for 30 days.",
+    "Check the API project's billing status. A paid Gemini app subscription alone does not determine developer terms.",
+    "Google directs workloads requiring guaranteed zero retention to Vertex AI."
+  ],
+  "corporate": {
+    "entity": "Google LLC under the Google APIs Terms unless superseded by applicable additional terms",
+    "jurisdiction": "United States",
+    "address": "1600 Amphitheatre Parkway, Mountain View, California 94043, United States",
+    "governingLaw": "California under the general API Terms, with exceptions for government entities",
+    "disputeResolution": "Santa Clara County state or federal courts under the general API Terms, subject to those exceptions"
+  },
+  "sources": [
+    {
+      "title": "Gemini API Additional Terms of Service: Paid Services",
+      "url": "https://aistudio.google.com/docs/terms",
+      "role": "terms",
+      "fetchMethod": "browser",
+      "effectiveDate": "2026-03-23",
+      "retrieved": "2026-12-29"
+    },
+    {
+      "title": "Gemini API: storage controls, caching and ZDR exclusions",
+      "url": "https://aistudio.google.com/docs/zdr",
+      "role": "zdr",
+      "fetchMethod": "browser",
+      "retrieved": "2026-12-29"
+    },
+    {
+      "title": "Google APIs Terms of Service",
+      "url": "https://developers.google.com/terms",
+      "role": "terms",
+      "fetchMethod": "browser",
+      "retrieved": "2026-12-29"
+    },
+    {
+      "title": "Google Data Processing Addendum: deletion and subprocessor changes, sections 6 and 11",
+      "url": "https://business.safety.google/processorterms/",
+      "role": "dpa",
+      "fetchMethod": "browser",
+      "retrieved": "2026-12-29"
+    },
+    {
+      "title": "Google Data Processing Terms: subprocessor information",
+      "url": "https://business.safety.google/subprocessors/",
+      "role": "subprocessors",
+      "fetchMethod": "browser",
+      "retrieved": "2026-12-29"
+    }
+  ],
+  "matrix": [
+    {
+      "label": "Paid request and abuse monitoring",
+      "processor": "Google",
+      "training": "No product improvement with prompts or responses.",
+      "retention": "Limited abuse and disclosure logs. The contract gives no general deadline in days.",
+      "zdr": "No service-wide guarantee",
+      "sourceUrl": "https://aistudio.google.com/docs/terms"
+    },
+    {
+      "label": "Interactions API and Managed Agents",
+      "processor": "Google",
+      "training": "Paid input and output exclusion applies.",
+      "retention": "Interactions stores conversation state by default. Managed Agents also retain data in tools and logging.",
+      "zdr": "Interactions accepts store=false for state only. Managed Agents reject it.",
+      "sourceUrl": "https://aistudio.google.com/docs/zdr"
+    },
+    {
+      "label": "Search and Maps grounding",
+      "processor": "Google",
+      "training": "The terms address testing and debugging separately from model improvement.",
+      "retention": "30 days for prompts, supplied context and output.",
+      "zdr": "Storage cannot be disabled while using these features.",
+      "sourceUrl": "https://aistudio.google.com/docs/zdr"
+    },
+    {
+      "label": "Live session resumption",
+      "processor": "Google",
+      "training": "Paid data rules apply.",
+      "retention": "Generating a session handle retains state including text, audio and video for up to 24 hours.",
+      "zdr": "Avoid resumption to avoid this copy.",
+      "sourceUrl": "https://aistudio.google.com/docs/zdr"
+    },
+    {
+      "label": "Files and explicit caches",
+      "processor": "Google",
+      "training": "Files and cached prompts are explicitly included in the paid exclusion.",
+      "retention": "Files remain until deletion or expiry. Explicit caches use the lifetime the developer sets.",
+      "zdr": "Stored resources have their own deletion controls.",
+      "sourceUrl": "https://aistudio.google.com/docs/zdr"
+    },
+    {
+      "label": "Implicit prompt caching",
+      "processor": "Google, scoped to the project",
+      "training": "Paid cache data is excluded from model training.",
+      "retention": "Earlier models use memory with a 24-hour lifetime. Gemini 4 can keep evicted prefixes on disk for up to 12 hours.",
+      "zdr": "An approved exception excludes durable storage, not all in-memory caching.",
+      "sourceUrl": "https://aistudio.google.com/docs/zdr"
+    }
+  ],
+  "contractGaps": [
+    {
+      "topic": "Abuse-log deadline",
+      "severity": "undefined-term",
+      "summary": "The terms limit the purpose and call the period limited. They do not give the maximum age of a routine log. The 30-day grounding clock cannot supply that missing number.",
+      "quote": "Google logs prompts and responses for a limited period of time",
+      "contractSource": "https://aistudio.google.com/docs/terms"
+    },
+    {
+      "topic": "Agent state",
+      "severity": "carve-out",
+      "summary": "A client that disables storage for Interactions cannot rely on the same request working with Managed Agents.",
+      "quote": "Managed Agents do not support zero data retention.",
+      "docSource": "https://aistudio.google.com/docs/zdr"
+    },
+    {
+      "topic": "Processing location",
+      "severity": "gap",
+      "summary": "The paid processing addendum does not turn an API billing location into a regional endpoint commitment.",
+      "quote": "This data may be stored transiently or cached in any country in which Google or its agents maintain facilities.",
+      "contractSource": "https://aistudio.google.com/docs/terms"
+    },
+    {
+      "topic": "End of service",
+      "severity": "carve-out",
+      "summary": "Section 6.2 calls for deletion of remaining partner personal data as soon as reasonably practicable after the term, except where law requires storage. That is not an immediate per-request purge.",
+      "contractSource": "https://business.safety.google/processorterms/"
+    }
+  ],
+  "subprocessors": {
+    "listType": "public",
+    "url": "https://business.safety.google/subprocessors/",
+    "noticeDays": 30,
+    "summary": "The processor addendum linked from the developer terms requires advance email notice at least 30 days before a new subprocessor handles partner personal data. Section 11.4 allows an objection by terminating within 90 days of notice. The general register does not establish which companies receive an individual prompt."
+  }
+}
