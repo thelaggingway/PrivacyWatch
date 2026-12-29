@@ -284,7 +284,7 @@ export function renderHome(providers, meta = {}) {
     version: meta.version,
     keywords: ['LLM', 'AI', 'data retention', 'privacy', 'training data', 'ZDR', 'model training'],
     isAccessibleForFree: true,
-    license: 'https://creativecommons.org/licenses/by/4.0/',
+    license: 'https://creativecommons.org/licenses/by-sa/4.0/',
     creator: { '@type': 'Organization', name: 'WyrdWerk', url: 'https://wyrdwerk.com' },
     distribution: [
       { '@type': 'DataDownload', encodingFormat: 'application/json', contentUrl: `${site}/providers.json` },
@@ -636,6 +636,6 @@ export function renderBriefMarkdown(row, meta = {}, dossier = null) {
   push(`- Primary source: ${row.sourceUrl}`);
   if (row.privacyUrl) push(`- Privacy policy: ${row.privacyUrl}`);
   for (const u of row.relatedUrls ?? []) push(`- Related: ${u}`);
-  push('', 'Not legal advice. A good-faith summary of public documents; policies change, so verify with the primary sources above. Data licence: CC BY 4.0.');
+  push('', 'Not legal advice. A good-faith summary of public documents; policies change, so verify with the primary sources above. Data licence: CC BY-SA 4.0.');
   return L.join('\n') + '\n';
 }

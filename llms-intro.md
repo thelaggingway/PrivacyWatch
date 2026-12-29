@@ -1,6 +1,6 @@
 # The Fine Print
 
-> The Fine Print (formerly PrivacyWatch, at privacywatch.wyrdwerk.com) tracks how LLM providers, inference APIs and AI coding tools handle your data: whether they train on prompts and outputs, how long they keep them, whether zero data retention (ZDR) is available, and where data is processed. Every structured value is backed by a verbatim quote from the provider's own privacy policy, terms, DPA or API docs. Data licence CC BY 4.0.
+> The Fine Print (formerly PrivacyWatch, at privacywatch.wyrdwerk.com) tracks how LLM providers, inference APIs and AI coding tools handle your data: whether they train on prompts and outputs, how long they keep them, whether zero data retention (ZDR) is available, and where data is processed. Every structured value is backed by a verbatim quote from the provider's own privacy policy, terms, DPA or API docs. Data licence CC BY-SA 4.0.
 
 Base URL: https://thefineprint.dev/
 

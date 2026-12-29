@@ -754,7 +754,7 @@ export function briefJsonLd(row, site = SITE) {
     dateModified: row.sourceDate,
     keywords: [row.name, row.surface, row.categoryLabel, rating, 'LLM privacy', 'data retention', 'model training'],
     isAccessibleForFree: true,
-    license: 'https://creativecommons.org/licenses/by/4.0/',
+    license: 'https://creativecommons.org/licenses/by-sa/4.0/',
     // Google validates the parent Dataset too, so it needs its own description.
     isPartOf: {
       '@type': 'Dataset',
@@ -762,7 +762,7 @@ export function briefJsonLd(row, site = SITE) {
       alternateName: 'PrivacyWatch',
       description: 'Data privacy, retention, zero data retention and model-training policies for AI providers, with verbatim evidence quotes from their own documents.',
       url: `${site}/`,
-      license: 'https://creativecommons.org/licenses/by/4.0/',
+      license: 'https://creativecommons.org/licenses/by-sa/4.0/',
       creator: { '@type': 'Organization', name: 'WyrdWerk', url: 'https://wyrdwerk.com' },
     },
     creator: { '@type': 'Organization', name: 'WyrdWerk', url: 'https://wyrdwerk.com' },

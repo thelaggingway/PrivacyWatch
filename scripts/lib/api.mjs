@@ -4,7 +4,7 @@
 import { VOCAB } from './v2-fields.mjs';
 
 export const API_BASE = '/api/v1';
-export const DATA_LICENSE = 'CC-BY-4.0';
+export const DATA_LICENSE = 'CC-BY-SA-4.0';
 
 const ENUMS = {
   category: ['us-frontier', 'chinese', 'inference', 'coding'],
@@ -115,7 +115,7 @@ export function describeApi(dataset) {
   const count = (f) => providers.reduce((acc, p) => ((acc[f(p)] = (acc[f(p)] ?? 0) + 1), acc), {});
   return {
     ...metaOf(dataset, { count: providers.length }),
-    licenseUrl: 'https://creativecommons.org/licenses/by/4.0/',
+    licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0/',
     attribution: 'The Fine Print by WyrdWerk (https://thefineprint.dev)',
     counts: { rating: count((p) => p.rating), category: count((p) => p.category) },
     filters: { ...ENUMS, region: 'ISO 3166-1 alpha-2, EU or GLOBAL', ids: 'comma-separated provider ids', maxRetentionDays: 'integer' },

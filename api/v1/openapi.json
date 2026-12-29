@@ -5,8 +5,8 @@
     "version": "0.0.0",
     "description": "Read-only API over The Fine Print dataset: LLM provider data retention, training use, zero-data-retention and data location, with verbatim evidence. \"silent\" means the provider's documents were read and do not address the field; a missing field means not researched. Not legal advice.",
     "license": {
-      "name": "CC BY 4.0 (data)",
-      "url": "https://creativecommons.org/licenses/by/4.0/"
+      "name": "CC BY-SA 4.0 (data)",
+      "url": "https://creativecommons.org/licenses/by-sa/4.0/"
     },
     "contact": {
       "name": "WyrdWerk",
@@ -336,7 +336,7 @@
           },
           "license": {
             "type": "string",
-            "example": "CC-BY-4.0"
+            "example": "CC-BY-SA-4.0"
           }
         }
       },

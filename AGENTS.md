@@ -6,7 +6,7 @@ Specifically within Amp environments, reusable global skills may be available un
 
 ## What this repo is
 
-The Fine Print tracks data privacy, retention, and model-training practices for 111 LLM provider surfaces (90 families): a static Cloudflare Pages site (generated Directory home page, `compare.html` table, vanilla JS/CSS) plus a public read-only JSON API at `/api/v1` (Pages Functions under `functions/`). Data licence CC BY 4.0 (`LICENSE-DATA.md`), code MIT (`LICENSE`).
+The Fine Print tracks data privacy, retention, and model-training practices for 111 LLM provider surfaces (90 families): a static Cloudflare Pages site (generated Directory home page, `compare.html` table, vanilla JS/CSS) plus a public read-only JSON API at `/api/v1` (Pages Functions under `functions/`). Data licence CC BY-SA 4.0 (`LICENSE-DATA.md`), code AGPL-3.0-only (`LICENSE`).
 
 ## Key files
 

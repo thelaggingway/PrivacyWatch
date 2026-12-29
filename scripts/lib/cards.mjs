@@ -345,7 +345,7 @@ function chips(m, L) {
 
 function footer(m, L) {
   const s = L.s;
-  const right = `Verified ${esc(m.sourceDate)} · CC BY 4.0<br/>Not legal advice${m.siblings ? ` · ${esc(m.siblings)}` : ''}`;
+  const right = `Verified ${esc(m.sourceDate)} · CC BY-SA 4.0<br/>Not legal advice${m.siblings ? ` · ${esc(m.siblings)}` : ''}`;
   return `<div class="foot" style="padding:${s.pad * 1.1}px ${L.edge}px;font-size:${s.small}px"><div class="l"><b style="font-size:${s.small + 5}px">The Fine <span>Print</span></b> <span class="m">by WyrdWerk</span><div class="m u" style="font-size:${Math.min(s.small, (L.textWidth * 0.40) / Math.max(1, textWidth(`${CARD_SITE}/p/${m.id}`, 1, 400, 'mono')))}px">${esc(CARD_SITE)}/p/${esc(m.id)}</div></div><div class="m r">${right}</div></div>`;
 }
 
@@ -643,7 +643,7 @@ export function renderPrintCard(row, shape, options = {}) {
   const url = `${CARD_SITE}/p/${m.id}`;
   const urlSize = Math.min(s.small, (L.textWidth * 0.40) / Math.max(1, textWidth(url, 1, 500, 'mono')));
   parts.push(svgText(L.edge, brandY + s.small * 1.45, url, { size: urlSize, weight: 500, fill: C.accent, family: 'mono', spacing: 0.01 }));
-  parts.push(svgText(W - L.edge, brandY - brandSize * 0.15, `Verified ${m.sourceDate} · CC BY 4.0`, { size: s.small, fill: C.muted, anchor: 'end' }));
+  parts.push(svgText(W - L.edge, brandY - brandSize * 0.15, `Verified ${m.sourceDate} · CC BY-SA 4.0`, { size: s.small, fill: C.muted, anchor: 'end' }));
   parts.push(svgText(W - L.edge, brandY + s.small * 1.45, `Not legal advice${m.siblings ? ` · ${m.siblings}` : ''}`, { size: s.small, fill: C.muted, anchor: 'end' }));
 
   const left = L.edge;

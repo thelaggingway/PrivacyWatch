@@ -99,7 +99,7 @@ function apiCard(providers) {
   <p style="margin-top:22px;font-size:30px;line-height:1.35;color:#3C3C44;max-width:960px">JSON for ${providers.length} AI products: training, retention, zero data retention and location, each backed by verbatim evidence quotes.</p>
 </div>
 <div style="margin-top:36px;background:#15151A;color:#F4F2EC;border-radius:10px;padding:22px 28px;font-family:'IBM Plex Mono',monospace;font-size:24px">GET /api/v1/providers?training=off&amp;zdr=self-serve</div>
-${foot('OpenAPI 3.1 · CC BY 4.0 data')}`);
+${foot('OpenAPI 3.1 · CC BY-SA 4.0 data')}`);
 }
 
 function chatgptVsApiCard(chatgpt, api) {
