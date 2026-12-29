@@ -11834,7 +11834,7 @@
       "rating": "guarded",
       "incident": false,
       "training": {
-        "label": "Off — explicit no-training promise",
+        "label": "Off — explicit no-training promise (ToS version 2026-12-23 §6)",
         "detail": "ToS version 2026-12-23 §6: “You retain all rights to your Input. You grant us the right to process it only as needed to provide the Service. We do not use your Input or Output to train models and we do not sell them.” Privacy Policy §2: “Content you send to the models — the prompts you send through the API or browser chat and the responses you receive are processed to generate the response and returned to you. We do not store them.” The earlier service-only licence and no-human-review wording are no longer on the live pages.",
         "default": "off",
         "optOut": "not-needed"
