@@ -1,0 +1,152 @@
+{
+  "providerId": "goose",
+  "lastUpdated": "2026-12-29",
+  "summary": "Goose's standard CLI and Desktop runtime stores conversations and tool interactions locally, not in a vendor-hosted conversation account. Opt-in usage metrics explicitly exclude conversations, code, tool arguments, error messages and personal data. This client-only assessment assumes a ZDR upstream and excludes local session databases, logs and content-free metrics from vendor retention. The main operational boundaries are tools/extensions, a user-selected inference endpoint and the optional remote goose serve backend. Local server-log cleanup after two weeks does not describe the session database, and migrated legacy JSONL files remain on disk. The current project site describes Goose as part of the Agentic AI Foundation at the Linux Foundation; that governance statement is not a hosted-service contract or an inference-region promise.",
+  "keyPoints": [
+    "Standard CLI/Desktop conversations stay in local storage; local databases and logs are not vendor retention.",
+    "Opt-in metrics exclude conversations, code, tool arguments, error messages and personal data.",
+    "This client-only assessment assumes upstream ZDR; external tools and remote backends are separate boundaries.",
+    "Two-week cleanup applies to operational logs, not the session database or legacy JSONL files."
+  ],
+  "corporate": {
+    "entity": "Goose open-source project; public repository at block/goose; current site identifies Agentic AI Foundation / Linux Foundation governance",
+    "jurisdiction": "No universal hosted-service contracting entity or processing jurisdiction established for the local runtime",
+    "parentEntity": "Not asserted: project foundation affiliation is not a subsidiary ownership claim"
+  },
+  "sources": [
+    {
+      "title": "Goose anonymous usage data: opt-in and excluded content",
+      "url": "https://goose-docs.ai/docs/guides/usage-data/",
+      "role": "privacy",
+      "fetchMethod": "browser",
+      "retrieved": "2026-12-29",
+      "status": "active"
+    },
+    {
+      "title": "Goose log and session storage: local SQLite, rotation and legacy files",
+      "url": "https://goose-docs.ai/docs/guides/logs",
+      "role": "retention",
+      "fetchMethod": "browser",
+      "retrieved": "2026-12-29",
+      "status": "active"
+    },
+    {
+      "title": "Running a remote Goose server: Desktop backend routing",
+      "url": "https://goose-docs.ai/docs/guides/remote-goose-server",
+      "role": "faq",
+      "fetchMethod": "browser",
+      "retrieved": "2026-12-29",
+      "status": "active"
+    },
+    {
+      "title": "Goose session management: Desktop session deletion",
+      "url": "https://goose-docs.ai/docs/guides/sessions/session-management",
+      "role": "retention",
+      "fetchMethod": "browser",
+      "retrieved": "2026-12-29",
+      "status": "active"
+    },
+    {
+      "title": "Goose project homepage: providers, local models and foundation affiliation",
+      "url": "https://goose-docs.ai/",
+      "role": "other",
+      "fetchMethod": "browser",
+      "retrieved": "2026-12-29",
+      "status": "active"
+    },
+    {
+      "title": "Goose public project repository: project identity and governance statement",
+      "url": "https://github.com/block/goose",
+      "role": "other",
+      "fetchMethod": "browser",
+      "retrieved": "2026-12-29",
+      "status": "active",
+      "notes": "A source-project identity check, not a review of an additional hosted-service agreement. No separate runtime Terms or DPA was established in the reviewed documentation."
+    }
+  ],
+  "matrix": [
+    {
+      "label": "Local CLI / Desktop standard runtime — rated surface",
+      "processor": "User-controlled runtime and selected inference endpoint",
+      "training": "No content in opt-in metrics; upstream ZDR assumed for this client-only assessment",
+      "retention": "No vendor conversation copy established; sessions and interactions stored locally",
+      "zdr": "Client-side non-collection; upstream assumed ZDR",
+      "sourceUrl": "https://goose-docs.ai/docs/guides/usage-data/"
+    },
+    {
+      "label": "Session database and command history",
+      "processor": "User's filesystem",
+      "training": "Not vendor training collection",
+      "retention": "Local SQLite sessions include conversations, tool calls and results; command history persists; Desktop supports session deletion",
+      "notes": "Legacy JSONL files remain after migration and are no longer managed. These local copies are excluded from vendor retention.",
+      "sourceUrl": "https://goose-docs.ai/docs/guides/logs"
+    },
+    {
+      "label": "CLI/server logs and LLM request logs",
+      "processor": "User-controlled runtime filesystem",
+      "training": "Not uploaded vendor content collection",
+      "retention": "Operational CLI/server logs cleaned after two weeks; LLM request logs rotate over ten requests; neither period governs the conversation database",
+      "sourceUrl": "https://goose-docs.ai/docs/guides/logs"
+    },
+    {
+      "label": "Anonymous usage metrics",
+      "processor": "Goose usage-data collection; backend operator not identified in this guide",
+      "training": "Opt-in metrics exclude conversations, code, tool arguments, error messages and personal data",
+      "retention": "Content-free metrics are not counted as prompt/output retention",
+      "notes": "Control in Settings or GOOSE_TELEMETRY_ENABLED; turning metrics off is not a session deletion operation.",
+      "sourceUrl": "https://goose-docs.ai/docs/guides/usage-data/"
+    },
+    {
+      "label": "Optional remote goose serve backend — separate deployment",
+      "processor": "Operator of the configured remote server",
+      "training": "Depends on that deployment; no universal operator promise inferred",
+      "retention": "Backend requests route to the remote process; local-to-runtime storage is not necessarily local to the Desktop user's device",
+      "zdr": "Outside standard local-runtime assessment",
+      "notes": "Guide recommends TLS and documents shared-secret authentication. No vendor-hosted backend is inferred from the feature.",
+      "sourceUrl": "https://goose-docs.ai/docs/guides/remote-goose-server"
+    },
+    {
+      "label": "External tools and extensions",
+      "processor": "User-selected tools and their operators",
+      "training": "Separate tool agreements; not covered by anonymous-metrics exclusions",
+      "retention": "Tools may have their own logs and privacy considerations",
+      "notes": "Even with upstream inference ZDR assumed, a tool can be a separate content destination.",
+      "sourceUrl": "https://goose-docs.ai/docs/guides/logs"
+    }
+  ],
+  "contractGaps": [
+    {
+      "topic": "Metrics exclusions are specific, not a promise about every tool",
+      "severity": "carve-out",
+      "summary": "The usage-data channel excludes sensitive content. That supports the standard client-only finding, but does not describe an extension's outbound requests or an external tool's logging. Review those destinations without treating content-free metrics themselves as retention of prompts.",
+      "quote": "Collected usage data doesn't include your conversations, code, tool arguments, error messages, or any personal data.",
+      "docSource": "https://goose-docs.ai/docs/guides/usage-data/"
+    },
+    {
+      "topic": "Operational cleanup is not session expiry",
+      "severity": "gap",
+      "summary": "The two-week cleanup applies to CLI/server logs. The local conversation database is a different store with user-managed session deletion, and migrated legacy files remain unmanaged. This is a local disposal concern, not a vendor-retention downgrade.",
+      "quote": "CLI and server logs are automatically organized into date-based directories and cleaned up after two weeks to prevent excessive disk usage.",
+      "docSource": "https://goose-docs.ai/docs/guides/logs"
+    },
+    {
+      "topic": "A remote backend moves the runtime boundary",
+      "severity": "carve-out",
+      "summary": "Local storage statements describe the runtime's filesystem. Once Desktop is configured to use another machine, that operator and storage require separate review; the feature is not evidence of a standard Goose-vendor cloud copy.",
+      "quote": "After saving, goose Desktop will route all backend requests to the remote `goose serve` process.",
+      "docSource": "https://goose-docs.ai/docs/guides/remote-goose-server"
+    },
+    {
+      "topic": "Provider handling is assumed, not universally warranted by the project",
+      "severity": "carve-out",
+      "summary": "Upstream ZDR is assumed for this client-only evaluation. The documentation warns that providers and tools have independent policies; it does not warrant every possible configuration. Foundation affiliation does not create a separate hosted inference contract.",
+      "quote": "Note that the LLMs and tools goose uses on your behalf may have their own logs and privacy considerations.",
+      "docSource": "https://goose-docs.ai/docs/guides/logs"
+    }
+  ],
+  "subprocessors": {
+    "listType": "silent",
+    "url": "https://goose-docs.ai/docs/guides/usage-data/",
+    "summary": "No formal vendor content-subprocessor roster or telemetry backend operator is identified in the reviewed usage guide. The project supports user-selected providers and tools; those are deployment choices, not proof of a project-operated model relay. Content-free opt-in metrics and local history are excluded from the vendor-retention assessment. No Block-wide or Linux Foundation-wide vendor list is imported into this runtime surface."
+  }
+}

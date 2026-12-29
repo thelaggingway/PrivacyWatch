@@ -72,6 +72,7 @@ export const PLAIN = {
     fixed: (row) => `Keeps your data for ${row.retention.days} days`,
     'until-deleted': () => 'Keeps your data until you delete it',
     indefinite: () => 'Keeps your data indefinitely',
+    variable: () => 'Retention varies by plan, feature or record type',
     silent: () => "Documents don't say how long your data is kept",
   },
   'zdr.access': {
@@ -140,7 +141,8 @@ function regionPhrase(regions) {
 
 // A default that covers only some requests needs the provider's scope qualifiers.
 export function scopedDefaults(row) {
-  if (row.zdr?.status !== 'partial' || row.zdr.access !== 'default') return null;
+  if (!row.clientOnly && row.retention?.kind !== 'variable' && row.training?.default && row.retention?.kind && row.zdr?.access &&
+      !(row.zdr.status === 'partial' && row.zdr.access === 'default')) return null;
   return [
     `Training: ${row.training.label}`,
     `Retention: ${row.retention.label}`,
@@ -169,7 +171,10 @@ export function plainEnglish(row) {
     if (zdr) out.push(zdr);
   }
 
-  if (row.location && 'regions' in row.location) out.push(regionPhrase(row.location.regions));
+  if (row.clientOnly) out.push(`Processing location: ${row.location.label}`);
+  else if (row.location?.regions?.length) out.push(regionPhrase(row.location.regions));
+  else if (row.location?.label && !row.location.regions) out.push(`Processing location: ${row.location.label}`);
+  else if (row.location) out.push(regionPhrase(row.location.regions));
 
   for (const key of ['dpa', 'soc2', 'hipaaBaa']) {
     const value = row.compliance?.[key];
@@ -1372,6 +1377,7 @@ ${header('Directory')}
     ${cardMenu(row)}
   </div>
 
+  ${row.clientOnly ? '<p class="section-note"><strong>Does the tool vendor keep your content?</strong> We assume your model provider has zero data retention (ZDR) enabled. ZDR here covers prompts, code, files and responses. History on your own device or server does not count. We report usage metadata separately.</p>' : ''}
   ${siblingSwitcher(row, meta.siblings)}
 
   <div class="brief-grid">

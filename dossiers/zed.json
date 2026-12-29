@@ -1,0 +1,149 @@
+{
+  "providerId": "zed",
+  "lastUpdated": "2026-12-29",
+  "summary": "Ordinary Zed-hosted inference has two separate commitments: Zed does not retain prompts or code context by default, and its providers agree not to train on them. Most hosted models also have provider ZDR, but Anthropic Covered Models, including Claude Fable 5, 5.1 and 5.2, retain prompts and outputs for at least 30 days for safety. Zed says it cannot opt out; that minimum is not a deletion deadline. Feedback sharing and Edit Prediction training collection are distinct opt-in paths, while personal keys, subscriptions, gateways and external agents use different agreements. The public subprocessor list now names both Zed and Delta infrastructure; Delta-only Cloud Runner vendors must not be attributed to this editor surface. No-training remains intact despite the designated-model retention exception.",
+  "keyPoints": [
+    "Zed does not retain ordinary hosted prompts by default, and hosted provider agreements prohibit training.",
+    "Anthropic Covered Models retain prompts and outputs for at least 30 days; Zed cannot opt out.",
+    "Feedback and Edit Prediction training collection are separate opt-in content paths.",
+    "Personal keys, subscriptions, gateways and external agents do not inherit Zed-hosted provider agreements."
+  ],
+  "corporate": {
+    "entity": "Zed Industries, Inc.",
+    "jurisdiction": "United States; general Terms choose Delaware and US law, not an inference region",
+    "governingLaw": "Delaware and United States law under the general Terms",
+    "privacyContact": "privacy@zed.dev; legal@zed.dev for subprocessor questions"
+  },
+  "sources": [
+    {
+      "title": "Zed AI privacy and security: hosted inference and designated-model exceptions",
+      "url": "https://zed.dev/docs/ai/privacy-and-security",
+      "role": "zdr",
+      "fetchMethod": "browser",
+      "retrieved": "2026-12-29",
+      "status": "active"
+    },
+    {
+      "title": "Zed Privacy Policy: controller/processor boundary and DPA availability",
+      "url": "https://zed.dev/privacy-policy",
+      "role": "privacy",
+      "fetchMethod": "browser",
+      "retrieved": "2026-12-29",
+      "status": "active",
+      "notes": "A DPA is available upon request. Its actual terms were not obtained or assumed."
+    },
+    {
+      "title": "Zed General Terms: constrained Customer Data processing license",
+      "url": "https://zed.dev/terms",
+      "role": "terms",
+      "fetchMethod": "browser",
+      "retrieved": "2026-12-29",
+      "status": "active"
+    },
+    {
+      "title": "Zed and Delta Subprocessor List: product-specific infrastructure and AI providers",
+      "url": "https://zed.dev/subprocessors",
+      "role": "subprocessors",
+      "fetchMethod": "browser",
+      "effectiveDate": "2026-11-16",
+      "retrieved": "2026-12-29",
+      "status": "active"
+    }
+  ],
+  "matrix": [
+    {
+      "label": "Ordinary hosted inference — non-designated models",
+      "processor": "Zed and its hosted AI providers",
+      "training": "Provider agreements prohibit training on prompts and code context",
+      "retention": "No Zed default prompt retention; provider ZDR",
+      "zdr": "Default for models not designated for safety retention",
+      "sourceUrl": "https://zed.dev/docs/ai/privacy-and-security"
+    },
+    {
+      "label": "Anthropic Covered Models, including Fable 5 / 5.1 / 5.2",
+      "processor": "Anthropic; Zed routes requests without retaining prompts by default",
+      "training": "No-training commitment still applies; retained data is for safety review",
+      "retention": "At least 30 days at the provider; upper bound not given in the reviewed page",
+      "zdr": "Excluded; Zed says it cannot opt out",
+      "notes": "Do not assume GitHub's organization-specific approval program also exists in Zed.",
+      "sourceUrl": "https://zed.dev/docs/ai/privacy-and-security"
+    },
+    {
+      "label": "Explicitly shared AI feedback",
+      "processor": "Zed",
+      "training": "Separate sharing path, not the ordinary no-feedback surface",
+      "retention": "AI data may be retained when explicitly shared; no duration supplied by this overview",
+      "zdr": "Not covered by the default non-retention statement",
+      "sourceUrl": "https://zed.dev/docs/ai/privacy-and-security"
+    },
+    {
+      "label": "Edit Prediction / Zeta training collection",
+      "processor": "Selected prediction provider; Baseten is listed for edit-prediction inference infrastructure",
+      "training": "Collection requires opt-in, an open-source project and a non-excluded file",
+      "retention": "Zeta requests transient without collection enabled; opt-in collection is a separate retained-data path",
+      "notes": "Each keystroke can send editing context. Other prediction providers follow their own terms.",
+      "sourceUrl": "https://zed.dev/docs/ai/privacy-and-security"
+    },
+    {
+      "label": "Personal keys, subscriptions, gateways and external agents — comparison only",
+      "processor": "Configured provider, gateway or external agent",
+      "training": "Own provider/agent agreements apply, not Zed's hosted agreements",
+      "retention": "Separate handling; using a personal key does not bypass Covered Model safety retention",
+      "sourceUrl": "https://zed.dev/docs/ai/privacy-and-security"
+    }
+  ],
+  "contractGaps": [
+    {
+      "topic": "Thirty days is a minimum, not a maximum",
+      "severity": "carve-out",
+      "summary": "The designated-model exception prevents treating the whole hosted menu as ZDR. Zed's own non-retention does not remove the provider copy, and the reviewed page states no upper bound for it.",
+      "quote": "for at least 30 days for trust and safety purposes.",
+      "docSource": "https://zed.dev/docs/ai/privacy-and-security"
+    },
+    {
+      "topic": "Safety retention is not training permission",
+      "severity": "carve-out",
+      "summary": "The exception qualifies deletion handling, not the training commitment. Treating the all-hosted surface as Caution must not imply that Zed or Anthropic trains on the retained safety copy.",
+      "quote": "The no-training commitment still applies. Retained data is used for safety review, not model training.",
+      "docSource": "https://zed.dev/docs/ai/privacy-and-security"
+    },
+    {
+      "topic": "Default non-retention ends at deliberate sharing",
+      "severity": "carve-out",
+      "summary": "Feedback and training opt-ins create additional retained-content paths. Their existence does not contradict the ordinary default, but a team enabling them cannot rely on the default statement for those submissions.",
+      "quote": "Zed only retains AI data when you explicitly share feedback or opt in to training data collection.",
+      "docSource": "https://zed.dev/docs/ai/privacy-and-security"
+    },
+    {
+      "topic": "Account termination is not a product-data deletion trigger",
+      "severity": "gap",
+      "summary": "The general Terms explicitly defer product-specific export, retention and deletion to Product Terms and Documentation. The controller Privacy Policy excludes processor handling and offers a DPA on request. No unseen DPA deletion deadline is asserted here.",
+      "quote": "Suspension or termination of Customer's Account may block access to all Products but does not, by itself, determine when Product-specific Customer Data is deleted.",
+      "contractSource": "https://zed.dev/terms",
+      "docSource": "https://zed.dev/privacy-policy"
+    }
+  ],
+  "subprocessors": {
+    "listType": "public",
+    "url": "https://zed.dev/subprocessors",
+    "summary": "The November 16 list separates shared Zed/Delta services, Zed-only LiveKit and Baseten, and Delta-only E2B Cloud Runners. Hosted AI providers are Anthropic, Google Vertex, OpenAI and xAI; Exa Labs supplies AI web search. Shared infrastructure includes Cloudflare, AWS and DigitalOcean, with separate billing, support and analytics vendors. AI rows list US data locations, while Cloudflare is global; this is scoped list evidence, not a per-request residency commitment. Material-change notice is promised without a fixed number of days stated here. Personal-key providers are expressly not Zed subprocessors for that use.",
+    "namedVendors": ["Cloudflare", "Amazon Web Services", "DigitalOcean", "Stripe", "Orb", "LiveKit", "Anthropic", "Google (Vertex)", "OpenAI", "xAI", "Exa Labs", "Baseten"]
+  },
+  "relays": [
+    {
+      "model": "Zed-hosted model families",
+      "mode": "Zed-managed hosted access",
+      "operator": "Anthropic, Google (Vertex), OpenAI or xAI, according to the chosen model",
+      "jurisdiction": "United States data locations in the public AI subprocessor list; not a request-specific residency guarantee",
+      "sourceUrl": "https://zed.dev/subprocessors"
+    },
+    {
+      "model": "Edit Prediction inference",
+      "mode": "Feature-specific inference infrastructure",
+      "operator": "Baseten",
+      "jurisdiction": "United States data location in the public list",
+      "notes": "Infrastructure role does not establish a separate Baseten training right.",
+      "sourceUrl": "https://zed.dev/subprocessors"
+    }
+  ]
+}

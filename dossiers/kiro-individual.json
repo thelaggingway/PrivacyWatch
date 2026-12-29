@@ -1,0 +1,162 @@
+{
+  "providerId": "kiro-individual",
+  "lastUpdated": "2026-12-29",
+  "summary": "Kiro Free Tier and individual subscriptions collect content for service improvement, including model training, by default. Paying through a social login or AWS Builder ID does not make the account Enterprise. IDE, CLI and Web have separate opt-out controls; none is an end-to-end deletion switch. Free-tier inputs can still be kept for abuse detection for up to 60 days, and model-specific Bedrock abuse retention applies across tiers. Individual content is stored in Northern Virginia, while inference can run elsewhere, including globally for designated models and capabilities.",
+  "keyPoints": [
+    "Free and paid individual accounts share the default content-collection rule; IDE, CLI and Web have separate opt-outs.",
+    "Free-tier abuse detection can keep inputs for 60 days even after service-improvement opt-out.",
+    "All Claude Fable 5.2/5.1 traffic and flagged GPT traffic can be retained for 30 days for abuse detection.",
+    "Northern Virginia content storage does not mean all inference stays in the US."
+  ],
+  "corporate": {
+    "entity": "Amazon Web Services; the applicable AWS contracting entity depends on account country and agreement",
+    "jurisdiction": "Amazon Web Services, Inc. is US-based; regional contracting parties are listed in the AWS Customer Agreement",
+    "address": "Amazon Web Services, Inc., 410 Terry Avenue North, Seattle, WA 98109-5210, United States (US entity mailing address)",
+    "governingLaw": "Depends on AWS contracting party; Washington law for Amazon Web Services, Inc. under the standard Customer Agreement",
+    "disputeResolution": "Customer Agreement section 11.5 and the contracting-party tables govern; do not assume US arbitration or courts apply to every account"
+  },
+  "sources": [
+    {
+      "title": "Kiro data protection: individual collection and abuse retention",
+      "url": "https://kiro.dev/docs/privacy-and-security/data-protection.md",
+      "role": "privacy",
+      "fetchMethod": "native-md",
+      "retrieved": "2026-12-29",
+      "notes": "Page last-commit date 2026-11-23, not represented as a contract effective date. Covers content storage, model-specific abuse paths, opt-outs, operational signals and global inference."
+    },
+    {
+      "title": "Kiro IDE and CLI license",
+      "url": "https://kiro.dev/license.md",
+      "role": "terms",
+      "fetchMethod": "native-md",
+      "retrieved": "2026-12-29",
+      "notes": "Identifies Amazon and licenses IDE/CLI as AWS Content under the AWS Customer Agreement or other written agreement. Does not establish that every account contracts with the US entity."
+    },
+    {
+      "title": "AWS Customer Agreement: contracting-party and governing-law tables",
+      "url": "https://aws.amazon.com/agreement/",
+      "role": "terms",
+      "fetchMethod": "browser",
+      "effectiveDate": "2026-10-29",
+      "retrieved": "2026-12-29",
+      "notes": "Bloodrunner Chromium verified corporate contracting-party, governing-law and dispute provisions using full-document searches; not an assertion that one country clause applies globally."
+    },
+    {
+      "title": "AWS Privacy Notice: regional entities and contact address",
+      "url": "https://aws.amazon.com/privacy/",
+      "role": "privacy",
+      "fetchMethod": "browser",
+      "retrieved": "2026-12-29",
+      "notes": "Supports US location and Seattle mailing address for Amazon Web Services, Inc., with regional affiliates/controllers. Kiro-specific content handling is taken from its data-protection page, not inferred from general website data."
+    }
+  ],
+  "matrix": [
+    {
+      "label": "Free Tier with default content sharing",
+      "processor": "AWS Kiro and Amazon Bedrock",
+      "training": "Content collection for service improvement, including model training, is on by default",
+      "retention": "Free inputs may be stored up to 60 days for abuse detection; other content has no universal numeric limit on this page",
+      "zdr": "No; service-improvement and abuse paths are separate",
+      "notes": "Free-tier abuse inputs are not used to improve underlying generative models, but may improve abuse classifiers. Model-specific retention also applies.",
+      "sourceUrl": "https://kiro.dev/docs/privacy-and-security/data-protection.md"
+    },
+    {
+      "label": "Paid individual via social login or AWS Builder ID",
+      "processor": "AWS Kiro and Amazon Bedrock",
+      "training": "Same default service-improvement collection as Free Tier, subject to opt-out",
+      "retention": "Model-specific abuse retention applies; the additional Free-tier 60-day path is not stated for paid individuals",
+      "zdr": "No universal zero-retention mode documented",
+      "notes": "A paid individual subscription is not Enterprise access merely because it is paid.",
+      "sourceUrl": "https://kiro.dev/docs/privacy-and-security/data-protection.md"
+    },
+    {
+      "label": "IDE, CLI and Web content opt-outs",
+      "processor": "AWS; inference still uses hosted Kiro/Bedrock",
+      "training": "Disable the respective content-sharing setting for service improvement",
+      "retention": "Does not remove abuse retention; operational signals may still support service operation",
+      "zdr": "No; disabling improvement collection is not deletion of all service data",
+      "notes": "IDE has separate telemetry and content checkboxes. CLI uses Share Kiro content with AWS; Web has its own Privacy & data control. Configure each surface used.",
+      "sourceUrl": "https://kiro.dev/docs/privacy-and-security/data-protection.md"
+    },
+    {
+      "label": "Amazon Q Developer Pro account exception",
+      "processor": "AWS Kiro accessed through the subscribed AWS account",
+      "training": "Content is not used for service improvement when accessed through the AWS account with the Q Developer Pro subscription",
+      "retention": "Model-specific abuse retention still applies; no universal all-data cap follows from this exception",
+      "zdr": "No automatic ZDR",
+      "notes": "The exception depends on the specified account/access route, not any paid Kiro login.",
+      "sourceUrl": "https://kiro.dev/docs/privacy-and-security/data-protection.md"
+    },
+    {
+      "label": "Claude Fable 5.2/5.1 and OpenAI GPT abuse detection",
+      "processor": "AWS through Amazon Bedrock abuse mechanisms",
+      "training": "Abuse processing is distinct from the service-improvement election",
+      "retention": "All named Claude traffic up to 30 days; GPT classifier-flagged traffic up to 30 days, unless law requires otherwise",
+      "zdr": "No; retention applies across Kiro tiers",
+      "notes": "Flagged Claude traffic is subject to potential AWS human review; this is not evidence of direct API routing to Anthropic or OpenAI.",
+      "sourceUrl": "https://kiro.dev/docs/privacy-and-security/data-protection.md"
+    },
+    {
+      "label": "Storage region versus inference destination",
+      "processor": "AWS Kiro storage and model-dependent Bedrock inference",
+      "training": "Region selection does not itself change the training election",
+      "retention": "Individual prompts/responses stored in US East (N. Virginia); no general storage-deletion deadline stated",
+      "zdr": "Storage location is not a ZDR control",
+      "notes": "Some models/capabilities use worldwide commercial AWS Regions. Cross-region inference does not change the content-storage Region.",
+      "sourceUrl": "https://kiro.dev/docs/privacy-and-security/data-protection.md"
+    }
+  ],
+  "contractGaps": [
+    {
+      "topic": "Paid individual is not the enterprise no-training category",
+      "severity": "carve-out",
+      "summary": "The page explicitly includes individual subscribers in default content collection. The Enterprise exception and the separately documented Q Developer Pro account exception must not be generalized to all paid plans.",
+      "quote": "By default, Kiro collects usage data, errors, crash reports, and other metrics as well as content for service improvement from Kiro Free Tier users and Kiro individual subscribers.",
+      "docSource": "https://kiro.dev/docs/privacy-and-security/data-protection.md"
+    },
+    {
+      "topic": "Opt-out does not remove the Free-tier abuse copy",
+      "severity": "carve-out",
+      "summary": "Service-improvement opt-out and abuse detection are separate purposes. Free-tier inputs may still be stored for 60 days unless law requires otherwise, and may improve abuse classifiers rather than underlying generative models.",
+      "quote": "Accordingly, for Free Tier users we may store your inputs for up to 60 days (unless otherwise required by law) for the purposes of detecting activity that violates the Agreement and improving our ability to detect this activity.",
+      "docSource": "https://kiro.dev/docs/privacy-and-security/data-protection.md"
+    },
+    {
+      "topic": "Named Claude models retain all traffic, not only flagged requests",
+      "severity": "carve-out",
+      "summary": "The 30-day Claude rule applies to all traffic for the two named models. GPT's rule is classifier-flagged traffic. Neither is an end-to-end no-retention guarantee after a training opt-out.",
+      "quote": "For Anthropic Claude Fable 5.2 and Claude Fable 5.1, all traffic will be retained for up to 30 days (unless otherwise required by law) for automated offline abuse detection.",
+      "docSource": "https://kiro.dev/docs/privacy-and-security/data-protection.md"
+    },
+    {
+      "topic": "US storage does not constrain every inference request",
+      "severity": "gap",
+      "summary": "The Northern Virginia storage statement and worldwide inference statement describe different stages. An individual account cannot infer US-only processing from where Kiro stores its prompts and responses.",
+      "quote": "When Global routing applies, requests may be processed in supported commercial AWS Regions worldwide, including Regions outside your Kiro profile's geography.",
+      "docSource": "https://kiro.dev/docs/privacy-and-security/data-protection.md"
+    }
+  ],
+  "subprocessors": {
+    "listType": "silent",
+    "url": "https://kiro.dev/docs/privacy-and-security/data-protection.md",
+    "summary": "The reviewed Kiro page identifies Amazon Bedrock as the inference platform but is not a complete named subprocessor inventory. No Kiro-specific list count or change-notice period was verified. Naming Anthropic and OpenAI model families does not establish direct transmission to their own API infrastructure."
+  },
+  "relays": [
+    {
+      "model": "Anthropic Claude models, including Fable 5.2 and 5.1",
+      "mode": "Amazon Bedrock inference",
+      "operator": "AWS through Amazon Bedrock",
+      "jurisdiction": "Model/profile-dependent AWS Regions; designated global routes may use commercial Regions worldwide",
+      "notes": "Model maker is not assumed to be the direct serving host. The named Fable versions have all-traffic abuse retention of up to 30 days, unless law requires otherwise.",
+      "sourceUrl": "https://kiro.dev/docs/privacy-and-security/data-protection.md"
+    },
+    {
+      "model": "OpenAI GPT models",
+      "mode": "Amazon Bedrock inference",
+      "operator": "AWS through Amazon Bedrock",
+      "jurisdiction": "Model/profile-dependent AWS Regions; not established as US-only by the storage rule",
+      "notes": "The page documents classifier-flagged retention up to 30 days. It does not establish a direct OpenAI API hop.",
+      "sourceUrl": "https://kiro.dev/docs/privacy-and-security/data-protection.md"
+    }
+  ]
+}

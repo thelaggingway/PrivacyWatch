@@ -159,15 +159,6 @@
       "sourceUrl": "https://www.perplexity.ai/help-center/en/articles/11564572-data-collection-at-perplexity"
     },
     {
-      "label": "Comet browser",
-      "processor": "Perplexity AI, Inc. (controller)",
-      "training": "Not stated separately for browsing data; the Privacy Notice lists model improvement as a purpose",
-      "retention": "Local browsing data until cleared; synced history and account data follow the Privacy Notice and the 30-day account erasure window",
-      "zdr": "Not offered",
-      "notes": "Separate Browser Terms incorporate the consumer Terms except as modified and exclude the websites, account data, API and Enterprise Pro. The notice records browsing history when Comet is used with a synced account and stores some data locally.",
-      "sourceUrl": "https://www.perplexity.ai/hub/legal/comet-terms-of-service"
-    },
-    {
       "label": "Incognito sessions (app and website)",
       "processor": "Perplexity AI, Inc.",
       "training": "Not stated for Incognito content",
@@ -236,14 +227,6 @@
       "summary": "The content licence covers operating, improving, promoting and providing the service. It does not mention training, so the training permission rests on the Privacy Notice's model-improvement purpose and the help centre's description of the toggle. A reader of the Terms alone would not find a training clause.",
       "quote": "you grant us a license to access, use, host, cache, store, reproduce, transmit, display, publish, distribute, and modify Your Content to operate, improve, promote and provide the Services",
       "contractSource": "https://www.perplexity.ai/hub/legal/terms-of-service-prior-2026-01-23",
-      "docSource": "https://www.perplexity.ai/hub/legal/privacy-notice"
-    },
-    {
-      "topic": "Comet's dedicated privacy notice address resolves to the general notice",
-      "severity": "gap",
-      "summary": "The Browser Terms say a Comet privacy notice describes information collected in the browser. The link text names a Comet notice but the destination is the general Privacy Notice, which also covers Comet. The Browser Terms themselves exclude the Perplexity websites and account data, so three documents have to be read together.",
-      "quote": "the Privacy Notice located at https://www.perplexity.ai/hub/legal/comet-privacy-notice describes how we handle information collected about you when you use Comet.",
-      "contractSource": "https://www.perplexity.ai/hub/legal/comet-terms-of-service",
       "docSource": "https://www.perplexity.ai/hub/legal/privacy-notice"
     },
     {

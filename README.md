@@ -6,7 +6,7 @@ _Formerly PrivacyWatch. Old `privacywatch.wyrdwerk.com` links redirect here._
 
 Who stores your prompts? Who trains on them? Researched from primary sources — privacy policies, ToS, DPAs, and API docs.
 
-**111 provider surfaces across 90 families · all rows re-verified against live sources on 2026-12-10 to 2026-12-29** (check each row's `sourceDate`).
+**147 product profiles across 115 names** (check each row's `sourceDate`).
 
 **Live:** [thefineprint.dev](https://thefineprint.dev)
 
@@ -25,27 +25,29 @@ For each provider surface, we research and document a human-readable summary (`l
 | **Compliance** | `compliance.dpa/soc2/hipaaBaa` | DPA availability, SOC 2, HIPAA BAA |
 | **Incidents** | `incidents[]` | Confirmed breaches, regulatory actions, government bans (with sources) |
 | **Evidence** | `evidence[]` | Verbatim quote + source URL + retrieval date per field |
-| **Rating** | `rating` | Overall assessment: Clean, Guarded, Caution, High Risk, or Unverified |
+| **Rating** | `rating` | Overall assessment: Clean, Guarded, Caution, High Risk or Unverified |
 
 Vocabularies are defined in [`scripts/lib/v2-fields.mjs`](./scripts/lib/v2-fields.mjs), mirrored in [`providers.schema.json`](./providers.schema.json), and enforced by `npm run validate`.
 
 ## Providers covered
 
-**111 tracked surfaces** across 90 provider families in 4 categories:
+**147 profiles across 115 names.** A product can have several profiles when its plans or deployment modes have different data practices. Categories describe function. Use the region filter for documented processing locations.
 
-**US Frontier:** OpenAI · Anthropic · Google Gemini · xAI / Grok
+**Inference (88):** AI21 · Aion Labs · AkashML · Alibaba / Qwen · Amazon Bedrock · Anthropic · AtlasCloud · Azure · Baidu · Baseten · Black Forest Labs · Boundless · ByteDance · Cerebras · Chutes · Cloudflare · Cohere · CoralBricks · Crusoe · Darkbloom · Decart · DeepInfra · DeepSeek · Deepgram · DekaLLM (Cloudeka) · DigitalOcean · ElevenLabs · Fireworks AI · Fish Audio · FriendliAI · Google Gemini · Groq · HeyGen · Inceptron · Inco · Inference.net · JarvisLabs · Krea · Liquid AI · MARA · Mancer · Meta · MiniMax · Mistral · ModelRun (Modular) · Moonshot AI / Kimi · Morph · NVIDIA · Nebius AI · Neuralwatt · Nex AGI · NextBit · Novita AI · Open Inference · OpenAI · Parasail · Perceptron · Perplexity · Phala (Redpill) · Reka AI · Relace · Runway · Sail Research · Sakana AI · SambaNova · SiliconFlow · Sourceful · StepFun · StreamLake · Tencent Cloud · Thinking Machines · Together AI · Upstage · Venice · Voyage AI · Wafer AI · Xiaomi MiMo · Zhipu AI / GLM · Zro · xAI / Grok
 
-**Chinese:** Alibaba / Qwen · Moonshot AI / Kimi · Zhipu AI / GLM · MiniMax · DeepSeek · Xiaomi MiMo
+**Apps & Agents (13):** Anthropic · Decart · DeepSeek · Google Gemini · HyperAgent · Meta · MiniMax · Moonshot AI / Kimi · OpenAI · Perplexity · xAI / Grok
 
-**Inference:** Fireworks AI · Together AI · DeepInfra · Nebius AI · SiliconFlow · Groq · Cohere · Mistral · Perplexity · Cloudflare · Amazon Bedrock · Azure · AI21 · Cerebras · SambaNova · StepFun · Baidu · ByteDance · Tencent Cloud · Upstage · Meta · Deepgram · Voyage AI · Black Forest Labs · Modal · Baseten · CoreWeave · DigitalOcean · Crusoe · io.net · GMICloud · AtlasCloud · NVIDIA · Reka AI · Thinking Machines · Sakana AI · Relace · Decart · Liquid AI · Runway · Krea · HeyGen · Fish Audio · Sourceful · Chutes · Venice · Mancer · NextBit · AkashML · Phala (Redpill) · Inference.net · Novita AI · FriendliAI · Parasail · Open Inference · Ionstream · Darkbloom · Sail Research · Perceptron · Inceptron · DekaLLM (Cloudeka) · StreamLake · Aion Labs · MARA · Nex AGI · ModelRun (Modular) · Morph · Inco · JarvisLabs
+**Coding Tools (37):** Aider · Amp · Augment Code · Capy · Claude Code · Cline · CommandCode · Continue · Cursor · Devin · Factory · GitHub Copilot · Google Antigravity · Goose · Hoplite · Kilo · Kiro · Mistral Vibe Code · OpenAI Codex · OpenCode · OpenHands · Orca · Paseo · Pi · Reason Machines · Replicas · T3 Code · Zed
 
-**Coding Tools:** Cursor · OpenCode · HyperAgent · Wafer AI · Neuralwatt · CommandCode
+**Gateways (3):** OpenCode · OpenRouter
+
+**Compute (6):** CoreWeave · GMICloud · Ionstream · Modal · Thinking Machines · io.net
 
 (Crof AI was removed from the dataset in v1.9.0 as defunct; its snapshot stays in `policies/` for the record.)
 
 **Site:** the home page is a directory of every provider family, grouped by category, with a one-line summary generated from the structured fields; [/compare](https://thefineprint.dev/compare) keeps the full side-by-side table.
 
-**Provider briefs:** every row has its own page at `/p/<id>` (e.g. [/p/openai-api](https://thefineprint.dev/p/openai-api)) with a plain-English summary, the deep dossier, the evidence quotes and incidents.
+**Provider briefs:** every row has its own page at `/p/<id>` (e.g. [/p/openai-api](https://thefineprint.dev/p/openai-api)). Each dossier compares the relevant plans or features, explains limits in the policies and links to the sources behind the rating.
 
 **One-pager cards:** every brief has a **Download image** button that saves a shareable card in one of three sizes: Portrait (1080 × 1350), Landscape (1200 × 630) or A4 (794 × 1123). Each card carries the rating, four plain-English tiles, the short version, contract warnings and the footer credit. The build writes the cards as SVG to `/cards/<id>-<shape>.svg`; the page draws that SVG on a canvas at 2x and downloads a PNG, falling back to the SVG when the browser cannot draw it. A dossier's optional `keyPoints` (3–4 bullets, 160 characters each) are the card's short version; without them the card uses the first two sentences of the overview.
 
@@ -103,6 +105,7 @@ A 🚩 incident flag is additive — it marks confirmed security breaches, regul
 - Export-control listings and parent-company content fines go in the row's notes, **not** the incident flag.
 - The incident flag is additive: it never changes the base rating.
 - No documented ZDR caps a row at **Guarded** at best.
+- For `clientOnly` tools, assume ZDR is enabled on each model route. Count prompts, code, files and replies retained by the vendor or its processors. Local history on your own machine or server does not count. Report content-free metadata separately. Documented non-collection qualifies as content ZDR and rules out training on that content for that route. Distinguish that finding from a contractual promise. Check optional uploads, sync, traces and hosted features separately.
 - China-mainland storage is recorded in `location` and weighed with training, retention and ZDR; on its own it does not make a row High Risk. China-mainland pages with vague retention and no ZDR rate **Caution** (e.g. `zhipu-bigmodel`, `seed-volcengine`, `tencent-cloud-cn`); those that also train by default with a weak opt-out rate High Risk (e.g. `minimax-code-cn`).
 - Vague or unbounded retention → **Caution**.
 - `silent` (we read the document and it doesn't say) is not the same as missing (not researched); ⚫ Unverified means the document never addresses API data at all.
@@ -138,7 +141,7 @@ The Fine Print is a static site hosted on Cloudflare Pages. Pushes to `main` tri
 - **Not legal advice.** This is a good-faith summary of public policy documents.
 - **Policies change.** Always verify with primary sources before making compliance decisions.
 - **"Unknown" ≠ safe.** ⚫ Unverified means the cited document never addresses API data — not that the provider is clean. 🟠 Caution on a silent/opaque host means we looked and they still don’t say; it is not a finding that they train.
-- Research dates: all 111 rows in `providers.json` carry `sourceDate` values from `2026-12-10` to `2026-12-29`. Always check the per-row `sourceDate` and the `retrieved` dates in `evidence[]` before relying on a claim.
+- Research dates: all 147 rows in `providers.json` carry `sourceDate` values from `2026-12-10` to `2026-12-29`. Always check the per-row `sourceDate` and the `retrieved` dates in `evidence[]` before relying on a claim.
 
 ---
 

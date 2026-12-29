@@ -1,0 +1,45 @@
+{
+  "providerId": "t3-code",
+  "lastUpdated": "2026-12-29",
+  "summary": "T3 Code is T3 Tools, Inc.'s client for coding-agent harnesses and environments selected by the user, with an optional account-backed T3 Connect service. Its no-training statement explicitly covers personal information, code, prompts and agent responses. Ordinary direct use does not give T3 Tools your content, and the five-year usage-event retention is not a five-year prompt archive: usage events expressly exclude repository names, prompts, responses and file contents. The important exceptions are feature-specific. An approved feedback report can contain up to 16 KB of conversation, and optional offline webhook holding stores headers and bodies for up to 24 hours. Local drafts, caches and credentials also persist on the user's device, independently of vendor retention. Assuming upstream ZDR for the client-only route, direct use avoids vendor content storage, but Connect and voluntary reports prevent a blanket ZDR conclusion across the product. The December 22 privacy policy names nine service providers and documents asynchronous deletion and backup exceptions rather than a universal immediate-erasure promise.",
+  "keyPoints": [
+    "T3 explicitly rules out AI training on your code, prompts and agent responses.",
+    "Five-year usage events exclude conversation and file content; they are not a five-year chat archive.",
+    "Approved reports can include 16 KB of conversation; optional Connect webhook holding stores bodies for up to 24 hours.",
+    "Telemetry Off does not erase prior records; local data and provider-held content require separate deletion."
+  ],
+  "corporate": {
+    "entity": "T3 Tools, Inc.",
+    "jurisdiction": "United States contact address; incorporation jurisdiction not stated in the reviewed policies",
+    "address": "2261 Market Street #5309, San Francisco, CA 94114, United States",
+    "governingLaw": "California law; Federal Arbitration Act governs arbitration",
+    "disputeResolution": "30-day informal resolution, then individual JAMS arbitration with stated exceptions; email opt-out within 30 days. San Francisco County courts if arbitration does not apply.",
+    "privacyContact": "privacy@t3.tools"
+  },
+  "sources": [
+    { "title": "T3 Code Privacy Policy — telemetry, feedback, Connect and provider register", "url": "https://t3.codes/privacy-policy", "role": "privacy", "fetchMethod": "browser", "effectiveDate": "2026-12-22", "retrieved": "2026-12-29", "status": "active", "notes": "Verified with Executor Bloodrunner blood-browser. Source for corporate contact, nine named vendors, content exclusions, webhook holding and mixed retention periods." },
+    { "title": "T3 Code Terms of Service — user-content license and dispute terms", "url": "https://t3.codes/terms-of-service", "role": "terms", "fetchMethod": "browser", "effectiveDate": "2026-07-15", "retrieved": "2026-12-29", "status": "active", "notes": "Verified with Executor Bloodrunner blood-browser. Limited feature-operation license, California law, JAMS arbitration and 30-day opt-out; source-code license remains separate." }
+  ],
+  "matrix": [
+    { "label": "Direct/local connection without T3 account", "processor": "User-controlled environment and chosen agent/provider", "training": "T3 does not train on personal information, code, prompts or responses; chosen providers have their own terms.", "retention": "Local connection settings, credentials, drafts and cached metadata remain until cleared, connection removal or uninstall. No ordinary T3 content copy is established.", "zdr": "Direct-use vendor non-retention assuming upstream ZDR; local storage is not counted as vendor retention.", "sourceUrl": "https://t3.codes/privacy-policy" },
+    { "label": "Minimal telemetry default / Full / Off", "processor": "T3 Tools, PostHog and operational-diagnostic services", "training": "Product improvement from usage data is distinct from AI model training, which the policy prohibits.", "retention": "Usage data configured to expire after five years; traces and mobile crash reports after 30 days. Archive cleanup can lag; install/device/account-link records have no fixed expiry.", "notes": "Usage events exclude prompts, responses and files. Off is in Settings → General → Privacy & telemetry; restart after environment-variable opt-out. Mobile diagnostics have separate switches.", "sourceUrl": "https://t3.codes/privacy-policy" },
+    { "label": "User-approved agent feedback", "processor": "T3 Tools support/feedback services", "training": "Covered by T3's explicit no-training statement.", "retention": "Approved report may include up to 16 KB of conversation if selected. No separate fixed deletion deadline for that conversation excerpt is stated.", "zdr": "Not the ordinary content-free usage-event route.", "notes": "Automatic unreviewed reports exclude report and conversation text. Review previews for sensitive data.", "sourceUrl": "https://t3.codes/privacy-policy" },
+    { "label": "Optional T3 Connect and held webhooks", "processor": "T3 Tools; Cloudflare infrastructure and PlanetScale database", "training": "Explicit T3 no-training statement still applies.", "retention": "Offline webhook holding retains headers and bodies up to 24 hours. Account, connection, registration and security records persist while active and as reasonably necessary.", "zdr": "No product-wide ZDR guarantee when webhook bodies are held.", "notes": "Deleting a T3 account does not delete content in user-controlled environments or at coding-agent providers.", "sourceUrl": "https://t3.codes/privacy-policy" }
+  ],
+  "contractGaps": [
+    { "topic": "Content in optional offline delivery", "severity": "carve-out", "summary": "The content-free usage-event promise does not cover held webhook payloads; a body can contain customer messages, instructions or code.", "quote": "T3 Connect stores incoming webhook requests to your scheduled tasks, including their headers and body, for up to 24 hours", "contractSource": "https://t3.codes/privacy-policy" },
+    { "topic": "Approved conversation excerpts lack a separate retention clock", "severity": "gap", "summary": "A voluntary content-bearing report is not covered merely by the assertion that usage events omit prompts. The policy does not state a distinct expiry for its conversation excerpt.", "quote": "only if you choose to include it, up to 16 KB of the conversation", "contractSource": "https://t3.codes/privacy-policy" },
+    { "topic": "Deletion targets are not hard final-erasure deadlines", "severity": "carve-out", "summary": "Five-year and 30-day periods concern telemetry/diagnostics, not ordinary prompts; cleanup and recovery copies can outlast their configured expiry. Turning telemetry Off stops new delivery, not prior retention.", "quote": "Removal runs in the background, and archive copies are cleaned in a separate pass, so it can take longer.", "contractSource": "https://t3.codes/privacy-policy" },
+    { "topic": "Feature license includes recovery and legal exceptions", "severity": "carve-out", "summary": "The content license is limited to providing, securing and troubleshooting the enabled feature, but its end is subject to backup, security and legal retention. It is not a general immediate-deletion or ZDR undertaking.", "quote": "subject to reasonable backup, security, and legal-retention requirements", "contractSource": "https://t3.codes/terms-of-service" }
+  ],
+  "subprocessors": {
+    "listType": "public",
+    "url": "https://t3.codes/privacy-policy",
+    "count": 9,
+    "summary": "The privacy policy publicly names nine service providers by function, not an exhaustive contractual subprocessor register: Clerk authentication; Cloudflare networking/Connect/CDN; PlanetScale Connect database; Vercel website; PostHog usage analytics; Axiom diagnostics; Expo mobile updates; Apple and Google distribution/authentication/notifications. No processor-change notice period is specified. User-selected agent/model providers are a separate category.",
+    "namedVendors": ["Clerk", "Cloudflare", "PlanetScale", "Vercel", "PostHog", "Axiom", "Expo (650 Industries)", "Apple", "Google"]
+  },
+  "relays": [
+    { "model": "User-configured agent and model", "mode": "user-selected environment/provider", "operator": "Harness and inference provider configured by the user", "jurisdiction": "Depends on user's environment and provider", "notes": "No fixed T3 inference-provider roster. T3 Connect is optional connection infrastructure, not evidence that T3 supplies model inference.", "sourceUrl": "https://t3.codes/privacy-policy" }
+  ]
+}

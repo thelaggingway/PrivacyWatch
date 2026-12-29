@@ -1,0 +1,46 @@
+{
+  "providerId": "claude-code-commercial",
+  "lastUpdated": "2026-12-29",
+  "summary": "This Guarded assessment applies to Team and Enterprise Claude Code usage on Anthropic's direct platform. Commercial prompts and code are not used to train generative models unless the customer chooses to contribute them, and standard content retention is 30 days. Enterprise ZDR is a separately approved, per-organization inference arrangement, not a benefit automatically attached to the plan name. It disables cloud sessions, Remote Control and feedback submission, while policy-violation and legal retention exceptions remain. Procurement should settle the intended model, credentials and enabled features rather than rely on the words Enterprise or local execution alone.",
+  "keyPoints": [
+    "Direct commercial use has no generative-model training by default and standard 30-day retention.",
+    "Enterprise ZDR needs separate approval for each organization; it is not an admin toggle.",
+    "ZDR disables cloud sessions, Remote Control and feedback, but leaves misuse and legal exceptions.",
+    "Bedrock, Google Cloud and Foundry routes need their own assessment; they do not inherit this direct-platform promise."
+  ],
+  "corporate": {
+    "entity": "Anthropic, PBC; Anthropic Ireland, Limited for EEA, Swiss and UK customers",
+    "jurisdiction": "United States; Ireland for the regional contracting entity",
+    "address": "US privacy contact address: 548 Market St, PMB 90375, San Francisco, CA 94104; Irish privacy address: 6th Floor, South Bank House, Barrow Street, Dublin 4, D04 TR29",
+    "privacyContact": "privacy@anthropic.com; dpo@anthropic.com",
+    "governingLaw": "Commercial terms distinguish Ireland from other customers; negotiated agreements may also apply."
+  },
+  "sources": [
+    { "title": "Claude Code: Data usage", "url": "https://code.claude.com/docs/en/data-usage", "role": "retention", "fetchMethod": "browser", "retrieved": "2026-12-29" },
+    { "title": "Claude Code: Enterprise zero data retention", "url": "https://code.claude.com/docs/en/zero-data-retention", "role": "zdr", "fetchMethod": "browser", "retrieved": "2026-12-29" },
+    { "title": "Anthropic Commercial Terms of Service", "url": "https://www.anthropic.com/legal/commercial-terms", "role": "terms", "fetchMethod": "browser", "retrieved": "2026-12-29" },
+    { "title": "Anthropic Trust Center — public subprocessor inventory", "url": "https://trust.anthropic.com/subprocessors", "role": "subprocessors", "fetchMethod": "browser", "retrieved": "2026-12-29", "notes": "The register showed 22 results, with ten on the first page. Google Cloud Platform, AWS, Microsoft Azure and Cloudflare were marked All Products. This is not a request-level routing record." },
+    { "title": "Anthropic Privacy Policy — entity and privacy contacts", "url": "https://www.anthropic.com/legal/privacy", "role": "privacy", "fetchMethod": "browser", "retrieved": "2026-12-29", "notes": "Used for corporate contacts, not to replace commercial customer-content terms." }
+  ],
+  "matrix": [
+    { "label": "Direct Team / standard Enterprise", "processor": "Anthropic", "training": "No generative-model training on code or prompts unless the customer chooses model improvement.", "retention": "Standard 30-day content retention.", "zdr": "Not automatic on Enterprise.", "sourceUrl": "https://code.claude.com/docs/en/data-usage" },
+    { "label": "Qualified Enterprise organization with ZDR enabled", "processor": "Anthropic direct inference", "training": "Commercial no-training baseline remains.", "retention": "Covered inference is ZDR subject to legal and policy-violation exceptions; flagged inputs and outputs may remain up to two years.", "zdr": "Separate Anthropic enablement per organization; model eligibility must also be checked.", "sourceUrl": "https://code.claude.com/docs/en/zero-data-retention" },
+    { "label": "Cloud sessions / Remote Control", "processor": "Anthropic-hosted sessions and transcript sync", "training": "Commercial terms apply to the direct organization.", "retention": "Cloud repositories and transcripts are stored; Remote Control stores transcripts for sync.", "zdr": "Disabled under the documented Enterprise ZDR arrangement.", "notes": "Local execution does not prevent Remote Control transcript storage.", "sourceUrl": "https://code.claude.com/docs/en/zero-data-retention" },
+    { "label": "Feedback and session surveys without ZDR", "processor": "Anthropic; Google Cloud Storage for feedback", "training": "Feedback shares content separately. Survey transcripts cannot train AI models or change training preferences.", "retention": "Feedback transcripts five years; consented survey transcripts up to six months.", "zdr": "Feedback submission disabled under ZDR.", "sourceUrl": "https://code.claude.com/docs/en/data-usage" },
+    { "label": "Local transcripts / operational metrics", "processor": "Local disk; Anthropic receives content-free usage metrics", "training": "Metrics exclude code, prompts and file paths.", "retention": "Local plaintext transcripts default to 30 days with configurable cleanup and Desktop/Cowork exemptions; local storage is not vendor inference retention.", "notes": "DISABLE_TELEMETRY=1 disables metrics; WebFetch hostname safety checks have a separate control.", "sourceUrl": "https://code.claude.com/docs/en/data-usage" },
+    { "label": "MCP tools and third-party model hosts", "processor": "Selected external service", "training": "Separate third-party terms; no direct-platform promise assigned.", "retention": "Third-party retention is outside Anthropic's inference ZDR scope.", "sourceUrl": "https://code.claude.com/docs/en/zero-data-retention" }
+  ],
+  "contractGaps": [
+    { "topic": "Enterprise is not automatic ZDR", "severity": "carve-out", "summary": "Obtain written enablement for the actual organization and verify model eligibility before relying on ZDR.", "quote": "ZDR is not included in the standard Claude for Enterprise plan and cannot be enabled from your admin settings. It is available to qualified accounts and requires separate enablement by Anthropic.", "docSource": "https://code.claude.com/docs/en/zero-data-retention" },
+    { "topic": "Misuse retention survives ZDR", "severity": "carve-out", "summary": "The exceptional two-year content window is materially different from ordinary ZDR; legal retention can also apply.", "quote": "If a session is flagged for a policy violation, Anthropic may retain the associated inputs and outputs for up to 2 years, consistent with Anthropic’s standard ZDR policy.", "docSource": "https://code.claude.com/docs/en/zero-data-retention" },
+    { "topic": "Route boundaries", "severity": "carve-out", "summary": "A Claude Code client can use a different host. Assess the account and endpoint rather than extending this dossier's direct-Anthropic scope.", "quote": "ZDR for Claude Code on Claude for Enterprise applies only to Anthropic’s direct platform.", "docSource": "https://code.claude.com/docs/en/zero-data-retention" },
+    { "topic": "No-training is conditional on customer choices", "severity": "carve-out", "summary": "Model-improvement contributions are a deliberate exception, not default Team or Enterprise enrollment. Confirm organizational participation separately.", "quote": "unless the customer has chosen to provide their data to us for model improvement", "docSource": "https://code.claude.com/docs/en/data-usage" }
+  ],
+  "subprocessors": {
+    "listType": "public",
+    "url": "https://trust.anthropic.com/subprocessors",
+    "count": 22,
+    "summary": "The verified Trust Center page showed results 1–10 of 22. Google Cloud Platform, AWS and Microsoft Azure were listed worldwide, and Cloudflare for traffic routing worldwide (local to customer), each marked All Products. Listing these providers does not mean that every direct commercial Claude Code request uses all four, or that a customer-selected Bedrock or Foundry route inherits direct Anthropic terms. Product documentation separately identifies Google Cloud Storage for feedback. The remaining inventory entries and notice period are not asserted here.",
+    "namedVendors": ["Google Cloud Platform", "AWS", "Microsoft Azure", "Cloudflare"]
+  }
+}

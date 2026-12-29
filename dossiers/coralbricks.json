@@ -1,0 +1,42 @@
+{
+  "providerId": "coralbricks",
+  "lastUpdated": "2026-12-29",
+  "summary": "CoralBricks separates raw API content from operational usage data. Inputs and outputs are not used for model training, but standard service operation stores content for up to 30 days and backups can take seven more days to delete. Organization owners can prospectively choose No content or No content + no metadata. Neither removes content-free operational data, security-log IP addresses, daily billing totals or older data already stored. Trial credit requires a verified card or a payment at either ZDR level. The Terms separately allow anonymized aggregated usage data, excluding raw content, to improve models unless the customer opts out in writing. Account data is stored in the US and inference can run in the US, EU, India and other GPU regions; this is not an EU-only service or a customer-selectable residency guarantee.",
+  "keyPoints": [
+    "API inputs and outputs are not used for training; aggregated usage improvement is a separate permission with a written opt-out.",
+    "Standard content retention is up to 30 days, with up to seven additional days for backup deletion.",
+    "Two organization-level ZDR settings affect new data only; operational records and security-log IP addresses can remain.",
+    "Trial credit under ZDR needs a verified card or payment; the subprocessor list is available on request."
+  ],
+  "corporate": {
+    "entity": "Coral Bricks AI Inc., doing business as Coral Bricks AI",
+    "jurisdiction": "United States; Washington governing law and venue, not a verified incorporation state",
+    "governingLaw": "Washington, United States",
+    "disputeResolution": "Exclusive state or federal courts in Washington",
+    "privacyContact": "privacy@coralbricks.ai"
+  },
+  "sources": [
+    { "title": "Privacy Policy: content, ZDR levels and retention schedules", "url": "https://www.coralbricks.ai/content/privacy.md", "role": "privacy", "fetchMethod": "native-md", "retrieved": "2026-12-29", "status": "active", "notes": "Native Markdown verified through Bloodrunner; dated December 9, 2026. Includes subprocessor-list contact and transfer locations." },
+    { "title": "Terms of Service: entity, usage improvement and plan restrictions", "url": "https://www.coralbricks.ai/content/terms.md", "role": "terms", "fetchMethod": "native-md", "retrieved": "2026-12-29", "status": "active", "notes": "Native Markdown verified through Bloodrunner; dated December 16, 2026. Subscription access is personal; pay-as-you-go may be integrated or resold under section 5.5." }
+  ],
+  "matrix": [
+    { "label": "Default API content handling", "processor": "Coral Bricks AI and infrastructure subprocessors", "training": "No raw-content training, fine-tuning, improvement or sharing for those purposes.", "retention": "Content up to 30 days plus up to seven more days for backups; legal extensions possible.", "zdr": "Not enabled by default.", "sourceUrl": "https://www.coralbricks.ai/content/privacy.md" },
+    { "label": "Organization ZDR: No content", "training": "Same no-content-training policy.", "retention": "No new prompt/response bodies, transcripts, tool arguments or body-stored model settings; request metadata and operational data remain.", "zdr": "Prospective organization-owner setting. Trial credit requires verified card or payment.", "sourceUrl": "https://www.coralbricks.ai/content/privacy.md" },
+    { "label": "Organization ZDR: No content + no metadata", "training": "Same no-content-training policy.", "retention": "Also removes retained request headers and client IP from request metadata; operational data and IPs in security logs can remain.", "zdr": "Does not purge older content or metadata.", "sourceUrl": "https://www.coralbricks.ai/content/privacy.md" },
+    { "label": "Operational and billing records at every ZDR level", "training": "Terms allow anonymized aggregated usage improvement, excluding raw Customer Content, unless opted out in writing.", "retention": "Operational logs up to 45 days; content-free daily totals up to 400 days; billing/payment records normally seven years.", "notes": "No message text or headers in Operational Data; legally required longer retention remains possible.", "sourceUrl": "https://www.coralbricks.ai/content/privacy.md" },
+    { "label": "Enterprise written arrangements", "training": "Published no-content-training promise remains the baseline; verify any optional program's separate terms.", "retention": "Shorter or no retention may be contractually agreed.", "zdr": "No additional enterprise guarantee is inferred without the agreement.", "sourceUrl": "https://www.coralbricks.ai/content/privacy.md" },
+    { "label": "Subscriptions versus pay-as-you-go integrations", "training": "No separate training exception established for these payment models.", "retention": "Published default or enabled organization ZDR level applies; no payment-model-specific content deadline stated.", "notes": "Subscription access cannot be relayed/shared/resold. Pay-as-you-go access may be embedded or resold without disclosing API keys; this permission is not a claim that CoralBricks itself uses a relay.", "sourceUrl": "https://www.coralbricks.ai/content/terms.md" }
+  ],
+  "contractGaps": [
+    { "topic": "Thirty days is not an all-copies deletion deadline", "severity": "carve-out", "summary": "Backups may remain seven days beyond the primary content period; the policy also allows legally required extensions.", "quote": "By default, Customer Content (including API inputs and outputs) is retained for up to 30 days to operate and secure the Services, including for abuse detection, debugging, and reliability analysis. Deletion from backup copies can take up to 7 more days.", "contractSource": "https://www.coralbricks.ai/content/privacy.md" },
+    { "topic": "ZDR does not erase historical data", "severity": "carve-out", "summary": "Enable the intended level before sending sensitive data. A later switch leaves previously stored data on the normal aging schedule.", "quote": "Zero Data Retention applies to data submitted after it is enabled; it does not delete Content or metadata already stored, which ages out under the standard retention periods described above.", "contractSource": "https://www.coralbricks.ai/content/privacy.md" },
+    { "topic": "Usage improvement is narrower than raw-content training", "severity": "carve-out", "summary": "The Terms' usage-data permission and the policy's no-content-training promise concern different data categories, not a proven contradiction. Customers wanting to prohibit aggregated usage improvement must opt out in writing.", "quote": "Unless you opt out in writing, we may use anonymized and aggregated usage data (not including raw Customer Content) to improve our models, infrastructure, and Services.", "contractSource": "https://www.coralbricks.ai/content/terms.md" },
+    { "topic": "Private processor list and unestablished compliance offers", "severity": "gap", "summary": "The policy provides a subprocessor-list request route, but the reviewed Terms and policy do not establish a DPA offer, SOC 2 type or HIPAA BAA availability. Do not substitute infrastructure assurances for provider certifications.", "contractSource": "https://www.coralbricks.ai/content/privacy.md" },
+    { "topic": "Trial-credit verification under ZDR", "severity": "carve-out", "summary": "The ZDR setting is self-serve but using trial credit with it requires card verification or payment; it is not frictionless anonymous trial inference.", "quote": "Under either Zero Data Retention level, an account's trial credit can be spent only once the account has a verified card or has made a payment.", "contractSource": "https://www.coralbricks.ai/content/privacy.md" }
+  ],
+  "subprocessors": {
+    "listType": "on-request",
+    "url": "https://www.coralbricks.ai/content/privacy.md",
+    "summary": "Request the current list from privacy@coralbricks.ai. Public categories include cloud/GPU hosting, sign-in, email, monitoring, product analytics and phone verification, with confidentiality and data-protection obligations. Vendor identities, count, individual processing locations and a fixed change-notice period were not established. The policy's US account storage and US/EU/India-plus inference description is not a per-vendor list."
+  }
+}

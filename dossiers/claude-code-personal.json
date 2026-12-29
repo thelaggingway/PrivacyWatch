@@ -1,0 +1,46 @@
+{
+  "providerId": "claude-code-personal",
+  "lastUpdated": "2026-12-29",
+  "summary": "Claude Code's personal-account rules follow the account, not the fact that the agent runs in a terminal. Free, Pro, Max and Ultra content can train future models when the consumer improvement setting is on, with five-year retention instead of the 30-day period documented when it is off. Separate feedback commands and consented session surveys have their own content-sharing rules. Local execution, content-free metrics and Anthropic-hosted cloud sessions are different data paths. This remains Caution; neither a telemetry switch nor an employer's Enterprise ZDR agreement protects a session signed in personally.",
+  "keyPoints": [
+    "Training permission changes consumer retention: 30 days when off, five years when on.",
+    "Feedback commands keep shared transcripts for five years; a session survey is a different consent path.",
+    "Local execution still sends prompts and answers to Anthropic; cloud sessions also store code and transcripts.",
+    "Personal sign-ins do not inherit an organization's ZDR agreement."
+  ],
+  "corporate": {
+    "entity": "Anthropic PBC; Anthropic Ireland, Limited for EEA, UK and Swiss residents",
+    "jurisdiction": "United States; Ireland for the European regional entity",
+    "address": "Anthropic PBC: 548 Market St, PMB 90375, San Francisco, CA 94104; Anthropic Ireland: 6th Floor, South Bank House, Barrow Street, Dublin 4, D04 TR29",
+    "privacyContact": "privacy@anthropic.com; dpo@anthropic.com",
+    "governingLaw": "The reviewed regional consumer terms specify Irish law; regional contract applicability must be checked."
+  },
+  "sources": [
+    { "title": "Claude Code: Data usage", "url": "https://code.claude.com/docs/en/data-usage", "role": "retention", "fetchMethod": "browser", "retrieved": "2026-12-29" },
+    { "title": "Claude Code: Zero data retention", "url": "https://code.claude.com/docs/en/zero-data-retention", "role": "zdr", "fetchMethod": "browser", "retrieved": "2026-12-29" },
+    { "title": "Anthropic Privacy Policy — controllers, contacts and safety use", "url": "https://www.anthropic.com/legal/privacy", "role": "privacy", "fetchMethod": "browser", "retrieved": "2026-12-29" },
+    { "title": "Anthropic Trust Center — public subprocessor inventory", "url": "https://trust.anthropic.com/subprocessors", "role": "subprocessors", "fetchMethod": "browser", "retrieved": "2026-12-29", "notes": "The register showed 22 results, with ten on the first page. Google Cloud Platform, AWS, Microsoft Azure and Cloudflare were marked All Products. This is not a request-level routing record." },
+    { "title": "Anthropic Consumer Terms of Service", "url": "https://www.anthropic.com/legal/consumer-terms", "role": "terms", "fetchMethod": "browser", "retrieved": "2026-12-29", "notes": "The fetched regional version names Anthropic Ireland and Irish law." }
+  ],
+  "matrix": [
+    { "label": "Free / Pro / Max / Ultra — model improvement off", "processor": "Anthropic", "training": "Ordinary consumer model improvement disallowed by the account setting.", "retention": "30 days documented for consumer content without model-improvement permission.", "zdr": "Not a personal-account option.", "sourceUrl": "https://code.claude.com/docs/en/data-usage" },
+    { "label": "Free / Pro / Max / Ultra — model improvement on", "processor": "Anthropic", "training": "Content used to train new models.", "retention": "Five years to support model development and safety improvements.", "notes": "The reviewed evidence does not establish one initial setting for every account.", "sourceUrl": "https://code.claude.com/docs/en/data-usage" },
+    { "label": "/feedback, /bug and /share", "processor": "Anthropic; feedback stored in Google Cloud Storage", "training": "Feedback is a separate voluntary sharing path, not ordinary content-free telemetry.", "retention": "Shared transcripts retained five years.", "notes": "Review conversation history and code before submitting; an optional GitHub issue may be public.", "sourceUrl": "https://code.claude.com/docs/en/data-usage" },
+    { "label": "Optional session-survey transcript", "processor": "Anthropic", "training": "Survey responses and separately consented transcripts cannot train AI models and do not change training preferences.", "retention": "Shared transcripts up to six months.", "sourceUrl": "https://code.claude.com/docs/en/data-usage" },
+    { "label": "Local client versus cloud / Remote Control", "processor": "Anthropic for inference and synced transcripts", "training": "Personal setting continues to apply; local execution is not offline inference.", "retention": "Local plaintext transcripts normally 30 days, configurable, with Desktop/Cowork exceptions. Cloud and Remote Control also put transcripts on Anthropic servers.", "notes": "Cloud sessions clone repositories into isolated VMs. The product page does not establish a processing region.", "sourceUrl": "https://code.claude.com/docs/en/data-usage" },
+    { "label": "Usage metrics and error reports", "processor": "Anthropic", "training": "Usage metrics exclude code, prompts and file paths; this is distinct from content-training permission.", "retention": "No content-retention guarantee follows from disabling metrics.", "notes": "DISABLE_TELEMETRY=1 stops metrics; DISABLE_ERROR_REPORTING=1 stops qualifying personal error reports. The nonessential-traffic switch does not disable WebFetch hostname safety checks.", "sourceUrl": "https://code.claude.com/docs/en/data-usage" }
+  ],
+  "contractGaps": [
+    { "topic": "Personal credentials bypass organizational ZDR", "severity": "carve-out", "summary": "Check the active account before using an employer's code. Enterprise enrollment elsewhere does not protect this session.", "quote": "If a developer signs in to Claude Code with a personal account or with an API key from a different organization, those sessions are not covered.", "docSource": "https://code.claude.com/docs/en/zero-data-retention" },
+    { "topic": "Feedback is not a 30-day session", "severity": "carve-out", "summary": "The longer transcript-sharing rule remains relevant even if ordinary model improvement is off.", "quote": "Transcripts shared via `/feedback`, or via `/bug` and `/share`, which report through the same path, are retained for 5 years.", "docSource": "https://code.claude.com/docs/en/data-usage" },
+    { "topic": "Safety-model use versus consumer improvement setting", "severity": "carve-out", "summary": "The general privacy policy separately describes disassociated policy-flagged content used for trust-and-safety classifiers and generative models. Do not read the consumer improvement opt-out as a ban on every safety-model use.", "quote": "If our systems flag Inputs or Outputs for harmful content or for potentially violating our policies, we disassociate the content from your user ID to train our trust and safety internal classification and generative models.", "contractSource": "https://www.anthropic.com/legal/privacy" },
+    { "topic": "Geographic processing", "severity": "gap", "summary": "An isolated VM and TLS describe security boundaries, not a named residency region. Confirm location before sending geographically restricted code.", "quote": "Your repository is cloned into the session’s isolated VM. Anthropic stores the session transcript so you can return to the session later.", "docSource": "https://code.claude.com/docs/en/data-usage" }
+  ],
+  "subprocessors": {
+    "listType": "public",
+    "url": "https://trust.anthropic.com/subprocessors",
+    "count": 22,
+    "summary": "The verified Trust Center page showed results 1–10 of 22. Google Cloud Platform, AWS and Microsoft Azure were listed worldwide, and Cloudflare for traffic routing worldwide (local to customer), each marked All Products. These are eligible service providers, not evidence that every personal Claude Code request touches each one. Product documentation separately names Google Cloud Storage for feedback. The remaining inventory entries and notice period are not asserted here.",
+    "namedVendors": ["Google Cloud Platform", "AWS", "Microsoft Azure", "Cloudflare"]
+  }
+}

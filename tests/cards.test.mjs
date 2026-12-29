@@ -67,7 +67,7 @@ test('cards carry the header, four tiles and the footer watermark', () => {
   for (const shape of Object.keys(SHAPES)) {
     const svg = render(row, shape);
     assert.ok(svg.includes('DeepSeek'), `${shape}: name missing`);
-    assert.ok(svg.includes('API · Chinese'), `${shape}: surface and category missing`);
+    assert.ok(svg.includes('API · Inference'), `${shape}: surface and category missing`);
     assert.ok(svg.includes('High Risk'), `${shape}: rating badge missing`);
     assert.ok(svg.includes('▲ Incident'), `${shape}: incident marker missing`);
     for (const tile of ['Training', 'Retention', 'Zero data retention', 'Location']) {

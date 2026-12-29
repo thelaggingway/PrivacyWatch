@@ -1,0 +1,190 @@
+{
+  "providerId": "factory-droid",
+  "lastUpdated": "2026-12-29",
+  "summary": "Droid executes its agent loop and filesystem operations where it runs, but local file contents can leave in model context, MCP arguments and cloud-synced transcripts. Factory's no-code-training statement and its DPA's prohibition on training covered Customer Personal Data are meaningful protections, not end-to-end zero retention. Enterprise model routing can use ZDR-supporting endpoints while a separate transcript is still stored by Factory. Factory Private normally leaves the control plane with Factory, so VPC execution, local-only sessions, sync policy, telemetry and the chosen model endpoint must each be configured and reviewed independently.",
+  "keyPoints": [
+    "Local file reads can reach model endpoints and Factory's synced transcripts; local execution does not mean local-only data.",
+    "Factory says it does not train on code; the DPA separately protects covered Customer Personal Data.",
+    "Upstream ZDR and cloud transcript storage are separate; create a local-only session to exclude it from sync.",
+    "Private VPC sandboxes still use a Factory control plane by default, with identity, billing and tool records."
+  ],
+  "corporate": {
+    "entity": "The San Francisco AI Factory, Inc. (Factory)",
+    "jurisdiction": "Delaware corporation, United States",
+    "address": "475 Brannan Street, Suite 410, San Francisco, CA 94107, United States",
+    "governingLaw": "California under the Individual Plans Terms; EU SCCs in the DPA use Irish law",
+    "disputeResolution": "Individual Plans Terms require binding individual JAMS arbitration in San Francisco, subject to their exceptions and informal dispute procedure",
+    "privacyContact": "privacy@factory.com"
+  },
+  "sources": [
+    {
+      "title": "Factory Privacy Policy",
+      "url": "https://factory.com/privacy-policy",
+      "role": "privacy",
+      "fetchMethod": "browser",
+      "effectiveDate": "2026-10-26",
+      "retrieved": "2026-12-29",
+      "notes": "Names the operator and privacy contact, primarily-US processing and necessity-based retention; organizational workspace data is governed by the organization's agreements. Bloodrunner Chromium rendered verification."
+    },
+    {
+      "title": "Terms and Conditions: Individual Plans",
+      "url": "https://factory.com/legal/terms-individual",
+      "role": "terms",
+      "fetchMethod": "browser",
+      "effectiveDate": "2026-07-14",
+      "retrieved": "2026-12-29",
+      "notes": "Supports Delaware incorporation, principal address, California law and JAMS arbitration. Individual terms permit business use of aggregated de-identified data; not a blanket assessment of every Enterprise agreement."
+    },
+    {
+      "title": "Factory Data Processing Agreement",
+      "url": "https://factory.com/data-processing-agreement",
+      "role": "dpa",
+      "fetchMethod": "browser",
+      "effectiveDate": "2026-11-02",
+      "retrieved": "2026-12-29",
+      "notes": "Sections 2.6, 2.9 and 5 govern covered personal-data use, termination deletion with exceptions and subprocessor notification. Links the authorized-subprocessor register, separately listed in these sources."
+    },
+    {
+      "title": "Factory authorized-subprocessor register",
+      "url": "https://trust.factory.ai/subprocessors",
+      "role": "subprocessors",
+      "fetchMethod": "browser",
+      "retrieved": "2026-12-29",
+      "notes": "The register lists Azure dedicated Azure OpenAI endpoints in the US; AWS infrastructure in US, DE, ES, FR, IE, IN, IT and SE; Google Cloud Platform in US and BE. These entries identify purposes and locations, not an exclusive per-request inference route."
+    },
+    {
+      "title": "Data Flows & Privacy: Managed and Private deployments",
+      "url": "https://docs.factory.com/enterprise/privacy-and-data-flows.md",
+      "role": "retention",
+      "fetchMethod": "native-md",
+      "retrieved": "2026-12-29",
+      "notes": "Separates filesystem, model requests, session sync and telemetry. Documents local-only creation, organization sync precedence and continuing identity, policy, billing and MCP records."
+    },
+    {
+      "title": "Factory Security: no code training",
+      "url": "https://factory.com/security",
+      "role": "other",
+      "fetchMethod": "browser",
+      "retrieved": "2026-12-29",
+      "notes": "Explicit no-code-training statement; does not establish a fixed prompt-retention cap."
+    }
+  ],
+  "matrix": [
+    {
+      "label": "Factory Managed with cloud session sync",
+      "processor": "Factory control plane and configured model providers",
+      "training": "Factory says code is not training data; DPA protection applies to covered Customer Personal Data",
+      "retention": "Transcripts with prompts, outputs and file-containing tool results sync to Factory; public default content cap is unspecified",
+      "zdr": "Not end-to-end ZDR even when model routing supports it",
+      "notes": "No standing remote repository index does not mean no file contents are stored in transcripts.",
+      "sourceUrl": "https://docs.factory.com/enterprise/privacy-and-data-flows.md"
+    },
+    {
+      "label": "Enterprise-grade model routing",
+      "processor": "Factory model API to official provider APIs, without a third-party routing proxy",
+      "training": "Endpoint contracts and enterprise privacy controls apply; confirm the selected configuration",
+      "retention": "No prompt/response storage as part of routing; session sync separately stores content while enabled",
+      "zdr": "Supports upstream ZDR configurations, not a universal guarantee for every endpoint",
+      "sourceUrl": "https://docs.factory.com/enterprise/privacy-and-data-flows.md"
+    },
+    {
+      "label": "New session tagged local-only",
+      "processor": "Local Droid runtime plus configured model endpoint; connected Factory services remain",
+      "training": "Local-only is a session-storage control, not an upstream training election",
+      "retention": "Skips transcript sync and session registration; does not stop model requests or all connected records",
+      "zdr": "No automatic endpoint ZDR",
+      "notes": "A cloudSessionSync:false user setting can be overridden by organizational policy. Tag at session creation; telemetry is a separate switch.",
+      "sourceUrl": "https://docs.factory.com/enterprise/privacy-and-data-flows.md"
+    },
+    {
+      "label": "Factory Private VPC sandboxes",
+      "processor": "Customer VPC execution; Factory control plane by default; selected model/gateway",
+      "training": "Review the applicable agreement and inference endpoint independently",
+      "retention": "VPC files stay on that filesystem, but transcript, billing and telemetry storage follow separate settings",
+      "zdr": "Private does not mean disconnected or airgapped",
+      "sourceUrl": "https://docs.factory.com/enterprise/privacy-and-data-flows.md"
+    },
+    {
+      "label": "Custom endpoints and self-hosted models",
+      "processor": "Customer-selected gateway or model server instead of Factory's model API",
+      "training": "Entirely determined by endpoint systems and the customer's agreements; Factory adds no endpoint protection",
+      "retention": "Endpoint-specific; Factory still receives synced transcripts while enabled and custom-model billing usage",
+      "zdr": "Not conferred by Factory",
+      "notes": "Usage reporting includes token counts, model name and gateway URL, not the prompt. This does not exclude prompts from separately synced transcripts.",
+      "sourceUrl": "https://docs.factory.com/enterprise/privacy-and-data-flows.md"
+    },
+    {
+      "label": "DPA-covered personal data after termination",
+      "processor": "Factory as processor",
+      "training": "No own-business-purpose processing, including model training, product improvement or benchmarking",
+      "retention": "Return/delete within 60 days after completion or termination, subject to encrypted-backup and legal exceptions",
+      "zdr": "A termination obligation, not a rolling 60-day prompt cap",
+      "sourceUrl": "https://factory.com/data-processing-agreement"
+    }
+  ],
+  "contractGaps": [
+    {
+      "topic": "Routing does not retain prompts, but sync does",
+      "severity": "gap",
+      "summary": "Model-route storage claims do not cover session history. A team can have upstream ZDR and still retain file contents, prompts and responses in Factory cloud through transcript sync.",
+      "quote": "We do not proxy this traffic through third-party services or store prompts and responses as part of routing them. Prompts and responses do reach Factory cloud separately, in the session transcript, while cloud session sync is on.",
+      "docSource": "https://docs.factory.com/enterprise/privacy-and-data-flows.md"
+    },
+    {
+      "topic": "Hosted retention needs a customer-specific answer",
+      "severity": "undefined-term",
+      "summary": "The general privacy policy uses necessity-based retention. The data-flows page defers hosted-log retention and residency to the Trust Center and customer engagement rather than publishing a universal numeric content cap.",
+      "quote": "and can be tuned per customer engagement.",
+      "contractSource": "https://factory.com/privacy-policy",
+      "docSource": "https://docs.factory.com/enterprise/privacy-and-data-flows.md"
+    },
+    {
+      "topic": "DPA scope is covered personal data, not every possible input",
+      "severity": "carve-out",
+      "summary": "The DPA prohibits own-purpose training and improvement on Customer Personal Data. The security page separately promises no code training. Neither is a verified blanket privacy guarantee for custom endpoints, every feedback category or de-identified aggregates permitted by individual terms.",
+      "quote": "Factory shall not Process Customer Personal Data for its own business purposes or on its own behalf as a Controller, including (without limitation) for marketing, machine learning or model training, product improvement, or benchmarking.",
+      "contractSource": "https://factory.com/data-processing-agreement",
+      "docSource": "https://factory.com/security"
+    },
+    {
+      "topic": "Post-termination deletion has exceptions and is not a rolling cap",
+      "severity": "carve-out",
+      "summary": "Section 2.9 starts the 60-day return/deletion clock after completion or termination, and preserves encrypted backup archives and legally required or authorized storage. It does not require all active-account content to disappear after 60 days.",
+      "quote": "subject to standard retention in encrypted backup archives pursuant to the Agreement",
+      "contractSource": "https://factory.com/data-processing-agreement"
+    }
+  ],
+  "subprocessors": {
+    "listType": "public",
+    "url": "https://trust.factory.ai/subprocessors",
+    "noticeDays": 30,
+    "summary": "The verified register lists Azure dedicated Azure OpenAI endpoints in the United States; AWS infrastructure in the United States, Germany, Spain, France, Ireland, India, Italy and Sweden; and Google Cloud Platform in the United States and Belgium. DPA section 5.2 provides at least 30 days before a new processor accesses covered personal data and requires subscription to notifications. Infrastructure locations do not establish that every model request traverses every listed country or identify a universal inference-residency boundary.",
+    "namedVendors": ["Azure", "AWS", "Google Cloud Platform"]
+  },
+  "relays": [
+    {
+      "model": "Azure OpenAI models on dedicated endpoints",
+      "mode": "Dedicated Azure OpenAI endpoint",
+      "operator": "Azure",
+      "jurisdiction": "United States, as listed in the authorized-subprocessor register",
+      "notes": "Register-backed endpoint option, not a claim that all Droid inference uses Azure or that upstream endpoint protections erase Factory session transcripts.",
+      "sourceUrl": "https://trust.factory.ai/subprocessors"
+    },
+    {
+      "model": "Enterprise-grade hosted model endpoints",
+      "mode": "Factory model API to official provider APIs",
+      "operator": "Configured provider: Azure OpenAI, AWS Bedrock, Google Vertex AI, OpenAI, Anthropic or Gemini",
+      "jurisdiction": "Endpoint-dependent; the reviewed page gives no single inference-region guarantee",
+      "notes": "These are documented endpoint options, not a claim that every request traverses all operators or that each has identical retention. Factory routing storage and session-sync storage are separate.",
+      "sourceUrl": "https://docs.factory.com/enterprise/privacy-and-data-flows.md"
+    },
+    {
+      "model": "Customer-configured model or gateway",
+      "mode": "Custom endpoint bypassing Factory's model API",
+      "operator": "Customer-selected endpoint operator",
+      "jurisdiction": "Determined by the selected endpoint; not specified by Factory",
+      "notes": "Endpoint privacy terms govern inference. Connected billing records and cloud session sync remain separate Factory data flows.",
+      "sourceUrl": "https://docs.factory.com/enterprise/privacy-and-data-flows.md"
+    }
+  ]
+}

@@ -1,6 +1,6 @@
 # The Fine Print API
 
-Read-only JSON API over The Fine Print dataset: 111 LLM provider surfaces with data privacy, retention, model-training, and zero-data-retention fields, each backed by verbatim evidence quotes. No API key, no account, no writes.
+Read-only JSON API over The Fine Print dataset: 147 LLM provider surfaces with data privacy, retention, model-training, and zero-data-retention fields, each backed by verbatim evidence quotes. No API key, no account, no writes.
 
 - **Base URL:** `https://thefineprint.dev`
 - **CORS:** `Access-Control-Allow-Origin: *` on all API responses
@@ -28,22 +28,41 @@ Every response is JSON. List endpoints wrap rows in `{ "meta": { version, lastUp
 
 ### `GET /api/v1/providers`
 
-Summary rows for all 111 provider surfaces, filtered in memory. Use this for comparisons, dashboards, and "show me providers that…" queries.
+Summary rows for all 147 provider surfaces, filtered in memory. Use this for comparisons, dashboards, and "show me providers that…" queries.
 
 **Parameters:** see the [filters table](#filters) below. All are optional.
 
-**Example response** (`?training=off&zdr=default&rating=clean`, trimmed to 1 of 14 matches):
+**Example response** (`?training=off&zdr=default&rating=clean`, trimmed to 1 of 12 matches):
 
 ```json
 {
-  "meta": { "version": "1.13.0", "lastUpdated": "2026-09-30", "count": 14, "license": "CC-BY-4.0" },
+  "meta": {
+    "version": "1.42.0",
+    "lastUpdated": "2026-12-29",
+    "count": 12,
+    "license": "CC-BY-SA-4.0"
+  },
   "data": [
     {
-      "id": "fireworks-ai", "name": "Fireworks AI", "surface": "API", "surfaceType": "api",
-      "category": "inference", "rating": "clean", "incident": false,
-      "training": "off", "trainingOptOut": "not-needed",
-      "retention": "fixed", "retentionDays": 30, "zdr": "default",
-      "regions": ["GLOBAL", "US", "CA", "EU"], "sourceDate": "2026-09-30",
+      "id": "fireworks-ai",
+      "name": "Fireworks AI",
+      "surface": "API",
+      "surfaceType": "api",
+      "category": "inference",
+      "rating": "clean",
+      "incident": false,
+      "training": "off",
+      "trainingOptOut": "not-needed",
+      "retention": "fixed",
+      "retentionDays": 30,
+      "zdr": "default",
+      "regions": [
+        "GLOBAL",
+        "US",
+        "CA",
+        "EU"
+      ],
+      "sourceDate": "2026-12-29",
       "url": "/api/v1/providers/fireworks-ai"
     }
   ]
@@ -67,7 +86,7 @@ One full provider row, including `evidence[]` (source URL + verbatim quote + ret
   "meta": { "version": "1.13.0", "lastUpdated": "2026-09-30", "license": "CC-BY-4.0" },
   "data": {
     "id": "anthropic-api", "name": "Anthropic", "surface": "API", "surfaceType": "api",
-    "category": "us-frontier", "rating": "clean", "incident": false,
+    "category": "inference", "legacyCategory": "us-frontier", "rating": "clean", "incident": false,
     "training": { "label": "Off by default", "default": "off", "optOut": "not-needed", "detail": "No training on commercial API data. Opt-in via feedback submission only." },
     "retention": { "label": "30 days auto-delete", "kind": "fixed", "days": 30, "detail": "Inputs/outputs auto-deleted within 30 days. ZDR = immediate post-response." },
     "zdr": { "label": "Yes — enterprise approval", "status": "full", "access": "approval", "detail": "ZDR available for enterprise API customers. Requires Anthropic account team + per-org enablement." },
@@ -100,14 +119,35 @@ Dataset version, licence, counts by rating and category, the exact filter vocabu
 
 ```json
 {
-  "version": "1.13.0",
-  "lastUpdated": "2026-09-30",
-  "count": 111,
-  "license": "CC-BY-4.0",
-  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "version": "1.42.0",
+  "lastUpdated": "2026-12-29",
+  "count": 147,
+  "license": "CC-BY-SA-4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
   "attribution": "The Fine Print by WyrdWerk (https://thefineprint.dev)",
-  "counts": { "rating": { "clean": 21, "guarded": 23, "caution": 38, "high-risk": 13, "unverified": 1 }, "category": { "us-frontier": 8, "chinese": 10, "inference": 69, "coding": 9 } },
-  "endpoints": { "list": "/api/v1/providers", "provider": "/api/v1/providers/{id}", "meta": "/api/v1/meta", "openapi": "/api/v1/openapi.json", "search": "/api/search?q=", "dataset": "/providers.json" }
+  "counts": {
+    "rating": {
+      "clean": 24,
+      "caution": 71,
+      "guarded": 39,
+      "high-risk": 13
+    },
+    "category": {
+      "inference": 88,
+      "apps": 13,
+      "coding": 37,
+      "gateways": 3,
+      "compute": 6
+    }
+  },
+  "endpoints": {
+    "list": "/api/v1/providers",
+    "provider": "/api/v1/providers/{id}",
+    "meta": "/api/v1/meta",
+    "openapi": "/api/v1/openapi.json",
+    "search": "/api/search?q=",
+    "dataset": "/providers.json"
+  }
 }
 ```
 
@@ -150,7 +190,7 @@ Agent-readable pages, generated at build. [`/llms.txt`](https://llmstxt.org) giv
 
 ### `GET /providers.json`
 
-The full raw dataset — `meta` plus all 111 complete provider rows. Same data the API reads, served as a static file. Use it for bulk processing or offline analysis; use the API for filtered/point queries. CORS-enabled, cached for an hour.
+The full raw dataset — `meta` plus all 147 complete provider rows. Same data the API reads, served as a static file. Use it for bulk processing or offline analysis; use the API for filtered/point queries. CORS-enabled, cached for an hour.
 
 ## Filters
 
@@ -158,12 +198,12 @@ All filters are optional and combine with **AND**. Within one filter, comma-sepa
 
 | Parameter | Matches | Allowed values |
 |---|---|---|
-| `category` | `row.category` | `us-frontier`, `chinese`, `inference`, `coding` |
+| `category` | `row.category` | `inference`, `apps`, `coding`, `gateways`, `compute`. Legacy filters `us-frontier` and `chinese` still select the original groups. Use `region` for processing locations. |
 | `rating` | `row.rating` | `clean`, `guarded`, `caution`, `high-risk`, `unverified` |
 | `surfaceType` | `row.surfaceType` | `api`, `consumer` |
 | `training` | `training.default` | `off`, `on`, `permitted`, `opt-in`, `tier-dependent`, `silent`, `conflicting` |
 | `zdr` | `zdr.access` | `default`, `self-serve`, `approval`, `enterprise`, `none`, `silent` |
-| `retention` | `retention.kind` | `none`, `transient`, `fixed`, `until-deleted`, `indefinite`, `silent` |
+| `retention` | `retention.kind` | `none`, `transient`, `fixed`, `until-deleted`, `indefinite`, `variable`, `silent` |
 | `region` | value appears in `location.regions` | ISO 3166-1 alpha-2 code (e.g. `US`, `DE`), `EU`, or `GLOBAL` |
 | `maxRetentionDays` | `retention.kind` is `fixed` **and** `retention.days ≤ N` | non-negative integer. Only `fixed` retention can match; `silent`, `indefinite`, etc. never do |
 | `incident` | `row.incident` | `true`, `false` |
@@ -184,7 +224,7 @@ GET /api/v1/providers?rating=great
 | Field | Meaning |
 |---|---|
 | `id`, `name`, `surface`, `surfaceType` | Stable ID, display name, product surface ("API", "Consumer"…) and its type (`api`/`consumer`) |
-| `category` | `us-frontier`, `chinese`, `inference`, `coding` |
+| `category` | `inference`, `apps`, `coding`, `gateways`, `compute` |
 | `rating` | Overall assessment — see [the rating system](../README.md#rating-system) |
 | `incident` | `true` when a confirmed breach, regulatory action, or government ban is on record |
 | `training` | `training.default`: what a new account gets |
@@ -201,7 +241,7 @@ GET /api/v1/providers?rating=great
 |---|---|---|
 | `training.default` | `off` · `on` · `permitted` · `opt-in` · `tier-dependent` · `silent` · `conflicting` | Training use for a new account by default. `on` = a document says training happens by default; `permitted` = the terms grant the right to train on (or "improve" with) your data but never say it happens by default; `tier-dependent` = free/paid/enterprise differ (details in `training.detail`); `conflicting` = the provider's own documents disagree |
 | `training.optOut` | `setting` · `api-param` · `email` · `contract` · `not-needed` · `none` · `silent` | How to opt out. `not-needed` pairs with `training.default: off`; `none` = training is on and there is no opt-out |
-| `retention.kind` | `none` · `transient` · `fixed` · `until-deleted` · `indefinite` · `silent` | How long inputs/outputs are kept. `transient` = only to serve the request |
+| `retention.kind` | `none` · `transient` · `fixed` · `until-deleted` · `indefinite` · `variable` · `silent` | How long inputs/outputs are kept. `transient` = only to serve the request |
 | `retention.days` | positive integer | Present only when `retention.kind` is `fixed` |
 | `zdr.access` | `default` · `self-serve` · `approval` · `enterprise` · `none` · `silent` | Zero data retention option: `default` = on for everyone, `self-serve` = toggle in settings/console, `approval` = requires provider sign-off, `enterprise` = contract-gated, `none` = no ZDR |
 | `location.regions` | ISO 3166-1 alpha-2 codes, `EU`, `GLOBAL`; `[]` = silent | Where data can be processed/stored. `GLOBAL` = provider states global processing. Empty array = read the docs, they don't say |
@@ -217,6 +257,8 @@ GET /api/v1/providers?rating=great
 - **Missing** — not researched yet. Never conflate the two.
 
 ### Ratings
+
+When `clientOnly: true` appears in a summary or full row, retention covers vendor copies of prompts, code, files and replies assuming upstream ZDR is enabled. Local history and content-free metrics do not count. Check the model provider separately. `zdr=silent` means no client-wide commitment is stated on those rows. `retention=variable` means periods differ by setting, plan or record type.
 
 `rating` summarises the row: 🟢 **Clean** (training off by default, ZDR documented, clear policy), 🟡 **Guarded** (safe with documented caveats), 🟠 **Caution** (training on by default, vague retention, or docs that stay opaque after a live check), 🔴 **High Risk** (training on with weak opt-out, confirmed breach or government bans), ⚫ **Unverified** (the cited document never addresses API data at all). Full definitions with caveats: [README rating system](../README.md#rating-system). The 🚩 `incident` flag is additive on top of the base rating.
 

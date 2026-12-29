@@ -1,0 +1,48 @@
+{
+  "providerId": "mistral-vibe-web",
+  "lastUpdated": "2026-12-29",
+  "summary": "Hosted Vibe Code Web remains Caution because the short-lived execution sandbox and the retained session activity are different stores. The sandbox is deleted when the session ends, but prompts, agent messages, command output and change history follow the customer's plan and applicable Mistral policy without a universal product-level cap. The personal policy permits model training subject to opt-out and keeps Vibe input/output until conversation or account deletion; business processing is expressly outside that policy's scope. Neither the CLI's content-free telemetry defaults nor API ZDR should be imported into this hosted service.",
+  "keyPoints": [
+    "Deleting the sandbox at session end does not delete retained prompts, messages or change history.",
+    "Personal-policy input/output may train models unless you opt out; feedback is a separate exception.",
+    "Session-activity retention varies by plan; no hosted-web ZDR option or universal deadline is documented.",
+    "The GitHub App and outbound sandbox access create additional data paths; exact cloud region is not specified."
+  ],
+  "corporate": {
+    "entity": "Mistral AI, French simplified joint-stock company, Paris registration 952 418 325",
+    "jurisdiction": "France",
+    "address": "15 rue des Halles, 75001 Paris, France",
+    "privacyContact": "Privacy Requests form at https://mistral.ai/en/contact; post to Mistral AI, Attn: DPO, at the registered address; commercial DPA contact: privacy@mistral.ai"
+  },
+  "sources": [
+    { "title": "Vibe Code Web security — sandbox and session-activity retention", "url": "https://docs.mistral.ai/vibe/code/web/security", "role": "retention", "fetchMethod": "browser", "retrieved": "2026-12-29" },
+    { "title": "Vibe Code Web sandbox environment", "url": "https://docs.mistral.ai/vibe/code/web/sandbox-environment", "role": "other", "fetchMethod": "browser", "retrieved": "2026-12-29" },
+    { "title": "Vibe Code Web GitHub repository permissions", "url": "https://docs.mistral.ai/vibe/code/web/github-repositories-permissions", "role": "other", "fetchMethod": "browser", "retrieved": "2026-12-29" },
+    { "title": "Mistral Privacy Policy — personal Vibe scope", "url": "https://legal.mistral.ai/terms/privacy-policy/?lang=en", "role": "privacy", "fetchMethod": "browser", "retrieved": "2026-12-29" },
+    { "title": "Mistral EU Consumer Terms — training and feedback", "url": "https://legal.mistral.ai/terms/eu-consumers-terms-of-service", "role": "terms", "fetchMethod": "browser", "retrieved": "2026-12-29", "notes": "Regional consumer terms; not a worldwide or business-plan guarantee." },
+    { "title": "Mistral Trust Center — linked public subprocessor inventory", "url": "https://trust.mistral.ai/subprocessors", "role": "subprocessors", "fetchMethod": "browser", "retrieved": "2026-12-29", "notes": "Inventory URL verified through the privacy policy and DPA. Direct rendered inventory retrieval did not return a usable result; no vendor names or count are asserted." },
+    { "title": "Mistral Data Processing Addendum — commercial processing boundaries", "url": "https://legal.mistral.ai/terms/data-processing-addendum", "role": "dpa", "fetchMethod": "browser", "retrieved": "2026-12-29" }
+  ],
+  "matrix": [
+    { "label": "Isolated hosted sandbox", "processor": "Mistral-managed cloud sandbox", "training": "Sandbox isolation does not establish a no-training promise.", "retention": "Files and action outputs processed during the session; sandbox deleted at session end.", "zdr": "Sandbox deletion alone is not end-to-end ZDR.", "notes": "Anything that must survive the sandbox must be committed to the repository.", "sourceUrl": "https://docs.mistral.ai/vibe/code/web/security" },
+    { "label": "Retained web session activity", "processor": "Mistral", "training": "Applicable plan and data policy govern; the security page does not promise no training.", "retention": "Prompts, agent messages, command output and file change history retained by plan and policy; specifics vary by plan.", "sourceUrl": "https://docs.mistral.ai/vibe/code/web/security" },
+    { "label": "Personal-policy Vibe input / output", "processor": "Mistral AI as controller", "training": "Model training permitted subject to account opt-out; non-model product improvement is a separate purpose.", "retention": "Until conversation or account deletion, with longer legal retention possible.", "zdr": "The policy's API exception is not a hosted-web option.", "sourceUrl": "https://legal.mistral.ai/terms/privacy-policy/?lang=en" },
+    { "label": "Consumer feedback on an output", "processor": "Mistral AI", "training": "Feedback and associated input/output can be used for training despite the ordinary opt-out.", "retention": "No distinct hosted-web feedback lifetime established in the reviewed product sources.", "notes": "The reviewed EU consumer terms explicitly distinguish feedback from the ordinary training opt-out.", "sourceUrl": "https://legal.mistral.ai/terms/eu-consumers-terms-of-service" },
+    { "label": "Business-context processing", "processor": "Mistral acting under the applicable business agreement", "training": "The personal policy expressly excludes business processing; no universal business training rule assigned here.", "retention": "Obtain the actual plan's session-activity and deletion commitments; do not substitute API abuse-log periods.", "sourceUrl": "https://legal.mistral.ai/terms/privacy-policy/?lang=en" },
+    { "label": "GitHub-connected session", "processor": "Mistral GitHub App / GitHub", "training": "Repository access authorization is not a model-training control.", "retention": "Commits and pull requests can outlive sandbox deletion; revoke authorization in GitHub when no longer needed.", "notes": "Access is bounded by the intersection of user permissions and App scopes. The hosted sandbox is not access to the user's local machine.", "sourceUrl": "https://docs.mistral.ai/vibe/code/web/github-repositories-permissions" }
+  ],
+  "contractGaps": [
+    { "topic": "Ephemeral compute versus persistent activity", "severity": "gap", "summary": "The sandbox deletion statement does not provide a deadline for the activity record containing the same sensitive code and command output.", "quote": "Session activity (prompts, agent messages, command output, file change history) is retained according to your plan and the applicable Mistral data policy. Retention specifics vary by plan.", "docSource": "https://docs.mistral.ai/vibe/code/web/security" },
+    { "topic": "Personal opt-out does not include feedback", "severity": "carve-out", "summary": "Avoid rating confidential output without considering the associated input/output sharing. The consumer terms make feedback an independent training exception.", "quote": "We do not use Your Data to train our artificial intelligence models except (a) when you have not opted out of training or (b) when you provide Feedback to us.", "contractSource": "https://legal.mistral.ai/terms/eu-consumers-terms-of-service" },
+    { "topic": "Business processing is a separate scope", "severity": "gap", "summary": "The personal policy cannot prove either training permission or no-training for every business plan. Review the actual agreement and hosted-session schedule.", "quote": "This Privacy Policy does not apply if you use our Mistral AI Products to process personal data in the context of your business activities.", "contractSource": "https://legal.mistral.ai/terms/privacy-policy/?lang=en" },
+    { "topic": "No exact web residency commitment", "severity": "gap", "summary": "An EU preference in vendor selection does not establish an EU-only sandbox, inference route or support-access boundary.", "quote": "We prioritize selecting providers within the European Union that strictly adhere to the GDPR. However, in exceptional cases, we may opt for non-EU providers that meet our high standards of data security and Personal Data protection.", "contractSource": "https://legal.mistral.ai/terms/privacy-policy/?lang=en" }
+  ],
+  "subprocessors": {
+    "listType": "public",
+    "url": "https://trust.mistral.ai/subprocessors",
+    "summary": "The privacy policy links the main providers in Mistral's Trust Center, and the DPA provides a subscription-based update and objection process for covered customers. The complete current vendor inventory was not verified here; no sandbox host, vendor count or product-specific applicability is inferred."
+  },
+  "relays": [
+    { "model": "GitHub repository integration, not model inference", "mode": "Authorized Mistral GitHub App", "operator": "GitHub and Mistral", "jurisdiction": "Exact integration processing location not established by reviewed product sources", "notes": "Repository authorization and durable commits/PRs are separate from sandbox deletion. Other outbound API calls introduce their own recipients.", "sourceUrl": "https://docs.mistral.ai/vibe/code/web/github-repositories-permissions" }
+  ]
+}

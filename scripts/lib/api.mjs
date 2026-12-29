@@ -7,7 +7,7 @@ export const API_BASE = '/api/v1';
 export const DATA_LICENSE = 'CC-BY-SA-4.0';
 
 const ENUMS = {
-  category: ['us-frontier', 'chinese', 'inference', 'coding'],
+  category: ['us-frontier', 'chinese', 'inference', 'coding', 'gateways', 'apps', 'compute'],
   rating: ['clean', 'guarded', 'caution', 'high-risk', 'unverified'],
   surfaceType: ['api', 'consumer'],
   training: VOCAB['training.default'],
@@ -19,7 +19,6 @@ const ENUMS = {
 const FREE = ['region', 'ids', 'maxRetentionDays'];
 
 const VALUE = {
-  category: (p) => p.category,
   rating: (p) => p.rating,
   surfaceType: (p) => p.surfaceType,
   training: (p) => p.training?.default,
@@ -34,6 +33,7 @@ export function summarize(p) {
     name: p.name,
     surface: p.surface,
     surfaceType: p.surfaceType,
+    ...(p.clientOnly && { clientOnly: true }),
     category: p.category,
     rating: p.rating,
     incident: Boolean(p.incident),
@@ -68,6 +68,8 @@ export function filterProviders(providers, params) {
   }
 
   const rows = providers.filter((p) => {
+    // Preserve the two former regional filters without treating origin as a processing location.
+    if (wanted.category && !wanted.category.some(c => c === p.category || c === p.legacyCategory)) return false;
     for (const [key, get] of Object.entries(VALUE)) {
       if (wanted[key] && !wanted[key].includes(get(p))) return false;
     }

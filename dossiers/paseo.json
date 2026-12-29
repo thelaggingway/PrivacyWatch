@@ -1,0 +1,44 @@
+{
+  "providerId": "paseo",
+  "lastUpdated": "2026-12-29",
+  "summary": "Paseo's local apps and self-run daemons have a materially different privacy boundary from its paid hosted Hub. The operator, Mohamed Boudra Ziani in Barcelona, says installing or using the open-source software sends him no code, prompts, files, terminal output or agent conversations. Agents use credentials on the user's machine and call their own providers without Paseo intercepting those calls. Assuming upstream ZDR for this client-only assessment, ordinary local use therefore leaves no vendor content copy. The optional official relay is also explicitly non-storing for message content: application traffic is end-to-end encrypted and payloads exist only in memory while forwarded. Connection metadata and limited operational logs remain a separate, not time-bounded category. The Apache-licensed client can be self-hosted without Hub or the official relay. Hosted Hub workflow records, independently operated relays and model-provider policies must not inherit the local/official-relay finding.",
+  "keyPoints": [
+    "Local apps send the operator no code, prompts, files, terminal output or agent conversations.",
+    "The optional official relay forwards encrypted payloads in memory only; connection metadata can remain.",
+    "Agents call their own providers with local credentials; assume upstream ZDR here, not a Paseo promise about those providers.",
+    "Hosted Hub stores workflow records under a separate boundary; self-hosted operators set their own policies."
+  ],
+  "corporate": {
+    "entity": "Mohamed Boudra Ziani, operating as Paseo; NIF/VAT ID ES26617095T",
+    "jurisdiction": "Spain; individual operator identified by the Privacy Policy and Terms",
+    "address": "Roc Boronat 48, Bajos 2, 08005 Barcelona, Spain",
+    "governingLaw": "Spanish law for official services, preserving mandatory consumer protections where the consumer lives",
+    "disputeResolution": "Terms preserve consumers' mandatory court rights; no arbitration requirement is stated in the reviewed Terms",
+    "privacyContact": "hello@moboudra.com"
+  },
+  "sources": [
+    { "title": "Paseo Privacy Policy — local apps, official relay and hosted Hub boundaries", "url": "https://paseo.sh/privacy", "role": "privacy", "fetchMethod": "browser", "effectiveDate": "Last updated 2026-08-29", "retrieved": "2026-12-29", "status": "active", "notes": "Verified with Executor Bloodrunner blood-browser. Source for named controller, Spanish address, relay non-storage, providers and exclusion of independently self-hosted services." },
+    { "title": "Paseo Terms of Service — official services and Apache-licensed self-hosting", "url": "https://paseo.sh/terms", "role": "terms", "fetchMethod": "browser", "effectiveDate": "Last updated 2026-08-29", "retrieved": "2026-12-29", "status": "active", "notes": "Verified with Executor Bloodrunner blood-browser. Official-service terms do not restrict the Apache 2.0 software license. Explicit content no-training clause and Spanish governing law." }
+  ],
+  "matrix": [
+    { "label": "Local apps and self-run daemons", "processor": "User's machines and configured agent/model providers", "training": "Paseo says it does not use personal data to train models; Terms also prohibit training on your content. Inference providers have separate terms.", "retention": "Installing or using the client sends the operator no prompts, files, terminal output or conversations. No local-session deletion procedure is specified in this policy.", "zdr": "Yes at the vendor-content boundary, assuming upstream ZDR; local history is outside vendor retention.", "sourceUrl": "https://paseo.sh/privacy" },
+    { "label": "Optional official relay", "processor": "Paseo official relay; hosted infrastructure", "training": "Cannot read end-to-end encrypted application content; official-service Terms prohibit training on user content.", "retention": "Payloads exist only in forwarding memory; message contents are not stored. IP/timing, session identifiers, public handshake keys, sizes and routing state are processed; limited logs/metrics may persist.", "zdr": "Official relay message-content non-storage is explicit; metadata is not a stored prompt copy.", "sourceUrl": "https://paseo.sh/privacy" },
+    { "label": "Packaged desktop update checks", "processor": "GitHub Releases", "training": "No local Paseo analytics, telemetry or crash reports; update-request handling follows GitHub's policy.", "retention": "GitHub receives ordinary network information for updates. The Paseo policy does not set GitHub's metadata expiry.", "notes": "An update check is not evidence that repository or conversation contents are uploaded.", "sourceUrl": "https://paseo.sh/privacy" },
+    { "label": "Optional hosted Hub — separate surface", "processor": "Paseo-hosted workflow service and connected services", "training": "Paseo no-training clause applies; Hub itself provides no AI inference.", "retention": "Workflow inputs, outputs, state and audit history are stored while needed; no fixed content deadline.", "zdr": "Not covered by this local/official-relay non-storage finding; see paseo-hub.", "sourceUrl": "https://paseo.sh/privacy" }
+  ],
+  "contractGaps": [
+    { "topic": "Relay content non-storage is narrower than metadata deletion", "severity": "carve-out", "summary": "The documented relay non-storage promise concerns message contents. Connection information and operational logs have no common published expiry, but are not counted as prompt retention in this assessment.", "quote": "Infrastructure may retain limited operational logs and aggregate metrics for security, capacity planning, and troubleshooting.", "contractSource": "https://paseo.sh/privacy" },
+    { "topic": "Self-hosted services are outside the official policy", "severity": "carve-out", "summary": "Running the client against another operator's Hub or relay requires checking that operator's policy. Do not extend the official relay's in-memory pledge to all compatible infrastructure.", "quote": "Independently self-hosted daemons, Hubs, and relays are controlled by their operators and are not covered by this policy.", "contractSource": "https://paseo.sh/privacy" },
+    { "topic": "No common processing-region guarantee", "severity": "gap", "summary": "The operator's Barcelona address is not a residency commitment for Fly.io hosting, connected services or inference. The policy describes transfer safeguards without fixing a region for all relay traffic.", "quote": "Some providers may process data outside the European Economic Area.", "contractSource": "https://paseo.sh/privacy" }
+  ],
+  "subprocessors": {
+    "listType": "public",
+    "url": "https://paseo.sh/privacy",
+    "summary": "The policy names Fly.io for hosted infrastructure, Stripe for payments and GitHub for releases/connected GitHub features. This is a feature-dependent service-provider disclosure, not proof that Stripe handles local prompts or a full DPA register. Slack, Discord, Linear and other chosen services receive data only if connected. No processor-change notice period is stated.",
+    "namedVendors": ["Fly.io", "Stripe", "GitHub"]
+  },
+  "relays": [
+    { "model": "Client-to-daemon application traffic, not an inference model", "mode": "optional official end-to-end encrypted relay", "operator": "Paseo (Mohamed Boudra Ziani), official relay.paseo.sh service", "jurisdiction": "Operator in Spain; relay hosting region not specified", "notes": "Policy documents Noise NK with ChaCha20-Poly1305 and legacy NaCl box fallback. Ciphertext is forwarded only in memory; connection metadata and limited operational logs are separate.", "sourceUrl": "https://paseo.sh/privacy" },
+    { "model": "Configured coding-agent inference", "mode": "direct provider calls by agents", "operator": "Providers selected by the user", "jurisdiction": "Depends on selected provider and account", "notes": "Paseo does not manage or intercept provider API calls; credentials remain on the user's machine.", "sourceUrl": "https://paseo.sh/privacy" }
+  ]
+}

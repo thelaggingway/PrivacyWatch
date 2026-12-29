@@ -45,6 +45,28 @@ test('no params returns every row', () => {
   assert.deepEqual(filterProviders(rows, new URLSearchParams()).data.map((r) => r.id), ['a', 'b', 'c', 'd']);
 });
 
+test('product filters preserve regional links and distinguish clients from inference services', async () => {
+  const { providers } = (await import('../providers.json', { with: { type: 'json' } })).default;
+  const ids = (query) => filterProviders(providers, new URLSearchParams(query)).data?.map(r => r.id) ?? [];
+  const direct = ids('category=coding&rating=clean&training=off&retention=none&zdr=default');
+  assert.ok(direct.includes('pi') && direct.includes('opencode-agent'));
+  assert.ok(!direct.includes('opencode-hosted'));
+  const relay = filterProviders(providers, new URLSearchParams('ids=paseo,paseo-hub&zdr=default')).data;
+  assert.deepEqual(relay.map(r => [r.id, r.clientOnly, r.retention]), [['paseo', true, 'transient']]);
+  assert.ok(ids('retention=variable').includes('claude-code-personal'));
+  assert.ok(!ids('maxRetentionDays=30').includes('claude-code-personal'));
+  assert.ok(!ids('maxRetentionDays=7').includes('codex'));
+  assert.ok(ids('category=inference').includes('neuralwatt'));
+  assert.ok(!ids('category=coding').includes('neuralwatt'));
+  assert.ok(ids('category=gateways').includes('opencode-go'));
+  assert.ok(ids('category=gateways&surfaceType=api').includes('opencode-zen'));
+  assert.ok(ids('category=gateways').includes('openrouter'));
+  assert.ok(ids('category=coding').includes('opencode-agent'));
+  assert.ok(ids('category=us-frontier').includes('openai-api'));
+  assert.ok(ids('category=chinese&surfaceType=consumer').includes('deepseek-consumer'));
+  assert.ok(ids('category=apps').includes('deepseek-consumer'));
+});
+
 test('filters combine with AND; commas and repeats mean OR', () => {
   const ids = (q) => filterProviders(rows, new URLSearchParams(q)).data.map((r) => r.id);
   assert.deepEqual(ids('rating=caution'), ['b']);

@@ -1,0 +1,42 @@
+{
+  "providerId": "antigravity-personal",
+  "lastUpdated": "2026-12-29",
+  "summary": "Personal Antigravity on Free, Google AI Pro and Ultra remains Caution. Its additional terms allow Google to use Interactions for research and machine-learning improvement and allow employees and contractors to review them. A settings preference limits that improvement use, but the Telemetry switch is not a no-collection or no-storage control: service delivery, feedback and safety processing continue. Stored Interactions remain usable until deletion is requested, without a general completion deadline. Certain third-party models add mandatory provider safety logs, so changing the selected agent model can change the data path even within the same subscription.",
+  "keyPoints": [
+    "Google may use personal Interactions for machine-learning improvement and human review; settings offer an opt-out.",
+    "Telemetry off still permits service, feedback and safety processing.",
+    "Interactions remain usable until deletion is requested; no general deletion-completion deadline is stated.",
+    "Certain third-party models require 30-day provider safety logs and cannot use ZDR."
+  ],
+  "corporate": {
+    "entity": "Google LLC in the reviewed general Terms of Service; regional terms may differ",
+    "jurisdiction": "United States (Delaware), for the reviewed Google LLC terms",
+    "address": "1600 Amphitheatre Parkway, Mountain View, California 94043, USA",
+    "privacyContact": "antigravity-support@google.com for Interaction deletion requests under the product terms; general privacy requests through Google Privacy Policy controls"
+  },
+  "sources": [
+    { "title": "Google Antigravity Additional Terms of Service", "url": "https://antigravity.google/terms/", "role": "terms", "fetchMethod": "browser", "retrieved": "2026-12-29" },
+    { "title": "Antigravity privacy-policy routing by subscription", "url": "https://antigravity.google/privacy/", "role": "privacy", "fetchMethod": "browser", "retrieved": "2026-12-29" },
+    { "title": "Google Terms of Service — contracting entity", "url": "https://policies.google.com/terms", "role": "terms", "fetchMethod": "browser", "retrieved": "2026-12-29", "notes": "The fetched version names Google LLC; not asserted as the entity for every region." },
+    { "title": "Google Privacy Policy", "url": "https://policies.google.com/privacy", "role": "privacy", "fetchMethod": "browser", "retrieved": "2026-12-29" }
+  ],
+  "matrix": [
+    { "label": "Free / Google AI Pro / Ultra — ordinary Interactions", "processor": "Google", "training": "Research, product and machine-learning improvement permitted, with a settings preference to opt out.", "retention": "Stored Interactions usable under the agreement until a deletion request; no universal finite lifetime established.", "zdr": "No personal end-to-end option documented.", "sourceUrl": "https://antigravity.google/terms/" },
+    { "label": "Telemetry preference off", "processor": "Google", "training": "Improvement preference is not a ban on service, feedback or safety processing.", "retention": "No shorter storage or deletion deadline follows from this switch.", "notes": "Do not interpret the label Telemetry as meaning that all affected data is anonymous or content-free.", "sourceUrl": "https://antigravity.google/terms/" },
+    { "label": "Certain advanced consumer third-party models", "processor": "Selected model provider, as well as Google", "training": "Model-specific terms apply; no blanket third-party no-training promise inferred.", "retention": "Mandatory 30-day provider safety retention for the models identified by the terms.", "zdr": "Explicitly ineligible for ZDR.", "notes": "The current provider row identifies Anthropic Fable 5/5.1 as requiring Telemetry enabled. This exception is not a universal 30-day Antigravity cap.", "sourceUrl": "https://antigravity.google/terms/" },
+    { "label": "Interaction deletion / Remote Agents", "processor": "Google", "training": "Request deletion rather than assuming that toggling an improvement setting erases earlier Interactions.", "retention": "Email antigravity-support@google.com for Interaction deletion; Remote Agents also offers settings deletion. No general completion SLA established.", "sourceUrl": "https://antigravity.google/terms/" }
+  ],
+  "contractGaps": [
+    { "topic": "Telemetry off is not no processing", "severity": "carve-out", "summary": "The remaining purposes are broad enough to matter for confidential code. Do not treat the preference as end-to-end ZDR.", "quote": "Even when your Telemetry is toggled off, Google still uses your data to provide the service, process any feedback and help keep Antigravity safe.", "contractSource": "https://antigravity.google/terms/" },
+    { "topic": "Deletion-request dependency", "severity": "gap", "summary": "The clause does not set a maximum ordinary lifetime or a deadline for completing deletion after the request.", "quote": "Note that such Interactions will be used in accordance with the terms of this Agreement unless and until you request deletion in accordance with the previous sentence.", "contractSource": "https://antigravity.google/terms/" },
+    { "topic": "Mandatory downstream safety logs", "severity": "carve-out", "summary": "This provider-level storage exception follows model selection; it is not removed by a general preference against improvement use.", "quote": "These third-party models are ineligible for Zero Data Retention (ZDR) and are subject to a 30-day safety retention period by the provider.", "contractSource": "https://antigravity.google/terms/" },
+    { "topic": "Human review and unspecified geography", "severity": "gap", "summary": "The right of human access is explicit, but the reviewed personal product terms do not identify a processing region or a location for reviewers.", "quote": "Google employees and contractors may access, view, review and use Interactions.", "contractSource": "https://antigravity.google/terms/" }
+  ],
+  "subprocessors": {
+    "listType": "silent",
+    "summary": "The reviewed personal terms permit employee and contractor review and third-party model processing, but do not provide a complete Antigravity-personal vendor inventory. A Google Cloud subprocessor list is not automatically a consumer-product list."
+  },
+  "relays": [
+    { "model": "Third-party or open-source main agent model", "mode": "User-selected downstream model", "operator": "Selected model provider; not comprehensively enumerated in the reviewed terms", "jurisdiction": "Not specified for this personal surface", "notes": "The model's terms apply in addition to Antigravity terms. Certain third-party models add mandatory safety retention.", "sourceUrl": "https://antigravity.google/terms/" }
+  ]
+}
