@@ -248,3 +248,14 @@ test('print cards escape text, and keep every element inside the page', () => {
     }
   }
 });
+
+test('cards use the site fonts, and every font they name ships in assets/fonts', () => {
+  const row = byId.get('openai-api');
+  for (const svg of [render(row, 'portrait'), renderPrintCard(row, 'portrait', printOptions(row, 'portrait'))]) {
+    const files = [...svg.matchAll(/url\(\/assets\/fonts\/([\w.-]+\.woff2)\)/g)].map((m) => m[1]);
+    for (const family of ['Fraunces', 'Inter Tight', 'IBM Plex Mono']) assert.ok(svg.includes(`font-family:'${family}'`), `${family} not declared`);
+    assert.ok(files.length >= 4, 'font files missing from @font-face');
+    for (const file of files) assert.ok(fs.existsSync(path.join(root, 'assets', 'fonts', file)), `${file} not in assets/fonts`);
+  }
+  assert.ok(CARD_JS('x-api').includes('\\/assets\\/fonts\\/'), 'download script must inline the fonts');
+});

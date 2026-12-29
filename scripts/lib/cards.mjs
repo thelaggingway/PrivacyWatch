@@ -148,13 +148,23 @@ export function cardModel(row, { dossier = null, siblings = [] } = {}) {
 
 // ── Layout ───────────────────────────────────────────────────────────────────
 
-// Cards cannot load web fonts (an SVG drawn as an image fetches nothing), so
-// each stack names the site's font first and falls back to common system fonts.
+// The site's fonts, self-hosted (Latin subsets) under /assets/fonts. A card
+// opened directly loads them from there; the brief page's download script
+// writes them into the SVG as data URLs first, because an SVG drawn as an image
+// fetches nothing. The stacks fall back to system fonts if a font is missing.
+const FONT_FACES = [
+  ['Fraunces', 800, 'fraunces-800.woff2'],
+  ['Inter Tight', '400 600', 'inter-tight.woff2'],
+  ['IBM Plex Mono', 500, 'ibm-plex-mono-500.woff2'],
+  ['IBM Plex Mono', 600, 'ibm-plex-mono-600.woff2'],
+];
+const FONT_CSS = FONT_FACES.map(([family, weight, file]) => `@font-face{font-family:'${family}';font-weight:${weight};font-style:normal;src:url(/assets/fonts/${file}) format('woff2')}`).join('\n');
 const SERIF = "Fraunces, Georgia, 'Times New Roman', serif";
 const SANS = "'Inter Tight', 'Helvetica Neue', Arial, system-ui, sans-serif";
 const MONO = "'IBM Plex Mono', ui-monospace, Menlo, Consolas, 'DejaVu Sans Mono', monospace";
 
-const CSS = `*{box-sizing:border-box;margin:0;padding:0}
+const CSS = `${FONT_CSS}
+*{box-sizing:border-box;margin:0;padding:0}
 .card{position:relative;line-height:1.35;background:${C.paper};color:${C.ink};font-family:${SANS};display:flex;flex-direction:column;overflow:hidden}
 .body{flex:1 1 auto;min-height:0;display:flex;flex-direction:column;overflow:hidden}
 .top{display:flex;gap:16px;align-items:center;flex:none;border-bottom:2px solid ${C.ink}}
@@ -190,14 +200,15 @@ li::before{content:"";position:absolute;left:.1em;top:.55em;width:.34em;height:.
 .foot .r{text-align:right;max-width:62%;flex:none}
 .foot .l{min-width:0}`;
 
-// Estimated width of one character at a given size. Sans text averages under
-// 0.55em, a bold serif fallback (Georgia, DejaVu Serif) up to 0.62em, and mono
-// capitals 0.6em plus letter spacing; CJK and full-width punctuation take a full em.
+// Estimated width of one character at a given size, a little wider than the
+// site's fonts so Arial or Georgia still fit if a font fails to load: sans text
+// about 0.5em (Inter Tight is narrower), bold serif 0.58em, mono capitals 0.6em
+// plus letter spacing; CJK and full-width punctuation take a full em.
 function charWidth(ch, size, weight, family = 'sans') {
   if (/[⺀-鿿가-힯＀-￯　-〿]/.test(ch)) return size;
   if (family === 'mono') return size * 0.69;
-  if (family === 'serif') return size * (weight >= 600 ? 0.62 : 0.55);
-  return size * (weight >= 600 ? 0.54 : 0.52);
+  if (family === 'serif') return size * (weight >= 600 ? 0.58 : 0.55);
+  return size * (weight >= 600 ? 0.51 : 0.49);
 }
 
 // Estimated line count for a block of text at a given size.
@@ -529,9 +540,14 @@ export function renderPrintCard(row, shape, options = {}) {
     parts.push(`<circle cx="${fmt(x + r)}" cy="${fmt(y + s.pad + s.small * 0.62)}" r="${fmt(r)}" fill="${TONE[tone] ?? TONE.neutral}"/>`);
     const tx = x + s.small * 0.75 + 10;
     parts.push(svgText(tx, y + s.pad + s.small * 0.95, label.toUpperCase(), { size: s.small, weight: 500, fill: C.muted, family: 'mono' }));
-    // A squeezed row shrinks its text a little rather than spilling into the footer.
-    const size = Math.min(s.body, (rowH - s.pad * 2 - s.small * 1.35 - 6) / 1.25 / Math.max(1, textLines(value, s.body, w - s.pad * 2 - s.small * 0.75 - 20, 600).length));
-    textLines(value, size, w - s.pad * 2 - s.small * 0.75 - 20, 600).forEach((line, i) =>
+    // A squeezed row shrinks its text, in half-pixel steps and rewrapping at each
+    // size, only as far as it must to stay above the next row.
+    const valueW = w - s.small * 0.75 - 20;
+    const room = rowH - s.pad - s.small * 1.35 - s.pad * 0.5;
+    const fits = (size) => size * 1.1 + (textLines(value, size, valueW, 600).length - 1) * size * 1.25 <= room;
+    let size = s.body;
+    while (size > s.small * 0.8 && !fits(size)) size -= 0.5;
+    textLines(value, size, valueW, 600).forEach((line, i) =>
       parts.push(svgText(tx, y + s.pad + s.small * 1.35 + size * 1.1 + i * size * 1.25, line, { size, weight: 600 })));
   };
 
@@ -701,6 +717,7 @@ export function renderPrintCard(row, shape, options = {}) {
 
   return `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}">
 <title>${esc(`${m.name} ${m.surface} — ${m.ratingLabel} — The Fine Print`)}</title>
+<style>${FONT_CSS}</style>
 ${parts.join('\n')}
 </svg>`;
 }
