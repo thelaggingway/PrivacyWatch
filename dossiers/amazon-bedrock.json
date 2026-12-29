@@ -1,12 +1,12 @@
 {
   "providerId": "amazon-bedrock",
-  "lastUpdated": "2026-12-10",
-  "summary": "Bedrock gives customers the tightest retention control of any hyperscaler host we track: retention is a per-Region mode (none, default, aws_review), AWS states that no current mode shares content with model providers, and the abuse review that remains runs inside the AWS boundary. The December 2026 picture is more fragmented by model family than the row alone shows. Anthropic and OpenAI services on Bedrock are sold by those companies under their own terms while AWS still stores and reviews the content, Claude Fable 5/5.1/5.2 and OpenAI GPT-6 Cyber cannot be called at all unless the account accepts 30-day retention, and ZDR for those models now runs through the EFS/EDC and PSP previews rather than a self-serve switch. Training stays off and the rating stays Clean.",
+  "lastUpdated": "2026-12-29",
+  "summary": "Bedrock keeps the strongest retention controls of the hyperscaler hosts we track: retention is a per-Region mode (none, default, aws_review), no current mode shares content with model providers, and abuse review runs inside the AWS boundary. The December 2026 picture is more fragmented by model family than the row alone shows. Anthropic and OpenAI services on Bedrock are sold by those companies under their own terms while AWS stores and reviews the content. The 30-day all-traffic retention list now includes Claude Fable 5/5.1/5.2, Claude Opus 5.6 and CVP models; OpenAI GPT-6 Cyber and GPT-6.2 Cyber have no ZDR path. OpenAI ZDR is a trusted access program with API opt-in in preview, Anthropic ZDR is evaluated per account and model with AWS, EFS/EDC can provide ZDR for certain Claude models, and PSP is a 30-day storage/review preview rather than ZDR. bedrock-runtime and bedrock-mantle keep separate retention settings, Responses API store=true retains regardless of ZDR, and Bedrock Gateway preview can send content to an External Endpoint outside AWS. Training stays off and the rating stays Clean.",
   "keyPoints": [
     "Customer data is not shared with model providers and is not used to improve the base models.",
     "Retention is a per-Region mode; an unconfigured Region inherits the model default, which is no storage for most models.",
-    "Zero retention is the documented default, and IAM or SCPs can lock an organization to mode none.",
-    "Claude Fable 5, 5.1 and 5.2 retain all traffic up to 30 days, and OpenAI GPT-6 Cyber has no ZDR path."
+    "Zero retention is the documented default, and IAM or SCPs can lock an organization to mode none; bedrock-runtime and bedrock-mantle keep separate settings.",
+    "Claude Fable 5/5.1/5.2 and Opus 5.6 plus CVP models retain traffic up to 30 days; GPT-6 Cyber and GPT-6.2 Cyber have no ZDR path."
   ],
   "corporate": {
     "entity": "Amazon Web Services, Inc.; AWS EMEA SARL for EMEA billing addresses",
@@ -23,9 +23,9 @@
       "url": "https://aws.amazon.com/service-terms/",
       "role": "terms",
       "fetchMethod": "html",
-      "retrieved": "2026-12-10",
+      "retrieved": "2026-12-29",
       "status": "active",
-      "notes": "Section 50.12.2 still describes up-to-30-day storage of inputs and outputs for 'certain models' as part of providing the Service; 50.12.1 routes models sold by third parties to Section 20 (AWS Marketplace)."
+      "notes": "Section 50.12 (updated Dec 4, 2026): 50.12.2 now says 'For certain models identified on the Bedrock abuse detection page' for up-to-30-day storage; 50.12.1 routes models sold by third parties to Section 20; 50.12.7 adds Bedrock Gateway (Preview) External Endpoint processing outside AWS."
     },
     {
       "title": "AWS Data Processing Addendum",
@@ -41,27 +41,27 @@
       "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/data-retention.html",
       "role": "retention",
       "fetchMethod": "native-md",
-      "retrieved": "2026-12-10",
+      "retrieved": "2026-12-29",
       "status": "active",
-      "notes": "Native .md endpoint. Modes none / default / aws_review plus legacy provider_data_share and inherit; per-Region, enforced across Messages, Chat Completions, Responses, InvokeModel and Converse."
+      "notes": "Native .md endpoint. Modes none / default / aws_review plus legacy provider_data_share and inherit; per-Region and separate bedrock-runtime/bedrock-mantle settings; expanded model-specific ZDR rules and OpenAI ZDR trusted access program."
     },
     {
       "title": "Amazon Bedrock abuse detection",
       "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/abuse-detection.html",
       "role": "retention",
       "fetchMethod": "native-md",
-      "retrieved": "2026-12-10",
+      "retrieved": "2026-12-29",
       "status": "active",
-      "notes": "Rewritten since the 2026-09-30 row: the sentence 'by default, Amazon Bedrock does not store model inputs or outputs' no longer appears. Now lists per-model retention for OpenAI and Claude Fable 5/5.1/5.2 plus the CSAM carve-out."
+      "notes": "Lists OpenAI classifier-flagged retention and GPT-6 Cyber/GPT-6.2 Cyber retention, and all-traffic 30-day retention for Fable 5/5.1/5.2, Opus 5.6 and CVP models except ZDR-approved accounts; CSAM carve-out remains."
     },
     {
       "title": "Automated review and human review in Amazon Bedrock",
       "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/automated-review-human-review.html",
       "role": "zdr",
       "fetchMethod": "native-md",
-      "retrieved": "2026-12-10",
+      "retrieved": "2026-12-29",
       "status": "active",
-      "notes": "States review geography (US or global CRIS to the US, EU to the EU), who reviews under EFS/EDC/PSP, and that CSAM detection applies to every account regardless of retention settings."
+      "notes": "Review geography (US or global CRIS to US, EU to EU), who reviews under EFS/EDC/PSP, retention of all inputs/outputs under aws_review, and CSAM applies to every account including EFS/EDC."
     },
     {
       "title": "Enterprise Frontier Safeguards (EFS) and Enterprise Data Controls (EDC) for Anthropic models",
@@ -77,9 +77,9 @@
       "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/openai-private-safety-processing.html",
       "role": "zdr",
       "fetchMethod": "native-md",
-      "retrieved": "2026-12-10",
+      "retrieved": "2026-12-29",
       "status": "active",
-      "notes": "Preview. Automated review only, no human review by AWS or OpenAI, 30-day deletion, optional customer S3 bucket; OpenAI receives safety labels and identifiers rather than content."
+      "notes": "Preview. Automated review only, no human review, 30-day retention/deletion, optional customer S3 bucket; PSP is not ZDR and covers GPT-6 Cyber and GPT-6.2 Cyber."
     },
     {
       "title": "Serverless Third-Party Models on Amazon Bedrock: End User License Agreements and Terms of Use",
@@ -133,7 +133,7 @@
       "processor": "Amazon Web Services, Inc. (processor under the AWS DPA for personal data)",
       "training": "Off. Customer content is not used to improve the base models, and providers never receive it.",
       "retention": "Per-Region mode; nothing written in none, model default under default, up to 30 days under aws_review",
-      "zdr": "Yes, self-serve when the model lists none in allowed_modes",
+      "zdr": "Yes, self-serve when the model lists none in allowed_modes; bedrock-runtime and bedrock-mantle keep separate settings",
       "hipaa": "Bedrock is HIPAA eligible; BAA available through AWS",
       "notes": "Customised models are exclusive to the customer and third-party providers cannot access them. AWS sells and operates these models directly.",
       "sourceUrl": "https://docs.aws.amazon.com/bedrock/latest/userguide/data-retention.html"
@@ -155,27 +155,27 @@
       "retention": "Customer retention mode governs; nothing is retained when the model permits none",
       "zdr": "Yes, per account and model",
       "hipaa": "Bedrock HIPAA eligibility applies to the AWS service; Anthropic's own terms govern the model service",
-      "notes": "AWS confirms there is no retention change for Claude models released before Claude Fable 5, so the pre-Fable Claude line stays ZDR-friendly.",
+      "notes": "The 30-day all-traffic retention list names Fable 5/5.1/5.2, Opus 5.6 and CVP models; earlier Claude models follow allowed_modes.",
       "sourceUrl": "https://www.anthropic.com/legal/commercial-terms"
     },
     {
-      "label": "Anthropic Claude Fable 5, Fable 5.1, Fable 5.2 (and CVP models)",
+      "label": "Anthropic Claude Fable 5, Fable 5.1, Fable 5.2, Opus 5.6 (and CVP models)",
       "processor": "Anthropic sells the model; AWS retains and reviews the content",
       "training": "Off (Anthropic terms)",
-      "retention": "All traffic retained for up to 30 days for automated offline abuse detection; flagged traffic may get human review by AWS",
-      "zdr": "Only through Anthropic EFS ZDR, or the EFS/EDC preview; otherwise aws_review is mandatory before the model can be called",
+      "retention": "All traffic retained for up to 30 days for automated offline abuse detection, except accounts approved for ZDR; flagged traffic may get human review by AWS",
+      "zdr": "ZDR-approved accounts only; otherwise aws_review or legacy provider_data_share is mandatory before the model can be called; EFS/EDC can provide ZDR for certain Claude models",
       "hipaa": "EFS/EDC preview is not a HIPAA pathway on its own; Bedrock HIPAA eligibility otherwise applies",
-      "notes": "Requests with an effective mode of none or default return a ValidationException, or show the model as unavailable on the bedrock-mantle endpoint.",
+      "notes": "Requests with an effective mode of none or default return a ValidationException, or show the model as unavailable on the bedrock-mantle endpoint. Enrolling in EFS or EDC without ZDR leaves retained content in place.",
       "sourceUrl": "https://docs.aws.amazon.com/bedrock/latest/userguide/abuse-detection.html"
     },
     {
-      "label": "OpenAI models on Bedrock (GPT-6 Cyber, gpt-oss and Safeguard variants)",
+      "label": "OpenAI models on Bedrock (GPT-6 Cyber, GPT-6.2 Cyber, GPT-6 Sol, gpt-oss and Safeguard variants)",
       "processor": "OpenAI is the seller for OpenAI Services; open-weight OpenAI models are sold by AWS",
       "training": "Off in practice: AWS does not share content with model providers, and the Bedrock agreement permits processing only to provide the Services, comply with law and enforce OpenAI policies. It carries no express no-training clause.",
-      "retention": "GPT-6 Cyber: 30 days, no ZDR. Other OpenAI models: classifier-flagged traffic up to 30 days unless the account is approved for ZDR.",
-      "zdr": "Approved accounts only; PSP preview keeps retained content in a customer bucket with automated review only",
+      "retention": "GPT-6 Cyber and GPT-6.2 Cyber: 30 days, no ZDR. Other OpenAI models: classifier-flagged traffic up to 30 days unless the account is approved for OpenAI ZDR. Responses API store=true retains regardless of ZDR.",
+      "zdr": "OpenAI ZDR trusted access program (preview) with API opt-in; GPT-6 Cyber and GPT-6.2 Cyber excluded. PSP preview stores retained content in a customer bucket with automated review only and is not ZDR.",
       "hipaa": "Not documented as an OpenAI-on-Bedrock pathway; Bedrock HIPAA eligibility applies to AWS processing",
-      "notes": "PSP follows OpenAI retention policy across serving platforms and gives OpenAI safety labels and identifiers, never prompts. Approval for PSP on the OpenAI API does not carry over to Bedrock.",
+      "notes": "PSP follows OpenAI retention policy across serving platforms and gives OpenAI safety labels and identifiers, never prompts. Approval for PSP on the OpenAI API does not carry over to Bedrock. One OpenAI ZDR opt-in covers supported models in every Region where trusted access programs are available.",
       "sourceUrl": "https://docs.aws.amazon.com/bedrock/latest/userguide/openai-private-safety-processing.html"
     },
     {
@@ -197,14 +197,24 @@
       "hipaa": "Bedrock is HIPAA eligible",
       "notes": "Global profiles may process in any supported commercial Region, roughly 10% cheaper. Flagged content processed in the US or under a global profile is reviewed in the US.",
       "sourceUrl": "https://docs.aws.amazon.com/bedrock/latest/userguide/cross-region-inference.html"
+    },
+    {
+      "label": "Bedrock Gateway preview (External Endpoints)",
+      "processor": "Amazon Web Services, Inc. forwards requests to the External Endpoint operator",
+      "training": "Not addressed for the external operator; its own terms govern",
+      "retention": "AWS sends Content and metadata to the External Endpoint operator; the operator may process it outside AWS at a location of its choosing",
+      "zdr": "Not covered by Bedrock retention modes for External Endpoint processing",
+      "hipaa": "Bedrock HIPAA eligibility does not extend to the external operator",
+      "notes": "Applies only when a gateway sends requests to an endpoint not managed by AWS, including one in the customer's own AWS account.",
+      "sourceUrl": "https://aws.amazon.com/service-terms/"
     }
   ],
   "contractGaps": [
     {
-      "topic": "Service Terms still promise 30-day abuse storage that the docs describe as model-conditional",
+      "topic": "Service Terms abuse-storage clause is now expressly model-conditional",
       "severity": "gap",
-      "summary": "Section 50.12.2 reads as a general commitment to store inputs and outputs for up to 30 days for 'certain models' as part of providing the Service. The data-retention page instead makes retention a customer-set mode where none writes nothing and default only retains where a model requires it. The older plain statement that Bedrock does not store inputs or outputs by default has been removed from the abuse-detection page, so the contract now reads stricter than the documentation.",
-      "quote": "as part of providing the Service, Amazon Bedrock stores Service inputs and outputs for up to 30 days (unless otherwise required by law) solely to detect activity that violates our, or third-party model providers’, terms of service or use policies.",
+      "summary": "Section 50.12.2 (Service Terms last updated December 4, 2026) now opens with 'For certain models identified on the Bedrock abuse detection page', so the contract and documentation align on model-conditional 30-day abuse storage. The row's earlier conflict framing is internal or prior-version wording, not a current contract-document contradiction.",
+      "quote": "For certain models identified on the [Bedrock abuse detection page](https://docs.aws.amazon.com/bedrock/latest/userguide/abuse-detection.html), as part of providing the Service, Amazon Bedrock stores Service inputs and outputs for up to 30 days (unless otherwise required by law) solely to detect activity that violates our, or third-party model providers’, terms of service or use policies.",
       "contractSource": "https://aws.amazon.com/service-terms/",
       "docSource": "https://docs.aws.amazon.com/bedrock/latest/userguide/data-retention.html"
     },
@@ -236,7 +246,7 @@
       "topic": "Legacy provider_data_share grants a permission AWS no longer exercises",
       "severity": "gap",
       "summary": "The mode named for sharing content with model providers no longer shares anything. AWS keeps it only so existing configurations continue to satisfy models that need human review, and recommends aws_review instead. A customer that selected the sharing mode for its own reasons now gets AWS-side retention and review.",
-      "quote": "Setting this mode does not cause your inputs or outputs to be shared with a model provider.",
+      "quote": "Setting this mode doesn't cause AWS to share your inputs or outputs with a model provider.",
       "contractSource": "https://docs.aws.amazon.com/bedrock/latest/userguide/data-retention.html",
       "docSource": "https://aws.amazon.com/service-terms/"
     },
@@ -255,6 +265,22 @@
       "quote": "x.AI LLC serverless models on Amazon Bedrock are sold by AWS. If you use any of these models on Amazon Bedrock, you agree to the seller’s end user license agreement below.",
       "contractSource": "https://aws.amazon.com/legal/bedrock/third-party-models/",
       "docSource": "https://aws.amazon.com/service-terms/"
+    },
+    {
+      "topic": "Bedrock Gateway preview can send content to External Endpoints outside AWS",
+      "severity": "carve-out",
+      "summary": "The Gateway preview lets a customer configure a gateway to send inputs to an endpoint not managed by AWS, including one hosted in the customer's own AWS account. The external operator processes Content and associated metadata outside AWS in a location it chooses, so the Bedrock retention modes and review geography do not bound that endpoint's handling.",
+      "quote": "Your Content and associated metadata that a gateway sends to an External Endpoint will be processed by its operator, which may be outside of AWS in a location of the operator’s choosing",
+      "contractSource": "https://aws.amazon.com/service-terms/",
+      "docSource": "https://docs.aws.amazon.com/bedrock/latest/userguide/data-retention.html"
+    },
+    {
+      "topic": "PSP stores retained content for automated review but does not provide ZDR",
+      "severity": "carve-out",
+      "summary": "PSP gives customers control over where retained content is stored and removes human review, but Amazon Bedrock still retains inputs and outputs for 30 days when automated safety systems flag them. GPT-6 Cyber and GPT-6.2 Cyber remain ineligible for zero data retention; OpenAI ZDR is a separate trusted access program with API opt-in for supported models.",
+      "quote": "For these models, Amazon Bedrock retains inputs and outputs for 30 days when automated safety systems flag them.",
+      "contractSource": "https://docs.aws.amazon.com/bedrock/latest/userguide/openai-private-safety-processing.html",
+      "docSource": "https://docs.aws.amazon.com/bedrock/latest/userguide/data-retention.html"
     }
   ],
   "subprocessors": {
@@ -299,6 +325,35 @@
         {
           "label": "Legacy mode",
           "text": "Setting this mode does not cause your inputs or outputs to be shared with a model provider."
+        }
+      ]
+    },
+    {
+      "date": "2026-12-29",
+      "title": "Model list expands; OpenAI ZDR program and Gateway caveat clarified",
+      "summary": "Against the 2026-12-10 dossier: the abuse-detection list now names Claude Opus 5.6 and CVP models alongside Fable 5/5.1/5.2, and GPT-6.2 Cyber alongside GPT-6 Cyber as having no ZDR path. OpenAI ZDR is a trusted access program with API opt-in in preview (not merely account-team approval), Anthropic ZDR is evaluated per account and model with AWS, EFS/EDC can provide ZDR for certain Claude models, and PSP is explicitly a 30-day automated-review storage program rather than ZDR. The Service Terms now make the 30-day abuse clause model-conditional and the Gateway preview adds an External Endpoint carve-out. bedrock-runtime and bedrock-mantle keep separate retention settings; Responses API store=true retains regardless of ZDR. Training stays off and the rating stays Clean.",
+      "sourceUrl": "https://docs.aws.amazon.com/bedrock/latest/userguide/data-retention.html",
+      "comparedTo": "providers.json sourceDate 2026-12-10",
+      "quotes": [
+        {
+          "label": "OpenAI ZDR opt-in",
+          "text": "OpenAI ZDR is a trusted access program in preview. If your account meets the requirements, you opt in with the trusted access program API."
+        },
+        {
+          "label": "Claude ZDR evaluation",
+          "text": "For Anthropic Claude models, contact your AWS account manager to discuss eligibility. AWS evaluates ZDR access for Claude models for each account and model, in coordination with Anthropic."
+        },
+        {
+          "label": "Model list and ZDR exception",
+          "text": "For Anthropic Claude Fable 5, Claude Fable 5.1, Claude Fable 5.2, Claude Opus 5.6, and models used through the Cyber Verification Program (CVP), Amazon Bedrock retains all traffic, except from accounts approved for zero data retention (ZDR), for up to 30 days for automated offline abuse detection."
+        },
+        {
+          "label": "Separate endpoint settings",
+          "text": "The bedrock-runtime and bedrock-mantle endpoints keep separate settings, so if you use both endpoints, set your mode on each."
+        },
+        {
+          "label": "Service Terms model condition",
+          "text": "For certain models identified on the [Bedrock abuse detection page](https://docs.aws.amazon.com/bedrock/latest/userguide/abuse-detection.html), as part of providing the Service, Amazon Bedrock stores Service inputs and outputs for up to 30 days (unless otherwise required by law) solely to detect activity that violates our, or third-party model providers’, terms of service or use policies."
         }
       ]
     }

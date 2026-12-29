@@ -1,7 +1,7 @@
 {
   "providerId": "decart",
-  "lastUpdated": "2026-12-10",
-  "summary": "Decart's Cogito API keeps the June 2026 promise the row records: no training on Input or Output, and no retention for any other commercial purpose except as required by law. That promise does not sit well with the rest of the contract. Section 4.2 says Input and Output are not confidential, the DPA's retention annex says Personal Data is kept for as long as needed to provide the Services, and the privacy policy says Content is used for research. The only documented zero-retention claim is a sales-page statement that applies to the single-tenant enterprise deployment, not the self-serve API, and Decart says on the same pages that a HIPAA BAA is still in progress. Decart's wider business now runs three tiers (Standard, Ultra-fast, Enterprise) through the Cogito platform, and the company's own consumer terms at decart.ai cover its Lucy and Oasis products with a separate, much broader data-use clause; those terms never mention Cogito. The API row now covers only Cogito, and the consumer products are tracked separately as decart-consumer (Caution).",
+  "lastUpdated": "2026-12-29",
+  "summary": "Decart's Cogito API keeps the June 2026 promise the row records: no training on Input or Output, and no retention for any other commercial purpose except as required by law. That promise does not sit well with the rest of the contract. Section 4.2 says Input and Output are not confidential, the DPA's retention annex says Personal Data is kept for as long as needed to provide the Services, and the privacy policy says Content may be used for research. The only documented zero-retention claim is a sales-page statement that applies to the single-tenant enterprise deployment, not the self-serve API, and Decart says on the same pages that a HIPAA BAA is still in progress. Decart's wider business now runs three tiers (Standard, Ultra-fast, Enterprise) through the Cogito platform, and the company's own consumer terms at decart.ai cover its Lucy and Oasis products with a separate, much broader data-use clause; those terms never mention Cogito. The API row now covers only Cogito, and the consumer products are tracked separately as decart-consumer (Caution).",
   "keyPoints": [
     "Cogito API Terms bar using Input or Output to train, fine-tune or improve models or for other commercial purposes except as required by law.",
     "Personal Data is kept until Decart deletes it or the developer requests deletion; Decart may delete Developer Data 60 days after account deletion.",
@@ -23,9 +23,9 @@
       "role": "terms",
       "fetchMethod": "html",
       "effectiveDate": "2026-06-01",
-      "retrieved": "2026-12-10",
+      "retrieved": "2026-12-29",
       "status": "active",
-      "notes": "Last Updated 1 June 2026. Section 2.3 is the no-training and no-commercial-retention promise, 4.2 removes confidentiality from Input and Output, 5.8 and 6.4 hand marketplace purchases to the platform, 13-14 set AAA arbitration and New York law, and 15.1 sets precedence. The /legal/terms HTML page embeds this PDF; the PDF is the readable copy."
+      "notes": "Last Updated June 1, 2026. Section 2.3 is the no-training and no-commercial-retention promise, 4.2 removes confidentiality from Input and Output, 5.8 and 6.4 hand marketplace purchases to the platform, 13-14 set AAA arbitration and New York law, and 15.1 sets precedence. The /legal/terms HTML page embeds this PDF; the PDF is the readable copy."
     },
     {
       "title": "Cogito Privacy Policy",
@@ -33,9 +33,9 @@
       "role": "privacy",
       "fetchMethod": "html",
       "effectiveDate": "2026-07-08",
-      "retrieved": "2026-12-10",
+      "retrieved": "2026-12-29",
       "status": "active",
-      "notes": "Last Updated 8 July 2026. Keeps Personal Data until Decart deletes it or a valid request arrives, and says Content may be used for research. Self-certifies to the EU-US Data Privacy Framework alongside the SCCs."
+      "notes": "Last Updated July 8, 2026. Keeps Personal Data until Decart deletes it or a valid request arrives, and says Content may be used for research. Self-certifies to the EU-US Data Privacy Framework alongside the SCCs."
     },
     {
       "title": "Data Processing Agreement",
@@ -43,9 +43,9 @@
       "role": "dpa",
       "fetchMethod": "html",
       "effectiveDate": "2026-06-01",
-      "retrieved": "2026-12-10",
+      "retrieved": "2026-12-29",
       "status": "active",
-      "notes": "Last Updated 1 June 2026. Annex I restates the no-training rule with a service-necessity retention period; section 10.2 allows Decart to delete Developer Data 60 days after account deletion; Annex III lists 10 subprocessors; section 16 warrants SOC 2 Type 2, ISO 27001 and ISO 42001."
+      "notes": "Last Updated June 1, 2026. Annex I restates the no-training rule with a service-necessity retention period; section 10.2 allows Decart to delete Developer Data 60 days after account deletion; Annex III lists 10 subprocessors; section 16 warrants SOC 2 Type 2, ISO 27001 and ISO 42001."
     },
     {
       "title": "Acceptable Use Policy",
@@ -53,7 +53,7 @@
       "role": "other",
       "fetchMethod": "html",
       "effectiveDate": "2026-06-01",
-      "retrieved": "2026-12-10",
+      "retrieved": "2026-12-29",
       "status": "active",
       "notes": "Last Updated 1 June 2026. Covers all Decart offers, not just Cogito, and carries no data-handling terms."
     },
@@ -63,7 +63,7 @@
       "role": "terms",
       "fetchMethod": "html",
       "effectiveDate": "2026-07-26",
-      "retrieved": "2026-12-10",
+      "retrieved": "2026-12-29",
       "status": "active",
       "notes": "Last updated 26 July 2026. Covers decart.ai, oasis.eu.decart.ai and the Decart app, with an age floor of 13, a marketing-use licence over Content and a class-action waiver. Does not mention Cogito. This row's consumer counterpart is decart-consumer, which covers this document in depth."
     },
@@ -72,7 +72,7 @@
       "url": "https://cogito.decart.ai/enterprise",
       "role": "catalog",
       "fetchMethod": "browser",
-      "retrieved": "2026-12-10",
+      "retrieved": "2026-12-29",
       "status": "active",
       "notes": "Sales page. Claims zero retention by default for the single-tenant deployment, EU-region clusters on enterprise contracts, and a HIPAA BAA in progress."
     },
@@ -81,7 +81,7 @@
       "url": "https://cogito.decart.ai/pricing",
       "role": "catalog",
       "fetchMethod": "html",
-      "retrieved": "2026-12-10",
+      "retrieved": "2026-12-29",
       "status": "active",
       "notes": "Lists two self-serve tiers, Standard per-token and Ultra-fast reserved capacity, plus the Enterprise deployment block. Neither self-serve tier carries a retention statement."
     },
@@ -90,7 +90,7 @@
       "url": "https://cogito.decart.ai/",
       "role": "catalog",
       "fetchMethod": "browser",
-      "retrieved": "2026-12-10",
+      "retrieved": "2026-12-29",
       "status": "active",
       "notes": "States that Cogito serves third-party open-weight models (GPT-OSS, Kimi K2.6 and K2.7 Code, Qwen, GLM-5.2), so a prompt is handled by the named model provider as well as Decart."
     },
@@ -99,7 +99,7 @@
       "url": "https://decart.ai/",
       "role": "catalog",
       "fetchMethod": "html",
-      "retrieved": "2026-12-10",
+      "retrieved": "2026-12-29",
       "status": "active",
       "notes": "Positions Lucy as the live AI video model and Oasis as the world model, separate from the Cogito API Platform."
     }
@@ -171,14 +171,14 @@
       "topic": "Input and Output are excluded from confidentiality",
       "severity": "conflict",
       "summary": "Section 4.2 says Input and Output are not confidential and tells developers not to send personal or sensitive information unless they accept the risk of disclosure. That sits beside section 2.3's promise not to retain Input or Output. The contract also tells developers not to include sensitive data at all, so the API is not intended for regulated data.",
-      "quote": "Input and Output are not considered confidential information.",
+      "quote": "Input and Output are not considered\n       confidential information.",
       "contractSource": "https://cogito.decart.ai/legal/terms.pdf"
     },
     {
       "topic": "Research use in the privacy policy",
       "severity": "conflict",
-      "summary": "The privacy policy lists research as a purpose for Content processed through the platform, while the API Terms limit retention and use to providing the service, subject to law. The API Terms prevail as the contract, so the research wording has no contractual force, but it describes what Decart says it does with prompts.",
-      "quote": "To provide and maintain our Platform, products and services and to conduct research.",
+      "summary": "The privacy policy lists research as a purpose for Content processed through the platform (the purpose table is laid out in columns, so the exact sentence is hard to quote contiguously), while the API Terms limit retention and use to providing the service, subject to law. The API Terms prevail as the contract, so the research wording has no contractual force, but it describes what Decart says it does with prompts. The privacy policy also says \"We do not use Content and/or your Personal data to train our models.\"",
+      "quote": "internal and external purposes, including, without limitation, to improve the services, to further the business and for research purposes. We do not\n       use Content and/or your Personal data to train our models.",
       "contractSource": "https://cogito.decart.ai/legal/privacy.pdf",
       "docSource": "https://cogito.decart.ai/legal/terms.pdf"
     },
@@ -186,7 +186,7 @@
       "topic": "Retention period depends on service necessity",
       "severity": "gap",
       "summary": "The DPA's annex gives retention as service necessity, the security annex says Personal Data is kept only as long as needed, and the privacy policy keeps it until Decart deletes it. No document states how long a prompt is held, and none offers zero retention to self-serve customers.",
-      "quote": "Personal Data shall be retained for as long as it is necessary to provide the Services or as is required by applicable law.",
+      "quote": "Personal Data shall be retained for\nas long as it is necessary to provide the Services or as is required by applicable law.",
       "contractSource": "https://cogito.decart.ai/legal/dpa.pdf",
       "docSource": "https://cogito.decart.ai/legal/privacy.pdf"
     },
@@ -265,6 +265,27 @@
         {
           "label": "Live (Dec 2026), DPA Annex I",
           "text": "Personal Data shall be retained for as long as it is necessary to provide the Services or as is required by applicable law."
+        }
+      ]
+    },
+    {
+      "date": "2026-12-29",
+      "title": "Primary-source review: API Terms, Privacy Policy and DPA dates unchanged; quotes re-anchored",
+      "summary": "Re-read the live Cogito API Terms (June 1, 2026), Privacy Policy (July 8, 2026), DPA (June 1, 2026), AUP, enterprise and pricing pages on 2026-12-29. The no-training promise and service-necessity retention wording are unchanged. Evidence quotes are re-anchored to exact captured text; the research-use sentence in the privacy policy sits in a multi-column purpose table, so the gap quote uses the adjacent contiguous wording.",
+      "sourceUrl": "https://cogito.decart.ai/legal/terms.pdf",
+      "comparedTo": "2026-12-10",
+      "quotes": [
+        {
+          "label": "API Terms 2.3",
+          "text": "Decart.ai does not use Input or Output to train, fine-tune, or improve artificial\n         intelligence or machine learning models, and does not retain or use Input or Output for any other\n         commercial purpose, except as required by applicable law."
+        },
+        {
+          "label": "Privacy Policy: no training",
+          "text": "We do not\n       use Content and/or your Personal data to train our models."
+        },
+        {
+          "label": "DPA Annex I",
+          "text": "Personal Data shall be retained for\nas long as it is necessary to provide the Services or as is required by applicable law."
         }
       ]
     }

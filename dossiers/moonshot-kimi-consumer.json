@@ -1,7 +1,7 @@
 {
   "providerId": "moonshot-kimi-consumer",
-  "lastUpdated": "2026-12-11",
-  "summary": "Mainland-China users sit under Beijing Moonshot's policy effective 12 November 2026: input and output are used to optimise models once encrypted and de-identified, the opt-out is a customer-service request to support@moonshot.cn with identity verification and a current 1-5 business-day registration SLA, data stays in the PRC, and retention is 'only for the period necessary'. Users outside the mainland are on a separate regime run by NOVASCENT PRIVATE LIMITED (formerly MOONSHOT AI, Singapore), whose 5 November 2026 terms train by default with a prospective-only e-mail opt-out to membership@moonshot.ai, whose privacy policy names no storage country, and whose terms add SIAC arbitration, a class-action waiver, and a one-year claim deadline.",
+  "lastUpdated": "2026-12-29",
+  "summary": "Beijing Moonshot’s mainland policy took effect on 24 December 2026. It allows model improvement using encrypted, de-identified inputs and outputs. The mainland terms also license feedback for model optimization. The help centre says support@moonshot.cn registers opt-out requests within 1–5 business days. Moonshot verifies identity before stopping training. It stores personal information in mainland China without a fixed retention period. Outside mainland China, email membership@moonshot.ai to opt out of future training. The international terms do not require Moonshot to remove material used in earlier training cycles.",
   "keyPoints": [
     "On kimi.com, inputs and outputs are used to optimise models after encryption and de-identification.",
     "Opting out takes a customer-service request with identity verification, and there is no in-app training switch.",
@@ -14,7 +14,7 @@
     "address": "13/F, Building 1, JD Technology Building, No. 76 Zhichun Road, Haidian District, Beijing (kimi.com policy §11.3); 91 Bencoolen Street, #12-03 Sunshine Plaza, Singapore 189652 (Novascent, ACRA UEN 202326494K)",
     "parentEntity": "Beijing Moonshot Technology Co., Ltd. and affiliates; the Singapore entity is registered as NOVASCENT PRIVATE LIMITED with the former name MOONSHOT AI",
     "governingLaw": "PRC law for the mainland platform; Singapore law for the kimi.ai consumer Terms",
-    "disputeResolution": "SIAC arbitration in Singapore with class-action and jury-trial waivers for kimi.ai; no publicly readable dispute clause for kimi.com consumer accounts",
+    "disputeResolution": "Mainland China: negotiate first, then either party may sue in the court with jurisdiction where Beijing Moonshot is domiciled (§12.2). International: SIAC arbitration in Singapore with class-action and jury-trial waivers.",
     "euUkRep": "European Data Protection Office (EDPO), Dublin, named as the EU GDPR representative in the international policy; no UK representative is named",
     "privacyContact": "support@moonshot.cn (mainland China); governance@moonshot.ai (international Data Protection Officer)"
   },
@@ -24,17 +24,17 @@
       "url": "https://www.kimi.com/user/agreement/userPrivacy?version=v2",
       "role": "privacy",
       "fetchMethod": "browser",
-      "effectiveDate": "2026-11-12",
-      "retrieved": "2026-12-10",
+      "effectiveDate": "2026-12-24",
+      "retrieved": "2026-12-29",
       "status": "active",
-      "notes": "Version updated 2026-11-05, effective 2026-11-12. JS-rendered; served Chinese with Accept-Language zh-CN and English otherwise. Both versions have equal effect and the Chinese text prevails."
+      "notes": "Effective Date: December 24, 2026; Last Updated: December 17, 2026. English text served at the kimi.com URL; same policy on the /en/ path. Training on de-identified input/output to optimize models with an identity-verified customer-service opt-out; PRC storage; retention only as long as necessary for service purposes."
     },
     {
       "title": "第三方信息共享清单 (Third-Party Information Sharing List)",
       "url": "https://www.kimi.com/user/agreement/SDKSharing?version=v2",
       "role": "subprocessors",
       "fetchMethod": "browser",
-      "retrieved": "2026-12-10",
+      "retrieved": "2026-12-29",
       "status": "active",
       "notes": "23 SDK entries naming 20 distinct PRC entities, each with purpose, data categories, and the vendor's own privacy policy."
     },
@@ -43,7 +43,7 @@
       "url": "https://www.kimi.com/help/others/data-usage",
       "role": "faq",
       "fetchMethod": "browser",
-      "retrieved": "2026-12-11",
+      "retrieved": "2026-12-29",
       "status": "active",
       "notes": "States the training opt-out is account-level only, takes 1-5 business days after identity verification, covers both historical and future conversations, and names support@moonshot.cn as the mainland contact. Page metadata dateModified is 2026-12-08; re-read 2026-12-11."
     },
@@ -53,7 +53,7 @@
       "role": "terms",
       "fetchMethod": "browser",
       "effectiveDate": "2026-11-05",
-      "retrieved": "2026-12-10",
+      "retrieved": "2026-12-29",
       "status": "active",
       "notes": "Contracting party NOVASCENT PRIVATE LIMITED, a company registered in Singapore; §3 training licence with e-mail opt-out; §12 SIAC arbitration, class waiver, one-year limit."
     },
@@ -63,7 +63,7 @@
       "role": "privacy",
       "fetchMethod": "browser",
       "effectiveDate": "2026-11-25",
-      "retrieved": "2026-12-10",
+      "retrieved": "2026-12-29",
       "status": "active",
       "notes": "Last Updated 2026-11-25; same text as the Open Platform privacy page. Names no storage country and routes the training opt-out through the general contact section."
     },
@@ -77,20 +77,21 @@
       "notes": "Enterprise seats carry a data-security commitment; enterprise data is not used for model training."
     },
     {
-      "title": "Kimi 用户服务协议 (PRC app terms URL)",
-      "url": "https://www.kimi.com/user/agreement/userAgreement?version=v2",
+      "title": "Kimi Terms of Services (mainland China)",
+      "url": "https://www.kimi.com/user/agreement/modelUse?version=v2",
       "role": "terms",
-      "fetchMethod": "browser",
-      "retrieved": "2026-12-10",
-      "status": "dead",
-      "notes": "Redirects to the kimi.com homepage and serves no agreement text, so the mainland consumer terms are not publicly readable."
+      "fetchMethod": "html",
+      "retrieved": "2026-12-29",
+      "status": "active",
+      "notes": "Sections 5.3 and 12 cover model optimization, objections and disputes. The Chinese text prevails if the versions conflict.",
+      "effectiveDate": "2026-11-12"
     }
   ],
   "matrix": [
     {
       "label": "Kimi app and kimi.com (mainland China)",
       "processor": "Beijing Moonshot Technology Co., Ltd. (controller)",
-      "training": "On: input and output used to optimise models after encryption and strict de-identification; opt out by requesting customer service at support@moonshot.cn, with identity verification, a 1-5 business-day SLA and account-wide scope only",
+      "training": "On: input and output used to optimise models after encryption and strict de-identification; opt out by requesting customer service at support@moonshot.cn, with identity verification, a stated 1–5 business days for registration and account-wide scope only",
       "retention": "Only for the period necessary to achieve the service purpose; no fixed period; history and account deletion in-app",
       "zdr": "Not available",
       "hipaa": "Not available",
@@ -100,7 +101,7 @@
     {
       "label": "Kimi app and kimi.ai (outside mainland China)",
       "processor": "NOVASCENT PRIVATE LIMITED, Singapore (controller)",
-      "training": "On by default; opt-out by e-mail to membership@moonshot.ai, prospective only",
+      "training": "On by default. Email membership@moonshot.ai to opt out prospectively. Earlier training is unaffected.",
       "retention": "As long as necessary for the stated purposes; no fixed period; may retain as required or permitted by law after termination",
       "zdr": "Not available",
       "hipaa": "Not available",
@@ -110,7 +111,7 @@
     {
       "label": "Kimi Work, Kimi Code, Kimi Claw (consumer logins)",
       "processor": "Beijing Moonshot Technology Co., Ltd. / NOVASCENT PRIVATE LIMITED",
-      "training": "Same consumer defaults as the app; covered by the 12 November 2026 scope list",
+      "training": "Same consumer defaults as the app; covered by the 24 December 2026 scope list",
       "retention": "Same consumer policy; no separate commitment",
       "zdr": "Not available",
       "hipaa": "Not available",
@@ -155,18 +156,18 @@
     {
       "topic": "Mainland training is on by default with no in-product switch",
       "severity": "carve-out",
-      "summary": "The mainland policy says Moonshot will use input and output to optimise models once the data is encrypted and de-identified. The only exit is a request to customer service at support@moonshot.cn after identity verification, which the help centre says takes 1-5 business days and is account-wide only, with no per-conversation or per-file choice. The help centre's own wording is weaker than the policy's, saying the platform 'may' use conversations for training. The e-mail address in the row therefore belongs to the mainland customer-service route as well as being the structured 'email' channel; membership@moonshot.ai is the separate international opt-out.",
-      "quote": "在经安全加密技术处理、严格去标识化且无法重新识别特定个人的前提下，我们会将您输入输出的内容用来优化模型",
+      "summary": "The mainland policy (effective December 24, 2026, last updated December 17, 2026) says Moonshot will use input and output to optimise models once the data is encrypted and de-identified. The only exit is a request to customer service at support@moonshot.cn after identity verification, which the help centre says takes 1-5 business days and is account-wide only, with no per-conversation or per-file choice. The help centre's own wording is weaker than the policy's, saying the platform 'may' use conversations for training. The e-mail address in the row therefore belongs to the mainland customer-service route as well as being the structured 'email' channel; membership@moonshot.ai is the separate international opt-out.",
+      "quote": "On the premise that the information has been processed with secure encryption technology, strictly de-identified, and cannot be used to re-identify any specific individual, we will use the content you input and output to optimize our models, or use your access to and use of our products for data analysis, so as to enhance your service experience.",
       "contractSource": "https://www.kimi.com/user/agreement/userPrivacy?version=v2",
       "docSource": "https://www.kimi.com/help/others/data-usage"
     },
     {
       "topic": "Mainland retention has no fixed period",
       "severity": "gap",
-      "summary": "Both consumer policies retain data only as long as needed for stated purposes and give no maximum period, no deletion SLA for chat history, and no commitment that safety-flagged or backup copies are deleted on the same schedule as visible conversations.",
-      "quote": "除国家法律法规另有规定外，我们仅在为实现服务目的所必需的时间内保留您的个人信息。",
+      "summary": "Both consumer policies retain data only as long as needed for stated purposes and give no maximum period, no deletion SLA for chat history, and no commitment that safety-flagged or backup copies are deleted on the same schedule as visible conversations. The policy does say that when products or services cease operations it will notify users and anonymize or delete personal information within a reasonable period unless laws provide otherwise.",
+      "quote": "Unless otherwise provided by national laws and regulations, we retain your personal information only for the period necessary to achieve the service purposes.",
       "contractSource": "https://www.kimi.com/user/agreement/userPrivacy?version=v2",
-      "docSource": "https://www.kimi.ai/user/agreement/userPrivacy?version=v2"
+      "docSource": "https://www.kimi.com/user/agreement/en/userPrivacy?version=v2"
     },
     {
       "topic": "International policy treats ad-partner sharing as a sale of personal information",
@@ -176,10 +177,20 @@
       "docSource": "https://www.kimi.ai/user/agreement/userPrivacy?version=v2"
     },
     {
-      "topic": "Mainland consumer terms are not publicly readable",
+      "topic": "The training licence includes feedback",
+      "severity": "carve-out",
+      "summary": "Mainland Terms §5.3 cover feedback as well as inputs and outputs. The help centre describes an account-wide opt-out after identity verification. It does not offer a per-file or per-chat choice.",
+      "quote": "TO IMPROVE THE SERVICE, YOU GRANT US A FREE LICENSE TO USE YOUR INPUT, OUTPUT, AND FEEDBACK FOR MODEL OPTIMIZATION WITHIN THE SCOPE PERMITTED BY LAW. IF YOU DO NOT WISH YOUR CONTENT TO BE USED FOR MODEL TRAINING, PLEASE CONTACT US THROUGH THE CONTACT INFORMATION PROVIDED IN THIS AGREEMENT.",
+      "contractSource": "https://www.kimi.com/user/agreement/modelUse?version=v2",
+      "docSource": "https://www.kimi.com/help/others/data-usage"
+    },
+    {
+      "topic": "Third-party SDK sharing is listed but the policy leaves it to a separate list",
       "severity": "gap",
-      "summary": "The kimi.com agreement URL for the user terms redirects to the homepage, so the contract that sits above the mainland privacy policy cannot be checked. The privacy policy is the only public mainland document, and it does not state governing law, dispute resolution, or the contractual training licence.",
-      "contractSource": "https://www.kimi.com/user/agreement/userAgreement?version=v2"
+      "summary": "The mainland policy's sharing section says personal information may be shared with partners (including affiliates and other third parties) to enable API interfaces and software development kits (SDKs), and points readers to a separate Third-Party Information Sharing List for the specific third parties, purposes and methods. That list names SDKs such as WeChat login/share, push-notification and analytics SDKs that collect device identifiers and other information automatically, but no notice period or opt-out for SDK collection is published.",
+      "quote": "we may share your personal information with partners (including our affiliates and other third parties) to enable the normal use of functions such as API interfaces and software development kits (SDKs).",
+      "contractSource": "https://www.kimi.com/user/agreement/userPrivacy?version=v2",
+      "docSource": "https://www.kimi.com/user/agreement/SDKSharing?version=v2"
     }
   ],
   "subprocessors": {
@@ -258,6 +269,23 @@
         {
           "label": "Terms, §12 (eff. 2026-11-05)",
           "text": "shall be governed by and construed in accordance with the laws of Singapore"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-29",
+      "title": "Mainland Kimi privacy policy shows a December 24, 2026 effective date",
+      "summary": "The kimi.com privacy policy page now displays Effective Date: December 24, 2026 and Last Updated: December 17, 2026, and the same URL serves the English text (an English version is also at /user/agreement/en/userPrivacy?version=v2). Training on encrypted, strictly de-identified input and output, the identity-verified customer-service opt-out through support@moonshot.cn, PRC-only storage without separate consent, and open-ended retention are unchanged in substance. The old terms link redirects to the homepage. The modelUse page provides the mainland terms, including the training licence and contact route. The international terms confirm a prospective opt-out by email. The international privacy policy refers users to Contact Us.",
+      "sourceUrl": "https://www.kimi.com/user/agreement/userPrivacy?version=v2",
+      "comparedTo": "2026-12-11",
+      "quotes": [
+        {
+          "label": "Effective date",
+          "text": "Effective Date: December 24, 2026"
+        },
+        {
+          "label": "Training",
+          "text": "If you do not want your content to be used for model training, you may contact our customer service through the contact details set out in Section 11 of this Policy and make a request. After verifying your identity, we will stop using your content for model training."
         }
       ]
     }

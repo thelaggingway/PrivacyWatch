@@ -1,7 +1,7 @@
 {
   "providerId": "dekallm",
-  "lastUpdated": "2026-12-10",
-  "summary": "Deka LLM is Lintasarta's inference-as-a-service API on Cloudeka, run by PT Aplikanusa Lintasarta from data centres in Indonesia on Indonesian law. Its EULA page states that \"Customer data is never used to train models, is temporarily stored for operational purposes only, and is permanently deleted according to a defined schedule\", and adds that the retention policy follows Lintasarta's ISO/IEC 42001:2023 AI management system. The schedule itself is not published, and no zero-retention option is offered. Lintasarta's Responsible AI page guarantees that data processed by the LLM service remains within Indonesian jurisdiction and enforces a Zero-Access policy against staff reading customer data. The general Lintasarta privacy notice sets a 10-year archive retention and allows third parties to store personal data, which sits uneasily with the EULA's \"temporarily stored\" wording. Caution remains: no documented ZDR and no published day count.",
+  "lastUpdated": "2026-12-29",
+  "summary": "Deka LLM is an Indonesian API from PT Aplikanusa Lintasarta. The public EULA summary page's Scope of Work Deka LLM says customer data is never used to train models, is temporarily stored for operational purposes only, and is permanently deleted on a defined schedule governed by an ISO/IEC 42001:2023-certified AI management system, without giving a day count. The general Cloudeka PDP Notice sets a 10-year archive retention and allows third-party storage. Prompts and outputs are processed in Indonesia under Indonesian law and the PDP Law, as the Indonesian-language product page states; the Responsible AI page no longer carries the earlier jurisdiction and Zero-Access sentences. No ZDR is documented and a November 2025 source-code theft claim remains unverified.",
   "keyPoints": [
     "Deka LLM's Scope of Work says customer data is never used to train models.",
     "Customer data is temporarily stored for operational purposes and permanently deleted on a defined schedule whose duration is not published.",
@@ -24,7 +24,7 @@
       "url": "https://docs.cloudeka.ai/service-portal-ai/end-user-license-agreement",
       "role": "terms",
       "fetchMethod": "native-md",
-      "retrieved": "2026-12-10",
+      "retrieved": "2026-12-29",
       "status": "active",
       "notes": "Summary page for the in-portal EULA documents. The Scope Of Work Deka LLM section holds the no-training, temporary-storage and scheduled-deletion sentence and the ISO/IEC 42001 reference. No effective date is printed, and the full Scope of Work text is not published; the page points users to the Service Portal account menu."
     },
@@ -33,25 +33,25 @@
       "url": "https://www.cloudeka.id/products/deka-llm/",
       "role": "catalog",
       "fetchMethod": "html",
-      "retrieved": "2026-12-10",
+      "retrieved": "2026-12-29",
       "status": "active",
-      "notes": "States prompts and outputs are processed on Deka GPU in Lintasarta data centres in Indonesia, under Indonesian law and UU PDP. Contains no statement on training or retention."
+      "notes": "Indonesian-language product page: prompts and outputs are processed in Indonesia, on Deka GPU in Lintasarta data centres, under Indonesian law and the PDP Law (UU PDP)."
     },
     {
       "title": "Lintasarta Responsible AI Program",
       "url": "https://www.lintasarta.net/en/responsible-ai-program",
       "role": "other",
       "fetchMethod": "html",
-      "retrieved": "2026-12-10",
+      "retrieved": "2026-12-29",
       "status": "active",
-      "notes": "Dated August 2026. States that data processed by the LLM service and stored in customer instances remains within Indonesian jurisdiction, that a Zero-Access policy bars staff from reading customer data, and that Lintasarta holds ISO 27701 certification and runs an AIMS built on ISO/IEC 42001:2023. Policy statement, not a contract."
+      "notes": "August 2026 page: the AI management system is built on ISO/IEC 42001:2023; the earlier 'remains within Indonesian jurisdiction' and Zero-Access sentences were not present in the 29 December 2026 retrieval."
     },
     {
       "title": "Cloudeka Privacy Policy (English PDP Notice)",
       "url": "https://www.cloudeka.id/en/privacy-policy-2",
       "role": "privacy",
       "fetchMethod": "html",
-      "retrieved": "2026-12-10",
+      "retrieved": "2026-12-29",
       "status": "active",
       "notes": "The general Lintasarta PDP Notice for all Cloudeka services. Sets a 10-year data archive retention, lists purposes including maintaining and improving services, and says portions of personal data may be managed, processed and stored by third parties collaborating with Lintasarta. The former /privacy-policy-english URL now returns 404."
     },
@@ -60,7 +60,7 @@
       "url": "https://docs.cloudeka.ai/guideline-for-enterprise/deka-llm/model-catalog.md",
       "role": "catalog",
       "fetchMethod": "native-md",
-      "retrieved": "2026-12-10",
+      "retrieved": "2026-12-29",
       "status": "active",
       "notes": "Lists 17 catalog models from open-weight families (BAAI, Google Gemma, OpenAI gpt-oss, Meta Llama, Qwen, Z.ai) plus Indonesia-built Sahabat-AI, consistent with local hosting. The docs pages carry no training or retention statement."
     },
@@ -69,7 +69,7 @@
       "url": "https://dailydarkweb.net/cloudeka-allegedly-breached-with-source-code-and-system-files-stolen/",
       "role": "other",
       "fetchMethod": "html",
-      "retrieved": "2026-12-10",
+      "retrieved": "2026-12-29",
       "status": "active",
       "notes": "Dated November 24, 2025. Reports a threat actor's claim of source-code and system-file exfiltration. No confirmation, and nothing in the report establishes customer-data exposure. Kept as an unconfirmed incident."
     }
@@ -82,7 +82,7 @@
       "retention": "Scheduled but unpublished. The same sentence says data is \"permanently deleted according to a defined schedule\" and that the retention policy follows the ISO/IEC 42001-certified AI management system, but no day count is published in the EULA summary or the docs.",
       "zdr": "Not offered. Temporary operational storage with scheduled deletion is the documented default; no zero-retention option appears.",
       "hipaa": "No BAA published.",
-      "notes": "The EULA excludes model fine-tuning and on-premises infrastructure from the service, and pricing changes need 30 days' notice. Customer is responsible for API-key security.",
+      "notes": "The EULA excludes model fine-tuning and on-premises infrastructure from the service, and pricing changes need 30 days' notice. Customer is responsible for API-key security. The public page is an EULA summary; the full Scope of Work Deka LLM opens inside the Service Portal.",
       "sourceUrl": "https://docs.cloudeka.ai/service-portal-ai/end-user-license-agreement"
     },
     {
@@ -100,7 +100,7 @@
     {
       "topic": "The deletion schedule is referenced but not published",
       "severity": "undefined-term",
-      "summary": "The no-training promise is strong and unconditional, but the retention promise is circular: it says deletion follows \"a defined schedule\" and an ISO/IEC 42001-certified management system without giving a number. The EULA summary links the full Scope of Work only through the logged-in Service Portal.",
+      "summary": "The no-training promise is strong and unconditional, but the retention promise is circular: it says deletion follows \"a defined schedule\" and an ISO/IEC 42001-certified management system without giving a number. The full Scope of Work opens inside the logged-in Service Portal; the public page publishes only the summary.",
       "quote": "Customer data is never used to train models, is temporarily stored for operational purposes only, and is permanently deleted according to a defined schedule.",
       "contractSource": "https://docs.cloudeka.ai/service-portal-ai/end-user-license-agreement"
     },
@@ -122,9 +122,9 @@
     {
       "topic": "Indonesia-only processing is stated on pages, not in the reachable contract",
       "severity": "gap",
-      "summary": "The product page and Lintasarta's Responsible AI page both place prompts and outputs in Indonesia under Indonesian law, and the Responsible AI page adds a Zero-Access policy against staff reading customer data. The EULA summary that holds the no-training sentence does not repeat the location or the Zero-Access policy, and the full Scope of Work is behind login, so the location promise is not in a document a buyer can read before signing.",
-      "quote": "In the AI context, the Company guarantees that all data processed by the LLM service and stored within customer instances remains within Indonesian jurisdiction.",
-      "contractSource": "https://www.lintasarta.net/en/responsible-ai-program",
+      "summary": "The Indonesian-language product page places prompts and outputs in Indonesia on Deka GPU in Lintasarta data centres under Indonesian law and the PDP Law. The EULA summary that holds the no-training sentence does not repeat the location, and Lintasarta's Responsible AI page no longer contains the earlier 'remains within Indonesian jurisdiction' and Zero-Access sentences, so the location promise rests on the product page, not on the reachable contract.",
+      "quote": "Prompt dan output diproses di Indonesia, ditagih per token dalam Rupiah.",
+      "contractSource": "https://www.cloudeka.id/products/deka-llm/",
       "docSource": "https://docs.cloudeka.ai/service-portal-ai/end-user-license-agreement"
     }
   ],
@@ -174,6 +174,23 @@
         {
           "label": "Retention",
           "text": "Our data archive retention policy—which is 10 (ten) years—or upon Your request"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-29",
+      "title": "Lintasarta Responsible AI page no longer carries the jurisdiction and Zero-Access sentences; location now sourced to the Indonesian product page",
+      "summary": "The Lintasarta Responsible AI Program page (August 2026) now describes the AIMS as built on ISO/IEC 42001:2023 but no longer contains the English sentences that data processed by the LLM service remains within Indonesian jurisdiction and that a Zero-Access policy bars staff from reading customer data. The Cloudeka product page now says in Indonesian that prompts and outputs are processed in Indonesia, on Deka GPU in Lintasarta data centres, under Indonesian law and the PDP Law. The EULA summary's no-training and defined-schedule deletion sentences and the PDP Notice's 10-year archive retention are unchanged.",
+      "sourceUrl": "https://www.lintasarta.net/en/responsible-ai-program",
+      "comparedTo": "2026-12-10",
+      "quotes": [
+        {
+          "label": "Responsible AI Program — AIMS",
+          "text": "an Artificial Intelligence Management System (AIMS) built on ISO/IEC 42001:2023"
+        },
+        {
+          "label": "Product page — processing location",
+          "text": "Prompt dan output diproses di Indonesia, ditagih per token dalam Rupiah."
         }
       ]
     }

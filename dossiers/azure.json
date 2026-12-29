@@ -1,11 +1,11 @@
 {
   "providerId": "azure",
-  "lastUpdated": "2026-12-10",
-  "summary": "The Azure row covers Models sold by Azure, which now means every Azure OpenAI model plus Microsoft's own models and Azure-sold collections from Cohere, DeepSeek, Meta, Mistral and xAI. Microsoft is the processor for that whole family, prompts never reach the model provider, and the abuse-monitoring store is the only retention Microsoft documents. Two December 2026 changes matter. Modified abuse monitoring, the only route to zero retention, will not be available for models released on or after 1 November 2026 and Microsoft has not published what replaces it. And the same catalog now contains Anthropic Claude, where Anthropic is the seller and an independent processor and one deployment option processes prompts on Anthropic's own infrastructure, outside Azure and outside the chosen geography. Training stays off for the Azure-sold family and the rating stays Clean.",
+  "lastUpdated": "2026-12-29",
+  "summary": "The Azure row covers Models sold by Azure, which now means every Azure OpenAI model plus Microsoft's own models and Azure-sold collections from Cohere, DeepSeek, Meta, Mistral and xAI. Microsoft is the processor for that whole family, prompts never reach the model provider, and the abuse-monitoring store is the only retention Microsoft documents. Two December 2026 changes matter. Modified abuse monitoring, the only route to zero retention, will not be available for models first made available on or after January 15, 2027 (moved from November 1, 2026 on the December 15 page update), and Microsoft still has not published what replaces it; existing approvals continue for models made available before January 15, 2027. And the same catalog contains Anthropic Claude, where Anthropic is the seller and an independent processor and one deployment option processes prompts on Anthropic's own infrastructure, outside Azure and outside the chosen geography. Training stays off for the Azure-sold family and the rating stays Clean.",
   "keyPoints": [
     "Prompts, completions and training data on Models sold by Azure are not used to train foundation models without your permission or instruction.",
     "Inference is stateless; flagged content for human abuse review is stored in the resource's geography with no stated period.",
-    "Modified abuse monitoring is the only documented ZDR path, and it will not be available for models released on or after Nov 1, 2026.",
+    "Modified abuse monitoring is the only documented ZDR path, and it will not be available for models first made available on or after Jan 15, 2027.",
     "Microsoft has published no replacement, and Claude hosted on Anthropic infrastructure can process data outside Azure and the chosen geography."
   ],
   "corporate": {
@@ -23,27 +23,27 @@
       "url": "https://learn.microsoft.com/en-us/legal/cognitive-services/openai/data-privacy",
       "role": "privacy",
       "fetchMethod": "native-md",
-      "retrieved": "2026-12-10",
+      "retrieved": "2026-12-29",
       "status": "active",
-      "notes": "Canonical URL still serves the page, now scoped to Models sold by Azure. Change log entry 17 November 2026 covers the Modified Abuse Monitoring programme; no retention period is stated for the abuse-monitoring store."
+      "notes": "Page last updated 2026-12-15. Canonical URL redirects to /azure/foundry/responsible-ai/openai/data-privacy. Change log shows 15 December 2026: 'Added information about data processing and updates to the Modified Abuse Monitoring program'; cutoff is January 15, 2027. No retention period is stated for the abuse-monitoring store."
     },
     {
       "title": "Abuse monitoring for Foundry Models sold by Azure",
       "url": "https://learn.microsoft.com/en-us/azure/ai-foundry/openai/concepts/abuse-monitoring",
       "role": "retention",
       "fetchMethod": "native-md",
-      "retrieved": "2026-12-10",
+      "retrieved": "2026-12-29",
       "status": "active",
-      "notes": "Automated review by default, human review only where confidence thresholds are missed or systems are unavailable; modified abuse monitoring requires Limited Access eligibility."
+      "notes": "Automated review by default, human review only where confidence thresholds are missed or systems are unavailable; modified abuse monitoring requires Limited Access eligibility and now references the January 15, 2027 cutoff."
     },
     {
       "title": "Limited access to Azure OpenAI in Microsoft Foundry Models",
       "url": "https://learn.microsoft.com/en-us/legal/cognitive-services/openai/limited-access",
       "role": "other",
       "fetchMethod": "native-md",
-      "retrieved": "2026-12-10",
+      "retrieved": "2026-12-29",
       "status": "active",
-      "notes": "Managed customers or eligible programmes only for modified abuse monitoring; repeats the 1 November 2026 sunset for new models."
+      "notes": "Managed customers or eligible programmes only for modified abuse monitoring; now repeats the January 15, 2027 cutoff for models first made available then."
     },
     {
       "title": "Data, privacy, and security for use of Anthropic Claude models in Microsoft Foundry",
@@ -107,16 +107,16 @@
       "effectiveDate": "2026-11-01",
       "retrieved": "2026-12-10",
       "status": "active",
-      "notes": "November 2026 edition downloaded through the licensing site in a browser session, then extracted from the DOCX. Adds 30-day notice for AI subprocessors with a six-month disable option."
+      "notes": "The November 2026 DOCX was read on December 10. The December 29 sweep reached the licensing page but did not extract the agreement. Check the current download before relying on its AI subprocessor notice or preview exceptions."
     },
     {
       "title": "Microsoft Online Services Subprocessors",
       "url": "https://api.servicetrust.microsoft.com/api/v2/downloadDocuments/115f1cb5-7f7b-4a5e-838d-df6d03c84dda",
       "role": "subprocessors",
       "fetchMethod": "html",
-      "retrieved": "2026-12-10",
+      "retrieved": "2026-12-29",
       "status": "active",
-      "notes": "PDF dated 10 September 2026. Section 3 is a dedicated Artificial Intelligence Subprocessors list naming Anthropic, GitHub, Fireworks AI, OpenAI OpCo and SpaceXAI."
+      "notes": "Section 3 of the September 10 list names Anthropic, GitHub, Fireworks AI, OpenAI OpCo and SpaceXAI. This list spans Microsoft Online Services. It does not establish which company receives an individual Azure request."
     },
     {
       "title": "Microsoft Customer Agreement",
@@ -143,7 +143,7 @@
       "processor": "Microsoft (processor under the Microsoft DPA)",
       "training": "Off. Prompts, completions, embeddings and training data are not used to train foundation models without permission or instruction.",
       "retention": "Stateless inference. Flagged content may be stored for human abuse review in the resource geography; no period is stated.",
-      "zdr": "Modified abuse monitoring by approval only, and only for models made available before 1 November 2026",
+      "zdr": "Modified abuse monitoring by approval only, and only for models made available before 15 January 2027",
       "hipaa": "BAA included through the customer agreement for in-scope services",
       "notes": "Responses API, Assistants threads, stored completions and fine-tuning data persist in the customer's resource and can be deleted by the customer.",
       "sourceUrl": "https://learn.microsoft.com/en-us/legal/cognitive-services/openai/data-privacy"
@@ -213,8 +213,8 @@
     {
       "topic": "Modified abuse monitoring is being withdrawn for new models",
       "severity": "carve-out",
-      "summary": "The only documented route to zero retention stops applying to models released on or after 1 November 2026, on a date Microsoft has not announced, and it will be withdrawn even from customers who already hold an approval. Microsoft says those models move to an updated approach to retention, access and safety monitoring without publishing that approach, so a customer planning a sensitive workload cannot tell today what will apply.",
-      "quote": "For models made available on or after November 1, 2026, Modified Abuse Monitoring will no longer be available, beginning on a future date to be announced.",
+      "summary": "The only documented route to zero retention stops applying to models first made available on or after January 15, 2027, a date Microsoft moved from November 1, 2026 in its December 15 update, and it will be withdrawn even from customers who already hold an approval. Microsoft says those models move to an updated approach to retention, access and safety monitoring without publishing that approach, so a customer planning a sensitive workload cannot tell today what will apply. Existing approvals keep working for models made available before January 15, 2027.",
+      "quote": "For models first made available on or after January 15, 2027, Modified Abuse Monitoring will no longer be available. From that date, these models will be subject to Microsoft’s updated approach to data retention, access, and safety monitoring, including for customers with an existing Modified Abuse Monitoring approval.",
       "contractSource": "https://learn.microsoft.com/en-us/legal/cognitive-services/openai/limited-access",
       "docSource": "https://learn.microsoft.com/en-us/legal/cognitive-services/openai/data-privacy"
     },
@@ -308,6 +308,27 @@
         {
           "label": "New AI subprocessor",
           "text": "SpaceXAI, LLC Added SpaceXAI, LLC to the “Artificial Intelligence Subprocessors” category."
+        }
+      ]
+    },
+    {
+      "date": "2026-12-29",
+      "title": "Modified Abuse Monitoring cutoff moves to January 15, 2027",
+      "summary": "Against the 2026-12-10 dossier: Microsoft moved the Modified Abuse Monitoring sunset for new models from November 1, 2026 to January 15, 2027 on the data-privacy, limited-access and abuse-monitoring pages; the data-privacy page was updated December 15, 2026. Existing approvals continue for models made available before January 15, 2027, and models from that date move to Microsoft's still-unnamed updated approach. Training stays off and the rating stays Clean. The DPA document itself and the ServiceTrust subprocessor PDF were not re-fetched on 2026-12-29 (the licensing URL is an index page and the ServiceTrust download errored), so those 2026-12-10 findings are preserved but not newly re-confirmed.",
+      "sourceUrl": "https://learn.microsoft.com/en-us/legal/cognitive-services/openai/data-privacy",
+      "comparedTo": "providers.json sourceDate 2026-12-10",
+      "quotes": [
+        {
+          "label": "Approval survives for older models",
+          "text": "Modified Abuse Monitoring will continue to apply to models made available before January 15, 2027 for customers with an existing approval, with no change to the functionality provided under that approval."
+        },
+        {
+          "label": "Sunset for newer models",
+          "text": "For models first made available on or after January 15, 2027, Modified Abuse Monitoring will no longer be available. From that date, these models will be subject to Microsoft’s updated approach to data retention, access, and safety monitoring, including for customers with an existing Modified Abuse Monitoring approval."
+        },
+        {
+          "label": "Automated review remains",
+          "text": "However, automated review may still be conducted, leveraging algorithms including AI models that review prompts and completions at the time provided or generated, as applicable."
         }
       ]
     }

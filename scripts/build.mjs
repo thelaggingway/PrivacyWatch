@@ -4,6 +4,7 @@ import path from 'path';
 import { fileURLToPath } from 'url';
 import { buildManifest } from './lib/manifest.mjs';
 import { logoMap } from './lib/logos.mjs';
+import { evidenceCues } from './lib/evidence.mjs';
 import { renderBrief, renderSitemap, SITE } from './lib/briefs.mjs';
 import { homeSeo, renderHome, renderNotFound, renderLlmsTxt, renderBriefMarkdown } from './lib/site.mjs';
 import { loadDossiers } from './lib/dossiers.mjs';
@@ -48,14 +49,17 @@ function copyDir(src, dest) {
 fs.rmSync(dist, { recursive: true, force: true });
 fs.mkdirSync(dist, { recursive: true });
 
-function injectLogoMap(html) {
+const dataset = JSON.parse(fs.readFileSync(path.join(root, 'providers.json'), 'utf-8'));
+function injectComparisonData(html) {
+  const cues = Object.fromEntries(dataset.providers.map(p => [p.id, evidenceCues(p.id)]));
   const json = JSON.stringify(logoMap());
   const needle = /const LOGO_MAP = \/\*LOGO_MAP\*\/[\s\S]*?;/;
   if (!needle.test(html)) {
     console.error('Failed to inject LOGO_MAP into compare.html (marker missing)');
     process.exit(1);
   }
-  return html.replace(needle, `const LOGO_MAP = /*LOGO_MAP*/ ${json};`);
+  return html.replace(needle, `const LOGO_MAP = /*LOGO_MAP*/ ${json};`)
+    .replace('/*EVIDENCE_CUES*/ {}', () => JSON.stringify(cues).replace(/</g, '\\u003c'));
 }
 
 for (const file of FILES) {
@@ -65,7 +69,7 @@ for (const file of FILES) {
     process.exit(1);
   }
   if (file === 'compare.html') {
-    fs.writeFileSync(path.join(dist, file), injectLogoMap(fs.readFileSync(src, 'utf-8')));
+    fs.writeFileSync(path.join(dist, file), injectComparisonData(fs.readFileSync(src, 'utf-8')));
   } else {
     fs.copyFileSync(src, path.join(dist, file));
   }
@@ -81,7 +85,6 @@ for (const dir of DIRS) {
 }
 
 // OpenAPI spec carries the dataset version.
-const dataset = JSON.parse(fs.readFileSync(path.join(root, 'providers.json'), 'utf-8'));
 const specPath = path.join(dist, 'api', 'v1', 'openapi.json');
 const spec = JSON.parse(fs.readFileSync(specPath, 'utf-8'));
 spec.info.version = dataset.meta.version;

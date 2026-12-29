@@ -1,7 +1,7 @@
 {
   "providerId": "minimax-code-cn",
-  "lastUpdated": "2026-12-10",
-  "summary": "MiniMax Code is the China-mainland agent and chat product that hailuo.ai now redirects to, operated by 上海稀宇科技有限公司 (Shanghai Xiyu Technology) under PRC law. Its Privacy Policy (updated December 3, effective December 10, 2026) says de-identified inputs, outputs and behaviour data may be used for model training, and the only way to withdraw is to write to the contact channel in section 7; there is no in-app switch. Personal information is stored in the PRC and kept for the period necessary to provide the service. Agent runs collect uploaded and created files, shell commands and their output, code and execution logs, and neither the policy nor the embedded data-processing clause sets a retention limit for that task data. The terms grant MiniMax and its affiliates a free worldwide right to use inputs and outputs for product improvement and brand promotion. The third-party sharing list the policy links to returns a 404. High Risk: default training with an email-only withdrawal and China-only storage, the same combination as the Kimi China app.",
+  "lastUpdated": "2026-12-29",
+  "summary": "MiniMax Code is the China-mainland agent and chat product that hailuo.ai now redirects to, operated by 上海稀宇科技有限公司 (Shanghai Xiyu Technology) under PRC law. Its Privacy Policy (updated December 3, effective December 10, 2026) says de-identified inputs, outputs and behaviour data may be used for model training, and the only way to withdraw is to write to the contact channel in section 7; there is no in-app switch. Personal information is stored in the PRC and kept for the period necessary to provide the service. Agent runs collect uploaded and created files, shell commands and their output, code and execution logs, and neither the policy nor the embedded data-processing clause sets a retention limit for that task data. The terms grant MiniMax and its affiliates a free worldwide right to use inputs and outputs for product improvement and brand promotion. The mobile sharing list names SDK providers, but does not say who reviews submitted content. High Risk: default training with an email-only withdrawal and China-only storage, the same combination as the Kimi China app.",
   "keyPoints": [
     "MiniMax Code may use de-identified inputs, outputs and behaviour data for model training by default.",
     "Withdrawal is only through the contact channel in section 7, with no in-app switch.",
@@ -40,13 +40,13 @@
       "notes": "Updated November 6, effective November 13, 2026. The 数据处理 clause, which the privacy policy calls the DPA, makes MiniMax the commissioned processor for Agent task data."
     },
     {
-      "title": "第三方信息共享清单 (Third-party sharing list)",
-      "url": "https://agent.minimax.cn/doc/third-party-list.html",
-      "role": "subprocessors",
+      "title": "第三方信息共享清单 (Android and iOS SDKs)",
+      "url": "https://code.minimax.cn/doc/zh/third-party-list.html",
+      "role": "other",
       "fetchMethod": "html",
-      "retrieved": "2026-12-10",
-      "status": "dead",
-      "notes": "Linked from Privacy Policy 2.1.1(4); returns HTTP 404."
+      "retrieved": "2026-12-29",
+      "status": "active",
+      "notes": "The Code site lists analytics, login, payment and other mobile integrations. It does not identify who moderates prompts."
     },
     {
       "title": "Hailuo AI Privacy Policy (international counterpart)",
@@ -133,12 +133,12 @@
       "contractSource": "https://agent.minimax.cn/doc/terms-of-service.html"
     },
     {
-      "topic": "Content shared with moderation vendors; named list unreachable",
+      "topic": "Content moderation recipients remain unnamed",
       "severity": "gap",
-      "summary": "The policy shares input and published content with third-party content-moderation vendors and refers readers to a third-party sharing list for names. That list returns a 404, so no recipient can be identified.",
+      "summary": "The policy allows external moderators to receive submitted and published content. The Android and iOS sharing list names services such as Umeng analytics and Alipay payments. It does not establish that either receives prompts for moderation.",
       "quote": "我们可能会向委托的第三方内容审核服务商共享您在本产品中输入、发布的信息内容。",
       "contractSource": "https://agent.minimax.cn/doc/privacy-policy.html",
-      "docSource": "https://agent.minimax.cn/doc/third-party-list.html"
+      "docSource": "https://code.minimax.cn/doc/zh/third-party-list.html"
     },
     {
       "topic": "No deletion promise for face data",
@@ -151,7 +151,7 @@
   ],
   "subprocessors": {
     "listType": "silent",
-    "summary": "The policy names partner categories (content-moderation vendors, advertising and analytics partners, third-party SDK providers) and links a 第三方信息共享清单 for names, but that page returns 404, so no vendor is identifiable. The data-processing clause names no subprocessors and gives no notice period."
+    "summary": "The mobile SDK directory is not a processor register for agent tasks. The reviewed documents do not name content moderators or give a subprocessor change notice period."
   },
   "changelog": [
     {

@@ -15,6 +15,34 @@ const meta = { lastUpdated: dataset.meta.lastUpdated, version: dataset.meta.vers
 const intro = fs.readFileSync(path.join(root, 'llms-intro.md'), 'utf-8');
 const dossiers = loadDossiers(root);
 
+test('the directory and both brief formats cover all four questions for each product', () => {
+  const home = renderHome(rows, meta);
+  for (const row of rows) {
+    const chip = home.split(`class="chip" href="/p/${row.id}"`)[1].split('</a>')[0];
+    const html = renderBrief(row, meta, dossiers.get(row.id));
+    const md = renderBriefMarkdown(row, meta, dossiers.get(row.id));
+    for (const field of ['training', 'retention', 'zdr', 'location']) {
+      assert.ok(chip.includes(`data-field="${field}"`), `${row.id} ${field}`);
+      assert.ok(html.includes(`id="${field}-evidence"`));
+      assert.ok(md.includes(`### ${field.toUpperCase() === 'ZDR' ? 'Zero data retention' : field[0].toUpperCase() + field.slice(1)} · `));
+    }
+    assert.ok(!md.includes('Not reviewed'), row.id);
+  }
+});
+
+test('training assessments follow the product and cite both sides of a dispute', () => {
+  const off = rows.find(r => r.id === 'cursor-privacy-off');
+  const sibling = rows.find(r => r.name === off.name && r.id !== off.id);
+  assert.ok(!renderBrief(sibling, meta).includes('Conflicting evidence'));
+  for (const text of [renderBrief(off, meta), renderBriefMarkdown(off, meta)]) {
+    const section = text.split('Evidence by topic').at(-1).split(/<\/section>|\n## /)[0];
+    assert.ok(section.includes('Conflicting evidence'));
+    assert.ok(section.includes('https://cursor.com/data-use'));
+    assert.ok(section.includes('https://cursor.com/terms-of-service'));
+  }
+  assert.throws(() => renderBrief({...off, evidence: []}, meta), /citation/);
+});
+
 const ldBlocks = (html) => [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map((m) => JSON.parse(m[1]));
 
 test('home page lists every provider and links every surface without running JavaScript', () => {
@@ -47,6 +75,9 @@ test('llms.txt follows the spec order and links a Markdown brief for every surfa
     const link = `](${SITE}/p/${row.id}.md)`;
     const hits = lines.filter((l) => l.includes(link));
     assert.equal(hits.length, 1, `${row.id}: expected exactly one llms.txt entry`);
+    if (row.zdr.status === 'partial' && row.zdr.access === 'default') {
+      assert.ok(hits[0].includes(row.zdr.label), `${row.id}: missing ZDR limits`);
+    }
     assert.ok(lines.indexOf(hits[0]) > firstH2, `${row.id}: entry must sit in an H2 file-list section`);
   }
 });

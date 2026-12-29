@@ -1,12 +1,12 @@
 {
   "providerId": "meta-ai-consumer",
-  "lastUpdated": "2026-12-10",
-  "summary": "Meta AI in its own app and across Facebook, Instagram, WhatsApp and Messenger lists interactions among the data used for training and publishes no training toggle or default setting. Meta's Transparency Center lists people's interactions with AI features among the data used to develop and improve AI at Meta, Privacy Center says interactions can be used to train AI models, and the controls offered are export, public-vibe removal and deletion. Retention has no fixed period, the AI Terms warn that deleting messages or an account may not remove Meta's copy, and conversations can be reviewed manually by people. EU and UK users have a forward-looking objection route; other regions have no published equivalent. Meta names the United States, Ireland, Denmark and Sweden among processing locations. The rating is High Risk: training is on with no self-serve opt-out.",
+  "lastUpdated": "2026-12-29",
+  "summary": "Meta AI in its own app and across Facebook, Instagram, WhatsApp and Messenger lists interactions among the data used for training and publishes no training toggle or default setting. Meta's Transparency Center lists people's interactions with AI features among the data used to develop and improve AI at Meta, Privacy Center says interactions can be used to train AI models, and the controls offered are export, public-vibe removal and deletion. Retention has no fixed period, the AI Terms warn that deleting messages or an account may not remove Meta's copy, and conversations can be reviewed manually by people. EU and UK users have a forward-looking objection route; other regions have no published equivalent. Meta’s Privacy Policy describes transfers, storage and processing across borders including from and to the United States and other countries, with no consumer residency control. The rating is High Risk: training is on with no self-serve opt-out.",
   "keyPoints": [
     "Meta AI lists interactions with its features as data used for training AI at Meta and publishes no training toggle.",
     "It keeps information case by case for as long as needed, with no fixed period, and deleting chats or an account may not remove Meta's copy.",
     "No consumer zero data retention is offered; Private Processing makes some chats unreadable to Meta but is not a retention control.",
-    "Meta names the United States, Ireland, Denmark and Sweden among processing locations, and EU and UK users have a forward-looking objection route."
+    "Meta’s policies describe transfers to the United States and other countries, and EU and UK users have a forward-looking objection route."
   ],
   "corporate": {
     "entity": "Meta Platforms, Inc.",
@@ -56,7 +56,7 @@
       "effectiveDate": "2026-07-23",
       "retrieved": "2026-12-10",
       "status": "active",
-      "notes": "Effective July 23, 2026. Covers AI at Meta, sets case-by-case retention, and names the United States, Ireland, Denmark and Sweden among data-centre locations."
+      "notes": "Effective July 23, 2026. Covers AI at Meta, sets case-by-case retention, and describes transfers, storage and processing including from and to the United States and other countries; no specific data-centre countries are named on the live page."
     },
     {
       "title": "AI at Meta: transparency about training data",
@@ -159,7 +159,7 @@
       "fetchMethod": "keenable",
       "retrieved": "2026-12-10",
       "status": "active",
-      "notes": "Supplies the governing law, exclusive court forum and dispute clause that the AI Terms incorporate by reference."
+      "notes": "Supplies the governing law, exclusive court forum and dispute clause that the AI Terms incorporate by reference, and carries the 90-day content deletion and backup removal clauses cited by the row."
     },
     {
       "title": "What are the Meta Products",
@@ -285,7 +285,7 @@
       "topic": "No training toggle for Meta AI",
       "severity": "gap",
       "summary": "The Meta AI help page offers export, removal of public vibes and deletion of chats and media. The Privacy Center offers export and correction. Neither publishes a setting that stops interactions being used for training, unlike the separate Muse agent, which has a Help improve our AI models toggle.",
-      "quote": "From here, you can export your information, remove all public vibes, or delete all chats and media.",
+      "quote": "You're in control of your information on the Meta AI and Vibes apps and websites. You can manage your information in your settings.",
       "contractSource": "https://www.meta.com/help/artificial-intelligence/1771195753735844",
       "docSource": "https://www.facebook.com/privacy/dialog/your-interactions-with-ai-features/"
     },
@@ -301,7 +301,7 @@
       "topic": "The objection route exists only in some countries and looks forward",
       "severity": "carve-out",
       "summary": "EU and UK users can object to their interactions and public information being used to develop AI at Meta in future. Meta scopes the objection to the logged-in account and any accounts in the same Accounts Center. No equivalent self-serve route is published for users outside those regions, and the objection does not withdraw data already used.",
-      "quote": "you may be able to submit an objection request. This may include the right to object to your interactions with features that are part of AI at Meta and the public information you’ve shared on Meta Products being used to develop and improve AI at Meta in the future",
+      "quote": "If you use Meta Company Products, in certain countries, you may be able to submit an objection request. This may include the right to object to your interactions with features that are part of AI at Meta and the public information that you've shared on Meta Products being used to develop and improve",
       "contractSource": "https://www.facebook.com/legal/ai-terms",
       "docSource": "https://www.meta.com/help/superintelligence/4532990443643263"
     },
@@ -341,6 +341,31 @@
     "summary": "Meta does not publish a consumer subprocessor list for Meta AI. The Model API subprocessor page covers commercial API processing only and does not describe the vendors behind Meta AI in the consumer apps. The Privacy Policy says information is shared with partners, vendors, service providers and other third parties without naming them."
   },
   "changelog": [
+    {
+      "date": "2026-12-29",
+      "title": "Location narrowed to US + global and stale quotes refreshed",
+      "summary": "The 2026-12-29 live Privacy Policy no longer lists Ireland, Denmark or Sweden as data-centre locations, so the location row, evidence citations and key points now say US + global based on the policy’s transfers across borders and the Terms’ worldwide data centres. The 90-day content-deletion and backup clauses moved from the Privacy Policy citation to the Terms where they appear live, and Help Center/WhatsApp objection quotes were replaced with exact live text. No training toggle, case-by-case retention, no ZDR and High Risk rating unchanged.",
+      "sourceUrl": "https://www.facebook.com/terms",
+      "comparedTo": "2026-12-10",
+      "quotes": [
+        {
+          "label": "Deletion window",
+          "text": "It may take up to 90 days to delete content after we begin the account deletion process or receive a content deletion request."
+        },
+        {
+          "label": "Backup removal",
+          "text": "After the content is deleted, it may take us up to another 90 days to remove it from backups and disaster recovery systems."
+        },
+        {
+          "label": "Transfer location",
+          "text": "Transferring, storing or processing your information across borders, including from and to the United States and other countries"
+        },
+        {
+          "label": "WhatsApp read scope",
+          "text": "Only messages that mention **@Meta AI**, or that people choose to share with **Meta AI**, can be read by Meta."
+        }
+      ]
+    },
     {
       "date": "2026-12-10",
       "title": "Consumer Meta AI separated from the Model API row",

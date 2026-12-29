@@ -1,12 +1,12 @@
 {
   "providerId": "deepgram",
-  "lastUpdated": "2026-12-10",
-  "summary": "Deepgram's binding Terms were last updated August 6, 2026 and still license all Input and Output for service improvement, product development and model training. The API opt-out is a documented per-request flag, and the Your Data page calls the resulting state zero data retention; Saga users get a settings toggle for new content. What the default does is different: MIP requests are retained to improve models, no document states how long, retained data may be processed outside the chosen region, and request metadata plus summarized usage continue after the content is gone. Regional endpoints add a real residency boundary, but a full in-region guarantee needs both a regional host and mip_opt_out=true, while account and billing metadata always sit in the US. The global endpoint currently processes in the US and may move outside it after January 31, 2027. The subprocessor page also discloses occasional benchmarking by peer speech-recognition providers, with MIP opt-out or a restrictive DPA as the exits. Caution remains the right rating: the training default is on and default retention is unbounded, while the opt-out is clear, self-serve per request and backed by a documented ZDR statement, so neither High Risk nor Guarded is supported.",
+  "lastUpdated": "2026-12-29",
+  "summary": "Deepgram's binding Terms were last updated August 6, 2026 and still license all Input and Output for service improvement, product development and model training. The API opt-out is a documented per-request flag, and the Your Data page explicitly says opting out gives zero data retention for content; Saga users get a settings toggle for new content. Default MIP requests are retained with no published duration (Your Data table: 'Retained to improve our models'), retained data may be processed outside the chosen region, and request metadata/usage logs stay retrievable 90 days while summarized usage continues (they do not contain audio, text or transcripts). The old claim that account-wide opt-out can be enforced by contacting Deepgram is absent from all reviewed pages and was removed. Your Data adds that regional endpoints fail rather than fall back, stops routine offshore administrative access but not foreign legal process, and that self-hosted or Deepgram Dedicated keep keys, logs and retention in customer infrastructure. The MIP page confirms participation is voluntary while default participation and opt-out remain in Your Data/Terms; only data included through MIP is used in future training. The subprocessor page confirms peer benchmarking under confidentiality/data-protection controls with MIP opt-out or a DPA limiting core delivery as exits. Caution remains: training default is on and default retention is unbounded, while opt-out is clear, self-serve per request and backed by documented content ZDR.",
   "keyPoints": [
     "Deepgram's Terms license Content to improve services and train models by default; that licence is perpetual and survives termination.",
-    "Default Model Improvement Program requests are retained with no published duration; mip_opt_out per request opts out of training.",
-    "mip_opt_out gives zero data retention for content after the response, but request metadata and usage logs stay retrievable for 90 days.",
-    "Regional endpoints cover US, EU, AU and IN; a full in-region guarantee also needs mip_opt_out, and billing metadata stays in the United States."
+    "Default MIP requests are retained with no published duration; mip_opt_out per request opts out of training and gives documented content ZDR after the response.",
+    "Opted-out content is not stored after the response (retained only while processing); metadata/logs last 90 days and exclude audio, text and transcripts.",
+    "Regional endpoints (US, EU, AU, IN) fail rather than fall back; full residency also needs mip_opt_out, billing metadata stays US, and self-hosted is available."
   ],
   "corporate": {
     "entity": "Deepgram, Inc.",
@@ -25,9 +25,9 @@
       "role": "terms",
       "fetchMethod": "html",
       "effectiveDate": "2026-08-06",
-      "retrieved": "2026-12-10",
+      "retrieved": "2026-12-29",
       "status": "active",
-      "notes": "Tool: curl with local HTML-to-text extraction. The page states 'Last Updated: August 6, 2026'. Sections 3.2 and 3.3 set the training licence and opt-out; §3.6 requires a BAA before PHI; §§11–12 set California law and individual arbitration."
+      "notes": "The page states 'Last Updated: August 6, 2026'. Sections 3.2 and 3.3 set the training licence and opt-out; §3.6 requires a BAA before PHI; §§11–12 set California law and individual arbitration. Reviewed 2026-12-29."
     },
     {
       "title": "Privacy Notice",
@@ -35,27 +35,27 @@
       "role": "privacy",
       "fetchMethod": "html",
       "effectiveDate": "2026-11-05",
-      "retrieved": "2026-12-10",
+      "retrieved": "2026-12-29",
       "status": "active",
-      "notes": "Tool: curl with local HTML-to-text extraction. The page states 'Last Updated: November 5, 2026'. It is a controller notice: Deepgram says it does not apply where customers submit end-user content and Deepgram acts as processor. It repeats the training opt-out, gives the address and DataRep details, and describes international transfers under SCCs and adequacy decisions."
+      "notes": "The page states 'Last Updated: November 5, 2026'. Controller notice: does not apply where customers submit end-user content and Deepgram acts as processor. Repeats training opt-out, gives address and DataRep details, and describes international transfers under SCCs and adequacy decisions. Reviewed 2026-12-29."
     },
     {
       "title": "Your Data at Deepgram",
       "url": "https://developers.deepgram.com/trust-security/your-data",
       "role": "retention",
       "fetchMethod": "native-md",
-      "retrieved": "2026-12-10",
+      "retrieved": "2026-12-29",
       "status": "active",
-      "notes": "Tool: curl on the .md endpoint from developers.deepgram.com/llms.txt. No effective date printed. The governing product page for storage, MIP retention, the 90-day usage-log window, opt-out mechanics, regional endpoints and third-party Voice Agent boundaries."
+      "notes": "Reviewed 2026-12-29. Expanded 'What Deepgram stores' table: default 'Retained to improve our models', opt-out 'Retained only for the duration needed to process the request'; metadata/logs 90 days and exclude audio/text/transcripts; regional endpoints fail rather than fall back; 'Residency is not sovereignty' and self-hosted/Dedicated keep keys, logs and retention in customer infrastructure."
     },
     {
       "title": "Model Improvement Partnership Program",
       "url": "https://developers.deepgram.com/docs/the-deepgram-model-improvement-partnership-program",
       "role": "retention",
       "fetchMethod": "native-md",
-      "retrieved": "2026-12-10",
+      "retrieved": "2026-12-29",
       "status": "active",
-      "notes": "Tool: curl on the .md endpoint. No effective date printed. Explains why MIP data is kept, states that only contractually included data is used in future training, and gives per-SDK opt-out examples. The old evidence quote about adding mip_opt_out remains verbatim."
+      "notes": "Reviewed 2026-12-29. Confirms 'Data from opted-out requests is retained only for the duration necessary to process the request' and 'Deepgram stores fractional increments of data...'; says only contractually included MIP data is used in future training and calls participation voluntary; per-SDK opt-out examples."
     },
     {
       "title": "Data Privacy Compliance",
@@ -80,9 +80,9 @@
       "url": "https://deepgram.com/privacy/subprocessors",
       "role": "subprocessors",
       "fetchMethod": "html",
-      "retrieved": "2026-12-10",
+      "retrieved": "2026-12-29",
       "status": "active",
-      "notes": "Tool: curl with local HTML-to-text extraction. No effective date or notice period appears on the page. The list includes AWS, Google, Microsoft Azure, Anthropic, Baseten and Stripe, and its closing section discloses peer speech-recognition providers used for benchmarking."
+      "notes": "Reviewed 2026-12-29. Lists AWS, Google, Microsoft Azure, Anthropic, Baseten and Stripe among subprocessors; benchmarking section states strict confidentiality and data protection controls and MIP opt-out or a DPA limiting core service delivery as exits; no notice period appears."
     }
   ],
   "matrix": [
@@ -90,7 +90,7 @@
       "label": "Default STT, TTS and Voice Agent requests on the global endpoint",
       "processor": "Deepgram, Inc.; infrastructure currently in the United States for the global endpoint",
       "training": "On. Terms §3.2: 'We may also use Your Content to improve our Services, to develop other products and services, and for other business purposes, including training and testing our Models.' The licence is irrevocable and perpetual and survives termination.",
-      "retention": "MIP requests are retained with no published day limit: 'Requests participate in the [Model Improvement Program](/docs/the-deepgram-model-improvement-partnership-program) (MIP) by default, and Deepgram retains them.' Async callback results are held only until delivered or retries are exhausted.",
+      "retention": "MIP requests are retained with no published day limit: 'Requests participate in the [Model Improvement Program](https://developers.deepgram.com/docs/the-deepgram-model-improvement-partnership-program) (MIP) by default, and Deepgram retains them.' Your Data table labels default data 'Retained to improve our models' with no day count. Async callback results are held only until delivered or retries are exhausted.",
       "zdr": "No on this route. The global endpoint carries no residency guarantee and MIP content may be processed outside a requested region.",
       "hipaa": "No PHI without an executed BAA; after execution the BAA is incorporated into the Terms.",
       "notes": "This is the route the row rates. Privacy Notice §2 separately says 'To enhance quality and improve our Services, and develop new products and services (this includes using Content for AI model training unless you opt out, as described below);'",
@@ -100,8 +100,8 @@
       "label": "Per-request mip_opt_out on STT, TTS and Voice Agent",
       "processor": "Deepgram, Inc.",
       "training": "Off for the flagged request: 'Add `mip_opt_out=true` as a query parameter of all API requests that you want to be excluded from the Model Improvement Program.' Voice Agent uses `\"mip_opt_out\": true` in the Settings message.",
-      "retention": "'Opting out gives you zero data retention: Deepgram does not store your audio, text, transcripts, or synthesized audio after the response is returned.' Request metadata and usage logs remain retrievable for 90 days.",
-      "zdr": "Yes for request content, self-serve via the parameter; account-wide enforcement requires contacting Deepgram.",
+      "retention": "'Opting out gives you zero data retention: Deepgram does not store your audio, text, transcripts, or synthesized audio after the response is returned.' Your Data table says opted-out data is 'Retained only for the duration needed to process the request.' Request metadata and usage logs remain retrievable for 90 days and exclude audio/text/transcripts.",
+      "zdr": "Yes for request content, self-serve via the parameter; no account-wide enforcement is documented in the reviewed pages.",
       "hipaa": "The BAA requirement is unchanged.",
       "notes": "Deepgram Console Usage > Logs shows mip_opt_out as true, so a customer can verify the flag after the fact.",
       "sourceUrl": "https://developers.deepgram.com/trust-security/your-data"
@@ -113,7 +113,7 @@
       "retention": "Regional endpoints handle the request and store data inside the region, and fail if the region is unavailable rather than falling back. 'A full in-region guarantee requires both a regional endpoint and `mip_opt_out=true`.'",
       "zdr": "Only with opt-out; account and billing metadata is processed in the United States for every endpoint.",
       "hipaa": "The AU compliance page says opt-out satisfies the strictest in-country processing requirement, including access; separate BAA still required for PHI.",
-      "notes": "The global endpoint currently runs in the US but may be served outside the US after 2027-01-31; US-residency workloads must move to api.us.deepgram.com by then.",
+      "notes": "The global endpoint currently runs in the US but may be served outside the US after 2027-01-31; US-residency workloads must move to api.us.deepgram.com by then. A regional endpoint stops routine offshore administrative access but not foreign legal process.",
       "sourceUrl": "https://developers.deepgram.com/reference/regional-endpoints"
     },
     {
@@ -153,7 +153,7 @@
       "retention": "Keys, logs and retention stay in the customer's own infrastructure per the Your Data page.",
       "zdr": "Not a published API flag; separate deployment terms are not in the reviewed sources.",
       "hipaa": "Not assessed; no dedicated BAA text published.",
-      "notes": "Mentioned as the route for country pinning and sovereignty requirements; no contract details were available for a separate rating.",
+      "notes": "Your Data says self-hosted or Deepgram Dedicated keep keys, logs and retention in the customer's own infrastructure; no contract details are in the reviewed sources.",
       "sourceUrl": "https://developers.deepgram.com/trust-security/your-data"
     }
   ],
@@ -169,9 +169,9 @@
     {
       "topic": "MIP retention has no duration",
       "severity": "undefined-term",
-      "summary": "Your Data says requests participate by default and Deepgram retains them, and the MIP guide says Deepgram stores fractional increments for continued improvement. Neither page gives a day count, deletion trigger or retention review point for the default route, so the structured value stays silent and the rating stays Caution under the vague-retention precedent.",
+      "summary": "Your Data says requests participate by default and Deepgram retains them, and its table labels default data 'Retained to improve our models' with no day count. The MIP page says Deepgram stores fractional increments for continued improvement and that only data contractually included through participation is used in future model training. No page gives a day count, deletion trigger or retention review point for the default route, so the structured value stays silent and the rating stays Caution under the vague-retention precedent.",
       "quote": "Deepgram stores fractional increments of data for the continued improvement of our voice AI models and to provide enhanced customer support when needed.",
-      "contractSource": "https://deepgram.com/terms",
+      "contractSource": "https://developers.deepgram.com/docs/the-deepgram-model-improvement-partnership-program",
       "docSource": "https://developers.deepgram.com/trust-security/your-data"
     },
     {
@@ -199,9 +199,9 @@
       "docSource": "https://developers.deepgram.com/trust-security/your-data"
     },
     {
-      "topic": "Peer benchmarking has no published safeguards or opt-out object",
+      "topic": "Peer benchmarking states confidentiality controls and opt-out exits but names no peers or notice process",
       "severity": "gap",
-      "summary": "The subprocessor page says Deepgram may occasionally engage third-party speech-recognition providers, including industry peers, to evaluate models. It calls the controls confidential without naming the companies or a notice process, and offers MIP opt-out or a DPA restricting processing to core delivery as the exits.",
+      "summary": "The subprocessor page says Deepgram may occasionally engage third-party speech-recognition providers, including industry peers, to evaluate performance and accuracy under 'strict confidentiality and data protection controls'. It gives two opt-out exits — MIP opt-out or a DPA limiting processing to core service delivery — but does not name the peers or publish a notice process. The earlier 'no published safeguards or opt-out object' framing overstated the absence.",
       "quote": "Customers who do not wish to have their data used for model improvement or benchmarking purposes may opt out by:",
       "contractSource": "https://deepgram.com/privacy/subprocessors",
       "docSource": "https://developers.deepgram.com/trust-security/your-data"
@@ -255,6 +255,39 @@
         {
           "label": "Two controls for residency",
           "text": "A full in-region guarantee requires both a regional endpoint and `mip_opt_out=true`."
+        }
+      ]
+    },
+    {
+      "date": "2026-12-29",
+      "title": "Your Data table and MIP confirmation; unverified account-wide opt-out claim removed",
+      "summary": "Against the 2026-12-10 dossier: Your Data now has an explicit storage table ('Retained to improve our models' for default data; 'Retained only for the duration needed to process the request' with mip_opt_out), states metadata/logs 90 days exclude audio/text/transcripts, says regional endpoints fail rather than fall back and stop routine offshore access but not foreign legal process, and adds self-hosted/Dedicated as routes keeping keys/logs/retention in customer infrastructure. The MIP page confirms the opted-out retention quote and says only contractually included MIP data is used in future training, while calling participation voluntary (wording tension with default participation). The claimed account-wide opt-out quote is absent from all reviewed Deepgram pages and was removed from the row. Subprocessor page confirms benchmarking controls and opt-out exits; the gap title now reflects that. Caution remains.",
+      "sourceUrl": "https://developers.deepgram.com/trust-security/your-data",
+      "comparedTo": "providers.json sourceDate 2026-12-10",
+      "quotes": [
+        {
+          "label": "Default MIP retention",
+          "text": "Requests participate in the [Model Improvement Program](https://developers.deepgram.com/docs/the-deepgram-model-improvement-partnership-program) (MIP) by default, and Deepgram retains them."
+        },
+        {
+          "label": "Opt-out storage table",
+          "text": "Retained only for the duration needed to process the request"
+        },
+        {
+          "label": "Metadata excludes content",
+          "text": "Request metadata and usage logs record how you used the API. They do not contain your audio, text, or transcripts."
+        },
+        {
+          "label": "MIP training scope",
+          "text": "The only data we will store and use in future model training is the data that is contractually included through participation in the Deepgram Model Improvement Partnership Program."
+        },
+        {
+          "label": "Regional endpoint sovereignty",
+          "text": "A regional endpoint keeps your data stored and processed in-region and stops routine offshore administrative access."
+        },
+        {
+          "label": "Self-hosted/Dedicated",
+          "text": "deploy self-hosted or Deepgram Dedicated, where keys, logs, and retention stay in your own infrastructure."
         }
       ]
     }

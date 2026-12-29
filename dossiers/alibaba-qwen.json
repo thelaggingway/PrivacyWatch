@@ -1,12 +1,12 @@
 {
   "providerId": "alibaba-qwen",
-  "lastUpdated": "2026-12-10",
-  "summary": "Qwen ships on two separate contracts. Alibaba Cloud International (Model Studio, DashScope international domains, regions in Singapore, Frankfurt, Tokyo, Hong Kong, US Virginia and Beijing) is governed by the Product Terms last updated 20 November 2026 and the Membership Agreement updated 10 September 2026: contracting entity Alibaba Cloud (Singapore) Private Limited for customers outside the EU, UK, Switzerland, US and Malaysia, Singapore law, and a §4.48 Model Studio clause that bars training on Member Content without separate consent. Aliyun Bailian (百炼 / Model Studio on the China site, DashScope China domains) is a different contract with 通义云启（杭州）信息技术有限公司 effective 2 September 2026, governed by mainland Chinese law with disputes at the Hangzhou Xihu court, and it is the only side with a written promise to keep dialogue data for the shortest period necessary to provide the service. Neither side publishes a zero-retention option for Model Studio, a China-side data processing agreement, or a China-side subprocessor notice mechanism. The international privacy policy still names China as a transfer destination.",
+  "lastUpdated": "2026-12-29",
+  "summary": "Qwen ships on two separate contracts. Alibaba Cloud International (Model Studio, DashScope international domains, regions in Singapore, Frankfurt, Tokyo, Hong Kong, US Virginia and Beijing) is governed by the Product Terms last updated 20 November 2026 and the Membership Agreement updated 10 September 2026: contracting entity Alibaba Cloud (Singapore) Private Limited for customers outside the EU, UK, Switzerland, US and Malaysia, Singapore law, and a §4.48 Model Studio clause that bars training on Member Content without separate consent. The Model Studio Data Retention Policy updated 22 December 2026 sets the default for inference prompts and responses at no more than 30 days, extendable where required by law or for service security, keeps stateful features until the customer deletes them, and offers enterprise workspace zero data retention (ZDR) by application through an Alibaba Cloud account manager for regions outside mainland China, limited to ZDR-adapted models. Aliyun Bailian (百炼 / Model Studio on the China site, DashScope China domains) is a different contract with 通义云启（杭州）信息技术有限公司 effective 2 September 2026, governed by mainland Chinese law with disputes at the Hangzhou Xihu court, and it is the only side with a shortest-necessary retention promise for dialogue data, with no day count and no ZDR option. Neither side publishes a China-side data processing agreement or a China-side subprocessor notice mechanism. The international privacy policy still names China as a transfer destination.",
   "keyPoints": [
     "Model Studio terms bar training on your Member Content without separate consent, and the privacy notice says data is never used.",
-    "Data and results are stored in the region you select, but no retention period is published.",
-    "No zero data retention option is documented for Model Studio, on either the international or China contract.",
-    "Marketplace models sit outside the Model Studio training terms, and the contract still allows transfer to any country."
+    "Data Retention Policy (Dec 22, 2026): prompts and responses kept up to 30 days by default, extendable by law or security; stateful features kept until deleted.",
+    "Workspace ZDR on the international site, by account-manager application outside mainland China, for ZDR-adapted models only; others run with default retention.",
+    "Marketplace models sit outside the Model Studio training terms and outside ZDR, and the contract still allows transfer to any country."
   ],
   "corporate": {
     "entity": "Alibaba Cloud (Singapore) Private Limited (international Model Studio contract for customers outside the EU, UK, Switzerland, US and Malaysia); 通义云启（杭州）信息技术有限公司 (Tongyi Yunqi (Hangzhou) Information Technology Co., Ltd.) for Aliyun Bailian in mainland China",
@@ -25,7 +25,7 @@
       "role": "terms",
       "fetchMethod": "html",
       "effectiveDate": "2026-11-20",
-      "retrieved": "2026-12-10",
+      "retrieved": "2026-12-29",
       "status": "active",
       "notes": "Page header reads Last Updated:Nov 20, 2026; an earlier crawl of the same URL shows Oct 19, 2026. §4.48 covers Model Studio, including the no-training clause, the cross-border transfer clause, and the third-party model marketplace carve-out. §5.8 sets Singapore law and Singapore courts."
     },
@@ -35,7 +35,7 @@
       "role": "terms",
       "fetchMethod": "html",
       "effectiveDate": "2026-09-10",
-      "retrieved": "2026-12-10",
+      "retrieved": "2026-12-29",
       "status": "active",
       "notes": "Last Updated:Sep 10, 2026. Opening paragraph allocates the contracting entity by billing address; §13.9 sets Singapore law and SIAC arbitration; §2.12 allows transfer of non-personal data to affiliates and sub-contractors in other jurisdictions."
     },
@@ -45,7 +45,7 @@
       "role": "dpa",
       "fetchMethod": "html",
       "effectiveDate": "2023-11-29",
-      "retrieved": "2026-12-10",
+      "retrieved": "2026-12-29",
       "status": "active",
       "notes": "Last Updated:Nov 29, 2023. Forms part of the international Membership Agreement and applies only where GDPR or UK GDPR binds the customer. Clause 4(d) grants general authorisation for subcontractors with a list behind Alibaba Cloud login, at least 10 working days' notice of changes, and a reasoned objection right."
     },
@@ -55,7 +55,7 @@
       "role": "privacy",
       "fetchMethod": "html",
       "effectiveDate": "2026-09-04",
-      "retrieved": "2026-12-10",
+      "retrieved": "2026-12-29",
       "status": "active",
       "notes": "Last Updated:Sep 04, 2026. Covers account and personal data rather than Member Content. Names China among overseas transfer destinations, gives account-lifetime retention for most data, and puts deletion within 30 days of termination in the South Korea transfer table."
     },
@@ -65,7 +65,7 @@
       "role": "catalog",
       "fetchMethod": "html",
       "effectiveDate": "2026-12-10",
-      "retrieved": "2026-12-10",
+      "retrieved": "2026-12-29",
       "status": "active",
       "notes": "Last Updated:Dec 10, 2026. Six regions with per-region access domains; the DashScope domain no longer supports new features from 30 September 2026; each region's workspace selects a service deployment scope such as International/Global or EU."
     },
@@ -74,17 +74,27 @@
       "url": "https://www.alibabacloud.com/help/en/model-studio/privacy-notice",
       "role": "privacy",
       "fetchMethod": "html",
-      "effectiveDate": "2026-10-11",
-      "retrieved": "2026-12-10",
+      "effectiveDate": "2026-12-28",
+      "retrieved": "2026-12-29",
       "status": "active",
-      "notes": "Last Updated:Oct 11, 2026. SOC 2 with an unqualified opinion; 'never use your data for model training'; and the statement that Model Studio stores data generated from model and application calls."
+      "notes": "Last Updated:Dec 28, 2026. SOC 2 with an unqualified opinion; 'never use your data for model training'; says Model Studio processes and stores data from model and application calls as described in the related agreements, and points to the Data Retention Policy for retention periods and ZDR eligibility."
+    },
+    {
+      "title": "Alibaba Cloud Model Studio Data Retention Policy",
+      "url": "https://www.alibabacloud.com/help/en/model-studio/data-retention-policy",
+      "role": "privacy",
+      "fetchMethod": "html",
+      "effectiveDate": "2026-12-22",
+      "retrieved": "2026-12-29",
+      "status": "active",
+      "notes": "Updated at: 2026-12-22. Default inference retention no more than 30 days with legal and service-security extensions; stateful features until deleted; enterprise workspace ZDR by account-manager application for regions outside mainland China; 24-hour encrypted cache window under ZDR; stateful files deleted within 48 hours; intercepted content kept up to 2 years; list of ZDR-supported model series; unsupported models in a ZDR workspace run with default retention; Agent/Workflow, RAG, Batch and async tasks excluded."
     },
     {
       "title": "Model Studio FAQ (international site)",
       "url": "https://www.alibabacloud.com/help/en/model-studio/faq-about-alibaba-cloud-model-studio",
       "role": "faq",
       "fetchMethod": "html",
-      "retrieved": "2026-12-10",
+      "retrieved": "2026-12-29",
       "status": "active",
       "notes": "The answer on whether Model Studio saves call data now repeats the no-training line and defers to the Product Terms instead of giving a retention period; the console Experience Center keeps up to 100 conversations with no time limit."
     },
@@ -93,7 +103,7 @@
       "url": "https://www.alibabacloud.com/help/en/model-studio/qwen-and-wan-training-data-disclosure",
       "role": "faq",
       "fetchMethod": "html",
-      "retrieved": "2026-12-10",
+      "retrieved": "2026-12-29",
       "status": "active",
       "notes": "Undated product page stating that Model Studio does not use customer business data to develop or improve models without explicit consent."
     },
@@ -123,7 +133,7 @@
       "role": "privacy",
       "fetchMethod": "html",
       "effectiveDate": "2026-10-11",
-      "retrieved": "2026-12-10",
+      "retrieved": "2026-12-29",
       "status": "active",
       "notes": "Chinese counterpart of the international notice, same SOC 2 and no-training text, and the same statement that Bailian stores data generated from model and application calls."
     },
@@ -179,8 +189,8 @@
       "label": "International Model Studio, outside the EU, UK, Switzerland, US and Malaysia (dashscope-intl, Singapore and other regions)",
       "processor": "Alibaba Cloud (Singapore) Private Limited",
       "training": "Off without separate consent. Product Terms §4.48.1(e): the provider will not use Member Content to develop or improve Model Studio models unless the customer consents separately. Model Studio docs add 「阿里云严格保护数据隐私，绝不会将您的数据用于模型训练」 in Chinese, and the English page says 'will never use your data for model training'.",
-      "retention": "No period in the contract. Model Studio stores data generated from model and application calls, and the docs say request data is stored in the selected region. The Product Terms only require deletion after termination under applicable law; the privacy policy's account-lifetime rule covers account data, not Member Content.",
-      "zdr": "Not offered for Model Studio. No zero-retention tier, API parameter or contract clause is published; the international DPA grants delete-or-return on termination only.",
+      "retention": "Data Retention Policy (22 December 2026): prompts and responses are retained for no more than 30 days by default, extendable where required by law or where necessary to protect the security of the service; stateful features (conversation storage, files) are kept until the customer deletes them. The Product Terms only require deletion after termination under applicable law; the privacy policy's account-lifetime rule covers account data, not Member Content.",
+      "zdr": "Enterprise workspace ZDR on the international site, by application through an Alibaba Cloud account manager, for regions outside mainland China. Prompts and responses are not written to persistent storage and pass through an encrypted cache window of no more than 24 hours by default. Only ZDR-adapted models are covered (listed qwen, deepseek, glm and kimi series, some image, speech, omni and embedding models); unsupported models called in a ZDR workspace run with default retention. Third-party marketplace models, Agent/Workflow applications, RAG, Batch/async tasks and the Experience Center are excluded; intercepted content is kept up to 2 years.",
       "hipaa": "No BAA published; HIPAA is not addressed in the Product Terms or the DPA.",
       "notes": "DashScope domain (dashscope-intl.aliyuncs.com) stops receiving new features from 30 September 2026; the dedicated workspace domain is the recommended access point. Third-party models bought through the Model Studio marketplace fall outside §4.48 and are governed by the vendor's own terms.",
       "sourceUrl": "https://www.alibabacloud.com/help/en/legal/latest/alibaba-cloud-international-website-product-terms-of-service-v-3-8-0"
@@ -189,8 +199,8 @@
       "label": "International Model Studio, EU, UK and Switzerland (Alibaba (Netherlands) B.V. / Alibaba Cloud (Europe) Limited)",
       "processor": "Alibaba (Netherlands) B.V. or Alibaba Cloud (Europe) Limited",
       "training": "Same no-training rule as the rest of the international Product Terms.",
-      "retention": "No period in the contract; the GDPR-oriented DPA adds delete-or-return at termination and at the customer's choice, with a backup carve-out.",
-      "zdr": "Not offered. The DPA is a processor contract, not a retention limit.",
+      "retention": "Same international Data Retention Policy (22 December 2026): no more than 30 days by default for inference prompts and responses, extendable by law or for service security; the GDPR-oriented DPA adds delete-or-return at termination and at the customer's choice, with a backup carve-out.",
+      "zdr": "Enterprise workspace ZDR by account-manager application applies (Alibaba (Netherlands) B.V. / Alibaba Cloud (Europe) Limited contract on the international site); the DPA itself is a processor contract, not a retention limit.",
       "hipaa": "No BAA published.",
       "notes": "This is the only slice of the international service with a contractual subprocessor notice mechanism: at least 10 working days' notice, an objection right, and full liability for subcontractors.",
       "sourceUrl": "https://www.alibabacloud.com/help/en/legal/latest/fe2cxg"
@@ -199,8 +209,8 @@
       "label": "International Model Studio in the China (Beijing) region",
       "processor": "Alibaba Cloud (Singapore) Private Limited",
       "training": "Same no-training rule.",
-      "retention": "Data stays in Beijing under the region rule; no period is published.",
-      "zdr": "Not offered.",
+      "retention": "Data stays in Beijing under the region rule; the Data Retention Policy's default of no more than 30 days for inference prompts and responses applies on the international site, but ZDR is not available for the China (Beijing) region.",
+      "zdr": "Not offered: the Data Retention Policy's ZDR covers regions outside the Chinese mainland only.",
       "hipaa": "No BAA published.",
       "notes": "China-based customers on the international site can choose Beijing, so a Singapore contract can still place data in the PRC. This is the one place where the two contracts touch the same data-residency ground.",
       "sourceUrl": "https://www.alibabacloud.com/help/en/model-studio/regions"
@@ -209,8 +219,8 @@
       "label": "Aliyun Bailian, mainland China (dashscope.aliyuncs.com, Bailian console)",
       "processor": "通义云启（杭州）信息技术有限公司",
       "training": "Off without authorisation, with narrower wording than the international contract. Bailian §6.2.5: 「我们不会在未获您授权的情况下使用您的对话数据训练我们的模型。」 The subject is dialogue data (对话数据), not all business data, and the trigger is authorisation rather than separate consent.",
-      "retention": "The only written day-free retention promise on either side: §6.2.5 says dialogue data is kept for 「提供服务所必需的最短时间」 (the shortest time necessary to provide the service). §6.2.7 adds a buffer period after expiry or termination, set by each product's own terms, before all customer business data is deleted.",
-      "zdr": "Not offered. No zero-retention option is published in the agreement, the privacy policy or the docs.",
+      "retention": "No day count: §6.2.5 says dialogue data is kept for 「提供服务所必需的最短时间」 (the shortest time necessary to provide the service). §6.2.7 adds a buffer period after expiry or termination, set by each product's own terms, before all customer business data is deleted. The 30-day default and ZDR in the international Data Retention Policy are not part of the Bailian agreement.",
+      "zdr": "Not offered. No zero-retention option is published in the agreement, the privacy policy or the docs; the international Data Retention Policy's ZDR applies only to the Alibaba Cloud international site.",
       "hipaa": "No BAA published.",
       "notes": "Data stays in the selected country or region under §6.2.8; choosing a region outside mainland China moves the data offshore and puts the export-compliance duty on the customer. The 2024 privacy policy still governs account personal information and predates the 2026 agreement.",
       "sourceUrl": "https://terms.alicdn.com/legal-agreement/terms/common_platform_service/20230728213935489/20230728213935489.html"
@@ -228,10 +238,10 @@
   ],
   "contractGaps": [
     {
-      "topic": "No retention period for API data on either side; the China FAQ points at the wrong contract",
+      "topic": "China has no retention period or ZDR; the 30-day default and ZDR are international-site terms only",
       "severity": "gap",
-      "summary": "Both docs pages say Model Studio stores data generated from calls, and neither contract states how long. The Chinese FAQ sends readers to the Bailian Service Agreement for data handling, but the Chinese-language copy of the international FAQ on alibabacloud.com/help/zh still cites the international Product Terms for the same question. A mainland customer therefore has no reliable pointer to which retention rule applies.",
-      "quote": "根据相关法律法规要求，阿里云百炼将存储模型与应用调用时产生的数据。",
+      "summary": "The international Data Retention Policy (22 December 2026) sets a default of no more than 30 days for inference prompts and responses and an enterprise workspace ZDR option, but both are limited to purchases through the Alibaba Cloud international site. The mainland Bailian agreement still promises only the shortest time necessary for dialogue data with no day count and no ZDR, and the Chinese FAQ sends readers to the Bailian Service Agreement for data handling while the Chinese-language copy of the international FAQ cites the international Product Terms. A mainland customer therefore has no reliable pointer to which retention rule applies, and the ZDR option does not extend to them.",
+      "quote": "在遵循相关法律法规的基础上，我们承诺仅在提供服务所必需的最短时间内保留您的对话数据。",
       "contractSource": "https://terms.alicdn.com/legal-agreement/terms/common_platform_service/20230728213935489/20230728213935489.html",
       "docSource": "https://help.aliyun.com/zh/model-studio/privacy-notice"
     },
@@ -252,17 +262,18 @@
       "docSource": "https://help.aliyun.com/zh/model-studio/privacy-notice"
     },
     {
-      "topic": "Marketplace models on the international site sit outside the Model Studio training and transfer terms",
+      "topic": "Marketplace models on the international site sit outside the Model Studio training terms and outside ZDR",
       "severity": "carve-out",
-      "summary": "§4.48.2 puts third-party Model Service on the Alibaba Cloud Marketplace Supplemental and the vendor's own terms, and Bailian §6.2.9 does the same in China. The no-training and region promises in §4.48.1 and §6.2.5 do not reach those models, so a customer mixing Qwen with a marketplace model is on two data regimes in one console.",
-      "quote": "If you choose to use an AI model, application or service provided by a third party (“ Third-party Service ”) listed on Model Studio, you should review, accept and abide by the applicable third-party service or licensing terms",
-      "contractSource": "https://www.alibabacloud.com/help/en/legal/latest/alibaba-cloud-international-website-product-terms-of-service-v-3-8-0"
+      "summary": "§4.48.2 puts third-party Model Service on the Alibaba Cloud Marketplace Supplemental and the vendor's own terms, and Bailian §6.2.9 does the same in China. The no-training and region promises in §4.48.1 and §6.2.5 do not reach those models, and the Data Retention Policy excludes third-party model inference services from ZDR, so a customer mixing Qwen with a marketplace model is on two data regimes in one console.",
+      "quote": "You are fully assuming the risk of purchasing and using such service offered by Third Party Vendors",
+      "contractSource": "https://www.alibabacloud.com/help/en/legal/latest/alibaba-cloud-international-website-product-terms-of-service-v-3-8-0",
+      "docSource": "https://www.alibabacloud.com/help/en/model-studio/data-retention-policy"
     },
     {
       "topic": "No public subprocessor list and no China-side DPA",
       "severity": "gap",
       "summary": "The international DPA gives EEA and UK customers at least 10 working days' notice of subcontractor changes and an objection right, but the list itself is behind the Alibaba Cloud console and the public site returns 404 for it. Bailian publishes neither a DPA nor a subprocessor list, so mainland customers have no notice or objection mechanism at all. The provider row's earlier China-based subprocessors could not be re-verified from primary sources.",
-      "quote": "shall maintain an up-to-date list of such subcontractors here (accessible when You login to Your Alibaba Cloud account), which it shall update with details of any change in such subcontractors at least 10 working days before any such change",
+      "quote": "which it shall update with details of any change in such subcontractors at least 10 working days before any such change",
       "contractSource": "https://www.alibabacloud.com/help/en/legal/latest/fe2cxg"
     },
     {
@@ -272,6 +283,13 @@
       "quote": "The parties to the Terms hereby submit to the exclusive jurisdiction of the courts of Singapore.",
       "contractSource": "https://www.alibabacloud.com/help/en/legal/latest/alibaba-cloud-international-website-product-terms-of-service-v-3-8-0",
       "docSource": "https://www.alibabacloud.com/help/en/legal/latest/alibaba-cloud-international-website-membership-agreement"
+    },
+    {
+      "topic": "ZDR excludes supported-model gaps, several features, and keeps intercepted content up to 2 years",
+      "severity": "carve-out",
+      "summary": "ZDR is enabled per workspace and only covers models that completed ZDR adaptation; a ZDR workspace calling an unsupported model follows the default retention policy and is not blocked. Application Calling (Agent, Workflow), RAG/Knowledge Base, Batch and asynchronous tasks and the Experience Center are excluded even in a ZDR workspace, content security review always runs, and content judged non-compliant is kept for up to 2 years; Alibaba may also suspend ZDR eligibility for models or an account after written notice when it suspects seriously risky activity. Metadata and runtime logs (billing, security audit logs) are outside ZDR.",
+      "quote": "If a workspace with ZDR enabled calls a model that does not support ZDR, such calls will follow the default Alibaba Cloud Model Studio data retention policy and will not be blocked.",
+      "contractSource": "https://www.alibabacloud.com/help/en/model-studio/data-retention-policy"
     }
   ],
   "subprocessors": {
@@ -330,6 +348,35 @@
         {
           "label": "Docs page (Oct 11, 2026)",
           "text": "In compliance with relevant laws and regulations, Alibaba Cloud Model Studio stores data generated from model and application calls."
+        }
+      ]
+    },
+    {
+      "date": "2026-12-29",
+      "title": "Model Studio Data Retention Policy adds a 30-day default and enterprise workspace ZDR",
+      "summary": "The new Model Studio Data Retention Policy (updated 22 December 2026) replaces the old silence on retention for international inference: prompts and responses are kept for no more than 30 days by default, extendable where required by law or where necessary to protect the security of the service, and stateful features are kept until the customer deletes them. It also documents enterprise workspace ZDR by account-manager application for regions outside mainland China, limited to ZDR-adapted models, with a 24-hour encrypted cache window, 48-hour deletion of stateful files, and intercepted content kept up to 2 years; unsupported models called in a ZDR workspace run with default retention. The privacy notice (updated 28 December 2026) now points to the policy. The Aliyun Bailian (China) agreement is unchanged: shortest-necessary retention with no day count and no ZDR.",
+      "sourceUrl": "https://www.alibabacloud.com/help/en/model-studio/data-retention-policy",
+      "comparedTo": "2026-12-10",
+      "quotes": [
+        {
+          "label": "§1 Default data retention",
+          "text": "By default, user data (prompts and responses) of the model inference service is retained for no more than 30 days, and the retention period may be extended where required by law or where necessary to protect the security of the service. Stateful features (such as conversation storage and files) are retained until the customer deletes them."
+        },
+        {
+          "label": "§3 How to enable ZDR",
+          "text": "Enterprise customers engaged through Alibaba Cloud account managers can have their requirements assessed and apply to enable this feature. Contact your account manager to apply."
+        },
+        {
+          "label": "§4.2 Unsupported models in a ZDR workspace",
+          "text": "If a workspace with ZDR enabled calls a model that does not support ZDR, such calls will follow the default Alibaba Cloud Model Studio data retention policy and will not be blocked."
+        },
+        {
+          "label": "§5.1 Encrypted cache window",
+          "text": "content passes through an encrypted cache window for no more than 24 hours by default and is automatically deleted upon expiration; during the cache period, it will not be used for model training, human review, or any other purpose. This cache is not considered a violation of ZDR."
+        },
+        {
+          "label": "§7.2 Intercepted content",
+          "text": "content judged as non-compliant (intercepted) by content security review is retained by us in accordance with the [Alibaba Cloud International Website Privacy Policy](https://www.alibabacloud.com/help/en/legal/latest/alibaba-cloud-international-website-privacy-policy?spm=a2c63.l28256.help-menu-42384.d_3_0.5a24425cuiFUel) and applicable laws and regulations, for cooperation with law enforcement and rights-protection procedures, for up to 2 years; this retention is not considered a breach of the ZDR commitment."
         }
       ]
     }

@@ -3,6 +3,19 @@
 All policy changes, new providers, and corrections are logged here.
 Format: `[YYYY-MM-DD] Provider — what changed — source`
 
+## v1.41.0 — 2026-12-29
+
+**Provider policy audit.** The [source audit](docs/bloodrunner-audit.md) records the baseline, the documents that could not be verified and links to primary sources. Current evidence is attached to each provider; historical quotations remain dated.
+
+The directory, comparison table and dossiers now show how well sources support training, retention, zero-retention and location claims. The [evidence labels](docs/plans/2026-12-29-evidence-confidence-design.md) are independent of privacy ratings. Comparison headings stay visible while scrolling.
+
+- [Liquid AI](https://www.liquid.ai/terms-conditions) moves from High Risk to Caution. Designated zero-retention endpoints exclude training, but the licence still permits training elsewhere. [Alibaba Model Studio](https://www.alibabacloud.com/help/en/model-studio/data-retention-policy) now documents a default retention period and conditional workspace controls.
+- Separated model-specific, batch, cache, abuse-review and application-state exceptions from ordinary inference for cloud APIs and inference hosts. Updated the [Azure cutoff](https://learn.microsoft.com/en-us/legal/cognitive-services/openai/data-privacy), [Bedrock model rules](https://docs.aws.amazon.com/bedrock/latest/userguide/data-retention.html) and [OpenAI storage defaults](https://developers.openai.com/api/docs/guides/your-data).
+- Updated training rights, deletion conditions, processing locations and subprocessor disclosures across consumer services, coding tools and media APIs.
+- Added privacy contacts and source links to dossier overviews. Clarified that [Z.ai’s consumer training opt-out](https://docs.z.ai/legal-agreement/privacy-policy) is separate from a written API retention agreement.
+- Recovered the [mainland Kimi training licence](https://www.kimi.com/user/agreement/modelUse?version=v2) and [MiniMax mobile sharing list](https://code.minimax.cn/doc/zh/third-party-list.html). Replaced obsolete FAQ and pricing evidence with narrower enterprise documentation, and aligned Ionstream’s dossier with its existing Caution rating.
+- Reclassified [Kimi API](https://platform.kimi.ai/docs/agreement/modeluse), [StepFun](https://platform.stepfun.ai/docs/en/agreement/userservice) and [Fish Audio Enterprise](https://fish.audio/enterprise-terms/) from `conflicting` to `permitted` for training. The documents allow use without establishing routine training. Removed the unconfirmed individual default from Cursor’s off-mode label. StepFun and Open Inference now report `silent` for the method of opting out because neither documents a standard-account control. All five ratings remain Caution.
+
 ## v1.40.0 — 2026-12-29
 
 **PrivacyWatch is now The Fine Print, at https://thefineprint.dev.** No data or rating changes.

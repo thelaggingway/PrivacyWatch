@@ -1,6 +1,6 @@
 {
   "providerId": "sourceful",
-  "lastUpdated": "2026-12-11",
+  "lastUpdated": "2026-12-29",
   "summary": "Sourceful Ltd of Manchester operates Riverflow, its image, ad and video generation tool, which now runs on riverflow.ai with its own Terms of Use (November 30, 2026) and Privacy Policy (November 27, 2026). Both documents are contracted with the same Sourceful Ltd entity under England and Wales law. §4.10 says User Materials and Results will not be used to train generative AI components of Riverflow or enter its public image index, with an exception for statistical and anonymised use to improve Riverflow; the platform terms carry the same promise for Paid Subscriptions. Riverflow calls unnamed third-party AI providers for generation and says it may change them without notice. Data is hosted on Google Cloud in the UK, Europe and now the United States, and retention is open-ended (“as long as we need it”), though personal data found in a prompt is flagged for deletion “as soon as reasonably practicable”. No zero-retention option is documented. The rating stays Caution: training is off by contract, but retention has no limit and third-party routes are undisclosed. Riverflow is for business use only and the same documents govern the app and the API, so no separate consumer page is warranted.",
   "keyPoints": [
     "Riverflow Terms (November 30, 2026) bar training on User Materials and Results, except statistical and anonymised improvement.",
@@ -25,7 +25,7 @@
       "role": "terms",
       "fetchMethod": "html",
       "effectiveDate": "2026-11-30",
-      "retrieved": "2026-12-11",
+      "retrieved": "2026-12-29",
       "status": "active",
       "notes": "Last updated November 30, 2026, on riverflow.ai. Business and professional use only (§2.1). §4.10 is the no-training promise; §4.11 the licence to provide, operate, debug and improve Riverflow; §5 third-party models; §11 England and Wales law and courts. No retention period."
     },
@@ -35,7 +35,7 @@
       "role": "privacy",
       "fetchMethod": "html",
       "effectiveDate": "2026-11-27",
-      "retrieved": "2026-12-10",
+      "retrieved": "2026-12-29",
       "status": "active",
       "notes": "Last updated November 27, 2026. Covers Riverflow on riverflow.ai. Google Cloud UK, Europe and US servers; prompt personal data flagged for deletion; anonymised data kept indefinitely; unnamed third-party AI models."
     },
@@ -45,7 +45,7 @@
       "role": "privacy",
       "fetchMethod": "html",
       "effectiveDate": "2026-11-10",
-      "retrieved": "2026-12-10",
+      "retrieved": "2026-12-29",
       "status": "active",
       "notes": "Last updated November 10, 2026. Covers the Sourceful packaging and brand design services and Riverflow; same storage, retention and third-party model language as the Riverflow notice."
     },
@@ -55,7 +55,7 @@
       "role": "terms",
       "fetchMethod": "html",
       "effectiveDate": "2025-05-27",
-      "retrieved": "2026-12-11",
+      "retrieved": "2026-12-29",
       "status": "active",
       "notes": "Last updated May 27, 2025; the spring-terms-of-use URL now serves the same page. §5.7 gives the no-training and public-index promise for Paid Subscriptions only. Free users’ Results may be shown publicly and used in marketing with an email opt-out."
     },
@@ -65,7 +65,7 @@
       "role": "faq",
       "fetchMethod": "html",
       "effectiveDate": "2025-12-05",
-      "retrieved": "2026-12-11",
+      "retrieved": "2026-12-29",
       "status": "active",
       "notes": "Help-centre page dated December 5, 2025 that says free users’ inputs and outputs may be used for training and marketing, paid users’ are not. It is still published and unamended. It predates the Riverflow terms, which govern Riverflow, and it describes the Sourceful platform, whose terms promise no training only to Paid Subscriptions, so the free-tier question is unresolved rather than withdrawn."
     },
@@ -74,7 +74,7 @@
       "url": "https://trust.sourceful.com/",
       "role": "other",
       "fetchMethod": "browser",
-      "retrieved": "2026-12-10",
+      "retrieved": "2026-12-29",
       "status": "active",
       "notes": "Lists SOC 2, SOC 2 Type 2, ISO/IEC 27001 and ISO/IEC 42001:2023. The subprocessors entry is a PDF behind “Get access”; opened in agent-browser and confirmed gated, so no vendor list is public."
     },
@@ -83,7 +83,7 @@
       "url": "https://www.riverflow.ai/developers/api",
       "role": "catalog",
       "fetchMethod": "html",
-      "retrieved": "2026-12-10",
+      "retrieved": "2026-12-29",
       "status": "active",
       "notes": "Developer docs at riverflow.ai/developers/api. API keys are team-scoped; no separate API privacy or retention terms are published, and the Riverflow Terms apply to the API."
     },
@@ -92,7 +92,7 @@
       "url": "https://www.riverflow.ai/enterprise",
       "role": "faq",
       "fetchMethod": "html",
-      "retrieved": "2026-12-10",
+      "retrieved": "2026-12-29",
       "status": "active",
       "notes": "Enterprise page: SSO, admin controls, scoped API keys and “Riverflow does zero training on customer data”. No retention or ZDR terms."
     }
@@ -163,8 +163,8 @@
     {
       "topic": "No public DPA or subprocessor list",
       "severity": "gap",
-      "summary": "No DPA is linked from the legal pages, and the Trust Center’s subprocessor PDF requires access approval. Enterprise buyers must rely on the Trust Center documents, which are gated.",
-      "quote": "Sourceful Riverflow subprocessors_v071226.pdf",
+      "summary": "No DPA is linked from the legal pages, and the Trust Center's subprocessors document is listed but behind “Get access”. The Trust Center overview also offers a “Get access” step for private documents. Enterprise buyers must rely on the Trust Center documents, which are gated.",
+      "quote": "[LEGAL Subprocessors](https://trust.sourceful.com/?itemUid=e3fae2ca-94a9-416b-b577-5c90e382df57&source=click)",
       "contractSource": "https://trust.sourceful.com/"
     }
   ],
@@ -236,6 +236,19 @@
         {
           "label": "Deletion",
           "text": "we flag that data for deletion and exclude it from our analytics as soon as reasonably practicable"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-29",
+      "title": "Primary-source review: Trust Center subprocessors entry re-anchored; terms dates unchanged",
+      "summary": "Re-read the live Riverflow Terms (November 30, 2026), Riverflow and Sourceful privacy policies (November 27 and November 10, 2026), Platform Terms (May 27, 2025), help-centre FAQ (December 5, 2025), Trust Center and Riverflow Enterprise page on 2026-12-29. Dates and text are unchanged. The Trust Center lists a Subprocessors document behind 'Get access'; the gap quote is now the exact link text from the captured page.",
+      "sourceUrl": "https://trust.sourceful.com/",
+      "comparedTo": "2026-12-11",
+      "quotes": [
+        {
+          "label": "Trust Center: subprocessors link",
+          "text": "[LEGAL Subprocessors](https://trust.sourceful.com/?itemUid=e3fae2ca-94a9-416b-b577-5c90e382df57&source=click)"
         }
       ]
     }

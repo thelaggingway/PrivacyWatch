@@ -8,9 +8,10 @@
 // - renderNotFound: /404.html, so unknown URLs return a real 404.
 
 import { logoMap } from './logos.mjs';
+import { reviewed, evidenceTopics, evidenceCues } from './evidence.mjs';
 import {
   SITE, RATING, STYLE, THEME_SCRIPT, THEME_JS, FONTS, header,
-  escapeHtml, plainEnglish, formatDate, jsonLd, GAP_SEVERITY, LIST_TYPE_LABEL,
+  escapeHtml, plainEnglish, scopedDefaults, formatDate, jsonLd, GAP_SEVERITY, LIST_TYPE_LABEL,
 } from './briefs.mjs';
 import { socialMeta, selectDirectoryCard, DEFAULT_DIRECTORY_CARD } from './social.mjs';
 
@@ -34,6 +35,8 @@ const ZDR = {
 };
 
 export function gist(row) {
+  const scoped = scopedDefaults(row);
+  if (scoped) return scoped.join('. ');
   const parts = [
     TRAIN[row.training?.default],
     KEEP[row.retention?.kind]?.(row),
@@ -193,6 +196,8 @@ const HOME_STYLE = `<style>
     .ans-no { color: var(--clean-text); } .ans-yes { color: var(--caution-text); } .ans-maybe { color: var(--text-muted); font-size: 18px; }
     .chip-why { font-size: 14px; color: var(--text-secondary); display: flex; gap: 10px; align-items: baseline; }
     .chip-why > :first-child { flex: none; }
+    .evidence-cues { display: flex; flex-wrap: wrap; gap: 2px 12px; margin-top: 5px; font: 500 11.5px/1.5 var(--font-mono); color: var(--accent); }
+    .evidence-cues b { font-weight: 500; color: var(--text-muted); }
     .chip-go { color: var(--text-muted); transition: transform .15s; }
     .empty { margin-top: 24px; color: var(--text-secondary); }
     .empty a { color: var(--accent); }
@@ -237,10 +242,14 @@ function familyHtml(fam) {
   const ratings = [...new Set(fam.rows.map((r) => r.rating))].join(' ');
   const chips = fam.rows.map((r) => {
     const [answer, kind] = ANSWER[r.training?.default] ?? ['Not stated', 'maybe'];
+    const cues = Object.entries(evidenceCues(r.id)).map(([field, cue]) => {
+      const name = field === 'zdr' ? 'ZDR' : field[0].toUpperCase() + field.slice(1);
+      return `<span data-field="${field}"><b>${name}:</b> ${escapeHtml(cue.replaceAll(' evidence', ''))}</span>`;
+    }).join('');
     return `<a class="chip" href="/p/${attr(r.id)}" data-rating="${attr(r.rating)}">
           <span class="chip-surface">${escapeHtml(r.surface)}</span>
           <span class="ans ans-${kind}" title="Does it train on my prompts?">${escapeHtml(answer)}</span>
-          <span class="chip-why">${badge(r.rating)}<span>${escapeHtml(gist(r))}</span></span>
+          <span class="chip-why">${badge(r.rating)}<span>${escapeHtml(gist(r))}<span class="evidence-cues">Evidence ${cues}</span></span></span>
           <span class="chip-go" aria-hidden="true">→</span>
         </a>`;
   }).join('\n        ');
@@ -512,12 +521,28 @@ export function renderBriefMarkdown(row, meta = {}, dossier = null) {
   section('At a glance');
   for (const s of plainEnglish(row)) push(`- ${s}`);
 
+  section('Evidence by topic');
+  push(`Reviewed ${reviewed}`);
+  for (const { title, claims } of evidenceTopics(row, dossier)) {
+    for (const c of claims) {
+      push('', `### ${title} · ${c.scope ? `${c.scope} · ` : ''}${c.label}`, '', c.reason);
+      for (const s of c.sources) {
+        push('', `[${oneLine(s.title)}](${s.url})${s.retrieved ? ` · Retrieved ${s.retrieved}` : ''}`);
+        if (s.quote) push('', `> ${oneLine(s.quote)}`);
+      }
+    }
+  }
+
   if (dossier?.keyPoints?.length) {
     section('The short version');
     for (const p of dossier.keyPoints) push(`- ${oneLine(p)}`);
   }
 
-  if (dossier?.summary) { section('Overview'); push(oneLine(dossier.summary)); }
+  if (dossier?.summary) {
+    section('Overview');
+    push(dossier.summary.split(/\n\n+/).map(oneLine).join('\n\n'));
+    if (dossier.corporate?.privacyContact) push('', `**Privacy contact:** ${oneLine(dossier.corporate.privacyContact)}`);
+  }
 
   for (const [title, f] of [['Training', row.training], ['Retention', row.retention], ['Zero data retention', row.zdr], ['Location', row.location]]) {
     if (!f?.label && !f?.detail) continue;

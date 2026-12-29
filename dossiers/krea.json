@@ -1,12 +1,12 @@
 {
   "providerId": "krea",
-  "lastUpdated": "2026-12-10",
-  "summary": "Krea runs one legal set for the app and the API. The Terms of Use and Privacy Policy are both dated May 20, 2024, and the Terms define anything you upload or generate as a User Submission and licence it to Krea on a perpetual, transferable basis \"in connection with this site, the Services and our (and our successors' and assigns') businesses\", including after termination. Neither document names model training, and neither offers a self-serve training control. The no-training statements sit outside the Terms: the enterprise page says \"We never use customer data to train or improve our models, and we never will\", the Bots documentation says \"Krea does not use customer data to train or improve models\", and the site's agent index describes a never-train commitment as an Enterprise feature. The API has a real data control the app does not: Zero Data Retention, enabled by sales per workspace and then per request with X-Api-Zero-Data-Retention: 1, covering Krea 2 Medium, Krea 2 Large, Krea 2 Medium Turbo and Krea 3. Krea 3 under ZDR accepts only base64 inputs, drops ultra thinking mode and 4K output, and caps references at eight. Retention is unbounded in the published policy, the DPA is available only on request, and the trust center lists eight subprocessors, all in the United States, plus a SOC 2 Type 1 report. Caution: the self-serve Terms impose no training limit and retention has no published period, even though enterprise and Bots documentation promise no training.",
+  "lastUpdated": "2026-12-29",
+  "summary": "Krea runs one legal set for the app and the API. The Terms of Use and Privacy Policy are both dated May 20, 2024, and the Terms define anything you upload or generate as a User Submission and licence it to Krea on a perpetual, transferable basis \"in connection with this site, the Services and our (and our successors' and assigns') businesses\", including after termination. Neither document names model training, and neither offers a self-serve training control. The no-training statements sit outside the Terms: the enterprise page says \"We never use customer data to train or improve our models, and we never will\", and the Bots documentation says \"No. Krea does not use customer data to train or improve models.\" The API has a real data control the app does not: Zero Data Retention, enabled by sales per workspace and then per request with X-Api-Zero-Data-Retention: 1, covering Krea 2 Medium, Krea 2 Large, Krea 2 Turbo and Krea 3. Inputs must be base64 data URIs, output URLs and the stored output object expire after 1 hour, and ZDR requests are never backlogged. Under ZDR, Krea 3 accepts only base64 inputs, drops ultra thinking mode and 4K output, and caps references at eight. Retention is unbounded in the published policy, the DPA is available only on request, and the trust center lists eight subprocessors, all in the United States, plus a SOC 2 Type 1 report. Caution: the self-serve Terms impose no training limit and retention has no published period, even though enterprise and Bots documentation promise no training.",
   "keyPoints": [
     "Krea's Terms never name training and grant a perpetual licence over generated content; enterprise and Bots pages promise no training.",
     "No period is published for prompts, uploads or outputs; account termination may result in destruction of content.",
-    "Enterprise ZDR covers Krea 2 Medium, Krea 2 Large, Krea 2 Medium Turbo and Krea 3, enabled by sales per workspace and per request.",
-    "Under ZDR, Krea 3 drops ultra thinking mode and 4K output and caps references at eight; data is hosted on AWS in the United States."
+    "Enterprise ZDR covers Krea 2 Medium, Krea 2 Large, Krea 2 Turbo and Krea 3, enabled by sales per workspace and per request.",
+    "Under ZDR, Krea 3 drops ultra thinking mode and 4K output, caps references at eight, and outputs are deleted after 1 hour; data is hosted on AWS in the US."
   ],
   "corporate": {
     "entity": "KREA.AI, INC.",
@@ -25,7 +25,7 @@
       "role": "terms",
       "fetchMethod": "html",
       "effectiveDate": "2024-05-20",
-      "retrieved": "2026-12-10",
+      "retrieved": "2026-12-29",
       "status": "active",
       "notes": "Fetched with curl and read as HTML. One set of Terms covers the app and the API; there are no separate API terms in the documentation index or site footer. Section 8 defines User Submissions to include content you generate, grants the perpetual licence, and names no model training."
     },
@@ -35,7 +35,7 @@
       "role": "privacy",
       "fetchMethod": "html",
       "effectiveDate": "2024-05-20",
-      "retrieved": "2026-12-10",
+      "retrieved": "2026-12-29",
       "status": "active",
       "notes": "Fetched with curl, last updated May 20, 2024. Retention rule with two worked examples (profile and payment data), improvement purpose with no training named, and a transfers section stating the services are hosted on US servers. Predates Krea 2, Krea 3, Bots and the enterprise ZDR documentation."
     },
@@ -44,16 +44,16 @@
       "url": "https://www.krea.ai/docs/developers/zdr",
       "role": "zdr",
       "fetchMethod": "native-md",
-      "retrieved": "2026-12-10",
+      "retrieved": "2026-12-29",
       "status": "active",
-      "notes": "Native Markdown via the .md suffix; page last modified October 17, 2026. Names the four supported models, the sales@krea.ai enablement step, the X-Api-Zero-Data-Retention request header and the base64-only input rule. The earlier three-model sentence is gone."
+      "notes": "Native Markdown via the .md suffix. Names the four supported models (Krea 2 Medium, Krea 2 Large, Krea 2 Turbo, Krea 3), the sales@krea.ai enablement step, the X-Api-Zero-Data-Retention request header, the base64-only input rule, the 1-hour output URL and stored object deletion, and the no-backlogging rule."
     },
     {
       "title": "Krea 3 API overview",
       "url": "https://www.krea.ai/docs/developers/krea-3/overview",
       "role": "other",
       "fetchMethod": "native-md",
-      "retrieved": "2026-12-10",
+      "retrieved": "2026-12-29",
       "status": "active",
       "notes": "Native Markdown. Its Zero Data Retention section sets the Krea 3 limits: base64 data URI inputs only, fast or high thinking mode with ultra returning 422, 1K or 2K resolution with 4K returning 422, and up to eight image references."
     },
@@ -62,7 +62,7 @@
       "url": "https://www.krea.ai/docs/user-guide/bots/enterprise.md",
       "role": "other",
       "fetchMethod": "native-md",
-      "retrieved": "2026-12-10",
+      "retrieved": "2026-12-29",
       "status": "active",
       "notes": "Native Markdown. Says Krea does not use data to train models, that requests to OpenAI are sent with storage off, and that enterprise customers can sign a DPA. Also lists the processors Bots sends data to: Anthropic, OpenAI, Google, xAI, E2B, Modal, Serper, Firecrawl, Decodo, Hyperbrowser, PostHog and Raindrop."
     },
@@ -71,10 +71,10 @@
       "url": "https://www.krea.ai/enterprise",
       "role": "faq",
       "fetchMethod": "html",
-      "effectiveDate": "2026-12-10",
-      "retrieved": "2026-12-10",
+      "effectiveDate": "2026-12-29",
+      "retrieved": "2026-12-29",
       "status": "active",
-      "notes": "Fetched with curl and read as HTML. The page is a sales page, not a contract, and carries the FAQ answer that Krea never uses customer data to train or improve models. The 'Your data stays yours' panel says 'Never used to train Krea's models'. No effective date is printed; it was read live on 2026-12-10."
+      "notes": "Fetched with curl and read as HTML. The page is a sales page, not a contract, and carries the FAQ answer that Krea never uses customer data to train or improve models. The 'Your data stays yours' panel says 'Never used to train Krea's models'. No effective date is printed; it was read live on 2026-12-29."
     },
     {
       "title": "Security and trust at Krea",
@@ -82,7 +82,7 @@
       "role": "other",
       "fetchMethod": "html",
       "effectiveDate": "2026-08-25",
-      "retrieved": "2026-12-10",
+      "retrieved": "2026-12-29",
       "status": "active",
       "notes": "Fetched with curl, last updated August 25, 2026. States SOC 2 compliance with the report under NDA, annual penetration testing, AWS hosting and that primary application databases sit on AWS infrastructure in the United States."
     },
@@ -91,9 +91,9 @@
       "url": "https://trust.krea.ai/",
       "role": "subprocessors",
       "fetchMethod": "html",
-      "retrieved": "2026-12-10",
+      "retrieved": "2026-12-29",
       "status": "active",
-      "notes": "Fetched with curl; trust.krea.ai and krea.ai/legal/subprocessors serve the same Secureframe-hosted page. Lists requestable resources (DPA, Enterprise MSA, SOC 2 Type 1, SOC 2 bridge letter, 2025 pen test, CAIQ) and eight subprocessors, each with data location US. The page says the full register with legal entities and transfer details is part of the DPA."
+      "notes": "Fetched with curl; trust.krea.ai and krea.ai/legal/subprocessors serve the same Secureframe-hosted page. Lists requestable resources (DPA, Enterprise MSA, SOC 2 Type 1, SOC 2 bridge letter, 2025 pen test, CAIQ) and eight subprocessors, each with data location US. The page calls itself an abbreviated summary and says the full register with legal entities and transfer details is part of the DPA."
     }
   ],
   "matrix": [
@@ -102,7 +102,7 @@
       "processor": "Krea.ai, Inc. (United States); AWS hosting",
       "training": "Not stated in the Terms. The Terms grant a perpetual licence over User Submissions, which include anything you generate, and never name model training; the Privacy Policy lists improvement as a purpose without naming training either. The no-training statements appear on the enterprise page and in the Bots documentation, not in the self-serve contract, and no self-serve opt-out exists.",
       "retention": "No published period. The Privacy Policy keeps personal data \"as long as necessary\" plus legal and dispute exceptions and gives examples only for profile and payment data.",
-      "zdr": "Enterprise only. Sales must enable ZDR for the workspace, after which a request sends X-Api-Zero-Data-Retention: 1. Supported on Krea 2 Medium, Krea 2 Large, Krea 2 Medium Turbo and Krea 3.",
+      "zdr": "Enterprise only. Sales must enable ZDR for the workspace, after which a request sends X-Api-Zero-Data-Retention: 1. Supported on Krea 2 Medium, Krea 2 Large, Krea 2 Turbo and Krea 3.",
       "hipaa": "No BAA and no HIPAA statement in the reviewed documents.",
       "notes": "No training toggle or retention setting exists for self-serve API keys.",
       "sourceUrl": "https://www.krea.ai/terms"
@@ -111,10 +111,10 @@
       "label": "Krea API with enterprise Zero Data Retention",
       "processor": "Krea.ai, Inc. (United States) under an enterprise arrangement",
       "training": "Same Terms. ZDR limits storage, not the licence, and the enterprise no-training commitment is published on the enterprise page rather than in the Terms.",
-      "retention": "No storage after the request completes for supported models, per the ZDR documentation; Krea 3 adds input and parameter limits.",
-      "zdr": "On, per request, after workspace enablement. Krea 3 requires base64 data URI inputs, permits fast or high thinking mode only, caps resolution at 2K and allows up to eight references.",
+      "retention": "No storage after the request completes for supported models; output URLs and the stored output object expire after 1 hour. Krea 3 adds input and parameter limits.",
+      "zdr": "On, per request, after workspace enablement. Inputs must be base64 data URIs; Krea 3 permits fast or high thinking mode only, caps resolution at 2K and allows up to eight references. ZDR requests are never backlogged.",
       "hipaa": "No BAA.",
-      "notes": "Krea 3 in ultra thinking mode does not support ZDR, and external asset URLs return 422 under ZDR.",
+      "notes": "Krea 3 in ultra thinking mode does not support ZDR, external asset URLs return 422 under ZDR, and ZDR requests over the concurrency cap return 429 rather than being queued.",
       "sourceUrl": "https://www.krea.ai/docs/developers/zdr"
     },
     {
@@ -139,8 +139,8 @@
     {
       "topic": "The no-training promise is outside the contract",
       "severity": "gap",
-      "summary": "The enterprise page states a blanket never-train promise, and the Bots documentation repeats it. The Terms that a self-serve API or app user accepts contain no such promise and grant rights broad enough to cover training. A reader cannot tell from the contract which statement governs a free or Pro account.",
-      "quote": "We never use customer data to train or improve our models, and we never will.",
+      "summary": "The enterprise page says 'Never used to train Krea's models' and 'a commitment never to train on your work', and the Bots documentation says Krea does not use customer data to train or improve models. The Terms that a self-serve API or app user accepts contain no such promise and grant rights broad enough to cover training. A reader cannot tell from the contract which statement governs a free or Pro account.",
+      "quote": "Never used to train Krea’s models",
       "contractSource": "https://www.krea.ai/terms",
       "docSource": "https://www.krea.ai/enterprise"
     },
@@ -154,8 +154,8 @@
     {
       "topic": "Zero Data Retention is gated, model-limited and lossy",
       "severity": "carve-out",
-      "summary": "ZDR needs sales to enable it for the workspace and then a header on every request. Krea 3 loses ultra thinking mode, 4K output and external reference URLs under ZDR, so the strongest privacy setting changes what the model can do rather than only what is stored.",
-      "quote": "Krea 3 supports Zero Data Retention for enterprise workspaces.",
+      "summary": "ZDR needs sales to enable it for the workspace and then a header on every request. Krea 3 loses ultra thinking mode, 4K output and external reference URLs under ZDR, and ZDR requests over the concurrency cap return 429 rather than being queued, so the strongest privacy setting changes what the model can do rather than only what is stored.",
+      "quote": "Krea 3 supports [Zero Data Retention](https://www.krea.ai/docs/developers/zdr) for enterprise workspaces.",
       "contractSource": "https://www.krea.ai/docs/developers/krea-3/overview",
       "docSource": "https://www.krea.ai/docs/developers/zdr"
     },
@@ -241,6 +241,23 @@
         {
           "label": "Single services definition",
           "text": "These Terms of Use (the “Terms”) are a binding contract between you and KREA.AI, INC."
+        }
+      ]
+    },
+    {
+      "date": "2026-12-29",
+      "title": "ZDR page names Krea 2 Turbo, adds 1-hour output deletion and no-backlogging",
+      "summary": "Re-read the live ZDR page, Krea 3 API overview, Terms, Privacy Policy, enterprise page, Bots documentation, security page and trust center on 2026-12-29. The ZDR page now lists Krea 2 Medium, Krea 2 Large, Krea 2 Turbo and Krea 3 (the earlier 'Krea 2 Medium Turbo' wording is gone), requires base64 data URI inputs, says output URLs expire after 1 hour and the stored output object is deleted on the same 1-hour window, and says ZDR requests are never backlogged. The Terms and Privacy Policy keep their May 20, 2024 dates. The enterprise page and Bots documentation still carry the no-training statements; the Terms do not.",
+      "sourceUrl": "https://www.krea.ai/docs/developers/zdr",
+      "comparedTo": "2026-12-10",
+      "quotes": [
+        {
+          "label": "Supported models",
+          "text": "Krea allows enterprise workspaces to enable Zero Data Retention (ZDR). Supported API models are **Krea 2 Medium**, **Krea 2 Large**, **Krea 2 Turbo**, and **Krea 3**."
+        },
+        {
+          "label": "Output deletion",
+          "text": "Output URLs expire after 1 hour.** Completed ZDR jobs return short-lived presigned URLs that expire after 1 hour, and the stored output object is deleted on the same 1-hour window."
         }
       ]
     }

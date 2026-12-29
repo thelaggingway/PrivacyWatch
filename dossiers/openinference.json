@@ -1,9 +1,9 @@
 {
   "providerId": "openinference",
-  "lastUpdated": "2026-12-10",
+  "lastUpdated": "2026-12-29",
   "summary": "Open Inference is Open Research, Inc.'s API for open models reshaped to run on non-GPU accelerators, and the company publishes engineering notes on making gpt-oss-120b TPU-native. Both documents are dated June 8, 2026, and they disagree about training. The Privacy Policy promises a zero-data-retention practice for prompts and the outputs generated from them, says Customer Content is not used to train or improve any model and is never shared with third parties for their own purposes, and names Google Cloud Platform as the host and Stripe as the payment processor, both in the United States. Section 8 of the Terms still tells users how to opt out of having Customer Content used to train Open Inference's models, grants a licence to use Customer Content to \"provide, maintain, develop, and improve the Services\", and allows Open Inference to access, preserve and disclose Customer Content for legal process. The opt-out instructions the Terms point to are not published anywhere on the site. The rating stays Caution: the privacy policy alone would support Guarded, but the corporate terms leave training and third-party sharing open and allow preservation of Customer Content for legal process, which the no-storage promise does not mention. No DPA, subprocessor list, trust centre or certification is published, and the Terms exclude HIPAA and FISMA workloads.",
   "keyPoints": [
-    "The Privacy Policy says Customer Content is not used to train any model, while Terms §8 offers a training opt-out, implying training by default.",
+    "The policy rules out training on prompts and responses. Terms §8 offers an opt-out without explaining when it applies.",
     "The Terms' opt-out instructions are not published on the site, so no reachable way to use that right is documented.",
     "The Privacy Policy describes zero data retention for prompts and responses; account, billing and usage metadata are kept for the account's life.",
     "The Platform is hosted on Google Cloud in the US, and HIPAA and FISMA workloads are excluded."
@@ -25,7 +25,7 @@
       "role": "terms",
       "fetchMethod": "html",
       "effectiveDate": "2026-06-08",
-      "retrieved": "2026-12-10",
+      "retrieved": "2026-12-29",
       "status": "active",
       "notes": "Last updated June 8, 2026. Fetched with curl as static HTML and re-read in a rendered Chromium page via agent-browser. Section 8 defines Customer Content, grants the service licence and carries the \"Training opt-out\" paragraph; section 10 allows access, preservation and disclosure for legal process; section 21 is California law and Alameda County courts; section 2 says each third-party model carries its own licence."
     },
@@ -35,7 +35,7 @@
       "role": "privacy",
       "fetchMethod": "html",
       "effectiveDate": "2026-06-08",
-      "retrieved": "2026-12-10",
+      "retrieved": "2026-12-29",
       "status": "active",
       "notes": "Updated June 8, 2026. Fetched with curl as static HTML; the privacy contact address was read from the rendered page, where the obfuscated mailto decodes to markian@openinference.ai. The \"Zero data retention\" paragraph and sections 2, 4, 6, 9, 13 and 14 are the basis for the training, retention, ZDR and location entries."
     },
@@ -53,7 +53,7 @@
     {
       "label": "API, standard tier",
       "processor": "Open Research, Inc. dba Open Inference, on Google Cloud Platform in the United States",
-      "training": "Conflicting. The Privacy Policy says Customer Content is not used \"to train or improve any model\"; Terms §8 offers a way to opt out of having Customer Content used \"to train our models\", which presumes training happens by default. No default-tier training opt-out is actually reachable.",
+      "training": "The policy says no training. The opt-out in §8 is unexplained and does not prove training occurs.",
       "retention": "None for prompt and response content: inputs are processed transiently and not stored after the response is delivered. Separate account, billing and usage metadata is kept while the account is open and afterwards only as long as needed for questions, claims, tax or security.",
       "zdr": "Default for prompt and response content under the Privacy Policy; no setting, contract or approval is described.",
       "hipaa": "Not offered. The Terms say the Platform is not designed for HIPAA or FISMA and must not be used to process data subject to those regimes.",
@@ -85,7 +85,7 @@
     {
       "topic": "The Terms offer a training opt-out the Privacy Policy says is unnecessary",
       "severity": "conflict",
-      "summary": "Terms §8 tells every customer that they can stop Open Inference from using Customer Content \"to train our models\" and from sharing it with third parties \"for their business purposes\". The Privacy Policy of the same date says Customer Content is not used to train or improve any model, is not shared with third parties for their own purposes, and is not stored after the response. Both statements describe training, and they cannot both be the operative rule: one describes a default that needs opting out of, the other denies the default exists. The row records a conflict rather than a no-training promise.",
+      "summary": "Section 8 refers processing and storage to the privacy policy, which rules out training. The opt-out could be unused language or could cover a practice not explained in the policy. Ask which accounts it covers and where to exercise it. Neither document confirms default training.",
       "quote": "Training opt-out. If you do not want us to use your Customer Content to train our models, or to share it with third parties for their business purposes, you may opt out by following the instructions on the Platform.",
       "contractSource": "https://www.openinference.ai/terms",
       "docSource": "https://www.openinference.ai/privacy"

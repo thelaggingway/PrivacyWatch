@@ -73,6 +73,16 @@
       "retrieved": "2026-12-10",
       "status": "active",
       "notes": "The sentence saying no human at Aion Labs reads prompts and outputs is no longer present on the live policy; the current policy instead says content is not recorded or stored in the first place."
+    },
+    {
+      "title": "Aion Labs Terms of Service, version 2026-12-23",
+      "url": "https://www.aionlabs.ai/terms/2026-12-23/",
+      "role": "terms",
+      "fetchMethod": "html",
+      "effectiveDate": "2026-12-23",
+      "retrieved": "2026-12-29",
+      "status": "active",
+      "notes": "Dated copy of the effective Terms."
     }
   ],
   "matrix": [

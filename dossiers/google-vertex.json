@@ -1,12 +1,12 @@
 {
   "providerId": "google-vertex",
-  "lastUpdated": "2026-12-10",
-  "summary": "Vertex AI (now documented as the Gemini platform / Gemini Enterprise Agent Platform) trains on nothing by default: Service Specific Terms §18 bars training without the customer's permission or instruction, and the Cloud Data Processing Addendum makes Google a processor. Since the 2026-05-27 snapshot the retention picture moved: Grounding with Google Search now keeps only de-identified query logs for 3 days (it was 30 days of prompts and output), Grounding with Google Maps still keeps 30 days, durable (at-rest) implicit caching was added for Gemini 4 models, and the Interactions API stores state by default. Abuse logging (90 days) and the Advanced AI addendum (30-day prompt/output logging with human review) remain the two main ZDR carve-outs. Rating unchanged.",
+  "lastUpdated": "2026-12-29",
+  "summary": "Vertex AI (now documented as the Gemini platform / Gemini Enterprise Agent Platform) trains on nothing by default: Service Specific Terms §18 bars training without the customer's permission or instruction, and the Cloud Data Processing Addendum makes Google a processor. Since the 2026-05-27 snapshot the retention picture moved: Grounding with Google Search now keeps only de-identified query logs for 3 days (it was 30 days of prompts and output), Grounding with Google Maps still keeps 30 days, durable (at-rest) implicit caching was added for Gemini 4 models, and the Interactions API stores state by default. Google now says ZDR requires specific customer actions by feature; prompt logging for abuse applies only to customers under Google Cloud online terms, while Google Frontier Models keep prompts and output in the customer environment for up to 30 days. The Advanced AI addendum (30-day prompt/output logging with human review) and partner-model approvals (Anthropic EFS, OpenAI) remain the other ZDR carve-outs. Rating unchanged.",
   "keyPoints": [
     "Service Specific Terms §18 bars training or fine-tuning on Vertex AI prompts and outputs without customer permission.",
-    "Prompts are cached in memory for up to 24 hours, and abuse-flagged prompts are kept up to 90 days.",
-    "A 90-day abuse-logging opt-out form gives ZDR, but Grounding with Google Search storage cannot be disabled.",
-    "Advanced AI features such as Claude Fable and Mythos store prompts for 30 days with review, overriding ZDR."
+    "Prompts are cached in memory up to 24 hours; durable caching also stores derived cache at rest for up to 24 hours.",
+    "ZDR requires customer actions by feature, and prompt logging for abuse applies only to customers under Google Cloud online terms.",
+    "Advanced AI features such as Claude Fable and Mythos store prompts for 30 days with review; partner ZDR needs Anthropic EFS or OpenAI approval."
   ],
   "corporate": {
     "entity": "Google LLC (Gemini API Paid Services and US billing addresses); Google Cloud EMEA Limited for EMEA billing addresses",
@@ -15,7 +15,7 @@
     "parentEntity": "Alphabet Inc.",
     "governingLaw": "Google Cloud Terms of Service Section 15 (Regional Modifications) governs governing law and dispute resolution; the Gemini API Additional Terms route payment and dispute terms to GCP Terms Sections 2 and 14",
     "disputeResolution": "Google Cloud Terms of Service Section 15 (Regional Modifications) applies through Gemini API Additional Terms Section 'Payment Terms'",
-    "privacyContact": "legal-notices@google.com (CDPA Section 12.1); abuse-logging opt-out form at https://forms.gle/mtjKKas8a82grYN6A"
+    "privacyContact": "legal-notices@google.com (CDPA Section 12.1)"
   },
   "sources": [
     {
@@ -34,7 +34,7 @@
       "fetchMethod": "native-md",
       "retrieved": "2026-12-10",
       "status": "active",
-      "notes": "Redirects to docs.cloud.google.com/gemini/platform/models/safety/abuse-monitoring. 90-day flagged-prompt logging in the customer's selected region; opt-out by form."
+      "notes": "Redirects to docs.cloud.google.com/gemini/platform/models/safety/abuse-monitoring. 90-day flagged-prompt logging in the customer selected region, only for customers under Google Cloud online terms; Master Agreement customers are exempt. Frontier Models log up to 30 days in the customer environment. No general opt-out form is described on the live page."
     },
     {
       "title": "Advanced AI Safety Addendum",
@@ -70,7 +70,7 @@
       "fetchMethod": "html",
       "retrieved": "2026-12-10",
       "status": "active",
-      "notes": "Serves 'Data Processing Addendum for Products where Google is a Data Processor'. Subprocessor list at business.safety.google/subprocessors/; 30 days' notice and 90-day objection window (§11.4). Latest previous version dated October 30, 2026."
+      "notes": "Serves the Cloud Data Processing Addendum (Customers). Appendix 4 section 4 now points Google Cloud Platform subprocessor names, locations and activities to cloud.google.com/terms/subprocessors (linking to third-party-suppliers); business.safety.google/subprocessors lists only Workspace and RCS subprocessors. 30 days notice and 90-day objection window in section 11.4."
     },
     {
       "title": "Google Data Processing Terms - Subprocessor Information",
@@ -115,7 +115,7 @@
       "processor": "Google (processor under the CDPA)",
       "training": "Off. Service Specific Terms §18: no training or fine-tuning without customer permission or instruction.",
       "retention": "Prompts kept only as long as needed to produce output (§20.h), plus 90-day abuse logs if flagged",
-      "zdr": "Yes: 90-day abuse logging opt-out by form; avoid Grounding, Interactions store=true, Live session resumption, Request-response logging, explicit context caching, File API",
+      "zdr": "Yes with customer actions: set store=false, avoid Grounding, durable caching, Live session resumption, request-response logging and agent sessions; partner/Advanced AI approvals needed",
       "hipaa": "BAA available",
       "notes": "Implicit caching is in-memory with a 24-hour TTL by default; Gemini 4 models may also write durable at-rest cache (opt out per project, automatic for approved ZDR projects).",
       "sourceUrl": "https://docs.cloud.google.com/vertex-ai/generative-ai/docs/data-governance"
@@ -125,9 +125,9 @@
       "processor": "Google",
       "training": "Off. Flagged prompts are never used to train or fine-tune.",
       "retention": "Up to 90 days in the customer's selected region or multi-region",
-      "zdr": "Opt-out exception by form; once approved, no prompts are stored for the approved Cloud account",
+      "zdr": "No general opt-out form documented; customers under a Google Cloud Master Agreement are exempt from prompt logging for abuse monitoring",
       "hipaa": "Subject to the CDPA",
-      "notes": "Only customers under the Google Cloud Platform Terms of Service are in scope.",
+      "notes": "Only customers under the Google Cloud Terms of Service are subject to prompt logging; flagged prompts are never used to train or fine-tune. Frontier Models log up to 30 days inside the customer environment.",
       "sourceUrl": "https://docs.cloud.google.com/vertex-ai/generative-ai/docs/learn/abuse-monitoring"
     },
     {
@@ -186,7 +186,7 @@
       "topic": "Advanced AI logging overrides ZDR elections",
       "severity": "carve-out",
       "summary": "Accepting the Advanced AI Safety Addendum instructs Google to store and review prompts for 30 days regardless of earlier permissions, and ZDR may be impossible for some Advanced AI features. The ZDR doc only says to contact the account team.",
-      "quote": "Regardless of any previous elections or permissions made or given by Customer, Customer acknowledges that for the purposes of (i) \"Handling of Prompts and Generated Output\" in the Service Specific Terms (currently Section 20.h), and (ii) as applicable, \"Generative AI and Safety Abuse for GCP Services\" in the Google Cloud Terms of Service (currently Section 4.3), this Addendum constitutes Customer's instruction to Google to: (A) store outside Customer's Account certain Customer Data, specifically prompts and Generated Output, and (B) retain such Customer Data for up to thirty (30) days",
+      "quote": "Regardless of any previous elections or permissions made or given by Customer, Customer acknowledges that for the purposes of (i) \"Handling of Prompts and Generated Output\" in the Service Specific Terms (currently Section 20.h), and (ii) as applicable, \"Generative AI and Safety Abuse for GCP Services\" in the Google Cloud Terms of Service (currently Section 4.3), this Addendum constitutes Customer’s instruction to Google to: (A) store outside Customer’s Account certain Customer Data, specifically prompts and Generated Output, and (B) retain such Customer Data for up to thirty (30) days",
       "contractSource": "https://cloud.google.com/terms/advanced-ai-safety-addendum",
       "docSource": "https://docs.cloud.google.com/vertex-ai/generative-ai/docs/data-governance"
     },
@@ -202,7 +202,7 @@
       "topic": "Grounding with Google Search cannot be made ZDR",
       "severity": "carve-out",
       "summary": "Search grounding still stores data with no customer switch. The current version limits storage to de-identified query logs for 3 days, and Google points customers who need ZDR to Web Grounding for Enterprise.",
-      "quote": "There is no way to disable the storage of this information if you use Grounding with Google Search. If you require zero data retention, we recommend using Web Grounding for Enterprise.",
+      "quote": "There is no way to disable the storage of this information if you use Grounding with Google Search.",
       "contractSource": "https://cloud.google.com/terms/service-terms",
       "docSource": "https://docs.cloud.google.com/vertex-ai/generative-ai/docs/data-governance"
     },
@@ -217,8 +217,8 @@
     {
       "topic": "No Vertex AI subprocessor list published",
       "severity": "gap",
-      "summary": "The CDPA points to business.safety.google/subprocessors/ for subprocessors, but that page names only Workspace and RCS subprocessors. Google reserves the right to process data in any country where it or its subprocessors have facilities.",
-      "quote": "Subject to any provisions applicable to data transfers set out in the Additional Terms, Google may process Partner Personal Data in any country in which Google or its Subprocessors maintain facilities.",
+      "summary": "The CDPA points Google Cloud Platform subprocessors to Appendix 4 section 4, where names, locations and activities are described at cloud.google.com/terms/subprocessors (linking to third-party-suppliers); the fetched business.safety.google/subprocessors page names only Workspace and RCS subprocessors. Google reserves the right to process data in any country where it or its subprocessors have facilities.",
+      "quote": "Customer Data may be processed in any country where Google or its Subprocessors maintain facilities.",
       "contractSource": "https://cloud.google.com/terms/data-processing-addendum",
       "docSource": "https://business.safety.google/subprocessors/"
     },
@@ -226,7 +226,7 @@
       "topic": "Interactions API stores by default",
       "severity": "gap",
       "summary": "The default flipped to store=true for all models, so a customer who does nothing gets conversation state kept on Google's side until they set store=false.",
-      "quote": "If you do not specify a value for store , it defaults to true for all models. To achieve zero data retention, explicitly set store = false in your API requests.",
+      "quote": "If you do not specify a value for `store`, it defaults to `true` for all models. To achieve zero data retention, explicitly set `store = false` in your API requests.",
       "contractSource": "https://cloud.google.com/terms/service-terms",
       "docSource": "https://docs.cloud.google.com/vertex-ai/generative-ai/docs/data-governance"
     }
@@ -235,10 +235,38 @@
     "listType": "public",
     "url": "https://business.safety.google/subprocessors/",
     "noticeDays": 30,
-    "summary": "The CDPA requires 30 days' notice before a new subprocessor processes personal data, with a 90-day window to object by terminating. The public list names only Workspace and RCS subprocessors (HCL America Inc., Grid Dynamics Holdings Inc.), so no Gemini platform or Vertex AI subprocessors are published.",
-    "namedVendors": ["HCL America Inc. - Communications", "GRID DYNAMICS HOLDINGS INC"]
+    "summary": "The CDPA requires 30 days' notice before a new subprocessor processes personal data, with a 90-day window to object by terminating. The linked Google Cloud Platform page separates third-party and Google Group subprocessors. The extract did not expose the vendor tables, so individual names were not reconfirmed.",
+    "namedVendors": [
+      "HCL America Inc. - Communications",
+      "GRID DYNAMICS HOLDINGS INC"
+    ]
   },
   "changelog": [
+    {
+      "date": "2026-12-29",
+      "title": "ZDR, caching and subprocessor text updated to live docs",
+      "summary": "The 2026-12-29 check found the broad 90-day abuse-monitoring opt-out form quote no longer on the live abuse-monitoring page. The row now says ZDR requires feature-specific actions, prompt logging applies only to customers under Google Cloud online terms (Master Agreements exempt), and durable caching stores derived cache at rest up to 24 hours. The CDPA now points Google Cloud Platform subprocessor details to cloud.google.com/terms/subprocessors, and the stale abuse-logging opt-out form reference was removed. Training off and Clean rating unchanged.",
+      "sourceUrl": "https://docs.cloud.google.com/vertex-ai/generative-ai/docs/data-governance",
+      "comparedTo": "2026-12-10",
+      "quotes": [
+        {
+          "label": "Abuse logging scope",
+          "text": "This means that customers with a Google Cloud Master Agreement are exempt from prompt logging for this abuse monitoring by default."
+        },
+        {
+          "label": "In-memory cache",
+          "text": "It's stored only in memory, not at rest."
+        },
+        {
+          "label": "Cache TTL",
+          "text": "It's deleted no later than 24 hours after it's written."
+        },
+        {
+          "label": "CDPA data locations",
+          "text": "Customer Data may be processed in any country where Google or its Subprocessors maintain facilities."
+        }
+      ]
+    },
     {
       "date": "2026-12-10",
       "title": "Grounding search logs shrink to 3 days; durable caching and Interactions defaults added",

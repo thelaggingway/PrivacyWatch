@@ -1,12 +1,12 @@
 {
   "providerId": "akashml",
-  "lastUpdated": "2026-12-11",
-  "summary": "AkashML holds its Guarded rating, and the December 2026 review found the no-training and no-retention statements unchanged on documents still dated June 3, 2026. The Privacy Policy bars training on prompts, outputs, and user content by AkashML or any third party, the Terms repeat the bar as a contractual promise, and the retention schedule now attaches numbers: prompts and transient API inputs are not kept beyond the request lifecycle except for transient error logs deleted within thirty days, with server and security logs at ninety days. The decentralised layer is the part that narrowed. Requests may be processed across multiple independent providers on the Akash Network, but the contractual arrangement that binds those providers to request-lifetime retention and a training ban is written for voice cloning, voice library, image generation, and transcription features only. Text prompts rest on AkashML's own promise plus a Privacy Policy sentence saying the user is sharing prompts with the third-party model provider, and no document binds that provider for text. There is no public DPA, the vendor list is an eight-name table inside the Privacy Policy rather than a subprocessor page with notice, the provider states it is not SOC 2 or HIPAA certified, and prompt caching is billed with no cache lifetime documented.",
+  "lastUpdated": "2026-12-29",
+  "summary": "AkashML holds its Guarded rating after the December 13, 2026 rewrite of both its Terms and Privacy Policy (previously June 3, 2026). The Privacy Policy still bars training on prompts, outputs and user content by AkashML or any third party, and the Terms repeat the bar, but new Community-Hosted Models and Models With a Different Data Policy sections add exceptions: community-hosted Models are not covered by any ZDR commitment, Community Providers are not bound by the retention/no-training terms, requests may not run in isolated containers, and different-policy Models are marked with data-policy indicators. AkashML states no models are currently community-hosted and no Models are currently served by third-party AI inference providers. Retention now states prompts and transient API inputs are not retained beyond the request lifecycle except the four carve-outs, with server and security logs kept up to 90 days; the old failed-request 30-day error-log sentence is gone. Terms §2.2 contract coverage now includes Models served by third-party AI inference providers through their own APIs alongside the media features, with the community/different-policy exceptions. A DPA is now referenced and available on request at legal@ovrclk.com; no public DPA text. The provider says it is not SOC 2 or HIPAA certified yet. Guarded remains.",
   "keyPoints": [
-    "The Privacy Policy bars training on prompts, outputs and user content by AkashML or any third party, and the Terms repeat the bar.",
-    "Prompts are not kept beyond the request; error logs are deleted within 30 days, and server and security logs within ninety days.",
-    "Text prompts run on independent Akash Network providers, but the operator contract covers only voice, image and transcription features.",
-    "There is no public DPA, and the provider states it is not SOC 2 or HIPAA certified yet."
+    "Privacy Policy bars training by AkashML or any party; Terms say third-party Model providers and Community Providers might use User Content for these purposes.",
+    "Prompts are not retained beyond the request except four carve-outs; server/security logs last 90 days; community and different-policy Models are excluded.",
+    "Community-hosted Models are outside ZDR and retention/no-training terms; none are currently community-hosted or served by third-party AI inference providers.",
+    "A DPA is available on request at legal@ovrclk.com; the provider says it is not SOC 2 or HIPAA certified yet."
   ],
   "corporate": {
     "entity": "Overclock Labs Inc.",
@@ -23,9 +23,9 @@
       "role": "terms",
       "fetchMethod": "html",
       "effectiveDate": "2026-06-03",
-      "retrieved": "2026-12-10",
+      "retrieved": "2026-12-29",
       "status": "active",
-      "notes": "The page cited in providers.json, still live and marked Last Updated June 3, 2026. Section 2.2 carries the decentralised-infrastructure paragraph and the contractual arrangement limited to the media features, section 5 carries the no-training promise attached to the content licence, section 13 sets Delaware law and New York arbitration, and section 1 incorporates the Akash Console Terms of Service."
+      "notes": "Last updated December 13, 2026 (previous version June 3, 2026). Section 2.2 now has Community-Hosted Models and Models With a Different Data Policy carve-outs, and extends contractual arrangements to Models served by third-party AI inference providers through their own APIs; states third-party Model providers and Community Providers might use User Content for these purposes. Section 5 bars Overclock training; section 13 sets Delaware law and New York arbitration; section 1 incorporates Akash Console Terms."
     },
     {
       "title": "AkashML Privacy Policy",
@@ -33,9 +33,9 @@
       "role": "privacy",
       "fetchMethod": "html",
       "effectiveDate": "2026-06-03",
-      "retrieved": "2026-12-11",
+      "retrieved": "2026-12-29",
       "status": "active",
-      "notes": "Last updated June 3, 2026. Section 1 carries the no-training sentence and the prompt-retention sentence, section 3 lists nine third-party service rows including an unnamed AI inference providers row, section 8 sets the international-transfer safeguards, and section 13 gives the retention schedule with day counts."
+      "notes": "Last updated December 13, 2026 (previous version June 3, 2026). Adds Community-Hosted Models section and Community Providers row, updates AI Inference Providers row, says a current provider list is at akashml.com/third-party-inference and updated before a new provider, DPA available on request at legal@ovrclk.com. Section 13 retention schedule: prompts not retained beyond request lifecycle except carve-outs and exclusions; server and security logs up to 90 days; account deletion within 90 days; 7-year billing; 3-year support. Old failed-request 30-day error-log sentence no longer present."
     },
     {
       "title": "Biometric Data Notice and Consent",
@@ -62,9 +62,9 @@
       "url": "https://akashml.com/",
       "role": "faq",
       "fetchMethod": "html",
-      "retrieved": "2026-12-10",
+      "retrieved": "2026-12-29",
       "status": "active",
-      "notes": "States that inference runs on GPUs from independent providers, that provider regions are published on Akash's network stats rather than by AkashML, that prompt caching is priced where a model supports it, and that the company is not SOC 2 or HIPAA certified yet."
+      "notes": "States inference runs on GPUs from independent providers, prompt caching is priced where supported, and the company is not SOC 2 or HIPAA certified yet."
     },
     {
       "title": "AkashML pricing",
@@ -83,6 +83,24 @@
       "retrieved": "2026-12-10",
       "status": "active",
       "notes": "Native markdown index of the documentation. The docs cover getting started, platform, guides, and the API reference, and there is no privacy, retention, or zero-data-retention page in the set. It does confirm that the Anthropic Messages endpoint translates to the upstream OpenAI-compatible path."
+    },
+    {
+      "title": "Community-Hosted Models",
+      "url": "https://akashml.com/docs/platform/community-hosted-models",
+      "role": "other",
+      "fetchMethod": "html",
+      "retrieved": "2026-12-29",
+      "status": "active",
+      "notes": "Verified 2026-12-29: no models are currently community-hosted. Related Privacy/Terms sections create carve-outs for community-hosted Models and Community Providers."
+    },
+    {
+      "title": "Third-party AI inference providers list",
+      "url": "https://akashml.com/third-party-inference",
+      "role": "subprocessors",
+      "fetchMethod": "html",
+      "retrieved": "2026-12-29",
+      "status": "active",
+      "notes": "Verified 2026-12-29: no Models are currently served by third-party AI inference providers. Privacy says AkashML updates this list before a new AI Inference Provider begins processing request content."
     }
   ],
   "matrix": [
@@ -90,10 +108,10 @@
       "label": "Text and vision inference on the OpenAI-compatible and Anthropic-compatible APIs",
       "processor": "Overclock Labs Inc. routing each request to an independent provider on the Akash Network",
       "training": "The Privacy Policy says prompts and user content are not used to train, fine-tune, or improve any model, whether AkashML's own or a third party's, and the Terms repeat the bar as a licence condition",
-      "retention": "Prompts and transient API inputs are not kept beyond the request lifecycle, except for four carve-outs (saved voice data, saved Outputs, moderation review, legal obligations); failed requests may sit in a third-party error log deleted within thirty days",
-      "zdr": "By design at the AkashML layer, with no customer setting to change it",
+      "retention": "Prompts and transient API inputs are not kept beyond the request lifecycle except four carve-outs (saved voice data, saved Outputs, moderation review, legal obligations); server and security logs are kept up to 90 days; Community Providers and Models with a different data policy are excluded.",
+      "zdr": "By design at the AkashML layer, with no customer setting; subject to community-hosted and different-data-policy exclusions. No models are currently community-hosted or served by third-party AI inference providers.",
       "hipaa": "No HIPAA programme, and the provider states on its home page that it is not SOC 2 or HIPAA certified yet",
-      "notes": "The binding provider arrangement quoted in the Terms names voice cloning, voice library, image generation, and transcription only, so text prompts sit on AkashML's own promise rather than a quoted operator contract.",
+      "notes": "Terms §2.2 covers voice/media features and Models served by third-party AI inference providers through their own APIs under no-retention/no-training arrangements, except community-hosted and different-policy Models; Privacy's provider table covers Models that are not community-hosted.",
       "sourceUrl": "https://akashml.com/privacy"
     },
     {
@@ -103,7 +121,7 @@
       "retention": "Processed in encrypted form with retention beyond the request lifecycle prohibited, except for voice samples and voiceprints the user chooses to save",
       "zdr": "Contractual under Terms section 2.2, not a customer-selectable setting",
       "hipaa": "Biometric material follows a BIPA-style notice with consent, encryption at rest, audit logging, and thirty-day destruction after deletion or consent withdrawal",
-      "notes": "This is the only surface where the Terms say the downstream provider is bound by the no-retention and no-training terms.",
+      "notes": "Terms §2.2 also covers Models served by third-party AI inference providers through their own APIs, but excludes community-hosted and different-policy Models; Community Providers are not bound by the retention/no-training terms.",
       "sourceUrl": "https://akashml.com/terms"
     },
     {
@@ -123,7 +141,7 @@
       "retention": "Billing and tax records for seven years, account profile data for the life of the account plus ninety days, support correspondence for up to three years, and server and security logs for up to ninety days",
       "zdr": "Outside the request-lifetime promise, which applies to prompts and transient API inputs",
       "hipaa": "No healthcare statement was found",
-      "notes": "De-identified and aggregated analytics are permitted for any purpose unless a law says otherwise, and the Terms licence de-identified aggregated analytics that are not used to train models.",
+      "notes": "De-identified and aggregated analytics are permitted for any purpose unless a law says otherwise, and the Terms licence de-identified aggregated analytics that are not used to train models. Privacy no longer contains the failed-request 30-day error-log sentence.",
       "sourceUrl": "https://akashml.com/privacy"
     },
     {
@@ -134,7 +152,7 @@
       "zdr": "Not documented for cached prefixes",
       "hipaa": "No caching-specific statement was found",
       "notes": "Cached prompt state is the one part of the request path that implies storage beyond the request, and the documents do not say where it lives or for how long.",
-      "sourceUrl": "https://akashml.com/pricing"
+      "sourceUrl": "https://akashml.com/"
     },
     {
       "label": "Playground chat",
@@ -155,38 +173,56 @@
       "hipaa": "Not established",
       "notes": "A customer who wants to train or serve custom weights leaves the managed service and takes on the Akash Console terms instead.",
       "sourceUrl": "https://akashml.com/"
+    },
+    {
+      "label": "Community-hosted Models",
+      "processor": "Community Providers (independent individuals or small operators on Akash Network or third-party GPU marketplaces)",
+      "training": "Not bound by AkashML's no-training terms; Terms say third-party Model providers and Community Providers might use User Content for these purposes",
+      "retention": "Requests to community-hosted Models are not covered by any zero data retention commitment; Community Providers may read, log or retain request content; no models are currently community-hosted",
+      "zdr": "No ZDR commitment; requests may not run in isolated containers",
+      "notes": "Each community-hosted Model is marked with a data-policy indicator; voice cloning, voice library and Voiceprint TTS are never routed to Community Providers. AkashML states no models are currently community-hosted.",
+      "sourceUrl": "https://akashml.com/docs/platform/community-hosted-models"
+    },
+    {
+      "label": "Models served by third-party AI inference providers through their own APIs",
+      "processor": "Third-party AI inference providers listed at akashml.com/third-party-inference",
+      "training": "Covered by Terms §2.2 contractual no-training/no-retention arrangements unless marked with a different data policy",
+      "retention": "Covered by request-lifecycle retention contract unless marked with a different data policy; AkashML says no Models are currently served by third-party AI inference providers",
+      "zdr": "No Models are currently served by third-party AI inference providers; future Models may carry data-policy indicators for differing retention",
+      "notes": "Privacy says AkashML updates the provider list before a new AI Inference Provider begins processing request content.",
+      "sourceUrl": "https://akashml.com/third-party-inference"
     }
   ],
   "contractGaps": [
     {
-      "topic": "The provider retention and training bar covers the media features only",
+      "topic": "Provider retention and training bar covers media and third-party-API Models but excludes community-hosted Models",
       "severity": "carve-out",
-      "summary": "The Terms bind the independent providers that execute requests, but the sentence that does it names voice cloning, voice library, image generation, and transcription. Text inference runs on the same network under no quoted operator contract, so the case for text rests on AkashML's own promise and on a Privacy Policy sentence that the operator has no published obligation.",
-      "quote": "Notwithstanding the decentralized nature of the underlying compute, voice cloning, voice library, image generation, and transcription features are operated under contractual arrangements with selected providers requiring encryption in transit and at rest, prohibiting retention of inputs beyond the request lifecycle (other than Voice Samples and Voiceprints affirmatively saved by you), and prohibiting use of any inputs or outputs to train AI models.",
+      "summary": "Terms §2.2 now binds selected providers for voice cloning, voice library, image generation and transcription features, and for Models served by third-party AI inference providers through their own APIs. Requests to community-hosted Models and Models marked with a different data policy are excluded; Community Providers are not bound by the retention/no-training terms. AkashML states no models are currently community-hosted and no Models are currently served by third-party AI inference providers.",
+      "quote": "Notwithstanding the decentralized nature of the underlying compute, voice cloning, voice library, image generation, and transcription features, and Models served by third-party AI inference providers through their own APIs, are operated under contractual arrangements with selected providers requiring encryption in transit and at rest, prohibiting retention of Inputs beyond the request lifecycle (other than Voice Samples and Voiceprints affirmatively saved by you), and prohibiting use of any Inputs or Outputs to train AI models, except for requests sent to a community-hosted Model or to a Model marked with a different data policy, which are handled as described below.",
       "contractSource": "https://akashml.com/terms",
       "docSource": "https://akashml.com/privacy"
     },
     {
       "topic": "Text prompts are shared directly with a third-party model provider",
       "severity": "gap",
-      "summary": "The Privacy Policy describes text inference as a direct share between the user and the provider of the third-party model, which makes that provider a recipient of the prompt. No document then says what that provider may keep, and the vendor table's contractual assurance is scoped to generative media processing. A reader cannot tell from the public documents which provider received a given prompt.",
+      "summary": "The Privacy Policy describes text inference as a share between the user and the provider of the third-party model. The provider table now says AI Inference Providers for Models that are not community-hosted are engaged under contract terms prohibiting retention beyond the request lifecycle and training, except where a Model is marked with a different data policy; Community Providers are not bound. AkashML states no Models are currently served by third-party AI inference providers and no models are currently community-hosted.",
       "quote": "you are sharing prompts and/or API inputs with the provider of the third-party AI models that you interact with through the Services",
       "contractSource": "https://akashml.com/privacy",
       "docSource": "https://akashml.com/terms"
     },
     {
-      "topic": "No data processing agreement is published or referenced",
+      "topic": "No public DPA text; a DPA is available on request",
       "severity": "gap",
-      "summary": "Neither the Terms nor the Privacy Policy offers a DPA, and the only document incorporated by reference is the Akash Console Terms of Service, which governs marketplace deployments and contains no processing terms. The contractual sentence about inference providers is therefore the whole processor commitment a customer can read, with no audit right, breach notice, subprocessor notice, or deletion window.",
-      "quote": "Each provider is engaged under contract terms prohibiting retention beyond the request lifecycle (except for Voice Samples and Voiceprints affirmatively saved by you) and prohibiting use of inputs or outputs to train AI models.",
+      "summary": "Privacy Policy now says business customers that need a data processing agreement can request one at legal@ovrclk.com. No signed DPA text is published, so audit rights, breach notice, subprocessor notice and deletion windows remain unreadable until a customer requests one; the provider list is at akashml.com/third-party-inference and AkashML says it updates the list before a new AI Inference Provider begins processing.",
+      "quote": "Business customers that need a data processing agreement can request one at <legal@ovrclk.com>.",
       "contractSource": "https://akashml.com/privacy",
-      "docSource": "https://console.akash.network/terms-of-service"
+      "docSource": "https://akashml.com/third-party-inference"
     },
     {
-      "topic": "Moderation review and error logs sit outside the request-lifetime promise",
+      "topic": "Moderation review, legal holds and 90-day server logs sit outside the request-lifetime promise",
       "severity": "carve-out",
-      "summary": "The Privacy Policy opens the retention sentence with an exception clause and then lists four carve-outs, including content submitted for moderation review and data kept for legal obligations. Failed requests can also land in a third-party error log for up to thirty days. The row's detail now lists all four carve-outs.",
-      "quote": "If a request fails, inputs may be logged briefly by a third-party logging system we use to troubleshoot errors and are deleted in accordance with our retention schedule.",
+      "summary": "The Privacy Policy opens the retention sentence with an exception clause and lists four carve-outs, including content submitted for moderation review and data kept for legal obligations. The old failed-request 30-day error-log sentence is gone; the current retention schedule says server and security logs are retained up to 90 days, except during active security investigation or legal hold. Community-hosted and different-policy Models are additional exclusions.",
+      "quote": "Server and security logs: retained for up to ninety (90) days, except where retention is required for the duration of an active security investigation or legal hold, after which the logs will be deleted.",
       "contractSource": "https://akashml.com/privacy",
       "docSource": "https://akashml.com/terms"
     },
@@ -195,15 +231,31 @@
       "severity": "gap",
       "summary": "AkashML sells prompt caching at a discount, which means a provider keeps derived state from the prompt beyond the request. No document states where that cache sits, how long it survives, or whether it is encrypted, and the Privacy Policy's retention schedule lists prompts but not cache entries.",
       "quote": "Prompt caching where supported",
-      "contractSource": "https://akashml.com/privacy",
+      "contractSource": "https://akashml.com/",
       "docSource": "https://akashml.com/pricing"
+    },
+    {
+      "topic": "Community-hosted Models sit outside ZDR and no-training commitments",
+      "severity": "carve-out",
+      "summary": "Terms say requests to community-hosted Models are not covered by any zero data retention commitment and the contractual arrangements do not apply to Community Providers. Privacy says a Community Provider may be able to read request content, AkashML cannot guarantee it will not log or retain content, and Community Providers may be in any country; Models are marked with data-policy indicators. AkashML states no models are currently community-hosted.",
+      "quote": "Requests to community-hosted Models are not covered by any zero data retention commitment, and the contractual arrangements described in the preceding paragraph do not apply to Community Providers.",
+      "contractSource": "https://akashml.com/terms",
+      "docSource": "https://akashml.com/privacy"
+    },
+    {
+      "topic": "Terms say third-party Model providers and Community Providers might train on User Content",
+      "severity": "conflict",
+      "summary": "The Terms say Overclock Labs will not train, fine-tune or improve models, but then state that third-party Model providers and Community Providers might use User Content for these purposes, while the Privacy Policy says AkashML does not use content to train any model, whether its own or a third party's. AkashML states no models are currently community-hosted and no Models are currently served by third-party AI inference providers, so the caveat is latent today.",
+      "quote": "third-party Model providers and our Community Providers might use your User Content for these purposes.",
+      "contractSource": "https://akashml.com/terms",
+      "docSource": "https://akashml.com/privacy"
     }
   ],
   "subprocessors": {
     "listType": "public",
     "url": "https://akashml.com/privacy",
     "count": 8,
-    "summary": "Privacy Policy section 3 lists nine rows: eight named vendors and a ninth row for AI inference providers that names no company. The eight named vendors are account, payment, analytics, security, observability, support, and web-analytics services; none of them sees prompt content. The inference row does see prompts but is unnamed, and no notice period or change process is published.",
+    "summary": "Privacy Policy section 3 lists ten rows: eight named vendors plus an AI Inference Providers row and a Community Providers row. The named vendors are account, payment, analytics, security, observability, support and web-analytics services. AI Inference Providers cover Models that are not community-hosted, including Models served by third-party AI inference providers through their own APIs; a current provider list with purpose and processing location is at akashml.com/third-party-inference, updated before a new AI Inference Provider begins processing. Community Providers are not bound by retention/no-training terms. A DPA is available on request at legal@ovrclk.com. AkashML states no models are currently community-hosted and no Models are currently served by third-party AI inference providers.",
     "namedVendors": [
       "Auth0",
       "Stripe",
@@ -221,7 +273,7 @@
       "mode": "Managed inference routed across independent Akash Network providers for each request",
       "operator": "Independent providers on the Akash Network that AkashML does not name",
       "jurisdiction": "Not disclosed per model; the provider says the network's current providers and their regions are published on Akash's network stats",
-      "notes": "A prompt reaches whichever provider wins the request, and the provider's own handling is described only by the media-feature contract clause.",
+      "notes": "A prompt reaches whichever provider wins the request; the current Terms cover media features and Models served by third-party AI inference providers through their own APIs under contractual arrangements, except community-hosted and different-policy Models. AkashML states no models are currently community-hosted and no Models are currently served by third-party AI inference providers.",
       "sourceUrl": "https://akashml.com/"
     },
     {
@@ -273,6 +325,47 @@
         {
           "label": "Certification status",
           "text": "Not SOC 2 or HIPAA certified yet"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-29",
+      "title": "Terms and Privacy rewritten December 13; community-hosted and different-policy caveats added",
+      "summary": "Against the 2026-12-11 dossier: Terms and Privacy were updated December 13, 2026 (previous version June 3), not still June 3. New Community-Hosted Models and Models With a Different Data Policy carve-outs exclude community-hosted Models from ZDR/no-training contractual protections and allow data-policy indicators for different-provider retention. Terms §2.2 now also covers Models served by third-party AI inference providers through their own APIs and says third-party Model providers and Community Providers might use User Content for these purposes. Privacy adds a DPA request address, rewrites the AI Inference Providers/Community Providers table and says the provider list at akashml.com/third-party-inference is updated before a new provider. The old failed-request 30-day error-log sentence is gone; server and security logs are up to 90 days. AkashML states no models are currently community-hosted and no Models are currently served by third-party AI inference providers. Guarded remains.",
+      "sourceUrl": "https://akashml.com/privacy",
+      "comparedTo": "providers.json sourceDate 2026-12-11",
+      "quotes": [
+        {
+          "label": "Community-hosted exclusion",
+          "text": "Requests to community-hosted Models are not covered by any zero data retention commitment, and the contractual arrangements described in the preceding paragraph do not apply to Community Providers."
+        },
+        {
+          "label": "Community Provider access risk",
+          "text": "Overclock Labs cannot guarantee that a Community Provider will not access, log, or retain request content."
+        },
+        {
+          "label": "Expanded provider contract scope",
+          "text": "Notwithstanding the decentralized nature of the underlying compute, voice cloning, voice library, image generation, and transcription features, and Models served by third-party AI inference providers through their own APIs, are operated under contractual arrangements with selected providers requiring encryption in transit and at rest, prohibiting retention of Inputs beyond the request lifecycle (other than Voice Samples and Voiceprints affirmatively saved by you), and prohibiting use of any Inputs or Outputs to train AI models, except for requests sent to a community-hosted Model or to a Model marked with a different data policy, which are handled as described below."
+        },
+        {
+          "label": "Terms third-party training caveat",
+          "text": "third-party Model providers and our Community Providers might use your User Content for these purposes."
+        },
+        {
+          "label": "DPA request",
+          "text": "Business customers that need a data processing agreement can request one at <legal@ovrclk.com>."
+        },
+        {
+          "label": "New retention log term",
+          "text": "Server and security logs: retained for up to ninety (90) days, except where retention is required for the duration of an active security investigation or legal hold, after which the logs will be deleted."
+        },
+        {
+          "label": "No current community models",
+          "text": "No models are currently community-hosted."
+        },
+        {
+          "label": "No current third-party models",
+          "text": "No Models are currently served by third-party AI inference providers."
         }
       ]
     }

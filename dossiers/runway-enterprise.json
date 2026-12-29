@@ -1,6 +1,6 @@
 {
   "providerId": "runway-enterprise",
-  "lastUpdated": "2026-12-10",
+  "lastUpdated": "2026-12-29",
   "summary": "Runway Enterprise Services is a different contract from the self-serve API. The Enterprise Services Terms of June 1, 2026, together with an Order, forbid Runway from using Customer Content as training data, and the same clause limits Customer Content to providing, maintaining and optimizing the Services. The Services definition reaches Runway APIs and every model on the platform, including models from other labs, so the Enterprise contract reverses the self-serve default that the Terms of Use still apply to the developer API. The customer gets onto it by buying an Enterprise subscription through an Order, which can be a signed form or the Runway webpage used to purchase the subscription. Zero data retention is offered only on Enterprise agreements, as a sales-page promise with custom deletion windows, and neither the Enterprise Terms nor the incorporated Data Processing Addendum defines a ZDR setting or its exceptions. The DPA is public, applies between the parties, and commits to SOC 2 Type II audits, a 48-hour breach notice and a 15-day objection window for the 30 published subprocessors, of which 10 sit outside the United States. No retention period for Enterprise Customer Content is published beyond purpose-based wording.",
   "keyPoints": [
     "Runway Enterprise Services Terms bar using Customer Content as training data, including Runway APIs and third-party models under an Order.",
@@ -23,16 +23,16 @@
       "role": "terms",
       "fetchMethod": "html",
       "effectiveDate": "2026-06-01",
-      "retrieved": "2026-12-10",
+      "retrieved": "2026-12-29",
       "status": "active",
-      "notes": "Last updated June 1, 2026. Applies to organizations purchasing a subscription to Runway Enterprise Services. The Agreement is the Enterprise Services Terms together with an Order. Section 3 carries the Customer Content clause and the no-training sentence; section 4.5 incorporates the DPA; section 11.1 sets New York law and venue."
+      "notes": "Last updated June 1, 2026. Applies to organizations purchasing a subscription to Runway Enterprise Services. The Agreement is the Enterprise Services Terms together with an Order. Section 5.2 carries the Customer Content clause and the no-training sentence; section 3.3 incorporates the DPA by reference; section 10.4 covers the 30-day export and deletion; section 11.1 sets New York law and venue."
     },
     {
       "title": "Customer Data Processing Addendum (PDF)",
       "url": "https://runway.com/customer-data-processing-addendum.pdf",
       "role": "dpa",
       "fetchMethod": "html",
-      "retrieved": "2026-12-10",
+      "retrieved": "2026-12-29",
       "status": "active",
       "notes": "Seven pages. Incorporates by reference into the Enterprise Services Agreement and controls over it on conflict. Section 4.1 names the public subprocessor list and section 4.2 sets a 15-day objection window; section 5.2 sets a 48-hour breach notice; Annex II names SOC 2 Type II audits; section 10 covers return or destruction after termination."
     },
@@ -41,7 +41,7 @@
       "url": "https://dev.runway.com/enterprise",
       "role": "faq",
       "fetchMethod": "html",
-      "retrieved": "2026-12-10",
+      "retrieved": "2026-12-29",
       "status": "active",
       "notes": "Sales and FAQ page for Runway Dev. It is the only public statement that zero data retention is offered on Enterprise agreements, with custom deletion windows, and it repeats the no-training commitment for inputs and outputs on every model. Not a contract."
     },
@@ -50,7 +50,7 @@
       "url": "https://runway.com/customer-subprocessors",
       "role": "subprocessors",
       "fetchMethod": "html",
-      "retrieved": "2026-12-10",
+      "retrieved": "2026-12-29",
       "status": "active",
       "notes": "Table of name, processing activity and processor location. Counted live on 2026-12-10: 30 rows, 20 located in the USA, 3 in the UK, 3 in Singapore, 2 in Canada, 1 in Spain and 1 in Germany."
     },
@@ -60,7 +60,7 @@
       "role": "terms",
       "fetchMethod": "html",
       "effectiveDate": "2026-10-23",
-      "retrieved": "2026-12-10",
+      "retrieved": "2026-12-29",
       "status": "active",
       "notes": "Last updated October 23, 2026. These are the self-serve terms, which still govern accounts that are not on an Enterprise Services Plan. Section 4.4 lets Runway train on Inputs and Outputs; section 3.3 says Runway has no obligation to store content. Cited here only to show what Enterprise customers leave behind."
     },
@@ -70,7 +70,7 @@
       "role": "privacy",
       "fetchMethod": "html",
       "effectiveDate": "2026-10-23",
-      "retrieved": "2026-12-10",
+      "retrieved": "2026-12-29",
       "status": "active",
       "notes": "States that it does not apply where Runway processes information on behalf of business customers, which is the Enterprise position. Purpose-based retention; US headquarters with vendors in other countries."
     }
@@ -79,7 +79,7 @@
     {
       "label": "Enterprise Services (Enterprise Terms plus Order)",
       "processor": "Runway AI, Inc.",
-      "training": "Off by contract. Section 3 limits Customer Content to providing, maintaining and optimizing the Services, preventing technical problems, legal compulsion and enforcement, and says Runway may not use Customer Content as training data.",
+      "training": "Off by contract. Section 5.2 limits Customer Content to providing, maintaining and optimizing the Services, preventing technical problems, legal compulsion and enforcement, and says Runway may not use Customer Content as training data.",
       "retention": "No fixed period. The Terms give a 30-day post-termination export window and then deletion under Runway's retention and deletion policies; the DPA retains Personal Data for the length of time necessary to provide the services or as law requires.",
       "zdr": "Offered on Enterprise agreements only, as a sales-page promise with custom deletion windows; the Terms and DPA define no ZDR setting.",
       "hipaa": "Not documented. Neither the Enterprise Terms, the DPA nor the Enterprise page mentions a BAA.",
@@ -112,14 +112,14 @@
       "topic": "Zero data retention is promised on a sales page and defined in no contract",
       "severity": "gap",
       "summary": "Runway says zero data retention is available on Enterprise agreements, with custom deletion windows. The Enterprise Services Terms and the DPA never mention zero data retention, a deletion window, or which requests it covers, so the promise has to be written into an Order or addendum to bind Runway. A customer who reads only the contract would not know the option exists. The page adds that any account can delete a task and its outputs through the API, which is task deletion rather than a retention setting.",
-      "quote": "Yes, on Enterprise agreements. Runway supports zero data retention, with custom deletion windows or configurations as needed.",
+      "quote": "Runway supports zero data retention, with custom deletion windows or configurations as needed.",
       "contractSource": "https://dev.runway.com/enterprise",
       "docSource": "https://runway.com/enterprise-terms"
     },
     {
       "topic": "The no-training promise for third-party models is not in the Enterprise contract",
       "severity": "gap",
-      "summary": "The Enterprise Terms forbid using Customer Content as training data, and their Services definition includes third-party models, so the clause already reaches them. The Enterprise page goes further and says the commitment covers inputs and outputs on every model, including models from other labs. The contract does not name the model providers or record commitments from them, so the wider promise about other labs' models rests on the sales page.",
+      "summary": "The Enterprise Terms forbid using Customer Content as training data, and their Services definition includes third-party models, so the clause already reaches them. The Enterprise page and the commercial-use guide go further and say the commitment covers inputs and outputs on every model, including models from other labs, and that every model provider passes Runway's vendor management program. The contract does not name the model providers or record commitments from them, so the wider promise about other labs' models rests on the sales pages.",
       "quote": "The commitment covers your inputs and outputs on every model, including models from other labs.",
       "contractSource": "https://dev.runway.com/enterprise",
       "docSource": "https://runway.com/enterprise-terms"
@@ -143,7 +143,7 @@
       "topic": "Retention is purpose-based for Customer Content as well as Personal Data",
       "severity": "gap",
       "summary": "The DPA sets retention for Personal Data, and Annex II says Runway maintains policies establishing data retention and secure destruction requirements. Neither gives a period for Enterprise inputs, outputs or task records while the Agreement runs; the only firm dates are the 30-day export window after termination and the 48-hour breach notice.",
-      "quote": "Personal data shall be retained for the length of time necessary to provide the services under the Agreement, or as otherwise required by applicable law.",
+      "quote": "Personal data shall be retained for the length of time necessary to provide the services under the Agreement, or as otherwise required by\napplicable law.",
       "contractSource": "https://runway.com/customer-data-processing-addendum.pdf"
     },
     {
@@ -233,6 +233,27 @@
         {
           "label": "Enterprise page: third-party model commitment",
           "text": "Runway has secured contractual commitments from all third party model providers that they will not train on Customer Content, including inputs and outputs."
+        }
+      ]
+    },
+    {
+      "date": "2026-12-29",
+      "title": "Primary-source review: evidence quotes and cross-references re-checked",
+      "summary": "Re-read the live Enterprise Services Terms, DPA, Dev Enterprise page and subprocessor list on 2026-12-29. Documents keep their June 1 and October 23, 2026 dates. Evidence quotes were re-anchored to the captured text (the Enterprise Terms' Customer Content clause is section 5.2; the EEA SCC sentence and the ZDR answer are now recorded verbatim from the DPA and the Dev Enterprise page). The Dev Enterprise page carries the no-training commitment for inputs and outputs on every model, including models from other labs, while the contract still does not name providers or record their commitments.",
+      "sourceUrl": "https://dev.runway.com/enterprise",
+      "comparedTo": "2026-12-10",
+      "quotes": [
+        {
+          "label": "Dev Enterprise page: ZDR",
+          "text": "Runway supports zero data retention, with custom deletion windows or configurations as needed."
+        },
+        {
+          "label": "DPA: EEA transfers",
+          "text": "EEA, the EU SCCs shall apply and form part of this DPA."
+        },
+        {
+          "label": "Dev Enterprise page: no-training commitment",
+          "text": "The commitment covers your inputs and outputs on every model, including models from other labs."
         }
       ]
     }

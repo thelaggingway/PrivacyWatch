@@ -1,7 +1,7 @@
 {
   "providerId": "neuralwatt",
-  "lastUpdated": "2026-12-11",
-  "summary": "Neuralwatt sells hosted inference on its own GPU capacity rather than reselling another lab's API: every entry in the public model list reports Neuralwatt as its owner, and the weights come from DeepSeek, Alibaba Qwen, ZhipuAI, Xiaomi, Moonshot, Google, Amazon, Thinking Machines and Base Labs. The Privacy Policy dated 2026-12-08 still says inputs and outputs are never used to train, fine-tune or improve any model, and it now has a companion subprocessors page that repeats the promise for prompts, responses and KV cache and lists 11 vendors. Retention is bounded and specific: transient processing, up to 24 hours of volatile context, 90 days of analytics, and billing records for the life of the account. The weaker points are that no zero-data-retention control exists, the optional hosted web search sends model-written queries to Brave for up to 90 days, and the model cards show US or EU regions while regional routing is disabled. Guarded stands because no documented ZDR caps the row there.",
+  "lastUpdated": "2026-12-29",
+  "summary": "Neuralwatt sells hosted inference on its own GPU capacity rather than reselling another lab's API: every entry in the public model list reports Neuralwatt as its owner, and the weights come from DeepSeek, Alibaba Qwen, ZhipuAI, Xiaomi, Moonshot, Google, Amazon, Thinking Machines and Base Labs. The Privacy Policy dated 2026-12-08 still says inputs and outputs are never used to train, fine-tune or improve any model, and it has a companion subprocessors page that repeats the promise for prompts, responses and KV cache, lists 11 vendors, and now says advance notice of material changes is given where required under applicable agreements. Retention is bounded and specific: transient processing, up to 24 hours of volatile context, 90 days of analytics, and billing records for the life of the account. The weaker points are that no zero-data-retention control exists, the optional hosted web search sends model-written queries to Brave for up to 90 days, and the 2026-12-29 catalog no longer displays per-model Available regions labels while regional routing and region filtering remain disabled; the Privacy Policy permits international transfers and subprocessors list US, EU and Global locations. Guarded stands because no documented ZDR caps the row there.",
   "keyPoints": [
     "Neuralwatt says it does not train, fine-tune or improve models on API inputs or outputs, and its subprocessors page repeats that for cached data.",
     "Prompts are processed transiently; conversation context may sit in volatile memory for up to 24 hours.",
@@ -22,7 +22,7 @@
       "role": "privacy",
       "fetchMethod": "html",
       "effectiveDate": "2026-12-08",
-      "retrieved": "2026-12-11",
+      "retrieved": "2026-12-29",
       "status": "active",
       "notes": "Rewritten for 2026-12-08. Keeps the no-training section, replaces the old anonymized-representations clause with a 24-hour volatile context statement, and adds advertising tags for Reddit, X and LinkedIn on signed-out pages."
     },
@@ -32,7 +32,7 @@
       "role": "terms",
       "fetchMethod": "html",
       "effectiveDate": "2026-12-08",
-      "retrieved": "2026-12-10",
+      "retrieved": "2026-12-29",
       "status": "active",
       "notes": "Short service terms with Delaware law and courts. No training, retention or subprocessor clause; data handling is delegated entirely to the Privacy Policy."
     },
@@ -42,16 +42,16 @@
       "role": "subprocessors",
       "fetchMethod": "html",
       "effectiveDate": "2026-12",
-      "retrieved": "2026-12-10",
+      "retrieved": "2026-12-29",
       "status": "active",
-      "notes": "Dated December 2026. Explains ephemeral KV caching with LMCache, states that cached data is not used for training or improvement, and lists 11 vendors with purpose and location."
+      "notes": "Dated December 2026. Explains ephemeral KV caching with LMCache, states that cached data is not used for training or improvement, lists 11 vendors with purpose and location, and says advance notice of material changes is provided where required under applicable agreements (no notice period stated)."
     },
     {
       "title": "Docs: Chat completions",
       "url": "https://docs.neuralwatt.com/api/chat-completions",
       "role": "other",
       "fetchMethod": "native-md",
-      "retrieved": "2026-12-10",
+      "retrieved": "2026-12-29",
       "status": "active",
       "notes": "Fetched via the .md endpoint. States that regional routing, the X-NW-Target-Region header and region-filtered model discovery are currently unavailable."
     },
@@ -60,7 +60,7 @@
       "url": "https://docs.neuralwatt.com/hosted-tools/overview",
       "role": "other",
       "fetchMethod": "native-md",
-      "retrieved": "2026-12-10",
+      "retrieved": "2026-12-29",
       "status": "active",
       "notes": "Fetched via the .md endpoint. Hosted tools are per-request opt-in, a named tool counts as consent, and X-NW-Tools-Opt-Out can withhold them."
     },
@@ -69,7 +69,7 @@
       "url": "https://docs.neuralwatt.com/hosted-tools/web-search",
       "role": "retention",
       "fetchMethod": "native-md",
-      "retrieved": "2026-12-10",
+      "retrieved": "2026-12-29",
       "status": "active",
       "notes": "Fetched via the .md endpoint. The privacy section says model-written queries can carry prompt fragments and that Brave keeps queries for up to 90 days."
     },
@@ -78,25 +78,25 @@
       "url": "https://portal.neuralwatt.com/models",
       "role": "catalog",
       "fetchMethod": "html",
-      "retrieved": "2026-12-10",
+      "retrieved": "2026-12-29",
       "status": "active",
-      "notes": "Public catalog with 14 model families. Each card shows one serving option and, where present, an available region of US or EU. Four entries on the page are absent from the public model list API."
+      "notes": "Public catalog with 14 model families, now including EmbeddingGemma 2. In the 2026-12-29 capture the cards show no Available regions value; the API catalog omits several web-catalog families."
     },
     {
       "title": "Public model list API",
       "url": "https://api.neuralwatt.com/v1/models",
       "role": "catalog",
       "fetchMethod": "html",
-      "retrieved": "2026-12-10",
+      "retrieved": "2026-12-29",
       "status": "active",
-      "notes": "Unauthenticated JSON list of 26 model IDs, all owned by Neuralwatt, attributed to eight model providers and carrying pricing, capability and limit metadata. It omits the Amazon, Thinking Machines, Qwen 4 35B and Qwen3 Embedding entries that the web catalog shows."
+      "notes": "Unauthenticated JSON list of 26 model IDs, all owned by Neuralwatt, attributed to Qwen, Xiaomi, DeepSeek, Google, MoonshotAI, ZhipuAI and Base Labs; bison-1 and nw-decision are Base Labs. It omits the Amazon Ergo, Thinking Machines Inkling 2 Mini, Qwen3 Embedding 8B, Qwen4 35B Eco and EmbeddingGemma 2 entries that the web catalog shows."
     },
     {
       "title": "FAQ",
       "url": "https://portal.neuralwatt.com/faq",
       "role": "faq",
       "fetchMethod": "html",
-      "retrieved": "2026-12-10",
+      "retrieved": "2026-12-29",
       "status": "active",
       "notes": "Distinguishes Cloud (hosted API), Deploy (customer hardware) and Optimize (energy control for an existing fleet). Also confirms the OpenAI-compatible base URL."
     },
@@ -105,7 +105,7 @@
       "url": "https://portal.neuralwatt.com/privacy",
       "role": "privacy",
       "fetchMethod": "html",
-      "retrieved": "2026-12-10",
+      "retrieved": "2026-12-29",
       "status": "dead",
       "notes": "Kept in policies/neuralwatt--2026-05-27.md and dated April 5, 2026. It allowed anonymized numerical representations to be retained for cache performance; that clause no longer appears in the live policy."
     },
@@ -114,18 +114,18 @@
       "url": "https://neuralwatt.com/models",
       "role": "catalog",
       "fetchMethod": "html",
-      "retrieved": "2026-12-11",
+      "retrieved": "2026-12-29",
       "status": "active",
-      "notes": "Every model card states one \"Available regions\" value, US or EU: deepseek-v4.1-flash runs in the US and glm-5.3-flash in the EU. The customer-facing catalogue at portal.neuralwatt.com/models is the same list behind the account."
+      "notes": "The customer-facing catalogue shows 14 model families and no Available regions labels in the 2026-12-29 capture; regional routing and region filtering remain disabled in the API docs."
     },
     {
       "title": "Models API reference",
       "url": "https://docs.neuralwatt.com/api/models.md",
       "role": "other",
       "fetchMethod": "native-md",
-      "retrieved": "2026-12-11",
+      "retrieved": "2026-12-29",
       "status": "active",
-      "notes": "The list-models reference says region filtering is currently disabled and that GET /v1/models should be called without a region query parameter, so the per-model region is visible but not choosable."
+      "notes": "The list-models reference says region filtering is currently disabled and that GET /v1/models should be called without a region query parameter; no per-model region field is documented."
     }
   ],
   "matrix": [
@@ -185,7 +185,7 @@
       "topic": "No zero-data-retention control exists",
       "severity": "gap",
       "summary": "The policy promises transient processing and a 24-hour cap on volatile context, which is close to a zero-retention posture, but no ZDR option, term or enterprise arrangement appears in the Privacy Policy, the Terms, the subprocessors page or the documentation index. A customer who needs a contractual no-retention commitment has nothing to point at, which is why the row stays Guarded rather than Clean.",
-      "quote": "Prompts and completions: Processed transiently to deliver inference results but not permanently stored. Conversation context may be held in volatile memory for up to 24 hours to support multi-turn interactions and is automatically purged after the session expires.",
+      "quote": "Conversation context may be held in volatile memory for up to 24 hours to support multi-turn interactions and is automatically purged after the session expires.",
       "contractSource": "https://portal.neuralwatt.com/terms",
       "docSource": "https://portal.neuralwatt.com/privacy"
     },
@@ -214,7 +214,7 @@
     {
       "topic": "Third-party inference capacity is not mapped to models",
       "severity": "gap",
-      "summary": "Four subprocessors provide GPU or inference capacity (Vultr, Nebius, Parasail, Verda Cloud) and Baseten appears as a model provider in the catalog, but no page says which models run on which provider's infrastructure. The model list attributes every model to Neuralwatt, so a customer cannot tell when inference leaves Neuralwatt-operated capacity.",
+      "summary": "Four subprocessors provide GPU or inference capacity (Vultr, Nebius, Parasail, Verda Cloud) and the catalog names model-weight providers, but no page maps models to these subprocessors. The model list attributes every model to Neuralwatt, so a customer cannot tell when inference leaves Neuralwatt-operated capacity.",
       "quote": "GPU infrastructure, inference deployment, and AI compute services",
       "docSource": "https://portal.neuralwatt.com/subprocessors"
     },
@@ -230,7 +230,7 @@
     "listType": "public",
     "url": "https://portal.neuralwatt.com/subprocessors",
     "count": 11,
-    "summary": "A dedicated subprocessors page dated December 2026 lists 11 vendors with purpose and location, and pairs the list with an explanation of ephemeral KV caching. No notice period and no objection process are published; changes appear only on the page.",
+    "summary": "A dedicated subprocessors page dated December 2026 lists 11 vendors with purpose and location, and pairs the list with an explanation of ephemeral KV caching. It now says advance notice of material subprocessor changes will be provided where required under applicable agreements; no notice period or objection process is published.",
     "namedVendors": [
       "Cloudflare, Inc.",
       "Vultr (The Constant Company, LLC)",
@@ -250,84 +250,101 @@
       "model": "DeepSeek V4.1 Flash (nw-flash, deepseek-v4.1-flash, flex and speed variants)",
       "mode": "open weights, first-party hosting",
       "operator": "Neuralwatt Corporation; weights by DeepSeek",
-      "jurisdiction": "United States",
-      "notes": "The model card lists the US as the available region. DeepSeek does not receive the request; Neuralwatt serves the weights.",
+      "jurisdiction": "Not published in the current catalog; regional routing disabled",
+      "notes": "The catalog lists the model family but shows no Available regions label in the 2026-12-29 capture; DeepSeek does not receive the request.",
       "sourceUrl": "https://api.neuralwatt.com/v1/models"
     },
     {
-      "model": "Qwen 3.8 27B, Qwen 3.6 35B, Qwen 4 35B (nw-small and variants)",
+      "model": "Qwen 3.8 27B, Qwen4 35B, Qwen4 35B Eco, and Qwen3 Embedding 8B (nw-small and variants)",
       "mode": "open weights, first-party hosting",
       "operator": "Neuralwatt Corporation; weights by Alibaba Qwen",
-      "jurisdiction": "European Union",
-      "notes": "Each Qwen card lists the EU. Alibaba does not receive the request.",
+      "jurisdiction": "Not published in the current catalog; regional routing disabled",
+      "notes": "The catalog lists these Qwen families without a region label; Alibaba does not receive the request.",
       "sourceUrl": "https://api.neuralwatt.com/v1/models"
     },
     {
       "model": "GLM 5.3 and GLM 5.3 Flash",
       "mode": "open weights, first-party hosting",
       "operator": "Neuralwatt Corporation; weights by ZhipuAI",
-      "jurisdiction": "United States for GLM 5.3, European Union for GLM 5.3 Flash",
-      "notes": "The two GLM cards carry different regions, so the family spans both footprints. ZhipuAI does not receive the request.",
+      "jurisdiction": "Not published in the current catalog; regional routing disabled",
+      "notes": "The catalog lists both GLM families without a region label; ZhipuAI does not receive the request.",
       "sourceUrl": "https://api.neuralwatt.com/v1/models"
     },
     {
       "model": "Kimi K3.1 Pro (nw-large and variants)",
       "mode": "open weights, first-party hosting",
       "operator": "Neuralwatt Corporation; weights by Moonshot AI",
-      "jurisdiction": "United States",
-      "notes": "The Kimi card lists the US. Moonshot AI does not receive the request.",
+      "jurisdiction": "Not published in the current catalog; regional routing disabled",
+      "notes": "The catalog lists the family without a region label; Moonshot AI does not receive the request.",
       "sourceUrl": "https://api.neuralwatt.com/v1/models"
     },
     {
       "model": "MiMo V2.6 Pro",
       "mode": "open weights, first-party hosting",
       "operator": "Neuralwatt Corporation; weights by Xiaomi",
-      "jurisdiction": "European Union",
-      "notes": "The MiMo card lists the EU. Xiaomi does not receive the request.",
+      "jurisdiction": "Not published in the current catalog; regional routing disabled",
+      "notes": "The catalog lists the family without a region label; Xiaomi does not receive the request.",
       "sourceUrl": "https://api.neuralwatt.com/v1/models"
     },
     {
-      "model": "Gemma 4 31B",
+      "model": "Gemma 4 31B and EmbeddingGemma 2",
       "mode": "open weights, first-party hosting",
       "operator": "Neuralwatt Corporation; weights by Google",
-      "jurisdiction": "European Union",
-      "notes": "The only Google model in the catalog. Google does not receive the request.",
+      "jurisdiction": "Not published in the current catalog; regional routing disabled",
+      "notes": "The catalog lists both Google families without a region label; Google does not receive the request.",
       "sourceUrl": "https://api.neuralwatt.com/v1/models"
     },
     {
-      "model": "Mammoth 1 (nw-decision)",
-      "mode": "open weights, first-party hosting",
-      "operator": "Neuralwatt Corporation; weights attributed to Baseten",
-      "jurisdiction": "European Union",
-      "notes": "The card lists the EU. No page says whether Baseten also supplies serving capacity.",
-      "sourceUrl": "https://api.neuralwatt.com/v1/models"
-    },
-    {
-      "model": "Bison 1",
+      "model": "bison-1 / nw-decision",
       "mode": "open weights, first-party hosting",
       "operator": "Neuralwatt Corporation; weights attributed to Base Labs",
-      "jurisdiction": "Not stated on the model card",
-      "notes": "The card carries no available-region line, so the processing region for this model is not published.",
-      "sourceUrl": "https://portal.neuralwatt.com/models"
+      "jurisdiction": "Not published in the current catalog; regional routing disabled",
+      "notes": "The current catalog shows bison-1 under Base Labs with nw-decision pointing to it; the earlier Mammoth 1/Baseten attribution is no longer listed.",
+      "sourceUrl": "https://api.neuralwatt.com/v1/models"
     },
     {
       "model": "Amazon Ergo",
       "mode": "open weights, first-party hosting",
       "operator": "Neuralwatt Corporation; weights by Amazon Frontier Model Research",
-      "jurisdiction": "United States",
-      "notes": "Preview model with the US listed as the available region. Absent from the public model list API.",
+      "jurisdiction": "Not published in the current catalog; regional routing disabled",
+      "notes": "Preview model with no region label; absent from the public model list API.",
       "sourceUrl": "https://portal.neuralwatt.com/models"
     },
     {
       "model": "Inkling 2 Mini",
       "mode": "open weights, first-party hosting",
       "operator": "Neuralwatt Corporation; weights by Thinking Machines",
-      "jurisdiction": "Not stated on the model card",
-      "notes": "Preview model with no available-region line. Absent from the public model list API.",
+      "jurisdiction": "Not published in the current catalog; regional routing disabled",
+      "notes": "Preview model with no region label; absent from the public model list API.",
       "sourceUrl": "https://portal.neuralwatt.com/models"
     }
   ],
   "changelog": [
+    {
+      "date": "2026-12-29",
+      "title": "Catalog drops Available regions labels; subprocessors page adds notice wording",
+      "summary": "The 2026-12-29 model catalog still shows 14 families but no Available regions labels, while the API docs still say regional routing and region filtering are disabled. The location row therefore no longer claims US/EU fixed per model; it records unpublished model regions, permitted international transfers and subprocessor locations of US, EU and Global. The subprocessors page adds that advance notice of material changes is provided where required under applicable agreements, still without a notice period. The API model list now attributes bison-1/nw-decision to Base Labs (Mammoth 1 no longer appears) and the web catalog adds EmbeddingGemma 2. Terms and Privacy Policy dates stay December 8, 2026 and training/retention/ZDR rules are unchanged.",
+      "sourceUrl": "https://portal.neuralwatt.com/subprocessors",
+      "comparedTo": "2026-12-11",
+      "quotes": [
+        {
+          "label": "Catalog",
+          "text": "14 of 14 model families"
+        },
+        {
+          "label": "Subprocessors updates",
+          "text": "Where required under applicable agreements, Neuralwatt will provide advance notice of material subprocessor changes before such changes become effective."
+        },
+        {
+          "label": "Models docs",
+          "text": "Region filtering is currently disabled."
+        },
+        {
+          "label": "Chat docs",
+          "text": "Regional routing is currently disabled."
+        }
+      ]
+    },
     {
       "date": "2026-12-11",
       "title": "Location is US or EU, fixed per model",

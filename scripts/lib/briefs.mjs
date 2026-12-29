@@ -5,6 +5,7 @@
 // localStorage/data-theme theme toggle).
 
 import { EVIDENCE_FIELDS } from './v2-fields.mjs';
+import { reviewed, evidenceTopics } from './evidence.mjs';
 import { logoMap } from './logos.mjs';
 import { socialMeta, DEFAULT_DIRECTORY_CARD } from './social.mjs';
 
@@ -137,26 +138,36 @@ function regionPhrase(regions) {
   return `Processing location: ${names.join(', ')}`;
 }
 
+// A default that covers only some requests needs the provider's scope qualifiers.
+export function scopedDefaults(row) {
+  if (row.zdr?.status !== 'partial' || row.zdr.access !== 'default') return null;
+  return [
+    `Training: ${row.training.label}`,
+    `Retention: ${row.retention.label}`,
+    `Zero data retention: ${row.zdr.label}`,
+  ];
+}
+
 // Short sentences for the "At a glance" box, built from the structured fields.
 export function plainEnglish(row) {
-  const out = [];
+  const out = scopedDefaults(row) ?? [];
   const training = row.training ?? {};
-
-  const primary = say(PLAIN['training.default'][training.default], row);
-  if (primary) {
-    let sentence = primary;
-    if (TRAINED_DEFAULTS.has(training.default)) {
-      const clause = say(PLAIN['training.optOut'][training.optOut], row);
-      if (clause) sentence += `; ${clause}`;
+  if (!out.length) {
+    let sentence = say(PLAIN['training.default'][training.default], row);
+    if (sentence) {
+      if (TRAINED_DEFAULTS.has(training.default)) {
+        const clause = say(PLAIN['training.optOut'][training.optOut], row);
+        if (clause) sentence += `; ${clause}`;
+      }
+      out.push(sentence);
     }
-    out.push(sentence);
+
+    const retention = say(PLAIN['retention.kind'][row.retention?.kind], row);
+    if (retention) out.push(retention);
+
+    const zdr = say(PLAIN['zdr.access'][row.zdr?.access], row);
+    if (zdr) out.push(zdr);
   }
-
-  const retention = say(PLAIN['retention.kind'][row.retention?.kind], row);
-  if (retention) out.push(retention);
-
-  const zdr = say(PLAIN['zdr.access'][row.zdr?.access], row);
-  if (zdr) out.push(zdr);
 
   if (row.location && 'regions' in row.location) out.push(regionPhrase(row.location.regions));
 
@@ -360,15 +371,39 @@ function proseHtml(text, { lead = false, max = 320, cls = '' } = {}) {
   return html.join('\n      ');
 }
 
+function topicSection(row, dossier) {
+  const topics = evidenceTopics(row, dossier);
+  return `<section class="brief-section" id="topics" aria-label="Evidence by topic">
+    <div class="section-head"><h2>Evidence by topic</h2><span class="dossier-updated">Reviewed ${formatDate(reviewed)}</span></div>
+    <p class="section-note">These labels describe what the documents establish. They do not change the privacy rating.</p>
+    ${topics.map(({ field, title, claims }) => `<div id="${field}-evidence" class="evidence-topic">${claims.map(c => {
+      const heading = c.scope ? `${title} · ${c.scope}` : title;
+      const action = c.sources.some(s => s.quote) ? 'Read source clauses' : 'View documents';
+      return `<article class="policy-claim">
+        <h3>${escapeHtml(heading)} <span>${escapeHtml(c.label)}</span></h3>
+        <p>${escapeHtml(c.reason)}</p>
+        ${c.sources.length ? `<details><summary aria-label="${action} for ${attr(heading)}">${action} (${c.sources.length})</summary>
+          ${c.sources.map(s => `<figure class="exhibit"><figcaption><a class="source-link" href="${attr(s.url)}">${escapeHtml(s.title)} ↗</a>${s.retrieved ? ` Retrieved ${escapeHtml(formatDate(s.retrieved))}` : ''}</figcaption>
+            ${s.quote ? `<blockquote>${escapeHtml(s.quote)}</blockquote>` : ''}</figure>`).join('')}
+        </details>` : ''}
+      </article>`;
+    }).join('')}</div>`).join('')}
+  </section>`;
+}
+
 function dossierSummarySection(dossier) {
   if (!dossier?.summary) return '';
+  const contact = dossier.corporate?.privacyContact;
+  const sources = (dossier.sources ?? []).filter(s => s.status === 'active' && ['terms', 'privacy', 'dpa'].includes(s.role));
   return `<section class="dossier-summary" id="overview" aria-label="Deep dossier overview">
       <div class="section-head">
         <h2>Deep dossier overview</h2>
         <span class="dossier-updated">Updated ${escapeHtml(formatDate(dossier.lastUpdated))}</span>
       </div>
       <div class="prose">
-      ${proseHtml(dossier.summary, { lead: true })}
+      ${dossier.summary.split(/\n\n+/).map((p, i) => proseHtml(p, { lead: i === 0 })).join('\n      ')}
+      ${contact ? `<p><strong>Privacy contact:</strong> ${escapeHtml(contact)}</p>` : ''}
+      ${sources.length ? `<p>${sources.slice(0, 3).map(s => `<a class="source-link" href="${attr(s.url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(s.title)} ↗</a>`).join(' · ')}</p>` : ''}
       </div>
     </section>`;
 }
@@ -1063,7 +1098,15 @@ export const STYLE = `<style>
     .numbered li::before { content: counter(n, decimal-leading-zero); font-family: var(--font-mono); font-size: 11px; color: var(--text-muted); padding-top: 4px; }
 
     .dossier-updated { font-family: var(--font-mono); font-size: 11px; color: var(--text-muted); text-transform: uppercase; letter-spacing: .06em; }
-    .prose { padding-top: 14px; max-width: 68ch; }
+    .prose { padding-top: 14px; max-width: 68ch; overflow-wrap: anywhere; }
+    .evidence-topic { scroll-margin-top: 84px; overflow-wrap: anywhere; }
+    .policy-claim { margin: 20px 0; padding-left: 16px; border-left: 3px solid var(--accent); }
+    .brief-section .policy-claim h3 { display: flex; flex-wrap: wrap; gap: 4px 16px; align-items: baseline; font: inherit; font-size: 18px; font-weight: 600; text-transform: none; letter-spacing: normal; color: var(--text-primary); }
+    .policy-claim h3 span { font: 500 12px/1.5 var(--font-mono); color: var(--accent); }
+    .policy-claim p { max-width: 72ch; margin: 6px 0; line-height: 1.55; }
+    .policy-claim summary { cursor: pointer; color: var(--accent); font-weight: 600; padding: 4px 0; }
+    .policy-claim summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+    .policy-claim summary:hover { text-decoration: underline; }
     .prose p { font-size: 15.5px; color: var(--text-primary); line-height: 1.7; }
     .prose p + p { margin-top: 14px; }
     .prose .lead { font-family: var(--font-display); font-size: 21px; font-weight: 500; line-height: 1.4; letter-spacing: -.01em; padding-left: 16px; border-left: 3px solid var(--accent); margin-bottom: 18px; }
@@ -1262,6 +1305,7 @@ function body(row, meta = {}, dossier = null) {
   // Each section with its short contents-list label; empty sections drop out of both.
   const sections = [
     ['glance', 'At a glance', glanceBox(row)],
+    ['topics', 'Evidence by topic', topicSection(row, dossier)],
     ['short-version', 'Short version', shortVersionSection(dossier)],
     ['overview', 'Overview', dossierSummarySection(dossier)],
     ['details', 'Policy details', detailsSection(row)],

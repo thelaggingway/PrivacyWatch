@@ -1,12 +1,12 @@
 {
   "providerId": "together-ai",
-  "lastUpdated": "2026-12-10",
-  "summary": "Together AI changes materially since the 2026-09-30 row: new organizations start with ZDR and prompt storage off, training remains a separate opt-in, and standard Responses requests are stateless. The Caution rating still fits. Prompt storage, when enabled, permits product-improvement use with no stated automatic cut-off; passthrough models deliberately forward content to third-party providers, batch and fine-tuning uploads persist even under ZDR, the DPA is request-only, and standard serverless inference still has no processing-region guarantee.",
+  "lastUpdated": "2026-12-29",
+  "summary": "Together AI changes materially since the 2026-09-30 row: new organizations start with ZDR and prompt storage off, training remains a separate opt-in, and standard Responses requests are stateless. The Caution rating still fits. Prompt storage, when enabled, permits product-improvement use with no stated automatic cut-off; passthrough models deliberately forward content to third-party providers, batch and fine-tuning uploads persist even under ZDR, deletion takes up to 30 days and an outstanding balance blocks it, the DPA is request-only, and standard serverless inference still has no processing-region guarantee. ZDR allows intermediate-computation caches up to 24 hours and does not erase data stored before it was enabled, and eight serverless models support US-only processing.",
   "keyPoints": [
     "Training on customer data is an opt-in that is off by default, with no training without explicit consent.",
-    "New organizations start with zero data retention and prompt storage off, but that is product documentation, not contract text.",
+    "New organizations start with ZDR and prompt storage off, but deletion takes up to 30 days and an outstanding balance blocks it.",
     "When prompt storage is on, stored prompts and responses may be used for product improvement with no stated cut-off.",
-    "Passthrough models need prompt storage and send content to third parties; only 7 serverless models guarantee US processing."
+    "Passthrough models need prompt storage and send content to third parties; 8 serverless models offer US-only processing."
   ],
   "corporate": {
     "entity": "Together Computer, Inc. (Together AI)",
@@ -41,27 +41,27 @@
       "url": "https://trust.together.ai/resources",
       "role": "dpa",
       "fetchMethod": "keenable",
-      "retrieved": "2026-12-10",
+      "retrieved": "2026-12-29",
       "status": "active",
-      "notes": "Live-rendered Trust Center shows the DPA as request-access only, so its clauses were not read and no DPA-specific notice period is asserted."
+      "notes": "Live-rendered Trust Center shows the DPA, SOC 2 report and Data Retention and Disposal Policy behind Request access, so their clauses were not read and no DPA-specific notice period is asserted."
     },
     {
       "title": "Privacy and security",
       "url": "https://docs.together.ai/docs/privacy-and-security",
       "role": "privacy",
       "fetchMethod": "native-md",
-      "retrieved": "2026-12-10",
+      "retrieved": "2026-12-29",
       "status": "active",
-      "notes": "Native markdown. New organizations start with ZDR; three admin-only toggles cover prompt storage, passthrough models, and model training."
+      "notes": "Native markdown. New organizations start with ZDR; three admin toggles cover prompt storage, passthrough models, and model training. Deletion takes up to 30 days and is blocked by an outstanding balance."
     },
     {
       "title": "Zero data retention",
       "url": "https://docs.together.ai/docs/zero-data-retention",
       "role": "zdr",
       "fetchMethod": "native-md",
-      "retrieved": "2026-12-10",
+      "retrieved": "2026-12-29",
       "status": "active",
-      "notes": "Native markdown. Covers default behavior, request metadata, account data, and explicitly uploaded fine-tuning and batch files that remain stored until deletion."
+      "notes": "Native markdown. Covers default behavior, 24-hour intermediate-computation caches, request metadata, account data, pre-existing stored data, and uploaded fine-tuning and batch files that remain stored until deletion."
     },
     {
       "title": "Serverless model catalog and passthrough list",
@@ -77,9 +77,9 @@
       "url": "https://docs.together.ai/docs/serverless/geo-specific-inference",
       "role": "other",
       "fetchMethod": "native-md",
-      "retrieved": "2026-12-10",
+      "retrieved": "2026-12-29",
       "status": "active",
-      "notes": "Native markdown. US-only processing is available for seven named serverless models through us-api.together.ai; standard API does not guarantee US processing."
+      "notes": "Native markdown. US-only processing is available for eight named serverless models through us-api.together.ai; standard API does not guarantee US processing."
     },
     {
       "title": "Batch inference overview",
@@ -125,6 +125,15 @@
       "retrieved": "2026-12-10",
       "status": "active",
       "notes": "Live-rendered Vanta Trust Center reports 34 subprocessors and a 2026-10-23 subprocessor update. Model-related entries include Anthropic, OpenAI, OpenRouter, Perplexity AI, and Krea AI."
+    },
+    {
+      "title": "Security and compliance",
+      "url": "https://docs.together.ai/docs/administration/security",
+      "role": "other",
+      "fetchMethod": "html",
+      "retrieved": "2026-12-29",
+      "status": "active",
+      "notes": "EU private networking and virtual private clouds are available through sales."
     }
   ],
   "matrix": [
@@ -132,7 +141,7 @@
       "label": "New-organization serverless inference",
       "processor": "Together AI",
       "training": "Model training is a separate opt-in and off by default; the privacy policy says no data is used to train Together models without explicit opt-in and consent",
-      "retention": "Prompts and outputs are not stored under ZDR; volatile memory and temporary caches may be used while serving a request; metadata such as token counts, model IDs, and timestamps remains",
+      "retention": "Prompts and outputs are not stored under ZDR; volatile memory and temporary intermediate-computation caches may be used for up to 24 hours; metadata such as token counts, model IDs, and timestamps remains",
       "zdr": "Enabled by default for new organizations with prompt storage turned off; standard API does not guarantee US processing",
       "hipaa": "No public BAA or HIPAA program was read in the reviewed primary sources",
       "notes": "Passthrough models are unavailable under the default because turning off prompt storage also disables them.",
@@ -142,7 +151,7 @@
       "label": "Prompt storage enabled",
       "processor": "Together AI",
       "training": "Model training remains a separate opt-in, but stored prompts and responses may be used for product improvements",
-      "retention": "Together stores prompts and model responses, does not share them with third parties, and lets users delete them; no automatic retention period is stated for that stored content",
+      "retention": "Together stores prompts and model responses, does not share them with third parties, and lets users delete them; no automatic retention period is stated for that stored content; deletion takes up to 30 days and an outstanding balance blocks it",
       "zdr": "Turning prompt storage off enables ZDR only for requests sent after the change; earlier stored data is unaffected",
       "hipaa": "No storage-specific BAA was found",
       "notes": "The org setting governs all traffic under that organization's projects and API keys; an account-level toggle applies only to personal traffic outside an organization.",
@@ -205,7 +214,7 @@
       "retention": "Request content follows the organization's ZDR or prompt-storage setting; logs and uploaded model artifacts have separate operational handling",
       "zdr": "ZDR remains available; uploaded fine-tuned models and explicit uploads are outside its request-content scope",
       "hipaa": "Not established in the reviewed sources",
-      "notes": "EU regions are available through private networking and VPC deployments, while seven select serverless models offer US-only processing. The US guarantee covers inference processing only, not storage, logs, or routing.",
+      "notes": "Eight models support US-only inference processing, without a storage, logging or routing guarantee. Contact sales for private EU deployments.",
       "sourceUrl": "https://docs.together.ai/docs/privacy-and-security"
     }
   ],
@@ -213,8 +222,8 @@
     {
       "topic": "Contractual ZDR is opt-in language while docs make it a new-organization default",
       "severity": "gap",
-      "summary": "Terms section 3 describes ZDR as the result of choosing No in Privacy and Security settings. Live docs now say new organizations begin with ZDR and prompt storage off. The favorable default is documentation and product behavior, not a change to the incorporation-by-reference Terms.",
-      "quote": "By choosing “No”, you are enabling Zero Data Retention (“ZDR”) for your use of the Services.",
+      "summary": "Terms section 3 ties ZDR to the feature being available and enabled in the Services and defers to the documentation. Live docs now say new organizations begin with ZDR and prompt storage off. The favorable default is documentation and product behavior, not a change to the incorporation-by-reference Terms.",
+      "quote": "Together AI will implement Zero Data Retention where the feature is available and enabled in the Services, as further set forth in the documentation at <https://docs.together.ai/>.",
       "contractSource": "https://www.together.ai/terms-of-service",
       "docSource": "https://docs.together.ai/docs/zero-data-retention"
     },
@@ -222,7 +231,7 @@
       "topic": "Product-improvement use has no stated storage duration",
       "severity": "undefined-term",
       "summary": "When prompt storage is enabled, Together says stored prompts and responses may be used for product improvements. Neither the docs nor the privacy policy gives a fixed cut-off, and the privacy policy uses broad Service-improvement language.",
-      "quote": "When prompt storage is on, Together stores your prompts and model responses and may use them for product improvements.",
+      "quote": "When an organization admin turns on prompt storage, Together stores them and may use them for product improvements.",
       "contractSource": "https://www.together.ai/privacy",
       "docSource": "https://docs.together.ai/docs/privacy-and-security"
     },
@@ -245,7 +254,7 @@
     {
       "topic": "Standard serverless region is not guaranteed",
       "severity": "gap",
-      "summary": "US geo-specific inference exists for seven serverless models, and EU placement requires dedicated networking. The standard api.together.ai endpoint carries no US processing guarantee, and the geo docs exclude storage and log location.",
+      "summary": "US geo-specific inference exists for eight serverless models, and private networking or other data-residency requirements are directed to the Security and compliance page. The standard api.together.ai endpoint carries no US processing guarantee, and the geo docs exclude storage and log location.",
       "quote": "Requests to `us-api.together.ai` keep inference processing in the United States. Requests to `api.together.ai` do not guarantee US processing.",
       "contractSource": "https://www.together.ai/terms-of-service",
       "docSource": "https://docs.together.ai/docs/serverless/geo-specific-inference"
@@ -253,8 +262,9 @@
     {
       "topic": "DPA and retention policy are request-only",
       "severity": "gap",
-      "summary": "The public Trust Center lists a DPA and a Data Retention and Disposal Policy behind request access. The review could establish the public docs and Trust Center vendor list but not the contractual DPA terms, so no notice period or audit right is asserted here.",
-      "docSource": "https://trust.together.ai/resources"
+      "summary": "The public Trust Center lists the Data Processing Addendum and a Data Retention and Disposal Policy behind Request access. The review could establish the public docs and Trust Center vendor list but not the contractual DPA terms, so no notice period or audit right is asserted here.",
+      "docSource": "https://trust.together.ai/resources",
+      "quote": "Request access"
     }
   ],
   "subprocessors": {
@@ -368,6 +378,31 @@
         {
           "label": "Training consent",
           "text": "We do not use any data collected from you to train our models without your explicit opt-in and consent."
+        }
+      ]
+    },
+    {
+      "date": "2026-12-29",
+      "title": "Deletion timing, deletion block, cache limit, and current documentation wording reconciled",
+      "summary": "Against the December 10 dossier, the current docs distinguish automatic expiry from deletion: deletion takes up to 30 days to complete and is blocked while an organization has an outstanding balance. ZDR allows intermediate-computation caches for up to 24 hours and does not erase content stored before it was enabled. The evidence and gap quotes were updated to the current documentation wording, the US-only model list is updated from seven to eight, and the security guide confirms EU private networking. The Caution rating is unchanged.",
+      "sourceUrl": "https://docs.together.ai/docs/privacy-and-security",
+      "comparedTo": "2026-12-10",
+      "quotes": [
+        {
+          "label": "Deletion timing",
+          "text": "Deletion takes up to 30 days to complete."
+        },
+        {
+          "label": "Deletion block",
+          "text": "You can’t delete data while your organization has an outstanding balance."
+        },
+        {
+          "label": "ZDR default",
+          "text": "With zero data retention (ZDR), Together AI uses your prompts and model responses only to serve your request, without storing them. New organizations start with ZDR on."
+        },
+        {
+          "label": "US-only limitation",
+          "text": "The guarantee covers where your request is processed. It doesn’t cover where data is stored, where logs are written, or how network traffic is routed."
         }
       ]
     }

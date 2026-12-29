@@ -1,6 +1,6 @@
 {
   "providerId": "venice",
-  "lastUpdated": "2026-12-10",
+  "lastUpdated": "2026-12-29",
   "summary": "Venice still bars training contractually, but its November 2026 privacy policy no longer makes zero data retention a blanket promise. The policy now says the zero-retention rule applies to models marked Private; models marked Anonymized go to third-party providers under their own policies and may store, retain or use prompts and outputs. The live API list has 138 text models, split into 68 private and 70 anonymized, with 10 carrying TEE and E2EE capabilities. The API docs describe four runtime modes and say Anonymized exposes prompt content to the provider, while the marketing page tells Anonymous users to assume the provider stores their content. The same Terms of Service govern the website, API and mobile app, so a separate surface rating is not supported; the handling differs by model mode and feature, not by contract. Venice-controlled Private infrastructure, unnamed frontier providers, NEAR AI Cloud and Phala Network TEE partners, and BytePlus for likeness work all sit behind one checkbox. Those partner names come from the marketing FAQ rather than the binding documents. The row's old zero-retention sentence has been narrowed and its ZDR access value is now self-serve with a model-dependent label. Guarded remains the right rating: training is still off by contract and retention limits are stated for Private models, but universal ZDR is no longer documented.",
   "keyPoints": [
     "Terms §10.2 bar Venice and third-party LLM providers from training on User Content; Anonymized providers may still use it under their own policies.",
@@ -51,9 +51,9 @@
       "url": "https://venice.ai/privacy",
       "role": "faq",
       "fetchMethod": "browser",
-      "retrieved": "2026-12-10",
+      "retrieved": "2026-12-29",
       "status": "active",
-      "notes": "Rendered in a live browser; the URL in providers.json is live. Non-contractual. Says history stays on device, that Anonymous users should assume the provider stores content, that TEE and E2EE run on NEAR AI Cloud and Phala Network, that Private is the default, and that shared chats live on Venice servers for 14 days in encrypted form."
+      "notes": "Describes device-local history and names external TEE operators. The previous shared-chat period was not located."
     },
     {
       "title": "Venice public API model catalog",
@@ -109,7 +109,7 @@
       "label": "Consumer web and mobile chat",
       "processor": "Venice.ai as the service operator, with browser-local conversation storage described on the marketing page",
       "training": "The same section 10.2 governs the website, app and API, so no consumer-only training exception is documented",
-      "retention": "The faq page says history stays on device and shared chats remain encrypted on Venice servers for 14 days; the binding Privacy Policy describes action metadata but does not describe shared chats",
+      "retention": "History stays on device according to the product page. The prior shared-chat retention period was not reconfirmed.",
       "zdr": "No distinct ZDR setting for chat; history handling is described as a product feature rather than a retention tier",
       "hipaa": "Not addressed",
       "notes": "The Terms expressly include the website and mobile application in one Service, so this row is a surface difference rather than a separate legal regime.",
@@ -170,18 +170,10 @@
       "docSource": "https://venice.ai/legal/privacy-policy"
     },
     {
-      "topic": "Shared-chat storage appears only on the marketing FAQ",
+      "topic": "TEE partners are named on the product page",
       "severity": "gap",
-      "summary": "The FAQ says shared chats are encrypted in the browser and stored on Venice servers for 14 days. The binding Privacy Policy does not mention shared chats and gives no schedule for encrypted-content deletion. The faq also says telemetry can be switched off, a setting the Privacy Policy does not describe.",
-      "quote": "Shared chats: encrypted in your browser, stored on Venice servers for 14 days.",
-      "contractSource": "https://venice.ai/legal/privacy-policy",
-      "docSource": "https://venice.ai/privacy"
-    },
-    {
-      "topic": "Named TEE partners and default mode are marketing statements",
-      "severity": "gap",
-      "summary": "The faq names NEAR AI Cloud and Phala Network as the operators of TEE and E2EE hardware and says Private is the default for everyone. Neither name nor the default appears in the Terms, Privacy Policy or API privacy docs. The API model fields verify which IDs support TEE and E2EE but do not identify their operators.",
-      "quote": "Both TEE and E2EE models are operated by two external partners: NEAR AI Cloud and Phala Network. Venice does not run TEE or E2EE infrastructure itself.",
+      "summary": "The product page names two inference partners. Check the selected model’s capabilities rather than assuming a default mode.",
+      "quote": "Inference runs inside a hardware-isolated enclave operated by external TEE partners (NEAR AI Cloud and Phala Network).",
       "contractSource": "https://venice.ai/legal/privacy-policy",
       "docSource": "https://venice.ai/privacy"
     },
@@ -239,6 +231,19 @@
     }
   ],
   "changelog": [
+    {
+      "date": "2026-12-29",
+      "comparedTo": "2026-12-10",
+      "title": "TEE operators identified",
+      "summary": "The current page names TEE partners but did not confirm the earlier shared-chat period.",
+      "sourceUrl": "https://venice.ai/privacy",
+      "quotes": [
+        {
+          "label": "TEE operators identified",
+          "text": "Inference runs inside a hardware-isolated enclave operated by external TEE partners (NEAR AI Cloud and Phala Network)."
+        }
+      ]
+    },
     {
       "date": "2026-12-10",
       "title": "November 2026 documents narrow ZDR to Private models",

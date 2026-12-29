@@ -1,12 +1,12 @@
 {
   "providerId": "morph",
-  "lastUpdated": "2026-12-11",
-  "summary": "Morph keeps its Guarded rating, but the caveat behind it has changed. Version 4.3 of the Terms of Service, last updated 2 December 2026, and version 4.1 of the Privacy Policy, last updated 10 December 2026, both carry a data-retention amendment effective 23 October 2026 that withdraws the old support and debugging training exception. On every tier Morph now says it does not use Inputs or Outputs to train, fine-tune, or evaluate its models, and the old 90-day free-tier window is gone. Retention is set by tier instead. Free and paid customers get what Morph calls minimal retention of no more than 30 days, and the Terms say paid tiers are not ZDR. Enterprise customers get full zero data retention in volatile memory under a signed Zero Data Retention Addendum. Two documented limits keep the row at Guarded rather than Clean. The flagged-prompt safety path applies on every tier, including ZDR accounts, and survives the addendum. And the Privacy Policy contradicts its own tier table by saying code and content are never shared and sit under a zero-retention policy on every tier. The ZDR detail lives on an unlisted page that calls itself supplementary and says the signed agreement controls, and the addendum itself is not published. Subprocessors are offered only to enterprise customers on request, although the same policy names AWS, Google Cloud, and Stripe in prose. SOC 2 status: the trust centre lists a 2025 SOC 2 Type 2 report and a Type I report, both request-gated, so the type2 value stands; both legal pages still say audit testing is complete with the report in progress, which now reads as a newer audit cycle.",
+  "lastUpdated": "2026-12-29",
+  "summary": "Morph keeps its Guarded rating, but the caveat behind it has changed. Version 4.4 of the Terms of Service, last updated 16 December 2026, version 4.2 of the Privacy Policy, last updated 28 December 2026, and version 1.2 of the Zero Data Retention page, last updated 22 December 2026, carry a data-retention amendment effective 23 October 2026 that withdraws the old support and debugging training exception. On every tier Morph now says it does not use Inputs or Outputs to train, fine-tune, or evaluate its models, and the old 90-day free-tier window is gone. Retention is set by tier instead. Free and paid customers get what Morph calls minimal retention of no more than 30 days, and the Terms say paid tiers are not ZDR. Enterprise customers get full zero data retention in volatile memory under a signed Zero Data Retention Addendum. Two documented limits keep the row at Guarded rather than Clean. The Privacy Policy still contradicts its own tier table by saying code and content are never shared and sit under a zero-retention policy on every tier, and ZDR permits limited retention for legal process, fraud or Terms investigations and safety or security, while gated privileged-access models may have requests and usage logged and reviewed for safety. The earlier flagged-prompt classifier path is no longer described, and the cache is now described as temporary attention tensors kept in GPU, host and local server storage but never converted back to text or used for training. The ZDR detail lives on an unlisted page that calls itself supplementary and says the signed agreement controls, and the addendum itself is not published. Subprocessors are offered only to enterprise customers on request, although the same policy names AWS, Google Cloud, and Stripe in prose. SOC 2 status: the Terms and Privacy Policy now say Johanson Group LLP issued a SOC 2 Type II report and direct readers to the Trust Center, which lists 2025 Type 2 and Type I reports, both request-gated; the old audit-in-progress conflict is resolved and the type2 value stands.",
   "keyPoints": [
     "Morph does not use Inputs or Outputs to train, fine-tune or evaluate models on any tier, and the support and debugging exceptions ended on 2026-10-23.",
     "Free and paid content is kept no more than 30 days, and backups go within 90 days; full zero retention needs an enterprise addendum.",
-    "The flagged-prompt safety path applies on every tier, including ZDR accounts, and flagged content is retained until the review closes.",
-    "Primary processing is in the US; a DPA is available for enterprise, and SOC 2 status is unresolved between the legal and product pages."
+    "Operational metadata is kept on every tier; ZDR allows limited legal, fraud and safety retention, and gated uncensored models may be logged.",
+    "Primary processing is in the US; a DPA is available for enterprise, and the issued SOC 2 Type II report is request-gated via the Trust Center."
   ],
   "corporate": {
     "entity": "AutoInfra, Inc., trading as Morph",
@@ -23,9 +23,9 @@
       "role": "terms",
       "fetchMethod": "native-md",
       "effectiveDate": "2025-07-06",
-      "retrieved": "2026-12-10",
+      "retrieved": "2026-12-29",
       "status": "active",
-      "notes": "Version 4.3, last updated 2 December 2026, with amendments effective 9 and 10 November 2026 and the data-retention amendment effective 23 October 2026. The cited HTML URL answers HTTP 429 with a Vercel Security Checkpoint to curl and to headless Chromium, so the copy quoted here is the site's own markdown mirror at the same URL plus .md, which returns 200 text/markdown and calls itself a markdown mirror of the canonical HTML page. Section 3.1 sets the tiers, section 5 the data rules, 5.6 backups, 5.7 flagged prompts and privileged models, 16 the order of precedence, and 24 enterprise customisation."
+      "notes": "Version 4.4, last updated 16 December 2026, with subscription and rate-limit amendments effective 9 and 10 November 2026 and the data-retention amendment effective 23 October 2026. §3.1 sets the tiers, §5 the data rules, §5.6 backups, §5.7 privileged-access models, §16 order of precedence, and §24 enterprise customisation. Both HTML and markdown mirror content were collected on 2026-12-29."
     },
     {
       "title": "Privacy Policy",
@@ -33,9 +33,9 @@
       "role": "privacy",
       "fetchMethod": "native-md",
       "effectiveDate": "2025-07-17",
-      "retrieved": "2026-12-10",
+      "retrieved": "2026-12-29",
       "status": "active",
-      "notes": "Version 4.1, last updated 10 December 2026, the same markdown mirror arrangement. Section 2.3 runs through the tiers, 2.3.5 covers flagged prompts, 3.1 the retention table including the pre-October 2026 windows, 4.2 subprocessors, 6.1 the named service providers, 7.1 the SOC 2 sentence, and 9.2 data localisation and custom DPAs."
+      "notes": "Version 4.2, last updated 28 December 2026. §2.3 runs through the tiers, §2.3.5 covers privileged-access models (replacing the earlier flagged-prompt section), §3.1 the retention table including the pre-October 2026 windows, §4.2 subprocessors, §6.1 the contradicting zero-retention sentence, §7.1 and §10.1 the SOC 2 report language, and §9.2 data localisation and custom DPAs."
     },
     {
       "title": "Zero Data Retention",
@@ -43,25 +43,25 @@
       "role": "zdr",
       "fetchMethod": "native-md",
       "effectiveDate": "2026-10-23",
-      "retrieved": "2026-12-10",
+      "retrieved": "2026-12-29",
       "status": "active",
-      "notes": "Version 1.0, effective 23 October 2026. Both legal pages point here for full ZDR detail. The page says it is unlisted and not indexed, that it supplements the Privacy Policy, and that the signed agreement controls where the two differ. Sections 1 to 4 define ZDR, the tier table, 30-day minimal retention, and the flagged-prompt exception; section 7 covers verification."
+      "notes": "Version 1.2, last updated 22 December 2026, effective 23 October 2026. Says it is unlisted and supplementary and that the signed agreement controls. §1 defines ZDR, the temporary inference cache and operational metadata; §2 the tier table and dedicated-endpoint rule; §3 30-day minimal retention; §4 privileged-access models; §5 other permitted processing; §6 verification and early deletion."
     },
     {
       "title": "Dedicated inference",
       "url": "https://www.morphllm.com/dedicated-inference",
       "role": "other",
       "fetchMethod": "native-md",
-      "retrieved": "2026-12-10",
+      "retrieved": "2026-12-29",
       "status": "active",
-      "notes": "Reserved B200 or B300 capacity behind an isolated OpenAI-compatible endpoint with a 99.9 percent availability SLA. Its FAQ answers whether Morph retains prompts with a flat no, which conflicts with the tier rules on the Zero Data Retention page."
+      "notes": "On 2026-12-29 this URL served the GPU compute pricing page (GPUs by hour); the earlier dedicated-inference FAQ is no longer present. The site links dedicated endpoints to docs.morphllm.com/dedicated-endpoints, which was not fetched. Retention for dedicated endpoints is now taken from the Zero Data Retention page."
     },
     {
       "title": "Pricing",
       "url": "https://www.morphllm.com/pricing",
       "role": "catalog",
       "fetchMethod": "native-md",
-      "retrieved": "2026-12-10",
+      "retrieved": "2026-12-29",
       "status": "active",
       "notes": "Lists the free, Starter, Pro, Scale, and Ultra plans and per-token prices for every model. The compliance FAQ claims SOC 2 Type II, GDPR, and data residency, which no legal page repeats in those terms."
     },
@@ -70,25 +70,25 @@
       "url": "https://docs.morphllm.com/enterprise",
       "role": "other",
       "fetchMethod": "native-md",
-      "retrieved": "2026-12-10",
+      "retrieved": "2026-12-29",
       "status": "active",
-      "notes": "Product page for self-hosted, Managed Instance, and air-gapped deployments. Claims SOC2 Type II certified and HIPAA compliant options, neither of which appears in the Terms or Privacy Policy. No data-handling terms appear on the page."
+      "notes": "Product page for self-hosted, Managed Instance, and air-gapped deployments. Claims SOC2 and zero data retention with a 99.9% uptime SLA; no longer mentions HIPAA compliant options. No data-handling terms appear on the page."
     },
     {
-      "title": "Self-hosting documentation",
-      "url": "https://docs.morphllm.com/api-reference/self-hosting",
+      "title": "Enterprise deployment options",
+      "url": "https://docs.morphllm.com/introduction",
       "role": "other",
-      "fetchMethod": "native-md",
-      "retrieved": "2026-12-10",
+      "fetchMethod": "html",
+      "retrieved": "2026-12-29",
       "status": "active",
-      "notes": "Describes container and private-cloud deployment and lists zero data retention as a benefit. The same position appears in Terms section 5.4 and Privacy Policy section 2.3.4."
+      "notes": "Lists dedicated instances, self-hosting and zero data retention. It does not specify configuration steps."
     },
     {
       "title": "Documentation index",
       "url": "https://docs.morphllm.com/llms.txt",
       "role": "catalog",
       "fetchMethod": "native-md",
-      "retrieved": "2026-12-10",
+      "retrieved": "2026-12-29",
       "status": "active",
       "notes": "Native markdown index of the API documentation. Describes Fast Models as open-weight general models on Morph's own inference stack, and lists Fast Apply, WarpGrep, Compact, Router, Reflex, Prism, speech to text, dedicated endpoints, and dedicated compute."
     },
@@ -97,16 +97,16 @@
       "url": "https://trust.delve.co/morph",
       "role": "other",
       "fetchMethod": "browser",
-      "retrieved": "2026-12-11",
+      "retrieved": "2026-12-29",
       "status": "active",
-      "notes": "Delve-hosted trust centre. Lists \"AutoInfra, Inc. SOC 2 Type 2 Report 2025\" and \"SOC 2 Type I Report\" under Resources, each behind a Request button, and badges the company SOC 2 Type II and Type I compliant. The page answers HTTP 429 with a Vercel Security Checkpoint to curl and to headless Chromium, so it was read through a rendering fetch."
+      "notes": "Delve-hosted trust centre. Badges SOC 2 Type II and Type I compliant; Resources list \"AutoInfra, Inc. SOC 2 Type 2 Report 2025\" and \"SOC 2 Type I Report\", each behind Request, plus policies and a handbook."
     }
   ],
   "matrix": [
     {
       "label": "Serverless API on the free and paid tiers",
       "processor": "AutoInfra, Inc.",
-      "training": "Off. Terms section 5 says there is no customer support or debugging exception as of 23 October 2026, and the free and paid bullets say code is not used to train, fine-tune, or evaluate models for any reason",
+      "training": "Off. Terms §5 says there is no customer support or debugging exception as of 23 October 2026; the free and paid bullets and Privacy Policy §2.3 say Inputs and Outputs are not used to train, fine-tune, or evaluate models",
       "retention": "Minimal retention of no more than 30 days, then permanent deletion; the Terms add that paid tiers are not ZDR",
       "zdr": "Not available on these tiers by design",
       "hipaa": "Not offered in the legal pages; the enterprise documentation advertises HIPAA compliant options without a BAA",
@@ -124,23 +124,23 @@
       "sourceUrl": "https://www.morphllm.com/zdr"
     },
     {
-      "label": "Flagged-prompt safety path, every tier",
+      "label": "Privileged-access models (gated uncensored endpoints)",
       "processor": "AutoInfra, Inc.",
-      "training": "Never used for training or evaluation, and the page says so for flagged content specifically",
-      "retention": "Retained past the tier window and past the end of ZDR until the review closes, unless law or valid legal process requires longer",
-      "zdr": "A carve-out inside the ZDR promise that the provider says it will not waive, including on ZDR accounts",
-      "hipaa": "Not stated for this path",
-      "notes": "The trigger is requests read as an attempt to compromise a third party, and it is the stated reason the three abliterated models are gated. It is the main documented limit on the zero-retention claim.",
+      "training": "Never used for training; requests and usage may be logged and reviewed for safety",
+      "retention": "Retention follows the account tier (30 days on paid; enterprise under its addendum); ZDR leaves no content so abuse controls rely on metadata",
+      "zdr": "Access attestation accepts safety logging and review; retention follows tier rather than an independent retention carve-out",
+      "hipaa": "Not stated",
+      "notes": "DeepSeek V4.1 Flash Uncensored, Kimi K3.1 Pro Uncensored and Amazon Ergo Uncensored are approval-gated. The earlier classifier flagged-prompt path is no longer described in the Terms, Privacy Policy or ZDR page.",
       "sourceUrl": "https://www.morphllm.com/zdr"
     },
     {
       "label": "Prompt caching",
       "processor": "AutoInfra, Inc.",
       "training": "No training use is stated for cache state",
-      "retention": "Key-value representations and content hashes held for the cache TTL only, in memory, and lost on a serving-pool restart",
-      "zdr": "Consistent with ZDR because nothing durable is written, although the TTL itself is never quantified",
+      "retention": "Temporary inference cache in GPU memory, host memory and local storage attached to the model servers; addressed only by cryptographic hashes, holds no Input or Output text, and is evicted as cache capacity is reused",
+      "zdr": "Described separately from content; never converted back to text or used for training, with no fixed TTL",
       "hipaa": "Not stated",
-      "notes": "The Zero Data Retention page is the only Morph document that describes cache contents at all; the docs only advertise cached-input pricing.",
+      "notes": "The Zero Data Retention page v1.2 describes key/value attention tensors and hashes; the docs only advertise cached-input pricing.",
       "sourceUrl": "https://www.morphllm.com/zdr"
     },
     {
@@ -167,11 +167,11 @@
       "label": "Dedicated endpoints and dedicated compute",
       "processor": "AutoInfra, Inc. on reserved B200 or B300 capacity",
       "training": "Same no-training sentence applies to the API; no dedicated-specific training clause was found",
-      "retention": "The Zero Data Retention page says retention still follows the account tier until an addendum is signed, while the dedicated page's FAQ says Morph stores only operational and billing metadata",
-      "zdr": "Not automatic. The page says a dedicated endpoint is not ZDR by itself",
+      "retention": "Retention follows the account tier until an addendum is signed; dedicated serving isolates traffic onto single-tenant infrastructure",
+      "zdr": "Not automatic: a dedicated endpoint is not ZDR by itself",
       "hipaa": "Not stated",
-      "notes": "Hardware is not exclusive: the endpoint, credentials, and capacity are isolated, and idle hardware may serve other traffic. Dedicated compute is a whole-node SSH product in limited preview.",
-      "sourceUrl": "https://www.morphllm.com/dedicated-inference"
+      "notes": "The ZDR page and Privacy Policy say dedicated endpoints do not make an account ZDR. The old dedicated-inference URL now serves compute pricing and the dedicated docs were not fetched.",
+      "sourceUrl": "https://www.morphllm.com/zdr"
     },
     {
       "label": "Self-hosted and Managed Instance",
@@ -180,8 +180,8 @@
       "retention": "Governed entirely by the customer's own configuration; telemetry, if enabled, is anonymised usage metrics with no code content",
       "zdr": "Described as zero data retention because nothing leaves the environment",
       "hipaa": "Not stated; the customer owns the environment",
-      "notes": "Self-hosting is an enterprise sale with no public terms. Managed Instance is defined as a Morph deployment managed by Morph but hosted in the customer's private cloud.",
-      "sourceUrl": "https://docs.morphllm.com/api-reference/self-hosting"
+      "notes": "The introduction lists self-hosting as an enterprise option. The terms describe Managed Instance as Morph-managed infrastructure inside the customer’s private cloud. Confirm telemetry settings in the deployment agreement.",
+      "sourceUrl": "https://www.morphllm.com/privacy/tos"
     }
   ],
   "contractGaps": [
@@ -194,26 +194,26 @@
       "docSource": "https://www.morphllm.com/zdr"
     },
     {
-      "topic": "SOC 2 report exists, but the legal pages still describe an audit in progress",
-      "severity": "conflict",
-      "summary": "The Terms and the Privacy Policy both describe the Type II work as testing complete with the report still in progress. The enterprise documentation says Morph is SOC2 Type II certified, and the trust centre lists “AutoInfra, Inc. SOC 2 Type 2 Report 2025” plus a SOC 2 Type I report, both request-gated, which supports the certification claim. The legal pages have not been updated to say the report is available; read them as describing a later audit cycle rather than as evidence that no report exists.",
-      "quote": "SOC 2 Type II audit testing complete, report in progress",
+      "topic": "SOC 2 Type II report is issued but request-gated",
+      "severity": "gap",
+      "summary": "The Terms and Privacy Policy now say Johanson Group LLP issued or examined a SOC 2 Type II report and direct readers to the Trust Center; the Trust Center badges SOC 2 Type II and Type I compliant while both reports remain behind a Request button. The earlier legal-page statement that audit testing was complete with the report in progress is gone.",
+      "quote": "Eligible reviewers can request the SOC 2 Type II report through our Trust Center.",
       "contractSource": "https://www.morphllm.com/privacy",
-      "docSource": "https://docs.morphllm.com/enterprise"
+      "docSource": "https://trust.delve.co/morph"
     },
     {
-      "topic": "Dedicated endpoint FAQ answers a question the tier rules answer differently",
-      "severity": "conflict",
-      "summary": "The dedicated inference page answers the retention question with a flat no and says only operational and billing metadata is stored. The Zero Data Retention page says a dedicated endpoint is not ZDR on its own and that retention follows the account tier until an addendum is signed, which means a free or paid dedicated customer's prompts sit in the 30-day window. The FAQ is marketing copy on a product page and the ZDR page is the document both legal pages point readers to, so the tier rule is binding.",
-      "quote": "No. Morph stores only operational and billing metadata.",
-      "contractSource": "https://www.morphllm.com/dedicated-inference",
-      "docSource": "https://www.morphllm.com/zdr"
-    },
-    {
-      "topic": "The flagged-prompt path is an exception that survives the paid ZDR addendum",
+      "topic": "Dedicated endpoints are not ZDR on their own",
       "severity": "carve-out",
-      "summary": "The flagged-prompt exception is written into the enterprise bullet, the flagged-prompt section, and the Zero Data Retention page, and the provider says it does not waive it for ZDR accounts. Retention lasts until the review closes rather than for a stated period, so the only bound is the provider's own close-out. The trigger is judged by Morph's classifiers, and customers on the gated abliterated models accept it as a condition of access.",
-      "quote": "Retention is limited to the specific flagged requests, not your account's wider traffic.",
+      "summary": "The ZDR page and Privacy Policy say a dedicated endpoint does not make an account ZDR on its own; dedicated serving isolates traffic onto single-tenant infrastructure but retention follows the account tier until the addendum is signed. The old dedicated-inference FAQ that gave a flat no-retention answer is no longer on that URL, which now serves compute pricing.",
+      "quote": "A dedicated endpoint is not ZDR by itself.",
+      "contractSource": "https://www.morphllm.com/zdr",
+      "docSource": "https://www.morphllm.com/privacy"
+    },
+    {
+      "topic": "ZDR permits limited legal, fraud and safety retention, and privileged models are logged",
+      "severity": "carve-out",
+      "summary": "The ZDR page allows retention or disclosure outside the 30-day window where needed for law, fraud or Terms/AUP investigations, or safety and security; retained content is never used for training without separate written consent. Gated uncensored models also require an attestation that requests and usage may be logged and reviewed for safety, with retention following the account tier. The earlier classifier flagged-prompt path is no longer described.",
+      "quote": "Content retained under any of these is never used for model training without your separate written consent.",
       "contractSource": "https://www.morphllm.com/zdr",
       "docSource": "https://www.morphllm.com/privacy/tos"
     },
@@ -253,7 +253,7 @@
   },
   "relays": [
     {
-      "model": "Kimi K3.1 Pro, GLM-5.3, GLM-5.2, GLM-5.3-Flash, DeepSeek V4.1 Flash, Amazon Ergo, and Qwen4 35B A3B as Fast Models",
+      "model": "Kimi K3.1 Pro, GLM-5.4, GLM-5.3 744B, GLM-5.3-Flash, DeepSeek V4.1 Flash, Amazon Ergo, and Qwen4 35B A3B as Fast Models",
       "mode": "Morph-hosted open-weight inference",
       "operator": "AutoInfra, Inc.",
       "jurisdiction": "United States as the primary processing location, with additional processing in select countries where service providers operate",
@@ -262,6 +262,35 @@
     }
   ],
   "changelog": [
+    {
+      "date": "2026-12-29",
+      "title": "Terms v4.4, Privacy v4.2 and ZDR v1.2 resolve SOC 2 conflict and replace flagged-prompt path",
+      "summary": "The Terms (v4.4, 16 December 2026), Privacy Policy (v4.2, 28 December 2026) and ZDR page (v1.2, 22 December 2026) keep the 23 October 2026 no-training and 30-day minimum-retention rules. The legal pages now say Johanson Group LLP issued a SOC 2 Type II report and refer to the Trust Center, resolving the earlier audit-in-progress conflict. The flagged-prompt safety path is replaced by gated privileged-access models with safety logging and an 'other permitted processing' clause that allows limited legal, fraud and safety retention without training. The cache is described as temporary attention tensors in GPU, host and local server storage, and a dedicated endpoint is expressly not ZDR by itself. The old dedicated-inference URL now serves compute pricing. No rating change.",
+      "sourceUrl": "https://www.morphllm.com/privacy",
+      "comparedTo": "2026-12-11",
+      "quotes": [
+        {
+          "label": "Privacy Policy v4.2, SOC 2 report",
+          "text": "Eligible reviewers can request the SOC 2 Type II report through our Trust Center."
+        },
+        {
+          "label": "ZDR v1.2, permitted processing",
+          "text": "Content retained under any of these is never used for model training without your separate written consent."
+        },
+        {
+          "label": "ZDR v1.2, dedicated endpoint",
+          "text": "A dedicated endpoint is not ZDR by itself."
+        },
+        {
+          "label": "ZDR v1.2, cache",
+          "text": "Separately from content, our servers hold a temporary inference cache: key/value attention tensors computed from Inputs, kept in GPU memory, host memory, and local storage attached to the servers that run the models."
+        },
+        {
+          "label": "Terms v4.4, SOC 2 report",
+          "text": "Johanson Group LLP issued a SOC 2 Type II report on the Morph API’s security controls."
+        }
+      ]
+    },
     {
       "date": "2026-12-11",
       "title": "Trust centre lists a 2025 SOC 2 Type 2 report",

@@ -1,10 +1,10 @@
 {
   "providerId": "chutes",
-  "lastUpdated": "2026-12-10",
-  "summary": "Clean no longer fits Chutes. The Terms and Privacy Policy were rewritten on November 1, 2026 and now split the platform into Confidential Compute models, which run in hardware trusted execution environments, and Standard models, which an unnamed Model Provider may serve on its own infrastructure. Training is still barred: Chutes promises not to train on content, its DPA repeats the promise as a processor obligation, and its agreements bar Model Providers from training without Chutes' separate consent. Retention is where the rating breaks. Chutes holds no API content beyond transient buffers of at most 24 hours, but a Model Provider may keep inputs and outputs for up to 30 days under its standard retention, and content its safety systems flag may be kept for up to two years. Only 19 of the 27 catalog entries carry the confidential-compute flag, and automatic or fallback routing may select a standard model. The row's two cited quotes are also gone from the live documents: the terms no longer carry the No Training on Your Data heading, and the privacy policy no longer says content exists only in memory for the duration of the request. Recommendation: Guarded, because training stays off and retention is documented precisely, while zero data retention is now a property of a model class a customer must choose rather than of the API as a whole.",
+  "lastUpdated": "2026-12-29",
+  "summary": "Clean no longer fits Chutes. The Terms and Privacy Policy were rewritten on November 1, 2026 and now split the platform into Confidential Compute models, which run in hardware trusted execution environments, and Standard models, which an unnamed Model Provider may serve on its own infrastructure. Training is still barred: Chutes promises not to train on content, its DPA repeats the promise as a processor obligation, and its agreements bar Model Providers from training without Chutes' separate consent. Retention is where the rating breaks. Chutes holds no API content beyond transient buffers of at most 24 hours, but a Model Provider may keep inputs and outputs for up to 30 days under its standard retention, and content its safety systems flag may be kept for up to two years. Only 26 of the 41 catalog entries carry the confidential-compute flag, and automatic or fallback routing may select a standard model. The row's two cited quotes are also gone from the live documents: the terms no longer carry the No Training on Your Data heading, and the privacy policy no longer says content exists only in memory for the duration of the request. Recommendation: Guarded, because training stays off and retention is documented precisely, while zero data retention is now a property of a model class a customer must choose rather than of the API as a whole.",
   "keyPoints": [
     "Chutes does not use Content to train, fine tune, distill, evaluate or otherwise improve any model, and its DPA repeats the bar.",
-    "Models in trusted execution environments (19 of 27 catalogue entries) get zero data retention; other models generally keep content up to 30 days.",
+    "Models in trusted execution environments (26 of 41 catalogue entries) get zero data retention; other models generally keep content up to 30 days.",
     "Content flagged by safety systems may be kept up to two years, and fallback routing can send a request to a non-TEE model.",
     "Processing runs in the US and other countries including Asia; the DPA is public, and the subprocessor list is confidential."
   ],
@@ -43,18 +43,18 @@
       "role": "dpa",
       "fetchMethod": "html",
       "effectiveDate": "2026-11-01",
-      "retrieved": "2026-12-10",
+      "retrieved": "2026-12-29",
       "status": "active",
-      "notes": "Last updated November 1, 2026, and public. Applies automatically to business customers without a signature, sets the no-training obligation in section 3.3, the subprocessor notice period of 15 days in section 6.3, the network-operator position in section 6.6, and the Model Provider retention terms in Annex III."
+      "notes": "Last updated November 1, 2026, and public. Applies automatically to business customers without a signature, sets the no-training obligation in section 3.3, the subprocessor notice period of 15 days in section 6.3, the network-operator position in section 6.6, and the Model Provider retention terms in Annex III. The opening paragraph now says the DPA forms part of the Terms or another written agreement and applies automatically to business customers without a signature."
     },
     {
       "title": "Chutes model catalog",
       "url": "https://llm.chutes.ai/v1/models",
       "role": "catalog",
       "fetchMethod": "html",
-      "retrieved": "2026-12-10",
+      "retrieved": "2026-12-29",
       "status": "active",
-      "notes": "Public JSON for 27 models. Nineteen carry confidential_compute true and eight carry it false, and the Terms make that field the authoritative TEE marker rather than the model name."
+      "notes": "Public JSON for 41 models. Twenty-six carry confidential_compute true and 15 carry it false, and the Terms make that field the authoritative TEE marker rather than the model name."
     }
   ],
   "matrix": [
@@ -65,7 +65,7 @@
       "retention": "Chutes holds no API content beyond transient buffers of at most 24 hours, and the operator is designed to be unable to read the content while it processes it",
       "zdr": "Default for the models that carry the confidential-compute flag, selected by requesting the model identifier",
       "hipaa": "No business associate agreement except by separate signed agreement",
-      "notes": "Nineteen of the 27 catalog entries carry the flag at retrieval. Hardware isolation reduces risk without removing it, and the Terms say so.",
+      "notes": "Twenty-six of the 41 catalog entries carry the flag at retrieval. Hardware isolation reduces risk without removing it, and the Terms say so.",
       "sourceUrl": "https://chutes.ai/terms"
     },
     {
@@ -75,7 +75,7 @@
       "retention": "Provider zero retention where a provider offers it, otherwise standard retention of generally up to 30 days or longer where law or service security requires; flagged content up to two years; asynchronous files up to 48 hours under zero retention",
       "zdr": "Tier-dependent and provider-dependent, not a property of every request",
       "hipaa": "Health information is prohibited on Standard models unless a separate written agreement permits it",
-      "notes": "Eight catalog entries carry the flag false, and automatic, aggregate, or fallback routing may also land a request on a Standard model. Provider staff and systems can access content while they process it.",
+      "notes": "Fifteen catalog entries carry the flag false, and automatic, aggregate, or fallback routing may also land a request on a Standard model. Provider staff and systems can access content while they process it.",
       "sourceUrl": "https://chutes.ai/privacy"
     },
     {
@@ -133,7 +133,7 @@
     {
       "topic": "Zero data retention is no longer the default across the model catalog",
       "severity": "carve-out",
-      "summary": "The Privacy Policy sends every Standard model to a Model Provider and allows that provider's standard retention, generally up to 30 days, wherever zero retention does not cover the model or feature. Eight of the 27 catalog entries are not confidential-compute models, and fallback routing may select one of them. The row's blanket claim that API requests are not persisted by default no longer describes the service.",
+      "summary": "The Privacy Policy sends every Standard model to a Model Provider and allows that provider's standard retention, generally up to 30 days, wherever zero retention does not cover the model or feature. Fifteen of the 41 catalog entries are not confidential-compute models, and fallback routing may select one of them. The row's blanket claim that API requests are not persisted by default no longer describes the service.",
       "quote": "Where zero data retention does not cover a Model or feature, the Model Provider's standard retention applies, generally up to 30 days, or longer where the law or the security of the Model Provider's service requires.",
       "contractSource": "https://chutes.ai/dpa",
       "docSource": "https://chutes.ai/privacy"
@@ -230,6 +230,19 @@
         {
           "label": "Operator contract",
           "text": "Network Operators participate in the Chutes subnet without a bilateral contract with Chutes, and Chutes cannot give advance notice of individual Network Operators."
+        }
+      ]
+    },
+    {
+      "date": "2026-12-29",
+      "title": "DPA quote refreshed and the model catalog now has 41 entries",
+      "summary": "The DPA opening wording changed after the November 1 rewrite, so the compliance evidence now quotes its automatic-application sentence. The public model catalog captured on 2026-12-29 has 41 entries: 26 confidential_compute true and 15 false, replacing the 27-entry, 19/8 counts. The dossier summary, key points, matrix and contract gap are updated; the Guarded rating is unchanged.",
+      "sourceUrl": "https://chutes.ai/dpa",
+      "comparedTo": "2026-12-10",
+      "quotes": [
+        {
+          "label": "DPA scope",
+          "text": "This DPA applies automatically when Customer uses the Platform to process Customer Personal Data that is subject to Data Protection Laws."
         }
       ]
     }
