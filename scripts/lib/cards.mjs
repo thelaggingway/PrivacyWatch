@@ -22,7 +22,7 @@ export const SHAPES = {
   a4: { width: 794, height: 1123, label: 'A4', detail: '794 × 1123' },
 };
 
-export const CARD_SITE = 'privacywatch.wyrdwerk.com';
+export const CARD_SITE = 'thefineprint.dev';
 
 // ── Content ──────────────────────────────────────────────────────────────────
 
@@ -412,7 +412,7 @@ export function renderCard(row, shape, options = {}) {
   L.logo = logo;
   const overflow = LAYOUTS[shape].body === landscapeBody ? '' : (fit.overflow ? '<div style="position:absolute;left:8px;top:8px;color:#9f1239;font-size:12px">LAYOUT OVERFLOW</div>' : '');
   return `<svg xmlns="http://www.w3.org/2000/svg" width="${L.width}" height="${L.height}" viewBox="0 0 ${L.width} ${L.height}">
-<title>${esc(`${m.name} ${m.surface} — ${m.ratingLabel} — PrivacyWatch`)}</title>
+<title>${esc(`${m.name} ${m.surface} — ${m.ratingLabel} — The Fine Print`)}</title>
 <foreignObject x="0" y="0" width="${L.width}" height="${L.height}">
 <div xmlns="http://www.w3.org/1999/xhtml"><style>${CSS}</style><div class="card" style="width:${L.width}px;height:${L.height}px">
 ${LAYOUTS[shape].body(m, L, fit, logo)}
@@ -671,7 +671,7 @@ export function renderPrintCard(row, shape, options = {}) {
   draw(shortN, gapN, chipOn, flagOn, gap, true, cutLines);
 
   return `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}">
-<title>${esc(`${m.name} ${m.surface} — ${m.ratingLabel} — PrivacyWatch`)}</title>
+<title>${esc(`${m.name} ${m.surface} — ${m.ratingLabel} — The Fine Print`)}</title>
 ${parts.join('\n')}
 </svg>`;
 }

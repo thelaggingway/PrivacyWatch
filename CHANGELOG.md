@@ -3,6 +3,14 @@
 All policy changes, new providers, and corrections are logged here.
 Format: `[YYYY-MM-DD] Provider — what changed — source`
 
+## v1.40.0 — 2026-12-29
+
+**PrivacyWatch is now The Fine Print, at https://thefineprint.dev.** No data or rating changes.
+
+- The site, API docs, OpenAPI spec, `llms.txt`, link cards and one-pager cards use the new name and domain. The API itself is unchanged: same paths, fields and values.
+- Every `https://privacywatch.wyrdwerk.com/...` URL, including `/api/v1/...`, `/p/<id>`, `/p/<id>.md` and `/llms.txt`, redirects with a 301 to the same path on `https://thefineprint.dev`. Update stored base URLs when convenient; the redirect stays in place.
+- Attribution is now "The Fine Print by WyrdWerk — https://thefineprint.dev".
+
 ## v1.39.0 — 2026-12-29
 
 **AionLabs wording update and Inception Labs removed as defunct.** No rating changes; 112 → 111 surfaces, 91 → 90 families.

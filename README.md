@@ -1,4 +1,6 @@
-# PrivacyWatch
+# The Fine Print
+
+_Formerly PrivacyWatch. Old `privacywatch.wyrdwerk.com` links redirect here._
 
 **LLM data privacy, retention, and model training tracker.**
 
@@ -6,7 +8,7 @@ Who stores your prompts? Who trains on them? Researched from primary sources —
 
 **111 provider surfaces across 90 families · all rows re-verified against live sources on 2026-12-10 to 2026-12-29** (check each row's `sourceDate`).
 
-**Live:** [privacywatch.wyrdwerk.com](https://privacywatch.wyrdwerk.com)
+**Live:** [thefineprint.dev](https://thefineprint.dev)
 
 ---
 
@@ -41,13 +43,13 @@ Vocabularies are defined in [`scripts/lib/v2-fields.mjs`](./scripts/lib/v2-field
 
 (Crof AI was removed from the dataset in v1.9.0 as defunct; its snapshot stays in `policies/` for the record.)
 
-**Site:** the home page is a directory of every provider family, grouped by category, with a one-line summary generated from the structured fields; [/compare](https://privacywatch.wyrdwerk.com/compare) keeps the full side-by-side table.
+**Site:** the home page is a directory of every provider family, grouped by category, with a one-line summary generated from the structured fields; [/compare](https://thefineprint.dev/compare) keeps the full side-by-side table.
 
-**Provider briefs:** every row has its own page at `/p/<id>` (e.g. [/p/openai-api](https://privacywatch.wyrdwerk.com/p/openai-api)) with a plain-English summary, the deep dossier, the evidence quotes and incidents.
+**Provider briefs:** every row has its own page at `/p/<id>` (e.g. [/p/openai-api](https://thefineprint.dev/p/openai-api)) with a plain-English summary, the deep dossier, the evidence quotes and incidents.
 
 **One-pager cards:** every brief has a **Download image** button that saves a shareable card in one of three sizes: Portrait (1080 × 1350), Landscape (1200 × 630) or A4 (794 × 1123). Each card carries the rating, four plain-English tiles, the short version, contract warnings and the footer credit. The build writes the cards as SVG to `/cards/<id>-<shape>.svg`; the page draws that SVG on a canvas at 2x and downloads a PNG, falling back to the SVG when the browser cannot draw it. A dossier's optional `keyPoints` (3–4 bullets, 160 characters each) are the card's short version; without them the card uses the first two sentences of the overview.
 
-**For agents:** [/llms.txt](https://privacywatch.wyrdwerk.com/llms.txt) lists every surface with its rating and links to a Markdown copy of each brief at `/p/<id>.md`. Brief pages carry schema.org Dataset JSON-LD and `<link rel="alternate">` tags pointing at their Markdown and JSON forms. All of it is generated at build from `providers.json` and `dossiers/`; only the top of `llms.txt` is hand-written, in `llms-intro.md`.
+**For agents:** [/llms.txt](https://thefineprint.dev/llms.txt) lists every surface with its rating and links to a Markdown copy of each brief at `/p/<id>.md`. Brief pages carry schema.org Dataset JSON-LD and `<link rel="alternate">` tags pointing at their Markdown and JSON forms. All of it is generated at build from `providers.json` and `dossiers/`; only the top of `llms.txt` is hand-written, in `llms-intro.md`.
 
 **Link previews and focused comparison:** every HTML page sends Open Graph and Twitter `summary_large_image` tags with a versioned 1200 × 630 card. The directory card is picked from four count tiers at build time; `/compare/chatgpt-vs-api` has its own card and compares the existing ChatGPT and OpenAI API dossiers with switchable plans and dated sources.
 
@@ -61,7 +63,7 @@ Public dataset: [`providers.json`](./providers.json) · Schema: [`providers.sche
 
 Read-only JSON API, no key required. Responses are CORS-enabled and cached for an hour.
 
-**Full reference:** [`docs/API.md`](./docs/API.md) · rendered page at [`/api-docs`](https://privacywatch.wyrdwerk.com/api-docs) · OpenAPI spec at [`/api/v1/openapi.json`](https://privacywatch.wyrdwerk.com/api/v1/openapi.json)
+**Full reference:** [`docs/API.md`](./docs/API.md) · rendered page at [`/api-docs`](https://thefineprint.dev/api-docs) · OpenAPI spec at [`/api/v1/openapi.json`](https://thefineprint.dev/api/v1/openapi.json)
 
 | Endpoint | Returns |
 |---|---|
@@ -127,7 +129,7 @@ Each row links to its official `sourceUrl` on the live dashboard.
 
 ## Deployment
 
-PrivacyWatch is a static site hosted on Cloudflare Pages. Pushes to `main` trigger an automatic build (`npm ci && npm run build && npm run validate`) and deploy the `dist/` output. No secrets are stored in this repository.
+The Fine Print is a static site hosted on Cloudflare Pages. Pushes to `main` trigger an automatic build (`npm ci && npm run build && npm run validate`) and deploy the `dist/` output. No secrets are stored in this repository.
 
 ---
 
@@ -142,7 +144,7 @@ PrivacyWatch is a static site hosted on Cloudflare Pages. Pushes to `main` trigg
 
 ## License
 
-- **Data** (`providers.json`, API responses, PrivacyWatch research notes): [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) — credit "PrivacyWatch by WyrdWerk". Quoted policy text and logos belong to their owners. See [`LICENSE-DATA.md`](./LICENSE-DATA.md).
+- **Data** (`providers.json`, API responses, The Fine Print research notes): [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) — credit "The Fine Print by WyrdWerk". Quoted policy text and logos belong to their owners. See [`LICENSE-DATA.md`](./LICENSE-DATA.md).
 - **Code**: [MIT](./LICENSE).
 
 ---

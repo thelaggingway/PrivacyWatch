@@ -39,7 +39,7 @@ test('home page lists every provider and links every surface without running Jav
 test('llms.txt follows the spec order and links a Markdown brief for every surface', () => {
   const txt = renderLlmsTxt(rows, meta, intro);
   const lines = txt.split('\n');
-  assert.equal(lines[0], '# PrivacyWatch', 'H1 must come first');
+  assert.equal(lines[0], '# The Fine Print', 'H1 must come first');
   const firstH2 = lines.findIndex((l) => l.startsWith('## '));
   assert.ok(lines.slice(1, firstH2).some((l) => l.startsWith('> ')), 'summary blockquote must precede the sections');
   assert.ok(!lines.slice(1).some((l) => l.startsWith('# ')), 'only one H1');

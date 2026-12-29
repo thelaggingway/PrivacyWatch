@@ -44,8 +44,8 @@ ${body}
 `;
 }
 
-const top = (right) => `<div class="top"><div class="brand">Privacy<span>Watch</span></div><div class="mono">${escapeHtml(right)}</div></div>`;
-const foot = (left, right = 'privacywatch.wyrdwerk.com') => `<div class="foot"><div class="mono">${escapeHtml(left)}</div><div class="mono" style="color:#1D4E89">${escapeHtml(right)}</div></div>`;
+const top = (right) => `<div class="top"><div class="brand">The Fine <span>Print</span></div><div class="mono">${escapeHtml(right)}</div></div>`;
+const foot = (left, right = 'thefineprint.dev') => `<div class="foot"><div class="mono">${escapeHtml(left)}</div><div class="mono" style="color:#1D4E89">${escapeHtml(right)}</div></div>`;
 
 function waffle(providers, { cols, size, gap }) {
   const dots = RATING_ORDER.flatMap((r) => Array(providers.filter((p) => p.rating === r).length).fill(r));
@@ -67,7 +67,7 @@ function logoDataUrl(root, name) {
 function homeCard(providers) {
   const providerCount = new Set(providers.map((p) => p.name)).size;
   const clean = providers.filter((p) => p.rating === 'clean').length;
-  return page(`${top('The AI privacy datasheet')}
+  return page(`${top('We read the AI fine print so you don\'t')}
 <div style="display:flex;gap:56px;align-items:center;margin-top:40px">
   <div style="flex:1">
     <h1 style="font-size:92px">Who trains on your prompts?</h1>
@@ -95,7 +95,7 @@ ${foot('Primary sources only')}`);
 function apiCard(providers) {
   return page(`${top('Free · no key · read-only')}
 <div style="margin-top:44px">
-  <h1 style="font-size:96px">The PrivacyWatch API</h1>
+  <h1 style="font-size:96px">The Fine Print API</h1>
   <p style="margin-top:22px;font-size:30px;line-height:1.35;color:#3C3C44;max-width:960px">JSON for ${providers.length} AI products: training, retention, zero data retention and location, each backed by verbatim evidence quotes.</p>
 </div>
 <div style="margin-top:36px;background:#15151A;color:#F4F2EC;border-radius:10px;padding:22px 28px;font-family:'IBM Plex Mono',monospace;font-size:24px">GET /api/v1/providers?training=off&amp;zdr=self-serve</div>
@@ -155,20 +155,20 @@ function briefCard(row, root) {
 // file(s) the card belongs to.
 export function ogCards(providers, root) {
   const cards = [
-    { key: 'home', pages: ['index.html', 'directory.html', 'ai-privacy.html', '404.html'], html: homeCard(providers), alt: `PrivacyWatch: Who trains on your prompts? ${providers.length} AI products rated` },
-    { key: 'compare', pages: ['compare.html'], html: compareCard(providers), alt: `PrivacyWatch: compare all ${providers.length} AI products on training, retention and zero data retention` },
-    { key: 'api', pages: ['api-docs.html'], html: apiCard(providers), alt: 'PrivacyWatch API: free, read-only JSON for AI privacy policies' },
+    { key: 'home', pages: ['index.html', 'directory.html', 'ai-privacy.html', '404.html'], html: homeCard(providers), alt: `The Fine Print: Who trains on your prompts? ${providers.length} AI products rated` },
+    { key: 'compare', pages: ['compare.html'], html: compareCard(providers), alt: `The Fine Print: compare all ${providers.length} AI products on training, retention and zero data retention` },
+    { key: 'api', pages: ['api-docs.html'], html: apiCard(providers), alt: 'The Fine Print API: free, read-only JSON for AI privacy policies' },
   ];
   const chatgpt = providers.find((p) => p.id === 'openai-chatgpt');
   const api = providers.find((p) => p.id === 'openai-api');
   if (chatgpt && api) {
-    cards.push({ key: 'chatgpt-vs-api', pages: ['compare/chatgpt-vs-api.html'], html: chatgptVsApiCard(chatgpt, api), alt: 'PrivacyWatch: ChatGPT vs OpenAI API — which one trains on your chats?' });
+    cards.push({ key: 'chatgpt-vs-api', pages: ['compare/chatgpt-vs-api.html'], html: chatgptVsApiCard(chatgpt, api), alt: 'The Fine Print: ChatGPT vs OpenAI API — which one trains on your chats?' });
   }
   for (const row of providers) {
     const [answer] = ANSWER[row.training?.default] ?? ['Not stated'];
     cards.push({
       key: `p-${row.id}`, pages: [`p/${row.id}.html`], html: briefCard(row, root),
-      alt: `PrivacyWatch brief: ${row.name} ${row.surface}. Trains on your prompts? ${answer}. Rated ${RATING[row.rating]?.label ?? row.rating}.`,
+      alt: `The Fine Print brief: ${row.name} ${row.surface}. Trains on your prompts? ${answer}. Rated ${RATING[row.rating]?.label ?? row.rating}.`,
     });
   }
   return cards.map((card) => {

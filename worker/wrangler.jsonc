@@ -13,7 +13,7 @@
     "crons": ["0 3 * * *", "0 11 * * *", "0 15 * * *"]
   },
   "vars": {
-    "MANIFEST_URL": "https://privacywatch.wyrdwerk.com/watch-urls.json",
+    "MANIFEST_URL": "https://thefineprint.dev/watch-urls.json",
     "SHARD_SIZE": "10",
     "MAX_HASHED_BODIES": "4",
     "ISSUE_REPO": "thelaggingway/PrivacyWatch",

@@ -76,7 +76,7 @@ export function homeSeo(providers) {
   const products = `${Math.floor(providers.length / 50) * 50}+`;
   const makers = `${Math.floor(new Set(providers.map((p) => p.name)).size / 10) * 10}+`;
   return {
-    title: `Which AI tools train on your data? Privacy ratings for ${products} AI products | PrivacyWatch`,
+    title: `Which AI tools train on your data? Privacy ratings for ${products} AI products | The Fine Print`,
     description: `Does ChatGPT, Claude, Gemini or DeepSeek train on your prompts? We rate ${products} AI products from ${makers} providers on training, data retention and zero data retention (ZDR), quoting their own policies.`,
   };
 }
@@ -267,7 +267,8 @@ export function renderHome(providers, meta = {}) {
   const ld = {
     '@context': 'https://schema.org',
     '@type': 'Dataset',
-    name: 'PrivacyWatch — LLM Data Privacy Tracker',
+    name: 'The Fine Print — LLM Data Privacy Tracker',
+    alternateName: 'PrivacyWatch',
     description: `Data privacy, retention, and model training policies for ${providers.length} provider surfaces across ${cats.length} categories (${cats.join(', ')}). Tracks training use, retention, zero data retention, and data location, with verbatim evidence quotes.`,
     url: canonical,
     dateModified: meta.lastUpdated,
@@ -316,7 +317,7 @@ ${header('Directory')}
 <main class="wrap">
   <section class="hero">
     <div>
-      <p class="kicker">The AI privacy datasheet · primary sources only</p>
+      <p class="kicker">We read the AI fine print so you don't · primary sources only</p>
       <h1>Who trains on your prompts?</h1>
       <p class="dek">We read the privacy policy, terms and API docs of <strong>${providerCount} AI providers</strong> so you don't have to. ${counts.clean} of their ${providers.length} products earn a Clean rating.</p>
       <p class="hero-links"><a href="/compare">Compare all ${providers.length} →</a><a href="#how">How we rate</a></p>
@@ -438,7 +439,7 @@ export function renderNotFound(meta = {}) {
   return `<!DOCTYPE html>
 <html lang="en" data-theme="light">
 <head>
-${pageHead({ site, title: 'Not found — PrivacyWatch', description: 'This page does not exist.', canonical: `${site}/`, imagePath: card.imagePath, imageAlt: card.imageAlt, extra: '  <meta name="robots" content="noindex" />' })}
+${pageHead({ site, title: 'Not found — The Fine Print', description: 'This page does not exist.', canonical: `${site}/`, imagePath: card.imagePath, imageAlt: card.imageAlt, extra: '  <meta name="robots" content="noindex" />' })}
 ${THEME_SCRIPT}
 ${STYLE}
 </head>

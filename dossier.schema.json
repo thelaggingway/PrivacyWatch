@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://privacywatch.wyrdwerk.com/dossier.schema.json",
-  "title": "PrivacyWatch Provider Dossier",
+  "$id": "https://thefineprint.dev/dossier.schema.json",
+  "title": "The Fine Print Provider Dossier",
   "description": "Optional per-provider deep-dive dossier merged into /p/{id} at build time. Stored at dossiers/{providerId}.json.",
   "type": "object",
   "required": ["providerId", "lastUpdated", "summary", "corporate", "sources", "matrix"],

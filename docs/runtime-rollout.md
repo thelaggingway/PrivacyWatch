@@ -1,4 +1,4 @@
-# PrivacyWatch runtime rollout
+# The Fine Print runtime rollout
 
 This repository's Amp project uses two separate runtime layers:
 

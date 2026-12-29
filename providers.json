@@ -1,8 +1,8 @@
 {
   "meta": {
     "lastUpdated": "2026-12-29",
-    "version": "1.39.0",
-    "description": "PrivacyWatch — LLM data privacy, retention, and model training tracker",
+    "version": "1.40.0",
+    "description": "The Fine Print — LLM data privacy, retention, and model training tracker",
     "maintainer": "WyrdWerk (github.com/thelaggingway/PrivacyWatch)",
     "license": "CC-BY-4.0",
     "licenseUrl": "https://creativecommons.org/licenses/by/4.0/"
@@ -6174,7 +6174,7 @@
       "notes": "Added 2026-12-10 as the China-mainland counterpart to the Guarded seed-byteplus international row, because this surface has PRC-localised storage, no ZDR and only a reasonable-time or alarm-clearance retention window. Rated Caution, matching the zhipu-bigmodel China page; a literal reading of the README's China-storage rule would give High Risk. Terms executed by 北京火山引擎科技有限公司; the China privacy policy and general Products and Services Agreement took effect 2026-12-03. No parent or ownership link is asserted: the China agreement names its own contracting entity and refers generally to affiliates. Re-verified 2026-12-10.",
       "relatedUrls": [
         "https://docs.volcengine.com/docs/legal-agreements/products-and-services-agreement",
-        "https://privacywatch.wyrdwerk.com/p/seed-byteplus"
+        "https://thefineprint.dev/p/seed-byteplus"
       ],
       "compliance": {
         "dpa": "silent",
@@ -6359,7 +6359,7 @@
       "notes": "Added 2026-12-10 as the China-mainland counterpart to the Guarded tencent-cloud international row, because the China service has no ZDR, no fixed 30-day retention and China-site processing under 腾讯云计算（北京）有限责任公司 rather than the SG/DE/US ZDR regions. Rated Caution, matching the zhipu-bigmodel China page; a literal reading of the README's China-storage rule would give High Risk. The China service terms took effect 2026-09-14. The FAQ's broader no-training answer is non-contractual, and the privacy document it links could not be fetched. Re-verified 2026-12-10.",
       "relatedUrls": [
         "https://cloud.tencent.com/document/product/1823/130104",
-        "https://privacywatch.wyrdwerk.com/p/tencent-cloud"
+        "https://thefineprint.dev/p/tencent-cloud"
       ],
       "compliance": {
         "dpa": "silent",

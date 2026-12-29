@@ -1,14 +1,14 @@
 # Data licence
 
-The PrivacyWatch dataset — `providers.json`, the `/api/v1` responses, and the
-research notes and audit reports in `policies/` written by PrivacyWatch — is
+The Fine Print dataset — `providers.json`, the `/api/v1` responses, and the
+research notes and audit reports in `policies/` written by The Fine Print — is
 licensed under the **Creative Commons Attribution 4.0 International licence
 (CC BY 4.0)**: https://creativecommons.org/licenses/by/4.0/
 
 You may share and adapt it for any purpose, including commercially, as long as
 you give credit, link to the licence, and indicate if changes were made.
 
-**Attribution:** "PrivacyWatch by WyrdWerk — https://privacywatch.wyrdwerk.com"
+**Attribution:** "The Fine Print by WyrdWerk — https://thefineprint.dev"
 
 ## Not covered
 

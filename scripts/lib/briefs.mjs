@@ -8,7 +8,7 @@ import { EVIDENCE_FIELDS } from './v2-fields.mjs';
 import { logoMap } from './logos.mjs';
 import { socialMeta, DEFAULT_DIRECTORY_CARD } from './social.mjs';
 
-export const SITE = 'https://privacywatch.wyrdwerk.com';
+export const SITE = 'https://thefineprint.dev';
 
 // Card shapes offered on each brief page; scripts/lib/cards.mjs renders them.
 export const CARD_SHAPES = [
@@ -672,7 +672,7 @@ function head(row, meta) {
   const canonical = `${site}/p/${row.id}`;
   // Search snippets answer the question people search for ("does X store data",
   // "X zero data retention"): training, retention and ZDR first, then the rating.
-  const title = `${row.name} ${row.surface} privacy: training, data retention & ZDR | PrivacyWatch`;
+  const title = `${row.name} ${row.surface} privacy: training, data retention & ZDR | The Fine Print`;
   const answers = plainEnglish(row).slice(0, 3).map((s) => s.charAt(0).toLowerCase() + s.slice(1)).join('; ');
   const description = `${row.name} ${row.surface}: ${answers}. Rated ${RATING[row.rating]?.label ?? row.rating} from its own policies; verified ${formatDate(row.sourceDate)}, with sources.`;
   return `  <meta charset="UTF-8" />
@@ -720,7 +720,7 @@ export function briefJsonLd(row, site = SITE) {
     keywords: [row.name, row.surface, row.categoryLabel, rating, 'LLM privacy', 'data retention', 'model training'],
     isAccessibleForFree: true,
     license: 'https://creativecommons.org/licenses/by/4.0/',
-    isPartOf: { '@type': 'Dataset', name: 'PrivacyWatch', url: `${site}/` },
+    isPartOf: { '@type': 'Dataset', name: 'The Fine Print', url: `${site}/` },
     creator: { '@type': 'Organization', name: 'WyrdWerk', url: 'https://wyrdwerk.com' },
     citation: [row.sourceUrl, row.privacyUrl].filter(Boolean),
     distribution: [
@@ -752,7 +752,7 @@ export const header = (current = '') => {
   return `<!-- HEADER -->
 <header class="header">
   <div class="header-inner">
-    <a href="/" class="logo"><span class="logo-wordmark">Privacy<span>Watch</span></span></a>
+    <a href="/" class="logo"><span class="logo-wordmark">The Fine <span>Print</span></span></a>
     <div class="header-meta">
       ${link('/', 'Directory')}
       ${link('/compare', 'Compare')}
@@ -855,7 +855,7 @@ export const CARD_JS = (id) => `<script>
   // The share card (foreignObject layout) is the fallback; the print card is drawn
   // onto the canvas because browsers taint canvases for foreignObject SVGs.
   function download(shape) {
-    var base = 'privacywatch-' + id + '-' + shape;
+    var base = 'thefineprint-' + id + '-' + shape;
     var share = '/cards/' + id + '-' + shape + '.svg';
     toggle.setAttribute('aria-busy', 'true');
     fetch('/cards/' + id + '-' + shape + '-print.svg', { credentials: 'same-origin' })
