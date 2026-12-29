@@ -906,17 +906,26 @@ export const CARD_JS = (id) => `<script>
     });
   }
 
-  // An SVG drawn as an image loads no other files, so the print card's logo is
-  // fetched here and written into the SVG as a data URL. Without it the card
-  // still downloads, just without the logo.
-  function inlineLogo(svgBlob) {
+  // An SVG drawn as an image loads no other files, so the print card's logo and
+  // fonts are fetched here and written into the SVG as data URLs. A file that
+  // fails to load is left as it was: the card then draws without the logo, or
+  // in fallback fonts.
+  function inlineFile(path) {
+    return fetch(path, { credentials: 'same-origin' })
+      .then(function (res) { if (!res.ok) throw new Error('HTTP ' + res.status); return res.blob(); })
+      .then(dataUrl)
+      .catch(function () { return path; });
+  }
+
+  function inlineAssets(svgBlob) {
     return svgBlob.text().then(function (text) {
-      var m = text.match(/<image href="(\\/cards\\/[^"]+\\.png)"/);
-      if (!m) return svgBlob;
-      return fetch(m[1], { credentials: 'same-origin' })
-        .then(function (res) { if (!res.ok) throw new Error('HTTP ' + res.status); return res.blob(); })
-        .then(dataUrl)
-        .then(function (href) { return new Blob([text.replace(m[0], '<image href="' + href + '"')], { type: 'image/svg+xml' }); });
+      var re = /(\\/cards\\/[^"]+\\.png|\\/assets\\/fonts\\/[\\w.-]+\\.woff2)/g;
+      var paths = (text.match(re) || []).filter(function (p, i, all) { return all.indexOf(p) === i; });
+      if (!paths.length) return svgBlob;
+      return Promise.all(paths.map(inlineFile)).then(function (urls) {
+        paths.forEach(function (p, i) { text = text.split(p).join(urls[i]); });
+        return new Blob([text], { type: 'image/svg+xml' });
+      });
     }).catch(function () { return svgBlob; });
   }
 
@@ -927,7 +936,7 @@ export const CARD_JS = (id) => `<script>
     var share = '/cards/' + id + '-' + shape + '.svg';
     toggle.setAttribute('aria-busy', 'true');
     fetch('/cards/' + id + '-' + shape + '-print.svg', { credentials: 'same-origin' })
-      .then(function (res) { if (res.ok) return res.blob().then(inlineLogo); return fetch(share, { credentials: 'same-origin' }).then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.blob(); }); })
+      .then(function (res) { if (res.ok) return res.blob().then(inlineAssets); return fetch(share, { credentials: 'same-origin' }).then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.blob(); }); })
       .then(function (svgBlob) {
         return dataUrl(svgBlob).then(function (url) {
           var img = new Image();
