@@ -478,8 +478,10 @@ const fmt = (n) => Number(n.toFixed(2));
 
 
 // Chip width: text at the body's size ratio plus padding, then the row gap.
+// Sized for wide fallback fonts (DejaVu Sans runs about 0.56em), so a card drawn
+// without the site's fonts still keeps every label inside its chip.
 function chipWidth(text, size) {
-  return textWidth(text, size, 400) + size * 1.4 + size * 0.6;
+  return textWidth(text, size, 400) * 1.14 + size * 1.4 + size * 0.6;
 }
 
 const FAMILY = { sans: SANS, serif: SERIF, mono: MONO };
@@ -625,7 +627,8 @@ export function renderPrintCard(row, shape, options = {}) {
       if (cx > x && cx + w > x + L.textWidth) { row += 1; cx = x; }
       const cy = cursor + row * (h + gap);
       parts.push(`<rect x="${fmt(cx)}" y="${fmt(cy)}" width="${fmt(w)}" height="${fmt(h)}" rx="4" fill="none" stroke="${C.rule}"/>`);
-      parts.push(svgText(cx + s.small * 0.7, cy + s.small * 1.08, c, { size: s.small, fill: C.text }));
+      // Centred, so the room left for wider fonts splits evenly on both sides.
+      parts.push(svgText(cx + w / 2, cy + s.small * 1.08, c, { size: s.small, fill: C.text, anchor: 'middle' }));
       cx += w + gap;
     }
     if (dry) parts.length = mark;
