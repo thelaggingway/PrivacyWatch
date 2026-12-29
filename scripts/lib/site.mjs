@@ -9,7 +9,7 @@
 
 import { logoMap } from './logos.mjs';
 import {
-  SITE, RATING, STYLE, THEME_SCRIPT, THEME_JS, HEADER,
+  SITE, RATING, STYLE, THEME_SCRIPT, THEME_JS, FONTS, header,
   escapeHtml, plainEnglish, formatDate, jsonLd, GAP_SEVERITY, LIST_TYPE_LABEL,
 } from './briefs.mjs';
 import { socialMeta, selectDirectoryCard, DEFAULT_DIRECTORY_CARD } from './social.mjs';
@@ -32,7 +32,6 @@ const ZDR = {
   default: 'ZDR by default', 'self-serve': 'ZDR self-serve', approval: 'ZDR on approval',
   enterprise: 'ZDR on Enterprise only', none: 'no ZDR', silent: 'ZDR not stated',
 };
-const ZDR_ORDER = Object.keys(ZDR);
 
 export function gist(row) {
   const parts = [
@@ -56,18 +55,6 @@ export function families(providers) {
     a.name.localeCompare(b.name, 'en', { sensitivity: 'base' }));
 }
 
-function familyGist(fam) {
-  if (fam.rows.length === 1) return gist(fam.rows[0]);
-  const trainings = new Set(fam.rows.map((r) => r.training?.default));
-  if (trainings.size === 1) {
-    const best = fam.rows.map((r) => r.zdr?.access).sort((a, b) => ZDR_ORDER.indexOf(a) - ZDR_ORDER.indexOf(b))[0];
-    const scope = fam.rows.length === 2 ? 'both' : `all ${fam.rows.length}`;
-    return `${TRAIN[fam.rows[0].training?.default]} on ${scope}; ${ZDR[best]}`;
-  }
-  const lower = (s) => s.charAt(0).toLowerCase() + s.slice(1);
-  return fam.rows.map((r) => `${r.surface}: ${lower(TRAIN[r.training?.default] ?? 'training not stated')}`).join('; ');
-}
-
 // ── Shared HTML bits ──────────────────────────────────────────────────────────
 
 const attr = escapeHtml;
@@ -75,18 +62,35 @@ const RATING_ORDER = ['clean', 'guarded', 'caution', 'high-risk', 'unverified'];
 
 // Every rating, as the legend shows it. Kept in sync with README "Rating system".
 export const RATING_LEGEND = [
-  ['clean', '#16a34a', 'Clean — training off, ZDR available'],
-  ['guarded', '#ca8a04', 'Guarded — safe with caveats'],
-  ['caution', '#ea580c', 'Caution — training on, vague retention, or opaque docs'],
-  ['high-risk', '#dc2626', 'High Risk — training on with a weak opt-out, a breach, or a government ban'],
-  ['unverified', '#94a3b8', 'Unverified — docs never address API data'],
+  ['clean', 'Clean — training off, ZDR available'],
+  ['guarded', 'Guarded — safe with caveats'],
+  ['caution', 'Caution — training on, vague retention, or opaque docs'],
+  ['high-risk', 'High Risk — training on with a weak opt-out, a breach, or a government ban'],
+  ['unverified', 'Unverified — docs never address API data'],
 ];
-const DOT = Object.fromEntries(RATING_LEGEND.map(([k, c]) => [k, c]));
+
+// The home page's answer to "Does it train on my prompts?", from training.default.
+// Home page title and description use rounded-down counts ("100+ AI products
+// from 90+ providers") so the search snippet only changes at a new threshold.
+export function homeSeo(providers) {
+  const products = `${Math.floor(providers.length / 50) * 50}+`;
+  const makers = `${Math.floor(new Set(providers.map((p) => p.name)).size / 10) * 10}+`;
+  return {
+    title: `Which AI tools train on your data? Privacy ratings for ${products} AI products | PrivacyWatch`,
+    description: `Does ChatGPT, Claude, Gemini or DeepSeek train on your prompts? We rate ${products} AI products from ${makers} providers on training, data retention and zero data retention (ZDR), quoting their own policies.`,
+  };
+}
+
+export const ANSWER = {
+  off: ['No', 'no'], on: ['Yes', 'yes'], permitted: ['Allowed', 'yes'],
+  'opt-in': ['Opt-in only', 'maybe'], 'tier-dependent': ['Depends', 'maybe'],
+  conflicting: ['Unclear', 'maybe'], silent: ['Not stated', 'maybe'],
+};
 
 function badge(rating) {
   const r = RATING[rating];
   const cls = r ? rating : 'unverified';
-  return `<span class="badge badge-${cls}">${r ? `${r.emoji} ${r.label}` : escapeHtml(rating)}</span>`;
+  return `<span class="badge badge-${cls}">${r ? r.label : escapeHtml(rating)}</span>`;
 }
 
 function logo(name) {
@@ -108,10 +112,9 @@ function pageHead({
   <meta name="description" content="${attr(description)}" />
   <link rel="canonical" href="${attr(canonical)}" />
 ${socialMeta({ title, ogTitle, description, canonical, ogUrl, site, imagePath, imageAlt })}
-  <meta name="theme-color" content="#F8F5F0" />
+  <meta name="theme-color" content="#FBFAF7" />
   <link rel="describedby" href="/llms.txt" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+${FONTS}
 ${extra}`;
 }
 
@@ -128,83 +131,139 @@ const FOOTER = `<footer>
 // ── Directory home page ───────────────────────────────────────────────────────
 
 const HOME_STYLE = `<style>
-    .hero h1 { font-size: 24px; font-weight: 700; line-height: 1.2; }
-    .hero p { margin-top: 8px; color: var(--text-secondary); font-size: 14px; max-width: 68ch; }
-    .hero p strong { color: var(--text-primary); }
-    .hero a, .fam a, .legend a { color: var(--accent); text-decoration: none; }
-    .hero a:hover, .fam a:hover, .legend a:hover { text-decoration: underline; }
-    .legend { margin-top: 16px; display: flex; gap: 6px 14px; flex-wrap: wrap; font-size: 12px; color: var(--text-secondary); }
+    .hero { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: 64px; align-items: center; padding: 20px 0 40px; }
+    .hero h1 { font-family: var(--font-display); font-weight: 800; font-size: 76px; line-height: .98; letter-spacing: -.035em; margin: 12px 0 20px; text-wrap: balance; }
+    .dek { font-size: 19px; line-height: 1.5; color: var(--text-secondary); max-width: 42ch; }
+    .dek strong { color: var(--text-primary); }
+    .hero-links { margin-top: 22px; display: flex; gap: 22px; flex-wrap: wrap; font-size: 15px; font-weight: 600; }
+    .hero-links a { color: var(--accent); text-decoration: none; }
+    .hero-links a + a { color: var(--text-secondary); font-weight: 500; }
+    .hero-links a:hover { text-decoration: underline; }
+    .waffle { display: grid; grid-template-columns: repeat(16, 1fr); gap: 6px; }
+    .waffle i { aspect-ratio: 1; border-radius: 50%; display: block; }
+    .r-clean { background: var(--clean-text); } .r-guarded { background: var(--guarded-text); } .r-caution { background: var(--caution-text); }
+    .r-high-risk { background: var(--high-risk-text); } .r-unverified { background: var(--unverified-text); }
+    .legend { margin-top: 14px; display: flex; gap: 6px 18px; flex-wrap: wrap; font-size: 13.5px; color: var(--text-secondary); }
     .legend span { display: inline-flex; align-items: center; gap: 6px; }
-    .legend i { width: 8px; height: 8px; border-radius: 50%; display: inline-block; flex: none; }
-    .toolbar { margin-top: 20px; display: flex; gap: 8px; flex-wrap: wrap; align-items: center; position: sticky; top: 56px; z-index: 5; background: var(--bg); padding: 8px 0; }
-    .search { flex: 1 1 220px; max-width: 320px; padding: 7px 10px; border: 1px solid var(--border); border-radius: var(--radius); background: var(--input-bg); color: var(--text-primary); font: inherit; font-size: 13px; }
-    .search:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
-    .rating-filter { max-width: 100%; padding: 7px 10px; border: 1px solid var(--border); border-radius: var(--radius); background: var(--input-bg); color: var(--text-primary); font: inherit; font-size: 13px; cursor: pointer; }
-    .rating-filter:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
-    .tabs { display: flex; gap: 2px; padding: 2px; background: var(--border-light); border-radius: var(--radius); flex-wrap: wrap; }
-    .tabs button { font: inherit; font-size: 12px; border: 0; background: none; color: var(--text-secondary); padding: 4px 10px; border-radius: 4px; cursor: pointer; }
-    .tabs button[aria-pressed="true"] { background: var(--surface); color: var(--text-primary); box-shadow: var(--shadow-sm); }
-    .tabs button:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
-    .count { font-size: 12px; color: var(--text-muted); }
-    .cat { margin-top: 22px; }
-    .cat-head { display: flex; align-items: baseline; gap: 8px; padding-bottom: 6px; border-bottom: 1px solid var(--border); }
-    .cat-head h2 { font-size: 15px; font-weight: 700; }
-    .cat-head span { font-size: 12px; color: var(--text-muted); }
-    .fam { display: grid; grid-template-columns: 28px minmax(0, 1fr) auto; gap: 2px 12px; padding: 10px 0; border-bottom: 1px solid var(--border-light); align-items: start; }
-    .fam-logo { width: 28px; height: 28px; border-radius: 6px; grid-row: span 3; display: block; }
-    .fam-title { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; min-width: 0; }
-    .fam-name { font-size: 14px; font-weight: 600; }
-    .fam-surface { font-size: 12px; color: var(--text-secondary); }
-    .fam-more { font-size: 12px; white-space: nowrap; grid-column: 3; grid-row: 1; }
-    .chips { display: flex; gap: 5px; flex-wrap: wrap; grid-column: 2 / 4; margin-top: 4px; }
-    .chip { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; padding: 2px 9px 2px 7px; border-radius: 999px; border: 1px solid var(--border); background: var(--surface); color: var(--text-primary) !important; text-decoration: none !important; }
-    .chip:hover { border-color: var(--accent); background: var(--accent-faint); }
-    .chip i { width: 8px; height: 8px; border-radius: 50%; display: inline-block; flex: none; }
-    .gist { grid-column: 2 / 4; font-size: 12.5px; color: var(--text-secondary); margin-top: 3px; }
+    .legend i { width: 10px; height: 10px; border-radius: 50%; display: inline-block; flex: none; }
+    .waffle-cap { margin-top: 8px; font-size: 12.5px; color: var(--text-muted); }
+
+    .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; padding-bottom: 44px; }
+    .stats div { border-top: 2px solid var(--rule-strong); padding-top: 12px; }
+    .stats b { display: block; font-family: var(--font-display); font-weight: 800; font-size: 54px; line-height: 1; letter-spacing: -.03em; }
+    .stats .stat-alert { color: var(--high-risk-text); }
+    .stats p { margin-top: 8px; font-size: 15.5px; color: var(--text-secondary); max-width: 30ch; }
+
+    .how { border-top: 1px solid var(--border); padding: 14px 0 40px; display: grid; grid-template-columns: 190px minmax(0, 1fr); gap: 8px 24px; }
+    .how h2 { font-family: var(--font-mono); font-size: 11px; font-weight: 500; text-transform: uppercase; letter-spacing: .08em; color: var(--text-muted); padding-top: 4px; }
+    .how ul { list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 8px 28px; }
+    .how li { font-size: 14px; color: var(--text-secondary); display: flex; gap: 10px; align-items: baseline; }
+    .how .badge { flex: none; min-width: 86px; justify-content: center; }
+
+    .list-head { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; flex-wrap: wrap; border-top: 2px solid var(--rule-strong); padding-top: 14px; }
+    .list-head h2 { font-family: var(--font-display); font-weight: 800; font-size: 32px; letter-spacing: -.02em; line-height: 1.1; }
+    .list-sticky { margin-top: 14px; position: sticky; top: 62px; z-index: 5; background: var(--bg); border-bottom: 1px solid var(--border); }
+    .toolbar { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; padding: 10px 0; border-bottom: 1px solid var(--border); }
+    .search { flex: 1 1 220px; max-width: 320px; padding: 8px 12px; border: 1px solid var(--border); border-radius: var(--radius); background: var(--input-bg); color: var(--text-primary); font: inherit; font-size: 14px; }
+    .search:focus-visible, .rating-filter:focus-visible, .tabs button:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+    .rating-filter { max-width: 100%; padding: 8px 10px; border: 1px solid var(--border); border-radius: var(--radius); background: var(--input-bg); color: var(--text-primary); font: inherit; font-size: 14px; cursor: pointer; }
+    .tabs { display: flex; gap: 6px; flex-wrap: wrap; }
+    .tabs button { font: inherit; font-size: 13.5px; border: 1px solid var(--border); background: var(--surface); color: var(--text-primary); padding: 6px 12px; border-radius: var(--radius); cursor: pointer; }
+    .tabs button[aria-pressed="true"] { background: var(--text-primary); border-color: var(--text-primary); color: var(--bg); }
+    .count { font-size: 13px; color: var(--text-muted); }
+
+    .cols { display: grid; grid-template-columns: 220px 190px 110px minmax(0, 1fr); gap: 16px; padding: 14px 0 8px; font-family: var(--font-mono); font-size: 10.5px; text-transform: uppercase; letter-spacing: .07em; color: var(--text-muted); }
+    .cat { margin-top: 18px; }
+    .cat-head { display: flex; align-items: baseline; gap: 10px; padding-bottom: 6px; }
+    .cat-head h2 { font-family: var(--font-display); font-size: 20px; font-weight: 700; }
+    .cat-head span { font-size: 13px; color: var(--text-muted); }
+    .fam { display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 16px; border-top: 1px solid var(--border); align-items: start; }
+    .cat .fam:last-child { border-bottom: 1px solid var(--border); }
+    .fam-id { display: flex; align-items: center; gap: 10px; padding: 14px 0; min-width: 0; flex-wrap: wrap; }
+    .fam-logo { width: 26px; height: 26px; border-radius: 6px; display: block; flex: none; }
+    .fam-name { font-size: 15.5px; font-weight: 600; color: var(--text-primary); text-decoration: none; }
+    .fam-name:hover { color: var(--accent); }
+    .chips { display: grid; }
+    .chip { display: grid; grid-template-columns: 190px 110px minmax(0, 1fr) 20px; gap: 16px; align-items: baseline; padding: 14px 0; color: var(--text-primary); text-decoration: none; }
+    .chip + .chip { border-top: 1px dashed var(--border); }
+    .chip:hover .chip-surface { color: var(--accent); text-decoration: underline; }
+    .chip:hover .chip-go { color: var(--accent); transform: translateX(3px); }
+    .chip-surface { font-size: 14.5px; color: var(--text-secondary); }
+    .ans { font-family: var(--font-display); font-weight: 800; font-size: 24px; line-height: 1; letter-spacing: -.02em; white-space: nowrap; }
+    .ans-no { color: var(--clean-text); } .ans-yes { color: var(--caution-text); } .ans-maybe { color: var(--text-muted); font-size: 18px; }
+    .chip-why { font-size: 14px; color: var(--text-secondary); display: flex; gap: 10px; align-items: baseline; }
+    .chip-why > :first-child { flex: none; }
+    .chip-go { color: var(--text-muted); transition: transform .15s; }
     .empty { margin-top: 24px; color: var(--text-secondary); }
     .empty a { color: var(--accent); }
-    .agents { margin-top: 32px; font-size: 12px; color: var(--text-muted); }
+    .agents { margin-top: 36px; font-size: 13px; color: var(--text-muted); }
     .agents a { color: var(--accent); }
     [hidden] { display: none !important; }
     .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
-    footer { border-top: 1px solid var(--border); }
-    .footer-inner { max-width: 860px; margin: 0 auto; padding: 16px 24px; font-size: 12px; color: var(--text-muted); }
-    .footer-inner a { color: var(--text-muted); }
-    @media (max-width: 560px) { .fam-more { display: none; } .toolbar { position: static; } }
+
+    @media (max-width: 980px) {
+      .hero { grid-template-columns: minmax(0, 1fr); gap: 28px; }
+      .cols { display: none; }
+      .fam { grid-template-columns: minmax(0, 1fr); gap: 0; }
+      .fam-id { padding: 14px 0 2px; }
+      .chip { grid-template-columns: minmax(0, 1fr) auto; gap: 6px 12px; padding: 8px 0 12px; }
+      .chip + .chip { border-top: 0; }
+      .chip-why { grid-column: 1 / -1; }
+      .chip-go { display: none; }
+    }
+    @media (max-width: 640px) {
+      .hero { padding-top: 6px; }
+      .hero h1 { font-size: 44px; margin: 8px 0 14px; }
+      .dek { font-size: 16.5px; }
+      .waffle { gap: 4px; }
+      .stats { grid-template-columns: minmax(0, 1fr); gap: 0; padding-bottom: 28px; }
+      .stats div { display: grid; grid-template-columns: 70px minmax(0, 1fr); align-items: baseline; border-top: 1px solid var(--border); padding: 10px 0; }
+      .stats b { font-size: 34px; }
+      .stats p { margin: 0; font-size: 14.5px; }
+      .how { grid-template-columns: minmax(0, 1fr); }
+      .how ul { grid-template-columns: minmax(0, 1fr); }
+      .list-head h2 { font-size: 26px; }
+      .list-sticky { position: static; border-bottom: 0; }
+      .search { max-width: none; }
+    }
   </style>`;
 
 function familyHtml(fam) {
   const first = fam.rows[0];
-  const single = fam.rows.length === 1;
   const flag = fam.rows.some((r) => r.incident)
-    ? ' <span class="incident-flag" title="Confirmed security incident or government action" aria-label="Confirmed security incident or government action">🚩</span>'
+    ? ' <span class="incident-flag" title="Confirmed security incident or government action">▲ Incident</span>'
     : '';
   const search = [fam.name, fam.category, ...fam.rows.map((r) => r.surface)].join(' ').toLowerCase();
   const ratings = [...new Set(fam.rows.map((r) => r.rating))].join(' ');
-  const title = single
-    ? `<a class="fam-name" href="/p/${attr(first.id)}">${escapeHtml(fam.name)}</a>${flag} ${badge(first.rating)} <span class="fam-surface">${escapeHtml(first.surface)}</span>`
-    : `<a class="fam-name" href="/p/${attr(first.id)}">${escapeHtml(fam.name)}</a>${flag}`;
-  const chips = single ? '' : `<div class="chips">${fam.rows.map((r) =>
-    `<a class="chip" href="/p/${attr(r.id)}" data-rating="${attr(r.rating)}" title="${attr(`${r.surface}: ${RATING[r.rating]?.label ?? r.rating}`)}"><i style="background:${DOT[r.rating] ?? DOT.unverified}" aria-hidden="true"></i>${escapeHtml(r.surface)}<span class="sr-only"> (${escapeHtml(RATING[r.rating]?.label ?? r.rating)})</span></a>`).join('')}</div>`;
+  const chips = fam.rows.map((r) => {
+    const [answer, kind] = ANSWER[r.training?.default] ?? ['Not stated', 'maybe'];
+    return `<a class="chip" href="/p/${attr(r.id)}" data-rating="${attr(r.rating)}">
+          <span class="chip-surface">${escapeHtml(r.surface)}</span>
+          <span class="ans ans-${kind}" title="Does it train on my prompts?">${escapeHtml(answer)}</span>
+          <span class="chip-why">${badge(r.rating)}<span>${escapeHtml(gist(r))}</span></span>
+          <span class="chip-go" aria-hidden="true">→</span>
+        </a>`;
+  }).join('\n        ');
   return `<div class="fam" data-cat="${attr(fam.category)}" data-search="${attr(search)}" data-ratings="${attr(ratings)}">
-        ${logo(fam.name)}
-        <div class="fam-title">${title}</div>
-        <a class="fam-more" href="/p/${attr(first.id)}">Dossier</a>
+      <div class="fam-id">${logo(fam.name)}<a class="fam-name" href="/p/${attr(first.id)}">${escapeHtml(fam.name)}</a>${flag}</div>
+      <div class="chips">
         ${chips}
-        <div class="gist">${escapeHtml(familyGist(fam))}</div>
-      </div>`;
+      </div>
+    </div>`;
 }
 
 export function renderHome(providers, meta = {}) {
   const site = meta.site || SITE;
   const canonical = meta.canonical || `${site}/`;
   const ogUrl = meta.ogUrl || canonical;
-  const card = meta.directoryCard || selectDirectoryCard(providers);
+  const card = meta.ogCard || meta.directoryCard || selectDirectoryCard(providers);
   const fams = families(providers);
   const providerCount = new Set(providers.map((p) => p.name)).size;
   const cats = CATEGORY_ORDER.filter((c) => fams.some((f) => f.category === c));
   const counts = Object.fromEntries(RATING_ORDER.map((r) => [r, providers.filter((p) => p.rating === r).length]));
-  const description = `Track model training, data retention, and zero data retention across ${providerCount} LLM providers and ${providers.length} products, with evidence quoted from primary sources.`;
+  const trainingOff = providers.filter((p) => p.training?.default === 'off').length;
+  const noZdr = providers.filter((p) => p.zdr?.status === 'none').length;
+  const { title, description } = homeSeo(providers);
   const ld = {
     '@context': 'https://schema.org',
     '@type': 'Dataset',
@@ -236,7 +295,7 @@ export function renderHome(providers, meta = {}) {
 <head>
 ${pageHead({
     site,
-    title: 'Who trains on your prompts? | PrivacyWatch',
+    title,
     ogTitle: 'Who trains on your prompts?',
     description,
     canonical,
@@ -252,17 +311,42 @@ ${STYLE}
 ${HOME_STYLE}
 </head>
 <body>
-${HEADER}
+${header('Directory')}
 
 <main class="wrap">
-  <div class="hero">
-    <h1>PrivacyWatch</h1>
-    <p>Who stores your prompts? Who trains on them? <strong>${providerCount} providers, ${providers.length} products</strong>, each with an in-depth dossier: training, retention, tier matrix, contract gaps, subprocessors and policy changes, researched from primary sources. <a href="/compare">Compare all side by side</a></p>
-    <div class="legend" aria-label="Rating key">
-      ${RATING_LEGEND.map(([k, c, label]) => `<span><i style="background:${c}" aria-hidden="true"></i>${escapeHtml(label)}${counts[k] ? ` (${counts[k]})` : ''}</span>`).join('\n      ')}
+  <section class="hero">
+    <div>
+      <p class="kicker">The AI privacy datasheet · primary sources only</p>
+      <h1>Who trains on your prompts?</h1>
+      <p class="dek">We read the privacy policy, terms and API docs of <strong>${providerCount} AI providers</strong> so you don't have to. ${counts.clean} of their ${providers.length} products earn a Clean rating.</p>
+      <p class="hero-links"><a href="/compare">Compare all ${providers.length} →</a><a href="#how">How we rate</a></p>
     </div>
-  </div>
+    <figure>
+      <div class="waffle" role="img" aria-label="${attr(RATING_ORDER.filter((r) => counts[r]).map((r) => `${counts[r]} ${RATING[r].label}`).join(', '))}">
+        ${RATING_ORDER.map((r) => `<i class="r-${r}"></i>`.repeat(counts[r] || 0)).join('')}
+      </div>
+      <figcaption>
+        <div class="legend" aria-hidden="true">${RATING_ORDER.filter((r) => counts[r]).map((r) => `<span><i class="r-${r}"></i>${RATING[r].label} ${counts[r]}</span>`).join('')}</div>
+        <p class="waffle-cap">One dot per product · ${providers.length} products from ${providerCount} providers</p>
+      </figcaption>
+    </figure>
+  </section>
 
+  <section class="stats" aria-label="Key numbers">
+    <div><b>${trainingOff}</b><p>products keep training off by default</p></div>
+    <div><b>${noZdr}</b><p>have no documented zero-data-retention option</p></div>
+    <div><b class="stat-alert">${counts['high-risk']}</b><p>rated High Risk</p></div>
+  </section>
+
+  <section class="how" id="how">
+    <h2>How we rate</h2>
+    <ul>
+      ${RATING_LEGEND.map(([k, label]) => `<li>${badge(k)}<span>${escapeHtml(label.split(' — ')[1])}</span></li>`).join('\n      ')}
+    </ul>
+  </section>
+
+  <div class="list-head"><h2>Does it train on my prompts?</h2></div>
+  <div class="list-sticky">
   <div class="toolbar">
     <input class="search" type="search" id="q" placeholder="Search ${providerCount} providers…" autocomplete="off" aria-label="Search providers" />
     <div class="tabs" role="group" aria-label="Category">
@@ -277,6 +361,8 @@ ${HEADER}
     <span class="count" id="count" aria-live="polite"></span>
   </div>
 
+  <div class="cols" aria-hidden="true"><span>Provider</span><span>Product</span><span>Trains on prompts?</span><span>Rating and terms</span></div>
+  </div>
   <div id="dir">
     ${sections}
   </div>
@@ -348,7 +434,7 @@ ${THEME_JS}
 
 export function renderNotFound(meta = {}) {
   const site = meta.site || SITE;
-  const card = meta.directoryCard || DEFAULT_DIRECTORY_CARD;
+  const card = meta.ogCard || meta.directoryCard || DEFAULT_DIRECTORY_CARD;
   return `<!DOCTYPE html>
 <html lang="en" data-theme="light">
 <head>
@@ -357,7 +443,7 @@ ${THEME_SCRIPT}
 ${STYLE}
 </head>
 <body>
-${HEADER}
+${header()}
 
 <main class="wrap">
   <h1 style="font-size:22px;font-weight:700">Page not found</h1>
@@ -383,6 +469,7 @@ export function renderLlmsTxt(providers, meta = {}, intro = '') {
   out.push(`Dataset version ${meta.version}, last updated ${meta.lastUpdated}. ${new Set(providers.map((p) => p.name)).size} providers, ${providers.length} surfaces.`, '');
   out.push('## Data and API', '');
   out.push(`- [providers.json](${site}/providers.json): The full dataset, every row with structured fields and evidence quotes.`);
+  out.push(`- [llms-full.txt](${site}/llms-full.txt): Every Markdown brief below in one file, for loading the whole dataset as text.`);
   out.push(`- [JSON API](${site}/api/v1/providers): Filterable summaries; add \`fields=full\` for complete rows, or fetch \`/api/v1/providers/{id}\`.`);
   out.push(`- [OpenAPI spec](${site}/api/v1/openapi.json): Machine-readable description of the API.`);
   out.push(`- [API reference](${site}/api-docs): Human-readable API docs with the filter table.`);

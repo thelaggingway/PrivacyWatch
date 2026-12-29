@@ -76,10 +76,10 @@ test('all four directory card images exist at 1200x630', () => {
 test('homepage title and description differ from the pre-refresh card', () => {
   const html = renderHome(rows, meta);
   const providers = new Set(rows.map((r) => r.name)).size;
-  assert.ok(html.includes('<title>Who trains on your prompts? | PrivacyWatch</title>'));
+  assert.ok(html.includes('<title>Which AI tools train on your data? Privacy ratings for 100+ AI products | PrivacyWatch</title>'));
   assert.ok(html.includes('<meta property="og:title" content="Who trains on your prompts?" />'));
   assert.ok(html.includes('<meta name="twitter:title" content="Who trains on your prompts?" />'));
-  assert.ok(html.includes(`<meta name="description" content="Track model training, data retention, and zero data retention across ${providers} LLM providers and ${rows.length} products, with evidence quoted from primary sources." />`));
+  assert.ok(html.includes('<meta name="description" content="Does ChatGPT, Claude, Gemini or DeepSeek train on your prompts? We rate 100+ AI products from 90+ providers on training, data retention and zero data retention (ZDR), quoting their own policies." />'));
   assert.ok(!html.includes(`Who stores your prompts? Who trains on them? ${providers} LLM providers`));
 });
 
@@ -108,13 +108,13 @@ test('clean share aliases keep home canonical but give the card their own og:url
     const html = renderHome(rows, { ...meta, canonical: `${SITE}/`, ogUrl: `${SITE}${path}` });
     assert.ok(html.includes(`<link rel="canonical" href="${SITE}/" />`), `${file}: canonical`);
     assert.ok(html.includes(`<meta property="og:url" content="${SITE}${path}" />`), `${file}: og:url`);
-    assert.ok(html.includes('<title>Who trains on your prompts? | PrivacyWatch</title>'));
+    assert.ok(html.includes('<title>Which AI tools train on your data? Privacy ratings for 100+ AI products | PrivacyWatch</title>'));
     assert.ok(html.includes('<meta property="og:title" content="Who trains on your prompts?" />'));
     assert.deepEqual(checkSocialMeta(html, {
       file, site: SITE,
       expectedImagePath: card.imagePath,
       expectedImageAlt: card.imageAlt,
-      expectedTitle: 'Who trains on your prompts? | PrivacyWatch',
+      expectedTitle: 'Which AI tools train on your data? Privacy ratings for 100+ AI products | PrivacyWatch',
       expectedOgTitle: 'Who trains on your prompts?',
       expectedOgUrl: `${SITE}${path}`,
     }), [], file);
@@ -151,7 +151,7 @@ test('checkSocialMeta enforces required tags, consistency, absolute image and ex
   const homeOpts = {
     file: 'index.html', site: SITE,
     expectedImagePath: card.imagePath, expectedImageAlt: card.imageAlt,
-    expectedTitle: 'Who trains on your prompts? | PrivacyWatch',
+    expectedTitle: 'Which AI tools train on your data? Privacy ratings for 100+ AI products | PrivacyWatch',
     expectedOgTitle: 'Who trains on your prompts?',
   };
   assert.deepEqual(checkSocialMeta(valid, homeOpts), []);
@@ -171,7 +171,7 @@ test('checkSocialMeta enforces required tags, consistency, absolute image and ex
   const missingTwitterAlt = valid.replace(/  <meta name="twitter:image:alt"[^\n]*\n/, '');
   assert.ok(checkSocialMeta(missingTwitterAlt, homeOpts).some((e) => e.includes('missing twitter:image:alt')));
 
-  const wrongTitle = valid.replace('<title>Who trains on your prompts? | PrivacyWatch</title>', '<title>Old title</title>');
+  const wrongTitle = valid.replace('<title>Which AI tools train on your data? Privacy ratings for 100+ AI products | PrivacyWatch</title>', '<title>Old title</title>');
   assert.ok(checkSocialMeta(wrongTitle, homeOpts).some((e) => e.includes('does not match expected title')));
 
   const wrongOgTitle = valid.replace('<meta property="og:title" content="Who trains on your prompts?"', '<meta property="og:title" content="Old social title"');
@@ -213,9 +213,9 @@ test('every generated page and both static pages carry the intended card image a
   const card = selectDirectoryCard(rows);
   const row = rows.find((r) => r.id === 'openai-api');
   const pages = [
-    { file: 'index.html', html: renderHome(rows, meta), expected: card, expectedTitle: 'Who trains on your prompts? | PrivacyWatch', expectedOgTitle: 'Who trains on your prompts?', expectedOgUrl: `${SITE}/` },
-    { file: 'directory.html', html: renderHome(rows, { ...meta, canonical: `${SITE}/`, ogUrl: `${SITE}/directory` }), expected: card, expectedTitle: 'Who trains on your prompts? | PrivacyWatch', expectedOgTitle: 'Who trains on your prompts?', expectedOgUrl: `${SITE}/directory` },
-    { file: 'ai-privacy.html', html: renderHome(rows, { ...meta, canonical: `${SITE}/`, ogUrl: `${SITE}/ai-privacy` }), expected: card, expectedTitle: 'Who trains on your prompts? | PrivacyWatch', expectedOgTitle: 'Who trains on your prompts?', expectedOgUrl: `${SITE}/ai-privacy` },
+    { file: 'index.html', html: renderHome(rows, meta), expected: card, expectedTitle: 'Which AI tools train on your data? Privacy ratings for 100+ AI products | PrivacyWatch', expectedOgTitle: 'Who trains on your prompts?', expectedOgUrl: `${SITE}/` },
+    { file: 'directory.html', html: renderHome(rows, { ...meta, canonical: `${SITE}/`, ogUrl: `${SITE}/directory` }), expected: card, expectedTitle: 'Which AI tools train on your data? Privacy ratings for 100+ AI products | PrivacyWatch', expectedOgTitle: 'Who trains on your prompts?', expectedOgUrl: `${SITE}/directory` },
+    { file: 'ai-privacy.html', html: renderHome(rows, { ...meta, canonical: `${SITE}/`, ogUrl: `${SITE}/ai-privacy` }), expected: card, expectedTitle: 'Which AI tools train on your data? Privacy ratings for 100+ AI products | PrivacyWatch', expectedOgTitle: 'Who trains on your prompts?', expectedOgUrl: `${SITE}/ai-privacy` },
     { file: '404.html', html: renderNotFound({ ...meta, directoryCard: card }), expected: card },
     { file: 'p.js', html: renderBrief(row, { ...meta, directoryCard: card }, dossiers.get(row.id)), expected: card },
     { file: 'compare/chatgpt-vs-api.html', html: renderCompare(rows, dossiers, { ...meta, directoryCard: card }), expected: { imagePath: OG_IMAGE_COMPARE_PATH, imageAlt: OG_IMAGE_COMPARE_ALT } },
@@ -239,4 +239,20 @@ test('every generated page and both static pages carry the intended card image a
   for (const { file, html } of pages.filter((entry) => entry.file !== 'compare/chatgpt-vs-api.html')) {
     assert.ok(!html.includes(OG_IMAGE_COMPARE_PATH), `${file}: must not use the comparison card`);
   }
+});
+
+test('link-preview cards: a data change renames the card, and an unrendered card is not used', async () => {
+  const { ogCards, resolveOgCards } = await import('../scripts/lib/og.mjs');
+  const row = rows.find((r) => r.id === 'openai-api');
+  const before = ogCards([row], root).find((c) => c.key === 'p-openai-api');
+  const changed = { ...row, rating: row.rating === 'clean' ? 'caution' : 'clean' };
+  const after = ogCards([changed], root).find((c) => c.key === 'p-openai-api');
+  assert.notEqual(after.file, before.file);
+  // A row nobody rendered a PNG for falls back (no entry), and is reported missing.
+  const { byPage, missing } = resolveOgCards([changed], root);
+  assert.equal(byPage.has('p/openai-api.html'), false);
+  assert.ok(missing.includes('p-openai-api'));
+  // Brief text from providers.json is escaped inside the card HTML.
+  const tricky = ogCards([{ ...row, surface: '<b>API</b>' }], root).find((c) => c.key === 'p-openai-api');
+  assert.ok(tricky.html.includes('&lt;b&gt;API&lt;/b&gt;') && !tricky.html.includes('<b>API</b>'));
 });

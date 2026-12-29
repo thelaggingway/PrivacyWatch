@@ -21,9 +21,10 @@
   <meta name="twitter:description" content="PrivacyWatch read-only JSON API: filter 112 LLM provider surfaces by training, retention, ZDR, region and more. No key required." />
   <meta name="twitter:image" content="https://privacywatch.wyrdwerk.com/og/og-directory-110-90-v2.png" />
   <meta name="twitter:image:alt" content="PrivacyWatch: Who trains on your prompts? 110+ products · 90+ providers" />
-  <meta name="theme-color" content="#F8F5F0" />
+  <meta name="theme-color" content="#FBFAF7" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700;9..144,800&family=IBM+Plex+Mono:wght@400;500;600&family=Inter+Tight:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <script>
     (function () {
       try {
@@ -39,48 +40,47 @@
 
     :root {
       color-scheme: light;
-      /* WyrdWerk light palette — https://wyrdwerk.com */
-      --bg: #F8F5F0;
+      /* Mix palette — shared with scripts/lib/briefs.mjs STYLE */
+      --bg: #FBFAF7;
       --surface: #FFFFFF;
-      --surface-hover: #F3F7FB;
-      --border: #E0D6CA;
-      --border-light: #EDE6DC;
-      --text-primary: #0D1725;
-      --text-secondary: #486680;
-      --text-muted: #486680;
-      --accent: #1E6E8E;
-      --accent-hover: #2A7A9A;
-      --accent-faint: rgba(30,110,142,.12);
-      --clean-bg: #dcfce7; --clean-text: #15803d;
-      --guarded-bg: #fef9c3; --guarded-text: #854d0e;
-      --caution-bg: #ffedd5; --caution-text: #9a3412;
-      --high-risk-bg: #fee2e2; --high-risk-text: #991b1b;
-      --unverified-bg: #EDE6DC; --unverified-text: #486680;
-      --table-head: #F3EEE7;
-      --logo-mark-bg: #0D1725;
-      --font: 'Inter', -apple-system, sans-serif;
-      --radius: 6px;
-      --shadow-sm: 0 1px 3px rgba(13,23,37,.08), 0 1px 2px rgba(13,23,37,.05);
-      --code-bg: #0D1725;
-      --code-text: #E6EDF3;
+      --surface-hover: #F4F2ED;
+      --border: #E3E1DB;
+      --border-light: #EEECE7;
+      --rule-strong: #15151A;
+      --text-primary: #15151A;
+      --text-secondary: #3C3C44;
+      --text-muted: #62626A;
+      --accent: #1D4E89;
+      --accent-faint: rgba(29,78,137,.08);
+      --clean-text: #15803D;
+      --guarded-text: #A16207;
+      --caution-text: #C2410C;
+      --high-risk-text: #B91C1C;
+      --unverified-text: #62626A;
+      --font: 'Inter Tight', system-ui, -apple-system, sans-serif;
+      --font-display: 'Fraunces', Georgia, serif;
+      --font-mono: 'IBM Plex Mono', ui-monospace, monospace;
+      --radius: 4px;
+      --code-bg: #15151A;
+      --code-text: #EEECE7;
     }
 
-    body { font-family: var(--font); background: var(--bg); color: var(--text-primary); font-size: 14px; line-height: 1.6; }
+    body { font-family: var(--font); background: var(--bg); color: var(--text-primary); font-size: 15px; line-height: 1.6; -webkit-font-smoothing: antialiased; }
 
     /* ── HEADER ── */
     .header { background: var(--surface); border-bottom: 1px solid var(--border); position: sticky; top: 0; z-index: 100; }
-    .header-inner { max-width: 1280px; margin: 0 auto; padding: 0 24px; display: flex; align-items: center; justify-content: space-between; height: 56px; }
-    .logo { display: flex; align-items: center; gap: 10px; text-decoration: none; }
-    .logo-mark { width: 28px; height: 28px; }
-    .logo-wordmark { font-size: 15px; font-weight: 700; color: var(--text-primary); letter-spacing: -.3px; }
+    .header-inner { max-width: 1160px; margin: 0 auto; padding: 0 32px; display: flex; align-items: center; justify-content: space-between; gap: 24px; height: 62px; }
+    .logo { text-decoration: none; }
+    .logo-wordmark { font-family: var(--font-display); font-size: 22px; font-weight: 800; color: var(--text-primary); letter-spacing: -.02em; }
     .logo-wordmark span { color: var(--accent); }
-    .header-meta { font-size: 12px; color: var(--text-muted); display: flex; align-items: center; gap: 12px; }
-    .header-meta a { color: var(--text-muted); text-decoration: none; }
+    .header-meta { font-size: 14px; color: var(--text-secondary); display: flex; align-items: center; gap: 22px; }
+    .header-meta a { color: var(--text-secondary); text-decoration: none; }
     .header-meta a:hover { color: var(--accent); }
+    .header-meta a[aria-current="page"] { color: var(--text-primary); font-weight: 600; text-decoration: underline 2px var(--accent); text-underline-offset: 8px; }
     .theme-toggle {
       display: inline-flex; align-items: center; justify-content: center;
-      flex: 0 0 32px; width: 32px; height: 32px; min-width: 32px;
-      border-radius: 6px; border: 1px solid var(--border);
+      flex: 0 0 34px; width: 34px; height: 34px; min-width: 34px;
+      border-radius: var(--radius); border: 1px solid var(--border);
       background: var(--surface); color: var(--text-primary); cursor: pointer;
     }
     .theme-toggle:hover { border-color: var(--accent); color: var(--accent); background: var(--accent-faint); }
@@ -93,46 +93,45 @@
     }
 
     /* ── CONTENT ── */
-    .docs { max-width: 880px; margin: 0 auto; padding: 32px 24px 64px; }
-    .docs h1 { font-size: 22px; font-weight: 700; margin-bottom: 6px; }
-    .docs .lede { font-size: 14px; color: var(--text-secondary); margin-bottom: 16px; }
-    .docs h2 { font-size: 17px; font-weight: 700; margin: 36px 0 10px; padding-bottom: 6px; border-bottom: 1px solid var(--border); scroll-margin-top: 72px; }
+    .docs { max-width: 880px; margin: 0 auto; padding: 40px 32px 64px; }
+    .docs h1 { font-family: var(--font-display); font-size: 46px; font-weight: 800; line-height: 1.02; letter-spacing: -.03em; margin-bottom: 12px; }
+    .docs .lede { font-size: 16.5px; color: var(--text-secondary); margin-bottom: 16px; }
+    .docs h2 { font-family: var(--font-display); font-size: 24px; font-weight: 700; letter-spacing: -.01em; margin: 40px 0 12px; padding-bottom: 9px; border-bottom: 1.5px solid var(--rule-strong); scroll-margin-top: 80px; }
     .docs h2 .anchor { color: var(--accent); text-decoration: none; font-weight: 600; margin-right: 6px; }
-    .docs h3 { font-size: 14px; font-weight: 700; margin: 22px 0 8px; color: var(--text-primary); }
-    .docs h3 code { font-size: 13px; background: var(--accent-faint); color: var(--text-primary); padding: 2px 7px; border-radius: 4px; font-family: ui-monospace, 'SF Mono', Menlo, Consolas, monospace; }
+    .docs h3 { font-size: 15.5px; font-weight: 600; margin: 24px 0 8px; color: var(--text-primary); }
+    .docs h3 code { font-size: 13px; background: var(--accent-faint); color: var(--text-primary); padding: 2px 7px; border-radius: 4px; font-family: var(--font-mono); }
     .docs p { margin-bottom: 10px; color: var(--text-secondary); }
     .docs p strong, .docs li strong { color: var(--text-primary); }
     .docs a { color: var(--accent); }
     .docs ul { margin: 0 0 10px 22px; color: var(--text-secondary); }
     .docs li { margin-bottom: 4px; }
-    .docs .card { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; box-shadow: var(--shadow-sm); padding: 14px 18px; margin-bottom: 12px; }
+    .docs .card { background: var(--surface); border: 1.5px solid var(--rule-strong); border-radius: var(--radius); padding: 14px 18px; margin-bottom: 12px; }
 
     pre { background: var(--code-bg); color: var(--code-text); border-radius: var(--radius); padding: 12px 14px; overflow-x: auto; margin: 10px 0 14px; font-size: 12.5px; line-height: 1.55; }
-    pre, code { font-family: ui-monospace, 'SF Mono', Menlo, Consolas, monospace; }
+    pre, code { font-family: var(--font-mono); }
     pre code { background: none; padding: 0; border: none; color: inherit; }
     p code, li code, td code, h3 code { background: var(--accent-faint); color: var(--text-primary); padding: 1px 5px; border-radius: 4px; font-size: 12.5px; }
 
-    .docs table { width: 100%; border-collapse: collapse; margin: 10px 0 16px; background: var(--surface); border: 1px solid var(--border); border-radius: 10px; overflow: hidden; box-shadow: var(--shadow-sm); }
-    .docs thead { background: var(--table-head); }
-    .docs th { padding: 9px 12px; text-align: left; font-size: 11px; font-weight: 600; color: var(--text-muted); text-transform: uppercase; letter-spacing: .5px; border-bottom: 1px solid var(--border); }
-    .docs td { padding: 9px 12px; font-size: 13px; color: var(--text-secondary); vertical-align: top; border-bottom: 1px solid var(--border-light); }
+    .docs table { width: 100%; border-collapse: collapse; margin: 10px 0 16px; border-top: 1.5px solid var(--rule-strong); }
+    .docs th { padding: 9px 12px 9px 0; text-align: left; font-family: var(--font-mono); font-size: 10.5px; font-weight: 500; color: var(--text-muted); text-transform: uppercase; letter-spacing: .07em; border-bottom: 1.5px solid var(--rule-strong); }
+    .docs td { padding: 10px 12px 10px 0; font-size: 14px; color: var(--text-secondary); vertical-align: top; border-bottom: 1px solid var(--border); }
     .docs tr:last-child td { border-bottom: none; }
     .docs td:first-child { white-space: nowrap; }
     .docs td:first-child code { background: var(--accent-faint); color: var(--text-primary); padding: 1px 5px; border-radius: 4px; font-size: 12px; }
 
     .rating-line { display: flex; gap: 14px; flex-wrap: wrap; margin: 8px 0 12px; }
-    .badge { display: inline-flex; align-items: center; gap: 4px; padding: 2px 9px; border-radius: 20px; font-size: 11px; font-weight: 600; white-space: nowrap; }
-    .badge-clean { background: var(--clean-bg); color: var(--clean-text); }
-    .badge-guarded { background: var(--guarded-bg); color: var(--guarded-text); }
-    .badge-caution { background: var(--caution-bg); color: var(--caution-text); }
-    .badge-high-risk { background: var(--high-risk-bg); color: var(--high-risk-text); }
-    .badge-unverified { background: var(--unverified-bg); color: var(--unverified-text); }
+    .badge { display: inline-flex; align-items: center; gap: 4px; padding: 2px 7px; border: 1.5px solid currentColor; border-radius: var(--radius); font-family: var(--font-mono); font-size: 10.5px; font-weight: 600; letter-spacing: .07em; text-transform: uppercase; white-space: nowrap; }
+    .badge-clean { color: var(--clean-text); }
+    .badge-guarded { color: var(--guarded-text); }
+    .badge-caution { color: var(--caution-text); }
+    .badge-high-risk { color: var(--high-risk-text); }
+    .badge-unverified { color: var(--unverified-text); }
 
     .note { padding: 10px 12px; background: var(--surface); border: 1px solid var(--border-light); border-left: 3px solid var(--accent); border-radius: var(--radius); font-size: 13px; color: var(--text-secondary); margin: 12px 0; }
 
     /* ── FOOTER ── */
     footer { border-top: 1px solid var(--border); background: var(--surface); }
-    .footer-inner { max-width: 1280px; margin: 0 auto; padding: 20px 24px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
+    .footer-inner { max-width: 1160px; margin: 0 auto; padding: 20px 32px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
     .footer-left { font-size: 12px; color: var(--text-muted); }
     .footer-left a { color: var(--text-muted); text-decoration: none; }
     .footer-left a:hover { color: var(--accent); }
@@ -140,59 +139,57 @@
     /* ── DARK MODE ── */
     html[data-theme="dark"] {
       color-scheme: dark;
-      --bg: #0D1725;
-      --surface: #152233;
-      --surface-hover: #1A2B3F;
-      --border: #2A3F55;
-      --border-light: #1A2B3F;
-      --text-primary: #F8F5F0;
-      --text-secondary: #9BB3C4;
-      --text-muted: #7A93A8;
-      --accent: #4BA3C3;
-      --accent-hover: #6BB5CE;
-      --accent-faint: rgba(75,163,195,.18);
-      --clean-bg: #14532d; --clean-text: #86efac;
-      --guarded-bg: #422006; --guarded-text: #fcd34d;
-      --caution-bg: #431407; --caution-text: #fdba74;
-      --high-risk-bg: #450a0a; --high-risk-text: #fca5a5;
-      --unverified-bg: #1A2B3F; --unverified-text: #9BB3C4;
-      --table-head: #152233;
-      --logo-mark-bg: #0D1725;
-      --shadow-sm: 0 1px 3px rgba(0,0,0,.3), 0 1px 2px rgba(0,0,0,.2);
-      --code-bg: #0A1420;
-      --code-text: #C9D8E4;
+      --bg: #111215;
+      --surface: #1A1B1F;
+      --surface-hover: #222329;
+      --border: #2E2F35;
+      --border-light: #222329;
+      --rule-strong: #E9E7E1;
+      --text-primary: #EEECE7;
+      --text-secondary: #C4C2BB;
+      --text-muted: #9D9B93;
+      --accent: #8DB4F0;
+      --accent-faint: rgba(141,180,240,.12);
+      --clean-text: #5CC98A;
+      --guarded-text: #E2B547;
+      --caution-text: #F0915A;
+      --high-risk-text: #F28B82;
+      --unverified-text: #9D9B93;
+      --code-bg: #0B0C0E;
+      --code-text: #D9D7D0;
     }
 
     @media (prefers-color-scheme: dark) {
       html:not([data-theme]) {
         color-scheme: dark;
-        --bg: #0D1725;
-        --surface: #152233;
-        --surface-hover: #1A2B3F;
-        --border: #2A3F55;
-        --border-light: #1A2B3F;
-        --text-primary: #F8F5F0;
-        --text-secondary: #9BB3C4;
-        --text-muted: #7A93A8;
-        --accent: #4BA3C3;
-        --accent-hover: #6BB5CE;
-        --accent-faint: rgba(75,163,195,.18);
-        --clean-bg: #14532d; --clean-text: #86efac;
-        --guarded-bg: #422006; --guarded-text: #fcd34d;
-        --caution-bg: #431407; --caution-text: #fdba74;
-        --high-risk-bg: #450a0a; --high-risk-text: #fca5a5;
-        --unverified-bg: #1A2B3F; --unverified-text: #9BB3C4;
-        --table-head: #152233;
-        --logo-mark-bg: #0D1725;
-        --shadow-sm: 0 1px 3px rgba(0,0,0,.3), 0 1px 2px rgba(0,0,0,.2);
-        --code-bg: #0A1420;
-        --code-text: #C9D8E4;
+        --bg: #111215;
+        --surface: #1A1B1F;
+        --surface-hover: #222329;
+        --border: #2E2F35;
+        --border-light: #222329;
+        --rule-strong: #E9E7E1;
+        --text-primary: #EEECE7;
+        --text-secondary: #C4C2BB;
+        --text-muted: #9D9B93;
+        --accent: #8DB4F0;
+        --accent-faint: rgba(141,180,240,.12);
+        --clean-text: #5CC98A;
+        --guarded-text: #E2B547;
+        --caution-text: #F0915A;
+        --high-risk-text: #F28B82;
+        --unverified-text: #9D9B93;
+        --code-bg: #0B0C0E;
+        --code-text: #D9D7D0;
       }
     }
 
     @media (max-width: 768px) {
-      .header-inner { padding: 0 16px; }
-      .docs { padding: 24px 16px 48px; }
+      .header-inner { padding: 0 18px; height: 56px; gap: 12px; }
+      .logo-wordmark { font-size: 20px; }
+      .header-meta { gap: 14px; }
+      .header-meta a:first-child, .header-meta .gh { display: none; }
+      .docs { padding: 24px 18px 48px; }
+      .docs h1 { font-size: 34px; }
       .docs td:first-child { white-space: normal; }
     }
   </style>
@@ -202,15 +199,12 @@
 <!-- HEADER -->
 <header class="header">
   <div class="header-inner">
-    <a href="/" class="logo" title="Back to the tracker">
-      <svg class="logo-mark" viewBox="0 0 28 28" fill="none">
-        <rect width="28" height="28" rx="6" fill="var(--logo-mark-bg)"/>
-        <path d="M6 22L14 6L22 22M9 16H19" stroke="var(--accent)" stroke-width="2" stroke-linecap="round"/>
-      </svg>
-      <span class="logo-wordmark">Privacy<span>Watch</span></span>
-    </a>
+    <a href="/" class="logo" title="Back to the tracker"><span class="logo-wordmark">Privacy<span>Watch</span></span></a>
     <div class="header-meta">
-      <a href="https://github.com/thelaggingway/PrivacyWatch" target="_blank" rel="noopener">GitHub ↗</a>
+      <a href="/">Directory</a>
+      <a href="/compare">Compare</a>
+      <a href="/api-docs" aria-current="page">API</a>
+      <a class="gh" href="https://github.com/thelaggingway/PrivacyWatch" target="_blank" rel="noopener">GitHub ↗</a>
       <button type="button" class="theme-toggle" id="themeToggle" aria-label="Switch to dark mode" title="Switch theme">
         <svg class="icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M21 14.3A9 9 0 1 1 9.7 3 7 7 0 0 0 21 14.3z"/></svg>
         <svg class="icon-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
@@ -420,13 +414,13 @@ curl "https://privacywatch.wyrdwerk.com/api/v1/meta"</code></pre>
 
   <h3>Ratings</h3>
   <div class="rating-line">
-    <span class="badge badge-clean">🟢 Clean</span>
-    <span class="badge badge-guarded">🟡 Guarded</span>
-    <span class="badge badge-caution">🟠 Caution</span>
-    <span class="badge badge-high-risk">🔴 High Risk</span>
-    <span class="badge badge-unverified">⚫ Unverified</span>
+    <span class="badge badge-clean">Clean</span>
+    <span class="badge badge-guarded">Guarded</span>
+    <span class="badge badge-caution">Caution</span>
+    <span class="badge badge-high-risk">High Risk</span>
+    <span class="badge badge-unverified">Unverified</span>
   </div>
-  <p><strong>Clean</strong>: training off by default, ZDR documented, clear policy. <strong>Guarded</strong>: generally safe with documented caveats. <strong>Caution</strong>: training on by default, vague retention, or docs that stay opaque after a live check. <strong>High Risk</strong>: training on with weak opt-out, confirmed breach or government bans. <strong>Unverified</strong>: the cited document never addresses API data at all. The 🚩 <code>incident</code> flag is additive on top of the base rating. Full definitions with caveats: <a href="https://github.com/thelaggingway/PrivacyWatch#rating-system">README rating system</a>.</p>
+  <p><strong>Clean</strong>: training off by default, ZDR documented, clear policy. <strong>Guarded</strong>: generally safe with documented caveats. <strong>Caution</strong>: training on by default, vague retention, or docs that stay opaque after a live check. <strong>High Risk</strong>: training on with weak opt-out, confirmed breach or government bans. <strong>Unverified</strong>: the cited document never addresses API data at all. The <code>incident</code> flag (shown as ▲ Incident) is additive on top of the base rating. Full definitions with caveats: <a href="https://github.com/thelaggingway/PrivacyWatch#rating-system">README rating system</a>.</p>
 
   <h2 id="versioning"><a class="anchor" href="#versioning">#</a>Versioning policy</h2>
   <ul>
@@ -468,7 +462,7 @@ curl "https://privacywatch.wyrdwerk.com/api/v1/meta"</code></pre>
     btn.setAttribute('aria-label', 'Switch to ' + next + ' mode');
     btn.title = 'Switch to ' + next + ' mode';
     const meta = document.querySelector('meta[name="theme-color"]');
-    if (meta) meta.setAttribute('content', currentTheme() === 'dark' ? '#0D1725' : '#F8F5F0');
+    if (meta) meta.setAttribute('content', currentTheme() === 'dark' ? '#111215' : '#FBFAF7');
   }
   document.getElementById('themeToggle').addEventListener('click', () => {
     const theme = currentTheme() === 'dark' ? 'light' : 'dark';

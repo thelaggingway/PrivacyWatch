@@ -3,7 +3,7 @@
 // the tracked data; unknowns are called out rather than filled in.
 
 import {
-  SITE, STYLE, THEME_SCRIPT, THEME_JS, HEADER, RATING, GAP_SEVERITY,
+  SITE, STYLE, THEME_SCRIPT, THEME_JS, FONTS, header, RATING, GAP_SEVERITY,
   escapeHtml, formatDate, jsonLd,
 } from './briefs.mjs';
 import {
@@ -119,8 +119,8 @@ function planSelect(side) {
 }
 
 function glanceCard(side) {
-  const rating = RATING[side.row.rating] ?? { emoji: '', label: side.row.rating };
-  const badge = `<span class="badge badge-${attr(side.row.rating)}">${escapeHtml(`${rating.emoji} ${rating.label}`.trim())}</span>`;
+  const rating = RATING[side.row.rating] ?? { label: side.row.rating };
+  const badge = `<span class="badge badge-${attr(side.row.rating)}">${escapeHtml(rating.label)}</span>`;
   const points = side.dossier.keyPoints?.length
     ? `<div class="vs-glance-points">
           <h3>The short version</h3>
@@ -211,11 +211,13 @@ function datedSourcesTable(sides) {
 
 const COMPARE_STYLE = `<style>
     .vs-wrap { max-width: 980px; }
-    .vs-hero h1 { font-size: 26px; font-weight: 700; line-height: 1.15; margin-top: 10px; }
+    .back { display: inline-block; font-family: var(--font-mono); font-size: 11px; text-transform: uppercase; letter-spacing: .08em; color: var(--text-muted); text-decoration: none; }
+    .back:hover { color: var(--accent); }
+    .vs-hero h1 { font-family: var(--font-display); font-size: 40px; font-weight: 800; line-height: 1.05; letter-spacing: -.03em; margin-top: 12px; }
     .vs-hero h1 .vs-versus { color: var(--accent); }
     .vs-lede { margin-top: 8px; font-size: 13.5px; color: var(--text-secondary); line-height: 1.6; max-width: 72ch; }
     .vs-meta { margin-top: 8px; font-size: 12px; color: var(--text-muted); display: flex; gap: 4px 12px; flex-wrap: wrap; }
-    .vs-glance-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-top: 18px; }
+    .vs-glance-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin: 18px 0 40px; }
     .vs-glance-card { padding: 14px 16px; background: var(--surface); border: 1px solid var(--border); border-radius: 10px; box-shadow: var(--shadow-sm); min-width: 0; }
     .vs-glance-title { font-size: 15px; font-weight: 700; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
     .vs-glance-sub { margin-top: 4px; font-size: 11.5px; color: var(--text-muted); }
@@ -238,7 +240,7 @@ const COMPARE_STYLE = `<style>
     .vs-fields { margin-top: 12px; display: grid; gap: 10px; }
     .vs-field dt { font-size: 10.5px; font-weight: 700; text-transform: uppercase; letter-spacing: .4px; color: var(--text-muted); margin-bottom: 2px; }
     .vs-field dd { font-size: 13px; color: var(--text-primary); line-height: 1.5; overflow-wrap: anywhere; }
-    .vs-unknown { display: inline-block; margin-left: 4px; padding: 1px 6px; border-radius: 999px; font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: .3px; background: var(--unverified-bg); color: var(--unverified-text); vertical-align: middle; }
+    .vs-unknown { display: inline-block; margin-left: 4px; padding: 1px 6px; border-radius: 999px; font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: .3px; border: 1px solid currentColor; color: var(--unverified-text); vertical-align: middle; }
     .vs-source { margin-top: 12px; padding-top: 10px; border-top: 1px solid var(--border-light); display: flex; flex-wrap: wrap; gap: 4px 8px; align-items: baseline; font-size: 12px; }
     .vs-source-label { font-weight: 700; color: var(--text-muted); text-transform: uppercase; font-size: 10.5px; letter-spacing: .4px; }
     .vs-source-date { font-size: 11px; color: var(--text-muted); }
@@ -257,13 +259,12 @@ const COMPARE_STYLE = `<style>
       .vs-glance-grid, .vs-controls, .vs-panels, .vs-gap-columns { grid-template-columns: 1fr; }
     }
     @media (max-width: 640px) {
-      .vs-hero h1 { font-size: 22px; }
+      .vs-hero h1 { font-size: 30px; }
     }
     @media (max-width: 480px) {
       .header-inner { gap: 8px; padding-left: 12px; padding-right: 12px; }
-      .logo { gap: 8px; flex: none; }
-      .logo-mark { width: 26px; height: 26px; }
-      .logo-wordmark { font-size: 14px; white-space: nowrap; }
+      .logo { flex: none; }
+      .logo-wordmark { font-size: 18px; white-space: nowrap; }
       .header-meta { gap: 6px; font-size: 11px; }
       .header-meta a { white-space: nowrap; }
     }
@@ -332,7 +333,7 @@ const COMPARE_JS = `<script>
 })();
 </script>`;
 
-function head(site, title, description, canonical, imageAlt) {
+function head(site, title, description, canonical, card) {
   return `  <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>${escapeHtml(title)}</title>
@@ -340,14 +341,13 @@ function head(site, title, description, canonical, imageAlt) {
   <link rel="canonical" href="${attr(canonical)}" />
 ${socialMeta({
     title, description, canonical, site,
-    imagePath: OG_IMAGE_COMPARE_PATH,
-    imageAlt: imageAlt || OG_IMAGE_COMPARE_ALT,
+    imagePath: card?.imagePath || OG_IMAGE_COMPARE_PATH,
+    imageAlt: card?.imageAlt || OG_IMAGE_COMPARE_ALT,
     type: 'website',
   })}
-  <meta name="theme-color" content="#F8F5F0" />
+  <meta name="theme-color" content="#FBFAF7" />
   <link rel="describedby" href="/llms.txt" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />`;
+${FONTS}`;
 }
 
 export function renderCompare(providers, dossiers, meta = {}) {
@@ -386,13 +386,13 @@ export function renderCompare(providers, dossiers, meta = {}) {
   return `<!DOCTYPE html>
 <html lang="en" data-theme="light">
 <head>
-${head(site, title, description, canonical, OG_IMAGE_COMPARE_ALT)}
+${head(site, title, description, canonical, meta.ogCard)}
 ${THEME_SCRIPT}
 ${STYLE}
 ${COMPARE_STYLE}
 </head>
 <body>
-${HEADER}
+${header('Compare')}
 
 <main class="wrap vs-wrap">
   <a class="back" href="/compare">← Back to compare</a>

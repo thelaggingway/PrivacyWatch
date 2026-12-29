@@ -33,6 +33,8 @@ PrivacyWatch tracks data privacy, retention, and model-training practices for 11
 
 All three must pass before any data change ships.
 
+- `npm run og` — renders the per-page link-preview cards (`scripts/lib/og.mjs`) into `og/cards/` with headless Chrome (`CHROME=/path/to/chrome` if it is not on PATH). Run it after a data change and commit `og/cards/`; the build warns and falls back to the directory card for any page whose card is out of date.
+
 ## Research rules
 
 - **Primary sources only**: the provider's privacy policy, ToS, DPA, or API docs. Never infer from industry norms.
