@@ -244,7 +244,7 @@ curl "https://thefineprint.dev/api/v1/meta"</code></pre>
   <p>Summary rows for all 111 provider surfaces, filtered in memory. Use this for comparisons, dashboards, and &ldquo;show me providers that&hellip;&rdquo; queries. Parameters are listed in the <a href="#filters">filters table</a>; all are optional. Add <code>fields=full</code> for complete rows (same shape as <code>/api/v1/providers/{id}</code>) or <code>ids=a,b,c</code> to compare a few providers side by side.</p>
   <p>Example response (<code>?training=off&amp;zdr=default&amp;rating=clean</code>, trimmed to 1 of 14 matches):</p>
 <pre><code>{
-  "meta": { "version": "1.13.0", "lastUpdated": "2026-09-30", "count": 14, "license": "CC-BY-4.0" },
+  "meta": { "version": "1.13.0", "lastUpdated": "2026-09-30", "count": 14, "license": "CC-BY-SA-4.0" },
   "data": [
     {
       "id": "fireworks-ai", "name": "Fireworks AI", "surface": "API", "surfaceType": "api",
@@ -266,7 +266,7 @@ curl "https://thefineprint.dev/api/v1/meta"</code></pre>
   <p>One full provider row, including <code>evidence[]</code> (source URL + verbatim quote + retrieval date), <code>incidents[]</code>, and compliance fields. IDs are stable and lowercase, e.g. <code>openai-api</code>, <code>anthropic-api</code>, <code>deepseek-api</code>.</p>
   <p>Example response (<code>anthropic-api</code>, trimmed):</p>
 <pre><code>{
-  "meta": { "version": "1.13.0", "lastUpdated": "2026-09-30", "license": "CC-BY-4.0" },
+  "meta": { "version": "1.13.0", "lastUpdated": "2026-09-30", "license": "CC-BY-SA-4.0" },
   "data": {
     "id": "anthropic-api", "name": "Anthropic", "surface": "API", "surfaceType": "api",
     "category": "us-frontier", "rating": "clean", "incident": false,
@@ -304,8 +304,8 @@ curl "https://thefineprint.dev/api/v1/meta"</code></pre>
   "version": "1.13.0",
   "lastUpdated": "2026-09-30",
   "count": 97,
-  "license": "CC-BY-4.0",
-  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "license": "CC-BY-SA-4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
   "attribution": "The Fine Print by WyrdWerk (https://thefineprint.dev)",
   "counts": { "rating": { "clean": 21, "guarded": 23, "caution": 38, "high-risk": 13, "unverified": 1 },
               "category": { "us-frontier": 8, "chinese": 10, "inference": 69, "coding": 9 } },
@@ -432,9 +432,9 @@ curl "https://thefineprint.dev/api/v1/meta"</code></pre>
 
   <h2 id="licence"><a class="anchor" href="#licence">#</a>Licence &amp; attribution</h2>
   <ul>
-    <li><strong>Data</strong> (<code>providers.json</code>, API responses, research notes): <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a> — credit <strong>&ldquo;The Fine Print by WyrdWerk — https://thefineprint.dev&rdquo;</strong>. See <a href="https://github.com/thelaggingway/PrivacyWatch/blob/main/LICENSE-DATA.md">LICENSE-DATA.md</a>.</li>
+    <li><strong>Data</strong> (<code>providers.json</code>, API responses, research notes): <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a> — credit <strong>&ldquo;The Fine Print by WyrdWerk — https://thefineprint.dev&rdquo;</strong>. See <a href="https://github.com/thelaggingway/PrivacyWatch/blob/main/LICENSE-DATA.md">LICENSE-DATA.md</a>.</li>
     <li><strong>Quoted policy text and logos</strong> belong to their respective owners and are excluded from the data licence.</li>
-    <li><strong>Code</strong> (including the API functions): <a href="https://github.com/thelaggingway/PrivacyWatch/blob/main/LICENSE">MIT</a>.</li>
+    <li><strong>Code</strong> (including the API functions): <a href="https://github.com/thelaggingway/PrivacyWatch/blob/main/LICENSE">AGPL-3.0-only</a>.</li>
   </ul>
   <p class="note"><strong>Not legal advice.</strong> This is a good-faith summary of public policy documents. Policies change — verify with primary sources (each row's <code>evidence[]</code> links them) before making compliance decisions.</p>
 </div>

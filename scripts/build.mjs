@@ -170,7 +170,7 @@ fs.writeFileSync(path.join(dist, 'llms.txt'), renderLlmsTxt(providers, siteMeta,
 // llms-full.txt: the llms.txt index followed by every Markdown brief, in dataset order.
 fs.writeFileSync(path.join(dist, 'llms-full.txt'), [
   fs.readFileSync(path.join(dist, 'llms.txt'), 'utf-8').trimEnd(),
-  'Licence: The Fine Print\'s own text and data are CC BY 4.0 (attribution: "The Fine Print by WyrdWerk — https://thefineprint.dev"). Verbatim policy quotes below are excerpts of third-party documents, included for verification; they belong to their owners and are not covered by that licence.',
+  'Licence: The Fine Print\'s own text and data are CC BY-SA 4.0 (attribution: "The Fine Print by WyrdWerk — https://thefineprint.dev"). Verbatim policy quotes below are excerpts of third-party documents, included for verification; they belong to their owners and are not covered by that licence.',
   ...providers.map((p) => fs.readFileSync(path.join(briefsDir, `${p.id}.md`), 'utf-8').trimEnd()),
 ].join('\n\n---\n\n') + '\n');
 

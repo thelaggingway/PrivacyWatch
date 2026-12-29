@@ -95,7 +95,7 @@ test('function: 200 with meta wrapper, CORS and cache headers', async () => {
   assert.equal(res.headers.get('access-control-allow-origin'), '*');
   assert.match(res.headers.get('cache-control'), /max-age/);
   const body = await res.json();
-  assert.deepEqual(body.meta, { version: '9.9.9', lastUpdated: '2026-09-30', count: 1, license: 'CC-BY-4.0' });
+  assert.deepEqual(body.meta, { version: '9.9.9', lastUpdated: '2026-09-30', count: 1, license: 'CC-BY-SA-4.0' });
   assert.equal(body.data[0].id, 'b');
 });
 
@@ -113,7 +113,7 @@ test('function: /providers/{id} returns the full row or 404', async () => {
   assert.equal(ok.status, 200);
   const body = await ok.json();
   assert.equal(body.data.training.optOut, 'email');
-  assert.equal(body.meta.license, 'CC-BY-4.0');
+  assert.equal(body.meta.license, 'CC-BY-SA-4.0');
   const missing = await getOne({ ...ctx(''), params: { id: 'nope' } });
   assert.equal(missing.status, 404);
 });

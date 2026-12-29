@@ -77,7 +77,7 @@ test('cards carry the header, four tiles and the footer watermark', () => {
     assert.ok(svg.includes('The short version'), `${shape}: short version missing`);
     assert.ok(svg.includes('7 confirmed incidents'), `${shape}: incident line missing`);
     assert.ok(svg.includes('DeepSeek has 2 products rated separately'), `${shape}: sibling note missing`);
-    for (const fact of ['The Fine Print', 'by WyrdWerk', `${CARD_SITE}/p/deepseek-api`, `Verified ${row.sourceDate}`, 'CC BY 4.0', 'Not legal advice']) {
+    for (const fact of ['The Fine Print', 'by WyrdWerk', `${CARD_SITE}/p/deepseek-api`, `Verified ${row.sourceDate}`, 'CC BY-SA 4.0', 'Not legal advice']) {
       assert.ok(svg.includes(fact), `${shape}: footer missing "${fact}"`);
     }
   }
@@ -217,7 +217,7 @@ test('every row gets a print card for the PNG download: SVG primitives only, no 
       assert.ok(!/undefined/.test(svg.replace(/undefined,/g, '')), `${row.id} ${shape}: rendered "undefined"`);
       assert.ok(!/\bnull\b/.test(svg), `${row.id} ${shape}: rendered "null"`);
       assert.ok(svg.includes(`<image href="/cards/${row.id}-${shape}-logo.png"`), `${row.id} ${shape}: logo missing`);
-      for (const fact of ['THE SHORT VERSION', 'by WyrdWerk', `${CARD_SITE}/p/${row.id}`, `Verified ${row.sourceDate}`, 'CC BY 4.0', 'Not legal advice']) {
+      for (const fact of ['THE SHORT VERSION', 'by WyrdWerk', `${CARD_SITE}/p/${row.id}`, `Verified ${row.sourceDate}`, 'CC BY-SA 4.0', 'Not legal advice']) {
         assert.ok(svg.includes(fact), `${row.id} ${shape}: missing "${fact}"`);
       }
     }
