@@ -1282,7 +1282,8 @@ export const STYLE = `<style>
       .header-meta a:first-child, .header-meta .gh { display: none; }
       .wrap { padding-top: 22px; }
       .brief-title h1 { font-size: 32px; }
-      .brief-head .card-menu { margin-left: 0; }
+      .brief-head .card-menu { margin-left: 0; min-width: 190px; }
+      .card-menu-list { left: 0; right: auto; }
       .spec, .kv-grid { grid-template-columns: minmax(0, 1fr); }
       .spec dt, .kv-item dt { border-bottom: 0; padding-bottom: 0; }
       .compliance-list li { grid-template-columns: minmax(0, 1fr); gap: 4px; }
