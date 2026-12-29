@@ -3,6 +3,15 @@
 All policy changes, new providers, and corrections are logged here.
 Format: `[YYYY-MM-DD] Provider — what changed — source`
 
+## v1.39.0 — 2026-12-29
+
+**AionLabs wording update and Inception Labs removed as defunct.** No rating changes; 112 → 111 surfaces, 91 → 90 families.
+
+- **AionLabs — Guarded.** The 2026-12-23 Terms took effect and now incorporate the 8 December 2026 DPA for Business Customers: §6 says that for Business Customers, processing "is governed by our Data Processing Agreement, which forms part of these Terms." The row and dossier drop the "preview Terms … will incorporate" wording, the not-yet-incorporated contract gap is removed, and the dossier Terms source moves to https://www.aionlabs.ai/terms/ with `effectiveDate` 2026-12-23. Training now cites ToS version 2026-12-23 §6, ZDR drops the not-incorporated caveat while `zdr.status` stays `none`, and upstream model operators remain unnamed. Rating stays Guarded. `sourceDate` and evidence `retrieved` dates are 2026-12-29.
+- **Inception Labs — removed (defunct).** Inception announced the Mercury API wind-down after 2026-12-28: "After December 28, 2026 | API requests stop being served, and you lose access to the platform and to any data submitted to it." (https://docs.inceptionlabs.ai/support/wind-down). On 2026-12-29 the API host still returned error responses to unauthenticated requests (with a cached model list on `/v1/models`), so serving status could not be confirmed; the row was removed on the announced date. Row, dossier, keyPoints, logo and logo mapping are dropped, and `/p/inception-labs` and `/p/inception-labs.md` now 301 to `/`. The archived policy snapshot stays in `policies/`, marked defunct in the index. API users requesting the removed id `inception-labs` now get a 404.
+
+Version 1.38.3 → 1.39.0.
+
 ## v1.38.3 — 2026-12-25
 
 **Fresh clean share alias for X cards.** No provider data or ratings change.
