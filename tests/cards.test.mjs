@@ -69,7 +69,7 @@ test('cards carry the header, four tiles and the footer watermark', () => {
     assert.ok(svg.includes('DeepSeek'), `${shape}: name missing`);
     assert.ok(svg.includes('API · Chinese'), `${shape}: surface and category missing`);
     assert.ok(svg.includes('High Risk'), `${shape}: rating badge missing`);
-    assert.ok(svg.includes('🚩'), `${shape}: incident flag missing`);
+    assert.ok(svg.includes('▲ Incident'), `${shape}: incident marker missing`);
     for (const tile of ['Training', 'Retention', 'Zero data retention', 'Location']) {
       assert.ok(svg.includes(`>${tile}</div>`), `${shape}: ${tile} tile missing`);
     }
@@ -181,6 +181,8 @@ test('brief page offers a download menu and the script targets the built card fi
   assert.ok(CARD_JS('x-api').includes("var share = '/cards/' + id + '-' + shape + '.svg'"), 'script must fall back to the share card');
   assert.ok(CARD_JS('x-api').includes("'thefineprint-' + id + '-' + shape"), 'script must name the download');
   assert.ok(CARD_JS('x-api').includes("'.svg'"), 'script must fall back to the SVG');
+  // The page CSP allows data: images but not blob: ones; a blob: image fails and the download falls back to SVG.
+  assert.ok(CARD_JS('x-api').includes('reader.readAsDataURL(blob)'), 'script must load the card as a data URL');
 });
 
 test('keyPoints appear on the brief page above the overview and in the Markdown', () => {

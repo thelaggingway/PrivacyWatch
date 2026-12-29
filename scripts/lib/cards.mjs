@@ -26,15 +26,11 @@ export const CARD_SITE = 'thefineprint.dev';
 
 // ── Content ──────────────────────────────────────────────────────────────────
 
-// Same light-theme colours as the brief page badges.
-const BADGE = {
-  clean: { bg: '#dcfce7', fg: '#15803d' },
-  guarded: { bg: '#fef9c3', fg: '#854d0e' },
-  caution: { bg: '#ffedd5', fg: '#9a3412' },
-  'high-risk': { bg: '#fee2e2', fg: '#991b1b' },
-  unverified: { bg: '#EDE6DC', fg: '#486680' },
-};
-const TONE = { good: '#16a34a', warn: '#ca8a04', bad: '#dc2626', neutral: '#64748b' };
+// The site's light theme: paper, ink, one blue accent, and outlined rating stamps
+// in the same inks as the brief pages and link cards.
+const C = { paper: '#FBFAF7', ink: '#15151A', text: '#3C3C44', muted: '#62626A', accent: '#1D4E89', rule: '#E3E1DB', tag: '#C9C6BE', red: '#B91C1C' };
+const INK = { clean: '#15803D', guarded: '#A16207', caution: '#C2410C', 'high-risk': '#B91C1C', unverified: '#62626A' };
+const TONE = { good: '#15803D', warn: '#A16207', bad: '#B91C1C', neutral: '#62626A' };
 const TRAINING_TONE = { off: 'good', 'opt-in': 'good', on: 'bad', permitted: 'bad', conflicting: 'bad', 'tier-dependent': 'warn', silent: 'warn' };
 const RETENTION_TONE = { none: 'good', transient: 'good', fixed: 'good', 'until-deleted': 'warn', indefinite: 'bad', silent: 'bad' };
 const ZDR_TONE = { default: 'good', 'self-serve': 'good', approval: 'warn', enterprise: 'warn', none: 'bad', silent: 'bad' };
@@ -152,58 +148,75 @@ export function cardModel(row, { dossier = null, siblings = [] } = {}) {
 
 // ── Layout ───────────────────────────────────────────────────────────────────
 
-const FONT = 'font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif';
+// Cards cannot load web fonts (an SVG drawn as an image fetches nothing), so
+// each stack names the site's font first and falls back to common system fonts.
+const SERIF = "Fraunces, Georgia, 'Times New Roman', serif";
+const SANS = "'Inter Tight', 'Helvetica Neue', Arial, system-ui, sans-serif";
+const MONO = "'IBM Plex Mono', ui-monospace, Menlo, Consolas, 'DejaVu Sans Mono', monospace";
 
 const CSS = `*{box-sizing:border-box;margin:0;padding:0}
-.card{position:relative;line-height:1.35;background:#F8F5F0;color:#0D1725;${FONT};display:flex;flex-direction:column;overflow:hidden}
+.card{position:relative;line-height:1.35;background:${C.paper};color:${C.ink};font-family:${SANS};display:flex;flex-direction:column;overflow:hidden}
 .body{flex:1 1 auto;min-height:0;display:flex;flex-direction:column;overflow:hidden}
-.top{display:flex;gap:16px;align-items:center;flex:none}
-.logo{flex:none;border-radius:14px;background:#fff;object-fit:contain;box-shadow:0 1px 2px rgba(13,23,37,.08)}
+.top{display:flex;gap:16px;align-items:center;flex:none;border-bottom:2px solid ${C.ink}}
+.logo{flex:none;border-radius:10px;background:#fff;object-fit:contain;border:1px solid ${C.rule}}
 .titles{min-width:0}
-.name{font-weight:700;line-height:1.08;letter-spacing:-.01em;overflow-wrap:anywhere}
-.sub{color:#486680;margin-top:4px}
-.badge{flex:none;margin-left:auto;display:inline-flex;align-items:center;gap:8px;border-radius:999px;font-weight:700;white-space:nowrap}
-.badge i{border-radius:50%;background:currentColor;display:inline-block}
+.name{font-family:${SERIF};font-weight:800;line-height:1.08;letter-spacing:-.02em;overflow-wrap:anywhere}
+.sub,.tl,.h,.gk,.inc{font-family:${MONO};text-transform:uppercase;letter-spacing:.08em}
+.sub{color:${C.muted};margin-top:6px;font-weight:500}
+.stamp{flex:none;margin-left:auto;text-align:right}
+.badge{display:inline-block;border:2px solid currentColor;border-radius:6px;font-family:${MONO};font-weight:600;text-transform:uppercase;letter-spacing:.08em;line-height:1;white-space:nowrap}
+.inc{color:${C.red};font-weight:600;margin-top:8px;white-space:nowrap}
 .tiles{flex:none;display:grid}
-.tile{background:#fff;border:1px solid #E0D6CA;border-radius:12px;display:flex;gap:10px;min-width:0}
-.tile i{flex:none;border-radius:50%;margin-top:.4em}
-.tl{color:#486680;font-weight:600;line-height:1.2}
+.tile{border-top:1.5px solid ${C.ink};display:flex;gap:10px;min-width:0}
+.tile i{flex:none;border-radius:50%;margin-top:.3em}
+.tl{color:${C.muted};font-weight:500;line-height:1.2;margin-bottom:4px}
 .tv{font-weight:600;line-height:1.25}
-.h{flex:none;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:#1E6E8E}
+.h{flex:none;font-weight:600;color:${C.accent}}
 ul{flex:none;list-style:none}
-li{position:relative;line-height:1.35;padding-left:1.05em;overflow-wrap:anywhere}
-li::before{content:"";position:absolute;left:.15em;top:.62em;width:.36em;height:.36em;border-radius:50%;background:#1E6E8E}
+li{position:relative;line-height:1.35;padding-left:1.05em;overflow-wrap:anywhere;color:${C.text}}
+li::before{content:"";position:absolute;left:.1em;top:.55em;width:.34em;height:.34em;background:${C.accent}}
 .gaps{flex:none;display:flex;flex-direction:column}
-.gap{display:flex;gap:8px;align-items:baseline;line-height:1.3}
-.gk{flex:none;font-weight:700;border-radius:6px;padding:1px 7px;background:#EDE6DC;color:#486680;white-space:nowrap}
-.more{color:#486680}
-.flag{flex:none;background:#fff1f2;border:1px solid #fecdd3;color:#9f1239;border-radius:10px;font-weight:600;line-height:1.3}
+.gap{display:flex;gap:10px;align-items:baseline;line-height:1.3;color:${C.text}}
+.gk{flex:none;font-weight:600;border:1px solid ${C.tag};border-radius:3px;padding:1px 6px;color:${C.ink};white-space:nowrap}
+.more{color:${C.muted}}
+.flag{flex:none;border-left:4px solid ${C.red};color:${C.red};font-weight:600;line-height:1.3}
 .chips{flex:none;display:block}
-.chip{display:inline-block;vertical-align:top;margin:0 .6em .6em 0;background:#fff;border:1px solid #E0D6CA;border-radius:999px;line-height:1.3}
-.foot{flex:none;background:#0D1725;color:#F8F5F0;display:flex;justify-content:space-between;align-items:flex-end;gap:28px;line-height:1.4}
-.foot b{color:#4BA3C3}
-.foot .m{color:#9BB3C4}
+.chip{display:inline-block;vertical-align:top;margin:0 .6em .6em 0;border:1px solid ${C.rule};border-radius:4px;line-height:1.3;color:${C.text}}
+.foot{flex:none;background:${C.paper};color:${C.ink};border-top:2px solid ${C.ink};display:flex;justify-content:space-between;align-items:flex-end;gap:28px;line-height:1.4}
+.foot b{font-family:${SERIF};font-weight:800;letter-spacing:-.01em}
+.foot b span{color:${C.accent}}
+.foot .m{color:${C.muted}}
+.foot .u{font-family:${MONO};color:${C.accent};white-space:nowrap}
 .foot .r{text-align:right;max-width:62%;flex:none}
-.foot .l{min-width:0}
-.foot .u{white-space:nowrap}`;
+.foot .l{min-width:0}`;
 
-// Estimated width of one character at a given size. Latin text averages under
-// 0.55em; CJK and full-width punctuation take a full em, so they count double.
-function charWidth(ch, size, weight) {
-  return /[\u2E80-\u9FFF\uAC00-\uD7AF\uFF00-\uFFEF\u3000-\u303F]/.test(ch)
-    ? size
-    : size * (weight >= 600 ? 0.54 : 0.52);
+// Estimated width of one character at a given size. Sans text averages under
+// 0.55em, a bold serif fallback (Georgia, DejaVu Serif) up to 0.62em, and mono
+// capitals 0.6em plus letter spacing; CJK and full-width punctuation take a full em.
+function charWidth(ch, size, weight, family = 'sans') {
+  if (/[⺀-鿿가-힯＀-￯　-〿]/.test(ch)) return size;
+  if (family === 'mono') return size * 0.69;
+  if (family === 'serif') return size * (weight >= 600 ? 0.62 : 0.55);
+  return size * (weight >= 600 ? 0.54 : 0.52);
 }
 
 // Estimated line count for a block of text at a given size.
-function lines(text, size, width, weight = 600) {
+function lines(text, size, width, weight = 600, family = 'sans') {
   if (!text) return 0;
-  return String(text).split('\n').reduce((n, part) => n + Math.max(1, Math.ceil([...part].reduce((w, ch) => w + charWidth(ch, size, weight), 0) / width)), 0);
+  return String(text).split('\n').reduce((n, part) => n + Math.max(1, Math.ceil([...part].reduce((w, ch) => w + charWidth(ch, size, weight, family), 0) / width)), 0);
 }
+
+// The rating stamp: mono capitals inside an outlined box.
+function stampWidth(label, size) {
+  return textWidth(label.toUpperCase(), size, 600, 'mono') + size * 1.5 + 4;
+}
+
+// Space under the masthead before its rule.
+const ruleGap = (s) => Math.round(s.gap * 0.8);
 
 function measure(m, L) {
   const s = L.s;
-  const head = Math.max(s.logo, lines(m.name, s.name, L.headWidth, 700) * s.name * 1.08 + (s.small + 2) * 1.4 + 4 + 6);
+  const head = Math.max(s.logo, lines(m.name, s.name, L.headWidth, 800, 'serif') * s.name * 1.08 + (s.small + 2) * 1.4 + 6 + 6) + ruleGap(s) + 2;
   const tileRows = Math.ceil(m.tiles.length / L.cols);
   const tileH = Math.max(
     s.pad * 2 + s.small * 1.4 + s.body * 1.5 + 4,
@@ -276,19 +289,19 @@ const esc = escapeHtml;
 
 function header(m, L, logo = L.logo) {
   const s = L.s;
-  const badge = BADGE[m.rating] ?? BADGE.unverified;
-  return `<div class="top">
+  const ink = INK[m.rating] ?? INK.unverified;
+  return `<div class="top" style="padding-bottom:${ruleGap(s)}px">
   <img class="logo" src="${logo}" alt="" style="width:${s.logo}px;height:${s.logo}px"/>
-  <div class="titles"><div class="name" style="font-size:${s.name}px">${esc(m.name)}${m.incident ? ' 🚩' : ''}</div>
-  <div class="sub" style="font-size:${s.small + 2}px">${esc(m.surface)} · ${esc(m.category)}</div></div>
-  <span class="badge" style="background:${badge.bg};color:${badge.fg};font-size:${s.badge}px;padding:${s.badge * 0.35}px ${s.badge * 0.8}px"><i style="width:${s.badge * 0.5}px;height:${s.badge * 0.5}px"></i>${esc(m.ratingLabel)}</span>
+  <div class="titles"><div class="name" style="font-size:${s.name}px">${esc(m.name)}</div>
+  <div class="sub" style="font-size:${s.small}px">${esc(m.surface)} · ${esc(m.category)}</div></div>
+  <div class="stamp"><span class="badge" style="color:${ink};font-size:${s.badge}px;padding:${s.badge * 0.5}px ${s.badge * 0.65}px">${esc(m.ratingLabel)}</span>${m.incident ? `<div class="inc" style="font-size:${s.small}px">▲ Incident</div>` : ''}</div>
 </div>`;
 }
 
 function tiles(m, L) {
   const s = L.s;
   return `<div class="tiles" style="grid-template-columns:repeat(${L.cols},1fr);gap:${s.gap}px">${m.tiles.map(([label, value, tone]) =>
-    `<div class="tile" style="padding:${s.pad}px"><i style="background:${TONE[tone] ?? TONE.neutral};width:${s.small * 0.75}px;height:${s.small * 0.75}px"></i><div style="min-width:0"><div class="tl" style="font-size:${s.small}px">${esc(label)}</div><div class="tv" style="font-size:${s.body}px">${esc(value)}</div></div></div>`).join('')}</div>`;
+    `<div class="tile" style="padding:${s.pad}px 0"><i style="background:${TONE[tone] ?? TONE.neutral};width:${s.small * 0.75}px;height:${s.small * 0.75}px"></i><div style="min-width:0"><div class="tl" style="font-size:${s.small}px">${esc(label)}</div><div class="tv" style="font-size:${s.body}px">${esc(value)}</div></div></div>`).join('')}</div>`;
 }
 
 function shortList(m, L, n) {
@@ -309,7 +322,7 @@ function gaps(m, L, n) {
 function flag(m, L) {
   if (!m.incidentLine) return '';
   const s = L.s;
-  return `<div class="flag" style="font-size:${s.body}px;padding:${s.pad * 0.8}px ${s.pad}px"><span>🚩&#160;${esc(m.incidentLine)}</span></div>`;
+  return `<div class="flag" style="font-size:${s.body}px;padding:${s.pad * 0.5}px ${s.pad}px"><span>▲&#160;${esc(m.incidentLine)}</span></div>`;
 }
 
 function chips(m, L) {
@@ -322,7 +335,7 @@ function chips(m, L) {
 function footer(m, L) {
   const s = L.s;
   const right = `Verified ${esc(m.sourceDate)} · CC BY 4.0<br/>Not legal advice${m.siblings ? ` · ${esc(m.siblings)}` : ''}`;
-  return `<div class="foot" style="padding:${s.pad * 1.1}px ${L.edge}px;font-size:${s.small}px"><div class="l"><b style="font-size:${s.small + 3}px">Privacy<span style="color:#F8F5F0">Watch</span></b> <span class="m">by WyrdWerk</span><div class="m u" style="font-size:${Math.min(s.small, (L.textWidth * 0.40) / Math.max(1, textWidth(`${CARD_SITE}/p/${m.id}`, 1, 400)))}px">${esc(CARD_SITE)}/p/${esc(m.id)}</div></div><div class="m r">${right}</div></div>`;
+  return `<div class="foot" style="padding:${s.pad * 1.1}px ${L.edge}px;font-size:${s.small}px"><div class="l"><b style="font-size:${s.small + 5}px">The Fine <span>Print</span></b> <span class="m">by WyrdWerk</span><div class="m u" style="font-size:${Math.min(s.small, (L.textWidth * 0.40) / Math.max(1, textWidth(`${CARD_SITE}/p/${m.id}`, 1, 400, 'mono')))}px">${esc(CARD_SITE)}/p/${esc(m.id)}</div></div><div class="m r">${right}</div></div>`;
 }
 
 function columnBody(m, L, fit, logo) {
@@ -348,7 +361,7 @@ function landscapeBody(m, L, fit, logo) {
   // column's own share of the line box left below the columns.
   const room = L.bodyHeight - Math.max(mz.head, s.logo) - s.space - s.body - 4 - 21;
   // The short version always shows; the warnings and the incident line give way.
-  // The flag keeps its 🚩 on the first line, so it gets a little less width.
+  // The flag keeps its ▲ on the first line, so it gets a little less width.
   const flagBoxH = m.incidentLine ? lines(m.incidentLine, s.body, colW - s.pad * 2 - s.body * 1.6, 600) * s.body * 1.36 + s.pad * 1.6 + 2 + s.space : 0;
   const warnH = (n) => (n ? s.small * 1.35 + 8 + m.gaps.slice(0, n).reduce((h, g) => h + Math.max(lines(g.topic, s.body, colW - s.body * 5, 400), 1) * s.body * 1.36 + s.body * 0.45, 0) + (m.gaps.length > n ? s.small * 1.45 : 0) : 0);
   let n = Math.min(L.short, m.short.length);
@@ -374,11 +387,11 @@ function landscapeBody(m, L, fit, logo) {
 
 const LAYOUTS = {
   portrait: { cols: 2, short: 4, gaps: 4, chips: true, chipsHeading: false, edge: 56,
-    s: { logo: 88, name: 48, small: 18, body: 24, badge: 25, pad: 18, gap: 18, space: 18 }, body: columnBody },
+    s: { logo: 88, name: 48, small: 18, body: 24, badge: 20, pad: 18, gap: 18, space: 18 }, body: columnBody },
   landscape: { cols: 1, short: 2, gaps: 2, chips: false, chipsHeading: false, edge: 44,
-    s: { logo: 64, name: 38, small: 15, body: 20, badge: 21, pad: 13, gap: 14, space: 14 }, body: landscapeBody },
+    s: { logo: 64, name: 38, small: 15, body: 20, badge: 17, pad: 13, gap: 14, space: 14 }, body: landscapeBody },
   a4: { cols: 2, short: 4, gaps: 8, chips: true, chipsHeading: true, edge: 44,
-    s: { logo: 60, name: 32, small: 13, body: 16.5, badge: 17, pad: 13, gap: 13, space: 13 }, body: columnBody },
+    s: { logo: 60, name: 32, small: 13, body: 16.5, badge: 14, pad: 13, gap: 13, space: 13 }, body: columnBody },
 };
 
 // Page budget: the footer keeps its own band at the bottom, the body gets the
@@ -388,9 +401,9 @@ function layoutFor(shape) {
   const { width, height } = SHAPES[shape];
   const edge = base.edge;
   const textWidth = width - edge * 2;
-  const L = { ...base, width, height, textWidth, headWidth: textWidth - base.s.logo - 16 - base.s.badge * 7 };
+  const L = { ...base, width, height, textWidth, headWidth: textWidth - base.s.logo - 16 - stampWidth('Unverified', base.s.badge) - 16 };
   L.tileWidth = (textWidth - (base.cols - 1) * base.s.gap) / base.cols - base.s.pad * 2 - base.s.small * 0.75 - 10;
-  L.footerH = Math.ceil(base.s.small * 1.4 * 2 + base.s.pad * 2.2);
+  L.footerH = Math.ceil((base.s.small + 5) * 1.4 + base.s.small * 1.4 + base.s.pad * 2.2);
   L.bodyHeight = height - L.footerH - edge * 1.8 - base.s.space;
   if (shape === 'landscape') L.bodyHeight = height - edge * 0.9 - base.s.space;
   return L;
@@ -425,25 +438,23 @@ ${footer(m, L)}${overflow}
 // The SVG the page draws onto a canvas for the PNG download. Chrome taints a
 // canvas for any SVG that contains a foreignObject, so this is the same card
 // built from SVG primitives and <text>, line-wrapped with the same estimates.
-const FONT_STACK = 'system-ui, -apple-system, Segoe UI, Roboto, sans-serif';
-
-function textWidth(text, size, weight) {
-  return [...text].reduce((w, ch) => w + charWidth(ch, size, weight), 0);
+function textWidth(text, size, weight, family = 'sans') {
+  return [...text].reduce((w, ch) => w + charWidth(ch, size, weight, family), 0);
 }
 
 // Same greedy wrap as the browser: words keep their spaces; a word wider than
 // the line is broken between characters.
-function textLines(text, size, width, weight = 400) {
+function textLines(text, size, width, weight = 400, family = 'sans') {
   const out = [];
   let line = '';
   const push = () => { if (line) out.push(line); line = ''; };
   for (const word of String(text).split(/\s+/).filter(Boolean)) {
     const next = line ? `${line} ${word}` : word;
-    if (textWidth(next, size, weight) <= width) { line = next; continue; }
+    if (textWidth(next, size, weight, family) <= width) { line = next; continue; }
     push();
     let piece = '';
     for (const ch of word) {
-      if (piece && textWidth(piece + ch, size, weight) > width) { out.push(piece); piece = ''; }
+      if (piece && textWidth(piece + ch, size, weight, family) > width) { out.push(piece); piece = ''; }
       piece += ch;
     }
     line = piece;
@@ -460,9 +471,12 @@ function chipWidth(text, size) {
   return textWidth(text, size, 400) + size * 1.4 + size * 0.6;
 }
 
-function svgText(x, y, text, { size, weight = 400, fill = '#0D1725', anchor = 'start', spacing } = {}) {
-  const extra = spacing ? ` letter-spacing="${spacing}"` : '';
-  return `<text x="${fmt(x)}" y="${fmt(y)}" font-family="${FONT_STACK}" font-size="${fmt(size)}" font-weight="${weight}" fill="${fill}"${anchor !== 'start' ? ` text-anchor="${anchor}"` : ''}${extra}>${esc(text)}</text>`;
+const FAMILY = { sans: SANS, serif: SERIF, mono: MONO };
+
+// Mono text gets the letter spacing of the site's labels.
+function svgText(x, y, text, { size, weight = 400, fill = C.ink, anchor = 'start', spacing, family = 'sans' } = {}) {
+  const extra = family === 'mono' ? ` letter-spacing="${fmt(spacing ?? size * 0.08)}"` : (spacing ? ` letter-spacing="${spacing}"` : '');
+  return `<text x="${fmt(x)}" y="${fmt(y)}" font-family="${FAMILY[family]}" font-size="${fmt(size)}" font-weight="${weight}" fill="${fill}"${anchor !== 'start' ? ` text-anchor="${anchor}"` : ''}${extra}>${esc(text)}</text>`;
 }
 
 export function renderPrintCard(row, shape, options = {}) {
@@ -470,33 +484,51 @@ export function renderPrintCard(row, shape, options = {}) {
   const { L, m } = fitCard(row, shape, options);
   const s = L.s;
   const { width: W, height: H } = L;
-  const parts = [`<rect x="0" y="0" width="${W}" height="${H}" fill="#F8F5F0"/>`];
+  const parts = [`<rect x="0" y="0" width="${W}" height="${H}" fill="${C.paper}"/>`];
+  const footH = L.footerH;
+  const footY = H - footH;
+  parts.push(`<rect x="0" y="${footY}" width="${W}" height="${footH}" fill="${C.paper}"/>`);
 
   const logo = options.printLogo ?? '';
-  if (logo) parts.push(`<image href="${esc(logo)}" x="${fmt(L.edge * 0.9)}" y="${fmt(L.edge * 0.9)}" width="${s.logo}" height="${s.logo}"/>`);
+  if (logo) {
+    parts.push(`<rect x="${fmt(L.edge)}" y="${fmt(L.edge * 0.9)}" width="${s.logo}" height="${s.logo}" rx="10" fill="#fff" stroke="${C.rule}"/>`);
+    parts.push(`<image href="${esc(logo)}" x="${fmt(L.edge + 1)}" y="${fmt(L.edge * 0.9 + 1)}" width="${s.logo - 2}" height="${s.logo - 2}"/>`);
+  }
 
   const header = (x, y, avail) => {
-    const nameLines = textLines(`${m.name}${m.incident ? ' 🚩' : ''}`, s.name, avail, 700).slice(0, 2);
-    const badge = RATING[m.rating] ? BADGE[m.rating] : BADGE.unverified;
-    const badgeLabel = m.ratingLabel;
-    const badgeW = badgeLabel.length * s.badge * 0.56 + s.badge * 2.4;
+    // Rating stamp on the right, with the incident marker under it.
+    const ink = INK[m.rating] ?? INK.unverified;
+    const label = m.ratingLabel.toUpperCase();
+    const badgeW = stampWidth(label, s.badge);
+    const badgeH = s.badge * 2;
+    const incH = m.incident ? s.small * 1.6 : 0;
     const badgeX = L.edge + L.textWidth - badgeW;
-    const badgeY = y + s.logo / 2 - s.badge * 0.85;
-    parts.push(`<rect x="${fmt(badgeX)}" y="${fmt(badgeY)}" width="${fmt(badgeW)}" height="${fmt(s.badge * 1.7)}" rx="${fmt(s.badge * 0.85)}" fill="${badge.bg}"/>`);
-    parts.push(`<circle cx="${fmt(badgeX + s.badge * 0.85)}" cy="${fmt(badgeY + s.badge * 0.85)}" r="${fmt(s.badge * 0.25)}" fill="${badge.fg}"/>`);
-    parts.push(svgText(badgeX + s.badge * 1.45, badgeY + s.badge * 1.15, badgeLabel, { size: s.badge, weight: 700, fill: badge.fg }));
-    nameLines.forEach((line, i) => parts.push(svgText(x, y + s.name * 1.02 + i * s.name * 1.08, line, { size: s.name, weight: 700 })));
-    const subY = y + s.name * 1.02 + nameLines.length * s.name * 1.08 + 2;
-    parts.push(svgText(x, subY, `${m.surface} · ${m.category}`, { size: s.small + 2, fill: '#486680' }));
-    return Math.max(s.logo, nameLines.length * s.name * 1.08 + (s.small + 2) * 1.4 + 10);
+    const badgeY = y + Math.max(0, (s.logo - badgeH - incH) / 2);
+    parts.push(`<rect x="${fmt(badgeX)}" y="${fmt(badgeY)}" width="${fmt(badgeW)}" height="${fmt(badgeH)}" rx="5" fill="none" stroke="${ink}" stroke-width="2.5"/>`);
+    parts.push(svgText(badgeX + badgeW / 2, badgeY + s.badge * 1.36, label, { size: s.badge, weight: 600, fill: ink, family: 'mono', anchor: 'middle' }));
+    if (m.incident) parts.push(svgText(L.edge + L.textWidth, badgeY + badgeH + s.small * 1.35, '▲ INCIDENT', { size: s.small, weight: 600, fill: C.red, family: 'mono', anchor: 'end' }));
+    const nameLines = textLines(m.name, s.name, Math.min(avail, badgeX - 16 - x), 800, 'serif').slice(0, 2);
+    nameLines.forEach((line, i) => parts.push(svgText(x, y + s.name * 1.0 + i * s.name * 1.08, line, { size: s.name, weight: 800, family: 'serif', spacing: fmt(-s.name * 0.02) })));
+    const subY = y + s.name * 1.0 + (nameLines.length - 1) * s.name * 1.08 + s.small * 1.4 + 6;
+    // A long product line shrinks to fit, down to three quarters size, then ends in an ellipsis.
+    const subText = `${m.surface} · ${m.category}`.toUpperCase();
+    const subW = Math.min(avail, badgeX - 16 - x);
+    const subSize = Math.max(s.small * 0.75, Math.min(s.small, subW / textWidth(subText, 1, 500, 'mono')));
+    const subLines = textLines(subText, subSize, subW, 500, 'mono');
+    const sub = subLines.length > 1 ? textLines(subText, subSize, subW - subSize, 500, 'mono')[0].replace(/[\s·,(–-]+$/, '') + '…' : subLines[0];
+    parts.push(svgText(x, subY, sub, { size: subSize, weight: 500, fill: C.muted, family: 'mono' }));
+    const h = Math.max(s.logo, badgeY - y + badgeH + incH, subY - y + s.small * 0.35) + ruleGap(s);
+    parts.push(`<rect x="${fmt(L.edge)}" y="${fmt(y + h)}" width="${fmt(L.textWidth)}" height="2" fill="${C.ink}"/>`);
+    return h + 2;
   };
 
   const drawTile = (x, y, w, h, [label, value, tone], rowH = tileH) => {
-    parts.push(`<rect x="${fmt(x)}" y="${fmt(y)}" width="${fmt(w)}" height="${fmt(h)}" rx="12" fill="#fff" stroke="#E0D6CA"/>`);
-    const r = s.small * 0.375;
-    parts.push(`<circle cx="${fmt(x + s.pad + r)}" cy="${fmt(y + s.pad + s.small * 0.6 + r)}" r="${fmt(r)}" fill="${TONE[tone] ?? TONE.neutral}"/>`);
-    const tx = x + s.pad + s.small * 0.75 + 10;
-    parts.push(svgText(tx, y + s.pad + s.small * 1.05, label, { size: s.small, weight: 600, fill: '#486680' }));
+    // A rule across the top instead of a box, like the brief page's spec rows.
+    parts.push(`<rect x="${fmt(x)}" y="${fmt(y)}" width="${fmt(w)}" height="1.5" fill="${C.ink}"/>`);
+    const r = s.small * 0.33;
+    parts.push(`<circle cx="${fmt(x + r)}" cy="${fmt(y + s.pad + s.small * 0.62)}" r="${fmt(r)}" fill="${TONE[tone] ?? TONE.neutral}"/>`);
+    const tx = x + s.small * 0.75 + 10;
+    parts.push(svgText(tx, y + s.pad + s.small * 0.95, label.toUpperCase(), { size: s.small, weight: 500, fill: C.muted, family: 'mono' }));
     // A squeezed row shrinks its text a little rather than spilling into the footer.
     const size = Math.min(s.body, (rowH - s.pad * 2 - s.small * 1.35 - 6) / 1.25 / Math.max(1, textLines(value, s.body, w - s.pad * 2 - s.small * 0.75 - 20, 600).length));
     textLines(value, size, w - s.pad * 2 - s.small * 0.75 - 20, 600).forEach((line, i) =>
@@ -514,7 +546,7 @@ export function renderPrintCard(row, shape, options = {}) {
   };
 
   const heading = (x, y, text) => {
-    parts.push(svgText(x, y + s.small * 1.0, text.toUpperCase(), { size: s.small, weight: 700, fill: '#1E6E8E', spacing: fmt(s.small * 0.06) }));
+    parts.push(svgText(x, y + s.small * 1.0, text.toUpperCase(), { size: s.small, weight: 600, fill: C.accent, family: 'mono' }));
     return s.small * 1.35;
   };
 
@@ -524,8 +556,8 @@ export function renderPrintCard(row, shape, options = {}) {
     for (const point of m.short.slice(0, n)) {
       let lines = textLines(point, s.body, width - s.body * 1.05);
       if (lines.length > maxLines) lines = [...lines.slice(0, maxLines), `${lines[maxLines - 1].replace(/[\s,;:–-]+$/, '')}…`];
-      parts.push(`<circle cx="${fmt(x + s.body * 0.3)}" cy="${fmt(cursor + s.body * 0.62)}" r="${fmt(s.body * 0.18)}" fill="#1E6E8E"/>`);
-      lines.forEach((line, i) => parts.push(svgText(x + s.body * 1.05, cursor + s.body * 1.1 + i * s.body * 1.35, line, { size: s.body })));
+      parts.push(`<rect x="${fmt(x + s.body * 0.12)}" y="${fmt(cursor + s.body * 0.48)}" width="${fmt(s.body * 0.34)}" height="${fmt(s.body * 0.34)}" fill="${C.accent}"/>`);
+      lines.forEach((line, i) => parts.push(svgText(x + s.body * 1.05, cursor + s.body * 1.1 + i * s.body * 1.35, line, { size: s.body, fill: C.text })));
       cursor += lines.length * s.body * 1.35 + s.body * 0.4;
     }
     return cursor - y;
@@ -536,18 +568,18 @@ export function renderPrintCard(row, shape, options = {}) {
     let cursor = y;
     cursor += heading(x, cursor, 'Watch out for') + 8;
     for (const g of m.gaps.slice(0, n)) {
-      const label = g.label;
-      const tagW = textWidth(label, s.small - 1, 700) + 26;
-      parts.push(`<rect x="${fmt(x)}" y="${fmt(cursor + 1)}" width="${fmt(tagW)}" height="${fmt((s.small - 1) * 1.3 + 2)}" rx="6" fill="#EDE6DC"/>`);
-      parts.push(svgText(x + 10, cursor + (s.small - 1) * 1.1 + 1, label, { size: s.small - 1, weight: 700, fill: '#486680' }));
+      const label = g.label.toUpperCase();
+      const tagW = textWidth(label, s.small - 1, 600, 'mono') + 14;
+      parts.push(`<rect x="${fmt(x)}" y="${fmt(cursor + 1)}" width="${fmt(tagW)}" height="${fmt((s.small - 1) * 1.3 + 4)}" rx="3" fill="none" stroke="${C.tag}"/>`);
+      parts.push(svgText(x + 7, cursor + (s.small - 1) * 1.1 + 2, label, { size: s.small - 1, weight: 600, family: 'mono' }));
       const lines = textLines(g.topic, s.body, L.textWidth - tagW - 16);
-      lines.forEach((line, i) => parts.push(svgText(x + tagW + 16, cursor + s.body * 1.05 + i * s.body * 1.3, line, { size: s.body })));
+      lines.forEach((line, i) => parts.push(svgText(x + tagW + 16, cursor + s.body * 1.05 + i * s.body * 1.3, line, { size: s.body, fill: C.text })));
 
       cursor += Math.max(lines.length * s.body * 1.3, 1) + s.body * 0.45;
     }
     const more = m.gaps.length - Math.min(n, m.gaps.length);
     if (more > 0) {
-      parts.push(svgText(x, cursor + s.small * 0.9, `+ ${more} more in the full dossier`, { size: s.small, fill: '#486680' }));
+      parts.push(svgText(x, cursor + s.small * 0.9, `+ ${more} more in the full dossier`, { size: s.small, fill: C.muted }));
       cursor += s.small * 1.45;
     }
     return cursor - y;
@@ -555,10 +587,10 @@ export function renderPrintCard(row, shape, options = {}) {
 
   const flag = (x, y, width = L.textWidth) => {
     if (!m.incidentLine) return 0;
-    const lines = textLines(m.incidentLine, s.body, width - s.pad * 2 - s.body * 1.6, 600);
-    const h = lines.length * s.body * 1.3 + s.pad * 1.6 + 2;
-    parts.push(`<rect x="${fmt(x)}" y="${fmt(y)}" width="${fmt(width)}" height="${fmt(h)}" rx="10" fill="#fff1f2" stroke="#fecdd3"/>`);
-    lines.forEach((line, i) => parts.push(svgText(x + s.pad, y + s.pad * 0.8 + s.body * 1.05 + i * s.body * 1.3, line, { size: s.body, weight: 600, fill: '#9f1239' })));
+    const lines = textLines(`▲ ${m.incidentLine}`, s.body, width - s.pad * 2 - s.body * 1.6, 600);
+    const h = lines.length * s.body * 1.3 + s.pad + 2;
+    parts.push(`<rect x="${fmt(x)}" y="${fmt(y)}" width="4" height="${fmt(h)}" fill="${C.red}"/>`);
+    lines.forEach((line, i) => parts.push(svgText(x + s.pad, y + s.pad * 0.5 + s.body * 1.05 + i * s.body * 1.3, line, { size: s.body, weight: 600, fill: C.red })));
     return h;
   };
 
@@ -576,30 +608,27 @@ export function renderPrintCard(row, shape, options = {}) {
       const w = chipWidth(c, s.small);
       if (cx > x && cx + w > x + L.textWidth) { row += 1; cx = x; }
       const cy = cursor + row * (h + gap);
-      parts.push(`<rect x="${fmt(cx)}" y="${fmt(cy)}" width="${fmt(w)}" height="${fmt(h)}" rx="${fmt(h / 2)}" fill="#fff" stroke="#E0D6CA"/>`);
-      parts.push(svgText(cx + s.small * 0.7, cy + s.small * 1.08, c, { size: s.small }));
+      parts.push(`<rect x="${fmt(cx)}" y="${fmt(cy)}" width="${fmt(w)}" height="${fmt(h)}" rx="4" fill="none" stroke="${C.rule}"/>`);
+      parts.push(svgText(cx + s.small * 0.7, cy + s.small * 1.08, c, { size: s.small, fill: C.text }));
       cx += w + gap;
     }
     if (dry) parts.length = mark;
     return cursor - y + (row + 1) * (h + gap) - gap;
   };
 
-  const footH = L.footerH;
-  const footY = H - footH;
-  parts.push(`<rect x="0" y="${footY}" width="${W}" height="${footH}" fill="#0D1725"/>`);
+  // Footer: an ink rule, the wordmark with "Print" in the accent, and the facts.
+  parts.push(`<rect x="0" y="${footY}" width="${W}" height="2" fill="${C.ink}"/>`);
   const footBase = footY + s.pad * 1.1;
-  const brandSize = s.small + 3;
-  const privacyW = 7 * brandSize * 0.68;
-  const watchW = 5 * brandSize * 0.72;
-  parts.push(svgText(L.edge, footBase + brandSize * 1.0, 'Privacy', { size: brandSize, weight: 700, fill: '#4BA3C3' }));
-  parts.push(svgText(L.edge + privacyW, footBase + brandSize * 1.0, 'Watch', { size: brandSize, weight: 700, fill: '#F8F5F0' }));
-  parts.push(svgText(L.edge + privacyW + watchW + 10, footBase + brandSize * 1.0, 'by WyrdWerk', { size: s.small, fill: '#9BB3C4' }));
+  const brandSize = s.small + 5;
+  const brandY = footBase + brandSize * 1.0;
+  // One text run, so "by WyrdWerk" follows the wordmark in whatever font draws it.
+  parts.push(`<text x="${fmt(L.edge)}" y="${fmt(brandY)}" font-family="${SERIF}" font-size="${fmt(brandSize)}" font-weight="800" fill="${C.ink}">The Fine <tspan fill="${C.accent}">Print</tspan><tspan font-family="${SANS}" font-size="${fmt(s.small)}" font-weight="400" fill="${C.muted}"> by WyrdWerk</tspan></text>`);
   // Keep the whole watermark: shrink the URL line if the ID is long.
   const url = `${CARD_SITE}/p/${m.id}`;
-  const urlSize = Math.min(s.small, (L.textWidth * 0.36) / Math.max(1, textWidth(url, 1, 400)));
-  parts.push(svgText(L.edge, footBase + (s.small + 3) * 1.0 + s.small * 1.4, url, { size: urlSize, fill: '#9BB3C4' }));
-  parts.push(svgText(W - L.edge, footBase + s.small * 1.0, `Verified ${m.sourceDate} · CC BY 4.0`, { size: s.small, fill: '#9BB3C4', anchor: 'end' }));
-  parts.push(svgText(W - L.edge, footBase + s.small * 1.0 + s.small * 1.4, `Not legal advice${m.siblings ? ` · ${m.siblings}` : ''}`, { size: s.small, fill: '#9BB3C4', anchor: 'end' }));
+  const urlSize = Math.min(s.small, (L.textWidth * 0.40) / Math.max(1, textWidth(url, 1, 500, 'mono')));
+  parts.push(svgText(L.edge, brandY + s.small * 1.45, url, { size: urlSize, weight: 500, fill: C.accent, family: 'mono', spacing: 0.01 }));
+  parts.push(svgText(W - L.edge, brandY - brandSize * 0.15, `Verified ${m.sourceDate} · CC BY 4.0`, { size: s.small, fill: C.muted, anchor: 'end' }));
+  parts.push(svgText(W - L.edge, brandY + s.small * 1.45, `Not legal advice${m.siblings ? ` · ${m.siblings}` : ''}`, { size: s.small, fill: C.muted, anchor: 'end' }));
 
   const left = L.edge;
   const top = L.edge * 0.9;

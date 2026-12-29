@@ -888,11 +888,35 @@ export const CARD_JS = (id) => `<script>
       canvas.height = img.naturalHeight * 2;
       var ctx = canvas.getContext('2d');
       if (!ctx) { reject(new Error('no 2d context')); return; }
-      ctx.fillStyle = '#F8F5F0';
+      ctx.fillStyle = '#FBFAF7';
       ctx.fillRect(0, 0, canvas.width, canvas.height);
       ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
       try { canvas.toBlob(function (blob) { blob ? resolve(blob) : reject(new Error('toBlob failed')); }, 'image/png'); }
       catch (err) { reject(err); }
+    }).catch(function () { return svgBlob; });
+  }
+
+  // The page's CSP allows data: images but not blob: ones, so files become data URLs.
+  function dataUrl(blob) {
+    return new Promise(function (resolve, reject) {
+      var reader = new FileReader();
+      reader.onload = function () { resolve(reader.result); };
+      reader.onerror = reject;
+      reader.readAsDataURL(blob);
+    });
+  }
+
+  // An SVG drawn as an image loads no other files, so the print card's logo is
+  // fetched here and written into the SVG as a data URL. Without it the card
+  // still downloads, just without the logo.
+  function inlineLogo(svgBlob) {
+    return svgBlob.text().then(function (text) {
+      var m = text.match(/<image href="(\\/cards\\/[^"]+\\.png)"/);
+      if (!m) return svgBlob;
+      return fetch(m[1], { credentials: 'same-origin' })
+        .then(function (res) { if (!res.ok) throw new Error('HTTP ' + res.status); return res.blob(); })
+        .then(dataUrl)
+        .then(function (href) { return new Blob([text.replace(m[0], '<image href="' + href + '"')], { type: 'image/svg+xml' }); });
     }).catch(function () { return svgBlob; });
   }
 
@@ -903,21 +927,18 @@ export const CARD_JS = (id) => `<script>
     var share = '/cards/' + id + '-' + shape + '.svg';
     toggle.setAttribute('aria-busy', 'true');
     fetch('/cards/' + id + '-' + shape + '-print.svg', { credentials: 'same-origin' })
-      .then(function (res) { if (res.ok) return res.blob(); return fetch(share, { credentials: 'same-origin' }).then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.blob(); }); })
+      .then(function (res) { if (res.ok) return res.blob().then(inlineLogo); return fetch(share, { credentials: 'same-origin' }).then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.blob(); }); })
       .then(function (svgBlob) {
-        var url = URL.createObjectURL(svgBlob);
-        var img = new Image();
-        img.onload = function () {
-          toPng(img, svgBlob).then(function (blob) {
-            URL.revokeObjectURL(url);
-            save(blob, base + (blob.type === 'image/png' ? '.png' : '.svg'));
-          });
-        };
-        img.onerror = function () {
-          URL.revokeObjectURL(url);
-          save(svgBlob, base + '.svg');
-        };
-        img.src = url;
+        return dataUrl(svgBlob).then(function (url) {
+          var img = new Image();
+          img.onload = function () {
+            toPng(img, svgBlob).then(function (blob) {
+              save(blob, base + (blob.type === 'image/png' ? '.png' : '.svg'));
+            });
+          };
+          img.onerror = function () { save(svgBlob, base + '.svg'); };
+          img.src = url;
+        });
       })
       .catch(function () { window.location.href = share; })
       .then(function () { toggle.removeAttribute('aria-busy'); });
