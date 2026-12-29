@@ -1,7 +1,7 @@
 {
   "providerId": "opencode-zen",
-  "lastUpdated": "2026-12-10",
-  "summary": "The surface recorded as OpenCode Zen has been renamed in live docs to Console models or OpenCode Models, and its privacy page now states a US and EU hosting footprint with a provider-level zero-retention and no-training baseline. That baseline has broad exceptions: several free endpoints retain or use prompts to improve models, NVIDIA endpoints log sessions, and OpenAI, Anthropic, Google, xAI, Mistral, and batch relays have separate retention windows. The Terms also reserve an Anomaly-side right to use unpaid-account Content to improve its Services, which is distinct from provider model training but is not contractually displaced by the docs; Caution remains appropriate.",
+  "lastUpdated": "2026-12-29",
+  "summary": "The surface recorded as OpenCode Zen has been renamed in live docs to Console models or OpenCode Models, and its privacy page states a US and EU hosting footprint with a provider-level zero-retention and no-training baseline. That baseline has broad exceptions: several free endpoints retain or use prompts to improve models, NVIDIA endpoints log sessions, Muse Ember 1.1 and SubQ Savant 1.5/1.4 keep data for 30 days, Seedream 5.5 is not eligible for ZDR, and OpenAI, Anthropic, Google, xAI, Mistral, and batch relays have separate retention windows. The Terms also reserve an Anomaly-side right to use unpaid-account Content to improve its Services, which is distinct from provider model training but is not contractually displaced by the docs; Caution remains appropriate.",
   "keyPoints": [
     "The models page says providers do not train on data, except free endpoints and NVIDIA's free endpoints.",
     "Zero retention is the stated provider baseline, but OpenAI, Anthropic and xAI keep 30 days and Google up to 55 days.",
@@ -23,7 +23,7 @@
       "role": "terms",
       "fetchMethod": "native-md",
       "effectiveDate": "2026-11-25",
-      "retrieved": "2026-12-10",
+      "retrieved": "2026-12-29",
       "status": "active",
       "notes": "Fetched via /legal/terms-of-service.md. Covers the hosted inference product; unpaid accounts may have Content used to develop and improve Services, except Connected Service data."
     },
@@ -33,7 +33,7 @@
       "role": "privacy",
       "fetchMethod": "native-md",
       "effectiveDate": "2026-12-01",
-      "retrieved": "2026-12-10",
+      "retrieved": "2026-12-29",
       "status": "active",
       "notes": "Text last changed Nov 30, 2026. Prompt pass-through, 30-day hosted-agent sessions, analytics retention, and the service-provider disclosure categories."
     },
@@ -42,16 +42,16 @@
       "url": "https://opencode.ai/docs/console/models",
       "role": "catalog",
       "fetchMethod": "native-md",
-      "retrieved": "2026-12-10",
+      "retrieved": "2026-12-29",
       "status": "active",
-      "notes": "Fetched via /docs/console/models.md. Current canonical successor to /docs/zen; contains US and EU hosting claim, provider ZDR baseline, free-model exceptions, upstream API retention notes, and batch caveat."
+      "notes": "Fetched via /docs/console/models.md. Current canonical successor to /docs/zen; contains US and EU hosting claim, provider ZDR baseline, free-model exceptions (including Big Pickle, Tidepool, Iceman, Flint), Muse Ember 1.1 and SubQ Savant 1.5/1.4 at 30 days, Seedream 5.5 not eligible for ZDR, upstream API retention notes, and batch caveat."
     },
     {
       "title": "OpenCode site index",
       "url": "https://opencode.ai/llms.txt",
       "role": "catalog",
       "fetchMethod": "native-md",
-      "retrieved": "2026-12-10",
+      "retrieved": "2026-12-29",
       "status": "active",
       "notes": "Names Console models as the models served by OpenCode Models; no page on the live site index uses the Zen name."
     },
@@ -60,7 +60,7 @@
       "url": "https://opencode.ai/inference/v1/models",
       "role": "catalog",
       "fetchMethod": "html",
-      "retrieved": "2026-12-10",
+      "retrieved": "2026-12-29",
       "status": "active",
       "notes": "Public JSON catalog with canonical_id values that attribute most Console models to upstream labs; stealth free models are unattributed."
     },
@@ -69,7 +69,7 @@
       "url": "https://opencode.ai/docs/console/api/batches",
       "role": "retention",
       "fetchMethod": "native-md",
-      "retrieved": "2026-12-10",
+      "retrieved": "2026-12-29",
       "status": "active",
       "notes": "Fetched via /docs/console/api/batches.md. Provider-side batch retention of 29 to about 30 days, non-ZDR status, and 403 for compliance workspaces."
     },
@@ -78,7 +78,7 @@
       "url": "https://opencode.ai/console/enterprise",
       "role": "other",
       "fetchMethod": "native-md",
-      "retrieved": "2026-12-10",
+      "retrieved": "2026-12-29",
       "status": "active",
       "notes": "Fetched via /console/enterprise.md. Says per-model terms are in docs and owners choose whether models may train on requests."
     },
@@ -87,7 +87,7 @@
       "url": "https://trust.opencode.ai/",
       "role": "subprocessors",
       "fetchMethod": "browser",
-      "retrieved": "2026-12-10",
+      "retrieved": "2026-12-29",
       "status": "active",
       "notes": "Rendered the Subprocessors tab in Chromium. Four vendors are public; DPA, SOC 2 Type 2, and pentest documents are NDA-gated."
     },
@@ -96,7 +96,7 @@
       "url": "https://developers.openai.com/api/docs/guides/your-data",
       "role": "retention",
       "fetchMethod": "native-md",
-      "retrieved": "2026-12-10",
+      "retrieved": "2026-12-29",
       "status": "active",
       "notes": "Fetched via /api/docs/guides/your-data.md. Default 30-day abuse-monitoring logs; approved ZDR or Modified Abuse Monitoring is a separate control."
     },
@@ -105,7 +105,7 @@
       "url": "https://platform.claude.com/docs/en/manage-claude/api-and-data-retention",
       "role": "retention",
       "fetchMethod": "native-md",
-      "retrieved": "2026-12-10",
+      "retrieved": "2026-12-29",
       "status": "active",
       "notes": "Fetched via .md endpoint. 30-day ordinary API retention, three data-handling arrangements, and no training without express permission."
     },
@@ -114,7 +114,7 @@
       "url": "https://aistudio.google.com/docs/usage-policies",
       "role": "retention",
       "fetchMethod": "native-md",
-      "retrieved": "2026-12-10",
+      "retrieved": "2026-12-29",
       "status": "active",
       "notes": "Fetched via /docs/usage-policies.md. Confirms 55-day prompt, context, and output retention for abuse monitoring; logs are not used for general model training."
     },
@@ -123,7 +123,7 @@
       "url": "https://docs.grok.com/developers/faq/security",
       "role": "zdr",
       "fetchMethod": "native-md",
-      "retrieved": "2026-12-10",
+      "retrieved": "2026-12-29",
       "status": "active",
       "notes": "Fetched via .md endpoint. Default retention is 30 days and ZDR is team-wide, self-serve where available."
     },
@@ -132,7 +132,7 @@
       "url": "https://docs.mistral.ai/admin/monitor-comply/zero-data-retention",
       "role": "zdr",
       "fetchMethod": "native-md",
-      "retrieved": "2026-12-10",
+      "retrieved": "2026-12-29",
       "status": "active",
       "notes": "Fetched via the native llms.txt endpoint. ZDR requires approval and covers supported stateless API calls, not batches or stateful products."
     },
@@ -141,7 +141,7 @@
       "url": "https://assets.ngc.nvidia.com/products/api-catalog/legal/NVIDIA%20API%20Trial%20Terms%20of%20Service.pdf",
       "role": "terms",
       "fetchMethod": "keenable",
-      "retrieved": "2026-12-10",
+      "retrieved": "2026-12-29",
       "status": "active",
       "notes": "PDF fetched through Executor Keenable. Section 3.3 licenses logging of session data and User Content for NVIDIA product and model improvement."
     },
@@ -150,7 +150,7 @@
       "url": "https://dev.meta.ai/docs/pricing-rate-limits",
       "role": "terms",
       "fetchMethod": "native-md",
-      "retrieved": "2026-12-10",
+      "retrieved": "2026-12-29",
       "status": "active",
       "notes": "Fetched via .md endpoint. Contributor mode explicitly trains future Meta models; Standard mode does not."
     },
@@ -159,7 +159,7 @@
       "url": "https://reflection.ai/legal/commercial-terms-of-service",
       "role": "terms",
       "fetchMethod": "html",
-      "retrieved": "2026-12-10",
+      "retrieved": "2026-12-29",
       "status": "active",
       "notes": "Standard Services do not train on Content; Discounted Services permit training, with 30-day retention and two-year flagged-content retention."
     }
@@ -177,22 +177,22 @@
     },
     {
       "label": "Free endpoints that use data to improve or train models",
-      "processor": "Big Pickle, Flint 1.1 Free, Tidepool Alpha Free, Seaglass Alpha Free, and Iceman Free",
-      "training": "Collected data may be used to improve the model; several entries say data is retained and used during the free period",
-      "retention": "No single interval; Flint 1.1 Free is 30 days and the other entries do not state a duration",
+      "processor": "Big Pickle, Flint 1.1 Free, Tidepool Alpha Free, and Iceman Free",
+      "training": "Collected data may be used to improve the model; Tidepool and Iceman say data is retained and used during the free period",
+      "retention": "Flint 1.1 Free is 30 days; the other entries do not state a duration",
       "zdr": "Not documented for these entries",
       "hipaa": "Not documented",
       "notes": "These are free for a limited time and are presented as exceptions to the baseline no-training claim.",
       "sourceUrl": "https://opencode.ai/docs/console/models"
     },
     {
-      "label": "Muse Ember 1.1 Free and SubQ Savant 1.4 Free",
+      "label": "Muse Ember 1.1 / 1.1 Free and SubQ Savant 1.5/1.4 Free",
       "processor": "Meta and SubQuadratic",
       "training": "Not used for model training",
-      "retention": "Muse Ember 30 days; SubQ requests are retained and may be reviewed for misuse, with no duration stated",
+      "retention": "Muse Ember 30 days; SubQ Savant 30 days, with content flagged for safety review possibly kept longer",
       "zdr": "Neither entry is marked ZDR",
       "hipaa": "Not documented",
-      "notes": "Meta's own pricing page confirms standard Muse Ember is not a Contributor training tier; presence on OpenCode does not imply ZDR.",
+      "notes": "Meta's geographic use policy limits Muse Ember availability; SubQ is no-training but flagged content may be retained longer. Neither entry is marked ZDR.",
       "sourceUrl": "https://opencode.ai/docs/console/models"
     },
     {
@@ -222,8 +222,18 @@
       "retention": "Up to 55 days for abuse monitoring of prompts, context, and responses",
       "zdr": "Not documented through Console",
       "hipaa": "Not documented",
-      "notes": "Google's paid API terms separately say prompts and responses are not used to improve products.",
+      "notes": "Google's paid API terms separately say prompts and responses are not used to improve products. Seat outside this row: Seedream 5.5 image requests through OpenRouter are not eligible for ZDR.",
       "sourceUrl": "https://aistudio.google.com/docs/usage-policies"
+    },
+    {
+      "label": "Seedream 5.5 image relay",
+      "processor": "OpenRouter route used by Console image models",
+      "training": "Not stated for this image endpoint",
+      "retention": "Explicitly not eligible for zero data retention; no period stated",
+      "zdr": "No — the models page says Seedream 5.5 is not eligible for zero data retention",
+      "hipaa": "Not documented",
+      "notes": "Listed as an exception in the Console models privacy section; model-page pricing notes image requests are billed per layer or resolution.",
+      "sourceUrl": "https://opencode.ai/docs/console/models"
     },
     {
       "label": "Batch API on Console models",
@@ -291,7 +301,7 @@
       "topic": "Public subprocessor list omits the model labs in the relay",
       "severity": "gap",
       "summary": "The Trust Center names four infrastructure and productivity vendors, while the catalog attributes Console models to many upstream labs. Those labs are not on the public subprocessor page, and the DPA is available only under NDA.",
-      "quote": "Third-party services that process data on our behalf.",
+      "quote": "Third parties that process data on our behalf under strict contractual safeguards.",
       "contractSource": "https://opencode.ai/legal/terms-of-service",
       "docSource": "https://trust.opencode.ai/"
     }
@@ -362,7 +372,7 @@
       "mode": "Free endpoint",
       "operator": "Meta",
       "jurisdiction": "Regions permitted by Meta's Model API geographic use policy",
-      "notes": "OpenCode lists no training but 30-day retention; Meta says standard Muse Ember is not a Contributor training tier.",
+      "notes": "OpenCode lists no training and 30-day retention; Meta says standard Muse Ember is not a Contributor training tier.",
       "sourceUrl": "https://dev.meta.ai/docs/pricing-rate-limits"
     },
     {
@@ -374,7 +384,7 @@
       "sourceUrl": "https://opencode.ai/docs/console/models"
     },
     {
-      "model": "Big Pickle, Flint 1.1 Free, Tidepool Alpha Free, Seaglass Alpha Free, and Iceman Free",
+      "model": "Big Pickle, Flint 1.1 Free, Tidepool Alpha Free, and Iceman Free",
       "mode": "Free stealth or open-weight endpoints",
       "operator": "Not attributed in the public model catalog",
       "jurisdiction": "US and EU under OpenCode's general Console hosting statement",
@@ -382,15 +392,36 @@
       "sourceUrl": "https://opencode.ai/inference/v1/models"
     },
     {
-      "model": "Jev 1.13 Free, MiMo-V2.6-Flash Free, and SubQ Savant 1.4 Free",
+      "model": "Jev 1.13 Free, MiMo-V2.6-Flash Free, SubQ Savant 1.4/1.5 Free, and EmbeddingGemma 2 preview",
       "mode": "Free endpoints",
       "operator": "Typesafe, Xiaomi, and SubQuadratic per catalog canonical IDs",
       "jurisdiction": "US and EU under OpenCode's general Console hosting statement",
-      "notes": "SubQ is no-training but requests may be reviewed for misuse; the other two entries have no specific training exception in the privacy section.",
+      "notes": "SubQ is no-training with 30-day retention and flagged-content extension; the other entries have no specific training exception in the privacy section. EmbeddingGemma 2 is a preview embedding model in the public catalog.",
       "sourceUrl": "https://opencode.ai/inference/v1/models"
     }
   ],
   "changelog": [
+    {
+      "date": "2026-12-29",
+      "title": "Console models privacy page adds Seedream 5.5 ZDR exclusion and 30-day model exceptions",
+      "summary": "The models page now marks Seedream 5.5 as not eligible for zero data retention, adds Muse Ember 1.1 / 1.1 Free and SubQ Savant 1.5/1.4 to the 30-day list with SubQ flagged content possibly kept longer, and updates the free-model roster. Terms (effective Nov 25, 2026) and Privacy Policy (effective Dec 1, 2026) are unchanged, as are the US/EU hosting statement and provider zero-retention baseline. No rating change.",
+      "sourceUrl": "https://opencode.ai/docs/console/models",
+      "comparedTo": "2026-12-10",
+      "quotes": [
+        {
+          "label": "Console models, Seedream",
+          "text": "Seedream 5.5: Not eligible for zero data retention."
+        },
+        {
+          "label": "Console models, SubQ",
+          "text": "SubQ Savant 1.5: Not used for model training. Data is retained for 30 days; content flagged for safety review may be kept longer."
+        },
+        {
+          "label": "Console models, Muse Ember",
+          "text": "Muse Ember 1.1: Not used for model training. Data is retained for 30 days."
+        }
+      ]
+    },
     {
       "date": "2026-12-10",
       "title": "Zen naming retired and Console model privacy terms expanded since September 2026",

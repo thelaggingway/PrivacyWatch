@@ -1,12 +1,12 @@
 {
   "providerId": "xai-api",
-  "lastUpdated": "2026-12-10",
-  "summary": "The API row still holds: inputs and outputs are deleted within 30 days by default, training is off, and ZDR is a team-wide self-serve toggle. Two things moved since May 2026. The contracting party is now SpaceX Super Intelligence LLC (formerly X.AI LLC), with Texas law and Wichita County venue, and the training bar gained a qualifier — 'subject to disclosures to Customer and Customer-controlled user settings' — which is how xAI sells training permission for free credits. The reissued DPA, effective September 22, 2026, states that same ZDR-only rule for Personal Data as a processing term.",
+  "lastUpdated": "2026-12-29",
+  "summary": "The API row still holds: inputs and outputs are deleted within 30 days by default, training is off, and ZDR is a team-wide self-serve toggle. Two things moved since May 2026. The contracting party is now SpaceX Super Intelligence LLC (formerly X.AI LLC), with Texas law and Wichita County venue, and the training bar gained a qualifier — 'subject to disclosures to Customer and Customer-controlled user settings' — which is how xAI sells training permission for free credits. The reissued DPA, effective September 22, 2026, states that same ZDR-only rule for Personal Data as a processing term. The live developer docs list the US regional endpoint at us.api.grok.com/v1 and require team admins to delete existing Files and Collections before the Console enables ZDR; every API response carries an x-zero-data-retention header.",
   "keyPoints": [
     "Business data, including API inputs and outputs, is not used for training; opting in earns free credits.",
-    "API inputs and outputs are auto-deleted within 30 days, and the ZDR-Enabled API is a self-serve team toggle.",
-    "On ZDR, content is deleted within an hour of inference or on delivery, with no logs or backups.",
-    "The default endpoint may route between regions; US-only processing at us.api.x.ai carries a 10% surcharge."
+    "API inputs and outputs are auto-deleted within 30 days, and the ZDR-Enabled API is a self-serve team toggle with a response header.",
+    "On ZDR, content is deleted within an hour of inference or on delivery; admins must delete existing Files and Collections first.",
+    "The default endpoint may route between regions; US-only processing at us.api.grok.com/v1 carries a 10% premium."
   ],
   "corporate": {
     "entity": "SpaceX Super Intelligence LLC (SpaceXSI; formerly X.AI LLC)",
@@ -53,7 +53,7 @@
       "fetchMethod": "native-md",
       "retrieved": "2026-12-10",
       "status": "active",
-      "notes": "Every docs page serves markdown by appending .md; docs.x.ai now redirects to docs.grok.com. Lists the features ZDR disables and the Console path to enable it."
+      "notes": "Every docs page serves markdown by appending .md; docs.x.ai now redirects to docs.grok.com. Lists the features ZDR disables and the Console path to enable it. Team admins must delete existing Files and Collections before enabling ZDR; the x-zero-data-retention response header reports status."
     },
     {
       "title": "Regional endpoints",
@@ -62,7 +62,7 @@
       "fetchMethod": "native-md",
       "retrieved": "2026-12-10",
       "status": "active",
-      "notes": "Global endpoint may route between regions; us.api.x.ai serves grok-4.7 and grok-4.6 only at a 10% premium."
+      "notes": "Global endpoint may route between regions; us.api.grok.com/v1 serves grok-4.7 and grok-4.6 only at a 10% premium."
     },
     {
       "title": "Subprocessor list",
@@ -85,7 +85,7 @@
   ],
   "matrix": [
     {
-      "label": "Standard Grok API (api.x.ai)",
+      "label": "Standard Grok API (api.grok.com)",
       "processor": "SpaceXSI (SpaceX Super Intelligence LLC)",
       "training": "Off by default; Terms bar training and new-product development 'subject to disclosures to Customer and Customer-controlled user settings'",
       "retention": "30 days auto-delete; longer or shorter only via Order Form, Documentation, in-product notices, customer self-service settings, law, or safety",
@@ -99,13 +99,13 @@
       "processor": "SpaceXSI",
       "training": "Off by default",
       "retention": "Deleted at the earlier of one hour after inference completes or delivery of the response; no logs, backups, or durable copies",
-      "zdr": "Active for every API key on the team; responses carry an x-zero-data-retention header",
+      "zdr": "Active for every API key on the team; every response carries an x-zero-data-retention header set to true or false",
       "hipaa": "Required path for PHI under a BAA",
-      "notes": "Disables the stateful Responses API, Files and Collections, Batch, deferred completions, stored image/video outputs, and Voice Agent call history.",
+      "notes": "Disables the stateful Responses API, Files and Collections, Batch, deferred completions, stored image/video outputs, and Voice Agent call history. Team admins must delete existing Files and Collections first; the Console blocks Enable while stored files or collections remain.",
       "sourceUrl": "https://docs.grok.com/developers/faq/security"
     },
     {
-      "label": "US regional endpoint (us.api.x.ai)",
+      "label": "US regional endpoint (us.api.grok.com/v1)",
       "processor": "SpaceXSI",
       "training": "Off by default",
       "retention": "30-day audit retention inside the US guarantee; ZDR optional",
@@ -154,7 +154,7 @@
       "topic": "De-identified data usable for any lawful purpose outside ZDR",
       "severity": "gap",
       "summary": "Unless the customer is on ZDR, xAI may build and own de-identified or aggregated data from customer usage for any lawful purpose. The clause sets an irreversibility standard but names no audit, no technical method, and no restriction on downstream use, and ZDR is the only stated carve-out.",
-      "quote": "Except when Customer elects to use SpaceXSI’s Zero Data Retention-enabled APIs (“ZDR-Enabled API” or “ZDR”), SpaceXSI may create and use, for any lawful purpose, de-identified and/or aggregated data derived from Customer’s use of the Services",
+      "quote": "SpaceXSI may create and use, for any lawful purpose, de-identified and/or aggregated data derived from Customer’s use of the Services that is irreversibly anonymized using industry-standard techniques, cannot be re-identified, and neither contains nor reveals any User Content or Confidential Information",
       "contractSource": "https://spacexsi.com/legal/terms-of-service-enterprise"
     },
     {
@@ -199,6 +199,31 @@
     ]
   },
   "changelog": [
+    {
+      "date": "2026-12-29",
+      "title": "Live docs refresh ZDR prerequisite, endpoints and current quotes",
+      "summary": "The 2026-12-29 check updated citations from docs.x.ai to docs.grok.com where available, replaced stale SpaceXAI and Console-link quotes, and recorded that team admins must delete existing Files and Collections before ZDR can be enabled and that every response carries an x-zero-data-retention header. The regional endpoint is now documented at us.api.grok.com/v1 serving grok-4.7 and grok-4.6 at a 10% premium. Training off, 30-day default retention, self-serve ZDR and Clean rating are unchanged.",
+      "sourceUrl": "https://docs.grok.com/developers/faq/security",
+      "comparedTo": "2026-12-10",
+      "quotes": [
+        {
+          "label": "Training bar",
+          "text": "SpaceXSI never trains on your API inputs or outputs without your explicit permission."
+        },
+        {
+          "label": "ZDR prerequisite",
+          "text": "The Console blocks Enable while stored files or collections remain."
+        },
+        {
+          "label": "ZDR header",
+          "text": "every API response includes an `x-zero-data-retention` header"
+        },
+        {
+          "label": "US endpoint models",
+          "text": "The US endpoint currently serves two models, `grok-4.7` and `grok-4.6`, and none of the image generation or video generation APIs."
+        }
+      ]
+    },
     {
       "date": "2026-12-10",
       "title": "X.AI LLC becomes SpaceX Super Intelligence LLC and the training bar gains a settings carve-out",

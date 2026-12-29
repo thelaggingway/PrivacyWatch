@@ -1,12 +1,12 @@
 {
   "providerId": "crusoe",
-  "lastUpdated": "2026-12-10",
-  "summary": "Crusoe keeps its Clean rating, and the retention commitment now sits in a contract rather than only in a product terms page. The Data Processing Agreement reissued on November 9, 2026 has a heading called Zero Data Retention whose text says Crusoe does not store Inputs and Outputs to disk for the Managed Inference Service, and it binds through the OpenRouter terms that incorporate it by reference. The same sentence appears in the Service Specific Terms of the Crusoe Cloud Platform terms for customers who call the API directly, and the no-training promise appears in both contracts and in the DPA. The carve-out is explicit: asynchronous inference and any training or fine-tuning feature are outside zero retention. The product has also been renamed. The API is now the Crusoe Intelligence Foundry, served through Serverless Inference and Self-Serve Deployments, the old documentation path redirects, and the OpenRouter listing shows nine models. The Trust Center publishes six subprocessors, all in the United States, and the Cloud locations page names seven data centres across the United States, Iceland, and Norway. Two things a reader should carry away: the Privacy Notice covers Service Data only, so Inputs and Outputs rely on the contract, and the ZDR clause names a product the OpenRouter terms never define.",
+  "lastUpdated": "2026-12-29",
+  "summary": "Crusoe keeps its Clean rating, and the retention commitment sits in a contract rather than only in a product terms page. The Data Processing Agreement reissued on November 9, 2026 has a heading called Zero Data Retention whose text says Crusoe does not store Inputs and Outputs to disk for the Managed Inference Service, and it binds through the OpenRouter terms that incorporate it by reference. The OpenRouter terms carry the same no-disk-storage and no-training wording. The direct Service Specific Terms also require explicit consent for training. The carve-out is explicit: asynchronous inference and any training or fine-tuning feature are outside zero retention. The product has also been renamed. The API is now the Crusoe Intelligence Foundry, served through Serverless Inference and Self-Serve Deployments, the old documentation path redirects, and the OpenRouter listing shows nine models. The Trust Center publishes six subprocessors, all in the United States, and the Cloud locations page names seven data centres across the United States, Iceland, and Norway. Two things a reader should carry away: the Privacy Notice covers Service Data only, so Inputs and Outputs rely on the contract, and the ZDR clause names a product the OpenRouter terms never define.",
   "keyPoints": [
     "Crusoe's Managed Inference terms bar using Inputs and Outputs to train models or improve services without explicit opt-in consent.",
     "Requests are not written to disk and stay in memory only as long as needed; asynchronous inference is excluded from that promise.",
     "Zero retention is default for Managed and Serverless Inference, not async jobs or fine-tuning; reserved Self-Serve Deployments are undocumented.",
-    "Crusoe and its partners operate data centers worldwide; the DPA lists six subprocessors, and public terms prohibit HIPAA workloads."
+    "OpenRouter prohibits HIPAA workloads. Direct fine-tuning requires a signed BAA for protected health information."
   ],
   "corporate": {
     "entity": "Crusoe Technologies LLC",
@@ -22,9 +22,9 @@
       "role": "terms",
       "fetchMethod": "html",
       "effectiveDate": "2026-07-23",
-      "retrieved": "2026-12-10",
+      "retrieved": "2026-12-29",
       "status": "active",
-      "notes": "Version 4.6, still current and effective July 23, 2026. Carries the no-disk-storage and no-training paragraphs, the HIPAA prohibition, and New York law with Denver County venue. The page renders a hidden error template in its HTML that is not visible on screen."
+      "notes": "Version 4.6, still current and effective July 23, 2026. Carries the no-disk-storage and no-training paragraphs, the HIPAA prohibition, and New York law with Denver County venue. The page renders a hidden error template in its HTML that is not visible on screen. Current Processing and Storage wording says Crusoe does not store Inputs and Outputs to disk and processes them only as necessary to provide the Services or as otherwise provided in the DPA; the prior \"only use Customer Data for inference\" sentence is no longer present."
     },
     {
       "title": "Crusoe Cloud Platform Terms of Service",
@@ -34,7 +34,7 @@
       "effectiveDate": "2026-11-05",
       "retrieved": "2026-12-10",
       "status": "active",
-      "notes": "Version 1.11, effective November 5, 2026, for customers who contract directly rather than through OpenRouter. Its Service Specific Terms carry the Intelligence Foundry terms, including the Zero Data Retention heading and the fine-tuning paragraphs."
+      "notes": "The legal hub links the separate Service Specific Terms for direct API use."
     },
     {
       "title": "Data Processing and Security Terms",
@@ -42,7 +42,7 @@
       "role": "dpa",
       "fetchMethod": "html",
       "effectiveDate": "2026-11-09",
-      "retrieved": "2026-12-10",
+      "retrieved": "2026-12-29",
       "status": "active",
       "notes": "Version 1.4, effective November 9, 2026. Section on data deletion now contains a Zero Data Retention heading scoped to the Managed Inference Service, with the asynchronous and training carve-out. Sets general subprocessor authorisation and the SCC modules for restricted transfers."
     },
@@ -52,7 +52,7 @@
       "role": "privacy",
       "fetchMethod": "html",
       "effectiveDate": "2026-11-13",
-      "retrieved": "2026-12-10",
+      "retrieved": "2026-12-29",
       "status": "active",
       "notes": "Version 1.4, effective November 13, 2026. States that it applies solely to Service Data and not to Customer Data, and describes worldwide data centres with Standard Contractual Clauses and the International Data Transfer Agreement for EEA, UK, and Swiss transfers."
     },
@@ -127,13 +127,22 @@
       "retrieved": "2026-12-10",
       "status": "active",
       "notes": "The provider page lists nine models served through the OpenRouter API, including GLM 5.4, DeepSeek V4.1 Flash, Nemotron 3.5 Super VL, Gemma 4, GPT OSS 120B, and Kimi K2.6."
+    },
+    {
+      "title": "Service Specific Terms v5.1",
+      "role": "terms",
+      "url": "https://legal.crusoe.ai/#service-specific-terms",
+      "retrieved": "2026-12-29",
+      "status": "active",
+      "fetchMethod": "browser",
+      "notes": "Managed Inference includes Admin Console and API access. Training and async features are excluded from ZDR."
     }
   ],
   "matrix": [
     {
       "label": "OpenRouter traffic served by Crusoe Managed Inference",
       "processor": "Crusoe Technologies LLC",
-      "training": "Crusoe will only use Customer Data for inference, will not train Models on it, and will not use Inputs or Outputs to improve its services without explicit opt-in consent",
+      "training": "Crusoe does not use Inputs or Outputs to train Models or improve its services without explicit opt-in consent, and does not store Inputs and Outputs to disk",
       "retention": "Inputs and Outputs are not written to disk, are cached in memory during the request, and the cache is wiped when the model instance is deleted, with asynchronous inference carved out",
       "zdr": "Contractual default under the OpenRouter terms and the Data Processing Agreement, with the asynchronous carve-out",
       "hipaa": "Prohibited: customers may not transmit, store, or process health information subject to HIPAA regulations on this path",
@@ -143,12 +152,12 @@
     {
       "label": "Direct API customers on Serverless Inference",
       "processor": "Crusoe Technologies LLC",
-      "training": "Same promise in the Service Specific Terms and in the DPA: no training on Inputs or Outputs without explicit opt-in consent",
-      "retention": "No disk storage for the Managed Inference Service, with standard cache use in memory and the cache wiped when the model instance is deleted",
-      "zdr": "Contractual: the DPA carries a Zero Data Retention heading for this service",
-      "hipaa": "A signed business associate agreement is required before protected health information may go into a fine-tuning job, and the Trust Center keeps a gated HIPAA implementation guide",
-      "notes": "The direct contract is the Cloud Platform terms plus the Service Specific Terms, both newer than the OpenRouter terms and carrying the same data clauses.",
-      "sourceUrl": "https://legal.crusoe.ai/"
+      "training": "No training or improvement without explicit opt-in consent.",
+      "retention": "OpenRouter terms and the DPA say no disk storage for the Managed Inference Service, with standard cache use in memory and the cache wiped when the model instance is deleted",
+      "zdr": "Contractual: the DPA carries a Zero Data Retention heading for the Managed Inference Service",
+      "hipaa": "The signed BAA exception addresses fine-tuning data. Do not assume it extends to inference.",
+      "notes": "The direct terms cover Managed Inference via the Admin Console and API.",
+      "sourceUrl": "https://legal.crusoe.ai/#service-specific-terms"
     },
     {
       "label": "Self-Serve Deployments",
@@ -157,7 +166,7 @@
       "retention": "Not separately documented: the docs describe dedicated endpoints with reserved capacity and say nothing about request storage for this product",
       "zdr": "Not named in the contract: a deployment is an inference endpoint, and the Managed Inference Service definition includes management of inference endpoints, but no clause states the result",
       "hipaa": "Not separately addressed for reserved deployments",
-      "notes": "Traffic may be served from any Crusoe Cloud location based on capacity, so a reserved deployment does not come with a stated residency. Treat the zero retention design as unconfirmed here until Crusoe says it applies.",
+      "notes": "Traffic may be served from any Crusoe Cloud location based on capacity, so a reserved deployment does not come with a stated residency. The docs describe dedicated endpoints with reserved capacity but state nothing about request storage.",
       "sourceUrl": "https://docs.crusoecloud.com/self-serve-deployments/overview"
     },
     {
@@ -239,9 +248,9 @@
     {
       "topic": "Zero retention is not stated for reserved self-serve deployments",
       "severity": "gap",
-      "summary": "The DPA and the Service Specific Terms write the no-disk-storage rule for the Managed Inference Service. A self-serve deployment is a dedicated endpoint with reserved capacity, and the definition of the Managed Inference Service includes management of inference endpoints, so the rule arguably reaches it. No clause says so in terms, and the deployment documentation makes no storage statement, which leaves a customer on reserved capacity reading a definition rather than a sentence.",
-      "quote": "The Managed Inference Service provides Customers with the inference from Models via web interface (i.e., the Admin Console) or Crusoe API, observability of Customer Models and related workloads, and management of inference endpoints.",
-      "contractSource": "https://legal.crusoe.ai/",
+      "summary": "The DPA and OpenRouter terms write the no-disk-storage rule for the Managed Inference Service. The Self-Serve Deployments documentation describes dedicated inference endpoints with reserved capacity and says nothing about request storage, so a customer on reserved capacity has no sentence confirming that zero retention applies.",
+      "quote": "provide dedicated inference endpoints with reserved capacity on Crusoe's optimized inference engine and managed infrastructure.",
+      "contractSource": "https://legal.crusoe.ai/#data-processing",
       "docSource": "https://docs.crusoecloud.com/self-serve-deployments/overview"
     },
     {
@@ -255,18 +264,18 @@
     {
       "topic": "No location commitment for inference",
       "severity": "gap",
-      "summary": "The Cloud Platform terms say the services do not limit where customer data may be accessed from or moved to, the privacy notice permits processing in any country where Crusoe or its subprocessors maintain facilities, and the docs say self-serve traffic may be served from any Crusoe Cloud location. No document offers a region selector or a residency commitment for inference, and the seven listed locations include Iceland and Norway, which are in the EEA rather than the EU.",
-      "quote": "The Services do not limit the locations from which Customer or Customer End Users may access Customer Data or to which they may move Customer Data.",
-      "contractSource": "https://legal.crusoe.ai/",
+      "summary": "The DPA says Customer Data may be processed in any country where Crusoe or its subprocessors maintain facilities, subject to Service Specific Terms data-location commitments and the Data Transfers section; the privacy notice says Crusoe and its partners maintain data centers around the world; and the docs say self-serve traffic may be served from any Crusoe Cloud location. No screened document offers a region selector or a residency commitment for inference, and the seven listed locations include Iceland and Norway, which are in the EEA rather than the EU.",
+      "quote": "Customer Data may be processed in any country in which Crusoe or its Subprocessors maintain facilities.",
+      "contractSource": "https://legal.crusoe.ai/#data-processing",
       "docSource": "https://docs.crusoecloud.com/locations"
     },
     {
-      "topic": "HIPAA is prohibited on one path and permitted with a BAA on the other",
-      "severity": "conflict",
-      "summary": "The OpenRouter terms bar customers from transmitting, storing, or processing health information subject to HIPAA. The Cloud Platform Service Specific Terms allow protected health information into a fine-tuning job as long as a business associate agreement is signed, and the Trust Center lists a HIPAA implementation guide. The prohibition applies to the OpenRouter surface, and the direct contract offers a route that the OpenRouter contract does not.",
-      "quote": "submit Training Data to the Fine-Tuning Service that includes (i) protected health information subject to HIPAA without a signed Business Associate Agreement with Crusoe",
-      "contractSource": "https://legal.crusoe.ai/",
-      "docSource": "https://legal.crusoe.ai/open-router"
+      "topic": "HIPAA conditions differ by route",
+      "severity": "gap",
+      "summary": "OpenRouter prohibits HIPAA workloads. Direct fine-tuning requires a signed BAA before submitting protected health information.",
+      "quote": "to transmit, store, or process health information subject to United States HIPAA regulations.",
+      "contractSource": "https://legal.crusoe.ai/open-router",
+      "docSource": "https://legal.crusoe.ai/#service-specific-terms"
     }
   ],
   "subprocessors": {
@@ -328,6 +337,31 @@
         {
           "label": "No location limit",
           "text": "The Services do not limit the locations from which Customer or Customer End Users may access Customer Data or to which they may move Customer Data."
+        }
+      ]
+    },
+    {
+      "date": "2026-12-29",
+      "title": "Managed Inference terms checked across both routes",
+      "summary": "Both routes bar training without opt-in and exclude async work from the no-storage commitment. The direct fine-tuning terms allow a signed BAA exception.",
+      "sourceUrl": "https://legal.crusoe.ai/open-router",
+      "comparedTo": "2026-12-10",
+      "quotes": [
+        {
+          "label": "OpenRouter ZDR wording",
+          "text": "Crusoe does not store Inputs and Outputs to disk, and only processes them as long as necessary to provide Customer with the Services or as otherwise provided in the Data Processing and Security Terms."
+        },
+        {
+          "label": "DPA location",
+          "text": "Customer Data may be processed in any country in which Crusoe or its Subprocessors maintain facilities."
+        },
+        {
+          "label": "Self-serve description",
+          "text": "provide dedicated inference endpoints with reserved capacity on Crusoe's optimized inference engine and managed infrastructure."
+        },
+        {
+          "label": "DPA training bar",
+          "text": "Crusoe does not use Inputs or Outputs to train Models or improve our Services without Customer’s explicit opt-in consent."
         }
       ]
     }

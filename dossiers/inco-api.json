@@ -1,6 +1,6 @@
 {
   "providerId": "inco-api",
-  "lastUpdated": "2026-12-10",
+  "lastUpdated": "2026-12-29",
   "summary": "Inco's privacy posture is controlled by three interacting account settings (Store & Improve, Training, and Passthrough) crossed with EU vs. non-EU account status. Two of eight catalog models relay prompts to third-party operators (Z.ai in Singapore and DeepSeek in the PRC), and a live conflict exists between Privacy Policy §3.7/§7.7 (naming MiniMax as a relay) and the Models UI (marking MiniMax as Inco-served).",
   "keyPoints": [
     "The Training Setting is off by default; when on, Inco may train on Customer Content, and European accounts cannot enable it.",
@@ -14,7 +14,8 @@
     "address": "1881 Page Mill Road, Palo Alto, California",
     "governingLaw": "Laws of California",
     "disputeResolution": "JAMS arbitration in Santa Clara County, California",
-    "euUkRep": "Euverify (EU and UK statutory representatives)"
+    "euUkRep": "Euverify (EU and UK statutory representatives)",
+    "privacyContact": "legal@inco.ai or account settings for privacy rights requests (Privacy Policy §9.4)"
   },
   "sources": [
     {

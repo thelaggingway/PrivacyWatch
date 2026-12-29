@@ -1,7 +1,7 @@
 {
   "providerId": "wafer-ai-standard",
-  "lastUpdated": "2026-12-11",
-  "summary": "Wafer sells one product: Serverless inference on prepaid credits, through OpenAI- and Anthropic-compatible APIs, with no subscription. ZDR is not a plan tier any more — every Serverless request is processed in memory and never logged or stored, with no header or account setting, while request metadata is kept for about a year and billing records for seven years. The Wafer Pass Starter and Privacy plans no longer appear on the pricing page, but the Terms dated November 28, 2026 still describe Wafer Pass billing and a 3-request Starter concurrency limit, and Wafer has published no withdrawal date for either plan. No live page says whether Wafer trains on prompts: the Terms’ “No competing-model training” clause restricts customers rather than promising provider-side no-training, so training stays silent and the surface stays Caution.",
+  "lastUpdated": "2026-12-29",
+  "summary": "Wafer sells one product: Serverless inference on prepaid credits, through OpenAI- and Anthropic-compatible APIs, with no subscription. ZDR is not a plan tier any more — every Serverless request is processed in memory and never logged or stored, with no header or account setting, while request metadata is kept for about a year and billing records for seven years. The Wafer Pass Starter and Privacy plans no longer appear on the pricing page, but the Terms dated November 28, 2026 still describe Wafer Pass billing and a 3-request Starter concurrency limit, and Wafer has published no withdrawal date for either plan. No live page says whether Wafer trains on prompts: the Terms’ “No competing-model training” clause restricts customers rather than promising provider-side no-training, so training stays silent and the surface stays Caution.\n\nIf your prompt contains personal information, the privacy policy directs you to the customer operating the application. Wafer processes inference content in memory. Its 365-day application and infrastructure logs are a separate category.",
   "keyPoints": [
     "Wafer sells one product: Serverless inference on prepaid credits, with no subscription.",
     "Every Serverless request is processed in memory and never logged or stored, with no header or account setting.",
@@ -34,7 +34,7 @@
       "role": "privacy",
       "fetchMethod": "browser",
       "effectiveDate": "2026-11-23",
-      "retrieved": "2026-12-11",
+      "retrieved": "2026-12-29",
       "status": "active",
       "notes": "Published November 23, 2026 (Classification PUBLIC). Applies ZDR to all inference traffic, which it says is processed in-memory and not logged or stored, and says GPU inference nodes may be located in any country. Never mentions Wafer Pass or plan tiers. Read in the Probo portal, whose PDF text layer breaks words across lines."
     },
@@ -292,4 +292,3 @@
     }
   ]
 }
-

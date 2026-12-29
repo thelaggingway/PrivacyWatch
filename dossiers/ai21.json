@@ -1,7 +1,7 @@
 {
   "providerId": "ai21",
-  "lastUpdated": "2026-12-10",
-  "summary": "AI21's Terms of Use dated 2 August 2026 now govern every self-serve, trial and API use unless a separate agreement exists. They replace the 2024 clickwrap, but they keep the same limit on training: AI21 will not train its \"foundational or generally available\" models on Customer Data, and that clause is the only training statement in the document. The Privacy Policy repeats the same limit. So the row's promise holds, with the carve-out intact: non-foundational models, such as customer-trained or custom models, are not covered by the text. Both agreements also let AI21 keep a perpetual licence over anonymised Customer Content for product improvement. Traceless Operations, the only retention control in the contract, still needs an Order and an agreed API parameter, and no AI21 document states a default API retention period. Four deployment routes now exist: AI21 SaaS, partner marketplaces, an AI21-managed single-tenant deployment where AI21 is described as having no data visibility, and a self-hosted deployment, the last two sold through sales. The consumer split is narrow: individual developers and the Studio playground run on the same business terms, and AI21 says its services are for business and developer use, so a separate consumer page is not warranted.",
+  "lastUpdated": "2026-12-29",
+  "summary": "AI21's Terms of Use dated 2 August 2026 now govern every self-serve, trial and API use unless a separate agreement exists. They replace the 2024 clickwrap, but they keep the same limit on training: AI21 will not train its \"foundational or generally available\" models on Customer Data, and that clause is the only training statement in the document. The Privacy Policy repeats the same limit. So the row's promise holds, with the carve-out intact: non-foundational models, such as customer-trained or custom models, are not covered by the text. Both agreements also let AI21 keep a perpetual licence over anonymised Customer Content for product improvement. Traceless Operations, the only retention control in the contract, still needs an Order and an agreed API parameter, and no AI21 document states a default API retention period. The Terms of Use section 17.4 allows deletion after a reasonable retrieval period following termination, and the EU Data Act Addendum lets EU customers request up to 30 days of Exportable Data retention during a switching transition. Four deployment routes now exist: AI21 SaaS, partner marketplaces, an AI21-managed single-tenant deployment where AI21 is described as having no data visibility, and a self-hosted deployment, the last two sold through sales. The consumer split is narrow: individual developers and the Studio playground run on the same business terms, and AI21 says its services are for business and developer use, so a separate consumer page is not warranted.",
   "keyPoints": [
     "AI21 will not train its foundational or generally available models on Customer Data unless otherwise agreed in writing.",
     "Custom or non-foundational models are outside that promise, and both agreements keep a perpetual licence over anonymised Customer Content.",
@@ -26,7 +26,7 @@
       "effectiveDate": "2026-08-02",
       "retrieved": "2026-12-10",
       "status": "active",
-      "notes": "Last Updated 2 August 2026; reached from the Privacy Policy and site footer menu. Section 1 says a Separate Agreement displaces these terms entirely; otherwise they govern free, trial, evaluation and self-serve use. Section 7.2 grants AI21 a broad licence over Customer Data and then limits training to foundational or generally available models, with no broader no-training clause anywhere in the document. Section 12.2 gives the hosting locations and section 20.3 the governing law."
+      "notes": "Last Updated 2 August 2026; reached from the Privacy Policy and site footer menu. Section 1 says a Separate Agreement displaces these terms entirely; otherwise they govern free, trial, evaluation and self-serve use. Section 7.2 grants AI21 a broad licence over Customer Data and then limits training to foundational or generally available models, with no broader no-training clause anywhere in the document. Section 12.2 gives the hosting locations and section 20.3 the governing law. Section 17.4 is the post-termination deletion clause (reasonable retrieval period)."
     },
     {
       "title": "Privacy Policy",
@@ -46,7 +46,7 @@
       "effectiveDate": "2024-11-04",
       "retrieved": "2026-12-10",
       "status": "active",
-      "notes": "Last Updated 4 November 2024; still the row's sourceUrl and still live. Section 7.7 carries the perpetual anonymised-content licence, 7.10 Traceless Operations, 7.12 a DPA on request and 7.13 a BAA on request."
+      "notes": "Last Updated 4 November 2024; still live as the enterprise Order terms; the row sourceUrl is now the Terms of Use. Section 7.7 carries the perpetual anonymised-content licence, 7.10 Traceless Operations, 7.12 a DPA on request and 7.13 a BAA on request. Text extraction drops some fi/fl ligatures."
     },
     {
       "title": "Data Act Addendum",
@@ -81,7 +81,7 @@
       "url": "https://trust.ai21.com/faq",
       "role": "faq",
       "fetchMethod": "browser",
-      "retrieved": "2026-12-10",
+      "retrieved": "2026-12-29",
       "status": "active",
       "notes": "Marketing FAQ, not incorporated into the contract. One answer says AI21 does not share user data with third parties, which the licence in Terms section 7.2 does not match."
     },
@@ -118,7 +118,7 @@
       "label": "SaaS API, self-serve (no separate agreement)",
       "processor": "AI21 Labs Ltd., with hosting providers",
       "training": "Not on foundational or generally available models without written agreement, per the Terms and the Privacy Policy; non-foundational models are not covered",
-      "retention": "No default period published; AI21 may delete Customer Content after termination and a 30-day retrieval window",
+      "retention": "No default period published; AI21 may delete Customer Content after termination following a reasonable retrieval period (EU Data Act Addendum offers up to 30 days for Exportable Data in a switching transition)",
       "zdr": "Traceless Operations only if specified in an Order and enabled with an agreed API parameter",
       "hipaa": "BAA on request; Sensitive Data excluded unless a Service specifically requests it",
       "notes": "Hosting may be in Israel, the US, the EEA, the UK or other locations. Governing law is Israel; a separate written agreement displaces these terms entirely.",
@@ -128,7 +128,7 @@
       "label": "Enterprise Order under the 2024 Models Terms",
       "processor": "AI21 Labs Ltd., with hosting providers",
       "training": "No training of AI21 Models on Customer Content unless agreed otherwise in writing",
-      "retention": "Not stated for ordinary requests; AI21 may delete after termination plus up to 30 days of retrieval access",
+      "retention": "Not stated for ordinary requests; AI21 may delete after termination following a reasonable retrieval period",
       "zdr": "Traceless Operations by Order and API parameter, Completion API only",
       "hipaa": "BAA template on request; the service is not designed to store data",
       "notes": "Section 7.7(b) keeps a perpetual licence over anonymised, aggregated or de-identified Customer Content for maintaining and improving the technology. Section 4.4 lets AI21 use logs for analytics and product development.",
@@ -205,7 +205,7 @@
     {
       "topic": "No default retention period anywhere in the contract",
       "severity": "gap",
-      "summary": "The Models Terms say the Service is not a storage product and give only a post-termination deletion right. The Privacy Policy says Personal Data is kept as long as necessary. Neither states how long a request or response is held while the account is active.",
+      "summary": "The Terms of Use section 17.4 and the Models Terms give only a post-termination deletion right, and the EU Data Act Addendum adds up to 30 days of Exportable Data retention only for EU switching transitions. The Privacy Policy says Personal Data is kept as long as necessary. Neither states how long a request or response is held while the account is active.",
       "quote": "AI21 may delete Customer Data following a reasonable retrieval period, except as required by Law.",
       "contractSource": "https://www.ai21.com/terms-policies/terms-of-use/",
       "docSource": "https://www.ai21.com/terms-policies/privacy-policy/"
@@ -214,7 +214,7 @@
       "topic": "Zero retention is an Order-level add-on, not a setting",
       "severity": "gap",
       "summary": "Traceless Operations applies only when the Order names it and the customer passes an agreed API parameter on Completion API requests. It does not cover datasets uploaded for model training, and no self-serve control exists.",
-      "quote": "If, in the Order, Traceless Operations is speciﬁed, then this \nSection (Traceless Operations) shall apply",
+      "quote": "Customer hereby opts out of data retention for speci c Completion API requests, by passing an appropriate API parameter to be agreed by the Parties (e.g. \"retain=False\").",
       "contractSource": "https://lp.ai21.com/hubfs/resources/AI21-Models-Terms-of-Service.pdf"
     },
     {
@@ -229,7 +229,7 @@
       "topic": "Customer must avoid all Sensitive Data by default",
       "severity": "carve-out",
       "summary": "Both agreements bar special-category data, payment card data and similar sensitive data unless the Service specifically requests it, and a BAA is only available on request. This is a health-data carve-out even where a customer holds a BAA.",
-      "quote": "Unless the Service speciﬁcally requests or requires otherwise, Customer shall ensure that no Customer Content includes or links to Sensitive Data.",
+      "quote": "Customer shall ensure that no Customer Content includes or links to Sensitive Data.",
       "contractSource": "https://lp.ai21.com/hubfs/resources/AI21-Models-Terms-of-Service.pdf"
     }
   ],
@@ -261,6 +261,23 @@
         {
           "label": "Live (Dec 2026), deployment page",
           "text": "Reduce overhead while maintaining total data privacy with AI21-managed deployments in your VPC."
+        }
+      ]
+    },
+    {
+      "date": "2026-12-29",
+      "title": "PDF extraction artefacts cleared from quotes and the deletion clause is cited correctly",
+      "summary": "The Models Terms PDF text extraction drops fi/fl ligatures, so the Traceless Operations, Sensitive Data and location quotes were updated to exact source strings from the captured text. The Terms of Use deletion clause is section 17.4, not section 13, and the EU Data Act Addendum provides up to 30 days for Exportable Data only during a switching transition. The Models Terms source note no longer calls itself the row sourceUrl.",
+      "sourceUrl": "https://www.ai21.com/terms-policies/terms-of-use/",
+      "comparedTo": "2026-12-10",
+      "quotes": [
+        {
+          "label": "Deletion clause",
+          "text": "AI21 may delete Customer Data following a reasonable retrieval period, except as required by Law."
+        },
+        {
+          "label": "Sensitive Data",
+          "text": "Customer shall ensure that no Customer Content includes or links to Sensitive Data."
         }
       ]
     }

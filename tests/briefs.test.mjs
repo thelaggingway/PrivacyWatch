@@ -128,6 +128,18 @@ test('plainEnglish reads the structured fields', () => {
   assert.ok(plainEnglish(row).some((s) => s.includes("Documents don't say")));
 });
 
+test('partial default ZDR keeps scope and storage exceptions in the summary', () => {
+  const row = base();
+  row.training = { default: 'permitted', label: 'Off on covered endpoints only' };
+  row.retention = { kind: 'transient', label: 'Transient except for batch files' };
+  row.zdr = { status: 'partial', access: 'default', label: 'Synchronous requests only' };
+  const summary = plainEnglish(row).join(' ');
+  assert.match(summary, /Off on covered endpoints only/);
+  assert.match(summary, /Transient except for batch files/);
+  assert.match(summary, /Synchronous requests only/);
+  assert.doesNotMatch(summary, /only while your request is in flight/);
+});
+
 test('incident background renders inside the Incidents section', () => {
   const withIncidents = rows.find((r) => r.incidents.length && r.incidentDetail);
   const html = renderBrief(withIncidents, meta);

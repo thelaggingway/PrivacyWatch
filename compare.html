@@ -107,7 +107,7 @@
     .hero-link:hover { text-decoration: underline; }
 
     /* ── TOOLBAR ── */
-    .toolbar { max-width: 1280px; margin: 0 auto; padding: 22px 32px 0; display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+    .toolbar { position: sticky; top: var(--nav-height, 0px); z-index: 90; background: var(--bg); max-width: 1280px; margin: 10px auto 0; padding: 12px 32px; display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
     .search-wrap { position: relative; flex: 0 0 260px; }
     .search-wrap svg { position: absolute; left: 11px; top: 50%; transform: translateY(-50%); color: var(--text-muted); pointer-events: none; }
     .search-input { width: 100%; padding: 8px 10px 8px 33px; border: 1.5px solid var(--rule-strong); border-radius: var(--radius); font-size: 14px; font-family: var(--font); background: var(--input-bg); color: var(--text-primary); outline: none; }
@@ -132,7 +132,7 @@
     .rating-pill.inactive { opacity: .4; text-decoration: line-through; }
 
     /* ── RESULTS COUNT ── */
-    .results-bar { max-width: 1280px; margin: 0 auto; padding: 14px 32px 0; font-family: var(--font-mono); font-size: 11px; text-transform: uppercase; letter-spacing: .06em; color: var(--text-muted); }
+    .results-bar { max-width: 1280px; margin: 0 auto; padding: 2px 32px 0; font-family: var(--font-mono); font-size: 11px; text-transform: uppercase; letter-spacing: .06em; color: var(--text-muted); }
 
     /* ── TABLE: a spec sheet, ruled not boxed ── */
     .table-wrap { max-width: 1280px; margin: 8px auto 0; padding: 0 32px 56px; }
@@ -140,6 +140,8 @@
     .table-scroll { overflow-x: auto; }
 
     table { width: 100%; border-collapse: collapse; }
+    thead { position: relative; z-index: 3; background: var(--bg); box-shadow: 0 1px var(--rule-strong); }
+    tbody tr[data-id], tbody a { scroll-margin-top: var(--pinned-height, 110px); }
     th { padding: 10px 12px; text-align: left; font-family: var(--font-mono); font-size: 10.5px; font-weight: 500; color: var(--text-muted); text-transform: uppercase; letter-spacing: .07em; border-bottom: 1.5px solid var(--rule-strong); white-space: nowrap; user-select: none; cursor: pointer; background: var(--bg); }
     th:hover { color: var(--text-primary); }
     th .sort-icon { margin-left: 4px; opacity: .4; }
@@ -151,6 +153,7 @@
     tbody tr.expanded { background: var(--row-expanded); }
     td { padding: 12px 12px; vertical-align: middle; height: 58px; }
     td .cell-label { white-space: normal; word-break: break-word; }
+    .evidence-cue { display: block; margin-top: 5px; color: var(--accent); font: 500 12px/1.5 var(--font-mono); white-space: normal; }
     td .zdr-yes, td .zdr-partial, td .zdr-no { white-space: normal; word-break: break-word; }
 
     .provider-cell { display: flex; align-items: center; gap: 10px; }
@@ -170,7 +173,7 @@
     .badge-unverified { color: var(--unverified-text); }
     .badge-api, .badge-consumer { border: 0; padding: 0; color: var(--text-muted); font-family: var(--font); font-size: 13px; font-weight: 400; letter-spacing: 0; text-transform: none; }
     .incident-flag { font-family: var(--font-mono); font-size: 10px; font-weight: 600; letter-spacing: .07em; text-transform: uppercase; color: var(--high-risk-text); cursor: help; margin-left: 6px; }
-    .rating-cell { display: flex; align-items: center; gap: 6px; white-space: nowrap; }
+    .rating-cell { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; white-space: nowrap; }
 
     .cell-label { font-size: 13.5px; color: var(--text-secondary); }
     .cell-muted { color: var(--text-muted); font-size: 13px; }
@@ -282,19 +285,41 @@
       }
     }
 
+    @media (min-width: 769px) and (max-width: 1279px) {
+      th, td { padding-inline: 8px; }
+      .provider-name, .provider-surface .badge { max-width: 118px; white-space: normal; overflow-wrap: anywhere; }
+      #mainTable col { min-width: 0 !important; }
+      #mainTable col:nth-child(2) { width: 185px !important; }
+      #mainTable col:nth-child(4) { width: 112px !important; }
+    }
     @media (max-width: 768px) {
       .header-inner { padding: 0 18px; height: 56px; gap: 12px; }
       .logo-wordmark { font-size: 20px; }
-      .header-meta { gap: 14px; }
+      .header-meta { gap: 12px; }
+      #lastUpdated, .header-meta .gh { display: none; }
       .hero, .toolbar, .table-wrap, .legend, .results-bar { padding-left: 18px; padding-right: 18px; }
       .hero h1 { font-size: 34px; }
+      .toolbar { padding-block: 8px; gap: 8px; }
       .search-wrap { flex: 1 1 100%; }
-      .filter-tabs { max-width: 100%; overflow-x: auto; scrollbar-width: none; }
-      .tab { flex: none; }
-      .col-category, .col-location, .col-source { display: none; }
+      .filter-tabs, .rating-filters { width: 100%; }
+      .tab, .rating-pill { flex: 1 1 auto; padding: 7px 4px; letter-spacing: 0; white-space: normal; }
+      .rating-filters { gap: 4px; }
+      .col-category, .col-source { display: none; }
+      .provider-icon { display: none; }
+      .provider-name, .provider-surface .badge { max-width: 114px; white-space: normal; overflow-wrap: anywhere; }
+      #mainTable col:nth-child(2) { width: 145px !important; min-width: 145px !important; }
+      .sticky-col { box-shadow: 1px 0 var(--border); }
+      .detail-inner { position: sticky; left: 0; width: calc(100vw - 36px); overflow-wrap: anywhere; }
+      .detail-inner .source-link { white-space: normal; }
     }
     @media (max-width: 480px) {
-      #lastUpdated, .header-meta .gh { display: none; }
+      .header-meta a[href="/"], #countAll { display: none; }
+      .table-scroll { scroll-snap-type: x mandatory; scroll-padding-left: 145px; }
+      #mainTable { table-layout: fixed; }
+      #mainTable col:nth-child(n+4) { width: calc(100vw - 181px) !important; min-width: 0 !important; }
+      th:first-child, th[data-sort]:not(.sticky-col) { scroll-snap-align: start; }
+      th:first-child { scroll-margin-left: 145px; }
+      td { overflow-wrap: anywhere; }
     }
   </style>
 </head>
@@ -591,6 +616,8 @@ function filtered() {
   });
 }
 
+const evidenceCues = /*EVIDENCE_CUES*/ {};
+
 function syncUrl() {
   const params = new URLSearchParams();
   if (activeCategory !== 'all') params.set('cat', activeCategory);
@@ -654,10 +681,9 @@ function render() {
     const pRetentionLabel = escapeHtml(p.retention.label);
     const pLocationLabel = escapeHtml(p.location.label);
     const pFlag = escapeHtml(p.location.flag);
-    const pTrainingDetail = escapeHtml(p.training.detail);
-    const pRetentionDetail = escapeHtml(p.retention.detail);
-    const pZdrDetail = escapeHtml(p.zdr.detail);
-    const pLocationDetail = escapeHtml(p.location.detail);
+    const cue = field => evidenceCues[p.id]?.[field] ? `<span class="evidence-cue">${escapeHtml(evidenceCues[p.id][field])}</span>` : '';
+    const detail = (field, title) => `<div class="detail-item"><h4>${title}</h4><p>${field === 'location' ? pFlag + ' ' : ''}${escapeHtml(p[field].detail)}</p>
+      ${evidenceCues[p.id]?.[field] ? `<a class="source-link" href="/p/${escapeHtml(p.id)}#${field}-evidence">Read ${field === 'zdr' ? 'ZDR' : field} evidence →</a>` : ''}</div>`;
     const pSourceUrl = escapeHtml(p.sourceUrl);
     const pSourceDate = escapeHtml(p.sourceDate);
     const pIncidentDetail = p.incidentDetail ? escapeHtml(p.incidentDetail) : '';
@@ -678,20 +704,20 @@ function render() {
       </td>
       <td class="col-category"><span class="cell-label">${pCatLabel}</span></td>
       <td><div class="rating-cell">${ratingBadge(p.rating, p.incident)}</div></td>
-      <td><span class="cell-label">${pTrainingLabel}</span></td>
-      <td><span class="cell-label">${pRetentionLabel}</span></td>
-      <td>${zdrCell(p.zdr)}</td>
-      <td class="col-location"><span class="cell-label">${pFlag} ${pLocationLabel}</span></td>
+      <td><span class="cell-label">${pTrainingLabel}</span>${cue('training')}</td>
+      <td><span class="cell-label">${pRetentionLabel}</span>${cue('retention')}</td>
+      <td>${zdrCell(p.zdr)}${cue('zdr')}</td>
+      <td class="col-location"><span class="cell-label">${pFlag} ${pLocationLabel}</span>${cue('location')}</td>
       <td class="col-source"><a class="source-link" href="${pSourceUrl}" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()">Docs ↗</a></td>
     </tr>
     <tr class="detail-row ${isExp ? 'open' : ''}" id="detail-${escapeHtml(p.id)}" data-detail="${escapeHtml(p.id)}">
       <td class="detail-cell" colspan="9">
         <div class="detail-inner">
           <div class="detail-grid">
-            <div class="detail-item"><h4>Training Use</h4><p>${pTrainingDetail}</p></div>
-            <div class="detail-item"><h4>Data Retention</h4><p>${pRetentionDetail}</p></div>
-            <div class="detail-item"><h4>Zero Data Retention</h4><p>${pZdrDetail}</p></div>
-            <div class="detail-item"><h4>Data Location</h4><p>${pFlag} ${pLocationDetail}</p></div>
+            ${detail('training', 'Training Use')}
+            ${detail('retention', 'Data Retention')}
+            ${detail('zdr', 'Zero Data Retention')}
+            ${detail('location', 'Data Location')}
           </div>
           ${p.incident && pIncidentDetail ? `<div class="detail-incident"><strong>🚩 Confirmed Incident / Government Action</strong>${pIncidentDetail}</div>` : ''}
           ${pNotes ? `<div class="detail-notes">📌 ${pNotes}</div>` : ''}
@@ -720,6 +746,15 @@ function toggleRow(id) {
 }
 
 // ── FILTERS ───────────────────────────────────────────────────────────────────
+function showFilteredResults() {
+  expandedId = null;
+  render();
+  // A filter applied halfway down the table should show the first match.
+  const resultsTop = document.querySelector('.results-bar').getBoundingClientRect().top;
+  const delta = resultsTop - toolbar.getBoundingClientRect().bottom;
+  if (delta < -1) window.scrollBy(0, delta);
+}
+
 document.getElementById('categoryTabs').addEventListener('click', e => {
   const t = e.target.closest('.tab');
   if (!t) return;
@@ -730,8 +765,7 @@ document.getElementById('categoryTabs').addEventListener('click', e => {
   t.classList.add('active');
   t.setAttribute('aria-selected', 'true');
   activeCategory = t.dataset.cat;
-  expandedId = null;
-  render();
+  showFilteredResults();
 });
 
 document.getElementById('ratingFilters').addEventListener('click', e => {
@@ -748,8 +782,7 @@ document.getElementById('ratingFilters').addEventListener('click', e => {
     p.classList.toggle('inactive', !activeRatings.has(p.dataset.rating));
     p.setAttribute('aria-pressed', activeRatings.has(p.dataset.rating));
   });
-  expandedId = null;
-  render();
+  showFilteredResults();
 });
 
 // Clear search
@@ -759,8 +792,7 @@ document.getElementById('searchClear').addEventListener('click', () => {
   searchQuery = '';
   input.closest('.search-wrap').classList.remove('has-value');
   input.focus();
-  expandedId = null;
-  render();
+  showFilteredResults();
 });
 
 let searchTimer;
@@ -770,10 +802,29 @@ document.getElementById('searchInput').addEventListener('input', e => {
   clearTimeout(searchTimer);
   searchTimer = setTimeout(() => {
     searchQuery = e.target.value.trim();
-    expandedId = null;
-    render();
+    showFilteredResults();
   }, 150);
 });
+
+// The horizontal scroller would trap a CSS sticky header. Move the real table
+// head vertically so its widths, horizontal scroll and sort controls stay native.
+const table = document.getElementById('mainTable');
+const nav = document.querySelector('.header');
+const toolbar = document.querySelector('.toolbar');
+function pinHeadings() {
+  const bounds = table.getBoundingClientRect();
+  const offset = Math.min(toolbar.getBoundingClientRect().bottom - bounds.top, bounds.height - table.tHead.offsetHeight);
+  table.tHead.style.transform = `translateY(${Math.max(0, offset)}px)`;
+}
+window.addEventListener('scroll', pinHeadings, { passive: true });
+const headingObserver = new ResizeObserver(() => {
+  toolbar.style.setProperty('--nav-height', `${nav.offsetHeight}px`);
+  table.style.setProperty('--pinned-height', `${nav.offsetHeight + toolbar.offsetHeight + table.tHead.offsetHeight + 6}px`);
+  pinHeadings();
+});
+headingObserver.observe(table);
+headingObserver.observe(nav);
+headingObserver.observe(toolbar);
 
 function applySort(th) {
   const k = th.dataset.sort;

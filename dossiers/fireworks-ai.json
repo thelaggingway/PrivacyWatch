@@ -1,11 +1,11 @@
 {
   "providerId": "fireworks-ai",
-  "lastUpdated": "2026-12-10",
-  "summary": "Fireworks keeps its Clean rating. The July 2026 Terms now contractually promise no training on Content and no retention beyond delivering an inference response, and the public DPA prohibits using Covered Data to train shared or foundational models. ZDR remains the default for open-model inference, with explicit documentation for in-memory prompt caching, 30-day stored Responses API history, a paused Batch API, and training artifacts. A separate December 2026 Nexus product is ZDR on every plan, but closed-model calls using a customer's own keys follow that provider's terms and region, so the API rating should not be read as covering those calls.",
+  "lastUpdated": "2026-12-29",
+  "summary": "Fireworks keeps its Clean rating. The July 2026 Terms now contractually promise no training on Content and no retention beyond delivering an inference response, and the public DPA prohibits using Covered Data to train shared or foundational models. ZDR remains the default for open-model inference, with explicit documentation for in-memory prompt caching, 30-day stored Responses API history that is held in a cache and can be evicted earlier (often within about an hour), a paused Batch API, and training artifacts. Account Data Retention Controls can reject future storage requests, but enabling them does not erase records already stored. A separate December 2026 Nexus product is ZDR on every plan, but closed-model calls using a customer's own keys follow that provider's terms and region, so the API rating should not be read as covering those calls.",
   "keyPoints": [
     "Fireworks contractually bars training on your content and keeps prompts only for the length of a request.",
-    "Zero data retention is the default on all tiers; the Responses API stores conversations up to 30 days unless store=false.",
-    "Batch, training and agent features sit outside the ZDR commitment, and Batch is currently paused.",
+    "Zero data retention is the default; the Responses API keeps conversations up to 30 days in a cache that may evict them much sooner.",
+    "Batch, training and agent features sit outside ZDR, and Batch is paused; retention controls do not erase existing data.",
     "Deployments run multi-region by default, and an enterprise location setting pins compute to the US but not stored data."
   ],
   "corporate": {
@@ -57,13 +57,13 @@
       "notes": "Native markdown fetched from the .md endpoint. Covers open-model baseline, volatile-memory prompt caching, metadata, Batch API, and Responses API retention."
     },
     {
-      "title": "Zero Data Retention policy",
-      "url": "https://docs.fireworks.ai/accounts/zero-data-retention",
-      "role": "zdr",
+      "title": "Data Retention Controls",
+      "url": "https://docs.fireworks.ai/accounts/data-retention",
+      "role": "retention",
       "fetchMethod": "native-md",
-      "retrieved": "2026-12-10",
+      "retrieved": "2026-12-29",
       "status": "active",
-      "notes": "Enterprise account-wide enforcement, admin-only, with separate Inference and Training scopes that reject persistent features."
+      "notes": "Data Retention Controls are available to all accounts, admin-only, with separate Saved responses and Trained models/checkpoints scopes; turning them on does not delete existing stored records."
     },
     {
       "title": "Responses API documentation and API reference",
@@ -200,10 +200,10 @@
       "label": "Responses API",
       "processor": "Fireworks",
       "training": "The Terms training ban is stated separately from the inference retention carve-out",
-      "retention": "store defaults to true; prompts, model responses, and tool calls are kept for up to 30 days and may be evicted sooner; DELETE removes a stored response; store=false avoids storage",
+      "retention": "store defaults to true; prompts, model responses, and tool calls are kept for up to 30 days in a cache that may evict them earlier; DELETE removes a stored response; store=false avoids storage",
       "zdr": "Not ZDR by default on this endpoint; store=false or the Enterprise enforcement policy is required",
       "hipaa": "No endpoint-specific BAA was found",
-      "notes": "The DPA conditions its no-retention promise on Fireworks ZDR configuration, which includes setting store=false for this endpoint.",
+      "notes": "The DPA conditions its no-retention promise on Fireworks ZDR configuration, which includes setting store=false for this endpoint. Account admins can enforce Data Retention Controls to reject future storage, but enabling the controls does not delete stored responses already present.",
       "sourceUrl": "https://docs.fireworks.ai/guides/response-api"
     },
     {
@@ -279,7 +279,7 @@
     {
       "topic": "DPA retention promise depends on customer configuration",
       "severity": "gap",
-      "summary": "The DPA states the no-retention duty only when the customer uses the documented ZDR configuration. Configuration errors can remove the contractual protection, and Response API storage plus prompt caching are named exceptions.",
+      "summary": "The DPA states the no-retention duty only when the customer uses the documented ZDR configuration. Configuration errors can remove the contractual protection, and Response API storage plus prompt caching are named exceptions. Enabling account Data Retention Controls rejects future persistent requests but does not erase records already stored.",
       "quote": "Except as described below, Company shall not retain Customer's prompt inputs or model outputs beyond the lifecycle of the applicable request.",
       "contractSource": "https://fireworks.ai/dpa",
       "docSource": "https://docs.fireworks.ai/guides/response-api"
@@ -287,10 +287,10 @@
     {
       "topic": "Batch storage sits outside the ZDR definition",
       "severity": "gap",
-      "summary": "Batch datasets and outputs required storage on the old path, but the public DPA carve-out does not name batch. The live docs now say the product is paused and stored data will be deleted, which is a product notice rather than an ongoing contract term.",
+      "summary": "Batch datasets and outputs required storage on the old path, but the public DPA carve-out does not name batch. The live docs state that ZDR does not apply to Batch API because it requires dataset storage; the product is paused and stored data is scheduled for deletion, which is a product notice rather than an ongoing contract term.",
       "quote": "Zero Data Retention does not apply to Batch API, which requires dataset storage",
       "contractSource": "https://fireworks.ai/dpa",
-      "docSource": "https://docs.fireworks.ai/guides/batch-inference"
+      "docSource": "https://docs.fireworks.ai/guides/security_compliance/data_handling"
     },
     {
       "topic": "Location restriction governs compute but not stored data",
@@ -400,6 +400,31 @@
         {
           "label": "Contract clause",
           "text": "We will not use your Content to train our own models or to improve the Service."
+        }
+      ]
+    },
+    {
+      "date": "2026-12-29",
+      "title": "Stored responses can be evicted early, and data-retention controls do not erase existing records",
+      "summary": "Against the December 10 dossier, the Responses API retention wording in the live docs now says stored conversation data is kept up to 30 days in a cache and can be evicted earlier, often within about an hour. The Data Retention Controls page now carries the controls and states that turning them on does not delete records already stored. Evidence quotes and URLs were corrected to the current pages; the Batch gap quote now cites the Zero Data Retention documentation where it appears; the rating is unchanged.",
+      "sourceUrl": "https://docs.fireworks.ai/guides/security_compliance/data_handling",
+      "comparedTo": "2026-12-10",
+      "quotes": [
+        {
+          "label": "Response retention",
+          "text": "Stored conversation data is kept for up to 30 days and is automatically deleted no later than that. Stored responses are held in a cache and can be evicted earlier, often within about an hour, so they are not guaranteed to be retrievable for the full period."
+        },
+        {
+          "label": "Existing data",
+          "text": "Turning on the controls doesn’t delete anything already stored on the account, such as stored responses, uploaded models, and promoted models."
+        },
+        {
+          "label": "Controls availability",
+          "text": "Data Retention Controls are available to all accounts."
+        },
+        {
+          "label": "Cache limit",
+          "text": "We don’t keep your prompts or the model’s outputs after a request completes; the one exception is a prompt cache that only your account uses, deleted within 24 hours."
         }
       ]
     }

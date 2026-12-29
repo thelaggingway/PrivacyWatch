@@ -1,12 +1,12 @@
 {
   "providerId": "openai-api",
-  "lastUpdated": "2026-12-11",
-  "summary": "The Services Agreement bars training on Customer Content unless the customer explicitly agrees, and the platform docs still promise 30-day abuse-log retention with ZDR available by approval. The Help Center (updated December 4, 2026) carves out safety-classifier training and safety evaluations for a limited subset of self-serve API customers without modified retention, framed as abuse prevention, separate from foundation model training and requiring no opt-in to model training. Since the May 2026 snapshot OpenAI split the retention-control offer into four named arrangements (ZDR, ZDR with Private Safety Processing, Private Retention with PSP, and Safety Retention), added Decisions, Agents, Audio Voices and GPT-Live session endpoints, and retired the Videos API. The sentence that required a Zero Data Retention amendment before using non-US data residency is gone, and Australia, India, Japan and the UAE now process in-region.",
+  "lastUpdated": "2026-12-29",
+  "summary": "The Services Agreement bars training on Customer Content unless the customer explicitly agrees, and the platform docs say abuse monitoring logs are retained for up to 30 days with legal and safety exceptions, application state is separate (stored Responses at least 30 days), and ZDR is available by approval. The Help Center (updated December 4, 2026) carves out safety-classifier training and safety evaluations for a limited subset of self-serve API customers without modified retention, framed as abuse prevention, separate from foundation model training and requiring no opt-in to model training. Since the May 2026 snapshot OpenAI split the retention-control offer into four named arrangements (ZDR, ZDR with Private Safety Processing, Private Retention with PSP, and Safety Retention), added Decisions, Agents, Audio Voices and GPT-Live session endpoints, and retired the Videos API. The sentence that required a Zero Data Retention amendment before using non-US data residency is gone, and Australia, India, Japan and the UAE now process in-region.",
   "keyPoints": [
     "Training is off by default for API data, and an opt-in is available if a customer explicitly requests it.",
-    "API inputs and outputs are auto-deleted after 30 days, and zero data retention needs OpenAI approval.",
+    "Abuse monitoring logs are kept for up to 30 days with legal and safety exceptions; application state varies by endpoint, and ZDR needs OpenAI approval.",
     "ZDR does not reach Assistants, Threads, Files, Batch or fine-tuning, which keep state until deleted.",
-    "Default processing is Global; residency is offered in 10 regions, and the UAE needs additional approval."
+    "Default processing is Global; residency is offered in 10 regions, and the UAE is available by contacting sales."
   ],
   "corporate": {
     "entity": "OpenAI OpCo, LLC",
@@ -101,7 +101,7 @@
       "label": "Standard API, Global (api.openai.com)",
       "processor": "OpenAI",
       "training": "Off for foundation-model training since 2023-03-01; opt-in only, with the Help Center's limited safety-classifier/safety-evaluation carve-out",
-      "retention": "Abuse logs 30 days; application state per endpoint",
+      "retention": "Abuse logs up to 30 days (legal and safety exceptions); application state per endpoint",
       "zdr": "Not applied until approved",
       "hipaa": "BAA via Healthcare Addendum, endpoint-dependent",
       "notes": "Exception: the Help Center (updated 2026-12-04) says a limited subset of self-serve API customers without modified retention and not managed by sales may have API content used to train safety classifiers and conduct safety evaluations; it says this is separate from foundation model training and does not require an opt-in to model training.",
@@ -141,7 +141,7 @@
       "label": "Responses API (/v1/responses)",
       "processor": "OpenAI",
       "training": "Off by default",
-      "retention": "30 days application state by default or with store=true; background mode about 10 minutes; audio 1 hour",
+      "retention": "Application state at least 30 days by default or with store=true; background mode about 10 minutes; audio 1 hour",
       "zdr": "Eligible with limitations; store treated as false",
       "hipaa": "Offline web_search only; live search not BAA-covered",
       "notes": "Hosted shell, code interpreter and Skills containers keep state only while the container is active.",
@@ -161,7 +161,7 @@
       "label": "Files, Batch, Fine-tuning, Evals",
       "processor": "OpenAI",
       "training": "Off by default",
-      "retention": "Abuse logs 30 days; application state until deleted or expires_after",
+      "retention": "Abuse logs up to 30 days; application state until deleted or expires_after",
       "zdr": "Not eligible",
       "hipaa": "PHI use on retaining endpoints needs Private Retention provisioning",
       "notes": "Snowflake and Cinder sub-processors are excluded where ZDR applies.",
@@ -171,7 +171,7 @@
       "label": "Images (gpt-image-2.x families)",
       "processor": "OpenAI",
       "training": "Off by default",
-      "retention": "Abuse logs 30 days; no application state",
+      "retention": "Abuse logs up to 30 days; no application state",
       "zdr": "Eligible for gpt-image-2.6-sunburst, gpt-image-2.6-flare, the 2.5 sunburst/flare pair and gpt-image-2",
       "hipaa": "Not listed as BAA-eligible",
       "notes": "CSAM classifier hits are retained for manual review even under ZDR.",
@@ -191,7 +191,7 @@
       "label": "Decisions API (/v1/decisions)",
       "processor": "OpenAI",
       "training": "Off by default",
-      "retention": "Abuse logs 30 days; flagged content may be retained for automated safety review",
+      "retention": "Abuse logs up to 30 days; flagged content may be retained for automated safety review",
       "zdr": "Eligible, plus Private Retention with PSP and Safety Retention",
       "hipaa": "Eligible under the Healthcare Addendum",
       "notes": "New since the May 2026 snapshot; only gpt-6-luna is supported today.",
@@ -220,9 +220,10 @@
     {
       "topic": "30-day retention and ZDR definitions live in docs, not the contract",
       "severity": "gap",
-      "summary": "Neither the Services Agreement nor the DPA states the 30-day abuse-log window, defines Zero Data Retention, or names the endpoint exclusions. Those commitments rest on the platform docs and the Enterprise privacy FAQ unless a customer negotiates them into an order form.",
+      "summary": "Neither the Services Agreement nor the DPA states the 30-day abuse-log window (or its legal and safety exceptions), defines Zero Data Retention, or names the endpoint exclusions. Those commitments rest on the platform docs and the Enterprise privacy FAQ unless a customer negotiates them into an order form.",
       "contractSource": "https://openai.com/policies/services-agreement/",
-      "docSource": "https://developers.openai.com/api/docs/guides/your-data"
+      "docSource": "https://developers.openai.com/api/docs/guides/your-data",
+      "quote": "By default, abuse monitoring logs are generated for all API feature usage and retained for up to 30 days, unless longer retention is required by law, or is reasonably necessary to protect our services or any third party from harm."
     },
     {
       "topic": "ZDR does not reach stateful endpoints",
@@ -265,6 +266,27 @@
     ]
   },
   "changelog": [
+    {
+      "date": "2026-12-29",
+      "title": "Retention summary corrected to abuse-log default and separate application state",
+      "summary": "The 2026-12-29 live check corrected the universal 30-day wording: abuse monitoring logs are retained for up to 30 days by default with legal and safety exceptions; application state is separate, and stored Responses data is kept at least 30 days. The row label, detail, matrix, key points and location citations were updated. Training stays off by default, ZDR stays approval-based and the rating is unchanged.",
+      "sourceUrl": "https://developers.openai.com/api/docs/guides/your-data",
+      "comparedTo": "2026-12-11",
+      "quotes": [
+        {
+          "label": "Abuse-log default",
+          "text": "By default, abuse monitoring logs are generated for all API feature usage and retained for up to 30 days, unless longer retention is required by law, or is reasonably necessary to protect our services or any third party from harm."
+        },
+        {
+          "label": "Stored Responses",
+          "text": "Except as noted below, the Responses API has a 30 day Application State retention period by default, or when the `store` parameter is set to `true`. In those cases, response data will be stored for at least 30 days."
+        },
+        {
+          "label": "UAE image approval",
+          "text": "Image support in these regions requires additional approval."
+        }
+      ]
+    },
     {
       "date": "2026-12-11",
       "title": "Safety-classifier carve-out added to the row",

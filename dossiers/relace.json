@@ -1,12 +1,12 @@
 {
   "providerId": "relace",
-  "lastUpdated": "2026-12-10",
-  "summary": "Relace keeps its Clean rating. The Zero Data Retention Policy still says Covered Data is held only transiently in memory, discarded immediately after the request, never logged or persisted, never used to train, fine-tune, evaluate or otherwise improve any model, and never made available to personnel, and the Privacy Policy now repeats that API prompts and outputs are not retained and points to the ZDR Policy as controlling. The December 2026 review widened the scope rather than narrowing it. Relace now runs three code-model products on one base URL (Instant Apply, Compact, and Fast Agentic Search), plus eight open-weight models served in OpenAI and Anthropic dialects, and every one of them is an API-accessible model under the policy's own definition. Two limits remain. The Privacy Policy still trains on other Personal Information unless the user opts out, and the Terms of Use still grant a perpetual licence to content submitted through API calls, which the ZDR Policy overrides only for retention and training. Neither document states where data is processed, and the ZDR Policy's promise that subprocessors are configured for zero retention rests on a list that is available only on request.",
+  "lastUpdated": "2026-12-29",
+  "summary": "Relace keeps its Clean rating. The Zero Data Retention Policy still says Covered Data is held only transiently in memory, discarded immediately after the request, never logged or persisted, never used to train, fine-tune, evaluate or otherwise improve any model, and never made available to personnel, and the Privacy Policy now repeats that API prompts and outputs are not retained and points to the ZDR Policy as controlling. The December 2026 review widened the scope rather than narrowing it. Relace now runs three code-model products on one base URL (Instant Apply, Compact, and Fast Agentic Search), plus eight open-weight models served in OpenAI and Anthropic dialects, and every one of them is an API-accessible model under the policy's own definition. Two limits remain. The Privacy Policy offers a training opt-out for other personal information without specifying the default, and the Terms of Use still grant a perpetual licence to content submitted through API calls, which the ZDR Policy overrides only for retention and training. Neither document states where data is processed, and the ZDR Policy's promise that subprocessors are configured for zero retention rests on a list that is available only on request.",
   "keyPoints": [
     "Relace's API ZDR policy bars using Covered Data to train, fine-tune, evaluate or improve models and overrides the privacy policy for that content.",
     "API prompts and outputs stay only in memory for the request and are discarded after the response; caching is volatile and never persisted.",
     "Zero retention is the default for every API-accessible model, including Instant Apply, Compact and Fast Agentic Search, with no opt-in.",
-    "Other personal information is trained on unless the user opts out; Jacq is outside the ZDR policy, and no processing location is stated."
+    "Other personal information has an opt-out. Jacq falls outside API ZDR coverage."
   ],
   "corporate": {
     "entity": "Squack, Inc., trading as Relace",
@@ -33,9 +33,9 @@
       "role": "privacy",
       "fetchMethod": "html",
       "effectiveDate": "2026-09-21",
-      "retrieved": "2026-12-10",
+      "retrieved": "2026-12-29",
       "status": "active",
-      "notes": "Effective September 21, 2026, the same day as the ZDR Policy. It defers to the ZDR Policy for API prompts and outputs, retains other Personal Information as long as needed, trains on other Personal Information unless the user opts out, and carves out Google Calendar data. No processing-location statement appears."
+      "notes": "The policy excludes API content from training and offers an opt-out for other personal information."
     },
     {
       "title": "Terms of Use",
@@ -126,7 +126,7 @@
       "fetchMethod": "html",
       "retrieved": "2026-12-10",
       "status": "active",
-      "notes": "The previous marketing site, still live and linked from the homepage navigation. Its FAQ claims SOC 2 compliance and on-premise and VPC-isolated deployments, and says code never leaves the controlled environment in self-hosted or VPC deployments. These are marketing claims, not contract terms, and the live documentation and legal pages make no such promises."
+      "notes": "Historical FAQ read December 10. Its SOC 2 and self-hosting claims could not be reconfirmed on December 29. The current hosted API policy does not verify those claims."
     },
     {
       "title": "Pricing",
@@ -199,7 +199,7 @@
     {
       "label": "Account, billing, and metadata records",
       "processor": "Squack, Inc., with Stripe for payments",
-      "training": "On by default for Personal Information outside the API platform unless the user opts out; Google Calendar data and API content are excluded",
+      "training": "The Privacy Policy allows a training opt-out for personal information. It does not specify a default outside the API exclusion.",
       "retention": "Kept as long as needed to provide the Services and as long as legally required, with no fixed period; billing and usage metadata such as token counts and request timestamps are kept under standard practices",
       "zdr": "Outside the ZDR Policy, which explicitly does not restrict metadata retention",
       "hipaa": "Not stated",
@@ -209,7 +209,7 @@
     {
       "label": "Jacq and other non-API products",
       "processor": "Squack, Inc.",
-      "training": "Outside the ZDR Policy; the general Privacy Policy training default applies unless the user opts out",
+      "training": "The Privacy Policy allows a training opt-out for personal information. It does not specify a default outside the API exclusion.",
       "retention": "Not documented for these products; the Privacy Policy's open-ended retention sentence is the only rule",
       "zdr": "The ZDR Policy explicitly excludes Jacq and every other Relace product",
       "hipaa": "Not stated",
@@ -218,7 +218,7 @@
     },
     {
       "label": "Self-hosted or VPC-isolated deployment",
-      "processor": "Customer environment, according to the previous-site FAQ",
+      "processor": "Customer environment according to the December 10 FAQ only",
       "training": "Not addressed by any current document",
       "retention": "Not addressed by any current document",
       "zdr": "Not addressed; the ZDR Policy covers the hosted Platform only",
@@ -237,7 +237,7 @@
       "docSource": "https://relace.ai/legal/zero-data-retention-policy"
     },
     {
-      "topic": "Marketing FAQ claims SOC 2 and self-hosting that no contract repeats",
+      "topic": "Historical FAQ claims for SOC 2 and self-hosting remain unconfirmed",
       "severity": "gap",
       "summary": "The previous-site FAQ says Relace systems are SOC 2 compliant and that on-premise and VPC-isolated deployments are available. The live documentation has no self-hosting page, the pricing page offers only pay-as-you-go hosted access, and no current legal document mentions SOC 2 or an audit. The trust subdomain is a Vanta-hosted portal that renders a not-found page, so no certification is visible there either.",
       "quote": "Yes. Relace is built with enterprise security in mind, and our systems are SOC 2 compliant.",
@@ -261,10 +261,10 @@
       "docSource": "https://relace.ai/legal/privacy-policy"
     },
     {
-      "topic": "Training default differs between API content and everything else",
+      "topic": "API content has a separate exclusion",
       "severity": "carve-out",
-      "summary": "The Privacy Policy trains on Personal Information unless the user opts out, and excludes only Google user data and API content. The exclusion is written into the policy itself, so the API default is off and the account-data default is on. A customer reading only the opt-out sentence could reasonably conclude that training is on by default everywhere.",
-      "quote": "unless you have opted out (as provided in the User Rights section below), we use data provided to us to train, evaluate and improve our AI models (excluding Google user data, as described in the \"Google User Data\" section below, and excluding content submitted to or generated by our API platform, which is never used for these purposes as described in our Zero Data Retention Policy",
+      "summary": "A personal information opt-out does not imply that API content requires an opt-out or that all other information is used by default.",
+      "quote": "We do not use content submitted to or generated by our API platform to train, evaluate or improve our AI models, as described in our Zero Data Retention Policy.",
       "contractSource": "https://relace.ai/legal/privacy-policy",
       "docSource": "https://relace.ai/legal/zero-data-retention-policy"
     },
@@ -310,6 +310,19 @@
     }
   ],
   "changelog": [
+    {
+      "date": "2026-12-29",
+      "comparedTo": "2026-12-10",
+      "title": "API exclusion confirmed",
+      "summary": "The policy distinguishes the API exclusion from the general opt-out.",
+      "sourceUrl": "https://relace.ai/legal/privacy-policy",
+      "quotes": [
+        {
+          "label": "API exclusion confirmed",
+          "text": "We do not use content submitted to or generated by our API platform to train, evaluate or improve our AI models, as described in our Zero Data Retention Policy."
+        }
+      ]
+    },
     {
       "date": "2026-12-10",
       "title": "ZDR Policy and Privacy Policy reproduce; product scope widens to open-weight inference",

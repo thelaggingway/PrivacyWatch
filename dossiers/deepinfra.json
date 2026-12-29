@@ -1,6 +1,6 @@
 {
   "providerId": "deepinfra",
-  "lastUpdated": "2026-12-10",
+  "lastUpdated": "2026-12-29",
   "summary": "DeepInfra keeps its Clean rating, and the October 2026 Terms strengthen the basis for it. Section 7(b) now contracts Zero Data Retention for Customer Data, bars selling it or using it for training except as needed to serve the customer, and names the exceptions: support retention, operational metadata, legal and abuse records, and elected features such as batch, asynchronous media, third-party integrations, and paid cache retention. The inference privacy page still describes memory-only processing with encrypted disk for bulk jobs and short-lived image outputs. The provider-only caveat has widened: the live model catalog marks 107 partner entries, including every Anthropic, Google Gemini, ByteDance, and Qwen Max or Flash model, as outside ZDR, so the rating applies to the 309 DeepInfra-hosted entries and not to partner traffic. A separate DPA is referenced at trust.deepinfra.com, but that portal refused every request during this review, so its clauses were not read.",
   "keyPoints": [
     "DeepInfra does not train on your data, and standard inference is processed only in memory.",
@@ -151,8 +151,8 @@
       "role": "other",
       "fetchMethod": "native-md",
       "retrieved": "2026-12-10",
-      "status": "active",
-      "notes": "Rented B200 containers with SSH access for training and fine-tuning; all container data is permanently lost when the container is terminated."
+      "status": "dead",
+      "notes": "The December 10 description of container deletion could not be reconfirmed on December 29. Do not rely on it as a current deletion guarantee."
     }
   ],
   "matrix": [
@@ -230,11 +230,11 @@
       "label": "Fine-tuning and training",
       "processor": "Customer-run training on rented GPU instances; DeepInfra fine-tuning API",
       "training": "Terms permits using Customer Data to fine-tune a model for the customer's own use; the hosted fine-tuning API is documented as not yet supported",
-      "retention": "Training data on a rented container is permanently lost when the container is terminated; no retention rule is stated for an upload the customer keeps",
+      "retention": "The Files API does not support fine-tuning. We could not verify a current deletion period for rented GPU storage.",
       "zdr": "Not applicable to customer-managed training data on rented instances",
       "hipaa": "Not stated",
-      "notes": "Uploaded files with purpose fine-tune are listed as unsupported; only batch files are accepted.",
-      "sourceUrl": "https://docs.deepinfra.com/gpu-instances/overview"
+      "notes": "The Files API describes batch uploads. Its expiry rules do not establish when data on a rented GPU is erased.",
+      "sourceUrl": "https://docs.deepinfra.com/batch/file-endpoints"
     },
     {
       "label": "Account, support, and legal records",

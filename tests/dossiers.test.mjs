@@ -82,10 +82,11 @@ test('renderBrief escapes HTML in every dossier field', () => {
   const evilDossier = {
     providerId: row.id,
     lastUpdated: '2026-12-10',
-    summary: '<script>alert("summary")</script>',
+    summary: '<script>alert("summary")</script>\n\nAsk about cache coverage.',
     corporate: {
       entity: '<img src=x onerror=alert(1)>',
       jurisdiction: 'US & <EU>',
+      privacyContact: 'Privacy <desk@example.com>',
       governingLaw: '<b>CA</b>',
     },
     sources: [{
@@ -131,6 +132,9 @@ test('renderBrief escapes HTML in every dossier field', () => {
   assert.ok(!/<img src=x onerror/.test(html), 'raw img onerror leaked from dossier');
   assert.ok(!/<svg onload/.test(html), 'raw svg onload leaked from dossier');
   assert.ok(html.includes('&lt;script&gt;alert(&quot;summary&quot;)&lt;/script&gt;'));
+  const overview = html.split('class="dossier-summary"')[1].split('</section>')[0];
+  assert.ok(overview.includes('<p>Ask about cache coverage.</p>'));
+  assert.ok(overview.includes('Privacy &lt;desk@example.com&gt;'));
   assert.ok(html.includes('href="https://example.com/a?x=1&amp;y=2"'));
 });
 

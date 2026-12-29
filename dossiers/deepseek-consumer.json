@@ -1,7 +1,7 @@
 {
   "providerId": "deepseek-consumer",
-  "lastUpdated": "2026-12-11",
-  "summary": "DeepSeek Chat stays high-risk: Inputs and Outputs may be used by default for de-identified service improvement, while the account-level toggle '\u6570\u636e\u7528\u4e8e\u4f18\u5316\u4f53\u9a8c' / 'Improve the model for everyone' stops training on inputs and outputs once it is off. Account, input and payment Personal Data are kept for the account lifetime, data is stored in mainland China, and no ZDR, DPA, SOC 2 report or HIPAA BAA is published. The February 10, 2026 Privacy Policy and March 27, 2026 English Terms are still current.",
+  "lastUpdated": "2026-12-29",
+  "summary": "DeepSeek Chat stays high-risk: Inputs and Outputs may be used by default for de-identified service improvement, while the account-level toggle '数据用于优化体验' / 'Improve the model for everyone' stops training on inputs and outputs once it is off. Account, input and payment Personal Data are kept for the account lifetime, data is stored in mainland China, and no ZDR, DPA, SOC 2 report or HIPAA BAA is published. The February 10, 2026 Privacy Policy and March 27, 2026 English Terms are still current.",
   "keyPoints": [
     "DeepSeek may use your inputs and outputs, de-identified and to a minimal extent, to develop or improve its services.",
     "The opt-out is the account-level 'Improve the model for everyone' toggle, plus privacy requests to privacy@deepseek.com.",
@@ -24,7 +24,7 @@
       "role": "privacy",
       "fetchMethod": "keenable",
       "effectiveDate": "2026-02-10",
-      "retrieved": "2026-12-10",
+      "retrieved": "2026-12-29",
       "status": "active",
       "notes": "Last Update Feb 10, 2026, unchanged since the 2026-05-27 snapshot. Live text adds search-API keyword sharing, violation-based retention and the qualifier 'as permitted or required under applicable laws' to data destruction."
     },
@@ -34,7 +34,7 @@
       "role": "terms",
       "fetchMethod": "keenable",
       "effectiveDate": "2026-03-27",
-      "retrieved": "2026-12-10",
+      "retrieved": "2026-12-29",
       "status": "active",
       "notes": "Last Update March 27, 2026. Section 4.3 permits minimal de-identified use of Inputs and Outputs with an opt-out toggle; section 2.5 preserves legal holds after deletion."
     },
@@ -43,7 +43,7 @@
       "url": "https://cdn.deepseek.com/policies/en-US/model-algorithm-disclosure.html",
       "role": "other",
       "fetchMethod": "keenable",
-      "retrieved": "2026-12-10",
+      "retrieved": "2026-12-29",
       "status": "active",
       "notes": "Says pre-training does not intentionally use account-linked personal data, while a small portion of optimization data may be based on user input."
     },
@@ -53,17 +53,17 @@
       "role": "other",
       "fetchMethod": "keenable",
       "effectiveDate": "2026-07-16",
-      "retrieved": "2026-12-10",
+      "retrieved": "2026-12-29",
       "status": "active",
       "notes": "Effective 16 July, 2026; distinguishes session cookies from persistent cookies with stated expiration dates. It contains no model-training clause."
     },
     {
-      "title": "DeepSeek\u5f00\u653e\u5e73\u53f0\u9690\u79c1\u653f\u7b56 (Open Platform Privacy Policy)",
+      "title": "DeepSeek开放平台隐私政策 (Open Platform Privacy Policy)",
       "url": "https://cdn.deepseek.com/policies/zh-CN/deepseek-open-platform-privacy-policy.html",
       "role": "privacy",
       "fetchMethod": "keenable",
       "effectiveDate": "2026-11-11",
-      "retrieved": "2026-12-10",
+      "retrieved": "2026-12-29",
       "status": "active",
       "notes": "Reviewed only to confirm scope: the policy expressly excludes DeepSeek chat products including web, app and mini-program services, so its API training and shortest-necessary retention terms do not govern this surface."
     },
@@ -86,31 +86,31 @@
       "notes": "HTTP 404 via curl on 2026-12-10; the CDN policy is live."
     },
     {
-      "title": "DeepSeek \u7528\u6237\u534f\u8bae (Chinese Terms of Use)",
+      "title": "DeepSeek 用户协议 (Chinese Terms of Use)",
       "url": "https://cdn.deepseek.com/policies/zh-CN/deepseek-terms-of-use.html",
       "role": "terms",
       "fetchMethod": "html",
       "effectiveDate": "2025-09-05",
-      "retrieved": "2026-12-11",
+      "retrieved": "2026-12-29",
       "status": "active",
-      "notes": "Updated/effective 2025-09-05. \u00a74.3 names the training opt-out '\u6570\u636e\u7528\u4e8e\u4f18\u5316\u4f53\u9a8c' and states that after it is off inputs and outputs are no longer used for model training."
+      "notes": "Updated/effective 2025-09-05. §4.3 names the training opt-out '数据用于优化体验' and states that after it is off inputs and outputs are no longer used for model training."
     },
     {
-      "title": "DeepSeek \u9690\u79c1\u653f\u7b56 (Chinese Privacy Policy)",
+      "title": "DeepSeek 隐私政策 (Chinese Privacy Policy)",
       "url": "https://cdn.deepseek.com/policies/zh-CN/deepseek-privacy-policy.html",
       "role": "privacy",
       "fetchMethod": "html",
       "effectiveDate": "2026-02-10",
-      "retrieved": "2026-12-11",
+      "retrieved": "2026-12-29",
       "status": "active",
-      "notes": "Updated/effective 2026-02-10. \u00a76.2.1 gives the toggle path avatar \u2192 Settings \u2192 Data management \u2192 turn off '\u6570\u636e\u7528\u4e8e\u4f18\u5316\u4f53\u9a8c'."
+      "notes": "Updated/effective 2026-02-10. §6.2.1 gives the toggle path avatar → Settings → Data management → turn off '数据用于优化体验'."
     }
   ],
   "matrix": [
     {
       "label": "DeepSeek Chat (web and app)",
       "processor": "Hangzhou DeepSeek Artificial Intelligence Co., Ltd.",
-      "training": "On by default. Terms section 4.3 permits minimal de-identified use of Inputs and Outputs; the opt-out is the account-level toggle, named 'Improve the model for everyone' in the English Terms (2026-03-27) and '\u6570\u636e\u7528\u4e8e\u4f18\u5316\u4f53\u9a8c' in the Chinese Terms (2025-09-05) and Privacy Policy (2026-02-10). The Chinese policy gives the path avatar \u2192 Settings \u2192 Data management and says inputs and outputs are no longer used for model training once it is off. privacy@deepseek.com is a general rights channel, not the training-specific opt-out.",
+      "training": "On by default. Terms section 4.3 permits minimal de-identified use of Inputs and Outputs; the opt-out is the account-level toggle, named 'Improve the model for everyone' in the English Terms (2026-03-27) and '数据用于优化体验' in the Chinese Terms (2025-09-05) and Privacy Policy (2026-02-10). The Chinese policy gives the path avatar → Settings → Data management and says inputs and outputs are no longer used for model training once it is off. privacy@deepseek.com is a general rights channel, not the training-specific opt-out.",
       "retention": "Account, input and payment Personal Data are kept for as long as the account exists; chat history can be copied or deleted in settings, ToU section 2.5 preserves legally required records, and violation records may be kept as necessary.",
       "zdr": "No ZDR tier, retention-control tier or enterprise agreement published for chat.",
       "hipaa": "No HIPAA BAA published.",
@@ -170,17 +170,17 @@
     {
       "date": "2026-12-11",
       "title": "Consumer toggle name, path and effect confirmed",
-      "summary": "The current Chinese Terms of Use and Privacy Policy name the training toggle '\u6570\u636e\u7528\u4e8e\u4f18\u5316\u4f53\u9a8c' and give the path avatar \u2192 Settings \u2192 Data management; the English Terms (2026-03-27) call it 'Improve the model for everyone'. The Chinese documents state that inputs and outputs stop being used for model training once it is off. The row keeps training.optOut=setting and the High Risk rating; privacy@deepseek.com is a general rights channel rather than the training opt-out.",
+      "summary": "The current Chinese Terms of Use and Privacy Policy name the training toggle '数据用于优化体验' and give the path avatar → Settings → Data management; the English Terms (2026-03-27) call it 'Improve the model for everyone'. The Chinese documents state that inputs and outputs stop being used for model training once it is off. The row keeps training.optOut=setting and the High Risk rating; privacy@deepseek.com is a general rights channel rather than the training opt-out.",
       "sourceUrl": "https://cdn.deepseek.com/policies/zh-CN/deepseek-privacy-policy.html",
       "comparedTo": "2026-12-10",
       "quotes": [
         {
           "label": "Privacy Policy, opt-out path",
-          "text": "b.\u60a8\u53ef\u4ee5\u901a\u8fc7\u70b9\u51fb\u5934\u50cf\u533a\u57df--\u9009\u62e9\u201c\u8bbe\u7f6e\u201d--\u9009\u62e9\u201c\u6570\u636e\u7ba1\u7406\u201d--\u5173\u95ed\u201c\u6570\u636e\u7528\u4e8e\u4f18\u5316\u4f53\u9a8c\u201d\uff0c\u6765\u62d2\u7edd\u60a8\u7684\u6570\u636e\u7528\u4e8e\u6a21\u578b\u8bad\u7ec3\u3002"
+          "text": "b.您可以通过点击头像区域--选择“设置”--选择“数据管理”--关闭“数据用于优化体验”，来拒绝您的数据用于模型训练。"
         },
         {
           "label": "Terms of Use 4.3, effect of the toggle",
-          "text": "\u5173\u95ed\u540e\u60a8\u7684\u8f93\u5165\u548c\u8f93\u51fa\u4e0d\u4f1a\u518d\u7528\u4e8e\u6211\u4eec\u7684\u6a21\u578b\u8bad\u7ec3\u3002"
+          "text": "关闭后您的输入和输出不会再用于我们的模型训练。"
         }
       ]
     },
@@ -215,6 +215,23 @@
         {
           "label": "Retention",
           "text": "If you violate any of our terms, policies or guidelines, we may keep your Personal Data as necessary to process the violation."
+        }
+      ]
+    },
+    {
+      "date": "2026-12-29",
+      "title": "Re-verified DeepSeek Chat Terms of Use (March 27, 2026) and Privacy Policy (February 10, 2026)",
+      "summary": "No change to the consumer terms or privacy policy. The Privacy Policy still keeps input Personal Data for the account lifetime, lets users copy or delete chat history in settings, stores data in the People's Republic of China, shares search input keywords with third-party APIs, and offers no ZDR; the Terms of Use still permit post-deletion legal holds. Quoted wording is from the English pages as served on cdn.deepseek.com.",
+      "sourceUrl": "https://cdn.deepseek.com/policies/en-US/deepseek-privacy-policy.html",
+      "comparedTo": "2026-12-11",
+      "quotes": [
+        {
+          "label": "Privacy Policy — retention",
+          "text": "For example, when we process your Personal Data to provide you with the Services, we keep this Personal Data for as long as you have an account. This Personal Data includes your account Personal Data, input and payment Personal Data."
+        },
+        {
+          "label": "Terms of Use §2.5",
+          "text": "Retain certain data of the user as required by laws and regulations."
         }
       ]
     }

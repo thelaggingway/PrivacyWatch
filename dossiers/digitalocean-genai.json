@@ -1,12 +1,12 @@
 {
   "providerId": "digitalocean-genai",
-  "lastUpdated": "2026-12-10",
-  "summary": "The Caution rating no longer rests on anything current. DigitalOcean now publishes GenAI service terms and a data-privacy page that names training and retention directly. The page, last verified November 10, 2026, says DigitalOcean does not use hosted-model data to train, retrain or fine-tune any model, does not store model inputs or outputs outside its opt-in Signals product, and routes OpenAI and Anthropic traffic under those providers' zero-retention arrangements. Momentum runs the other way too: the Terms scope the Services Content licence to providing the service 'and for no other reason', and Service Terms section 9 repeats the no-training promise for prompt caches. What remains are documented caveats rather than opacity: Claude Fable 5, 5.1 and 5.2 carry a mandatory 30-day retention, the Files API is outside ZDR and outside HIPAA, batch output files live 29 to 30 days, Service Terms section 4.5.2 lets DigitalOcean retain inputs and outputs to investigate violations, Managed Agents prohibit PHI, and no EU residency is offered. That profile fits Guarded. The April 2021 billing-profile breach stays an additive flag and does not move the base rating: DigitalOcean published no notice of its own, so the flag rests on the text of its customer email, reproduced in full by a recipient, and on its security chief speaking on the record.",
+  "lastUpdated": "2026-12-29",
+  "summary": "DigitalOcean's inference page was re-verified 22 Dec 2026 and now says default inference request content is not stored while it retains limited data: content required for abuse, security or legal purposes, request metadata, in-memory caches, and data saved via features such as Signals. Claude Fable 5, 5.1 and 5.2 were joined by Claude Opus 5.6 in mandatory 30-day retention; the Files API remains outside ZDR and HIPAA; batch inference is outside the real-time ZDR terms with output/error files retained 29-30 days and policy-violating evidence up to 1 year. OpenAI's ZDR applies to OpenAI models on DigitalOcean Inference with endpoint exceptions and a CSAM-image review carve-out; Anthropic applies a Zero Retention Policy with a law/malicious-use exception. The model catalog no longer contains the older EU-residency contradiction sentence and states EU data residency is not available; hosted models run in US or Canada data centers, Serverless offers no region selection or residency commitments for Canada/EU/UK, and Dedicated runs only in ATL1, NYC2 and TOR1. ToS §4.3 limits the content licence to providing the Services and no-training remains stated. The 2021 billing-profile breach stays an additive flag. Guarded remains.",
   "keyPoints": [
-    "DigitalOcean's hosted-model data is not used to train, retrain or fine-tune models, and inputs and outputs are not stored by default.",
-    "Claude Fable 5.x keeps prompts and completions for 30 days, batch output files live 29 to 30 days, and Files API data persists until deleted.",
-    "Inference has default zero retention with those exceptions; opt-in Signals stores traces and abuse investigation can retain content.",
-    "Dedicated Inference runs in ATL1, NYC2 and TOR1 with no EU residency, and a 2021 billing-profile breach remains recorded."
+    "Hosted-model data is not used for training; default request content is not stored, though abuse/legal content, metadata and in-memory caches are retained.",
+    "Claude Fable 5/5.1/5.2 and Opus 5.6 require 30-day retention; batch keeps outputs 29-30 days and evidence 1 year; Files API is outside ZDR/HIPAA.",
+    "OpenAI ZDR applies except ineligible endpoints, with a CSAM-image review carve-out; Anthropic's Zero Retention Policy has law and malicious-use exceptions.",
+    "Hosted models run in US/Canada; Serverless offers no region selection or Canada/EU/UK residency; Dedicated runs only in ATL1, NYC2 and TOR1."
   ],
   "corporate": {
     "entity": "DigitalOcean, LLC",
@@ -41,9 +41,9 @@
       "role": "privacy",
       "fetchMethod": "html",
       "effectiveDate": "2026-10-13",
-      "retrieved": "2026-12-10",
+      "retrieved": "2026-12-29",
       "status": "active",
-      "notes": "Last updated October 13, 2026. Opens by excluding customer-processed content from its scope, keeps the 90-day account deletion line, and never mentions model training or generative AI."
+      "notes": "Last updated October 13, 2026. Excludes customer-processed content from scope, keeps the 90-day account deletion line, and does not mention model training or generative AI."
     },
     {
       "title": "DigitalOcean Data Processing Agreement",
@@ -51,9 +51,9 @@
       "role": "dpa",
       "fetchMethod": "html",
       "effectiveDate": "2026-10-14",
-      "retrieved": "2026-12-10",
+      "retrieved": "2026-12-29",
       "status": "active",
-      "notes": "Last updated October 14, 2026, three days after the privacy policy. Section 7.4.3 gives 30 days to object to a new subprocessor, section 7.6 promises deletion within 30 days of deactivation, and the whole agreement is limited to Personal Data."
+      "notes": "Last updated October 14, 2026. Section 7.4.3 gives 30 days to object to a new subprocessor, section 7.6 promises deletion within 30 days of deactivation, and the agreement is limited to Personal Data."
     },
     {
       "title": "DigitalOcean Subprocessors",
@@ -71,27 +71,27 @@
       "role": "retention",
       "fetchMethod": "native-md",
       "effectiveDate": "2026-11-10",
-      "retrieved": "2026-12-10",
+      "retrieved": "2026-12-29",
       "status": "active",
-      "notes": "Last verified November 10, 2026. The decisive source for this review: hosted-model no-training, no storage of inputs or outputs, OpenAI and Anthropic retention, the Fable 30-day rule, the Files API carve-out, batch retention table, and the opt-in Signals product."
+      "notes": "Last verified 22 Dec 2026. Decisive source for default limited retention, Claude Fable 5/5.1/5.2 and Opus 5.6 30-day rule, OpenAI ZDR endpoint exceptions and CSAM-image carve-out, Anthropic Zero Retention Policy, Files API carve-out, batch table with 1-year evidence retention, US/Canada hosted-model locations and Signals."
     },
     {
       "title": "DigitalOcean Inference model catalog",
       "url": "https://docs.digitalocean.com/products/inference/details/models/",
       "role": "catalog",
       "fetchMethod": "native-md",
-      "retrieved": "2026-12-10",
+      "retrieved": "2026-12-29",
       "status": "active",
-      "notes": "Separates DigitalOcean-hosted models from third-party OpenAI and Anthropic tables, marks hosted entries BAA Eligible per model, and states that EU data residency is not available."
+      "notes": "Reviewed 2026-12-29. Says EU data residency is not currently available through DigitalOcean; the older per-model 'EU data residency supports Standard processing only' sentence is no longer present."
     },
     {
       "title": "Dedicated Inference",
       "url": "https://docs.digitalocean.com/products/inference/how-to/use-dedicated-inference/",
       "role": "other",
       "fetchMethod": "native-md",
-      "retrieved": "2026-12-10",
+      "retrieved": "2026-12-29",
       "status": "active",
-      "notes": "Dedicated deployments run in ATL1, NYC2 and TOR1 only, each inside a VPC with the customer's other resources in that datacenter."
+      "notes": "Dedicated deployments run in ATL1, NYC2 and TOR1 only."
     },
     {
       "title": "Managed Agents harness runtime data privacy",
@@ -118,9 +118,9 @@
       "role": "terms",
       "fetchMethod": "html",
       "effectiveDate": "2026-12-08",
-      "retrieved": "2026-12-10",
+      "retrieved": "2026-12-29",
       "status": "active",
-      "notes": "Last updated December 8, 2026. Lists licence links per model family and says Anthropic and OpenAI use is subject to those providers' policies. It states no retention rule of its own."
+      "notes": "Last updated December 22, 2026. Lists licence links per model family and links provider terms; no standalone 30-day retention text remains on this page (it moved to the data-privacy page)."
     },
     {
       "title": "HIPAA at DigitalOcean",
@@ -195,18 +195,18 @@
       "label": "Serverless inference on DigitalOcean-hosted models",
       "processor": "DigitalOcean, LLC",
       "training": "Off. The data-privacy page says DigitalOcean does not use hosted-model data to train, retrain or fine-tune any model and does not share it for those purposes, and the creator of the underlying open-weight model never receives the request.",
-      "retention": "Prompts and outputs are not stored on DigitalOcean infrastructure. Prompt caching keeps cache entries derived from Services Content, which are ephemeral and isolated per account.",
-      "zdr": "Default for this path, with the abuse-monitoring and caching exceptions described below.",
+      "retention": "By default inference request content (prompts, system prompts, images, files, outputs, tool calls) is not stored, but DigitalOcean retains content required for abuse, security or legal purposes, request metadata, in-memory caches and explicitly saved Signals data. Claude Fable 5/5.1/5.2 and Opus 5.6 require mandatory 30-day retention upstream. Prompt caching keeps derived cache entries ephemeral and per-account isolated.",
+      "zdr": "Default for request content, with retained abuse/security/legal content and metadata, in-memory caches, and model/feature exceptions.",
       "hipaa": "BAA Eligible is marked per model in the catalog, and the customer must execute a BAA through Sales or Support first.",
-      "notes": "The catalog lists Qwen, DeepSeek, gpt-oss-120b and similar open-weight families as DigitalOcean-hosted. No EU residency is offered, and the only deployments with a stated region are the dedicated ones in Atlanta, New York and Toronto.",
+      "notes": "The catalog lists Qwen, DeepSeek, gpt-oss-120b and similar open-weight families as DigitalOcean-hosted. Hosted models run in US or Canada data centers; Serverless offers no region selection or residency commitments for Canada, EU or UK; Dedicated runs in ATL1, NYC2 and TOR1 only.",
       "sourceUrl": "https://docs.digitalocean.com/products/inference/details/data-privacy/"
     },
     {
       "label": "Serverless inference on third-party models, including OpenAI and Anthropic",
       "processor": "DigitalOcean fronts the request; OpenAI or Anthropic serves the model",
       "training": "Governed by the receiving provider, not by DigitalOcean. The docs state each provider's arrangement rather than a DigitalOcean promise for this traffic.",
-      "retention": "DigitalOcean stores no agent input or output. OpenAI treats the store parameter as false under its zero data retention policy, and Anthropic deletes prompts and outputs after generation except where law or abuse handling requires otherwise.",
-      "zdr": "Pass-through only. Anthropic's Zero Retention Policy applies to most Claude models, and a mandatory 30-day retention replaces it for Claude Fable 5, 5.1 and 5.2.",
+      "retention": "DigitalOcean stores no input or output for third-party models; provider retention applies. OpenAI excludes customer content from abuse-monitoring logs and treats store as false, with endpoint exceptions; Anthropic deletes prompts and outputs after generation except law/abuse handling. Claude Fable 5/5.1/5.2 and Opus 5.6 require 30-day retention.",
+      "zdr": "Pass-through, with OpenAI ZDR applying to OpenAI models (ineligible endpoints such as batches, files and threads may store state; CSAM-classifier-flagged images retained for manual review). Anthropic's Zero Retention Policy applies except law or malicious-use, and Claude Fable 5/5.1/5.2 and Opus 5.6 require mandatory 30-day retention.",
       "hipaa": "Third-party tables in the catalog carry no BAA Eligible column, so coverage is not established for these models.",
       "notes": "The provider list spans OpenAI, Anthropic, Meta, Moonshot, NVIDIA, Alibaba, Z.ai, MiniMax, Mistral and media models served through fal.",
       "sourceUrl": "https://docs.digitalocean.com/products/inference/details/models/"
@@ -215,8 +215,8 @@
       "label": "Batch inference",
       "processor": "DigitalOcean as a pass-through to OpenAI and Anthropic",
       "training": "Prompts and request content are not stored for training or for any purpose beyond the current batch job.",
-      "retention": "Output and error files are kept 29 to 30 days from job completion. Policy-violating content is kept up to a year for law enforcement compliance and is never exposed to end users.",
-      "zdr": "Outside ZDR for the retention window, because result files persist for about a month.",
+      "retention": "Output and error files are kept 29 to 30 days from job completion; prompts and request content are not stored for training or beyond the current job; policy-violating content evidence is kept up to 1 year for law enforcement compliance and never accessible to end users.",
+      "zdr": "Outside the real-time ZDR terms; output/error files persist 29-30 days and policy-violating evidence up to 1 year.",
       "hipaa": "No batch-specific BAA statement was found.",
       "notes": "The docs warn that everything is purged after the window and that results must be downloaded first.",
       "sourceUrl": "https://docs.digitalocean.com/products/inference/details/data-privacy/"
@@ -296,17 +296,17 @@
     {
       "topic": "Abuse monitoring lets DigitalOcean retain inputs and outputs",
       "severity": "carve-out",
-      "summary": "The data-privacy page says DigitalOcean does not store model inputs or outputs, while Service Terms section 4.5.2 reserves the right to monitor inputs and outputs and to retain relevant content and metadata to investigate violations. The contract is the binding text, so the no-storage statement describes the default path and not an absolute rule.",
+      "summary": "The data-privacy page says DigitalOcean does not store inference request content by default while retaining limited content required for abuse, security or legal purposes, and Service Terms section 4.5.2 reserves the right to monitor inputs and outputs and retain relevant content and metadata to investigate violations. The contract is the binding text, so the no-storage statement describes the default path, not an absolute rule.",
       "quote": "We may retain relevant content and associated metadata to the extent reasonably necessary for such purposes, subject to its confidentiality and security obligations.",
       "contractSource": "https://www.digitalocean.com/legal/tos-service-specific-terms",
       "docSource": "https://docs.digitalocean.com/products/inference/details/data-privacy/"
     },
     {
-      "topic": "Claude Fable 5, 5.1 and 5.2 require 30-day retention",
+      "topic": "Claude Fable 5, 5.1, 5.2 and Opus 5.6 require 30-day retention",
       "severity": "carve-out",
-      "summary": "Three Anthropic models cannot be used without a mandatory 30-day retention of prompts and completions for trust and safety review. DigitalOcean routes those requests to a compliant workspace automatically, so the choice is the model, not a setting.",
-      "quote": "For Claude Fable 5, 5.1, and 5.2, access requires a mandatory 30-day data retention of prompts and completions for trust and safety reviews.",
-      "contractSource": "https://www.digitalocean.com/legal/third-party-ai-models",
+      "summary": "Four Anthropic models cannot be used without mandatory 30-day retention of prompts and completions for trust and safety review. DigitalOcean routes those requests to a compliant workspace automatically, so the choice is the model, not a setting.",
+      "quote": "For Claude Fable 5, 5.1, and 5.2, and for Claude Opus 5.6, access requires a mandatory 30-day data retention of prompts and completions for trust and safety reviews.",
+      "contractSource": "https://docs.digitalocean.com/products/inference/details/data-privacy/",
       "docSource": "https://docs.digitalocean.com/products/inference/details/data-privacy/"
     },
     {
@@ -358,20 +358,28 @@
       "docSource": "https://docs.digitalocean.com/products/inference/details/models/"
     },
     {
-      "topic": "The catalog contradicts itself on EU data residency",
-      "severity": "conflict",
-      "summary": "The catalog introduction says EU data residency is not available through DigitalOcean, while the usage notes for several OpenAI models describe EU residency behaviour and its Processing mode limits. The intro statement governs the DigitalOcean service and the row notes repeat the upstream provider's capability, so a customer should treat the intro as binding and confirm any residency claim with DigitalOcean before relying on it.",
-      "quote": "EU data residency supports Standard processing only. Fast, Flex, and Batch modes are unavailable for EU data residency requests",
+      "topic": "No EU residency, and the ToS allows relocation",
+      "severity": "gap",
+      "summary": "The model catalog states that EU data residency is not available, the data-privacy page says Serverless offers no region selection or data residency commitments for Canada, the EU or the UK, Dedicated Inference runs only in ATL1, NYC2 and TOR1, and the ToS keeps the right to move Services Content to other jurisdictions unless a written agreement says otherwise. A European customer cannot pin inference to the EU.",
+      "quote": "EU data residency is not currently available through DigitalOcean.",
       "contractSource": "https://www.digitalocean.com/legal/terms-of-service-agreement",
       "docSource": "https://docs.digitalocean.com/products/inference/details/models/"
     },
     {
-      "topic": "No EU residency, and the ToS allows relocation",
-      "severity": "gap",
-      "summary": "The model catalog states that EU data residency is not available, Dedicated Inference runs only in North American regions, and the ToS keeps the right to move Services Content to other jurisdictions unless a written agreement says otherwise. A European customer cannot pin inference to the EU.",
-      "quote": "EU data residency is not currently available through DigitalOcean.",
-      "contractSource": "https://www.digitalocean.com/legal/terms-of-service-agreement",
-      "docSource": "https://docs.digitalocean.com/products/inference/details/models/"
+      "topic": "Batch inference sits outside real-time ZDR and keeps policy-violating evidence up to 1 year",
+      "severity": "carve-out",
+      "summary": "DigitalOcean says batch inference is not covered by the real-time zero-data-retention terms. Output and error files persist 29-30 days, prompts are kept only for the current job, and policy-violating content evidence is retained up to one year for law enforcement compliance and is never accessible to end users.",
+      "quote": "Policy-violating content (evidence) | Retained for up to 1 year for law enforcement compliance; never accessible to end users",
+      "contractSource": "https://docs.digitalocean.com/products/inference/details/data-privacy/",
+      "docSource": "https://www.digitalocean.com/legal/tos-service-specific-terms"
+    },
+    {
+      "topic": "OpenAI retains CSAM-classifier-flagged images even under ZDR",
+      "severity": "carve-out",
+      "summary": "DigitalOcean applies OpenAI's ZDR policy to OpenAI models, but an image OpenAI's classifier flags for child sexual abuse material is retained for manual review even under zero data retention. OpenAI endpoints not eligible for ZDR, including batches, files and threads, may also store application state.",
+      "quote": "Endpoints that OpenAI lists as not eligible for zero data retention, such as batches, files and threads, may store application state. OpenAI scans image and file inputs for child sexual abuse material when they are submitted, and an image its classifier flags is retained for manual review even under zero data retention.",
+      "contractSource": "https://docs.digitalocean.com/products/inference/details/data-privacy/",
+      "docSource": "https://www.digitalocean.com/legal/third-party-ai-models"
     }
   ],
   "subprocessors": {
@@ -453,6 +461,35 @@
         {
           "label": "Customer notice on the 2021 billing exposure",
           "text": "On April 26, 2021, we confirmed an unauthorized exposure of details associated with the billing profile on your DigitalOcean account."
+        }
+      ]
+    },
+    {
+      "date": "2026-12-29",
+      "title": "Default retention, Claude Opus 5.6, batch evidence and OpenAI ZDR clarified",
+      "summary": "Against the 2026-12-10 dossier: the data-privacy page was re-verified 22 Dec 2026. It now says default inference request content is not stored but limited content for abuse/security/legal purposes, request metadata and in-memory caches are retained. Claude Opus 5.6 joined Fable 5/5.1/5.2 in mandatory 30-day retention. Batch inference is stated to be outside the real-time ZDR terms, with policy-violating evidence kept up to 1 year. OpenAI ZDR endpoint exceptions and the CSAM-image review carve-out are documented, as is Anthropic's Zero Retention Policy exception for law or malicious use. The stale 'catalog contradicts itself on EU residency' sentence is gone from the current model catalog; the catalog says EU data residency is not available. The old data-privacy retention/claude quotes are replaced; Guarded remains, with the April 2021 billing incident still additive.",
+      "sourceUrl": "https://docs.digitalocean.com/products/inference/details/data-privacy/",
+      "comparedTo": "providers.json sourceDate 2026-12-10",
+      "quotes": [
+        {
+          "label": "Default retention",
+          "text": "By default, DigitalOcean does not store the content of your inference requests: inputs (prompts, system prompts, images and files), outputs, and tool calls. DigitalOcean retains limited data: content required for abuse, security, or legal purposes, request metadata, in-memory caches, and data you explicitly save using features such as [Signals](https://docs.digitalocean.com/products/managed-agents/agent-harness-runtime/details/data-privacy/#signals). Third-party models are subject to each provider’s own data policies."
+        },
+        {
+          "label": "Claude Opus 5.6 added",
+          "text": "For Claude Fable 5, 5.1, and 5.2, and for Claude Opus 5.6, access requires a mandatory 30-day data retention of prompts and completions for trust and safety reviews."
+        },
+        {
+          "label": "Batch outside ZDR",
+          "text": "Batch inferencing is not covered by the zero data retention terms described for real-time requests."
+        },
+        {
+          "label": "Batch evidence retained",
+          "text": "Policy-violating content (evidence) | Retained for up to 1 year for law enforcement compliance; never accessible to end users"
+        },
+        {
+          "label": "OpenAI ZDR caveats",
+          "text": "Endpoints that OpenAI lists as not eligible for zero data retention, such as batches, files and threads, may store application state. OpenAI scans image and file inputs for child sexual abuse material when they are submitted, and an image its classifier flags is retained for manual review even under zero data retention."
         }
       ]
     }

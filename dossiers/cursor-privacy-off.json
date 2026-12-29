@@ -1,9 +1,9 @@
 {
   "providerId": "cursor-privacy-off",
-  "lastUpdated": "2026-12-10",
-  "summary": "Privacy Mode OFF is the mode an individual account runs in unless the user switches Privacy Mode on, and the documents contradict each other about what it permits. The Data Use page says Cursor may use and store codebase data, prompts and editor actions to improve features and train models; the Terms of Service, MSA and the Privacy Policy revised 2026-11-06 all say no training happens without explicit agreement, an explicit report, or a security flag; the Trust Center FAQ describes collecting the same data to evaluate and improve features without saying it trains. No retention period is published for this mode, inference providers may temporarily store inputs and outputs, and Cursor's own 2026-11-06 policy keeps personal data for as long as it decides is necessary. Treat it as permission-to-use with unclear boundaries, not as a documented training pipeline.",
+  "lastUpdated": "2026-12-29",
+  "summary": "This row covers the editor with Privacy Mode off. Cursor says it may train on code and prompts if you choose to disable the mode. Its contracts require explicit consent. We could not establish whether disabling the setting is that consent or how an individual account starts.\n\nTurn Privacy Mode on for the documented editor code protection. Teams have it on by default. The off setting has no fixed retention period, and inference providers may temporarily store inputs and outputs.",
   "keyPoints": [
-    "Cursor's Data Use page says Privacy Mode off allows training, while its Terms, MSA and Privacy Policy say no.",
+    "The Data Use page describes training permission. The contracts require explicit agreement.",
     "No document says whether switching Privacy Mode off counts as the explicit agreement those contracts require.",
     "No retention period is published for this mode, and inference providers may temporarily store inputs and outputs.",
     "Privacy Mode is a self-serve switch that is on by default for Enterprise teams and enables ZDR."
@@ -24,7 +24,7 @@
       "role": "retention",
       "fetchMethod": "html",
       "effectiveDate": "2026-09-03",
-      "retrieved": "2026-12-10",
+      "retrieved": "2026-12-29",
       "status": "active",
       "notes": "The only page that states what Privacy Mode OFF permits. Describes training use, temporary provider-side storage, and the transient file cache."
     },
@@ -34,7 +34,7 @@
       "role": "terms",
       "fetchMethod": "html",
       "effectiveDate": "2026-09-03",
-      "retrieved": "2026-12-10",
+      "retrieved": "2026-12-29",
       "status": "active",
       "notes": "§1.3 bans training on Content absent explicit agreement, which sits uneasily with the Data Use page's Privacy Mode OFF branch. Never mentions Privacy Mode."
     },
@@ -44,7 +44,7 @@
       "role": "privacy",
       "fetchMethod": "html",
       "effectiveDate": "2026-11-06",
-      "retrieved": "2026-12-10",
+      "retrieved": "2026-12-29",
       "status": "active",
       "notes": "Revised 2026-11-06. §2 makes training conditional on a security flag, a user report, or explicit agreement; §4 gives only purpose-based retention with no period."
     },
@@ -54,7 +54,7 @@
       "role": "dpa",
       "fetchMethod": "html",
       "effectiveDate": "2025-11-05",
-      "retrieved": "2026-12-10",
+      "retrieved": "2026-12-29",
       "status": "active",
       "notes": "Commercial customers only. Prohibits retaining or using Personal Data beyond performing the Service except through deidentified or aggregated data; 30 business days' subprocessor notice."
     },
@@ -64,7 +64,7 @@
       "role": "terms",
       "fetchMethod": "html",
       "effectiveDate": "2026-10-12",
-      "retrieved": "2026-12-10",
+      "retrieved": "2026-12-29",
       "status": "active",
       "notes": "Enterprise contract: no training on Customer Data without explicit agreement, 31-day post-termination deletion, Texas law, and the legal notice address."
     },
@@ -73,10 +73,10 @@
       "url": "https://cursor.com/security",
       "role": "other",
       "fetchMethod": "html",
-      "effectiveDate": "2026-08-25",
-      "retrieved": "2026-12-10",
+      "effectiveDate": "2026-12-15",
+      "retrieved": "2026-12-29",
       "status": "active",
-      "notes": "States Privacy Mode is available to anyone (free or Pro) and on by default for teams; lists certifications and the no-China-infrastructure commitment."
+      "notes": "Last updated December 15, 2026. Privacy Mode availability (free or Pro), team inheritance, certifications (AIUC-1, ISO 27001, ISO 42001, SOC 2 Type II attestation), no China infrastructure, account deletion."
     },
     {
       "title": "Docs: Privacy and data",
@@ -84,7 +84,7 @@
       "role": "zdr",
       "fetchMethod": "native-md",
       "effectiveDate": "2026-12-09",
-      "retrieved": "2026-12-10",
+      "retrieved": "2026-12-29",
       "status": "active",
       "notes": "Markdown endpoint (.md). Explains how to enable Privacy Mode, team defaults, and the ZDR exceptions for BYOK and retention models."
     },
@@ -93,92 +93,99 @@
       "url": "https://docs.grok.com/build/agents-window/enterprise/privacy-and-data-governance",
       "role": "zdr",
       "fetchMethod": "native-md",
-      "retrieved": "2026-12-10",
+      "retrieved": "2026-12-29",
       "status": "active",
-      "notes": "Model-level exceptions, the TUI's separate team ZDR, voice chat on Grok Voice, CMEK, and US-only residency."
+      "notes": "Model-level exceptions, the TUI's separate team ZDR, voice chat on Grok Voice, CMEK, and US-only residency.",
+      "effectiveDate": "2026-12-03"
     },
     {
       "title": "Docs: Cloud Agents security",
       "url": "https://docs.grok.com/build/agents-window/cloud-agent/security",
       "role": "retention",
       "fetchMethod": "native-md",
-      "retrieved": "2026-12-10",
+      "retrieved": "2026-12-29",
       "status": "active",
-      "notes": "Stored-code retention table: VM lifecycle, 30-day snapshot expiry, conversation state kept indefinitely by default."
+      "notes": "Stored-code retention table: VM lifecycle, 30-day snapshot expiry, conversation state kept indefinitely by default.",
+      "effectiveDate": "2026-12-07"
     },
     {
       "title": "Docs: Claude Fable 5.2",
       "url": "https://docs.grok.com/build/agents-window/models/claude-fable-5-2",
       "role": "zdr",
       "fetchMethod": "native-md",
-      "retrieved": "2026-12-10",
+      "retrieved": "2026-12-29",
       "status": "active",
-      "notes": "Fable 5.2 is on by default for personal and team accounts with Privacy Mode disabled, but Anthropic still retains inputs and outputs for 30 days."
+      "notes": "Fable 5.2 is on by default for personal and team accounts with Privacy Mode disabled, but Anthropic still retains inputs and outputs for 30 days.",
+      "effectiveDate": "2026-11-23"
     },
     {
       "title": "Docs: Models & pricing",
       "url": "https://docs.grok.com/build/agents-window/models-and-pricing",
       "role": "catalog",
       "fetchMethod": "native-md",
-      "retrieved": "2026-12-10",
+      "retrieved": "2026-12-29",
       "status": "active",
-      "notes": "Plan tiers, model lineup, token rates, and the note that models are hosted by the provider, a partner, or Grok Build."
+      "notes": "Plan tiers, model lineup, token rates, and the note that models are hosted by the provider, a partner, or Grok Build.",
+      "effectiveDate": "2026-11-23"
     },
     {
       "title": "Docs: Grok Build TUI enterprise",
       "url": "https://docs.grok.com/build/enterprise",
       "role": "zdr",
       "fetchMethod": "native-md",
-      "retrieved": "2026-12-10",
+      "retrieved": "2026-12-29",
       "status": "active",
-      "notes": "Team-level ZDR for the terminal surface, independent of the editor's Privacy Mode toggle."
+      "notes": "Team-level ZDR for the terminal surface, independent of the editor's Privacy Mode toggle.",
+      "effectiveDate": "2026-12-03"
     },
     {
       "title": "SpaceXSI API security FAQ",
       "url": "https://docs.grok.com/developers/faq/security",
       "role": "zdr",
       "fetchMethod": "native-md",
-      "retrieved": "2026-12-10",
+      "retrieved": "2026-12-29",
       "status": "active",
-      "notes": "Upstream provider behaviour for Grok models: 30-day default storage, ZDR only by team setting."
+      "notes": "Upstream provider behaviour for Grok models: 30-day default storage, ZDR only by team setting.",
+      "effectiveDate": "2026-12-17"
     },
     {
       "title": "Docs: HIPAA business associate agreements",
       "url": "https://docs.grok.com/build/agents-window/enterprise/baa",
       "role": "other",
       "fetchMethod": "native-md",
-      "retrieved": "2026-12-10",
+      "retrieved": "2026-12-29",
       "status": "active",
-      "notes": "BAA requires Enterprise and Privacy Mode locked org-wide, so PHI is out of scope for a Privacy Mode OFF row."
+      "notes": "BAA requires Enterprise and Privacy Mode locked org-wide, so PHI is out of scope for a Privacy Mode OFF row.",
+      "effectiveDate": "2026-11-23"
     },
     {
       "title": "Trust Center: Subprocessors",
       "url": "https://trust.cursor.com/subprocessors",
       "role": "subprocessors",
       "fetchMethod": "browser",
-      "retrieved": "2026-12-10",
+      "retrieved": "2026-12-29",
       "status": "active",
-      "notes": "Vanta-hosted; needs JavaScript. 19 subprocessors with locations; the inference set receives the data described on the Data Use page."
+      "notes": "Vanta-hosted; rendered 2026-12-29. Twenty subprocessors with locations and roles, including Daytona for hosted macOS cloud-agent VMs; Together is the only vendor with an explicitly stated ZDR agreement in its description."
     },
     {
       "title": "Trust Center: FAQ",
       "url": "https://trust.cursor.com/faq",
       "role": "faq",
       "fetchMethod": "browser",
-      "retrieved": "2026-12-10",
+      "retrieved": "2026-12-29",
       "status": "active",
-      "notes": "Rendered FAQ. Its Privacy Mode OFF description says data may be collected to evaluate and improve features, without repeating the Data Use page's training language."
+      "notes": "The expanded FAQ says Privacy Mode prevents use of raw code or customer data for training and describes provider ZDR agreements."
     }
   ],
   "matrix": [
     {
       "label": "Privacy Mode OFF — individual plans (Free, Plus, Premium, Super, Ultra)",
       "processor": "Anysphere, Inc. (controller); inference by Anthropic, SpaceXSI, Google, OpenAI, Meta and first-party hosting partners",
-      "training": "Docs conflict: Data Use page says data may train models; Terms §1.3, MSA §2(c) and Privacy Policy §2 say no training without explicit agreement",
+      "training": "Training may be permitted if the user chose to switch Privacy Mode off. The documents do not define what action constitutes explicit consent.",
       "retention": "No period published; inference providers may temporarily store inputs and outputs and delete them after use; Cursor keeps data per its Privacy Policy",
       "zdr": "No",
       "hipaa": "No — BAA is Enterprise-only and requires Privacy Mode",
-      "notes": "Off unless the user switches Privacy Mode on; no page states the individual default. Cursor describes the same data as telemetry used to evaluate and improve features in its Trust Center FAQ.",
+      "notes": "Check the setting on the individual account. The reviewed pages do not establish the initial value.",
       "sourceUrl": "https://cursor.com/data-use"
     },
     {
@@ -264,25 +271,25 @@
   ],
   "contractGaps": [
     {
-      "topic": "Training permission for Privacy Mode OFF contradicts the Terms and Privacy Policy",
+      "topic": "Does switching Privacy Mode off record consent?",
       "severity": "conflict",
-      "summary": "The Data Use page tells users that switching Privacy Mode off lets Cursor train on codebase data, prompts, editor actions and snippets. Terms §1.3, MSA §2(c) and Privacy Policy §2 all say no training happens without explicit agreement, an explicit report, or a security flag. Read together, the toggle looks like consent for training, but no document says that turning it off constitutes the required explicit agreement, and the Terms define no mechanism for recording it.",
+      "summary": "Terms §1.3 and the master agreement require explicit agreement. Choosing to disable protection may be the consent step, or a separate prompt may be required. The Data Use page does not establish which.",
       "quote": "If you choose to turn off “Privacy Mode”: we may use and store codebase data, prompts, editor actions, code snippets, and other code data and actions to improve our AI features and train our models.",
       "contractSource": "https://cursor.com/terms-of-service",
       "docSource": "https://cursor.com/data-use"
     },
     {
       "topic": "Privacy Policy narrows training to flagged, reported or explicitly agreed data",
-      "severity": "conflict",
-      "summary": "The Privacy Policy effective 2026-11-06 lists three training triggers and none of them is the Privacy Mode toggle. A user who leaves Privacy Mode off has not flagged their data, has not reported it, and has not explicitly agreed, so under the policy their code should not train. The Trust Center FAQ splits the difference by describing Privacy Mode OFF as telemetry collection to evaluate and improve features, which is neither the Data Use page's training claim nor a clean denial.",
+      "severity": "carve-out",
+      "summary": "The privacy policy separately lists security review, explicit reports and training consent. A security flag allows analysis for enforcement. It does not establish general model training on all code with the setting off.",
       "quote": "We do not use Inputs or Suggestions to train our models, or permit third parties to use them for training, unless: (1) they are flagged for security review (in which case we may analyze them to improve our ability to detect and enforce our Terms of Service), (2) you explicitly report them to us (for example, as Feedback), or (3) you’ve explicitly agreed to their use for such training purposes.",
       "contractSource": "https://cursor.com/privacy",
       "docSource": "https://cursor.com/data-use"
     },
     {
-      "topic": "The individual-account default is implied, never stated",
+      "topic": "Individual starting setting unconfirmed",
       "severity": "gap",
-      "summary": "Docs say Privacy Mode is on by default for Enterprise teams and enforced by default for Teams and Enterprise, and that it is available to anyone on Free or Pro. No page states the default for an individual account, and the Fable page only implies one by saying the model is on by default for personal accounts with Privacy Mode disabled. The product row treats OFF as the individual default; the documents leave it to inference.",
+      "summary": "Team defaults are documented. The availability of the switch on individual plans and references to users with it disabled do not establish the starting setting for new individuals.",
       "quote": "Privacy Mode is available to anyone (free or Pro). New team members inherit the team's Privacy Mode settings. When enabled, we will not train on your data.",
       "contractSource": "https://cursor.com/terms-of-service",
       "docSource": "https://cursor.com/security"
@@ -316,8 +323,8 @@
     "listType": "public",
     "url": "https://trust.cursor.com/subprocessors",
     "noticeDays": 30,
-    "count": 19,
-    "summary": "Published on a Vanta-hosted Trust Center and referenced from DPA §8, which gives 30 business days' notice of additions or replacements, during which a customer can object, or 10 business days after the fact in urgent cases. Nineteen subprocessors across cloud, inference, analytics and identity; the inference set is what receives prompts under this row. Cursor states it runs no infrastructure in China. Recent churn: Meta, Nebius, TypeSafe AI and CoreWeave added between September and October 2026; Fireworks and Turbopuffer removed.",
+    "count": 20,
+    "summary": "Published on a Vanta-hosted Trust Center and referenced from DPA §8, which gives 30 business days' notice of additions or replacements, during which a customer can object, or 10 business days after the fact in urgent cases. Twenty subprocessors across cloud, inference, analytics and identity; Daytona is now listed for hosted macOS virtual machines that run cloud agent sessions. Cursor states it runs no infrastructure in China and uses no China-headquartered subprocessors. Earlier churn: Meta, Nebius, TypeSafe AI and CoreWeave added between September and October 2026; Fireworks and Turbopuffer removed.",
     "namedVendors": [
       "Amazon Web Services",
       "SpaceXAI",
@@ -337,7 +344,8 @@
       "Cloudflare",
       "Vercel",
       "Datadog",
-      "WorkOS"
+      "WorkOS",
+      "Daytona"
     ]
   },
   "relays": [
@@ -399,6 +407,23 @@
     }
   ],
   "changelog": [
+    {
+      "date": "2026-12-29",
+      "title": "Trust Center subprocessor list grows to 20 with Daytona; source pages dated December 2026",
+      "summary": "The Trust Center subprocessor page now reports 20 results, adding Daytona for hosted macOS cloud-agent VMs while Together remains the only vendor whose description states a ZDR agreement. Cursor's security page is dated December 15, 2026, the privacy help page December 9, the compliance page December 16 and the cloud-agent/enterprise docs December 3-7; the Terms (Sep 3), Privacy Policy (Nov 6), MSA (Oct 12) and DPA (Nov 5, 2025) are unchanged. The Trust Center FAQ URL was not screened in the 2026-12-29 capture. No training, retention or Privacy Mode change.",
+      "sourceUrl": "https://trust.cursor.com/subprocessors",
+      "comparedTo": "2026-12-10",
+      "quotes": [
+        {
+          "label": "Trust Center subprocessors, count",
+          "text": "1-10 of 20 results"
+        },
+        {
+          "label": "Trust Center subprocessors, Daytona",
+          "text": "Provides hosted macOS virtual machines that run cloud agent sessions for Grok Build."
+        }
+      ]
+    },
     {
       "date": "2026-12-10",
       "title": "Privacy Policy rewrite leaves the Privacy Mode OFF training claim standing alone",

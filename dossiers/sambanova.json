@@ -1,12 +1,12 @@
 {
   "providerId": "sambanova",
-  "lastUpdated": "2026-12-10",
-  "summary": "SambaNova keeps Guarded, and the rating now rests on a written 30-day retention term rather than on a gap in the documents. The Data Processing Addendum, which the row never cited, states that prompts, inputs and completions are processed transiently and kept for no more than 30 days solely for security, fraud and abuse monitoring before deletion. The same DPA bars training and fine-tuning on Customer Personal Data, and it sets deletion from active systems within 30 days of termination and from backups within 90. There is no zero-retention commitment for the SambaCloud API. The only zero-retention claim in the reviewed pages is a bullet on the sovereign AI page, beside air-gapped operation, and it reads as deployment marketing. The SambaCloud product page goes further and says SambaCloud never sees or collects any data or prompt, which the DPA contradicts; the DPA is the binding document and the product page is a claim. On geography, SambaCloud exposes one base URL and AWS PrivateLink documents us-west-1 in Northern California as the primary region, with any additional region available only by asking. EU, UK, Japanese and Australian sites appear as partner data centres rather than as SambaCloud regions: Infercom in Munich and Argyll in the United Kingdom in the DPA's Annex III, Southern Cross in New South Wales and SoftBank in Japan on the live list. The live Trust Center lists 22 subprocessors while Annex III lists 24, and Argyll is one of the entries the live list drops. All four SambaCloud models are labelled Preview, and the docs say they should not be used in production.",
+  "lastUpdated": "2026-12-29",
+  "summary": "SambaNova keeps Guarded, and the rating now rests on a written 30-day retention term rather than on a gap in the documents. The Data Processing Addendum, which the row never cited, states that prompts, inputs and completions are processed transiently and kept for no more than 30 days solely for security, fraud and abuse monitoring before deletion. The same DPA bars training and fine-tuning on Customer Personal Data, and it sets deletion from active systems within 30 days of termination and from backups within 90. There is no zero-retention commitment for the SambaCloud API. The only zero-retention claim in the reviewed pages is a bullet on the sovereign AI page, beside air-gapped operation, and it reads as deployment marketing. The SambaCloud product page goes further and says SambaCloud never sees or collects any data or prompt, which the DPA contradicts; the DPA is the binding document and the product page is a claim. On geography, SambaCloud exposes one base URL and AWS PrivateLink documents us-west-1 in Northern California as the primary region, with any additional region available only by asking. EU, UK, Japanese and Australian sites appear as partner data centres rather than as SambaCloud regions: Infercom in Munich and Argyll in the United Kingdom in the DPA's Annex III, Southern Cross in New South Wales and SoftBank in Japan on the live list. The live Trust Center reports 22 subprocessors while Annex III lists 24; Argyll does not appear on any of the three live pages. All four SambaCloud models are labelled Preview, and the docs say they should not be used in production.",
   "keyPoints": [
     "The DPA bars SambaNova from using Customer Personal Data to train or fine-tune any machine-learning or artificial-intelligence model.",
     "Prompts, inputs and completions are kept no more than 30 days for security, fraud and abuse monitoring, then deleted.",
     "No zero retention is promised for the SambaCloud API; the sovereign AI page's ZDR claim covers a different deployment.",
-    "SambaCloud exposes one base URL, AWS PrivateLink documents us-west-1, and EU, UK, Australian and Japanese sites are partner data centres."
+    "SambaCloud exposes one base URL, AWS PrivateLink documents us-west-1, and EU, UK, Australian and Japanese sites are DPA-named partner data centres."
   ],
   "corporate": {
     "entity": "SambaNova Systems, Inc.",
@@ -31,9 +31,9 @@
       "url": "https://sambanova.ai/data-processing-agreement-sambanova",
       "role": "dpa",
       "fetchMethod": "html",
-      "retrieved": "2026-12-10",
+      "retrieved": "2026-12-29",
       "status": "active",
-      "notes": "No effective date printed on the page; it becomes effective when the customer accepts the agreement. Annex I.B carries the 30-day prompt retention sentence, the Limitations on Processing clause bars training and fine-tuning, Section 8 sets 30 days' subprocessor notice and a 15-day objection window, Section 9 sets 30-day and 90-day deletion, and Annex III lists 24 subprocessors."
+      "notes": "No effective date printed on the page; it becomes effective when the customer accepts the agreement. Annex I.B carries the 30-day prompt retention sentence, the Limitations on Processing clause bars training and fine-tuning, Section 8 sets 30 days' subprocessor notice and a 15-day objection window, Section 9 sets 30-day and 90-day deletion, and Annex III lists 24 subprocessors. Annex III also names Southern Cross (Australia) and SoftBank (Japan)."
     },
     {
       "title": "SambaNova Privacy Policy",
@@ -130,9 +130,9 @@
       "url": "https://trust.sambanova.ai/subprocessors",
       "role": "subprocessors",
       "fetchMethod": "browser",
-      "retrieved": "2026-12-10",
+      "retrieved": "2026-12-29",
       "status": "active",
-      "notes": "Rendered in a live browser session. 22 entries across three pages, with data centres in Santa Clara and San Jose, Munich, New South Wales and Japan. Infercom and Southern Cross appear; Argyll, which Annex III lists as a United Kingdom data centre, does not."
+      "notes": "All three pages checked: 22 entries including Infercom, Southern Cross and SoftBank, but no Argyll."
     },
     {
       "title": "Legal agreements index",
@@ -255,7 +255,7 @@
     {
       "topic": "The live subprocessor list drops the UK data centre the DPA names",
       "severity": "gap",
-      "summary": "Annex III lists 24 subprocessors, including Argyll as a data centre in the United Kingdom, Microsoft, Oracle and Bandwidth IG. The live Trust Center list has 22 entries and none of those four; it adds Google Workspace and Emergys. The DPA says the current list is the one maintained online, so the live list governs, which means the only United Kingdom data centre in the contract is no longer on the list a customer is pointed to. The privacy policy still names the United Kingdom as a processor location.",
+      "summary": "Annex III lists 24 subprocessors, including Argyll as a data centre in the United Kingdom, Microsoft, Oracle and Bandwidth IG. The live Trust Center reports 22 entries; none of the three pages lists Argyll. The DPA says the current list is the one maintained online, so the live list governs, which means the only United Kingdom data centre named in the contract may no longer be on the list a customer is pointed to. The privacy policy still names the United Kingdom as a processor location.",
       "quote": "The then-current list is maintained at the Subprocessor List identified in Section 8.",
       "contractSource": "https://sambanova.ai/data-processing-agreement-sambanova",
       "docSource": "https://trust.sambanova.ai/subprocessors"
@@ -263,7 +263,7 @@
     {
       "topic": "Region language describes processors and partner sites, not SambaCloud regions",
       "severity": "gap",
-      "summary": "The row lists the United Kingdom and the EU as locations. Nothing in the SambaCloud documentation offers a region choice: there is one base URL, and the PrivateLink guide names us-west-1 as the primary region with additional regions only on request. The EU and UK presence comes from partner data centres listed as subprocessors and from Infercom's Luxembourg service, which is a separate platform. A customer who reads the row as a residency option would be wrong.",
+      "summary": "The row lists the United Kingdom and the EU as locations. Nothing in the SambaCloud documentation offers a region choice: there is one base URL, and the PrivateLink guide names us-west-1 as the primary region with additional regions only on request. The EU and UK presence comes from DPA-listed partner data centres and from Infercom's European service, which is a separate platform. A customer who reads the row as a residency option would be wrong.",
       "quote": "SambaCloud supports PrivateLink in the `us-west-1` region (N. California), giving you better performance and stronger security for enterprise-level AI inference.",
       "contractSource": "https://docs.sambanova.ai/docs/en/integrations/aws",
       "docSource": "https://sambanova.ai/data-processing-agreement-sambanova"
@@ -343,6 +343,31 @@
         {
           "label": "Primary region",
           "text": "SambaCloud supports PrivateLink in the `us-west-1` region (N. California), giving you better performance and stronger security for enterprise-level AI inference."
+        }
+      ]
+    },
+    {
+      "date": "2026-12-29",
+      "title": "DPA and live subprocessor list compared",
+      "summary": "The three-page list names 22 vendors. Argyll appears in Annex III but not in the live list.",
+      "sourceUrl": "https://sambanova.ai/data-processing-agreement-sambanova",
+      "comparedTo": "2026-12-10",
+      "quotes": [
+        {
+          "label": "No training",
+          "text": "Sambanova shall not Process Customer Personal Data for its own advertising, independent marketing, or unrelated commercial purposes and shall not use Customer Personal Data to train or fine-tune any machine-learning or artificial-intelligence model."
+        },
+        {
+          "label": "Deletion",
+          "text": "Unless otherwise agreed in writing, sambanova shall complete the return or deletion from the active systems within thirty (30) days and delete remaining copies from backups in accordance with its ordinary backup cycle, not to exceed ninety (90) days."
+        },
+        {
+          "label": "Australia data centre",
+          "text": "Southern Cross | Data Center | Australia"
+        },
+        {
+          "label": "Japan data centre",
+          "text": "SoftBank Group Corp. | Public cloud infrastructure, ISP | Japan"
         }
       ]
     }

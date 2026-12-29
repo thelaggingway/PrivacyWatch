@@ -1,12 +1,12 @@
 {
   "providerId": "nebius-ai",
-  "lastUpdated": "2026-12-11",
-  "summary": "Nebius moves from Guarded to Caution: its binding Token Factory terms let it train small speculative-decoding draft models on inputs and outputs by default, even though its Legal Quick Guide calls this not training. Token Factory terms moved on September 28 into the Nebius Services Agreement plus Token Factory Supplemental Terms effective November 30, and the older Token Factory Terms of Service now apply only to customers with an active reserve as of September 15. The supplemental terms section 6.4 documents an opt-out in onboarding or by email to tokenfactory-support@nebius.com; the current Legal Quick Guide separately tells customers to enable ZDR on their account profile page, which stops speculative decoding and training. Both routes are current, not old versus new. The DPA confirms no training on customer content except when the customer requests fine-tuning, limits retention without ZDR to speculative decoding, and states that ZDR covers supported chat content but not metadata, observability data, or existing backups. Region handling is now explicit: public endpoints have no regional guarantee, dedicated endpoints are pinned to a chosen region as a contractual commitment, fine-tuning is processed in the customer's region but stored in the EU, and observability metrics are stored in the EU.",
+  "lastUpdated": "2026-12-29",
+  "summary": "Nebius keeps its Caution rating. Token Factory Supplemental Terms published December 17 and effective December 27, 2026 (replacing the November 30 version, which is archived) make Zero Data Retention the default: by default Nebius does not store Inputs and Outputs for the Services and does not collect or process them for Speculative Decoding. A customer may opt in to storage by disabling ZDR in organization settings; section 6.1 then allows processing and training smaller Models for Speculative Decoding, subject to the DPA. The current Legal Quick Guide still says speculative decoding is enabled by default and that ZDR must be enabled to opt out, and calls the technique not training, but the guide itself says the Terms and DPA prevail. The DPA bars training, fine-tuning or improving models on Customer Content except at the customer's direction for a requested fine-tuning or post-training operation, limits pre-ZDR retention to speculative decoding, and states that ZDR covers supported chat content but not metadata, observability data or existing backups. Region handling: public endpoints have no regional guarantee, dedicated endpoints are pinned to a chosen region as a contractual commitment, fine-tuning is processed in the customer's region but stored in the EU, and observability metrics are stored in the EU.",
   "keyPoints": [
-    "Nebius may store inputs and outputs and train smaller models for speculative decoding unless you opt out.",
-    "Enabling zero data retention in account settings switches that off and stops input and output retention.",
-    "Without ZDR, inputs and outputs have no stated maximum retention, though the guide says they are stored in Finland.",
-    "ZDR covers chat content only; metadata, observability data and existing backups are kept."
+    "ZDR is the default: Nebius does not store inputs and outputs or collect them for speculative decoding unless you opt in.",
+    "Disabling ZDR opts in to storage, after which the Terms allow training smaller speculative-decoding models; the Quick Guide says no training.",
+    "The Legal Quick Guide still says speculative decoding is on by default and ZDR must be enabled to opt out, conflicting with the Dec 27 Terms.",
+    "ZDR covers chat content only; metadata, observability data and existing backups are kept, and public endpoints have no region guarantee."
   ],
   "corporate": {
     "entity": "Nebius B.V. for customers outside the United States and Israel; Nebius Inc. for US Token Factory customers who registered on or after September 15, 2026; Nebius Israel Ltd. for Israeli Token Factory customers with a committed volume who registered on or after September 15, 2026",
@@ -32,10 +32,10 @@
       "url": "https://docs.nebius.com/legal/token-factory",
       "role": "terms",
       "fetchMethod": "native-md",
-      "effectiveDate": "2026-11-30",
-      "retrieved": "2026-12-10",
+      "effectiveDate": "2026-12-27",
+      "retrieved": "2026-12-29",
       "status": "active",
-      "notes": "Effective November 30, 2026. Section 6.1 allows storing and training speculative-decoding models from inputs and outputs; section 6.4 provides the opt-out; section 2.10 governs fine-tuning and distillation; section 8.4 excludes the SLA."
+      "notes": "Published December 17, 2026, effective December 27, 2026; previous November 30 version archived. Section 6.1 allows storing and training speculative-decoding models subject to the DPA; section 6.4 makes ZDR the default and allows storage opt-in by disabling ZDR in organization settings, with no onboarding-form or email opt-out. Section 2.10 governs fine-tuning and distillation; section 8.4 excludes the SLA."
     },
     {
       "title": "Token Factory Terms of Service",
@@ -64,7 +64,7 @@
       "fetchMethod": "native-md",
       "retrieved": "2026-12-10",
       "status": "active",
-      "notes": "Incorporated into the Services Agreement. Section 4.3 gives 15 days' subprocessor notice; section 6.1 sets processing location; section 7 covers return and deletion; Annex 3 carries the Token Factory training and retention qualifications."
+      "notes": "Incorporated into the Services Agreement. Section 4.3 gives 15 days' subprocessor notice; section 6.1 sets processing location; section 7 covers return and deletion; Annex 3 carries the Token Factory training and retention qualifications. Annex 3 still says inputs and outputs may be retained for speculative decoding unless ZDR is enabled."
     },
     {
       "title": "Token Factory subprocessor list",
@@ -81,9 +81,9 @@
       "url": "https://docs.tokenfactory.nebius.com/legal/legal-quick-guide",
       "role": "faq",
       "fetchMethod": "html",
-      "retrieved": "2026-12-10",
+      "retrieved": "2026-12-29",
       "status": "active",
-      "notes": "Plain-language summary of the contract. Covers ZDR scope, default speculative-decoding retention stored in Finland, public and dedicated regions, fine-tuning locations, subprocessor notice, and parent company. States that it does not amend the Terms, DPA, or Privacy Policy."
+      "notes": "Plain-language summary of the contract; says it does not amend the Terms, DPA, or Privacy Policy. Still describes speculative decoding as enabled by default with ZDR opt-out and says it does not involve training any model, conflicting with the December 27 Terms section 6.4. Covers ZDR scope, regional rules, fine-tuning locations, subprocessor notice, and parent company."
     },
     {
       "title": "HIPAA Implementation Guideline",
@@ -151,21 +151,21 @@
   ],
   "matrix": [
     {
-      "label": "Public serverless inference, ZDR not enabled",
+      "label": "Public serverless inference, storage opt-in (ZDR disabled)",
       "processor": "Nebius, with inference capacity from listed subprocessors such as RunPod, BoostRun, Shadeform, and Axe Compute",
-      "training": "By default, inputs and outputs may be stored and used to train smaller models for speculative decoding; current documents give both a self-serve ZDR account setting and the Terms section 6.4 onboarding-form/email route. No other training on customer content",
+      "training": "Customer opted in to storage by disabling ZDR; Terms section 6.1 allows training smaller speculative-decoding models subject to the DPA, while the Quick Guide says speculative decoding does not involve training any model",
       "retention": "Inputs and outputs may be stored for speculative decoding with no stated maximum period; the quick guide says that data is stored in Finland",
-      "zdr": "Off by default and self-serve at organization level through the account profile page; separately, the supplemental terms section 6.4 also accepts an opt-out through the onboarding form or email to tokenfactory-support@nebius.com",
+      "zdr": "Off only after the customer opts in by disabling ZDR in organization settings; ZDR is the default under Terms section 6.4 effective December 27, 2026",
       "hipaa": "Chat and completions are eligible only with ZDR and a signed BAA",
       "notes": "The Region field shows Global and the processing location can change without notice. Request metadata and observability data are kept regardless of ZDR.",
       "sourceUrl": "https://docs.tokenfactory.nebius.com/legal/legal-quick-guide"
     },
     {
-      "label": "Public serverless inference, ZDR enabled",
+      "label": "Public serverless inference (ZDR default)",
       "processor": "Nebius, with inference capacity from listed subprocessors",
       "training": "No training, fine-tuning, or improvement of any model, whether Nebius or third-party",
       "retention": "Supported chat-completion request and response content is not retained after the request; metadata, observability data, and existing backups remain",
-      "zdr": "Organization-wide, covering all projects and endpoints; enabling it may reduce inference speed",
+      "zdr": "Default under Terms section 6.4 effective December 27, 2026, organization-wide, covering all projects and endpoints; enabling it may reduce inference speed",
       "hipaa": "Required configuration for PHI in chat and completions under a BAA",
       "notes": "Data Lab cannot import inference logs made while ZDR was on, which confirms that stored chat history exists only outside ZDR.",
       "sourceUrl": "https://docs.nebius.com/legal/dpa"
@@ -173,9 +173,9 @@
     {
       "label": "Dedicated endpoints",
       "processor": "Nebius, in the region selected by the customer",
-      "training": "The DPA no-training rule applies; speculative decoding can be disabled through ZDR or opt-out",
+      "training": "The DPA no-training rule applies; speculative decoding requires storage opt-in by disabling ZDR",
       "retention": "Inference data plane stays in the selected region with no multi-region failover; observability metrics are stored in the eu-north region; no content retention period is stated",
-      "zdr": "Organization-level ZDR applies; the region commitment comes from DPA section 6.1",
+      "zdr": "Organization-level ZDR applies by default; the region commitment comes from DPA section 6.1",
       "hipaa": "Subject to the BAA and the covered-capability list",
       "notes": "Dedicated endpoint data-plane regions are eu-north1, eu-west1, and us-central1. Custom weights are supported for eligible models.",
       "sourceUrl": "https://docs.tokenfactory.nebius.com/ai-models-inference/dedicated-endpoints/control-data-plane"
@@ -235,7 +235,7 @@
     {
       "topic": "Speculative-decoding storage has no stated maximum",
       "severity": "undefined-term",
-      "summary": "Without ZDR, the supplemental terms lets Nebius store inputs and outputs and train smaller speculative-decoding models from them. Neither the contract, the DPA, nor the quick guide gives a retention period, and the quick guide says only that the data is stored in Finland.",
+      "summary": "When a customer opts in to storage by disabling ZDR, the supplemental terms allow Nebius to store inputs and outputs and train smaller speculative-decoding models. Neither the contract, the DPA, nor the quick guide gives a maximum retention period, and the quick guide says the data is stored in Finland.",
       "quote": "Nebius may access, use, host, cache, store, copy, modify, and otherwise process Input and Output to (a) provide, maintain, monitor, protect, and support the Services, Token Factory Service or (b) train smaller Models used for Speculative Decoding.",
       "contractSource": "https://docs.nebius.com/legal/token-factory",
       "docSource": "https://docs.tokenfactory.nebius.com/legal/legal-quick-guide"
@@ -260,7 +260,7 @@
       "topic": "Fine-tuning data is always stored in the EU",
       "severity": "carve-out",
       "summary": "US customers have fine-tuning jobs processed in US data centers but all datasets, artifacts, and outputs stored in the EU. No regional selection is offered, so a customer who needs fine-tuning data to stay in the United States cannot get that from this product.",
-      "quote": "Processing for US customers: fine-tuning jobs submitted by US users are processed in US data centers, but all data is stored in the EU.",
+      "quote": "fine-tuning jobs submitted by US users are processed in US data centers, but all data is stored in the EU.",
       "contractSource": "https://docs.nebius.com/legal/token-factory",
       "docSource": "https://docs.tokenfactory.nebius.com/legal/legal-quick-guide"
     },
@@ -273,10 +273,10 @@
       "docSource": "https://docs.nebius.com/legal/agreement"
     },
     {
-      "topic": "Two current opt-out routes: self-serve ZDR and contractual onboarding/email",
+      "topic": "Terms make ZDR the default while the Quick Guide still describes opt-out ZDR",
       "severity": "conflict",
-      "summary": "The binding Supplemental Terms (effective November 30, 2026) still state that the training opt-out is available in the onboarding form or via tokenfactory-support@nebius.com. The current Legal Quick Guide separately tells customers to enable ZDR on their account profile page and says ZDR stops speculative decoding and training. These are concurrent routes, not an old-versus-new conflict: setting describes the self-serve product control, while the terms also document a contractual support route.",
-      "quote": "If Customer prefers that Nebius (i) does not store Customer’s Inputs and Outputs for the purposes of providing the Services, or (ii) does not collect and process them for Speculative Decoding, Customer may opt out at any time.",
+      "summary": "The Token Factory Supplemental Terms effective December 27, 2026 make ZDR the default and let a customer opt in to storage by disabling ZDR in organization settings. The current Legal Quick Guide still says speculative decoding is enabled by default unless ZDR is enabled and tells customers to activate ZDR on their profile page, which describes the opposite default. The guide says the Terms and DPA prevail, so the binding default is ZDR.",
+      "quote": "By default, Nebius does not store Customer’s Inputs and Outputs for the purposes of providing the Services, and does not collect or process them for Speculative Decoding (“Zero Data Retention”).",
       "contractSource": "https://docs.nebius.com/legal/token-factory",
       "docSource": "https://docs.tokenfactory.nebius.com/legal/legal-quick-guide"
     }
@@ -388,6 +388,27 @@
         {
           "label": "Contracting entity",
           "text": "The contracting entity is part of the Nebius group, whose publicly listed parent company is Nebius Group N.V. (NASDAQ: NBIS)."
+        }
+      ]
+    },
+    {
+      "date": "2026-12-29",
+      "title": "December 27 Terms make ZDR the default and storage opt-in",
+      "summary": "The Token Factory Supplemental Terms were published December 17 and took effect December 27, 2026, replacing the November 30 version (now archived). Section 6.4 now makes ZDR the default: Nebius does not store Inputs and Outputs or collect them for Speculative Decoding unless the customer opts in by disabling ZDR in organization settings; the previous onboarding-form and email opt-out language is gone. The Legal Quick Guide still describes speculative decoding as enabled by default and opt-out via ZDR, so the conflict gap is updated. Training default moves from on to opt-in, retention to no retention by default with optional storage, and ZDR access to default. The rating remains Caution.",
+      "sourceUrl": "https://docs.nebius.com/legal/token-factory",
+      "comparedTo": "2026-12-11",
+      "quotes": [
+        {
+          "label": "Default ZDR",
+          "text": "By default, Nebius does not store Customer’s Inputs and Outputs for the purposes of providing the Services, and does not collect or process them for Speculative Decoding (“Zero Data Retention”)."
+        },
+        {
+          "label": "Storage opt-in",
+          "text": "Customer may opt in to the storage of its Inputs and Outputs at any time by disabling Zero Data Retention in the organization settings of the Token Factory Service on the Platform, and may re-enable Zero Data Retention in the same manner as further described in the Documentation."
+        },
+        {
+          "label": "Quick Guide default",
+          "text": "Unless you enable Zero Data Retention, we keep your inputs and outputs to speed up inference using the Speculative Decoding technique described in Section 3. Your content is not used to train any models in either mode."
         }
       ]
     }

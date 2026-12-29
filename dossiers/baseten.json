@@ -1,12 +1,12 @@
 {
   "providerId": "baseten",
-  "lastUpdated": "2026-12-10",
-  "summary": "Clean remains warranted, with the incident flag kept separately. The current Security Practices are dated November 12, 2026 and forbid using Customer Content for training, fine-tuning or algorithm improvement; Terms section 6.3 and DPA section 4.4 make no-training contractual. Model APIs and synchronous Dedicated Inference are ZDR, while elective async inputs can queue for up to 72 hours though outputs are not stored. Self-hosted workloads keep inference payloads inside the customer's VPC, but Baseten's control plane still sees model code, images, metrics and billing data. The July 2026 exposed GitHub token is supported by Strix's primary disclosure and Baseten's own first-day response; no customer data exposure was reported, and that incident does not change the base Clean rating.",
+  "lastUpdated": "2026-12-29",
+  "summary": "Clean remains warranted, with the incident flag kept separately. The Terms §6.3 no-training obligation and Security Practices no-training rule remain current. Model APIs and Dedicated Inference run in ZDR configurations by default; a separate ZDR Policy incorporated into the Security Practices defines default ZDR products, bounded-retention features and customer modifications. Elective async inputs are stored while queued and while the model executes, with max_time_in_queue_seconds defaulting to 10 minutes and extendable to 72 hours; outputs are not stored. Security Practices list Training/Loops and Sandboxes as products that require retention and say Security-relevant logs are stored up to 4 years and designed not to capture Model Inputs or Model Outputs. Self-hosted workloads keep inference payloads inside the customer's VPC, but Baseten's control plane still sees model code, images, metrics and billing data. The July 2026 exposed GitHub token is supported by Strix and Baseten's own first-day response; no customer data exposure was reported, and that incident does not change the base Clean rating.",
   "keyPoints": [
-    "Baseten's Security Practices and Terms say Customer Content is not used to train, fine-tune or improve models.",
-    "Model APIs and synchronous Dedicated Inference do not store prompts or outputs; elective async inputs can queue for up to 72 hours.",
-    "Zero data retention is the default for Model APIs and synchronous Dedicated Inference; async outputs are not stored after processing either.",
-    "A July 2026 report described an exposed GitHub token and admin-level access to internal repositories; Baseten reported no customer data exposure."
+    "Baseten's Terms §6.3 and Security Practices say Customer Content is not used to train, fine-tune or improve models.",
+    "Model APIs and Dedicated Inference run in ZDR configurations by default; the ZDR Policy is incorporated into the Security Practices.",
+    "Async inputs are stored while queued and executing (default 10-minute queue, maximum 72 hours); outputs are not stored.",
+    "Security-relevant logs are kept up to 4 years; a July 2026 GitHub token incident was remediated with no customer data exposure reported."
   ],
   "corporate": {
     "entity": "Baseten Labs, Inc.",
@@ -40,9 +40,9 @@
       "url": "https://www.baseten.co/security-practices/",
       "role": "privacy",
       "fetchMethod": "html",
-      "retrieved": "2026-12-10",
+      "retrieved": "2026-12-29",
       "status": "active",
-      "notes": "The page is last updated November 12, 2026. It defines ZDR, splits product-level duties, states the no-training rule, sets a 72-hour async queue maximum, and gives a 15-day new-subprocessor notice."
+      "notes": "Live page reviewed 2026-12-29. Incorporates the separate ZDR Policy, lists Training/Loops and Sandboxes under Products that Require Retention, states Security-relevant logs are stored up to 4 years and designed not to capture Model Inputs or Model Outputs. The prior 72-hour async sentence no longer appears here."
     },
     {
       "title": "Baseten Data Processing Addendum",
@@ -50,18 +50,18 @@
       "role": "dpa",
       "fetchMethod": "html",
       "effectiveDate": "2026-09-15",
-      "retrieved": "2026-12-10",
+      "retrieved": "2026-12-29",
       "status": "active",
-      "notes": "Last Updated September 15, 2026. Sections 4.4, 4.5, 7.1, 7.2 and 9.3 cover no-training, ZDR, 15-day subprocessor notice, a 10-day objection window, and a 30-day post-termination retrieval period."
+      "notes": "Last Updated September 15, 2026. Sections 4.4, 4.5, 7.1, 7.2 and 9.3 cover no-training, ZDR, 15-day subprocessor notice, a 10-day objection window, and a 30-day post-termination retrieval period. The 'Customers may elect to enable logging...' quote is not on this page; ZDR modification language is in the Security Practices/ZDR Policy."
     },
     {
       "title": "Baseten Business Associate Agreement",
       "url": "https://www.baseten.co/baa/",
       "role": "dpa",
       "fetchMethod": "html",
-      "retrieved": "2026-12-10",
+      "retrieved": "2026-12-29",
       "status": "active",
-      "notes": "The standard BAA applies only when executed or incorporated into an Order Form; PHI must not be submitted before then. It is not a default HIPAA entitlement."
+      "notes": "Reviewed 2026-12-29. Standard BAA applies only when executed or incorporated into an Order Form; PHI must not be submitted before then. Security Practices add that Serverless Loops is not a covered product under any BAA."
     },
     {
       "title": "Security at Baseten",
@@ -86,9 +86,9 @@
       "url": "https://docs.baseten.co/inference/model-apis/overview.md",
       "role": "retention",
       "fetchMethod": "native-md",
-      "retrieved": "2026-12-10",
+      "retrieved": "2026-12-29",
       "status": "active",
-      "notes": "Describes Baseten-managed hosted models on a shared endpoint, ZDR, volatile KV caching, metadata-only request logs, and region-lock requests."
+      "notes": "Reviewed 2026-12-29. Model APIs run under ZDR, Baseten doesn't write prompts or outputs to persistent storage once served; KV cache stays in replica memory; request logs metadata-only."
     },
     {
       "title": "Inference overview",
@@ -104,9 +104,9 @@
       "url": "https://docs.baseten.co/inference/async.md",
       "role": "retention",
       "fetchMethod": "native-md",
-      "retrieved": "2026-12-10",
+      "retrieved": "2026-12-29",
       "status": "active",
-      "notes": "The live page says requests can queue for up to 72 hours, inputs are stored while queued and executing, outputs are not stored, and async is unavailable on Model APIs."
+      "notes": "Reviewed 2026-12-29. Requests can queue up to 72 hours; max_time_in_queue_seconds defaults to 10 minutes and can extend to 72 hours; inputs are stored while queued and while the model executes; outputs are not stored; async unavailable on Model APIs."
     },
     {
       "title": "Choose your hosting option",
@@ -161,6 +161,15 @@
       "retrieved": "2026-12-10",
       "status": "active",
       "notes": "A commenter identifying himself as Philip from Baseten and another identifying himself as Anton from Baseten Security state that the key was invalidated, the image removed, and their logs showed no exploitation or customer data exposure. This is a first-party statement in a public thread rather than a filed incident report."
+    },
+    {
+      "title": "Baseten Zero Data Retention Policy",
+      "url": "https://www.baseten.co/zdr-policy/",
+      "role": "zdr",
+      "fetchMethod": "html",
+      "retrieved": "2026-12-29",
+      "status": "active",
+      "notes": "Verified 2026-12-29: 'Model APIs and Dedicated Inference run in ZDR configurations by default.' Incorporated into Security Practices; defines default ZDR products, bounded retention and customer modifications."
     }
   ],
   "matrix": [
@@ -168,10 +177,10 @@
       "label": "Model APIs hosted by Baseten",
       "processor": "Baseten manages the serving infrastructure on a shared endpoint",
       "training": "Off under the Terms and Security Practices: Baseten will not use Customer Content, Customer Models, Model Outputs or inference logs to train, fine-tune or develop AI models.",
-      "retention": "ZDR for prompts and outputs. Request metadata remains, KV tensors stay in replica memory until eviction or shutdown, and Baseten's serving code is designed not to log prompts or outputs.",
-      "zdr": "Default for the product. A customer can change logging, traffic recording or retention by written notice, so the default is not an unchangeable setting.",
+      "retention": "ZDR for prompts and outputs. Request metadata remains, KV tensors stay in replica memory until eviction or shutdown, and Baseten's serving code is designed not to log prompts or outputs. The ZDR Policy also permits optional local cache offload where available.",
+      "zdr": "Default under the ZDR Policy: Model APIs run in ZDR configurations by default; customer modification of a default ZDR configuration is described by the policy.",
       "hipaa": "BAA required before PHI is submitted; the online BAA does not apply by default.",
-      "notes": "Model APIs use a shared endpoint and serving regions can change. A compliance policy can constrain which deployments serve requests, but availability depends on capacity in the allowed regions. Async inference is not available on Model APIs.",
+      "notes": "Model APIs use a shared endpoint and serving regions can change. A compliance policy can constrain which deployments serve requests, but availability depends on capacity in the allowed regions. Async inference is not available on Model APIs. Request logs contain metadata only and KV tensors stay in memory until eviction or shutdown.",
       "sourceUrl": "https://docs.baseten.co/inference/model-apis/overview.md"
     },
     {
@@ -179,7 +188,7 @@
       "processor": "Baseten-operated dedicated workload plane",
       "training": "Off under Terms section 6.3 and Security Practices; dedicated deployment of a customer model does not grant Baseten a training use of its inputs or outputs.",
       "retention": "ZDR by default: Baseten does not store Customer Model inputs or outputs. Model weights load into GPU memory and are not persisted by default, though a customer configuration such as BDN can cache weights in Baseten infrastructure.",
-      "zdr": "Default for synchronous requests; single-tenant adds dedicated compute and networking but keeps the same data-handling rules.",
+      "zdr": "ZDR configurations are the default for Model APIs and Dedicated Inference; synchronous requests do not persist inputs or outputs.",
       "hipaa": "Baseten describes HIPAA-eligible configurations and a BAA available for qualifying customers; the BAA must be executed or incorporated by reference.",
       "notes": "Baseten Cloud is multi-tenant with isolated workloads and dedicated GPUs. Single-tenant places the workload plane in an isolated VPC in Baseten Cloud, not in the customer's cloud account.",
       "sourceUrl": "https://docs.baseten.co/hosting-options/single-tenant.md"
@@ -188,10 +197,10 @@
       "label": "Elective async Dedicated Inference",
       "processor": "Baseten Async Request Service and the customer's dedicated deployment",
       "training": "Off for Baseten's own purposes; the no-training duty applies to Customer Content and Customer Personal Data.",
-      "retention": "Inputs are stored while queued and while the model executes. Requests can wait up to 72 hours, then inputs are processed and deleted; outputs are not stored and cannot be retrieved if webhook delivery fails.",
-      "zdr": "ZDR applies to the output side and to persistent storage after processing, but not to the temporary queue. Async is an elective Dedicated Inference feature and is unavailable on Model APIs.",
+      "retention": "Inputs are stored while queued and while the model executes. Requests can queue up to 72 hours; max_time_in_queue_seconds defaults to 10 minutes but can extend to 72 hours. Outputs are not stored and cannot be retrieved if webhook delivery fails.",
+      "zdr": "ZDR applies to storing outputs and post-processing, not to the transient queue/execution storage; async is an elective Dedicated Inference feature unavailable on Model APIs.",
       "hipaa": "No async-specific BAA carve-out was found; the general BAA and its exclusions apply.",
-      "notes": "The current 72-hour maximum is more specific than the earlier statement that inputs were temporarily stored until processed. In self-hosted deployments the queue is inside the customer's infrastructure.",
+      "notes": "The current docs state the 10-minute default and 72-hour maximum, and that inputs are stored while queued and executing. In self-hosted deployments the queue is inside the customer's infrastructure.",
       "sourceUrl": "https://docs.baseten.co/inference/async.md"
     },
     {
@@ -218,8 +227,8 @@
       "label": "Training, Loops and sandboxes",
       "processor": "Baseten training and sandbox products",
       "training": "Customer training jobs update the customer's models. Baseten's Terms and DPA prohibit using Customer Content to train, fine-tune or develop Baseten or third-party AI models.",
-      "retention": "Training data, prompts and outputs are temporarily queued and deleted once processed, while checkpoints and Customer Models remain until the customer deletes them. Sandbox files remain until deleted, with a 30-day post-termination retrieval period. Residual backup copies can last until normal backup lifecycles purge them.",
-      "zdr": "Inference ZDR does not describe these products; they intentionally retain customer artifacts.",
+      "retention": "Security Practices list Training/Loops and Sandboxes as products that require retention: training data, prompts and outputs are temporarily queued and deleted once processed, checkpoints and Customer Models remain until deleted, and Sandbox files remain until deleted with a 30-day post-termination retrieval period. Residual backup copies can last until normal backup lifecycles purge them.",
+      "zdr": "Inference ZDR does not describe these products; they intentionally retain customer artifacts and cannot run in ZDR configurations.",
       "hipaa": "Serverless Loops is not covered by any BAA in the Security Practices; the online BAA also excludes PHI by default.",
       "notes": "The BDN model-weight cache removes copies after 24 hours without use and can be permanently deleted on request. Training caches keep files their jobs write until the project is deleted.",
       "sourceUrl": "https://docs.baseten.co/security.md"
@@ -247,24 +256,24 @@
     {
       "topic": "Async inference is a documented ZDR carve-out",
       "severity": "carve-out",
-      "summary": "The Security Practices place ZDR on the inference products but expressly allow stored, queued inputs for up to 72 hours. The old row described only temporary storage without a period.",
-      "quote": "These model input requests can stay in queue for up to 72 hours before being processed and then deleted. Asynchronous Inference does not store the Model Outputs.",
-      "contractSource": "https://www.baseten.co/security-practices/",
-      "docSource": "https://docs.baseten.co/inference/async.md"
+      "summary": "Security Practices place ZDR on inference products but incorporate a separate ZDR Policy that allows limited bounded-period retention, and the async docs state inputs are stored while queued and while the model executes. Requests can queue up to 72 hours, but max_time_in_queue_seconds defaults to 10 minutes and can extend to 72 hours; outputs are not stored.",
+      "quote": "Baseten stores an async request’s input while it waits in the queue and while the model executes it. Baseten doesn’t store model outputs; if all webhook delivery attempts fail, you can’t retrieve the output.",
+      "contractSource": "https://docs.baseten.co/inference/async.md",
+      "docSource": "https://www.baseten.co/security-practices/"
     },
     {
       "topic": "Customers can change the ZDR configuration",
       "severity": "gap",
-      "summary": "The commitment is to the documented posture. A customer may ask Baseten to enable logging, recording, retention or abuse monitoring, so a deployment's actual handling can differ from the default.",
-      "quote": "Customers may elect to enable logging, traffic recording, retention, abuse monitoring, or other changes to the applicable ZDR configuration for their workloads by written notice, and Baseten will promptly implement requested changes whenever technically supported for the applicable Service.",
+      "summary": "The commitment is to the documented ZDR posture. Security Practices incorporate the ZDR Policy, which describes which products run in ZDR by default, which features retain limited Customer Content for a bounded period before automatic deletion, and how a customer may modify its default ZDR configuration.",
+      "quote": "The ZDR Policy describes which products run in ZDR configurations by default, which features retain limited Customer Content for a bounded period before automatic deletion, and how a customer may modify its default ZDR configuration.",
       "contractSource": "https://www.baseten.co/security-practices/",
-      "docSource": "https://www.baseten.co/dpa/"
+      "docSource": "https://www.baseten.co/zdr-policy/"
     },
     {
       "topic": "Customer choices and runtime code limit ZDR breach claims",
       "severity": "carve-out",
-      "summary": "The Security Practices exclude Baseten liability for retention that comes from customer configuration, custom runtime code, enabled third-party products, or written direction. Reviewers must check the deployed model code as well as Baseten's platform promise.",
-      "quote": "Baseten will not be in breach of these Security Practices (including the ZDR commitments) to the extent that any logging, retention, storage, access, use, or disclosure of Customer Content arises from (a) configurations, settings, or deployment choices made by a customer or its authorized users;",
+      "summary": "Security Practices exclude Baseten liability for retention that comes from customer configuration or election to modify a default ZDR configuration, custom runtime code, enabled third-party products, or written direction. Reviewers must check the deployed model code as well as the platform promise.",
+      "quote": "Baseten will not be in breach of these Security Practices (including with respect to ZDR configurations) to the extent that any logging, retention, storage, access, use, or disclosure of Customer Content arises from (a) configurations, settings, or deployment choices made by a customer or its authorized users, including any customer election to modify a default ZDR configuration;",
       "contractSource": "https://www.baseten.co/security-practices/",
       "docSource": "https://docs.baseten.co/security.md"
     },
@@ -272,7 +281,7 @@
       "topic": "Backup copies can outlive deletion",
       "severity": "gap",
       "summary": "After the 30-day post-termination retrieval window, Baseten promises prompt deletion but allows residual copies in backups until ordinary lifecycle processes replace or purge them.",
-      "quote": "Residual copies of Customer Content may remain in backups for a limited period until they are overwritten or purged in accordance with Baseten's regular backup retention and lifecycle processes.",
+      "quote": "Residual copies of Customer Content may remain in backups for a limited period until they are overwritten or purged in accordance with Baseten’s regular backup retention and lifecycle processes.",
       "contractSource": "https://www.baseten.co/security-practices/",
       "docSource": "https://www.baseten.co/dpa/"
     },
@@ -287,7 +296,7 @@
     {
       "topic": "BAA and HIPAA eligibility are not defaults",
       "severity": "gap",
-      "summary": "Baseten publishes a BAA but says it applies only on execution or Order Form incorporation. Serverless Loops is outside any BAA. PHI must not be submitted before coverage is in effect.",
+      "summary": "Baseten publishes a BAA but says it applies only on execution or Order Form incorporation. Serverless Loops is not a covered product under any Business Associate Agreement. PHI must not be submitted before coverage is in effect.",
       "quote": "and this BAA does not apply by default: it applies only where Baseten and the customer have executed it or incorporated it by reference in an Order Form or other written agreement between them.",
       "contractSource": "https://www.baseten.co/baa/",
       "docSource": "https://www.baseten.co/security-practices/"
@@ -299,6 +308,21 @@
       "quote": "This DPA governs Baseten's Processing of Customer Personal Data under the Agreement.",
       "contractSource": "https://www.baseten.co/dpa/",
       "docSource": "https://www.baseten.co/terms-and-conditions/"
+    },
+    {
+      "topic": "Security-relevant logs are retained for up to 4 years outside the ZDR posture",
+      "severity": "gap",
+      "summary": "Security Practices say Security-relevant logs can be stored for up to 4 years and cannot be deleted or modified, even by an administrator. Baseten says its security logging is designed not to capture Model Inputs or Model Outputs, but the 4-year log retention is still separate from inference payload retention.",
+      "quote": "Security-relevant logs are stored for up to 4 years, protected from unauthorized access, and cannot be deleted or modified, even by an administrator.",
+      "contractSource": "https://www.baseten.co/security-practices/",
+      "docSource": "https://docs.baseten.co/security.md"
+    },
+    {
+      "topic": "Optional cache offload",
+      "severity": "carve-out",
+      "summary": "In-memory KV caches may serve subsequent requests until overwritten or the server restarts. Customers can choose a local-storage option on supported deployments.",
+      "quote": "Where available, a customer may opt in to offloading KV Caches to local storage on inference servers, as described in the Documentation.",
+      "contractSource": "https://www.baseten.co/zdr-policy/"
     }
   ],
   "subprocessors": {
@@ -387,6 +411,31 @@
         {
           "label": "Baseten first-party response",
           "text": "Our logs confirm the vulnerability was never exploited and no customer data was exposed."
+        }
+      ]
+    },
+    {
+      "date": "2026-12-29",
+      "title": "ZDR Policy incorporated; async default clarified; security logs kept four years",
+      "summary": "Against the 2026-12-10 dossier: the verified ZDR Policy states Model APIs and Dedicated Inference run in ZDR configurations by default, and Security Practices now incorporate that policy and list Training/Loops and Sandboxes under Products that Require Retention. The old 72-hour async sentence is gone from current docs; the async guide now says requests can queue up to 72 hours, max_time_in_queue_seconds defaults to 10 minutes and can extend to 72 hours, inputs are stored while queued and executing, and outputs are not stored. Security Practices add that Security-relevant logs are stored up to 4 years and designed not to capture Model Inputs or Model Outputs. No-training, BAA, DPA and incident findings remain confirmed; Clean and the additive incident flag stand.",
+      "sourceUrl": "https://www.baseten.co/security-practices/",
+      "comparedTo": "providers.json sourceDate 2026-12-10",
+      "quotes": [
+        {
+          "label": "ZDR default",
+          "text": "Model APIs and Dedicated Inference run in ZDR configurations by default."
+        },
+        {
+          "label": "ZDR Policy link",
+          "text": "The ZDR Policy describes which products run in ZDR configurations by default, which features retain limited Customer Content for a bounded period before automatic deletion, and how a customer may modify its default ZDR configuration."
+        },
+        {
+          "label": "Async queue default",
+          "text": "The `max_time_in_queue_seconds` parameter controls how long a request waits before expiring. It defaults to 10 minutes but can extend to 72 hours."
+        },
+        {
+          "label": "Security log retention",
+          "text": "Security-relevant logs are stored for up to 4 years, protected from unauthorized access, and cannot be deleted or modified, even by an administrator."
         }
       ]
     }

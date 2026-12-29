@@ -1,11 +1,11 @@
 {
   "providerId": "openai-chatgpt",
-  "lastUpdated": "2026-12-10",
+  "lastUpdated": "2026-12-29",
   "summary": "Training is still on by default for Free, Plus and Pro, and the Terms of Use still only promise an opt-out rather than default-off. Since May 2026 OpenAI added a Go plan and Free/Go advertising that personalizes from past chats and memory, extended the account-level training setting to Codex conversations and to a new Daybreak Blue trusted-access program that is on by default, and folded the old Enterprise training article into a rewritten Data controls page. Managed workspaces stay training-off by default and Enterprise/Edu now get data and inference residency, but no ChatGPT plan offers Zero Data Retention, which remains an API control.",
   "keyPoints": [
     "Training is on by default for ChatGPT Free, Go, Plus and Pro, and you opt out in Settings under Data Controls.",
     "Business, Enterprise, Edu and Healthcare workspaces are training-off by default.",
-    "Deleted chats are removed within 30 days, and no ChatGPT plan, including Enterprise, offers zero data retention.",
+    "Deleted chats are scheduled for permanent deletion within 30 days (with safety and legal exceptions), and no ChatGPT plan offers zero data retention.",
     "Free and Go ads can personalize from past chats and memory, and EU residency is not available on consumer plans."
   ],
   "corporate": {
@@ -127,7 +127,7 @@
       "label": "ChatGPT Free (ad-supported)",
       "processor": "OpenAI",
       "training": "On by default; opt out in Settings, Data controls",
-      "retention": "Deleted chats removed within 30 days; ads data up to 30 days after clearing",
+      "retention": "Deleted chats scheduled for permanent deletion within 30 days (security/legal exceptions); ads data up to 30 days after clearing",
       "zdr": "None",
       "hipaa": "Not available",
       "notes": "Ads may appear, and personalized ads can draw on past chats and memory.",
@@ -137,7 +137,7 @@
       "label": "ChatGPT Go",
       "processor": "OpenAI",
       "training": "On by default; same account-level setting as Free and Plus",
-      "retention": "Deleted chats removed within 30 days; ads data up to 30 days",
+      "retention": "Deleted chats scheduled for permanent deletion within 30 days (security/legal exceptions); ads data up to 30 days",
       "zdr": "None",
       "hipaa": "Not available",
       "notes": "New paid ad-supported tier added since May 2026; Ads-Free is a Free-plan option only.",
@@ -147,7 +147,7 @@
       "label": "ChatGPT Plus and Pro",
       "processor": "OpenAI",
       "training": "On by default; paying does not change the default",
-      "retention": "Deleted chats removed within 30 days; no ad retention",
+      "retention": "Deleted chats scheduled for permanent deletion within 30 days (security/legal exceptions); no ad retention",
       "zdr": "None",
       "hipaa": "Not available",
       "notes": "No ads on Plus or Pro.",
@@ -187,7 +187,7 @@
       "label": "ChatGPT Business (formerly Team)",
       "processor": "OpenAI",
       "training": "Off by default",
-      "retention": "Deleted or unsaved conversations removed within 30 days; admins set workspace retention",
+      "retention": "Deleted or unsaved conversations removed within 30 days (legal/protection exceptions); admins set workspace retention",
       "zdr": "None",
       "hipaa": "Not stated; Healthcare Addendum is separate",
       "notes": "Self-serve workspace; admins can view, export and delete member conversations.",
@@ -197,7 +197,7 @@
       "label": "ChatGPT Enterprise and Edu",
       "processor": "OpenAI",
       "training": "Off by default",
-      "retention": "Admin-controlled; deleted conversations removed within 30 days",
+      "retention": "Admin-controlled; deleted conversations removed within 30 days unless legally required",
       "zdr": "None; residency is the control offered instead",
       "hipaa": "BAA through the Healthcare Addendum for Healthcare",
       "notes": "Data residency in ten regions plus inference residency in US, EEA+Switzerland and UAE at no extra cost.",
@@ -207,7 +207,7 @@
       "label": "ChatGPT for Healthcare and ChatGPT for Teachers",
       "processor": "OpenAI",
       "training": "Off by default",
-      "retention": "Admin or member controlled; deletions removed within 30 days",
+      "retention": "Admin or member controlled; deletions removed within 30 days unless legally required",
       "zdr": "None",
       "hipaa": "Healthcare: Business Associate and Healthcare Addendum applies to PHI",
       "notes": "Healthcare external GPT sharing unsupported; Teachers retention is per member.",
@@ -298,6 +298,31 @@
     ]
   },
   "changelog": [
+    {
+      "date": "2026-12-29",
+      "title": "Stale Help Center evidence replaced and deletion wording aligned with live articles",
+      "summary": "The 2026-12-10 row cited quotes removed by the rewritten Data controls article. On 2026-12-29 those quotes were replaced with exact live sentences from the current training and retention pages, ZDR/MAM and privacy-policy location evidence were filled in, and deletion detail/matrix rows now note the security and legal exceptions. Training default, retention kind, ZDR none and Caution rating are unchanged.",
+      "sourceUrl": "https://help.openai.com/en/articles/7730893-data-controls-in-chatgpt",
+      "comparedTo": "2026-12-10",
+      "quotes": [
+        {
+          "label": "Personal services training",
+          "text": "When you use our services for individuals (Free, Plus, Pro), we may use your content to train our models. You can choose whether your conversations help improve our models."
+        },
+        {
+          "label": "Managed workspaces training",
+          "text": "By default, we don’t use inputs or outputs from ChatGPT Business, ChatGPT Enterprise, ChatGPT Edu, or our API to improve our models. The same applies to content in ChatGPT for Academic Researchers workspaces."
+        },
+        {
+          "label": "Deleted chats",
+          "text": "OpenAI schedules it for permanent deletion from its systems within 30 days, unless the chat was already de-identified and disassociated from your account or OpenAI must retain it longer for security or legal obligations."
+        },
+        {
+          "label": "ZDR is API-only",
+          "text": "Zero Data Retention (ZDR) and Modified Abuse Monitoring (MAM) are API data-retention controls. They require prior approval from OpenAI and acceptance of additional requirements."
+        }
+      ]
+    },
     {
       "date": "2026-12-10",
       "title": "Ads, Go plan, Daybreak and Codex widen the consumer data surface while training stays opt-out",

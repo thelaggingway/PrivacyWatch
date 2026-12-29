@@ -1,4 +1,5 @@
 .env
+.amp/in/
 node_modules/
 dist/
 .legacy-redirect/

@@ -1,6 +1,6 @@
 {
   "providerId": "gmicloud",
-  "lastUpdated": "2026-12-10",
+  "lastUpdated": "2026-12-29",
   "summary": "GMICloud sells two different services under one brand, and the contract that matters depends on which one a customer uses. The GPU Cloud Services Agreement for hourly remote GPUs says nothing about model training, prompt retention or zero retention; it makes the customer responsible for backups and defines Customer Data under the typo 'Customer Date'. The Console Terms of Service effective July 7, 2026 covers the MaaS aggregator and says GMI is a technical intermediary, that some third-party AI Models may store or train on inputs and may offer an opt-out only in their own terms, and that prompt and chat logging are opt-in. The Privacy Policy last updated February 26, 2025 covers personal data and usage logs, says logs may be used to 'refine our models', stores personal data in the US and Taiwan, and sets no fixed retention period. Prime Inference, the dedicated single-tenant inference tier, advertises zero-retention serving and region locking, but GMI's own September 25, 2026 article says the enforceable retention term belongs in the signed Order and the public SLA does not bind it. Caution stands: no public no-training promise covers the GPU service, and the MaaS path defers training to upstream models.",
   "keyPoints": [
     "GMICloud's GPU agreement is silent on training; the MaaS console defers to upstream models, which may train on inputs under their own terms.",
@@ -12,7 +12,7 @@
     "entity": "GMI Cloud US Inc.",
     "jurisdiction": "United States (California); New York governing law",
     "address": "278 Castro St, Mountain View, CA 94041, United States (published U.S. headquarters)",
-    "parentEntity": "None named. GMI Computing International Ltd., Taiwan Branch is the Taiwan office; the Privacy Policy refers to parents, affiliates and subsidiaries without naming them.",
+    "parentEntity": "The privacy policy mentions parents, affiliates and subsidiaries without identifying a parent company.",
     "governingLaw": "New York law, without regard to conflict-of-law principles, under the GPU Cloud Services Agreement; the Console Terms of Service also choose New York law.",
     "disputeResolution": "JAMS Comprehensive Arbitration Rules before three arbitrators in New York, New York under the Services Agreement; the Console Terms of Service submits to the state and federal courts in New York, New York.",
     "euUkRep": "None named.",
@@ -76,13 +76,13 @@
       "notes": "Keenable fetch. Says enterprise teams get compliance certifications (SOC 2, ISO 27001) and that GMI runs GPU regions across the US, Europe and Asia-Pacific."
     },
     {
-      "title": "New GPU instances (US headquarters and offices)",
-      "url": "https://www.gmicloud.ai/new-gpu-instances",
+      "title": "GMI Cloud headquarters announcement",
+      "url": "https://www.gmicloud.ai/en/blog/gmi-clouds-new-mountain-view-hq-is-open-for-business-and-pizza-nights",
       "role": "other",
-      "fetchMethod": "keenable",
-      "retrieved": "2026-12-10",
+      "fetchMethod": "html",
+      "retrieved": "2026-12-29",
       "status": "active",
-      "notes": "Keenable fetch. Publishes the U.S. headquarters at 278 Castro St, Mountain View, CA 94041 and the Taiwan office at GMI Computing International Ltd., Taiwan Branch, Taipei."
+      "notes": "Confirms 278 Castro St, Mountain View. A headquarters address does not establish where inference runs."
     },
     {
       "title": "Prime Inference",

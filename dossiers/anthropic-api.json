@@ -1,6 +1,6 @@
 {
   "providerId": "anthropic-api",
-  "lastUpdated": "2026-12-10",
+  "lastUpdated": "2026-12-29",
   "summary": "Commercial Terms bar training on API content, but the 30-day auto-delete window and ZDR definitions live only in docs and Privacy Center articles. Since May 2026, Anthropic added a third data-handling tier (EFS ZDR beta) and a binding Covered Models class (Fable 5.x / Mythos 5.x) that overrides ZDR and requires 30-day retention.",
   "keyPoints": [
     "Commercial Terms bar training on API content; opt-in needs Development Partner Mode, fine-tuning or feedback.",
@@ -12,9 +12,19 @@
     "entity": "Anthropic, PBC",
     "jurisdiction": "United States (California / Delaware)",
     "governingLaw": "California (JAMS arbitration, San Francisco); Ireland (UNCITRAL arbitration, Dublin) for EEA/Switzerland/UK",
-    "disputeResolution": "JAMS arbitration (San Francisco) or UNCITRAL arbitration (Dublin) for EEA/Switzerland/UK"
+    "disputeResolution": "JAMS arbitration (San Francisco) or UNCITRAL arbitration (Dublin) for EEA/Switzerland/UK",
+    "privacyContact": "privacy@anthropic.com for data Anthropic controls. For personal data processed for an API customer, contact that customer. Anthropic forwards those requests under DPA §D.1."
   },
   "sources": [
+    {
+      "title": "Anthropic Privacy Policy (rights requests)",
+      "url": "https://www.anthropic.com/legal/privacy",
+      "role": "privacy",
+      "fetchMethod": "html",
+      "retrieved": "2026-12-29",
+      "status": "active",
+      "notes": "Contact details for personal data Anthropic controls. The commercial DPA governs requests about customer personal data."
+    },
     {
       "title": "Commercial Terms of Service",
       "url": "https://www.anthropic.com/legal/commercial-terms",

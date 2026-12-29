@@ -1,6 +1,6 @@
 {
   "providerId": "upstage",
-  "lastUpdated": "2026-12-11",
+  "lastUpdated": "2026-12-29",
   "summary": "Upstage's Terms take effect 30 November 2026 under Korean law, with a new arbitration provision for US customers and a named \"Data Usage Permission Option\" that is the only way API data is used for training. Standard API calls stay outside training, and the docs say the console has no other setting that allows it; Contributor models, whose names end in -contributor, store prompts and responses for a year and train Solar unless the Organisation Owner opts in. The free-tier training clause the row records has not gone away, but the documents now disagree on what it covers: the Terms apply it to services provided free of charge, while the FAQ says real-time and asynchronous API data is never used for training. The privacy policy now names 23 subcontractors across seven jurisdictions and Korean inference partners (NAVER Cloud, VESSL AI, Elice) and a routing partner (Timely), while the row's location now reads global (US and Korea) rather than US only. A Korea-only endpoint, kr.api.upstage.ai, is in closed beta and is the only way to keep processing inside Korea. Upstage's Console, playground and demo products carry the same business terms as the API but weaker data handling, which is a self-serve split rather than a consumer one.",
   "keyPoints": [
     "Paid Solar API input and output is not used for training or service improvement without prior separate consent.",
@@ -33,9 +33,9 @@
       "role": "privacy",
       "fetchMethod": "html",
       "effectiveDate": "2026-08-19",
-      "retrieved": "2026-12-10",
+      "retrieved": "2026-12-29",
       "status": "active",
-      "notes": "Last Revised 19 August 2026. Section 1 holds the per-service retention table (async results 30 days, Free Tier API until end of service, Solar Chat 3 months); section 3 the 23-subcontractor table; section 4 the overseas transfer entries for 23 vendors."
+      "notes": "Last Revised 19 August 2026. Section 1 holds the per-service retention table (async results 30 days, Free Tier API until end of service, Solar Chat 3 months); section 3 the 23-subcontractor table; section 4 the overseas transfer entries for 23 vendors. The async retention table cells contain HTML breaks between the request and result entries."
     },
     {
       "title": "Contributor mode",
@@ -306,6 +306,23 @@
         {
           "label": "Live (Dec 2026), Regional endpoints docs",
           "text": "Both API requests and the data being processed are handled exclusively within the Korea region."
+        }
+      ]
+    },
+    {
+      "date": "2026-12-29",
+      "title": "Async retention quote split to exact privacy-policy cells",
+      "summary": "The privacy policy retention table inserts an HTML line break between the Inference Request Data and Inference Result Data cells, so the combined quote did not match the captured text. The evidence now quotes the two exact cells separately: requests are temporarily stored until completion, and results are stored for 30 days after completion. No substantive claim or rating changed.",
+      "sourceUrl": "https://www.upstage.ai/privacy-policy/updated-aug-26-2026",
+      "comparedTo": "2026-12-11",
+      "quotes": [
+        {
+          "label": "Async request data",
+          "text": "Inference Request Data: Temporarily store inference requests until completion."
+        },
+        {
+          "label": "Async result data",
+          "text": "Inference Result Data: Store inference results for 30 days after completion."
         }
       ]
     }

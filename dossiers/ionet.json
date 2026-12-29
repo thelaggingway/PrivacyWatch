@@ -1,6 +1,6 @@
 {
   "providerId": "ionet",
-  "lastUpdated": "2026-12-11",
+  "lastUpdated": "2026-12-29",
   "summary": "High Risk is not supported by the December 2026 documents. The Terms effective September 21, 2026 never name model training: section 9.1 designates submitted content as non-confidential and section 9.2 grants a perpetual, irrevocable, sublicensable licence to use and exploit it in connection with the Company's business, but no clause says the content is used to train models. The privacy policy's only related language is the generic 'develop, test, and improve our Services' line, which the 2026 audit precedent treats as Caution, not High Risk. Two things narrow the picture rather than widen it. First, IO Intelligence now documents Zero Data Retention for Confidential Inference and Secure AI models, so the row's blanket 'ZDR not documented' is out of date. Second, the terms name fifteen service providers in section 5 and authorise sharing with 'other service providers', with no notice period and no published DPA. The April 2024 GPU-metadata attack is confirmed by io.net's own report and stays an additive flag. Recommendation: Caution with the incident flag kept, because the rating basis in providers.json rests on a training use no document states.",
   "keyPoints": [
     "io.net's Terms grant a perpetual, sublicensable licence over submitted content but never name model training or an opt-out.",
@@ -131,9 +131,9 @@
       "url": "https://ionet.medium.com/25th-april-incident-report-176e5fb5c576",
       "role": "other",
       "fetchMethod": "browser",
-      "retrieved": "2026-12-10",
+      "retrieved": "2026-12-29",
       "status": "active",
-      "notes": "io.net's own post, dated April 27, 2024 and signed by CTO Gaurav Sharma, covering the GPU-metadata attack. A direct fetch from this environment returned a Cloudflare block on both curl and headless Chromium, so the text was read from the Wayback snapshot listed next."
+      "notes": "The original April 27, 2024 incident report was readable on December 29, 2026. It distinguishes the exposed user identifiers from the underlying GPU hardware."
     },
     {
       "title": "Wayback copy of the incident report",
@@ -142,7 +142,7 @@
       "fetchMethod": "html",
       "retrieved": "2026-12-10",
       "status": "active",
-      "notes": "Snapshot taken July 22, 2026. Carries the full report text, including the hardware-isolation statement quoted in the row and the API flaw that leaked user IDs."
+      "notes": "Historical backup dated July 22, 2026. Use the original incident report above; this archive link could not be rechecked on December 29."
     },
     {
       "title": "io.net status page",

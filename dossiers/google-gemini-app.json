@@ -1,6 +1,6 @@
 {
   "providerId": "google-gemini-app",
-  "lastUpdated": "2026-12-10",
+  "lastUpdated": "2026-12-29",
   "summary": "The Gemini App and the free Gemini API / AI Studio train on what you submit by default, and paying for a Gemini AI plan does not change that. The consumer boundary is sharper than the row's label suggests: a paid Gemini API key through a billing-enabled Cloud project is governed by different terms (no training, CDPA processing), and so is AI Studio on a billing-enabled project. Gemini App chats are auto-deleted after 18 months, temporary and History-off chats after around two months, and human-reviewed chats after up to three years. No ZDR option exists for the consumer app. Rating unchanged.",
   "keyPoints": [
     "The Gemini App, free AI Studio and the unpaid Gemini API train on your content by default.",
@@ -15,7 +15,8 @@
     "parentEntity": "Alphabet Inc.",
     "governingLaw": "California law; disputes resolved exclusively in the federal or state courts of Santa Clara County, California",
     "disputeResolution": "Exclusive jurisdiction of the federal or state courts of Santa Clara County, California, USA",
-    "euUkRep": "Google Ireland Limited provides Gemini Apps in the EEA and Switzerland; Gemini Apps in the UK are covered by the Google Terms of Service and the Generative AI Prohibited Use Policy"
+    "euUkRep": "Google Ireland Limited provides Gemini Apps in the EEA and Switzerland; Gemini Apps in the UK are covered by the Google Terms of Service and the Generative AI Prohibited Use Policy",
+    "privacyContact": "For objections or corrections involving personal data in responses, use the Help Center or select More → Report legal issue below the response. This is separate from changing Gemini History."
   },
   "sources": [
     {
@@ -109,7 +110,7 @@
       "topic": "Paid Gemini App plans get the same training rules as free",
       "severity": "gap",
       "summary": "The Privacy Hub conditions training on the History setting, not on the plan. A subscriber to a paid Gemini AI plan is still trained on, so the only lever is the setting.",
-      "quote": "Depending on your settings, Google also uses your history to train generative AI models and personalize your experience.",
+      "quote": "Depending on your settings, Google also uses your history to train generative AI models and\u00a0personalize your experience.",
       "docSource": "https://support.google.com/gemini/answer/13594961",
       "contractSource": "https://policies.google.com/terms"
     },
@@ -117,7 +118,7 @@
       "topic": "Anonymised-data processing survives settings",
       "severity": "carve-out",
       "summary": "Gemini settings do not stop Google from turning chats into anonymised data to improve its services, so switching History off does not end all product-improvement use.",
-      "quote": "Your Gemini settings don't control processing of your chats to create anonymized data to improve Google services.",
+      "quote": "Your Gemini settings don’t control processing of your chats to create anonymized data to improve Google services.",
       "docSource": "https://support.google.com/gemini/answer/13594961",
       "contractSource": "https://policies.google.com/terms"
     },
@@ -132,8 +133,8 @@
     {
       "topic": "Feedback re-enables training with History off",
       "severity": "carve-out",
-      "summary": "Submitting feedback while History is off attaches the last 24 hours of chats, and that data is used to improve Gemini Apps and kept up to three years.",
-      "quote": "Your future chats won't be used to train generative AI models, unless you provide feedback.",
+      "summary": "If History is off and no feedback is submitted, Google says future chats are not used to train models; submitting feedback makes Google collect the feedback plus context including the last 24 hours of chats to improve Gemini Apps, and reviewed feedback is kept up to three years.",
+      "quote": "If History is off and you don’t submit feedback, Google also does not use your future chats to train generative AI models.",
       "contractSource": "https://policies.google.com/terms",
       "docSource": "https://support.google.com/gemini/answer/13594961"
     },
@@ -154,7 +155,36 @@
       "contractSource": "https://policies.google.com/terms"
     }
   ],
+  "subprocessors": {
+    "listType": "silent",
+    "summary": "The Gemini Apps Privacy Hub says trained reviewers from service providers may review data. It does not name those companies. The paid API’s processing terms do not establish who reviews consumer chats."
+  },
   "changelog": [
+    {
+      "date": "2026-12-29",
+      "title": "Quotes normalized and ZDR/location evidence filled in",
+      "summary": "The 2026-12-29 check replaced two quotes that differed only by non-breaking spaces with exact live text, filled the ZDR evidence with the Gemini API ZDR page pointing to Vertex AI, added the Privacy Hub location sentence, and updated the History-off feedback gap to the live wording. Defaults, retention periods and Caution rating unchanged.",
+      "sourceUrl": "https://support.google.com/gemini/answer/13594961",
+      "comparedTo": "2026-12-10",
+      "quotes": [
+        {
+          "label": "Training opt-out",
+          "text": "You can stop your future chats from being reviewed to train generative AI models anytime in your Gemini History settings."
+        },
+        {
+          "label": "History-off training",
+          "text": "If History is off and you don’t submit feedback, Google also does not use your future chats to train generative AI models."
+        },
+        {
+          "label": "Provider",
+          "text": "Gemini Apps are provided by Google Ireland Limited in the European Economic Area and Switzerland and by Google LLC everywhere else."
+        },
+        {
+          "label": "ZDR pointer",
+          "text": "If your workload requires guaranteed zero data retention or enterprise data processing agreements, use Vertex AI."
+        }
+      ]
+    },
     {
       "date": "2026-12-10",
       "title": "No substantive drift since 4 December; boundary clarified",
