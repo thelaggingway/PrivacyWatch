@@ -19,7 +19,7 @@ const api = dossiers.get('openai-api');
 
 test('comparison page is self-contained, renders both selectors and defaults to the first plan on each side', () => {
   assert.ok(html.startsWith('<!DOCTYPE html>'));
-  assert.ok(html.includes('<title>ChatGPT vs OpenAI API — PrivacyWatch</title>'));
+  assert.ok(html.includes('<title>ChatGPT vs OpenAI API — The Fine Print</title>'));
   assert.ok(html.includes('ChatGPT <span class="vs-versus">vs</span> OpenAI API'));
   assert.ok(html.includes('id="chatgptPlan"'));
   assert.ok(html.includes('id="apiPlan"'));
@@ -31,8 +31,8 @@ test('comparison page is self-contained, renders both selectors and defaults to 
   for (const heading of ['Training default', 'Retention', 'Zero data retention', 'HIPAA / health data', 'Notes &amp; exceptions']) {
     assert.ok(html.includes(heading), `missing field: ${heading}`);
   }
-  assert.ok(html.includes(`content="https://privacywatch.wyrdwerk.com${OG_IMAGE_COMPARE_PATH}"`));
-  assert.ok(html.includes('content="PrivacyWatch: ChatGPT vs OpenAI API — Which uses your chats to train models?"'));
+  assert.ok(html.includes(`content="https://thefineprint.dev${OG_IMAGE_COMPARE_PATH}"`));
+  assert.ok(html.includes('content="The Fine Print: ChatGPT vs OpenAI API — Which uses your chats to train models?"'));
   assert.ok(html.includes('<meta name="twitter:card" content="summary_large_image" />'));
   assert.ok(html.includes('window.__PRIVACY_WATCH_COMPARE__'));
 });

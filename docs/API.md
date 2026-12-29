@@ -1,25 +1,25 @@
-# PrivacyWatch API
+# The Fine Print API
 
-Read-only JSON API over the PrivacyWatch dataset: 111 LLM provider surfaces with data privacy, retention, model-training, and zero-data-retention fields, each backed by verbatim evidence quotes. No API key, no account, no writes.
+Read-only JSON API over The Fine Print dataset: 111 LLM provider surfaces with data privacy, retention, model-training, and zero-data-retention fields, each backed by verbatim evidence quotes. No API key, no account, no writes.
 
-- **Base URL:** `https://privacywatch.wyrdwerk.com`
+- **Base URL:** `https://thefineprint.dev`
 - **CORS:** `Access-Control-Allow-Origin: *` on all API responses
 - **Caching:** `Cache-Control: public, max-age=3600, stale-while-revalidate=86400` (responses may be up to an hour stale)
 - **Cost:** free. Be reasonable with request volume — there are no keys or rate-limit tiers; Cloudflare's default edge protection is the only guard.
 
-This page is also rendered as a human-readable page at [`/api-docs`](https://privacywatch.wyrdwerk.com/api-docs). A machine-readable OpenAPI 3.1 spec is served at [`/api/v1/openapi.json`](https://privacywatch.wyrdwerk.com/api/v1/openapi.json).
+This page is also rendered as a human-readable page at [`/api-docs`](https://thefineprint.dev/api-docs). A machine-readable OpenAPI 3.1 spec is served at [`/api/v1/openapi.json`](https://thefineprint.dev/api/v1/openapi.json).
 
 ## Quick start
 
 ```bash
 # Providers that don't train on API data by default and offer self-serve ZDR
-curl "https://privacywatch.wyrdwerk.com/api/v1/providers?training=off&zdr=self-serve"
+curl "https://thefineprint.dev/api/v1/providers?training=off&zdr=self-serve"
 
 # One full provider row, including evidence quotes and incidents
-curl "https://privacywatch.wyrdwerk.com/api/v1/providers/anthropic-api"
+curl "https://thefineprint.dev/api/v1/providers/anthropic-api"
 
 # Dataset version, counts, and the exact filter vocabularies
-curl "https://privacywatch.wyrdwerk.com/api/v1/meta"
+curl "https://thefineprint.dev/api/v1/meta"
 ```
 
 Every response is JSON. List endpoints wrap rows in `{ "meta": { version, lastUpdated, count, license }, "data": [...] }`.
@@ -105,7 +105,7 @@ Dataset version, licence, counts by rating and category, the exact filter vocabu
   "count": 111,
   "license": "CC-BY-4.0",
   "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
-  "attribution": "PrivacyWatch by WyrdWerk (https://privacywatch.wyrdwerk.com)",
+  "attribution": "The Fine Print by WyrdWerk (https://thefineprint.dev)",
   "counts": { "rating": { "clean": 21, "guarded": 23, "caution": 38, "high-risk": 13, "unverified": 1 }, "category": { "us-frontier": 8, "chinese": 10, "inference": 69, "coding": 9 } },
   "endpoints": { "list": "/api/v1/providers", "provider": "/api/v1/providers/{id}", "meta": "/api/v1/meta", "openapi": "/api/v1/openapi.json", "search": "/api/search?q=", "dataset": "/providers.json" }
 }
@@ -230,7 +230,7 @@ GET /api/v1/providers?rating=great
 
 ## Licence & attribution
 
-- **Data** (`providers.json`, API responses, research notes): [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) — credit **"PrivacyWatch by WyrdWerk — https://privacywatch.wyrdwerk.com"**. See [LICENSE-DATA.md](../LICENSE-DATA.md).
+- **Data** (`providers.json`, API responses, research notes): [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) — credit **"The Fine Print by WyrdWerk — https://thefineprint.dev"**. See [LICENSE-DATA.md](../LICENSE-DATA.md).
 - **Quoted policy text and logos** belong to their respective owners and are excluded from the data licence.
 - **Code** (including the API functions): [MIT](../LICENSE).
 

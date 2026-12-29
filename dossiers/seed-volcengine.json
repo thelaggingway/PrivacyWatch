@@ -128,7 +128,7 @@
       "summary": "The privacy policy distinguishes mainland service from non-mainland service. China-service personal information is stored in mainland China, while non-mainland customers can choose a service region. README's China-storage rule would rate this page High Risk; it is rated Caution under the zhipu-bigmodel precedent.",
       "quote": "**中华人民共和国大陆地区**。",
       "contractSource": "https://docs.volcengine.com/docs/legal-agreements/volcano-engines-privacy-policy",
-      "docSource": "https://privacywatch.wyrdwerk.com/p/seed-byteplus"
+      "docSource": "https://thefineprint.dev/p/seed-byteplus"
     },
     {
       "topic": "Model-provider data rules are outside Volcengine's promise",

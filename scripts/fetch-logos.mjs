@@ -28,7 +28,7 @@ function logoUrl(kind, value) {
 
 async function fetchPng(url) {
   const res = await fetch(url, {
-    headers: { 'User-Agent': 'PrivacyWatch-logo-fetch/1.0' },
+    headers: { 'User-Agent': 'TheFinePrint-logo-fetch/1.0' },
     redirect: 'follow',
   });
   if (res.status === 404) return null;

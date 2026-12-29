@@ -2,13 +2,13 @@
 // that enforces it. X's crawler does not run JavaScript, so these tags must be
 // in the server-rendered head.
 
-export const OG_SITE_NAME = 'PrivacyWatch';
+export const OG_SITE_NAME = 'The Fine Print';
 export const OG_IMAGE_TYPE = 'image/png';
 export const OG_IMAGE_WIDTH = 1200;
 export const OG_IMAGE_HEIGHT = 630;
 export const OG_IMAGE_COMPARE_PATH = '/og/og-chatgpt-vs-api-v2.png';
-export const OG_IMAGE_COMPARE_ALT = 'PrivacyWatch: ChatGPT vs OpenAI API — Which uses your chats to train models?';
-export const OG_IMAGE_ALT = 'PrivacyWatch: Who trains on your prompts?';
+export const OG_IMAGE_COMPARE_ALT = 'The Fine Print: ChatGPT vs OpenAI API — Which uses your chats to train models?';
+export const OG_IMAGE_ALT = 'The Fine Print: Who trains on your prompts?';
 
 // Versioned paths: X caches by image URL, so a new design gets a new filename.
 // Tiers are ordered highest first; the selected card is the highest tier whose
@@ -97,7 +97,7 @@ export function socialMeta({
 
 // Static HTML pages carry the current directory-card URL and alt; stamp them
 // with the tier selected for this build so every page matches the dataset.
-export function applyDirectoryCard(html, card, site = 'https://privacywatch.wyrdwerk.com') {
+export function applyDirectoryCard(html, card, site = 'https://thefineprint.dev') {
   const escapedSite = site.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
   const pathRe = new RegExp(`${escapedSite}/og/og-directory-(?:100-80|110-90|120-100|nocount)-v\\d+\\.png`, 'g');
   return html
@@ -121,7 +121,7 @@ function metaEntries(html) {
 // Returns a list of human-readable problems; empty means the page is valid.
 export function checkSocialMeta(html, {
   file = 'page',
-  site = 'https://privacywatch.wyrdwerk.com',
+  site = 'https://thefineprint.dev',
   expectedImagePath,
   expectedImageAlt,
   expectedTitle,

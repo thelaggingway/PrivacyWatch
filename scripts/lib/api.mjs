@@ -116,7 +116,7 @@ export function describeApi(dataset) {
   return {
     ...metaOf(dataset, { count: providers.length }),
     licenseUrl: 'https://creativecommons.org/licenses/by/4.0/',
-    attribution: 'PrivacyWatch by WyrdWerk (https://privacywatch.wyrdwerk.com)',
+    attribution: 'The Fine Print by WyrdWerk (https://thefineprint.dev)',
     counts: { rating: count((p) => p.rating), category: count((p) => p.category) },
     filters: { ...ENUMS, region: 'ISO 3166-1 alpha-2, EU or GLOBAL', ids: 'comma-separated provider ids', maxRetentionDays: 'integer' },
     vocabularies: VOCAB,

@@ -372,8 +372,8 @@ export function renderCompare(providers, dossiers, meta = {}) {
   ];
   for (const side of sides) side.plans = plansFor(side.dossier);
 
-  const title = 'ChatGPT vs OpenAI API — PrivacyWatch';
-  const description = 'Compare ChatGPT plans with OpenAI API settings on training defaults, retention and documented exceptions, using dated sources from PrivacyWatch dossiers.';
+  const title = 'ChatGPT vs OpenAI API — The Fine Print';
+  const description = 'Compare ChatGPT plans with OpenAI API settings on training defaults, retention and documented exceptions, using dated sources from The Fine Print dossiers.';
   const canonical = `${site}/compare/chatgpt-vs-api`;
   const payload = Object.fromEntries(sides.map((side) => [
     side.key,
@@ -399,7 +399,7 @@ ${header('Compare')}
 
   <div class="vs-hero">
     <h1>ChatGPT <span class="vs-versus">vs</span> OpenAI API</h1>
-    <p class="vs-lede">Which uses your chats to train models? Same company, different defaults. Switch a ChatGPT plan and an OpenAI API setting to compare training, retention and the exceptions documented in the PrivacyWatch dossiers.</p>
+    <p class="vs-lede">Which uses your chats to train models? Same company, different defaults. Switch a ChatGPT plan and an OpenAI API setting to compare training, retention and the exceptions documented in The Fine Print dossiers.</p>
     <div class="vs-meta">
       <span>ChatGPT dossier updated ${escapeHtml(formatDate(chatgptDossier.lastUpdated))}</span>
       <span>OpenAI API dossier updated ${escapeHtml(formatDate(apiDossier.lastUpdated))}</span>
@@ -456,7 +456,7 @@ ${header('Compare')}
     </div>
   </div>
 
-  <p class="not-legal">Not legal advice. This comparison summarises the linked PrivacyWatch dossiers and their dated primary sources; policies change, so verify with the primary sources linked above.</p>
+  <p class="not-legal">Not legal advice. This comparison summarises the linked Fine Print dossiers and their dated primary sources; policies change, so verify with the primary sources linked above.</p>
 </main>
 
 <footer>

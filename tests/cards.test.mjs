@@ -77,7 +77,7 @@ test('cards carry the header, four tiles and the footer watermark', () => {
     assert.ok(svg.includes('The short version'), `${shape}: short version missing`);
     assert.ok(svg.includes('7 confirmed incidents'), `${shape}: incident line missing`);
     assert.ok(svg.includes('DeepSeek has 2 products rated separately'), `${shape}: sibling note missing`);
-    for (const fact of ['PrivacyWatch', 'by WyrdWerk', `${CARD_SITE}/p/deepseek-api`, `Verified ${row.sourceDate}`, 'CC BY 4.0', 'Not legal advice']) {
+    for (const fact of ['The Fine Print', 'by WyrdWerk', `${CARD_SITE}/p/deepseek-api`, `Verified ${row.sourceDate}`, 'CC BY 4.0', 'Not legal advice']) {
       assert.ok(svg.includes(fact), `${shape}: footer missing "${fact}"`);
     }
   }
@@ -179,7 +179,7 @@ test('brief page offers a download menu and the script targets the built card fi
   }
   assert.ok(CARD_JS('x-api').includes("'/cards/' + id + '-' + shape + '-print.svg'"), 'script must fetch the print card');
   assert.ok(CARD_JS('x-api').includes("var share = '/cards/' + id + '-' + shape + '.svg'"), 'script must fall back to the share card');
-  assert.ok(CARD_JS('x-api').includes("'privacywatch-' + id + '-' + shape"), 'script must name the download');
+  assert.ok(CARD_JS('x-api').includes("'thefineprint-' + id + '-' + shape"), 'script must name the download');
   assert.ok(CARD_JS('x-api').includes("'.svg'"), 'script must fall back to the SVG');
 });
 

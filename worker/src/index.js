@@ -1,4 +1,4 @@
-// PrivacyWatch watcher — sharded conditional-GET policy checker.
+// The Fine Print watcher — sharded conditional-GET policy checker.
 // Runs twice daily on a cron trigger, checking SHARD_SIZE URLs per invocation.
 // Free-plan budgets enforced in code: SOFT_SUBREQUEST_LIMIT aborts-and-defers
 // before the 50-subrequest hard cap; hashing uses a byte-capped slice.
