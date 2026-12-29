@@ -4,7 +4,7 @@
 
 Who stores your prompts? Who trains on them? Researched from primary sources — privacy policies, ToS, DPAs, and API docs.
 
-**112 provider surfaces across 91 families · all rows re-verified against live sources on 2026-12-10 to 2026-12-11** (check each row's `sourceDate`).
+**111 provider surfaces across 90 families · all rows re-verified against live sources on 2026-12-10 to 2026-12-29** (check each row's `sourceDate`).
 
 **Live:** [privacywatch.wyrdwerk.com](https://privacywatch.wyrdwerk.com)
 
@@ -29,13 +29,13 @@ Vocabularies are defined in [`scripts/lib/v2-fields.mjs`](./scripts/lib/v2-field
 
 ## Providers covered
 
-**112 tracked surfaces** across 91 provider families in 4 categories:
+**111 tracked surfaces** across 90 provider families in 4 categories:
 
 **US Frontier:** OpenAI · Anthropic · Google Gemini · xAI / Grok
 
 **Chinese:** Alibaba / Qwen · Moonshot AI / Kimi · Zhipu AI / GLM · MiniMax · DeepSeek · Xiaomi MiMo
 
-**Inference:** Fireworks AI · Together AI · DeepInfra · Nebius AI · SiliconFlow · Groq · Cohere · Mistral · Perplexity · Cloudflare · Amazon Bedrock · Azure · AI21 · Cerebras · SambaNova · StepFun · Baidu · ByteDance · Tencent Cloud · Upstage · Meta · Deepgram · Voyage AI · Black Forest Labs · Modal · Baseten · CoreWeave · DigitalOcean · Crusoe · io.net · GMICloud · AtlasCloud · NVIDIA · Reka AI · Thinking Machines · Inception Labs · Sakana AI · Relace · Decart · Liquid AI · Runway · Krea · HeyGen · Fish Audio · Sourceful · Chutes · Venice · Mancer · NextBit · AkashML · Phala (Redpill) · Inference.net · Novita AI · FriendliAI · Parasail · Open Inference · Ionstream · Darkbloom · Sail Research · Perceptron · Inceptron · DekaLLM (Cloudeka) · StreamLake · Aion Labs · MARA · Nex AGI · ModelRun (Modular) · Morph · Inco · JarvisLabs
+**Inference:** Fireworks AI · Together AI · DeepInfra · Nebius AI · SiliconFlow · Groq · Cohere · Mistral · Perplexity · Cloudflare · Amazon Bedrock · Azure · AI21 · Cerebras · SambaNova · StepFun · Baidu · ByteDance · Tencent Cloud · Upstage · Meta · Deepgram · Voyage AI · Black Forest Labs · Modal · Baseten · CoreWeave · DigitalOcean · Crusoe · io.net · GMICloud · AtlasCloud · NVIDIA · Reka AI · Thinking Machines · Sakana AI · Relace · Decart · Liquid AI · Runway · Krea · HeyGen · Fish Audio · Sourceful · Chutes · Venice · Mancer · NextBit · AkashML · Phala (Redpill) · Inference.net · Novita AI · FriendliAI · Parasail · Open Inference · Ionstream · Darkbloom · Sail Research · Perceptron · Inceptron · DekaLLM (Cloudeka) · StreamLake · Aion Labs · MARA · Nex AGI · ModelRun (Modular) · Morph · Inco · JarvisLabs
 
 **Coding Tools:** Cursor · OpenCode · HyperAgent · Wafer AI · Neuralwatt · CommandCode
 
@@ -136,7 +136,7 @@ PrivacyWatch is a static site hosted on Cloudflare Pages. Pushes to `main` trigg
 - **Not legal advice.** This is a good-faith summary of public policy documents.
 - **Policies change.** Always verify with primary sources before making compliance decisions.
 - **"Unknown" ≠ safe.** ⚫ Unverified means the cited document never addresses API data — not that the provider is clean. 🟠 Caution on a silent/opaque host means we looked and they still don’t say; it is not a finding that they train.
-- Research dates: all 112 rows in `providers.json` carry `sourceDate` values from `2026-12-10` to `2026-12-11`. Always check the per-row `sourceDate` and the `retrieved` dates in `evidence[]` before relying on a claim.
+- Research dates: all 111 rows in `providers.json` carry `sourceDate` values from `2026-12-10` to `2026-12-29`. Always check the per-row `sourceDate` and the `retrieved` dates in `evidence[]` before relying on a claim.
 
 ---
 

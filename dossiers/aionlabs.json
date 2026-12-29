@@ -1,12 +1,12 @@
 {
   "providerId": "aionlabs",
-  "lastUpdated": "2026-12-10",
-  "summary": "Aion Labs has rewritten its Public Terms, Privacy Policy and DPA since the September review, and the change runs in the pro-privacy direction. The current Terms, version 2026-10-17, contain an express promise not to use Input or Output for model training or sale. The Privacy Policy effective 16 November 2026 says API and browser-chat prompts and responses are processed and not stored, records only request metadata and says no advertising or analytics cookies are used. A public DPA versioned 8 December 2026 repeats the no-training and no-storage rules as processor duties, names the United States as the main processing country, offers SCCs and gives subscribers 14 days notice of new subprocessors. None of that makes this a Clean row yet. The DPA applies only where agreed, the Terms still say a business customer can request one, and a newer Terms version takes effect on 23 December 2026 before this dossier date. The DPA binds providers that run the Models but publishes no names, and Email Agents deliberately store configuration, tasks, messages and emails until deletion. The rating stays Guarded because the December Terms have not taken effect and upstream processors are not identified. One provider row is still enough: the API and Email Agent differences can sit in the matrix because the same entity and terms cover both.",
+  "lastUpdated": "2026-12-29",
+  "summary": "Aion Labs has rewritten its Public Terms, Privacy Policy and DPA since the September review, and the change runs in the pro-privacy direction. The Terms of Service in effect from 23 December 2026 (version 2026-12-23) contain an express promise not to use Input or Output for model training or sale and incorporate the Data Processing Agreement versioned 8 December 2026 for Business Customers. The Privacy Policy effective 16 November 2026 says API and browser-chat prompts and responses are processed and not stored, records only request metadata and says no advertising or analytics cookies are used. The DPA repeats the no-training and no-storage rules as processor duties, names the United States as the main processing country, offers SCCs and gives subscribers 14 days notice of new subprocessors. None of that makes this a Clean row yet. The DPA binds providers that run the Models but publishes no names, ZDR is not documented as a named tier, and Email Agents deliberately store configuration, tasks, messages and emails until deletion. The rating stays Guarded because upstream model operators remain unnamed and ZDR is not documented. One provider row is still enough: the API and Email Agent differences can sit in the matrix because the same entity and terms cover both.",
   "keyPoints": [
-    "Terms §6 say Aion Labs does not use your Input or Output to train models and does not sell them.",
+    "The Terms in effect from 23 December 2026 §6 say Aion Labs does not use your Input or Output to train models and does not sell them.",
     "API and browser-chat prompts and responses are processed and not stored, and the Privacy Policy adds no such content is written to databases or logs.",
-    "No zero-retention tier is named; Email Agent data is stored until deletion, and technical logs are kept up to 12 months.",
-    "Customer data is processed mainly in the United States; a public DPA is listed."
+    "No zero-retention tier is named and upstream operators remain unnamed; Email Agent data is stored until deletion, and logs are kept up to 12 months.",
+    "Customer data is processed mainly in the United States; the public DPA is incorporated into the Terms for Business Customers."
   ],
   "corporate": {
     "entity": "Deep Forge sp. z o.o., operating under the brand Aion Labs",
@@ -18,14 +18,14 @@
   },
   "sources": [
     {
-      "title": "Aion Labs Terms of Service, version 2026-10-17",
+      "title": "Aion Labs Terms of Service, version 2026-12-23",
       "url": "https://www.aionlabs.ai/terms/",
       "role": "terms",
       "fetchMethod": "html",
-      "effectiveDate": "2026-10-17",
-      "retrieved": "2026-12-10",
+      "effectiveDate": "2026-12-23",
+      "retrieved": "2026-12-29",
       "status": "active",
-      "notes": "The URL in providers.json, still live with no redirect. Section 6 contains the express no-training promise and the service-only processing right; section 5 describes Email Agents; section 6 directs business customers to request a DPA; section 13 sets Polish law and consumer remedies."
+      "notes": "The URL in providers.json, still live with no redirect. Section 6 contains the express no-training promise, the service-only processing right, and the incorporation of the Data Processing Agreement for Business Customers; section 5 describes Email Agents; section 13 sets Polish law and consumer remedies; section 14 replaces the previous version for Accounts created before 23 December 2026."
     },
     {
       "title": "Aion Labs Privacy Policy, effective 16 November 2026",
@@ -33,7 +33,7 @@
       "role": "privacy",
       "fetchMethod": "html",
       "effectiveDate": "2026-11-16",
-      "retrieved": "2026-12-10",
+      "retrieved": "2026-12-29",
       "status": "active",
       "notes": "The URL in providers.json, still live with no redirect. Section 2 says API and browser-chat content is not stored, section 5 names mainly United States providers, section 6 gives concrete retention periods and section 8 forbids analytics and advertising cookies."
     },
@@ -43,19 +43,9 @@
       "role": "dpa",
       "fetchMethod": "html",
       "effectiveDate": "2026-12-08",
-      "retrieved": "2026-12-10",
+      "retrieved": "2026-12-29",
       "status": "active",
-      "notes": "Public but not yet incorporated into the current Terms; it applies where a business customer and Aion have agreed to it. Sections 3, 5 and 9 set the no-training and no-storage processor duties, section 6 covers sub-processors and 14-day notices, section 7 covers transfers and section 11 gives the DPA precedence on customer personal data."
-    },
-    {
-      "title": "Aion Labs upcoming Terms of Service, version 2026-12-23",
-      "url": "https://www.aionlabs.ai/terms/2026-12-23/",
-      "role": "terms",
-      "fetchMethod": "html",
-      "effectiveDate": "2026-12-23",
-      "retrieved": "2026-12-10",
-      "status": "active",
-      "notes": "Linked from the current Terms as a read-only preview. The page says the current Terms apply until 23 December 2026. Its section 6 incorporates the DPA into the Terms for business customers; the no-training sentence is otherwise unchanged."
+      "notes": "Public and incorporated into the Terms of Service (version 2026-12-23) for Business Customers; it applies where a Business Customer and Aion Labs have agreed to it, including by reference in the Terms of Service. Sections 3, 5 and 9 set the no-training and no-storage processor duties, section 6 covers sub-processors and 14-day notices, section 7 covers transfers and section 11 gives the DPA precedence on customer personal data."
     },
     {
       "title": "Aion Labs model documentation and live catalogue",
@@ -89,11 +79,11 @@
     {
       "label": "LLM API, six models in the live catalog",
       "processor": "Deep Forge sp. z o.o. as controller or processor, with unnamed hosting and model-running sub-processors",
-      "training": "Current Terms section 6 says Input and Output are not used to train models or sold; the DPA repeats the bar as a processor obligation where it applies",
+      "training": "Terms version 2026-12-23 §6 says Input and Output are not used to train models or sold; the DPA repeats the bar as a processor obligation for Business Customers",
       "retention": "The Privacy Policy says prompts and responses are processed and not stored; the DPA adds that nothing is written to databases or logs, with only in-memory buffering and irreversible hashes allowed",
       "zdr": "No ZDR product or setting is marketed, but the published handling is functionally no-storage; the row's status none still reflects the absence of a named ZDR tier",
       "hipaa": "No BAA or HIPAA statement; the DPA says the Service is not designed for special categories of personal data",
-      "notes": "The six-entry count comes from GET /v1/models on 10 December 2026. The DPA's processor promises bind only where the customer has agreed it; a preview Terms version will incorporate it on 23 December 2026.",
+      "notes": "The six-entry count comes from GET /v1/models on 10 December 2026. The Terms in effect from 23 December 2026 incorporate the DPA for Business Customers.",
       "sourceUrl": "https://www.aionlabs.ai/terms/"
     },
     {
@@ -148,14 +138,6 @@
     }
   ],
   "contractGaps": [
-    {
-      "topic": "The DPA is public but not yet attached to the current Terms",
-      "severity": "gap",
-      "summary": "The current Terms from 17 October 2026 say a business customer who needs a DPA can request one. The published December 8 DPA says it applies where the customer and Aion have agreed to it. The preview Terms for 23 December 2026 say the DPA forms part of the Terms, but that version is not effective on this dossier date. Until then a customer should treat the no-storage and subprocessor promises as contractual only if a signed or referenced agreement exists.",
-      "quote": "For Business Customers, that processing is governed by our Data Processing Agreement, which forms part of these Terms.",
-      "contractSource": "https://www.aionlabs.ai/terms/2026-12-23/",
-      "docSource": "https://www.aionlabs.ai/terms/"
-    },
     {
       "topic": "Upstream model operators stay unnamed",
       "severity": "gap",
@@ -232,6 +214,39 @@
   ],
   "changelog": [
     {
+      "date": "2026-12-29",
+      "title": "2026-12-23 Terms take effect and incorporate the DPA",
+      "summary": "The Terms of Service version 2026-12-23 took effect on 23 December 2026 and replace the 2026-10-17 Terms for Accounts created before that date. Section 6 now says Business Customer processing is governed by the 8 December 2026 DPA and that it forms part of the Terms, so the not-yet-incorporated contract gap is removed. The no-training promise, the Privacy Policy no-storage rule and the US processing statement reproduce on the live pages. Upstream model operators remain unnamed and ZDR is not documented as a named tier, so the rating stays Guarded.",
+      "sourceUrl": "https://www.aionlabs.ai/terms/",
+      "comparedTo": "providers.json sourceDate 2026-12-10",
+      "quotes": [
+        {
+          "label": "Current Terms, version and effective date",
+          "text": "Version 2026-12-23, effective from 23 December 2026."
+        },
+        {
+          "label": "Current Terms, section 14: replacement for earlier Accounts",
+          "text": "for Accounts created before 23 December 2026, these Terms replace the previous version on that date under section 12."
+        },
+        {
+          "label": "Current Terms, section 6: DPA forms part of the Terms",
+          "text": "For Business Customers, that processing is governed by our Data Processing Agreement, which forms part of these Terms."
+        },
+        {
+          "label": "Current Terms, section 6: explicit no-training",
+          "text": "We do not use your Input or Output to train models and we do not sell them."
+        },
+        {
+          "label": "DPA, version date",
+          "text": "Version of 8 December 2026."
+        },
+        {
+          "label": "DPA, section 11: precedence",
+          "text": "If this DPA and the Terms differ on the processing of Customer Personal Data, this DPA prevails."
+        }
+      ]
+    },
+    {
       "date": "2026-12-10",
       "title": "New Terms, Privacy Policy and DPA replace the September evidence",
       "summary": "Three of the four quote clusters in providers.json are gone from the live pages. The service-only licence and upstream-forwarding sentence are replaced by an express no-training promise in Terms version 2026-10-17. The no-human-review sentence in the old Privacy Policy is replaced by a statement that request content is not recorded or stored, with concrete retention periods and mainly US processing. The old international-transfer wording is gone, and a public DPA dated 8 December 2026 now supplies no-training, no-storage, subprocessor and transfer terms. Its status depends on agreement until the 23 December Terms incorporate it. The row now uses transient API retention, a US region and a public DPA value. The rating stays Guarded rather than Clean while DPA incorporation and upstream identities remain open.",
@@ -257,10 +272,6 @@
         {
           "label": "DPA, section 11: precedence",
           "text": "If this DPA and the Terms differ on the processing of Customer Personal Data, this DPA prevails."
-        },
-        {
-          "label": "Upcoming Terms, preview only on 10 December 2026",
-          "text": "This version of the Terms takes effect on 23 December 2026. Until then the current Terms apply."
         }
       ]
     }

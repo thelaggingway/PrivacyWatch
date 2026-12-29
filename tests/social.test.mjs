@@ -54,8 +54,8 @@ test('directory card tiers pick the highest tier with both thresholds met, inclu
   }
   const today = selectDirectoryCard(rows);
   assert.equal(today.key, '110-90');
-  assert.equal(today.products, 112);
-  assert.equal(today.providers, 91);
+  assert.equal(today.products, 111);
+  assert.equal(today.providers, 90);
   assert.equal(today.imagePath, '/og/og-directory-110-90-v2.png');
   assert.equal(today.imageAlt, 'PrivacyWatch: Who trains on your prompts? 110+ products · 90+ providers');
   assert.equal(today.note, null);

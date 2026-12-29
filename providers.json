@@ -1,7 +1,7 @@
 {
   "meta": {
-    "lastUpdated": "2026-12-11",
-    "version": "1.38.3",
+    "lastUpdated": "2026-12-29",
+    "version": "1.39.0",
     "description": "PrivacyWatch — LLM data privacy, retention, and model training tracker",
     "maintainer": "WyrdWerk (github.com/thelaggingway/PrivacyWatch)",
     "license": "CC-BY-4.0",
@@ -8479,91 +8479,6 @@
       ]
     },
     {
-      "id": "inception-labs",
-      "name": "Inception Labs",
-      "surface": "API (Diffusion LLM)",
-      "surfaceType": "api",
-      "category": "inference",
-      "categoryLabel": "Inference",
-      "rating": "caution",
-      "incident": false,
-      "training": {
-        "label": "On by default — self-serve opt-out",
-        "detail": "Terms of Use: \"we may use User Submissions to provide and maintain our Services, comply with applicable law, enforce our terms and policies, and train our models.\" The Privacy Policy lists improvement \"including training and refining our models\" as a purpose. The opt-out is the platform toggle: \"you can opt-out by setting the ‘Improve the model for everyone’ option under User Settings in the API Platform to OFF\". The documents do not say whether data already used can be withdrawn.",
-        "default": "on",
-        "optOut": "setting"
-      },
-      "retention": {
-        "label": "No fixed period",
-        "detail": "Privacy Policy: \"We retain Personal Data about you for as long as necessary to provide you with our Services or to perform our business or commercial purposes for collecting your Personal Data\", plus legal and dispute exceptions and worked examples only for device/IP and account data. The API FAQ says the prompt cache has no documented TTL, and the wind-down notice sets an access cut-off rather than a deletion deadline.",
-        "kind": "indefinite"
-      },
-      "zdr": {
-        "label": "ZDR on request — case by case",
-        "detail": "The API FAQ says \"Custom data-handling arrangements, including zero-retention configurations for regulated workloads, are handled case by case\". No ZDR tier, request parameter, price or addendum is published, and the \"Improve the model for everyone\" toggle is a training opt-out rather than a retention commitment.",
-        "status": "partial",
-        "access": "approval"
-      },
-      "location": {
-        "label": "United States (subprocessor list)",
-        "flag": "🇺🇸",
-        "detail": "The Terms and Privacy Policy give no processing location. Inception's trust center subprocessor list gives United States as the location for all ten vendors, including Amazon Web Services for \"the training and serving of large language models\" and Nebius for the same role.",
-        "regions": [
-          "US"
-        ]
-      },
-      "sourceUrl": "https://www.inceptionlabs.ai/terms-of-use",
-      "privacyUrl": "https://www.inceptionlabs.ai/docs/privacy-policy",
-      "relatedUrls": [
-        "https://www.inceptionlabs.ai/docs/privacy-policy"
-      ],
-      "sourceDate": "2026-12-10",
-      "notes": "Training is on by default behind the API Platform's \"Improve the model for everyone\" toggle; the Privacy Policy lists training and refining models as an improvement purpose. The API FAQ says zero-retention configurations for regulated workloads are handled case by case through support. The trust center lists ten subprocessors, all United States, and offers SOC 2 Type I and Type II reports on request, while no DPA is published and the Terms' choice-of-law clause leaves the state name blank. Retention has no published period. The Mercury API is winding down: Inception's documentation says the service stays fully available through December 28, 2026, after which users lose access to the platform and to any data submitted to it. Re-verified 2026-12-10.",
-      "compliance": {
-        "dpa": "silent",
-        "soc2": "type2"
-      },
-      "incidents": [],
-      "evidence": [
-        {
-          "field": "training",
-          "url": "https://www.inceptionlabs.ai/terms-of-use",
-          "quote": "we may use User Submissions to provide and maintain our Services, comply with applicable law, enforce our terms and policies, and train our models.",
-          "retrieved": "2026-12-10"
-        },
-        {
-          "field": "training",
-          "url": "https://www.inceptionlabs.ai/docs/privacy-policy",
-          "quote": "including training and refining our models",
-          "retrieved": "2026-12-10"
-        },
-        {
-          "field": "retention",
-          "url": "https://www.inceptionlabs.ai/docs/privacy-policy",
-          "quote": "We retain Personal Data about you for as long as necessary to provide you with our Services or to perform our business or commercial purposes for collecting your Personal Data.",
-          "retrieved": "2026-12-10"
-        },
-        {
-          "field": "zdr",
-          "url": "https://docs.inceptionlabs.ai/resources/faq",
-          "quote": "Custom data-handling arrangements, including zero-retention configurations for regulated workloads, are handled case by case",
-          "retrieved": "2026-12-10"
-        },
-        {
-          "field": "location",
-          "url": "https://trust.inceptionlabs.ai/subprocessors",
-          "quote": "Amazon Web Services • Cloud provider United States Cloud infrastructure provider used to support secure data storage, networking, compute resources, and the training and serving of large language models.",
-          "retrieved": "2026-12-10"
-        },
-        {
-          "field": "compliance",
-          "url": "https://trust.inceptionlabs.ai/resources",
-          "quote": "SOC 2 Type II Report",
-          "retrieved": "2026-12-10"
-        }
-      ]
-    },
-    {
       "id": "sakana-ai",
       "name": "Sakana AI",
       "surface": "API (Model Platform)",
@@ -11920,7 +11835,7 @@
       "incident": false,
       "training": {
         "label": "Off — explicit no-training promise",
-        "detail": "ToS version 2026-10-17 §6: “You retain all rights to your Input. You grant us the right to process it only as needed to provide the Service. We do not use your Input or Output to train models and we do not sell them.” Privacy Policy §2: “Content you send to the models — the prompts you send through the API or browser chat and the responses you receive are processed to generate the response and returned to you. We do not store them.” The earlier service-only licence and no-human-review wording are no longer on the live pages.",
+        "detail": "ToS version 2026-12-23 §6: “You retain all rights to your Input. You grant us the right to process it only as needed to provide the Service. We do not use your Input or Output to train models and we do not sell them.” Privacy Policy §2: “Content you send to the models — the prompts you send through the API or browser chat and the responses you receive are processed to generate the response and returned to you. We do not store them.” The earlier service-only licence and no-human-review wording are no longer on the live pages.",
         "default": "off",
         "optOut": "not-needed"
       },
@@ -11931,7 +11846,7 @@
       },
       "zdr": {
         "label": "Not documented as a tier",
-        "detail": "No zero-retention tier or setting is named. DPA §9 says API and browser-chat Input and Output are not kept after the request, while upstream model operators are unnamed sub-processors under the DPA.",
+        "detail": "No zero-retention tier or setting is named. DPA §9, incorporated into the Terms for Business Customers, says API and browser-chat Input and Output are not kept after the request, while upstream model operators are unnamed sub-processors under the DPA.",
         "status": "none",
         "access": "none"
       },
@@ -11946,8 +11861,8 @@
       "sourceUrl": "https://www.aionlabs.ai/terms/",
       "privacyUrl": "https://www.aionlabs.ai/privacy/",
       "relatedUrls": [],
-      "sourceDate": "2026-12-10",
-      "notes": "Aion is a router with six models in the live API list on 2026-12-10. The current Terms expressly forbid training, and the Privacy Policy says API and browser-chat prompts are not stored. A public DPA dated 8 December 2026 supplies no-training, no-storage, subprocessor and transfer terms where agreed; a preview Terms version takes effect on 23 December 2026 and will incorporate it. Upstream operators remain unnamed and Email Agents store messages while they exist, so this stays Guarded despite functionally no-storage API handling. No confirmed incidents found. Re-verified 2026-12-10.",
+      "sourceDate": "2026-12-29",
+      "notes": "The Terms of Service in effect from 23 December 2026 (version 2026-12-23) expressly forbid training and incorporate the Data Processing Agreement dated 8 December 2026 for Business Customers, which supplies no-training, no-storage, subprocessor and transfer terms. Aion is a router with six models in the live API list on 2026-12-10, and the Privacy Policy says API and browser-chat prompts are not stored. Upstream model operators remain unnamed, ZDR is not documented as a tier, and Email Agents store messages while they exist, so this stays Guarded despite functionally no-storage API handling. No confirmed incidents found. Re-verified 2026-12-29.",
       "compliance": {
         "dpa": "public",
         "soc2": "silent",
@@ -11959,43 +11874,43 @@
           "field": "training",
           "url": "https://www.aionlabs.ai/terms/",
           "quote": "You retain all rights to your Input. You grant us the right to process it only as needed to provide the Service. We do not use your Input or Output to train models and we do not sell them.",
-          "retrieved": "2026-12-10"
+          "retrieved": "2026-12-29"
         },
         {
           "field": "training",
           "url": "https://www.aionlabs.ai/privacy/",
           "quote": "Content you send to the models — the prompts you send through the API or browser chat and the responses you receive are processed to generate the response and returned to you. We do not store them.",
-          "retrieved": "2026-12-10"
+          "retrieved": "2026-12-29"
         },
         {
           "field": "retention",
           "url": "https://www.aionlabs.ai/dpa/",
           "quote": "Input and Output sent through the API or browser chat are not kept after the request has been completed, so there is nothing to return or delete. This means we do not write them to our databases or logs.",
-          "retrieved": "2026-12-10"
+          "retrieved": "2026-12-29"
         },
         {
           "field": "zdr",
           "url": "https://www.aionlabs.ai/dpa/",
           "quote": "Input and Output sent through the API or browser chat are not kept after the request has been completed, so there is nothing to return or delete.",
-          "retrieved": "2026-12-10"
+          "retrieved": "2026-12-29"
         },
         {
           "field": "location",
           "url": "https://www.aionlabs.ai/privacy/",
           "quote": "Some of our providers are located outside the European Economic Area, mainly in the United States.",
-          "retrieved": "2026-12-10"
+          "retrieved": "2026-12-29"
         },
         {
           "field": "location",
           "url": "https://www.aionlabs.ai/dpa/",
           "quote": "Customer Personal Data is processed mainly in the United States.",
-          "retrieved": "2026-12-10"
+          "retrieved": "2026-12-29"
         },
         {
           "field": "compliance",
           "url": "https://www.aionlabs.ai/dpa/",
           "quote": "This Data Processing Agreement (\"DPA\") sets out the terms required by Article 28 of the GDPR for the personal data we process on behalf of our Business Customers.",
-          "retrieved": "2026-12-10"
+          "retrieved": "2026-12-29"
         }
       ]
     },

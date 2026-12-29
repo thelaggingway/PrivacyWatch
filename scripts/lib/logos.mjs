@@ -61,7 +61,6 @@ export const PROVIDER_LOGOS = {
   'NVIDIA': { slug: 'nvidia', domains: ['nvidia.com'], names: ['NVIDIA'] },
   'Reka AI': { slug: 'reka', domains: ['reka.ai'], names: ['Reka AI'] },
   'Thinking Machines': { slug: 'thinkingmachines', domains: ['thinkingmachines.ai'], names: ['Thinking Machines'] },
-  'Inception Labs': { slug: 'inception', domains: ['inceptionlabs.ai'], names: ['Inception Labs'] },
   'Sakana AI': { slug: 'sakana', domains: ['sakana.ai'], names: ['Sakana AI'] },
   'Relace': { slug: 'relace', domains: ['relace.ai'], names: ['Relace'] },
   'Decart': { slug: 'decart', domains: ['decart.ai'], names: ['Decart'] },
