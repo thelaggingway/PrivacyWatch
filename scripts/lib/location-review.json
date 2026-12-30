@@ -145,5 +145,7 @@
   "zro-funded": ["limited", "The gateway is in the EU. The selected model may run elsewhere."],
   "coralbricks": ["limited", "Account storage and GPU processing are separate. The named regions are not exhaustive."],
   "boundless": ["limited", "The terms name US, UK and EU infrastructure without promising one location per request."],
-  "elevenlabs": ["limited", "Regional storage options do not guarantee all processing stays in that region."]
+  "elevenlabs": ["limited", "Regional storage options do not guarantee all processing stays in that region."],
+  "opendesign-cloud": ["limited","The Privacy Policy says global cloud services may process data outside your country. EU and US in-region routing is advertised only as a workspace preview."],
+  "opendesign-local": ["direct","Local data stays on the device and inference follows the provider you configure."]
 }

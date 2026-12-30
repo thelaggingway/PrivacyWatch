@@ -1,0 +1,107 @@
+{
+  "providerId": "opendesign-local",
+  "lastUpdated": "2026-12-30",
+  "summary": "The OpenDesign desktop app is open-source (Apache-2.0) and local-first. With BYOK or a local coding CLI, projects, prompts and keys stay on your device and requests go directly to the provider you configure; Powerformer says it does not proxy, collect or store local design content or local BYOK keys on its servers. BYOK is available on every plan, including Free, and does not spend OpenDesign credits. Two optional product-sharing toggles exist: anonymous metrics, and conversation and tool content for quality evaluation with secrets stripped; product analytics is on by default and can be turned off in Settings, and analytics events are usually retained 90 days. The hosted Cloud gateway and router are a separate entry.",
+  "keyPoints": [
+    "Desktop app is local-first: projects, prompts and BYOK keys stay on your device.",
+    "BYOK and local CLI requests go straight to the provider you configure, not through Powerformer.",
+    "Product analytics is on by default and can be turned off; events usually kept 90 days.",
+    "The hosted Cloud router is rated separately; this entry covers the local BYOK route."
+  ],
+  "corporate": {
+    "entity": "Powerformer, Inc.",
+    "jurisdiction": "Not stated in the reviewed documents; the Terms and Privacy Policy name Powerformer, Inc. without an address, governing law or state of incorporation",
+    "privacyContact": "support@open-design.ai"
+  },
+  "sources": [
+    {
+      "title": "Terms of Service",
+      "url": "https://open-design.ai/terms",
+      "role": "terms",
+      "fetchMethod": "html",
+      "effectiveDate": "2026-08-27",
+      "retrieved": "2026-12-30",
+      "status": "active",
+      "notes": "Section 1: software released under Apache-2.0. Section 2: the local app is local-first and BYOK."
+    },
+    {
+      "title": "Privacy Policy",
+      "url": "https://open-design.ai/privacy",
+      "role": "privacy",
+      "fetchMethod": "html",
+      "effectiveDate": "2026-09-02",
+      "retrieved": "2026-12-30",
+      "status": "active",
+      "notes": "Section 1: local design content and local BYOK keys stay on device; Cloud is a separate hosted gateway. Section 7: analytics events usually retained 90 days."
+    },
+    {
+      "title": "OpenDesign help: connect your own model key (BYOK)",
+      "url": "https://open-design.ai/help/byok",
+      "role": "other",
+      "fetchMethod": "html",
+      "retrieved": "2026-12-30",
+      "status": "active",
+      "notes": "BYOK available on every plan including Free; requests with your own key do not spend OpenDesign balance."
+    },
+    {
+      "title": "OpenDesign help: privacy and data controls",
+      "url": "https://open-design.ai/help/privacy",
+      "role": "retention",
+      "fetchMethod": "html",
+      "retrieved": "2026-12-30",
+      "status": "active",
+      "notes": "Three separate data flows: anonymous metrics, conversation and tool content sharing, and model requests."
+    },
+    {
+      "title": "OpenDesign help: FAQ",
+      "url": "https://open-design.ai/help/faq",
+      "role": "faq",
+      "fetchMethod": "html",
+      "retrieved": "2026-12-30",
+      "status": "active",
+      "notes": "States local project files and BYOK keys stay on device and BYOK requests go directly to the configured provider."
+    }
+  ],
+  "matrix": [
+    {
+      "label": "Desktop app with BYOK or a local CLI",
+      "processor": "Your device plus the provider or local CLI you configure",
+      "training": "Prompts do not reach Powerformer; the chosen provider's terms apply.",
+      "retention": "No vendor copy; projects, prompts and keys stay on device.",
+      "zdr": "Yes on this route; separate from Cloud requests and optional sharing.",
+      "sourceUrl": "https://open-design.ai/privacy"
+    },
+    {
+      "label": "Desktop app with product analytics or content sharing enabled",
+      "processor": "Powerformer and its analytics providers",
+      "training": "Not stated as model training; content sharing is for quality evaluation.",
+      "retention": "Analytics events usually retained 90 days; shared content handled under the Privacy Policy.",
+      "notes": "Both toggles are independent; analytics is on by default.",
+      "sourceUrl": "https://open-design.ai/help/privacy"
+    },
+    {
+      "label": "OpenDesign Cloud gateway request (opendesign-cloud)",
+      "processor": "OpenDesign Router plus the upstream provider",
+      "training": "Router says it does not train; upstream terms govern.",
+      "retention": "Router states zero prompt storage; upstream retention not published per provider.",
+      "zdr": "Stated at the router only.",
+      "sourceUrl": "https://router.open-design.ai/providers/"
+    }
+  ],
+  "contractGaps": [
+    {
+      "topic": "Analytics is on by default",
+      "severity": "carve-out",
+      "summary": "Product analytics is on by default and can be turned off in Settings → Privacy. It is separate from model requests, which never pass through Powerformer on the BYOK route.",
+      "quote": "Product analytics events are usually retained for 90 days.",
+      "contractSource": "https://open-design.ai/privacy"
+    },
+    {
+      "topic": "Local BYOK is separate from Cloud requests",
+      "severity": "gap",
+      "summary": "The local-first promises cover the app's BYOK and local-CLI routes. Hosted Cloud model calls go through Powerformer's gateway and have their own entry.",
+      "quote": "OpenDesign Cloud is different: it is a hosted model gateway and developer console.",
+      "contractSource": "https://open-design.ai/privacy"
+    }
+  ]
+}

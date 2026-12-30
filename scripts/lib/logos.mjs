@@ -114,6 +114,7 @@ export const PROVIDER_LOGOS = {
   'Kiro': { slug: 'kiro', domains: ['kiro.dev'], names: ['Kiro'] },
   'Augment Code': { slug: 'augment-code', domains: ['augmentcode.com'], names: ['Augment Code'] },
   'OpenRouter': { slug: 'openrouter', domains: ['openrouter.ai'], names: ['OpenRouter'] },
+  'OpenDesign': { slug: 'opendesign', domains: ['open-design.ai'], names: ['OpenDesign', 'Open Design'] },
   'Zro': { slug: 'zro', domains: ['zro.moonmath.ai'], names: ['Zro'] },
   'CoralBricks': { slug: 'coralbricks', domains: ['coralbricks.ai'], names: ['CoralBricks'] },
   'Boundless': { slug: 'boundless', domains: ['boundless.network'], names: ['Boundless'] },

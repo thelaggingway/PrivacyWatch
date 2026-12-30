@@ -1,7 +1,7 @@
 {
   "meta": {
-    "lastUpdated": "2026-12-29",
-    "version": "1.42.0",
+    "lastUpdated": "2026-12-30",
+    "version": "1.43.0",
     "description": "The Fine Print — LLM data privacy, retention, and model training tracker",
     "maintainer": "WyrdWerk (github.com/thelaggingway/PrivacyWatch)",
     "license": "CC-BY-4.0",
@@ -16926,6 +16926,208 @@
           "url": "https://www.perplexity.ai/hub/legal/privacy-notice",
           "quote": "By submitting your personal data to us you agree to the transfer, storage, and processing of your data in a country other than your country of residence including, but not limited to, the United States.",
           "retrieved": "2026-12-29"
+        }
+      ]
+    },
+    {
+      "id": "opendesign-cloud",
+      "name": "OpenDesign",
+      "surface": "Cloud model gateway / Router API",
+      "surfaceType": "api",
+      "category": "gateways",
+      "categoryLabel": "Gateways",
+      "rating": "caution",
+      "incident": false,
+      "training": {
+        "label": "Router does not train; upstream providers vary",
+        "detail": "OpenDesign says it does not intentionally use Cloud request content to train its own models, and the FAQ says it does not train on Cloud request content. Each hosted request is forwarded to an upstream model or infrastructure provider, whose own terms govern training. The router publishes no per-provider training table, and the Privacy Policy says concrete routing is not presented as user-facing information. A workspace setting preview shows an 'Allow training on prompts' switch, but no policy text describes it.",
+        "default": "opt-in",
+        "optOut": "setting"
+      },
+      "retention": {
+        "label": "Router keeps usage metadata; content depends on upstream",
+        "detail": "The router's FAQ says it enforces Zero Data Retention and logs only account, model, usage units and billing totals, never prompts, completions or media bytes. The Privacy Policy lists account, API-key metadata, request IDs, models, providers, routes, token usage, charges, error codes, latency and IP address among what Cloud collects, and keeps account and billing records while the account is active. Request content is transmitted to the upstream provider, and the router's own blog says a gateway does not harmonize upstream cache or ZDR terms. No end-to-end payload retention period is published.",
+        "kind": "variable"
+      },
+      "zdr": {
+        "label": "Stated router-side ZDR; upstream ZDR not published per provider",
+        "detail": "The router FAQ and provider pages state Zero Data Retention at the router: no prompt, response or media storage. The Privacy Policy does not mention a ZDR setting; the router landing page advertises a workspace 'Zero data retention' policy with EU/US in-region routing and provider allowlists, shown as an interactive preview. The router's own blog says you must verify each upstream provider's cache and retention rules. Prompt caching is passed through upstream.",
+        "status": "partial",
+        "access": "self-serve"
+      },
+      "location": {
+        "label": "Global cloud; EU/US in-region routing advertised",
+        "flag": "🌐",
+        "detail": "The Privacy Policy says OpenDesign uses global cloud, payment, login, security and model services, so information may be transferred or processed outside your country. The router landing page advertises EU and US in-region routing as a workspace policy; no policy document states which regions serve which models. Upstream processing location depends on the provider.",
+        "regions": [
+          "GLOBAL"
+        ]
+      },
+      "compliance": {
+        "dpa": "silent",
+        "soc2": "silent",
+        "hipaaBaa": "silent"
+      },
+      "incidents": [],
+      "sourceUrl": "https://router.open-design.ai/providers/",
+      "privacyUrl": "https://open-design.ai/privacy",
+      "sourceDate": "2026-12-30",
+      "relatedUrls": [
+        "https://open-design.ai/terms",
+        "https://router.open-design.ai/docs",
+        "https://router.open-design.ai/models",
+        "https://open-design.ai/help/faq",
+        "https://open-design.ai/help/byok",
+        "https://router.open-design.ai/blog/prompt-cache-data-retention"
+      ],
+      "notes": "Added 2026-12-30 as the hosted surface of OpenDesign (Powerformer, Inc.). Caution: the router states zero prompt/response storage and logs usage metadata only, but Cloud forwards content to 19 upstream providers whose training and retention terms are not published per provider, and the Privacy Policy does not describe a ZDR control. The Terms (Aug 27, 2026) let OpenDesign route to different upstream model or infrastructure providers and require no specially regulated data without a separate written agreement. No DPA, SOC 2 or BAA is published. The local desktop app and BYOK path are a separate entry (opendesign-local).",
+      "evidence": [
+        {
+          "field": "training",
+          "url": "https://open-design.ai/privacy",
+          "quote": "OpenDesign does not intentionally use your request content to train its own models. Upstream processing is governed by the applicable provider terms, privacy policies, and our agreements with them.",
+          "retrieved": "2026-12-30"
+        },
+        {
+          "field": "training",
+          "url": "https://open-design.ai/help/faq",
+          "quote": "OpenDesign does not train its own models on your Cloud request content.",
+          "retrieved": "2026-12-30"
+        },
+        {
+          "field": "retention",
+          "url": "https://router.open-design.ai/models",
+          "quote": "OpenDesign Router enforces Zero Data Retention and logs only account, model, usage units, and billing totals — never prompts, completions, or media bytes.",
+          "retrieved": "2026-12-30"
+        },
+        {
+          "field": "retention",
+          "url": "https://open-design.ai/privacy",
+          "quote": "When you send hosted model requests through OpenDesign Cloud, request content is transmitted to the upstream model or infrastructure provider that processes the request.",
+          "retrieved": "2026-12-30"
+        },
+        {
+          "field": "retention",
+          "url": "https://router.open-design.ai/providers/",
+          "quote": "All endpoints enforce zero prompt or response storage",
+          "retrieved": "2026-12-30"
+        },
+        {
+          "field": "zdr",
+          "url": "https://router.open-design.ai/providers/",
+          "quote": "All endpoints enforce zero prompt or response storage",
+          "retrieved": "2026-12-30"
+        },
+        {
+          "field": "zdr",
+          "url": "https://open-design.ai/privacy",
+          "quote": "Model requests are handled through OpenDesign’s currently enabled platform-managed capacity; concrete routing configuration is not presented as user-facing information.",
+          "retrieved": "2026-12-30"
+        },
+        {
+          "field": "zdr",
+          "url": "https://router.open-design.ai/blog/prompt-cache-data-retention",
+          "quote": "Consolidating routing and usage tracking in one gateway gives you a single control plane for model aliases and workspace budgets—but it does **not** automatically harmonize upstream provider cache or ZDR terms.",
+          "retrieved": "2026-12-30"
+        },
+        {
+          "field": "location",
+          "url": "https://open-design.ai/privacy",
+          "quote": "OpenDesign uses global cloud, payment, login, security, and model services, so information may be transferred to or processed outside your country or region.",
+          "retrieved": "2026-12-30"
+        },
+        {
+          "field": "compliance",
+          "url": "https://open-design.ai/terms",
+          "quote": "Third-party login, payment, security verification, email, cloud, and model providers are governed by their own terms and privacy policies.",
+          "retrieved": "2026-12-30"
+        },
+        {
+          "field": "compliance",
+          "url": "https://open-design.ai/terms",
+          "quote": "Without a separate written agreement, you must not submit specially regulated data such as health data, financial account data, identity documents, minors’ information, biometrics, precise location, full payment card data, or other sensitive personal information.",
+          "retrieved": "2026-12-30"
+        }
+      ]
+    },
+    {
+      "id": "opendesign-local",
+      "name": "OpenDesign",
+      "surface": "Local-first desktop app (BYOK / local CLI)",
+      "surfaceType": "consumer",
+      "category": "apps",
+      "categoryLabel": "Apps & Agents",
+      "rating": "clean",
+      "clientOnly": true,
+      "incident": false,
+      "training": {
+        "label": "Off at Powerformer with your own key",
+        "detail": "With BYOK or a local CLI agent, prompts go directly from your device to the provider you configure, and Powerformer says it does not proxy, collect or store local design content or local BYOK keys. Powerformer cannot train on content it never receives on that route. The chosen provider's own training terms apply. Optional product analytics and conversation-content sharing are separate toggles.",
+        "default": "off"
+      },
+      "retention": {
+        "label": "No vendor copy; local projects",
+        "detail": "Projects, prompts and BYOK keys stay on your device. Powerformer says it does not proxy, collect or store local design content or local BYOK keys on its servers. Product analytics events are usually retained 90 days, and account, billing and audit records are kept while the account is active. Optional conversation-content sharing sends prompts to Powerformer for quality evaluation, with secrets stripped.",
+        "kind": "none"
+      },
+      "zdr": {
+        "label": "Yes, with your own key or local CLI",
+        "detail": "With BYOK or a local CLI agent, prompts are not sent to Powerformer. This covers the local BYOK and local-CLI routes only; OpenDesign Cloud requests and optional analytics or content sharing are separate. The selected model provider's retention applies.",
+        "status": "full",
+        "access": "default"
+      },
+      "location": {
+        "label": "Your device + configured providers",
+        "flag": "🌐",
+        "detail": "Local data is on your device; inference goes directly to the provider or local CLI you configure. The Privacy Policy says information may be processed outside your country for website and account services. No single processing region applies to all configurations.",
+        "regions": []
+      },
+      "sourceUrl": "https://open-design.ai/privacy",
+      "privacyUrl": "https://open-design.ai/privacy",
+      "sourceDate": "2026-12-30",
+      "relatedUrls": [
+        "https://open-design.ai/terms",
+        "https://open-design.ai/help/byok",
+        "https://open-design.ai/help/privacy",
+        "https://open-design.ai/help/faq"
+      ],
+      "notes": "Added 2026-12-30. Local-first desktop app, Apache-2.0 software, BYOK on every plan including Free; BYOK and local CLI calls execute through OpenCode. Clean because the vendor does not receive prompts on the BYOK or local-CLI route. Product analytics is on by default and can be turned off in Settings → Privacy; conversation and tool content sharing is a separate toggle. The hosted Cloud gateway/router is a separate entry (opendesign-cloud).",
+      "evidence": [
+        {
+          "field": "training",
+          "url": "https://open-design.ai/privacy",
+          "quote": "Your projects, prompts, designs, and the API keys you provide for local BYOK (“bring your own key”) workflows stay on your device and are sent directly to the model providers you configure. We do not proxy, collect, or store your local design content or local BYOK keys on our servers.",
+          "retrieved": "2026-12-30"
+        },
+        {
+          "field": "training",
+          "url": "https://open-design.ai/help/faq",
+          "quote": "Local project files and BYOK keys stay on your device, and BYOK requests go directly to your configured provider.",
+          "retrieved": "2026-12-30"
+        },
+        {
+          "field": "retention",
+          "url": "https://open-design.ai/privacy",
+          "quote": "We do not proxy, collect, or store your local design content or local BYOK keys on our servers.",
+          "retrieved": "2026-12-30"
+        },
+        {
+          "field": "retention",
+          "url": "https://open-design.ai/privacy",
+          "quote": "Product analytics events are usually retained for 90 days.",
+          "retrieved": "2026-12-30"
+        },
+        {
+          "field": "zdr",
+          "url": "https://open-design.ai/terms",
+          "quote": "The local OpenDesign app is local-first and BYOK: you connect your own model-provider credentials, and your use of those providers is subject to their terms and pricing.",
+          "retrieved": "2026-12-30"
+        },
+        {
+          "field": "location",
+          "url": "https://open-design.ai/privacy",
+          "quote": "Your projects, prompts, designs, and the API keys you provide for local BYOK (“bring your own key”) workflows stay on your device and are sent directly to the model providers you configure.",
+          "retrieved": "2026-12-30"
         }
       ]
     }
