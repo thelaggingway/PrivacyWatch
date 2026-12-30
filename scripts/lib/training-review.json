@@ -140,5 +140,7 @@
   "zro-funded": ["direct", "The no-training clause covers requests paid from eligible funding sources."],
   "coralbricks": ["direct", "The policy excludes customer content. Separate aggregate usage statistics may support improvement."],
   "boundless": ["direct", "Boundless explicitly excludes training on inputs and outputs. Separate model hosts have their own terms."],
-  "elevenlabs": ["limited", "Enterprise defaults and the prospective opt-out are explicit. The same terms do not apply to every account."]
+  "elevenlabs": ["limited", "Enterprise defaults and the prospective opt-out are explicit. The same terms do not apply to every account."],
+  "opendesign-cloud": ["limited","The router says it does not train on Cloud content. Each upstream provider has its own training terms, which the router does not publish."],
+  "opendesign-local": ["direct","With BYOK or a local CLI, prompts go straight to the provider you configure and never reach Powerformer."]
 }

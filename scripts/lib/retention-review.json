@@ -145,5 +145,7 @@
   "zro-funded": ["direct", "The provider identifies transient processing and a short-lived cache, without a fixed cache expiry."],
   "coralbricks": ["direct", "The default 30-day content window is separate from backup deletion."],
   "boundless": ["direct", "Persistent content storage, memory caching and 90-day request metadata have separate rules."],
-  "elevenlabs": ["limited", "A specific voice-data limit does not set a deadline for every API payload."]
+  "elevenlabs": ["limited", "A specific voice-data limit does not set a deadline for every API payload."],
+  "opendesign-cloud": ["limited","The router states zero prompt or response storage and usage-only logs. Upstream retention is not published per provider, and no ZDR control is described in the Privacy Policy."],
+  "opendesign-local": ["direct","The Privacy Policy says local design content and BYOK keys stay on the device. Analytics events are usually retained 90 days."]
 }

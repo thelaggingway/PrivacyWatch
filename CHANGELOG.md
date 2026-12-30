@@ -3,6 +3,14 @@
 All policy changes, new providers, and corrections are logged here.
 Format: `[YYYY-MM-DD] Provider — what changed — source`
 
+## v1.43.0 — 2026-12-30
+
+Added OpenDesign (Powerformer, Inc.) as two profiles, because its hosted gateway and its local-first desktop app handle prompts differently.
+
+- **OpenDesign Cloud — Caution.** The [router](https://router.open-design.ai/providers/) states that all endpoints enforce zero prompt or response storage and that the gateway logs only account, model, usage units and billing totals. The [Privacy Policy](https://open-design.ai/privacy) lists request routing metadata as collected, says hosted request content is transmitted to the upstream provider, and describes no ZDR setting. The [Terms](https://open-design.ai/terms) allow routing to different upstream providers and bar specially regulated data without a separate written agreement. No DPA, SOC 2 or BAA is published. Workspace controls shown on the [landing page](https://router.open-design.ai/) (zero data retention, EU/US in-region routing, provider allowlists) appear as an interactive preview only.
+- **OpenDesign local app — Clean.** With [BYOK](https://open-design.ai/help/byok) or a local CLI, projects, prompts and keys stay on the device and requests go straight to the provider you configure. Product analytics is on by default and can be turned off in Settings → Privacy.
+- Added [deep dossiers](dossiers/) for both profiles, the `OpenDesign` logo mapping and the evidence-confidence reviews.
+
 ## v1.42.0 — 2026-12-29
 
 Added 26 products across 21 coding tools and five model services. Separate entries cover different terms for personal and commercial accounts, local and hosted agents, and free and funded requests. Each entry links to the vendor clauses in [providers.json](providers.json). Eight configurable tools carry a `clientOnly` flag. Their ratings assume upstream ZDR and assess vendor retention of prompts, code, files and replies. User-controlled local history and content-free metrics are separate.

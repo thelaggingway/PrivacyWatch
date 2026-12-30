@@ -145,5 +145,7 @@
   "zro-funded": ["direct", "The funding source determines coverage. Short-lived prompt caching is still possible."],
   "coralbricks": ["direct", "Organization owners can choose two levels for future requests. Existing records are unaffected."],
   "boundless": ["direct", "The model’s retention marker matters because some closed models have exceptions."],
-  "elevenlabs": ["direct", "Eligible enterprise endpoints require the per-request logging switch."]
+  "elevenlabs": ["direct", "Eligible enterprise endpoints require the per-request logging switch."],
+  "opendesign-cloud": ["limited","Router pages state zero prompt or response storage. The Terms describe no ZDR setting, and the router says it does not harmonize upstream ZDR terms."],
+  "opendesign-local": ["direct","The BYOK and local-CLI routes keep prompts off Powerformer servers. Cloud requests and optional sharing are separate."]
 }

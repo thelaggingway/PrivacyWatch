@@ -1,0 +1,197 @@
+{
+  "providerId": "opendesign-cloud",
+  "lastUpdated": "2026-12-30",
+  "summary": "OpenDesign Cloud, operated by Powerformer, Inc., is a hosted model gateway over 19 upstream providers and 100+ text, image, video, audio and 3D models. Its router pages say every endpoint enforces zero prompt or response storage and that the gateway logs only account, model, usage units and billing totals. The Privacy Policy is narrower: it lists request IDs, models, providers, routes, token usage, latency and IP address among the data Cloud collects, and it says request content is transmitted to the upstream provider, whose own terms govern processing. No policy document describes a zero-retention setting, and the router's own blog says a gateway does not harmonize upstream cache or ZDR terms. The landing page advertises workspace controls (zero data retention, EU and US in-region routing, provider allowlists, BYOK, audit logs) as an interactive preview; they are not documented in the Terms. No DPA, SOC 2 report or HIPAA BAA is published, and the Terms bar specially regulated data without a separate written agreement.",
+  "keyPoints": [
+    "Router states zero prompt storage and usage-only logs; upstream providers' terms still govern each request.",
+    "Privacy Policy does not describe a ZDR control; workspace policy controls appear only as a landing-page preview.",
+    "No DPA, SOC 2 or BAA is published; the Terms bar regulated data without a separate written agreement.",
+    "Local desktop app and BYOK path are separate: prompts go straight to your provider (opendesign-local)."
+  ],
+  "corporate": {
+    "entity": "Powerformer, Inc.",
+    "jurisdiction": "Not stated in the reviewed documents; the Terms and Privacy Policy name Powerformer, Inc. without an address, governing law or state of incorporation",
+    "privacyContact": "support@open-design.ai"
+  },
+  "sources": [
+    {
+      "title": "Terms of Service",
+      "url": "https://open-design.ai/terms",
+      "role": "terms",
+      "fetchMethod": "html",
+      "effectiveDate": "2026-08-27",
+      "retrieved": "2026-12-30",
+      "status": "active",
+      "notes": "Last updated August 27, 2026. Names Powerformer, Inc.; covers the local-first app and OpenDesign Cloud, including model request routing, usage metering and billing. Routing to different upstream providers is permitted."
+    },
+    {
+      "title": "Privacy Policy",
+      "url": "https://open-design.ai/privacy",
+      "role": "privacy",
+      "fetchMethod": "html",
+      "effectiveDate": "2026-09-02",
+      "retrieved": "2026-12-30",
+      "status": "active",
+      "notes": "Last updated September 2, 2026. Separates the local-first app (local content and BYOK keys stay on device) from OpenDesign Cloud, a hosted model gateway. Lists Cloud data and retention; no ZDR control described."
+    },
+    {
+      "title": "OpenDesign Router: model providers and endpoint storage statement",
+      "url": "https://router.open-design.ai/providers/",
+      "role": "catalog",
+      "fetchMethod": "html",
+      "retrieved": "2026-12-30",
+      "status": "active",
+      "notes": "Lists 19 upstream providers; states 'All endpoints enforce zero prompt or response storage' and describes automatic 5xx failover across healthy upstream endpoints."
+    },
+    {
+      "title": "OpenDesign Router: models and Zero Data Retention FAQ",
+      "url": "https://router.open-design.ai/models",
+      "role": "retention",
+      "fetchMethod": "html",
+      "retrieved": "2026-12-30",
+      "status": "active",
+      "notes": "FAQ says the router enforces Zero Data Retention and logs only account, model, usage units and billing totals, never prompts, completions or media bytes."
+    },
+    {
+      "title": "OpenDesign Router documentation",
+      "url": "https://router.open-design.ai/docs",
+      "role": "other",
+      "fetchMethod": "html",
+      "retrieved": "2026-12-30",
+      "status": "active",
+      "notes": "Gateway endpoints (OpenAI-compatible, Anthropic-compatible and multimodal media API). No data-handling section."
+    },
+    {
+      "title": "OpenDesign Router landing page: workspace data policy preview",
+      "url": "https://router.open-design.ai/",
+      "role": "other",
+      "fetchMethod": "html",
+      "retrieved": "2026-12-30",
+      "status": "active",
+      "notes": "Advertises workspace policies: zero data retention, EU and US in-region routing, allowed model providers, BYOK, audit logs, SSO and SCIM. Marked as an interactive preview only."
+    },
+    {
+      "title": "OpenDesign Router blog: prompt caching and data retention",
+      "url": "https://router.open-design.ai/blog/prompt-cache-data-retention",
+      "role": "other",
+      "fetchMethod": "html",
+      "retrieved": "2026-12-30",
+      "status": "active",
+      "notes": "Vendor guidance stating that a gateway does not automatically harmonize upstream provider cache or ZDR terms and that upstream rules must be verified per route."
+    },
+    {
+      "title": "OpenDesign help: FAQ and Cloud data handling",
+      "url": "https://open-design.ai/help/faq",
+      "role": "faq",
+      "fetchMethod": "html",
+      "retrieved": "2026-12-30",
+      "status": "active",
+      "notes": "States Cloud servers process only authentication, request routing, usage metering and billing data; hosted requests are forwarded to upstream providers; OpenDesign does not train on Cloud request content."
+    }
+  ],
+  "matrix": [
+    {
+      "label": "Hosted Cloud request via the router (default)",
+      "processor": "OpenDesign Router plus the upstream provider selected for the model",
+      "training": "Router says it does not train on Cloud content; each upstream provider's own terms govern training.",
+      "retention": "Router states zero prompt/response storage and usage-only logs; upstream retention is not published per provider.",
+      "zdr": "Stated at the router; not confirmed end to end across upstream providers.",
+      "notes": "Concrete routing configuration is not presented as user-facing information.",
+      "sourceUrl": "https://open-design.ai/privacy"
+    },
+    {
+      "label": "Workspace policy: zero data retention and allowed providers (landing-page preview)",
+      "processor": "Router restricted to allowed providers and processing region",
+      "training": "Preview shows an 'Allow training on prompts' switch; no policy text describes it.",
+      "retention": "Preview only; the Terms and Privacy Policy do not document the control or its effect.",
+      "zdr": "Advertised, not documented in a policy.",
+      "notes": "Landing page says workspace settings are not changed by the preview.",
+      "sourceUrl": "https://router.open-design.ai/"
+    },
+    {
+      "label": "Local desktop app with BYOK or local CLI (opendesign-local)",
+      "processor": "Your device plus the provider or local CLI you configure",
+      "training": "Prompts do not reach Powerformer on this route; the chosen provider's terms apply.",
+      "retention": "No vendor copy; projects and keys stay on device.",
+      "zdr": "Yes on this route; separate from Cloud requests.",
+      "sourceUrl": "https://open-design.ai/terms"
+    }
+  ],
+  "contractGaps": [
+    {
+      "topic": "Router zero-storage statement is not matched by a ZDR control in the Terms",
+      "severity": "gap",
+      "summary": "The router pages state zero prompt or response storage, but the Privacy Policy lists routing and usage metadata as collected and describes no zero-retention setting. The workspace ZDR control appears only as a landing-page preview.",
+      "quote": "All endpoints enforce zero prompt or response storage",
+      "docSource": "https://router.open-design.ai/providers/"
+    },
+    {
+      "topic": "Upstream provider terms govern each hosted request",
+      "severity": "gap",
+      "summary": "The router does not publish per-provider training or retention terms, and its own blog says a gateway does not harmonize upstream cache or ZDR terms. A router-side ZDR statement is not an end-to-end promise.",
+      "quote": "Consolidating routing and usage tracking in one gateway gives you a single control plane for model aliases and workspace budgets—but it does **not** automatically harmonize upstream provider cache or ZDR terms.",
+      "docSource": "https://router.open-design.ai/blog/prompt-cache-data-retention"
+    },
+    {
+      "topic": "Routing to different upstream providers may change without a user-facing control",
+      "severity": "carve-out",
+      "summary": "The Terms allow OpenDesign to route requests to different upstream model or infrastructure providers, and the Privacy Policy says concrete routing is not presented as user-facing information.",
+      "quote": "OpenDesign may route requests to different upstream model or infrastructure providers based on availability, cost, latency, compliance, and operational policies.",
+      "contractSource": "https://open-design.ai/terms"
+    },
+    {
+      "topic": "Specially regulated data barred without a separate written agreement",
+      "severity": "carve-out",
+      "summary": "The Terms prohibit health data, financial account data, identity documents, minors' information, biometrics and similar data unless a separate written agreement is in place. No DPA, SOC 2 or BAA is published.",
+      "quote": "Without a separate written agreement, you must not submit specially regulated data such as health data, financial account data, identity documents, minors’ information, biometrics, precise location, full payment card data, or other sensitive personal information.",
+      "contractSource": "https://open-design.ai/terms"
+    }
+  ],
+  "subprocessors": {
+    "listType": "public",
+    "url": "https://router.open-design.ai/providers/",
+    "count": 19,
+    "summary": "The router names 19 upstream model providers (OpenAI, Anthropic, Google, ByteDance, Alibaba, DeepSeek, Meta, Z.ai, ElevenLabs, Moonshot, Tencent, xAI, MiniMax, Xiaomi, Tripo, World Labs, Sand.ai, Kling AI, PixVerse). The Privacy Policy names Cloudflare Turnstile, Stripe and Google/GitHub login among other processors. No separate subprocessor list with change notice is published.",
+    "namedVendors": [
+      "OpenAI",
+      "Anthropic",
+      "Google",
+      "ByteDance",
+      "Alibaba",
+      "DeepSeek",
+      "Meta",
+      "Z.ai",
+      "ElevenLabs",
+      "Moonshot",
+      "Tencent",
+      "xAI",
+      "MiniMax",
+      "Xiaomi",
+      "Tripo",
+      "World Labs",
+      "Sand.ai",
+      "Kling AI",
+      "PixVerse",
+      "Cloudflare Turnstile",
+      "Stripe"
+    ]
+  },
+  "relays": [
+    {
+      "model": "Text and reasoning models (GPT, Claude, Gemini, DeepSeek, GLM, Kimi, Qwen, MiniMax, Grok, MiMo, Hunyuan)",
+      "mode": "platform-managed routing with automatic 5xx failover",
+      "operator": "Upstream model provider selected by the router",
+      "jurisdiction": "Depends on the selected provider; EU and US in-region routing advertised as a workspace policy",
+      "notes": "The router does not publish per-provider retention or training terms; the Terms say concrete routing is not presented as user-facing information.",
+      "sourceUrl": "https://router.open-design.ai/providers/"
+    },
+    {
+      "model": "Image, video, audio and 3D models (Seedream, Seedance, Nano Banana, GPT Image, Wan, ElevenLabs, Kling, PixVerse, Tripo, World Labs, Sand.ai, Hunyuan 3D)",
+      "mode": "multimodal media API (submit, poll, download)",
+      "operator": "Upstream media provider selected by the router",
+      "jurisdiction": "Depends on the selected provider",
+      "notes": "Media endpoints also state zero prompt or response storage at the router.",
+      "sourceUrl": "https://router.open-design.ai/docs"
+    }
+  ]
+}
