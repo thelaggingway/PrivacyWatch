@@ -124,6 +124,7 @@ export const PROVIDER_LOGOS = {
   'InstaBox': { slug: 'instabox', domains: ['instabox.sh'], names: ['InstaBox'] },
   'Blaxel': { slug: 'blaxel', domains: ['blaxel.ai'], names: ['Blaxel'] },
   'Sprites': { slug: 'sprites', domains: ['sprites.dev', 'fly.io'], names: ['Sprites'] },
+  'Executor': { slug: 'executor', domains: ['executor.sh'], names: ['Executor'] },
 };
 
 export function logoMap() {

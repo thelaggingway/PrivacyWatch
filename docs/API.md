@@ -1,6 +1,6 @@
 # The Fine Print API
 
-Read-only JSON API over The Fine Print dataset: 154 LLM provider surfaces with data privacy, retention, model-training, and zero-data-retention fields, each backed by verbatim evidence quotes. No API key, no account, no writes.
+Read-only JSON API over The Fine Print dataset: 156 LLM provider surfaces with data privacy, retention, model-training, and zero-data-retention fields, each backed by verbatim evidence quotes. No API key, no account, no writes.
 
 - **Base URL:** `https://thefineprint.dev`
 - **CORS:** `Access-Control-Allow-Origin: *` on all API responses
@@ -28,7 +28,7 @@ Every response is JSON. List endpoints wrap rows in `{ "meta": { version, lastUp
 
 ### `GET /api/v1/providers`
 
-Summary rows for all 154 provider surfaces, filtered in memory. Use this for comparisons, dashboards, and "show me providers that…" queries.
+Summary rows for all 156 provider surfaces, filtered in memory. Use this for comparisons, dashboards, and "show me providers that…" queries.
 
 **Parameters:** see the [filters table](#filters) below. All are optional.
 
@@ -37,7 +37,7 @@ Summary rows for all 154 provider surfaces, filtered in memory. Use this for com
 ```json
 {
   "meta": {
-    "version": "1.44.0",
+    "version": "1.45.0",
     "lastUpdated": "2026-12-31",
     "count": 12,
     "license": "CC-BY-SA-4.0"
@@ -128,24 +128,24 @@ Dataset version, licence, counts by rating and category, the exact filter vocabu
 
 ```json
 {
-  "version": "1.44.0",
+  "version": "1.45.0",
   "lastUpdated": "2026-12-31",
-  "count": 154,
+  "count": 156,
   "license": "CC-BY-SA-4.0",
   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
   "attribution": "The Fine Print by WyrdWerk (https://thefineprint.dev)",
   "counts": {
     "rating": {
-      "clean": 25,
-      "caution": 74,
+      "clean": 26,
+      "caution": 75,
       "guarded": 42,
       "high-risk": 13
     },
     "category": {
       "inference": 88,
-      "apps": 14,
+      "apps": 15,
       "coding": 37,
-      "gateways": 4,
+      "gateways": 5,
       "compute": 6,
       "sandboxes": 5
     }
@@ -201,7 +201,7 @@ Agent-readable pages, generated at build. [`/llms.txt`](https://llmstxt.org) giv
 
 ### `GET /providers.json`
 
-The full raw dataset — `meta` plus all 154 complete provider rows. Same data the API reads, served as a static file. Use it for bulk processing or offline analysis; use the API for filtered/point queries. CORS-enabled, cached for an hour.
+The full raw dataset — `meta` plus all 156 complete provider rows. Same data the API reads, served as a static file. Use it for bulk processing or offline analysis; use the API for filtered/point queries. CORS-enabled, cached for an hour.
 
 ## Filters
 

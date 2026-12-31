@@ -1,0 +1,130 @@
+{
+  "providerId": "executor-cloud",
+  "lastUpdated": "2026-12-31",
+  "summary": "Executor Cloud (operated by Useful Software Company) is a hosted MCP gateway and agent tool-execution platform that connects third-party accounts, secrets, skills, schedules, and webhooks behind one MCP server. It earns a Caution rating. Although Executor states on its homepage that it runs no AI and its December 16, 2026 Privacy Policy explicitly bars using Google Workspace API data to train generalized AI or ML models, neither the Privacy Policy nor the April 14, 2026 Terms of Service states a general no-training commitment for non-Google Customer Content or tool-call payloads. Data retention is open-ended (\"as long as reasonably necessary\", with limited post-deletion retention in backups and logs), there is no documented zero-data-retention mode, signed-in dashboard pages use account-linked session replay (masking form inputs and excluding credential/secret/connection pages), and no public DPA, SOC 2 report, or HIPAA BAA is published. Teams that need strict local control can run the open-source Desktop, CLI, or Docker self-hosted editions instead (rated separately under executor-local).",
+  "keyPoints": [
+    "Homepage states Executor runs no AI and Privacy Policy bars training on Google Workspace API data, but general Customer Content training is unstated.",
+    "Retention is open-ended (\"as long as reasonably necessary\") with no numeric deletion window for tool-call payloads, logs, or backups.",
+    "No documented ZDR; signed-in Cloud dashboard pages run account-linked session replay (excluding credential, secret, and connection pages).",
+    "Lists WorkOS, Autumn, Axiom, Sentry, Cloudflare, and PlanetScale in its Privacy Policy, with no public DPA, SOC 2, or HIPAA BAA."
+  ],
+  "corporate": {
+    "entity": "Useful Software Company (operating Executor)",
+    "jurisdiction": "United States (California); San Francisco headquarters and California governing law in Terms of Service",
+    "governingLaw": "Laws of the State of California (excluding conflict-of-laws rules); exclusive venue in state or federal courts in San Francisco County, California",
+    "disputeResolution": "Litigation in state or federal courts located in San Francisco County, California (no mandatory arbitration clause in Terms)",
+    "privacyContact": "rhys@executor.sh (Useful Software Company, Attn: Rhys Sullivan, 2261 Market Street, San Francisco, CA 94114)"
+  },
+  "sources": [
+    {
+      "title": "Executor Terms of Service",
+      "url": "https://executor.sh/terms",
+      "role": "terms",
+      "fetchMethod": "html",
+      "effectiveDate": "2026-04-14",
+      "retrieved": "2026-12-31",
+      "status": "active",
+      "notes": "Last updated April 14, 2026. Section 3 confirms Customer Content ownership; Section 5 disclaims responsibility for connected third-party services; Section 13 sets California law and San Francisco County venue."
+    },
+    {
+      "title": "Executor Privacy Policy",
+      "url": "https://executor.sh/privacy",
+      "role": "privacy",
+      "fetchMethod": "html",
+      "effectiveDate": "2026-12-16",
+      "retrieved": "2026-12-31",
+      "status": "active",
+      "notes": "Last updated December 16, 2026. Covers Executor Cloud, Desktop, CLI, and iPhone app; details Google Workspace Limited Use, dashboard session replay, named infrastructure processors, and open-ended retention."
+    },
+    {
+      "title": "Where to run Executor",
+      "url": "https://executor.sh/docs/where-to-run",
+      "role": "other",
+      "fetchMethod": "html",
+      "retrieved": "2026-12-31",
+      "status": "active",
+      "notes": "Compares Executor Cloud, Desktop app, Local CLI, and Self-host storage, SSO, billing, and tracing/analytics behavior."
+    },
+    {
+      "title": "Executor Homepage",
+      "url": "https://executor.sh/",
+      "role": "faq",
+      "fetchMethod": "html",
+      "retrieved": "2026-12-31",
+      "status": "active",
+      "notes": "States \"Executor runs no AI. It extends the agent you already use, through one MCP server\" and \"Is it still an MCP gateway? Yes.\""
+    }
+  ],
+  "matrix": [
+    {
+      "label": "Executor Cloud Free (up to 3 members)",
+      "processor": "Useful Software Company (Cloudflare, PlanetScale, WorkOS, Axiom, Sentry)",
+      "training": "Unstated for general Customer Content (Google Workspace API data explicitly barred)",
+      "retention": "As long as reasonably necessary; backups and logs for a limited period after deletion",
+      "zdr": "Not documented",
+      "notes": "Signed-in dashboard pages run account-linked session replay (masking inputs and excluding credential/secret/connection pages).",
+      "sourceUrl": "https://executor.sh/privacy"
+    },
+    {
+      "label": "Executor Cloud Team ($15/active member/mo)",
+      "processor": "Useful Software Company (Cloudflare, PlanetScale, WorkOS, Autumn, Axiom, Sentry)",
+      "training": "Unstated for general Customer Content (Google Workspace API data explicitly barred)",
+      "retention": "As long as reasonably necessary; backups and logs for a limited period after deletion",
+      "zdr": "Not documented",
+      "notes": "Adds verified domains; no separate public DPA or ZDR terms published.",
+      "sourceUrl": "https://executor.sh/docs/where-to-run"
+    },
+    {
+      "label": "Executor Cloud Enterprise (SAML/OIDC SSO)",
+      "processor": "Useful Software Company",
+      "training": "Custom enterprise agreement (not published publicly)",
+      "retention": "Custom enterprise agreement or standard Privacy Policy",
+      "zdr": "Not documented publicly",
+      "notes": "Adds SAML and OIDC single sign-on via verified domains; pricing and custom terms via sales.",
+      "sourceUrl": "https://executor.sh/docs/where-to-run"
+    }
+  ],
+  "contractGaps": [
+    {
+      "topic": "No general no-training clause outside Google Workspace APIs",
+      "severity": "gap",
+      "summary": "The Privacy Policy explicitly prohibits training generalized AI/ML models on Google Workspace API data, and the homepage states Executor runs no AI, but neither the Privacy Policy nor Terms includes a general contractual no-training commitment covering non-Google Customer Content or tool-call payloads.",
+      "quote": "We do not use Google Workspace API data for advertising or to train generalized artificial-intelligence or machine-learning models.",
+      "contractSource": "https://executor.sh/privacy"
+    },
+    {
+      "topic": "No numeric data-retention or post-deletion backup window",
+      "severity": "gap",
+      "summary": "Section 6 retains information \"as long as reasonably necessary\" and notes data may remain in backups or logs \"for a limited period after deletion\" without specifying days for execution logs, traces, or deleted workspaces.",
+      "quote": "We retain information for as long as reasonably necessary to provide the Services, maintain your account and organization, meet contractual commitments, resolve disputes, enforce agreements, and comply with legal obligations.",
+      "contractSource": "https://executor.sh/privacy"
+    },
+    {
+      "topic": "Signed-in dashboard session replay",
+      "severity": "carve-out",
+      "summary": "Some signed-in Executor Cloud dashboard pages record account-linked session replay for product analytics. Form inputs are masked and credential/secret/connection pages are excluded, but no opt-out toggle is documented in the Privacy Policy.",
+      "quote": "On some Executor Cloud dashboard pages, after you sign in, we use product analytics that record how the page is used (session replay), linked to your account, to understand and improve the dashboard.",
+      "contractSource": "https://executor.sh/privacy"
+    },
+    {
+      "topic": "No public DPA, SOC 2 report, or HIPAA BAA",
+      "severity": "gap",
+      "summary": "No public DPA, Trust Center, SOC 2 attestation, or HIPAA BAA is published on executor.sh (probing /dpa and /security returned 404).",
+      "contractSource": "https://executor.sh/terms"
+    }
+  ],
+  "subprocessors": {
+    "listType": "public",
+    "url": "https://executor.sh/privacy",
+    "count": 6,
+    "summary": "Six infrastructure and service providers are named inline in Section 4 of the December 16, 2026 Privacy Policy (with no dedicated subprocessor portal or advance-notice commitment).",
+    "namedVendors": [
+      "WorkOS",
+      "Autumn",
+      "Axiom",
+      "Sentry",
+      "Cloudflare",
+      "PlanetScale"
+    ]
+  }
+}
