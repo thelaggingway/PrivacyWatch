@@ -77,13 +77,13 @@ Add `fields=full` to get complete rows (the same shape as `/api/v1/providers/{id
 
 ### `GET /api/v1/providers/{id}`
 
-One full provider row, including `evidence[]` (source URL + verbatim quote + retrieval date), `incidents[]`, and compliance fields. IDs are stable and lowercase, e.g. `openai-api`, `anthropic-api`, `deepseek-api`.
+One full provider row, including `evidence[]` (source URL + verbatim quote + retrieval date), `incidents[]`, and compliance fields. IDs are stable and lowercase, e.g. `openai-api`, `anthropic-api`, `deepseek-api`. Pass `?include=dossier` to embed the structured deep dossier under `data.dossier`.
 
 **Example response** (`anthropic-api`, trimmed):
 
 ```json
 {
-  "meta": { "version": "1.13.0", "lastUpdated": "2026-09-30", "license": "CC-BY-4.0" },
+  "meta": { "version": "1.13.0", "lastUpdated": "2026-09-30", "license": "CC-BY-SA-4.0" },
   "data": {
     "id": "anthropic-api", "name": "Anthropic", "surface": "API", "surfaceType": "api",
     "category": "inference", "legacyCategory": "us-frontier", "rating": "clean", "incident": false,
@@ -108,8 +108,17 @@ One full provider row, including `evidence[]` (source URL + verbatim quote + ret
 ```
 
 **Errors:**
-- `404` — `{"error": "unknown provider id \"…\"}`. Valid IDs are listed by `/api/v1/providers` and `/providers.json`.
-- `502` — `{"error": "dataset unavailable"}`
+- `400` — invalid `include` value (only `dossier` is allowed)
+- `404` — `{"error": "unknown provider id \"…\""}`. Valid IDs are listed by `/api/v1/providers` and `/providers.json`.
+- `502` — `{"error": "dataset unavailable"}` or `{"error": "dossier unavailable"}`
+
+### `GET /api/v1/providers/{id}/dossier`
+
+The structured deep dossier for one provider surface: `summary`, `keyPoints`, `tierMatrix`, `contractGaps`, `subprocessors`, `corporate`, `policyChanges`, and `trackedSources`. Follows [`dossier.schema.json`](../dossier.schema.json).
+
+**Errors:**
+- `404` — unknown provider ID or no dossier available
+- `502` — `{"error": "dataset unavailable"}` or `{"error": "dossier unavailable"}`
 
 ### `GET /api/v1/meta`
 
@@ -144,6 +153,7 @@ Dataset version, licence, counts by rating and category, the exact filter vocabu
   "endpoints": {
     "list": "/api/v1/providers",
     "provider": "/api/v1/providers/{id}",
+    "dossier": "/api/v1/providers/{id}/dossier",
     "meta": "/api/v1/meta",
     "openapi": "/api/v1/openapi.json",
     "search": "/api/search?q=",
@@ -162,7 +172,7 @@ OpenAPI 3.1 spec for the API, with the dataset version injected as `info.version
 
 Semantic search over the archived policy corpus (privacy policies, ToS, DPAs behind the dataset). Returns the top matching text chunks with source URLs and provider IDs. Not a provider filter — it searches documents, not the structured fields.
 
-**Parameters:** `q` (required, free text, max 512 chars), `k` (optional, results 1–25, default 8).
+**Parameters:** `q` (required, free text, max 512 chars), `k` (optional, results 1–25, default 8), `provider` (optional, comma-separated or repeated provider IDs to scope results). CORS-enabled (`Access-Control-Allow-Origin: *`).
 
 **Example response** (`?q=zero+data+retention`, illustrative and trimmed):
 
@@ -205,6 +215,11 @@ All filters are optional and combine with **AND**. Within one filter, comma-sepa
 | `training` | `training.default` | `off`, `on`, `permitted`, `opt-in`, `tier-dependent`, `silent`, `conflicting` |
 | `zdr` | `zdr.access` | `default`, `self-serve`, `approval`, `enterprise`, `none`, `silent` |
 | `retention` | `retention.kind` | `none`, `transient`, `fixed`, `until-deleted`, `indefinite`, `variable`, `silent` |
+| `dpa` | `compliance.dpa` | `public`, `on-request`, `enterprise`, `none`, `silent` |
+| `soc2` | `compliance.soc2` | `type1`, `type2`, `none`, `silent` |
+| `hipaaBaa` | `compliance.hipaaBaa` | `available`, `enterprise`, `none`, `silent` |
+| `clientOnly` | `row.clientOnly` | `true`, `false` |
+| `q` | `id`, `name`, `surface`, `categoryLabel`, `aliases` | case-insensitive substring match |
 | `region` | value appears in `location.regions` | ISO 3166-1 alpha-2 code (e.g. `US`, `DE`), `EU`, or `GLOBAL` |
 | `maxRetentionDays` | `retention.kind` is `fixed` **and** `retention.days ≤ N` | non-negative integer. Only `fixed` retention can match; `silent`, `indefinite`, etc. never do |
 | `incident` | `row.incident` | `true`, `false` |
@@ -233,8 +248,9 @@ GET /api/v1/providers?rating=great
 | `retention` / `retentionDays` | `retention.kind`; `retentionDays` is only set when kind is `fixed`, otherwise `null` |
 | `zdr` | `zdr.access`: whether a zero-data-retention option exists and what unlocks it |
 | `regions` | `location.regions` |
+| `compliance` | `{ dpa, soc2, hipaaBaa }` object (or `null`) |
 | `sourceDate` | When this row was last verified against the primary source |
-| `url` | Path to the full row for this provider |
+| `url`, `dossierUrl`, `briefUrl`, `markdownUrl` | Relative paths to the full JSON row, JSON dossier, HTML brief, and Markdown brief |
 
 ### Structured fields (full rows)
 

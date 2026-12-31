@@ -4,6 +4,7 @@ import assert from 'node:assert/strict';
 import { summarize, filterProviders } from '../scripts/lib/api.mjs';
 import { onRequestGet } from '../functions/api/v1/providers/index.js';
 import { onRequestGet as getOne } from '../functions/api/v1/providers/[id].js';
+import { onRequestGet as getDossier } from '../functions/api/v1/providers/[id]/dossier.js';
 import { onRequestGet as getMeta } from '../functions/api/v1/meta.js';
 
 const row = (id, o = {}) => ({
@@ -37,7 +38,8 @@ test('summarize keeps the structured core and links to the full row', () => {
   assert.deepEqual(s, {
     id: 'a', name: 'A', surface: 'API', surfaceType: 'api', category: 'inference', rating: 'clean', incident: false,
     training: 'off', trainingOptOut: 'not-needed', retention: 'fixed', retentionDays: 30, zdr: 'default',
-    regions: ['US'], sourceDate: '2026-09-30', url: '/api/v1/providers/a',
+    regions: ['US'], compliance: null, sourceDate: '2026-09-30',
+    url: '/api/v1/providers/a', dossierUrl: '/api/v1/providers/a/dossier', briefUrl: '/p/a', markdownUrl: '/p/a.md',
   });
   assert.equal(summarize(rows[2]).retentionDays, null);
 });
@@ -155,4 +157,67 @@ test('function: /meta describes counts, vocabularies and endpoints', async () =>
   assert.equal(body.counts.rating.caution, 1);
   assert.ok(body.vocabularies['training.default'].includes('opt-in'));
   assert.equal(body.endpoints.provider, '/api/v1/providers/{id}');
+  assert.equal(body.endpoints.dossier, '/api/v1/providers/{id}/dossier');
+  assert.ok(body.filters.soc2.includes('type2'));
+  assert.ok(body.filters.q);
+});
+
+test('compliance, clientOnly, and q text filters work on real dataset rows', () => {
+  const realRows = JSON.parse(fs.readFileSync(new URL('../providers.json', import.meta.url), 'utf8')).providers;
+  const ids = (q) => filterProviders(realRows, new URLSearchParams(q)).data.map((r) => r.id);
+  const sandboxSoc2 = ids('category=sandboxes&soc2=type2&dpa=public');
+  assert.ok(sandboxSoc2.includes('daytona') && sandboxSoc2.includes('sprites'));
+  assert.ok(!sandboxSoc2.includes('instabox'));
+  assert.ok(ids('category=sandboxes&dpa=on-request&hipaaBaa=available').includes('instabox'));
+  assert.ok(ids('hipaaBaa=available').includes('anthropic-api'));
+  assert.ok(ids('clientOnly=true').includes('paseo'));
+  assert.ok(!ids('clientOnly=false').includes('paseo'));
+  assert.deepEqual(ids('q=instabox'), ['instabox']);
+  assert.match(filterProviders(realRows, new URLSearchParams('soc2=type3')).error, /soc2.*type2/);
+});
+
+test('function: /providers/{id}/dossier and ?include=dossier serve dossiers with proper errors', async () => {
+  const sampleDossier = { providerId: 'a', lastUpdated: '2026-12-31', summary: 'Deep summary', keyPoints: ['One', 'Two', 'Three'] };
+  const makeCtx = (pathAndQuery, dossierMap = { a: sampleDossier }) => {
+    const request = new Request(`https://pw.example${pathAndQuery}`);
+    const env = {
+      ASSETS: {
+        fetch: async (req) => {
+          const p = new URL(req.url ?? req).pathname;
+          if (p === '/providers.json') {
+            return new Response(JSON.stringify({ meta: { version: '9.9.9', lastUpdated: '2026-12-31' }, providers: rows }), {
+              headers: { 'content-type': 'application/json' },
+            });
+          }
+          const m = p.match(/^\/api\/v1\/dossiers\/([a-z0-9-]+)\.json$/);
+          if (m && dossierMap[m[1]]) {
+            return new Response(JSON.stringify(dossierMap[m[1]]), { headers: { 'content-type': 'application/json' } });
+          }
+          return new Response('not found', { status: 404 });
+        },
+      },
+    };
+    return { request, env };
+  };
+
+  const dRes = await getDossier({ ...makeCtx('/api/v1/providers/a/dossier'), params: { id: 'a' } });
+  assert.equal(dRes.status, 200);
+  const dBody = await dRes.json();
+  assert.equal(dBody.data.summary, 'Deep summary');
+  assert.equal(dBody.meta.license, 'CC-BY-SA-4.0');
+
+  const noDossier = await getDossier({ ...makeCtx('/api/v1/providers/b/dossier'), params: { id: 'b' } });
+  assert.equal(noDossier.status, 404);
+
+  const inc = await getOne({ ...makeCtx('/api/v1/providers/a?include=dossier'), params: { id: 'a' } });
+  assert.equal(inc.status, 200);
+  const incBody = await inc.json();
+  assert.equal(incBody.data.dossier.summary, 'Deep summary');
+
+  const incMissing = await getOne({ ...makeCtx('/api/v1/providers/b?include=dossier'), params: { id: 'b' } });
+  assert.equal(incMissing.status, 200);
+  assert.equal((await incMissing.json()).data.dossier, null);
+
+  const badInc = await getOne({ ...makeCtx('/api/v1/providers/a?include=bogus'), params: { id: 'a' } });
+  assert.equal(badInc.status, 400);
 });

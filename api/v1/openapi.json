@@ -132,6 +132,69 @@
             "explode": true
           },
           {
+            "name": "dpa",
+            "in": "query",
+            "required": false,
+            "description": "compliance.dpa — Data Processing Addendum availability. Comma-separate or repeat for OR.",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "public",
+                "on-request",
+                "enterprise",
+                "none",
+                "silent"
+              ]
+            },
+            "explode": true
+          },
+          {
+            "name": "soc2",
+            "in": "query",
+            "required": false,
+            "description": "compliance.soc2 — SOC 2 attestation level. Comma-separate or repeat for OR.",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "type1",
+                "type2",
+                "none",
+                "silent"
+              ]
+            },
+            "explode": true
+          },
+          {
+            "name": "hipaaBaa",
+            "in": "query",
+            "required": false,
+            "description": "compliance.hipaaBaa — HIPAA BAA availability. Comma-separate or repeat for OR.",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "available",
+                "enterprise",
+                "none",
+                "silent"
+              ]
+            },
+            "explode": true
+          },
+          {
+            "name": "clientOnly",
+            "in": "query",
+            "required": false,
+            "description": "Whether the row rates a client/tool separately from upstream model providers. Comma-separate or repeat for OR.",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "true",
+                "false"
+              ]
+            },
+            "explode": true
+          },
+          {
             "name": "incident",
             "in": "query",
             "required": false,
@@ -144,6 +207,14 @@
               ]
             },
             "explode": true
+          },
+          {
+            "name": "q",
+            "in": "query",
+            "description": "Case-insensitive text search across id, name, surface, categoryLabel, and aliases.",
+            "schema": {
+              "type": "string"
+            }
           },
           {
             "name": "region",
@@ -236,11 +307,23 @@
               "type": "string"
             },
             "example": "openai-api"
+          },
+          {
+            "name": "include",
+            "in": "query",
+            "required": false,
+            "description": "Optional extra blocks to embed. Pass dossier to include the structured deep dossier under data.dossier.",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "dossier"
+              ]
+            }
           }
         ],
         "responses": {
           "200": {
-            "description": "Full row",
+            "description": "Full row (plus data.dossier when include=dossier)",
             "content": {
               "application/json": {
                 "schema": {
@@ -251,6 +334,52 @@
                     },
                     "data": {
                       "$ref": "#/components/schemas/Provider"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/Error"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error"
+          },
+          "502": {
+            "$ref": "#/components/responses/Error"
+          }
+        }
+      }
+    },
+    "/api/v1/providers/{id}/dossier": {
+      "get": {
+        "summary": "Structured deep dossier for one provider surface",
+        "operationId": "getProviderDossier",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "example": "instabox"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Deep dossier (summary, keyPoints, tierMatrix, contractGaps, subprocessors, corporate, policyChanges, trackedSources)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "meta": {
+                      "$ref": "#/components/schemas/Meta"
+                    },
+                    "data": {
+                      "$ref": "#/components/schemas/Dossier"
                     }
                   }
                 }
@@ -306,6 +435,15 @@
               "minimum": 1,
               "maximum": 25,
               "default": 8
+            }
+          },
+          {
+            "name": "provider",
+            "in": "query",
+            "required": false,
+            "description": "Optional comma-separated or repeated provider IDs to scope search results.",
+            "schema": {
+              "type": "string"
             }
           }
         ],
@@ -438,11 +576,37 @@
               "type": "string"
             }
           },
+          "compliance": {
+            "type": [
+              "object",
+              "null"
+            ],
+            "properties": {
+              "dpa": {
+                "type": "string"
+              },
+              "soc2": {
+                "type": "string"
+              },
+              "hipaaBaa": {
+                "type": "string"
+              }
+            }
+          },
           "sourceDate": {
             "type": "string",
             "format": "date"
           },
           "url": {
+            "type": "string"
+          },
+          "dossierUrl": {
+            "type": "string"
+          },
+          "briefUrl": {
+            "type": "string"
+          },
+          "markdownUrl": {
             "type": "string"
           }
         }
@@ -450,6 +614,11 @@
       "Provider": {
         "type": "object",
         "description": "Full row; see https://github.com/thelaggingway/PrivacyWatch/blob/main/providers.schema.json",
+        "additionalProperties": true
+      },
+      "Dossier": {
+        "type": "object",
+        "description": "Structured deep dossier; see https://github.com/thelaggingway/PrivacyWatch/blob/main/dossier.schema.json",
         "additionalProperties": true
       }
     },

@@ -13,10 +13,14 @@ const ENUMS = {
   training: VOCAB['training.default'],
   zdr: VOCAB['zdr.access'],
   retention: VOCAB['retention.kind'],
+  dpa: VOCAB['compliance.dpa'],
+  soc2: VOCAB['compliance.soc2'],
+  hipaaBaa: VOCAB['compliance.hipaaBaa'],
+  clientOnly: ['true', 'false'],
   incident: ['true', 'false'],
   fields: ['summary', 'full'],
 };
-const FREE = ['region', 'ids', 'maxRetentionDays'];
+const FREE = ['q', 'region', 'ids', 'maxRetentionDays'];
 
 const VALUE = {
   rating: (p) => p.rating,
@@ -24,6 +28,10 @@ const VALUE = {
   training: (p) => p.training?.default,
   zdr: (p) => p.zdr?.access,
   retention: (p) => p.retention?.kind,
+  dpa: (p) => p.compliance?.dpa,
+  soc2: (p) => p.compliance?.soc2,
+  hipaaBaa: (p) => p.compliance?.hipaaBaa,
+  clientOnly: (p) => String(Boolean(p.clientOnly)),
   incident: (p) => String(Boolean(p.incident)),
 };
 
@@ -43,16 +51,25 @@ export function summarize(p) {
     retentionDays: p.retention?.kind === 'fixed' ? p.retention.days : null,
     zdr: p.zdr?.access ?? null,
     regions: p.location?.regions ?? [],
+    compliance: p.compliance ?? null,
     sourceDate: p.sourceDate,
     url: `${API_BASE}/providers/${p.id}`,
+    dossierUrl: `${API_BASE}/providers/${p.id}/dossier`,
+    briefUrl: `/p/${p.id}`,
+    markdownUrl: `/p/${p.id}.md`,
   };
 }
 
 // params: URLSearchParams. Returns { data } or { error }.
 export function filterProviders(providers, params) {
   const wanted = {};
+  let queryText = '';
   for (const key of new Set(params.keys())) {
     if (!ENUMS[key] && !FREE.includes(key)) return { error: `unknown parameter "${key}"; allowed: ${[...Object.keys(ENUMS), ...FREE].join(', ')}` };
+    if (key === 'q') {
+      queryText = (params.get('q') ?? '').trim().toLowerCase();
+      continue;
+    }
     const values = params.getAll(key).flatMap((v) => v.split(',')).map((v) => v.trim()).filter(Boolean);
     if (ENUMS[key]) {
       const bad = values.find((v) => !ENUMS[key].includes(v));
@@ -76,6 +93,10 @@ export function filterProviders(providers, params) {
     if (wanted.region && !wanted.region.some((r) => (p.location?.regions ?? []).includes(r))) return false;
     if (wanted.ids && !wanted.ids.includes(p.id)) return false;
     if (maxDays !== null && !(p.retention?.kind === 'fixed' && p.retention.days <= maxDays)) return false;
+    if (queryText) {
+      const hay = [p.id, p.name, p.surface, p.categoryLabel, ...(p.aliases ?? [])].filter(Boolean).join(' ').toLowerCase();
+      if (!hay.includes(queryText)) return false;
+    }
     return true;
   });
 
@@ -108,6 +129,21 @@ export async function loadDataset(env, request, label) {
   }
 }
 
+// Reads a deployed static dossier JSON through the ASSETS binding.
+// Returns { dossier } on 200, { notFound: true } on 404, or { error: true } on failure.
+export async function loadDossier(env, request, id, label) {
+  if (!/^[a-z0-9-]+$/.test(id || '')) return { notFound: true };
+  try {
+    const res = await env.ASSETS.fetch(new URL(`/api/v1/dossiers/${id}.json`, request.url));
+    if (res.status === 404) return { notFound: true };
+    if (!res.ok) throw new Error(`dossier ${id} ${res.status}`);
+    return { dossier: await res.json() };
+  } catch (err) {
+    console.error(`[${label}] dossier unavailable:`, err);
+    return { error: true };
+  }
+}
+
 export function metaOf(dataset, extra = {}) {
   return { version: dataset.meta?.version, lastUpdated: dataset.meta?.lastUpdated, ...extra, license: DATA_LICENSE };
 }
@@ -120,11 +156,18 @@ export function describeApi(dataset) {
     licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0/',
     attribution: 'The Fine Print by WyrdWerk (https://thefineprint.dev)',
     counts: { rating: count((p) => p.rating), category: count((p) => p.category) },
-    filters: { ...ENUMS, region: 'ISO 3166-1 alpha-2, EU or GLOBAL', ids: 'comma-separated provider ids', maxRetentionDays: 'integer' },
+    filters: {
+      ...ENUMS,
+      q: 'case-insensitive text search across id, name, surface, category, and aliases',
+      region: 'ISO 3166-1 alpha-2, EU or GLOBAL',
+      ids: 'comma-separated provider ids',
+      maxRetentionDays: 'integer',
+    },
     vocabularies: VOCAB,
     endpoints: {
       list: `${API_BASE}/providers`,
       provider: `${API_BASE}/providers/{id}`,
+      dossier: `${API_BASE}/providers/{id}/dossier`,
       meta: `${API_BASE}/meta`,
       openapi: `${API_BASE}/openapi.json`,
       search: '/api/search?q=',

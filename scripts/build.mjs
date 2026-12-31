@@ -113,6 +113,11 @@ for (const file of ['compare.html', 'api-docs.html']) {
 
 // Per-provider brief pages: dist/p/{id}.html, served at /p/{id}.
 const dossiers = loadDossiers(root);
+const apiDossiersDir = path.join(dist, 'api', 'v1', 'dossiers');
+fs.mkdirSync(apiDossiersDir, { recursive: true });
+for (const [id, dossier] of dossiers) {
+  fs.writeFileSync(path.join(apiDossiersDir, `${id}.json`), JSON.stringify(dossier, null, 2) + '\n');
+}
 const siblingsByName = new Map();
 const peersByCategory = new Map();
 for (const p of providers) {
