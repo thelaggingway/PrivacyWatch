@@ -282,7 +282,7 @@ curl "https://thefineprint.dev/api/v1/meta"</code></pre>
   </ul>
 
   <h3><code>GET /api/v1/providers/{id}</code></h3>
-  <p>One full provider row, including <code>evidence[]</code> (source URL + verbatim quote + retrieval date), <code>incidents[]</code>, and compliance fields. IDs are stable and lowercase, e.g. <code>openai-api</code>, <code>anthropic-api</code>, <code>deepseek-api</code>.</p>
+  <p>One full provider row, including <code>evidence[]</code> (source URL + verbatim quote + retrieval date), <code>incidents[]</code>, and compliance fields. IDs are stable and lowercase, e.g. <code>openai-api</code>, <code>anthropic-api</code>, <code>deepseek-api</code>. Pass <code>?include=dossier</code> to embed the structured deep dossier under <code>data.dossier</code>.</p>
   <p>Example response (<code>anthropic-api</code>, trimmed):</p>
 <pre><code>{
   "meta": { "version": "1.13.0", "lastUpdated": "2026-09-30", "license": "CC-BY-SA-4.0" },
@@ -313,8 +313,17 @@ curl "https://thefineprint.dev/api/v1/meta"</code></pre>
 }</code></pre>
   <p><strong>Errors:</strong></p>
   <ul>
+    <li><code>400</code> — invalid <code>include</code> value (only <code>dossier</code> is allowed).</li>
     <li><code>404</code> — <code>{"error": "unknown provider id \"&hellip;\""}</code>. Valid IDs are listed by <code>/api/v1/providers</code> and <code>/providers.json</code>.</li>
-    <li><code>502</code> — <code>{"error": "dataset unavailable"}</code></li>
+    <li><code>502</code> — <code>{"error": "dataset unavailable"}</code> or <code>{"error": "dossier unavailable"}</code></li>
+  </ul>
+
+  <h3><code>GET /api/v1/providers/{id}/dossier</code></h3>
+  <p>The structured deep dossier for one provider surface: <code>summary</code>, <code>keyPoints</code>, <code>tierMatrix</code>, <code>contractGaps</code>, <code>subprocessors</code>, <code>corporate</code>, <code>policyChanges</code>, and <code>trackedSources</code>.</p>
+  <p><strong>Errors:</strong></p>
+  <ul>
+    <li><code>404</code> — unknown provider ID or no dossier available.</li>
+    <li><code>502</code> — <code>{"error": "dataset unavailable"}</code> or <code>{"error": "dossier unavailable"}</code></li>
   </ul>
 
   <h3><code>GET /api/v1/meta</code></h3>
@@ -345,6 +354,7 @@ curl "https://thefineprint.dev/api/v1/meta"</code></pre>
   "endpoints": {
     "list": "/api/v1/providers",
     "provider": "/api/v1/providers/{id}",
+    "dossier": "/api/v1/providers/{id}/dossier",
     "meta": "/api/v1/meta",
     "openapi": "/api/v1/openapi.json",
     "search": "/api/search?q=",
@@ -358,7 +368,7 @@ curl "https://thefineprint.dev/api/v1/meta"</code></pre>
 
   <h3><code>GET /api/search?q=</code></h3>
   <p>Semantic search over the archived policy corpus (privacy policies, ToS, DPAs behind the dataset). Returns the top matching text chunks with source URLs and provider IDs. Not a provider filter — it searches documents, not the structured fields.</p>
-  <p><strong>Parameters:</strong> <code>q</code> (required, free text, max 512 chars), <code>k</code> (optional, results 1&ndash;25, default 8).</p>
+  <p><strong>Parameters:</strong> <code>q</code> (required, free text, max 512 chars), <code>k</code> (optional, results 1&ndash;25, default 8), <code>provider</code> (optional, comma-separated or repeated provider IDs to scope results). CORS-enabled (<code>Access-Control-Allow-Origin: *</code>).</p>
   <p>Example response (<code>?q=zero+data+retention</code>, illustrative and trimmed):</p>
 <pre><code>{
   "query": "zero data retention",
@@ -395,6 +405,11 @@ curl "https://thefineprint.dev/api/v1/meta"</code></pre>
       <tr><td>training</td><td><code>training.default</code></td><td><code>off</code>, <code>on</code>, <code>permitted</code>, <code>opt-in</code>, <code>tier-dependent</code>, <code>silent</code>, <code>conflicting</code></td></tr>
       <tr><td>zdr</td><td><code>zdr.access</code></td><td><code>default</code>, <code>self-serve</code>, <code>approval</code>, <code>enterprise</code>, <code>none</code>, <code>silent</code></td></tr>
       <tr><td>retention</td><td><code>retention.kind</code></td><td><code>none</code>, <code>transient</code>, <code>fixed</code>, <code>until-deleted</code>, <code>indefinite</code>, <code>variable</code>, <code>silent</code></td></tr>
+      <tr><td>dpa</td><td><code>compliance.dpa</code></td><td><code>public</code>, <code>on-request</code>, <code>enterprise</code>, <code>none</code>, <code>silent</code></td></tr>
+      <tr><td>soc2</td><td><code>compliance.soc2</code></td><td><code>type1</code>, <code>type2</code>, <code>none</code>, <code>silent</code></td></tr>
+      <tr><td>hipaaBaa</td><td><code>compliance.hipaaBaa</code></td><td><code>available</code>, <code>enterprise</code>, <code>none</code>, <code>silent</code></td></tr>
+      <tr><td>clientOnly</td><td><code>row.clientOnly</code></td><td><code>true</code>, <code>false</code></td></tr>
+      <tr><td>q</td><td><code>id</code>, <code>name</code>, <code>surface</code>, <code>categoryLabel</code>, <code>aliases</code></td><td>case-insensitive substring match</td></tr>
       <tr><td>region</td><td>value appears in <code>location.regions</code></td><td>ISO 3166-1 alpha-2 code (e.g. <code>US</code>, <code>DE</code>), <code>EU</code>, or <code>GLOBAL</code></td></tr>
       <tr><td>maxRetentionDays</td><td><code>retention.kind</code> is <code>fixed</code> <strong>and</strong> <code>retention.days &le; N</code></td><td>non-negative integer. Only <code>fixed</code> retention can match; <code>silent</code>, <code>indefinite</code>, etc. never do</td></tr>
       <tr><td>incident</td><td><code>row.incident</code></td><td><code>true</code>, <code>false</code></td></tr>
@@ -421,8 +436,9 @@ curl "https://thefineprint.dev/api/v1/meta"</code></pre>
       <tr><td>retention / retentionDays</td><td><code>retention.kind</code>; <code>retentionDays</code> is only set when kind is <code>fixed</code>, otherwise <code>null</code></td></tr>
       <tr><td>zdr</td><td><code>zdr.access</code>: whether a zero-data-retention option exists and what unlocks it</td></tr>
       <tr><td>regions</td><td><code>location.regions</code></td></tr>
+      <tr><td>compliance</td><td><code>{ dpa, soc2, hipaaBaa }</code> object (or <code>null</code>)</td></tr>
       <tr><td>sourceDate</td><td>When this row was last verified against the primary source</td></tr>
-      <tr><td>url</td><td>Path to the full row for this provider</td></tr>
+      <tr><td>url, dossierUrl, briefUrl, markdownUrl</td><td>Relative paths to the full JSON row, JSON dossier, HTML brief, and Markdown brief</td></tr>
     </tbody>
   </table>
 

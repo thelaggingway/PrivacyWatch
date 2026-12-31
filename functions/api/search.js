@@ -16,7 +16,13 @@ const MAX_TOP_K = 25;
 const MAX_QUERY_CHARS = 512;
 
 function json(data, status = 200) {
-  return new Response(JSON.stringify(data, null, 2), { status, headers: { 'content-type': 'application/json' } });
+  return new Response(JSON.stringify(data, null, 2), {
+    status,
+    headers: {
+      'content-type': 'application/json; charset=utf-8',
+      'access-control-allow-origin': '*',
+    },
+  });
 }
 
 function l2normalize(vec) {
@@ -50,6 +56,9 @@ export async function onRequestGet({ request, env }) {
     const params = new URL(request.url).searchParams;
     const q = (params.get('q') ?? '').trim().slice(0, 512);
     const k = Math.min(Math.max(parseInt(params.get('k') ?? String(DEFAULT_TOP_K), 10) || DEFAULT_TOP_K, 1), MAX_TOP_K);
+    const providerFilter = new Set(
+      params.getAll('provider').flatMap((v) => v.split(',')).map((v) => v.trim().toLowerCase()).filter(Boolean)
+    );
     if (!q) {
       bench.stage = 'missing-q';
       bench.totalMs = Math.round(performance.now() - t0);
@@ -81,9 +90,11 @@ export async function onRequestGet({ request, env }) {
 
     const scored = [];
     for (const r of rows) {
+      const providerIds = r.provider_id ? r.provider_id.split(',') : [];
+      if (providerFilter.size && !providerIds.some((id) => providerFilter.has(id.toLowerCase()))) continue;
       const vec = asVector(r.embedding, qv.length);
       if (!vec) continue; // malformed/corrupt row — skip, never pollute ordering
-      scored.push({ providerId: r.provider_id, url: r.url, text: r.text, score: dot(qv, vec) });
+      scored.push({ providerIds, url: r.url, text: r.text, score: dot(qv, vec) });
     }
     scored.sort((a, b) => b.score - a.score);
     bench.scanMs = Math.round(performance.now() - t0) - bench.embedMs;
@@ -93,9 +104,10 @@ export async function onRequestGet({ request, env }) {
     return json({
       bench,
       query: q,
+      ...(providerFilter.size ? { providers: [...providerFilter] } : {}),
       count: scored.length,
       results: scored.slice(0, k).map((s) => ({
-        providerIds: s.providerId ? s.providerId.split(',') : [],
+        providerIds: s.providerIds,
         url: s.url,
         score: Math.round(s.score * 1000) / 1000,
         snippet: s.text.slice(0, 400),

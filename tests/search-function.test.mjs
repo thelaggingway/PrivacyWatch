@@ -147,3 +147,19 @@ test('q is truncated to 512 chars before embedding and in the echoed query', asy
   assert.equal(aiCalls.length, 1);
   assert.equal(aiCalls[0].text[0].length, 512, 'the embedding model receives the truncated query');
 });
+
+test('search responses include CORS header and support optional provider filter', async () => {
+  const chunks = [
+    { provider_id: 'openai-api', url: 'https://openai.example/terms', text: 'training off by default', embedding: new Uint8Array(new Float32Array(vecFor('training')).buffer) },
+    { provider_id: 'instabox', url: 'https://instabox.example/dpa', text: 'training off for sandboxes', embedding: new Uint8Array(new Float32Array(vecFor('training')).buffer) },
+    { provider_id: 'cursor-privacy-on,cursor-privacy-off', url: 'https://cursor.example/privacy', text: 'training toggle', embedding: new Uint8Array(new Float32Array(vecFor('training')).buffer) },
+  ];
+  const { env } = makeEnv({ chunks });
+  const res = await onRequestGet({ request: request('https://site.example/api/search?q=training&provider=instabox,cursor-privacy-on'), env });
+  assert.equal(res.status, 200);
+  assert.equal(res.headers.get('access-control-allow-origin'), '*');
+  const body = await res.json();
+  assert.deepEqual(body.providers, ['instabox', 'cursor-privacy-on']);
+  assert.equal(body.count, 2);
+  assert.ok(body.results.every((r) => r.providerIds.includes('instabox') || r.providerIds.includes('cursor-privacy-on')));
+});
