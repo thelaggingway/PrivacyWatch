@@ -3,6 +3,13 @@
 All policy changes, new providers, and corrections are logged here.
 Format: `[YYYY-MM-DD] Provider — what changed — source`
 
+## v1.45.0 — 2026-12-31
+
+Added **Executor** (`executor.sh`, Useful Software Company) as two surfaces — **Executor Cloud** under `Gateways` and **Executor Local & Self-Hosted** under `Apps & Agents` — because hosted Cloud and local/self-hosted deployments handle workspace data differently.
+
+- **Executor — Cloud (MCP Gateway) — Caution.** Hosted MCP gateway and tool-execution plane connecting third-party accounts, secrets, workflows, and webhooks. Although the homepage states Executor runs no AI and the [December 16, 2026 Privacy Policy](https://executor.sh/privacy) explicitly bars training generalized AI/ML models on Google Workspace API data, neither the Privacy Policy nor the [April 14, 2026 Terms of Service](https://executor.sh/terms) states a general no-training rule for non-Google Customer Content. Retention is open-ended ("as long as reasonably necessary" with limited post-deletion backup/log retention), there is no documented ZDR, signed-in Cloud dashboard pages run account-linked session replay (excluding credential/secret/connection pages), and no public DPA, SOC 2, or HIPAA BAA is published.
+- **Executor — Local & Self-Hosted (Desktop / CLI / Docker) — Clean (`clientOnly: true`).** Rated in isolation assuming upstream connected services and model providers enforce ZDR. Per [Where to run Executor](https://executor.sh/docs/where-to-run), Local Desktop/CLI (`~/.executor/v2/cli` on `127.0.0.1:4312`) and Docker Self-Host (`/app/data/product`) keep accounts, secrets, and embedded PGlite databases on your own machine or container with OS credential store / `0600` `keys.json` and a bundled local tracing collector. Signing in to Executor Cloud switches to `executor-cloud`.
+
 ## v1.44.0 — 2026-12-31
 
 Added a new **Sandboxes** category (`sandboxes`) with five cloud AI-agent sandbox providers researched from primary legal, DPA, subprocessor, and security documents via Bloodrunner.

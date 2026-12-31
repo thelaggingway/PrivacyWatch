@@ -1,7 +1,7 @@
 {
   "meta": {
     "lastUpdated": "2026-12-31",
-    "version": "1.44.0",
+    "version": "1.45.0",
     "description": "The Fine Print — LLM data privacy, retention, and model training tracker",
     "maintainer": "WyrdWerk (github.com/thelaggingway/PrivacyWatch)",
     "license": "CC-BY-4.0",
@@ -17639,6 +17639,180 @@
           "retrieved": "2026-12-31"
         }
       ]
+    },
+    {
+      "id": "executor-cloud",
+      "name": "Executor",
+      "surface": "Cloud (MCP Gateway)",
+      "surfaceType": "api",
+      "category": "gateways",
+      "categoryLabel": "Gateways",
+      "aliases": [
+        "executor.sh",
+        "Executor Cloud",
+        "Useful Software Company"
+      ],
+      "rating": "caution",
+      "incident": false,
+      "training": {
+        "label": "Google Workspace barred; general content unstated",
+        "detail": "Executor says on its homepage that it \"runs no AI\", and its Privacy Policy explicitly bars using Google Workspace API data to train generalized AI or ML models. However, neither the Terms of Service nor the Privacy Policy states a general no-training guarantee for non-Google Customer Content or tool-call payloads routed through Executor Cloud.",
+        "default": "silent",
+        "optOut": "silent"
+      },
+      "retention": {
+        "label": "As long as reasonably necessary (no fixed window)",
+        "detail": "Executor Cloud stores account records, encrypted credentials/secrets, workspace configuration, execution usage counters, operational logs/traces, and signed-in dashboard session replay. The Privacy Policy retains information \"as long as reasonably necessary\" and notes data may remain in backups or logs for a limited period after deletion, with no numeric deletion window.",
+        "kind": "indefinite"
+      },
+      "zdr": {
+        "label": "No documented ZDR",
+        "detail": "No zero-data-retention option is documented for Executor Cloud. Hosted workspaces persist encrypted account records in product PostgreSQL, OAuth tokens, tool catalogs, operational traces/logs, and signed-in dashboard session replay (which masks form inputs and excludes credential/secret/connection pages).",
+        "status": "none",
+        "access": "none"
+      },
+      "location": {
+        "label": "US (San Francisco HQ) + global cloud infrastructure",
+        "flag": "🌐",
+        "detail": "Operated by Useful Software Company in San Francisco, CA. Hosted infrastructure includes WorkOS, Autumn, Axiom, Sentry, Cloudflare, and PlanetScale. The Privacy Policy states that Executor and its service providers may process information in countries other than your own, without pinning exact compute or database regions.",
+        "regions": [
+          "GLOBAL",
+          "US"
+        ]
+      },
+      "compliance": {
+        "dpa": "silent",
+        "soc2": "silent",
+        "hipaaBaa": "silent"
+      },
+      "incidents": [],
+      "evidence": [
+        {
+          "field": "training",
+          "url": "https://executor.sh/privacy",
+          "quote": "We do not use Google Workspace API data for advertising or to train generalized artificial-intelligence or machine-learning models.",
+          "retrieved": "2026-12-31"
+        },
+        {
+          "field": "retention",
+          "url": "https://executor.sh/privacy",
+          "quote": "We retain information for as long as reasonably necessary to provide the Services, maintain your account and organization, meet contractual commitments, resolve disputes, enforce agreements, and comply with legal obligations.",
+          "retrieved": "2026-12-31"
+        },
+        {
+          "field": "zdr",
+          "url": "https://executor.sh/privacy",
+          "quote": "Some data may remain in backups or logs for a limited period after deletion.",
+          "retrieved": "2026-12-31"
+        },
+        {
+          "field": "location",
+          "url": "https://executor.sh/privacy",
+          "quote": "We and our service providers may process information in countries other than your own. Where required, we use appropriate safeguards for cross-border transfers.",
+          "retrieved": "2026-12-31"
+        },
+        {
+          "field": "compliance",
+          "url": "https://executor.sh/privacy",
+          "retrieved": "2026-12-31"
+        }
+      ],
+      "sourceUrl": "https://executor.sh/terms",
+      "privacyUrl": "https://executor.sh/privacy",
+      "relatedUrls": [
+        "https://executor.sh/docs/where-to-run",
+        "https://github.com/UsefulSoftwareCo/executor"
+      ],
+      "sourceDate": "2026-12-31",
+      "notes": "MCP and tool-call gateway (no built-in LLM inference). Signed-in Executor Cloud dashboard pages use account-linked session replay (masking form inputs and excluding credential/secret/connection pages). Local Desktop, CLI, and Docker self-hosted modes are rated separately under executor-local."
+    },
+    {
+      "id": "executor-local",
+      "name": "Executor",
+      "surface": "Local & Self-Hosted (Desktop / CLI / Docker)",
+      "surfaceType": "consumer",
+      "clientOnly": true,
+      "category": "apps",
+      "categoryLabel": "Apps & Agents",
+      "aliases": [
+        "executor.sh",
+        "Executor Desktop",
+        "Executor CLI",
+        "Executor Self-Host"
+      ],
+      "rating": "clean",
+      "incident": false,
+      "training": {
+        "label": "Off at Useful Software Co. (runs locally)",
+        "detail": "In Local (Desktop/CLI) and Self-Hosted Docker modes, Executor runs on your own machine or infrastructure without routing workspace data through Executor Cloud, and Executor states it runs no AI. Connected third-party services and your chosen LLM agent govern their own training policies.",
+        "default": "off",
+        "optOut": "not-needed"
+      },
+      "retention": {
+        "label": "Local disk / your Docker volume only",
+        "detail": "Accounts, secrets, and runtime data live locally under EXECUTOR_DATA_DIR (default ~/.executor/v2/cli with embedded PGlite and OS credential store or 0600 keys.json) or on your self-hosted Docker volume (/app/data/product). Tracing uses a bundled local collector with optional OTLP export; product analytics are configurable separately.",
+        "kind": "none"
+      },
+      "zdr": {
+        "label": "Yes — local / self-hosted (vendor ZDR)",
+        "detail": "When running locally or self-hosted without signing in to Executor Cloud, workspace content and tool-call payloads stay on your machine or infrastructure and do not reach Useful Software Company servers. Upstream connected services and model providers govern their own retention.",
+        "status": "full",
+        "access": "default"
+      },
+      "location": {
+        "label": "Your machine or self-hosted infrastructure",
+        "flag": "🌐",
+        "detail": "Runs locally on http://127.0.0.1:4312/mcp (Desktop/CLI) or in your own Docker container. Data location depends on where you run Executor and which third-party integrations or model providers you connect.",
+        "regions": [
+          "GLOBAL"
+        ]
+      },
+      "compliance": {
+        "dpa": "silent",
+        "soc2": "silent",
+        "hipaaBaa": "silent"
+      },
+      "incidents": [],
+      "evidence": [
+        {
+          "field": "training",
+          "url": "https://executor.sh/",
+          "quote": "Is it an agent?: No. Executor runs no AI. It extends the agent you already use, through one MCP server.",
+          "retrieved": "2026-12-31"
+        },
+        {
+          "field": "retention",
+          "url": "https://executor.sh/privacy",
+          "quote": "If you use the local desktop or CLI product without connecting to Executor Cloud, much of your configuration may remain on your device.",
+          "retrieved": "2026-12-31"
+        },
+        {
+          "field": "zdr",
+          "url": "https://executor.sh/docs/where-to-run",
+          "quote": "Choose Cloud for a hosted team workspace with nothing to deploy, Desktop or CLI to keep workspace data on your own machine, or Self-host to run a multi-user container with a persistent data volume.",
+          "retrieved": "2026-12-31"
+        },
+        {
+          "field": "location",
+          "url": "https://executor.sh/docs/where-to-run",
+          "quote": "Choose Run locally to start the local server on http://127.0.0.1:4312 (default port) and store workspace data on your computer.",
+          "retrieved": "2026-12-31"
+        },
+        {
+          "field": "compliance",
+          "url": "https://executor.sh/privacy",
+          "retrieved": "2026-12-31"
+        }
+      ],
+      "sourceUrl": "https://executor.sh/docs/where-to-run",
+      "privacyUrl": "https://executor.sh/privacy",
+      "relatedUrls": [
+        "https://executor.sh/docs/run/cli/background-server",
+        "https://executor.sh/docs/run/self-host",
+        "https://github.com/UsefulSoftwareCo/executor"
+      ],
+      "sourceDate": "2026-12-31",
+      "notes": "Client-only rating assumes upstream connected services and model providers have ZDR enabled. Signing in to Executor Cloud from Desktop or CLI switches to the hosted Executor Cloud privacy profile (executor-cloud)."
     }
   ]
 }

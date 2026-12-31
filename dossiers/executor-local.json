@@ -1,0 +1,93 @@
+{
+  "providerId": "executor-local",
+  "lastUpdated": "2026-12-31",
+  "summary": "Executor Local & Self-Hosted covers the open-source Executor Desktop app (Run locally mode), the local CLI (`executor`), and self-hosted Docker deployments. Rated in isolation as a client/self-hosted gateway (`clientOnly: true`), it earns a Clean rating. Workspace accounts, secrets, source code, and embedded PGlite databases live strictly on the user’s machine (`~/.executor/v2/cli`, using the OS credential store or `0600` `keys.json`) or in the operator’s own Docker volume (`/app/data/product`), and the local MCP server listens on `http://127.0.0.1:4312/mcp`. Tracing uses a bundled local collector with optional OTLP export, and product analytics are configurable separately. Connected third-party APIs and your chosen LLM agent govern their own retention and training policies, and signing in to Executor Cloud switches to the hosted Cloud privacy profile (`executor-cloud`).",
+  "keyPoints": [
+    "Local Desktop/CLI and Docker Self-Host keep accounts, secrets, and embedded PGlite data on your own machine or mounted volume.",
+    "Listens locally on http://127.0.0.1:4312/mcp (or your own Docker origin) and runs no AI models of its own.",
+    "Uses OS credential store (fallback: 0600 keys.json) and a bundled local tracing collector with optional OTLP export.",
+    "Client-only rating assumes upstream connected services and LLM providers enforce ZDR; signing in to Cloud switches to executor-cloud."
+  ],
+  "corporate": {
+    "entity": "Useful Software Company (open-source maintainer of Executor)",
+    "jurisdiction": "United States (California); San Francisco headquarters",
+    "governingLaw": "Laws of the State of California (Terms of Service)",
+    "privacyContact": "rhys@executor.sh"
+  },
+  "sources": [
+    {
+      "title": "Where to run Executor",
+      "url": "https://executor.sh/docs/where-to-run",
+      "role": "other",
+      "fetchMethod": "html",
+      "retrieved": "2026-12-31",
+      "status": "active",
+      "notes": "Documents local storage paths, OS credential store / 0600 keys.json, Docker /app/data/product volume, and bundled local tracing collector."
+    },
+    {
+      "title": "Background server and key storage",
+      "url": "https://executor.sh/docs/run/cli/background-server",
+      "role": "other",
+      "fetchMethod": "html",
+      "retrieved": "2026-12-31",
+      "status": "active",
+      "notes": "Details local background server on 127.0.0.1:4312, managed API key rotation, and ~/.executor/v2/cli files."
+    },
+    {
+      "title": "Self-host with Docker",
+      "url": "https://executor.sh/docs/run/self-host",
+      "role": "other",
+      "fetchMethod": "html",
+      "retrieved": "2026-12-31",
+      "status": "active",
+      "notes": "Self-hosted Docker deployment docs with persistent data volume and optional OIDC SSO."
+    },
+    {
+      "title": "Executor Privacy Policy",
+      "url": "https://executor.sh/privacy",
+      "role": "privacy",
+      "fetchMethod": "html",
+      "effectiveDate": "2026-12-16",
+      "retrieved": "2026-12-31",
+      "status": "active",
+      "notes": "Confirms local desktop/CLI configuration remains on device when not connected to Executor Cloud."
+    },
+    {
+      "title": "Executor Homepage",
+      "url": "https://executor.sh/",
+      "role": "faq",
+      "fetchMethod": "html",
+      "retrieved": "2026-12-31",
+      "status": "active",
+      "notes": "Confirms Executor runs no AI and links to the open-source GitHub repository."
+    }
+  ],
+  "matrix": [
+    {
+      "label": "Desktop App (Run locally) & Local CLI",
+      "processor": "Your local machine (127.0.0.1:4312)",
+      "training": "Off at Useful Software Co. (local only)",
+      "retention": "Local disk (~/.executor/v2/cli, embedded PGlite) until you delete it",
+      "zdr": "Yes — vendor ZDR (local only; upstream services govern their own retention)",
+      "notes": "Uses OS credential store with 0600 keys.json fallback and bundled local tracing collector.",
+      "sourceUrl": "https://executor.sh/docs/where-to-run"
+    },
+    {
+      "label": "Self-Hosted Docker",
+      "processor": "Your own infrastructure",
+      "training": "Off at Useful Software Co. (self-hosted)",
+      "retention": "Your mounted Docker volume (/app/data/product) until you delete it",
+      "zdr": "Yes — vendor ZDR (self-hosted; upstream services govern their own retention)",
+      "notes": "Supports multi-user organizations and optional OIDC SSO without Executor Cloud.",
+      "sourceUrl": "https://executor.sh/docs/run/self-host"
+    }
+  ],
+  "contractGaps": [
+    {
+      "topic": "Upstream connected services and agents remain outside Executor control",
+      "severity": "carve-out",
+      "summary": "Running Executor locally keeps tool catalogs, secrets, and local state off Useful Software Company servers, but every third-party API, MCP server, and AI agent you connect applies its own retention and training terms.",
+      "contractSource": "https://executor.sh/docs/where-to-run"
+    }
+  ]
+}
