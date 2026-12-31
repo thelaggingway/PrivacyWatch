@@ -18,6 +18,24 @@ For configurable local/BYOK coding tools and apps (such as Pi, Aider, Goose, Ope
 
 - Set `"clientOnly": true` on the row and rate the **client itself in isolation, assuming upstream ZDR is enabled**, with an explicit disclaimer in `notes`. Never invent a `provider-dependent` rating.
 - **Local history on the user's own machine does not disqualify a tool from Clean / ZDR.** Only vendor-side or hosted retention of prompts, code, files, or replies counts against ZDR. Distinguish user-owned local storage and content-free telemetry from vendor content retention.
+- **Document optional content-sharing toggles separately** (sync, traces, evaluation sharing) so they do not get conflated with the default BYOK `Clean` path.
+
+## Gateway / multi-provider router rules (v1.43.0+)
+
+- Classify multi-provider routers under `gateways` (and self-hosted GPU inference under `inference`), judging by actual data-handling architecture rather than product branding or stale "local-first / no server" FAQs.
+- `training.default` reflects the router's own use; record upstream routing details in `dossiers/<id>.json` under `relays[]` instead of folding opaque upstream policies into the router's base promise.
+- Do not treat a list of upstream routed model providers as contractual subprocessors without primary verification, and distinguish "never retained for training" from "never retained for any purpose."
+- Router-side ZDR is partial when endpoint selection, failover, or plugins can bypass it.
+
+## Five-layer evidence separation and common traps
+
+Separate five layers of evidence and preserve discrepancies in the dossier rather than promoting marketing claims into contractual guarantees: (1) marketing/landing pages, (2) privacy policies, (3) binding Terms/DPA, (4) optional workspace/app toggles, and (5) upstream provider policies.
+
+Watch for these recurring traps:
+- **Interactive preview UI vs. live controls:** Check for disclaimers such as "Interactive preview only. Workspace settings are not changed."
+- **Analytics or link expiry ≠ content deletion:** Website analytics retention (e.g., 90 days) is not prompt retention, and expiring signed download URLs do not prove underlying assets were deleted.
+- **Sign-in gated docs (`/cloud/dpa`, Trust Center):** Record as undisclosed/unverified rather than claiming the provider lacks them.
+- **Commercial confidentiality carve-outs:** Flag ToS clauses barring "confidential" or "specially regulated" data without a separate written agreement, as they undercut advertised ZDR for business use.
 
 ## Rating precedents
 
