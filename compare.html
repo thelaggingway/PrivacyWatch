@@ -83,6 +83,31 @@
     .header-meta a:hover { color: var(--accent); }
     .header-meta a[aria-current="page"] { color: var(--text-primary); font-weight: 600; text-decoration: underline 2px var(--accent); text-underline-offset: 8px; }
     #lastUpdated { font-family: var(--font-mono); font-size: 11px; text-transform: uppercase; letter-spacing: .06em; color: var(--text-muted); }
+    .global-search { position: relative; display: flex; align-items: center; }
+    .global-search-box { display: flex; align-items: center; border: 1px solid var(--border); border-radius: var(--radius); background: var(--input-bg, var(--bg)); overflow: hidden; transition: border-color .15s; }
+    .global-search-box:focus-within { border-color: var(--accent); box-shadow: 0 0 0 2px var(--accent-faint, rgba(29,78,137,.12)); }
+    .global-search-input { width: 176px; padding: 6px 8px 6px 10px; border: 0; background: transparent; color: var(--text-primary); font: inherit; font-size: 13.5px; outline: none; transition: width .15s; }
+    .global-search-input:focus { width: 224px; }
+    .global-search-input::placeholder { color: var(--text-muted); }
+    .global-search-btn { display: inline-flex; align-items: center; justify-content: center; width: 32px; height: 32px; border: 0; border-left: 1px solid var(--border); background: transparent; color: var(--text-secondary); cursor: pointer; flex: none; }
+    .global-search-btn:hover { color: var(--accent); background: var(--surface-hover, rgba(0,0,0,.04)); }
+    .global-search-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+    .global-search-results { position: absolute; top: calc(100% + 6px); right: 0; width: min(440px, calc(100vw - 24px)); max-height: 70vh; overflow-y: auto; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); box-shadow: 0 12px 32px rgba(0,0,0,.14); z-index: 200; }
+    .global-search-results[hidden] { display: none; }
+    .gs-item { display: flex; flex-direction: column; gap: 3px; padding: 9px 12px; text-decoration: none; color: var(--text-primary); border-bottom: 1px solid var(--border-light, var(--border)); }
+    .gs-item:hover, .gs-item.is-active { background: var(--surface-hover, rgba(0,0,0,.04)); color: var(--text-primary); }
+    .gs-row { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; }
+    .gs-title { font-size: 13.5px; min-width: 0; }
+    .gs-title strong { font-weight: 600; color: var(--text-primary); }
+    .gs-surface { color: var(--text-secondary); font-size: 12.5px; }
+    .gs-meta { display: inline-flex; align-items: center; gap: 6px; flex: none; }
+    .gs-cat { font-family: var(--font-mono); font-size: 10px; text-transform: uppercase; letter-spacing: .05em; color: var(--text-muted); }
+    .gs-item .badge { display: inline-flex; align-items: center; padding: 1px 6px; border-radius: var(--radius); border: 1px solid currentColor; font-family: var(--font-mono); font-size: 10px; font-weight: 600; text-transform: uppercase; letter-spacing: .06em; line-height: 1.5; }
+    .gs-item .badge-clean { color: var(--clean-text); } .gs-item .badge-guarded { color: var(--guarded-text); } .gs-item .badge-caution { color: var(--caution-text); } .gs-item .badge-high-risk { color: var(--high-risk-text); } .gs-item .badge-unverified { color: var(--unverified-text); }
+    .gs-snip { font-size: 12px; color: var(--text-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .gs-footer { font-size: 12.5px; font-weight: 600; color: var(--accent); border-bottom: 0; background: var(--bg); }
+    .gs-footer:hover, .gs-footer.is-active { color: var(--accent); }
+    .gs-empty { padding: 12px; font-size: 13px; color: var(--text-secondary); border-bottom: 1px solid var(--border); }
     .theme-toggle {
       display: inline-flex; align-items: center; justify-content: center;
       flex: 0 0 34px; width: 34px; height: 34px; min-width: 34px;
@@ -293,11 +318,22 @@
       #mainTable col:nth-child(2) { width: 185px !important; }
       #mainTable col:nth-child(4) { width: 112px !important; }
     }
+    @media (max-width: 960px) {
+      .global-search-input { width: 136px; }
+      .global-search-input:focus { width: 168px; }
+    }
     @media (max-width: 768px) {
-      .header-inner { padding: 0 18px; height: 56px; gap: 12px; }
-      .logo-wordmark { font-size: 20px; }
-      .header-meta { gap: 12px; }
+      .header-inner { padding: 10px 18px; height: auto; flex-wrap: wrap; gap: 8px 12px; }
+      .logo { order: 1; margin-right: auto; }
+      .logo-wordmark { font-size: 20px; white-space: nowrap; }
+      .header-meta { display: contents; }
+      .header-meta > a, .header-meta > .theme-toggle { order: 2; }
       #lastUpdated, .header-meta .gh { display: none; }
+      .global-search { order: 3; flex: 1 0 100%; width: 100%; }
+      .global-search-box { width: 100%; }
+      .global-search-input, .global-search-input:focus { flex: 1 1 auto; width: auto; font-size: 14px; padding: 7px 8px 7px 10px; }
+      .global-search-btn { width: 34px; height: 34px; }
+      .global-search-results { left: 0; right: 0; width: 100%; }
       .hero, .toolbar, .table-wrap, .legend, .results-bar { padding-left: 18px; padding-right: 18px; }
       .hero h1 { font-size: 34px; }
       .toolbar { padding-block: 8px; gap: 8px; }
@@ -334,6 +370,15 @@
     <a href="/" class="logo"><span class="logo-wordmark">The Fine <span>Print</span></span></a>
     <div class="header-meta">
       <span id="lastUpdated">Updated Sep 30, 2026</span>
+      <form class="global-search" role="search" action="/" method="get">
+        <div class="global-search-box">
+          <input type="search" name="q" class="global-search-input" placeholder="Search directory…" autocomplete="off" spellcheck="false" aria-label="Search directory" aria-expanded="false" aria-autocomplete="list" />
+          <button type="submit" class="global-search-btn" aria-label="Search" title="Search directory">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+          </button>
+        </div>
+        <div class="global-search-results" role="listbox" aria-label="Directory matches" hidden></div>
+      </form>
       <a href="/">Directory</a>
       <a href="/compare" aria-current="page">Compare</a>
       <a href="/api-docs">API</a>
@@ -992,5 +1037,6 @@ async function init() {
 
 init();
 </script>
+<script src="/assets/search.js" defer></script>
 </body>
 </html>

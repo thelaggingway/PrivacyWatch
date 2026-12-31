@@ -1,7 +1,7 @@
 {
   "meta": {
     "lastUpdated": "2026-12-31",
-    "version": "1.45.0",
+    "version": "1.45.1",
     "description": "The Fine Print — LLM data privacy, retention, and model training tracker",
     "maintainer": "WyrdWerk (github.com/thelaggingway/PrivacyWatch)",
     "license": "CC-BY-4.0",
@@ -5359,7 +5359,7 @@
       "incident": false,
       "training": {
         "label": "Default not published; opt-out available",
-        "detail": "The docs sentence 'API data isn't used for model training' is no longer live (the page now redirects to the ZDR guide). The DPA §2.3 authorises Mistral to train as controller 'unless Customer is or has opted-out of training', and the Commercial Terms make training depend on whether each product is opt-in or opt-out by default, without saying which class the API is in. The Admin panel has an API/Studio opt-out toggle, separate from the Vibe (formerly Le Chat) toggle. Labs and Public Preview models train regardless of opt-out or ZDR, and Feedback is always usable.",
+        "detail": "The docs sentence 'API data isn't used for model training' is no longer live (the page now redirects to the ZDR guide). The DPA §2.3 authorises Mistral to train as controller 'unless Customer is or has opted-out of training', and the Commercial Terms make training depend on whether each product is opt-in or opt-out by default, without saying which class the API is in. The Admin panel has an API/Studio opt-out toggle, separate from the Vibe (formerly Le Chat) toggle. Under Commercial Terms §4.3, Labs and Public Preview models (including Mistral 5 Flash and Mistral 5 Nano, released in Public Preview on 2026-12-17) train regardless of opt-out or ZDR, and Feedback is always usable.",
         "default": "tier-dependent",
         "optOut": "setting"
       },
@@ -5371,7 +5371,7 @@
       },
       "zdr": {
         "label": "Yes — request and approval required",
-        "detail": "ZDR is available on pay-as-you-go for supported stateless API calls (ten named endpoints) on request; Mistral reviews and may approve or deny. Agents, Batch, Files, Conversations, Libraries, Observability, Vibe Work and Labs/Public Preview models are excluded.",
+        "detail": "ZDR is available on pay-as-you-go for supported stateless API calls (twelve named endpoints, including /v1/responses and /v1/responses/input_tokens) on request; Mistral reviews and may approve or deny. Agents, Batch, Files, Conversations, Libraries, Observability, Vibe Work, and Labs or Public Preview models (such as Mistral 5 Flash and Mistral 5 Nano) are excluded.",
         "status": "full",
         "access": "approval"
       },
@@ -5387,8 +5387,8 @@
       },
       "sourceUrl": "https://legal.mistral.ai/terms/commercial-terms-of-service",
       "privacyUrl": "https://legal.mistral.ai/terms/privacy-policy",
-      "sourceDate": "2026-12-10",
-      "notes": "Re-verified 2026-12-10. Downgraded Clean -> Caution on opacity: the live documents no longer state that API data is not trained on, the DPA permits training unless the customer opts out, and no document says whether the API is opt-in or opt-out by default. Le Chat is now Vibe and Mistral Code is Vibe Code; the consumer Vibe terms exclude Studio and the API, and the two opt-out toggles are separate. Public DPA with 26 subprocessors and a 10-day objection window.",
+      "sourceDate": "2026-12-31",
+      "notes": "Re-verified 2026-12-31. Caution on opacity and preview carve-outs: the live documents no longer state that API data is not trained on, the DPA permits training unless the customer opts out, and no document says whether the API is opt-in or opt-out by default. Commercial Terms §4.3 and the ZDR guide exclude Labs and Public Preview models (including Mistral 5 Flash and Mistral 5 Nano) from both training opt-out and ZDR, though the Help Center opt-out article omits that exception. Le Chat is now Vibe and Mistral Code is Vibe Code; the consumer Vibe terms exclude Studio and the API, and the two opt-out toggles are separate. Public DPA with 26 subprocessors and a 10-day objection window.",
       "compliance": {
         "dpa": "public"
       },
@@ -5428,7 +5428,13 @@
           "field": "training",
           "url": "https://legal.mistral.ai/terms/commercial-terms-of-service",
           "quote": "the opt-out preferences you selected for other Mistral AI Products (including through zero data retention) does not apply to Labs or Preview Models",
-          "retrieved": "2026-12-10"
+          "retrieved": "2026-12-31"
+        },
+        {
+          "field": "training",
+          "url": "https://docs.mistral.ai/resources/release-notes/2026-12-17-mistral-5-nano-and-flash-public-preview",
+          "quote": "Mistral 5 Nano and Mistral 5 Flash are available in Public Preview on the Mistral API and as open-weight releases.",
+          "retrieved": "2026-12-31"
         },
         {
           "field": "retention",
@@ -5440,7 +5446,13 @@
           "field": "zdr",
           "url": "https://docs.mistral.ai/admin/monitor-comply/zero-data-retention",
           "quote": "ZDR is available on pay-as-you-go for supported stateless API calls.",
-          "retrieved": "2026-12-10"
+          "retrieved": "2026-12-31"
+        },
+        {
+          "field": "zdr",
+          "url": "https://docs.mistral.ai/admin/monitor-comply/zero-data-retention",
+          "quote": "ZDR applies to supported endpoints across models, except Labs and Public Preview models.",
+          "retrieved": "2026-12-31"
         },
         {
           "field": "location",
@@ -13802,7 +13814,7 @@
       "rating": "guarded",
       "training": {
         "label": "Off for normal client use",
-        "detail": "Default CLI telemetry excludes prompts, files and outputs. This does not establish a training policy for optional content traces or hosted inference.",
+        "detail": "Default CLI telemetry excludes prompts, files and outputs. This does not establish a training policy for optional content traces or hosted inference. When routing to Mistral's hosted API, Commercial Terms §4.3 overrides both account training opt-out and ZDR for Labs and Public Preview models (including Mistral 5 Flash and Mistral 5 Nano).",
         "default": "off"
       },
       "retention": {
@@ -13811,8 +13823,8 @@
         "kind": "none"
       },
       "zdr": {
-        "label": "Yes, with trace export off",
-        "detail": "Default usage reports exclude prompts, files and model outputs. Sessions are saved locally. Content tracing is off by default. Turning on enable_otel can send prompts, answers and tool calls to Mistral or a collector. Verify ZDR for auxiliary models too.",
+        "label": "Yes, if traces off & GA models",
+        "detail": "Default usage reports exclude prompts, files and model outputs, sessions are saved locally, and content tracing is off by default (enabling enable_otel can send prompts, answers and tool calls to Mistral or a collector). Mistral's ZDR guide specifies that Vibe CLI API calls follow the underlying API endpoint's ZDR rules, which exclude Labs and Public Preview models (such as Mistral 5 Flash and Mistral 5 Nano). Verify ZDR for main, vision, and utility routes and avoid Preview models if you rely on Mistral API ZDR.",
         "status": "partial",
         "access": "default"
       },
@@ -13823,8 +13835,8 @@
         "regions": []
       },
       "sourceUrl": "https://docs.mistral.ai/vibe/code/cli/configuration-reference.md",
-      "sourceDate": "2026-12-29",
-      "notes": "Check which providers handle your main, vision and utility models. Local session logs, anonymous usage metrics and optional content traces have separate controls.",
+      "sourceDate": "2026-12-31",
+      "notes": "Check which providers handle your main, vision and utility models. Local session logs, anonymous usage metrics and optional content traces have separate controls. On Mistral's hosted API, Vibe CLI inherits the underlying API endpoint's ZDR rules, which exclude Labs and Public Preview models (such as Mistral 5 Flash and Mistral 5 Nano) from both ZDR and training opt-out.",
       "evidence": [
         {
           "field": "training",
@@ -13909,6 +13921,24 @@
           "url": "https://docs.mistral.ai/vibe/code/cli/configuration-reference.md",
           "quote": "| `enable_otel` | boolean | `false` | Exports OpenTelemetry traces of each turn, with its prompts, answers, and tool calls.",
           "retrieved": "2026-12-29"
+        },
+        {
+          "field": "zdr",
+          "url": "https://docs.mistral.ai/admin/monitor-comply/zero-data-retention",
+          "quote": "If ZDR is enabled for your Organization on pay-as-you-go, Vibe CLI API calls follow the ZDR rules of the underlying API endpoint.",
+          "retrieved": "2026-12-31"
+        },
+        {
+          "field": "zdr",
+          "url": "https://docs.mistral.ai/admin/monitor-comply/zero-data-retention",
+          "quote": "ZDR applies to supported endpoints across models, except Labs and Public Preview models.",
+          "retrieved": "2026-12-31"
+        },
+        {
+          "field": "training",
+          "url": "https://legal.mistral.ai/terms/commercial-terms-of-service",
+          "quote": "the opt-out preferences you selected for other Mistral AI Products (including through zero data retention) does not apply to Labs or Preview Models",
+          "retrieved": "2026-12-31"
         }
       ],
       "clientOnly": true
@@ -13946,12 +13976,13 @@
       },
       "sourceUrl": "https://docs.mistral.ai/vibe/code/web/security",
       "privacyUrl": "https://legal.mistral.ai/terms/privacy-policy/?lang=en",
-      "sourceDate": "2026-12-29",
+      "sourceDate": "2026-12-31",
       "relatedUrls": [
         "https://docs.mistral.ai/vibe/code/web/sandbox-environment",
-        "https://docs.mistral.ai/vibe/code/web/github-repositories-permissions"
+        "https://docs.mistral.ai/vibe/code/web/github-repositories-permissions",
+        "https://docs.mistral.ai/vibe/code/web/limits-and-lifecycle"
       ],
-      "notes": "Caution: hosted session-activity retention varies by plan without a universal cap and personal data policy permits training subject to opt-out. Business processing is outside that policy's scope; consult the actual business terms rather than transferring API promises. Sandbox deletion does not delete GitHub commits/PRs or establish deletion of retained session activity. App permissions are the intersection of user permissions and App scopes; revoke repository/account authorization in GitHub. Geographic cloud region, business-specific training/retention, and web telemetry controls remain gaps.",
+      "notes": "Caution: hosted session-activity retention varies by plan without a universal cap and personal data policy permits training subject to opt-out. Business processing is outside that policy's scope; consult the actual business terms rather than transferring API promises. Per limits-and-lifecycle, Vibe Code Web sessions currently use Mistral Medium 3.5 (GA), so Mistral's Labs/Public Preview carve-out (e.g. Mistral 5 Flash/Nano) does not currently apply to hosted web sessions unless preview-model routing is added later. Sandbox deletion does not delete GitHub commits/PRs or establish deletion of retained session activity. App permissions are the intersection of user permissions and App scopes; revoke repository/account authorization in GitHub. Geographic cloud region, business-specific training/retention, and web telemetry controls remain gaps.",
       "evidence": [
         {
           "field": "training",

@@ -115,7 +115,7 @@
   "claude-code-commercial": ["direct","Approved coverage applies to eligible inference on Anthropic’s direct platform, not every enterprise feature."],
   "antigravity-personal": ["limited","The named third-party models are ineligible. This does not establish a rule for every route."],
   "antigravity-business": ["unstated","The business no-training commitment does not promise zero retention."],
-  "mistral-vibe-code": ["limited","Content tracing is off by default. Turning on enable_otel can send prompts, answers and tool calls to Mistral or a collector. Verify ZDR for auxiliary models too."],
+  "mistral-vibe-code": ["limited","Content tracing is off by default, but Vibe CLI inherits Mistral API ZDR rules, which exclude Labs and Public Preview models (e.g. Mistral 5 Flash/Nano). Verify auxiliary routes too."],
   "mistral-vibe-web": ["unstated","The web security guide does not promise immediate deletion of session activity."],
   "pi": ["direct","Local history does not affect ZDR. Use --no-session only if you also want to skip local session storage. Bug reports, sharing and connected services are separate."],
   "t3-code": ["limited","Direct use keeps drafts on your device. Approved reports can include chat text and Connect can hold webhook bodies for 24 hours. T3 makes no blanket promise across those features."],
