@@ -200,3 +200,26 @@ test('sibling-surface switcher renders for multi-surface families and hides for 
   const solo = renderBrief(rows.find((x) => x.id === 'inco-api'), { ...meta, siblings: [{ id: 'inco-api', surface: 'API', surfaceType: 'api', rating: 'caution' }] });
   assert.ok(!solo.includes('class="sibling-bar"'), 'switcher should not render for single-surface rows');
 });
+
+test('category breadcrumb links to filtered directory and category peers render rail + prev/next nav', () => {
+  const sandboxes = rows
+    .filter((x) => x.category === 'sandboxes')
+    .sort((a, b) => a.name.localeCompare(b.name, 'en', { sensitivity: 'base' }));
+  const peers = sandboxes.map((p) => ({ id: p.id, name: p.name, surface: p.surface, rating: p.rating }));
+  const instabox = sandboxes.find((x) => x.id === 'instabox');
+  const html = renderBrief(instabox, { ...meta, categoryPeers: peers });
+  assert.ok(html.includes('href="/?cat=sandboxes#directory">Sandboxes</a>'), 'breadcrumb category should link to filtered directory');
+  assert.ok(html.includes('href="/compare?cat=sandboxes"'), 'missing compare-category link');
+  assert.ok(html.includes('class="cat-rail"'), 'missing sidebar category rail');
+  assert.ok(html.includes('<select class="cat-jump"'), 'missing category jump select');
+  assert.ok(html.includes('value="/p/instabox" selected'), 'current provider should be selected in jump menu');
+  assert.ok(html.includes('class="cat-nav"'), 'missing bottom category nav');
+  assert.ok(html.includes('href="/p/e2b"'), 'missing previous peer link');
+  assert.ok(html.includes('href="/p/sprites"'), 'missing next peer link');
+
+  const withoutPeers = renderBrief(instabox, meta);
+  assert.ok(withoutPeers.includes('href="/?cat=sandboxes#directory">Sandboxes</a>'), 'breadcrumb link should render without peers');
+  assert.ok(!withoutPeers.includes('class="cat-rail"'), 'category rail should not render when peers are absent');
+  assert.ok(!withoutPeers.includes('class="cat-nav"'), 'bottom category nav should not render when peers are absent');
+});
+

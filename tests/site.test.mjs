@@ -114,3 +114,12 @@ test('404 page is not indexed and links back to the directory', () => {
   assert.ok(html.includes('noindex'));
   assert.ok(html.includes('href="/"'));
 });
+
+test('directory tabs carry category slugs and sync cat/q filters to the URL', () => {
+  const html = renderHome(rows, meta);
+  assert.ok(html.includes('id="directory"'), 'missing directory anchor');
+  assert.ok(html.includes('data-tab="Sandboxes" data-slug="sandboxes"'), 'Sandboxes tab missing slug');
+  assert.ok(html.includes("params.set('cat',"), 'directory script should sync cat param to URL');
+  assert.ok(html.includes("initial.get('cat')"), 'directory script should restore cat param from URL');
+});
+

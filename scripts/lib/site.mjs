@@ -284,6 +284,12 @@ export function renderHome(providers, meta = {}) {
   const fams = families(providers);
   const providerCount = new Set(providers.map((p) => p.name)).size;
   const cats = CATEGORY_ORDER.filter((c) => fams.some((f) => f.category === c));
+  const slugByLabel = new Map();
+  for (const p of providers) {
+    if (p.categoryLabel && p.category && !slugByLabel.has(p.categoryLabel)) {
+      slugByLabel.set(p.categoryLabel, p.category);
+    }
+  }
   const counts = Object.fromEntries(RATING_ORDER.map((r) => [r, providers.filter((p) => p.rating === r).length]));
   const trainingOff = providers.filter((p) => p.training?.default === 'off').length;
   const noZdr = providers.filter((p) => p.zdr?.status === 'none').length;
@@ -370,13 +376,13 @@ ${header('Directory')}
     </ul>
   </section>
 
-  <div class="list-head"><h2>Does it train on my prompts?</h2></div>
+  <div class="list-head" id="directory" style="scroll-margin-top:72px"><h2>Does it train on my prompts?</h2></div>
   <div class="list-sticky">
   <div class="toolbar">
     <input class="search" type="search" id="q" placeholder="Search ${providerCount} providers…" autocomplete="off" aria-label="Search providers" />
     <div class="tabs" role="group" aria-label="Category">
-      <button type="button" data-tab="" aria-pressed="true">All</button>
-      ${cats.map((c) => `<button type="button" data-tab="${attr(c)}" aria-pressed="false">${escapeHtml(c)}</button>`).join('\n      ')}
+      <button type="button" data-tab="" data-slug="" aria-pressed="true">All</button>
+      ${cats.map((c) => `<button type="button" data-tab="${attr(c)}" data-slug="${attr(slugByLabel.get(c) || '')}" aria-pressed="false">${escapeHtml(c)}</button>`).join('\n      ')}
     </div>
     <label class="sr-only" for="rating">Filter by rating</label>
     <select class="rating-filter" id="rating">
@@ -409,8 +415,21 @@ ${THEME_JS}
   var cats = document.querySelectorAll('.cat');
   var region = document.getElementById('region');
   var state = { q: '', tab: '', rating: '' };
+  var tabBySlug = {};
+  var slugByTab = {};
+  tabs.forEach(function (t) {
+    if (t.dataset.slug) {
+      tabBySlug[t.dataset.slug.toLowerCase()] = t.dataset.tab;
+      slugByTab[t.dataset.tab] = t.dataset.slug;
+    }
+    if (t.dataset.tab) tabBySlug[t.dataset.tab.toLowerCase()] = t.dataset.tab;
+  });
   function syncUrl() {
     var params = new URLSearchParams(window.location.search);
+    if (state.tab && slugByTab[state.tab]) params.set('cat', slugByTab[state.tab]);
+    else params.delete('cat');
+    if (state.q) params.set('q', state.q);
+    else params.delete('q');
     if (state.rating) params.set('rating', state.rating);
     else params.delete('rating');
     if (region.value) params.set('region', region.value);
@@ -447,11 +466,15 @@ ${THEME_JS}
     document.getElementById('empty').hidden = shown > 0;
     document.getElementById('count').textContent = shown === fams.length ? '' : shown + ' shown';
   }
-  q.addEventListener('input', function () { state.q = q.value.trim().toLowerCase(); apply(); });
-  tabs.forEach(function (t) { t.addEventListener('click', function () { state.tab = t.dataset.tab; apply(); }); });
+  q.addEventListener('input', function () { state.q = q.value.trim().toLowerCase(); apply(); syncUrl(); });
+  tabs.forEach(function (t) { t.addEventListener('click', function () { state.tab = t.dataset.tab; apply(); syncUrl(); }); });
   rating.addEventListener('change', function () { state.rating = rating.value; apply(); syncUrl(); });
   region.addEventListener('change', function () { apply(); syncUrl(); });
   var initial = new URLSearchParams(window.location.search);
+  var initialCat = (initial.get('cat') || '').trim().toLowerCase();
+  if (initialCat && tabBySlug[initialCat]) state.tab = tabBySlug[initialCat];
+  var initialQ = initial.get('q') || '';
+  if (initialQ) { q.value = initialQ; state.q = initialQ.trim().toLowerCase(); }
   rating.value = initial.get('rating') || '';
   if (rating.selectedIndex < 0) rating.selectedIndex = 0;
   state.rating = rating.value;
