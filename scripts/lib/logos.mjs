@@ -119,6 +119,11 @@ export const PROVIDER_LOGOS = {
   'CoralBricks': { slug: 'coralbricks', domains: ['coralbricks.ai'], names: ['CoralBricks'] },
   'Boundless': { slug: 'boundless', domains: ['boundless.network'], names: ['Boundless'] },
   'ElevenLabs': { slug: 'elevenlabs', domains: ['elevenlabs.io'], names: ['ElevenLabs'] },
+  'E2B': { slug: 'e2b', domains: ['e2b.dev'], names: ['E2B'] },
+  'Daytona': { slug: 'daytona', domains: ['daytona.com', 'daytona.io'], names: ['Daytona'] },
+  'InstaBox': { slug: 'instabox', domains: ['instabox.sh'], names: ['InstaBox'] },
+  'Blaxel': { slug: 'blaxel', domains: ['blaxel.ai'], names: ['Blaxel'] },
+  'Sprites': { slug: 'sprites', domains: ['sprites.dev', 'fly.io'], names: ['Sprites'] },
 };
 
 export function logoMap() {

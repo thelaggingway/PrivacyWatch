@@ -1,0 +1,134 @@
+{
+  "providerId": "sprites",
+  "lastUpdated": "2026-12-31",
+  "summary": "Sprites (Fly.io, Inc.) earns a Guarded rating, backed by one of the most unusually transparent public security questionnaires in the sandbox market (updated December 29, 2026). Fly.io explicitly states it does not train, fine-tune, or improve AI or machine-learning models on customer data, and never sends volume or database contents to AI vendors. Every organization on every plan gets a self-service pre-signed GDPR DPA and a free self-service HIPAA BAA covering Sprites and their durable storage (backed by AWS and Tigris as Fly.io subcontractors), alongside EU-U.S./UK/Swiss Data Privacy Framework certification and a public 42-vendor subprocessor list with 30-day advance notice. Sprites caps at Guarded because there is no zero-data-retention mode (stdout/stderr logs are retained for 7 days plus a 30-day AWS S3 archive in the US with no setting to shorten them, and Anthropic/OpenAI/OpenRouter process platform logs and support tickets for internal tooling without ZDR or a per-org opt-out), Sprites cannot be pinned to a region (control plane and logs are US-operated and durable storage is not region-confined), and Sprites 2 is not yet covered by the September 2026 SOC 2 Type II report (targeted for Q1 2027).",
+  "keyPoints": [
+    "Fly.io explicitly bars training, fine-tuning, or improving AI/ML models on customer data and never sends volume contents to AI vendors.",
+    "No zero-data-retention mode: stdout/stderr logs stay 7 days + 30-day US S3 archive, and internal AI support/abuse tooling has no per-org opt-out.",
+    "Sprites have no supported region pinning; the control plane, logs, and traces operate from the US and durable storage is not confined to a region.",
+    "Self-service GDPR DPA and free HIPAA BAA cover Sprites on every plan; SOC 2 Type II covers Sprites 1, with Sprites 2 targeted for Q1 2027."
+  ],
+  "corporate": {
+    "entity": "Fly.io, Inc., a Delaware corporation (operating Sprites)",
+    "jurisdiction": "United States (California governing law; EU-U.S., UK Extension, and Swiss-U.S. Data Privacy Framework participant #9027)",
+    "governingLaw": "Laws of the State of California without regard to conflict-of-law principles",
+    "disputeResolution": "Governed by California law under Fly.io Terms of Service",
+    "privacyContact": "compliance@fly.io (privacy, DPA, and subprocessor objections); support@fly.io (general)"
+  },
+  "sources": [
+    {
+      "title": "Fly.io Security & Compliance Questionnaire",
+      "url": "https://fly.io/legal/security-questionnaire/",
+      "role": "other",
+      "fetchMethod": "html",
+      "effectiveDate": "2026-12-29",
+      "retrieved": "2026-12-31",
+      "status": "active",
+      "notes": "Last updated December 29, 2026. Standing answers covering no-training (COMPLIANCE-10), 30-day termination deletion / 90-day backups (COMPLIANCE-11), 7-day + 30-day log archive (COMPLIANCE-12), SOC 2 Type 2 Sprites 1 vs Sprites 2 scope (COMPLIANCE-16), free BAA covering Sprites (COMPLIANCE-17), and no region pinning for Sprites (COMPLIANCE-35)."
+    },
+    {
+      "title": "Fly.io Terms of Service",
+      "url": "https://fly.io/legal/terms-of-service/",
+      "role": "terms",
+      "fetchMethod": "html",
+      "effectiveDate": "2026-04-29",
+      "retrieved": "2026-12-31",
+      "status": "active",
+      "notes": "Effective April 29, 2026. Contracting party Fly.io, Inc., California governing law, 30-day notice for material updates to existing customers."
+    },
+    {
+      "title": "Fly.io Privacy Statement",
+      "url": "https://fly.io/legal/privacy-policy/",
+      "role": "privacy",
+      "fetchMethod": "html",
+      "effectiveDate": "2026-10-24",
+      "retrieved": "2026-12-31",
+      "status": "active",
+      "notes": "Effective October 24, 2026. Clarifies Fly.io acts as processor for application data and controller for account/billing data; US storage; 12-month analytics retention; DPF certification."
+    },
+    {
+      "title": "Fly.io Sub-processors",
+      "url": "https://fly.io/legal/sub-processors/",
+      "role": "subprocessors",
+      "fetchMethod": "html",
+      "effectiveDate": "2026-12-29",
+      "retrieved": "2026-12-31",
+      "status": "active",
+      "notes": "Last updated December 29, 2026. Lists 42 sub-processors with 30-day advance notice and dated changelog, explicitly naming AWS, Tigris, VictoriaMetrics, and DigitalOcean for Sprites."
+    }
+  ],
+  "matrix": [
+    {
+      "label": "Sprites Durable Sandboxes (Fly.io)",
+      "processor": "Fly.io, Inc. (AWS, Tigris Data, VictoriaMetrics, DigitalOcean for Sprites)",
+      "training": "Off (no AI/ML training on customer data; volume contents never sent to AI vendors)",
+      "retention": "Deleted within 30 days of end of services (backups <=90 days); stdout/stderr logs fixed at 7 days + 30-day US S3 archive",
+      "zdr": "None (fixed 7d/30d log retention; internal AI tooling uses Anthropic 30d / OpenAI standard API without ZDR)",
+      "hipaa": "Free self-service BAA on every plan covering Sprites and durable storage (excludes PHI in stdout/support tickets)",
+      "notes": "Sprites have no supported region setting; Sprites 1 is covered by SOC 2 Type II, Sprites 2 targeted for Q1 2027.",
+      "sourceUrl": "https://fly.io/legal/security-questionnaire/"
+    }
+  ],
+  "contractGaps": [
+    {
+      "topic": "Internal AI support and abuse tooling on platform logs has no ZDR or per-org opt-out",
+      "severity": "carve-out",
+      "summary": "While Fly.io never sends volume or database contents to AI vendors, platform logs (including stdout), support tickets, and account metadata may be processed by Anthropic (30-day retention) and OpenAI under commercial no-training terms, with no per-organization opt-out.",
+      "quote": "Zero data retention is not in place with these vendors: Anthropic retains inputs and outputs for 30 days under our organization's default setting, and OpenAI retains API content under its standard API terms... There is no per-customer setting to exclude an account from this processing; the control on your side is not writing personal data to stdout.",
+      "contractSource": "https://fly.io/legal/security-questionnaire/"
+    },
+    {
+      "topic": "Sprites cannot be pinned to a region",
+      "severity": "carve-out",
+      "summary": "Unlike standard Fly Machines, Sprites offer no region pinning and their durable storage is not confined to a single region, while the control plane, logs, and traces operate from the United States.",
+      "quote": "Sprites have no supported region setting, and their durable storage is not confined to a region.",
+      "contractSource": "https://fly.io/legal/security-questionnaire/"
+    },
+    {
+      "topic": "Sprites 2 not yet in SOC 2 Type II audit scope",
+      "severity": "gap",
+      "summary": "The September 3, 2026 SOC 2 Type II report covers the platform running Sprites 1, while Sprites 2 is not yet covered (targeted for Q1 2027).",
+      "quote": "Sprites 1 runs on the platform the report covers. Sprites 2 is not yet covered by the report; we have no firm date and are aiming for the end of the first quarter of 2027.",
+      "contractSource": "https://fly.io/legal/security-questionnaire/"
+    }
+  ],
+  "subprocessors": {
+    "listType": "public",
+    "url": "https://fly.io/legal/sub-processors/",
+    "noticeDays": 30,
+    "count": 42,
+    "summary": "Public list of 42 sub-processors updated December 29, 2026, with 30 days' advance notice and a 10-day objection window via compliance@fly.io. Explicitly tags AWS, Tigris, VictoriaMetrics, and DigitalOcean for Sprites, and notes three non-application-content AI/improvement exceptions (Stripe, Metronome, Help Scout).",
+    "namedVendors": [
+      "AWS",
+      "Tigris",
+      "VictoriaMetrics",
+      "DigitalOcean",
+      "Anthropic",
+      "OpenAI",
+      "OpenRouter",
+      "ClickHouse",
+      "Depot",
+      "Google",
+      "Hivelocity",
+      "Latitude",
+      "NetActuate",
+      "Vultr",
+      "Zenlayer",
+      "DataPacket",
+      "CacheNetworks",
+      "Stripe",
+      "WorkOS",
+      "PostHog",
+      "Sentry",
+      "Honeycomb",
+      "Help Scout",
+      "Plain",
+      "Metronome",
+      "Dropbox Sign",
+      "Slack",
+      "Snowflake",
+      "Timescale",
+      "incident.io"
+    ]
+  }
+}

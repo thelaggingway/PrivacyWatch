@@ -1,0 +1,124 @@
+{
+  "providerId": "daytona",
+  "lastUpdated": "2026-12-31",
+  "summary": "Daytona (Daytona Platforms Inc.) earns a Guarded rating. Its December 2026 Terms of Service explicitly state that Daytona does not use Customer Content to improve its services or train models, or for any purpose beyond fulfilling customer requests. A public Data Processing Agreement (updated October 2026) is automatically incorporated into the Terms with no separate signature required, commits to prompt return or deletion on termination or request, and gives 30 days' email notice before adding or replacing a subprocessor. Daytona caps at Guarded because it documents no zero-data-retention mode (data is retained for the duration of the Agreement or until deletion is instructed), defaults sandbox placement to 'earth' unless a US or EU region is selected (at a 1.15x–2.0x regional multiplier), and its DPA Exhibit A bars sensitive/special-category personal data without publishing public HIPAA BAA terms despite listing HIPAA on its Trust Center.",
+  "keyPoints": [
+    "Terms of Service explicitly bar using Customer Content to improve services or train models.",
+    "Public DPA is incorporated automatically into the Terms with prompt deletion on termination and 30 days' email notice for subprocessor changes.",
+    "No zero-data-retention mode is documented; personal data is retained for the duration of the Agreement or until deletion is instructed.",
+    "Supports explicit US and EU sandbox regions (1.15x–2.0x multiplier over the default 'earth' pool) and lists SOC 2 Type II and ISO 27001 on its Trust Center."
+  ],
+  "corporate": {
+    "entity": "Daytona Platforms Inc.",
+    "jurisdiction": "United States (New York headquarters; Delaware governing law)",
+    "address": "224 W 35th St, Ste 500 #297, New York, NY 10001, United States",
+    "governingLaw": "Laws of the State of Delaware; exclusive venue in state and federal courts of New Castle County, Delaware (DPA EU SCCs governed by Irish law)",
+    "disputeResolution": "Binding individual AAA arbitration in Delaware with jury trial and class action waiver; injunctive relief permitted in court",
+    "privacyContact": "privacy@daytona.io (DPA); support@daytona.io (Terms and Privacy Policy); security@daytona.io (security reports)"
+  },
+  "sources": [
+    {
+      "title": "Daytona Terms of Service",
+      "url": "https://www.daytona.com/terms-of-service",
+      "role": "terms",
+      "fetchMethod": "html",
+      "effectiveDate": "2026-12-04",
+      "retrieved": "2026-12-31",
+      "status": "active",
+      "notes": "Last updated December 4, 2026. Section 9 bars using Customer Content to improve services or train models; Section 13 incorporates the public DPA by reference."
+    },
+    {
+      "title": "Daytona Data Processing Agreement",
+      "url": "https://www.daytona.com/dpa",
+      "role": "dpa",
+      "fetchMethod": "html",
+      "effectiveDate": "2026-10-13",
+      "retrieved": "2026-12-31",
+      "status": "active",
+      "notes": "Last updated October 13, 2026. Auto-incorporated via ToS acceptance, EU SCCs under Irish law, prompt return/deletion on termination, 30-day email notice for subprocessor updates via trust.daytona.io."
+    },
+    {
+      "title": "Daytona Privacy Policy",
+      "url": "https://www.daytona.com/privacy-policy",
+      "role": "privacy",
+      "fetchMethod": "html",
+      "effectiveDate": "2026-12-28",
+      "retrieved": "2026-12-31",
+      "status": "active",
+      "notes": "Last updated December 28, 2026. Covers website and account personal information, US hosting, Microsoft Clarity website analytics, and retention 'for as long as necessary'."
+    },
+    {
+      "title": "Daytona Docs: Regions",
+      "url": "https://www.daytona.com/docs/regions",
+      "role": "other",
+      "fetchMethod": "html",
+      "retrieved": "2026-12-31",
+      "status": "active",
+      "notes": "Documents nested regions: earth (1.0x default), us (1.15x), us-east/us-west city regions (1.75x–2.0x), eu (1.15x), and Frankfurt, Prague, Dublin (2.0x), plus BYOC."
+    },
+    {
+      "title": "Daytona Security Policy",
+      "url": "https://www.daytona.com/security",
+      "role": "other",
+      "fetchMethod": "html",
+      "retrieved": "2026-12-31",
+      "status": "active",
+      "notes": "Vulnerability disclosure policy and safe harbor covering app.daytona.com, api.daytona.com, sandbox isolation, and secrets management."
+    }
+  ],
+  "matrix": [
+    {
+      "label": "Daytona Cloud Sandboxes (API/SDK)",
+      "processor": "Daytona Platforms Inc. (AWS, OVH, Latitude infrastructure)",
+      "training": "Off by contract (ToS §9 bars training and service improvement on Customer Content)",
+      "retention": "Duration of Agreement or until Customer instructs deletion; prompt deletion on termination",
+      "zdr": "Not documented",
+      "hipaa": "Trust Center lists HIPAA, but DPA Exhibit A bars sensitive data and no public BAA terms are published",
+      "notes": "Default region is 'earth'; pinning to US or EU carries a 1.15x–2.0x multiplier.",
+      "sourceUrl": "https://www.daytona.com/terms-of-service"
+    },
+    {
+      "label": "Bring Your Own Compute (BYOC)",
+      "processor": "Customer's own hosts",
+      "training": "Off by contract (ToS §9)",
+      "retention": "Customer-hosted sandboxes; control plane subject to Daytona DPA",
+      "zdr": "Not documented",
+      "hipaa": "Not documented publicly",
+      "notes": "Allows running sandboxes on customer-owned compute regions.",
+      "sourceUrl": "https://www.daytona.com/docs/regions"
+    }
+  ],
+  "contractGaps": [
+    {
+      "topic": "No zero-data-retention mode documented",
+      "severity": "gap",
+      "summary": "Neither the Terms nor the DPA documents a zero-data-retention mode; data is held for the duration of the Agreement or until deletion is instructed.",
+      "quote": "Daytona processes Personal Data for the duration of the Agreement, or until Customer instructs deletion, unless retention is required by law.",
+      "contractSource": "https://www.daytona.com/dpa"
+    },
+    {
+      "topic": "HIPAA listed on Trust Center while DPA bars sensitive data",
+      "severity": "conflict",
+      "summary": "Daytona's Trust Center displays HIPAA compliance, but DPA Exhibit A states 'Sensitive/Special Category Personal Data: None (customers must not submit sensitive data)' and no public BAA workflow is published in the Terms or DPA.",
+      "quote": "Sensitive/Special Category Personal Data: None (customers must not submit sensitive data).",
+      "contractSource": "https://www.daytona.com/dpa"
+    },
+    {
+      "topic": "Website Privacy Policy includes Microsoft Clarity and non-monetary CCPA 'sale' disclosures",
+      "severity": "carve-out",
+      "summary": "For the public website (not sandbox Customer Content), Daytona uses Microsoft Clarity session replay and notes disclosures for ad/analytics benefits that may be deemed a 'sale' under CCPA.",
+      "contractSource": "https://www.daytona.com/privacy-policy"
+    }
+  ],
+  "subprocessors": {
+    "listType": "public",
+    "url": "https://trust.daytona.io/",
+    "noticeDays": 30,
+    "summary": "DPA Exhibit C incorporates the live Subprocessor List at trust.daytona.io (Legal section) by reference, with 30 days' advance email notice and right to object or terminate. Exhibit B names AWS, OVH, and Latitude as infrastructure providers.",
+    "namedVendors": [
+      "Amazon Web Services",
+      "OVH",
+      "Latitude.sh"
+    ]
+  }
+}

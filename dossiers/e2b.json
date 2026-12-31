@@ -1,0 +1,128 @@
+{
+  "providerId": "e2b",
+  "lastUpdated": "2026-12-31",
+  "summary": "E2B (FoundryLabs, Inc.) earns a Caution rating because its December 2024 Terms of Service grant FoundryLabs a perpetual, irrevocable, worldwide license to use, modify, and create derivative works from Submissions for providing the Services and 'generally operating our business,' with no explicit prohibition on AI model training. Paused sandboxes persist indefinitely until explicitly killed unless a per-sandbox paused retention TTL (1 hour to 100 years) is configured, and neither the Terms nor Privacy Policy states a post-termination deletion timeline for sandbox data or a zero-data-retention mode for managed cloud sandboxes. On the security and compliance side, E2B runs each sandbox in an isolated microVM on Google Cloud and AWS across US, EU (eu-west-1), and Singapore (ap-southeast-1) regions, maintains a SOC 2 Type II report under NDA via its Vanta Trust Center, offers a GDPR DPA on request, signs HIPAA BAAs on Enterprise plans, and offers Bring Your Own Cloud (BYOC) so sandbox traffic and storage stay in the customer's own VPC.",
+  "keyPoints": [
+    "Terms grant a perpetual, irrevocable license to Submissions for providing services and 'generally operating our business,' with no no-training clause.",
+    "Paused sandboxes are retained indefinitely until explicitly killed unless a per-sandbox paused retention TTL is configured.",
+    "No zero-data-retention mode is documented for managed cloud sandboxes; BYOC keeps sandbox traffic, snapshots, and storage inside the customer's VPC.",
+    "Runs on AWS and Google Cloud across US, EU, and Singapore regions; SOC 2 Type II and DPA template are on request, with HIPAA BAA on Enterprise."
+  ],
+  "corporate": {
+    "entity": "FoundryLabs, Inc., a Delaware corporation",
+    "jurisdiction": "United States (Delaware); FoundryLabs, Inc. is a Delaware corporation and Delaware law governs the Terms of Service",
+    "governingLaw": "Laws of the State of Delaware without regard to conflict-of-law provisions; UN CISG expressly excluded",
+    "disputeResolution": "Binding individual arbitration with class action and jury trial waiver; small claims court in San Francisco for qualifying claims",
+    "privacyContact": "hello@e2b.dev for privacy inquiries; trust@e2b.dev for DPA, BAA, and subprocessor list; security@e2b.dev for vulnerabilities"
+  },
+  "sources": [
+    {
+      "title": "E2B Terms of Service",
+      "url": "https://e2b.dev/terms",
+      "role": "terms",
+      "fetchMethod": "html",
+      "effectiveDate": "2024-12-04",
+      "retrieved": "2026-12-31",
+      "status": "active",
+      "notes": "Last modified December 4, 2024. Names FoundryLabs, Inc. (Delaware), Delaware governing law, binding individual arbitration, and Section 9 broad perpetual/irrevocable license on Submissions."
+    },
+    {
+      "title": "E2B Privacy Policy",
+      "url": "https://e2b.dev/privacy",
+      "role": "privacy",
+      "fetchMethod": "html",
+      "effectiveDate": "2024-04-08",
+      "retrieved": "2026-12-31",
+      "status": "active",
+      "notes": "Last modified April 8, 2024. Written primarily for website visitors and account info; notes USA storage and 13-month expiration for non-identifying usage data, without addressing sandbox payloads or model training."
+    },
+    {
+      "title": "E2B Security and Compliance",
+      "url": "https://e2b.dev/security",
+      "role": "other",
+      "fetchMethod": "html",
+      "retrieved": "2026-12-31",
+      "status": "active",
+      "notes": "Documents SOC 2 Type II under NDA, Enterprise HIPAA BAA, GDPR DPA on request via Trust Center or trust@e2b.dev, subprocessor list by email, microVM isolation, and BYOC."
+    },
+    {
+      "title": "E2B Docs: Security & Compliance FAQ",
+      "url": "https://docs.e2b.dev/security",
+      "role": "faq",
+      "fetchMethod": "html",
+      "retrieved": "2026-12-31",
+      "status": "active",
+      "notes": "Lists documents served via trust.e2b.dev (SOC 2 Type II, bridge letter, DPA template, pentest report) and items requiring email (HIPAA BAA, signed DPA, subprocessor list)."
+    },
+    {
+      "title": "E2B Docs: Sandbox Persistence",
+      "url": "https://docs.e2b.dev/sandbox/persistence",
+      "role": "retention",
+      "fetchMethod": "html",
+      "retrieved": "2026-12-31",
+      "status": "active",
+      "notes": "Documents that paused sandboxes are kept indefinitely by default until explicitly killed, with optional per-sandbox paused retention TTL from 1 hour to 100 years."
+    },
+    {
+      "title": "E2B Docs: Regions and Egress IP Ranges",
+      "url": "https://docs.e2b.dev/faq/egress-ip-ranges",
+      "role": "other",
+      "fetchMethod": "html",
+      "retrieved": "2026-12-31",
+      "status": "active",
+      "notes": "Lists managed cloud regions: US-East-1 (AWS), US-West-1 (GCP), US-West-2 (AWS), EU-West-1 (GCP), and AP-Southeast-1 (GCP)."
+    }
+  ],
+  "matrix": [
+    {
+      "label": "Managed Cloud Sandboxes (Hobby, Pro, Enterprise)",
+      "processor": "FoundryLabs, Inc. on AWS and Google Cloud",
+      "training": "Silent (broad perpetual license in ToS §9 for 'generally operating our business')",
+      "retention": "Paused sandboxes kept indefinitely until killed (optional 1h–100y TTL); post-termination timeline unstated",
+      "zdr": "Not documented",
+      "hipaa": "BAA on Enterprise plans",
+      "notes": "EU-West-1 and AP-Southeast-1 require contacting support after adding a payment method.",
+      "sourceUrl": "https://e2b.dev/terms"
+    },
+    {
+      "label": "Bring Your Own Cloud (BYOC)",
+      "processor": "Customer's own AWS, Google Cloud, or Azure VPC",
+      "training": "Silent in public Terms (governed by Enterprise agreement)",
+      "retention": "Under customer's own retention and access controls; anonymized CPU/memory metrics cross to E2B",
+      "zdr": "Customer-controlled VPC",
+      "hipaa": "BAA on Enterprise plans",
+      "notes": "Sandbox traffic, template build sources, snapshots, logs, and storage stay in the customer's account.",
+      "sourceUrl": "https://e2b.dev/security"
+    }
+  ],
+  "contractGaps": [
+    {
+      "topic": "Broad perpetual license on Submissions with no AI training prohibition",
+      "severity": "gap",
+      "summary": "Terms of Service Section 9 grants FoundryLabs a perpetual, irrevocable license to use, modify, and exploit Submissions for providing the Services and 'generally operating our business,' with no explicit bar on model training.",
+      "quote": "you hereby grant (or warrant that the owner of such rights has expressly granted) to Company a perpetual, irrevocable, worldwide, non-exclusive, fully paid-up and royalty-free license to use, make, perform, modify, adapt, transmit and otherwise exploit, or create derivative works of such Submission for the purposes of providing the Services to you and generally operating our business",
+      "contractSource": "https://e2b.dev/terms"
+    },
+    {
+      "topic": "Privacy Policy does not cover sandbox workloads or post-termination deletion",
+      "severity": "gap",
+      "summary": "The April 2024 Privacy Policy is scoped to website visits and account data (with a 13-month expiration for usage details) and omits sandbox workload retention and post-termination deletion deadlines.",
+      "contractSource": "https://e2b.dev/privacy"
+    },
+    {
+      "topic": "Subprocessor list and DPA are gated behind requests",
+      "severity": "carve-out",
+      "summary": "Neither the subprocessor list nor the GDPR DPA is published openly; customers must request the DPA template via trust.e2b.dev or email trust@e2b.dev for a signed DPA and subprocessor list.",
+      "contractSource": "https://e2b.dev/security"
+    }
+  ],
+  "subprocessors": {
+    "listType": "on-request",
+    "url": "https://e2b.dev/security",
+    "summary": "E2B does not publish a public subprocessor list; customers must email trust@e2b.dev or support@e2b.dev to obtain it. The security and region docs name Google Cloud and Amazon Web Services as the underlying cloud providers for managed sandboxes.",
+    "namedVendors": [
+      "Amazon Web Services",
+      "Google Cloud"
+    ]
+  }
+}

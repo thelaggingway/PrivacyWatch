@@ -147,5 +147,10 @@
   "boundless": ["direct", "Persistent content storage, memory caching and 90-day request metadata have separate rules."],
   "elevenlabs": ["limited", "A specific voice-data limit does not set a deadline for every API payload."],
   "opendesign-cloud": ["limited","The router states zero prompt or response storage and usage-only logs. Upstream retention is not published per provider, and no ZDR control is described in the Privacy Policy."],
-  "opendesign-local": ["direct","The Privacy Policy says local design content and BYOK keys stay on the device. Analytics events are usually retained 90 days."]
+  "opendesign-local": ["direct","The Privacy Policy says local design content and BYOK keys stay on the device. Analytics events are usually retained 90 days."],
+  "e2b": ["direct","Paused sandboxes are kept indefinitely until killed unless a per-sandbox TTL is set; Terms omit a post-termination sandbox deletion timeline."],
+  "daytona": ["direct","Public DPA ties retention to the Agreement duration or deletion instruction, with prompt return or deletion on termination."],
+  "instabox": ["direct","Privacy Policy publishes explicit schedules: until deleted, 30-day active purge on account closure, 90-day backups, and 12-month API logs."],
+  "blaxel": ["direct","In-memory sandboxes wipe on delete, while standby/volumes persist until deleted, logs keep at least 30 days, and post-term retention caps at 90 days."],
+  "sprites": ["direct","DPA sets 30-day post-termination deletion and 90-day backup bounds; stdout/stderr logs are fixed at 7 days plus a 30-day US S3 archive."]
 }

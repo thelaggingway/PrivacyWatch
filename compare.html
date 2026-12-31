@@ -384,6 +384,7 @@
     <button class="tab" type="button" role="tab" aria-selected="false" data-cat="gateways">Gateways</button>
     <button class="tab" type="button" role="tab" aria-selected="false" data-cat="apps">Apps &amp; Agents</button>
     <button class="tab" type="button" role="tab" aria-selected="false" data-cat="compute">Compute</button>
+    <button class="tab" type="button" role="tab" aria-selected="false" data-cat="sandboxes">Sandboxes</button>
   </div>
   <div class="rating-filters" id="ratingFilters">
     <button class="rating-pill" type="button" data-rating="clean" aria-pressed="true">Clean</button>
@@ -472,7 +473,7 @@ let expandedId = null;
 let META = { lastUpdated: "2026-09-30", version: "1.13.0" };
 let LOAD_ERROR = null;
 
-const VALID_CATEGORIES = new Set(['all', 'us-frontier', 'chinese', 'inference', 'coding', 'apps', 'gateways', 'compute']);
+const VALID_CATEGORIES = new Set(['all', 'us-frontier', 'chinese', 'inference', 'coding', 'apps', 'gateways', 'compute', 'sandboxes']);
 const VALID_SORT_KEYS = new Set(['name', 'category', 'rating', 'training', 'retention', 'zdr', 'location']);
 
 function formatDate(dateStr) {
@@ -481,7 +482,7 @@ function formatDate(dateStr) {
 }
 
 const RATING_ORDER = Object.fromEntries([...VALID_RATINGS].map((r, i) => [r, i]));
-const CAT_ORDER = { coding:0, inference:1, gateways:2, apps:3, compute:4 };
+const CAT_ORDER = { coding:0, inference:1, gateways:2, apps:3, compute:4, sandboxes:5 };
 
 function escapeHtml(str) {
   if (typeof str !== 'string') return str;

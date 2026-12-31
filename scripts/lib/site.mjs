@@ -15,7 +15,7 @@ import {
 } from './briefs.mjs';
 import { socialMeta, selectDirectoryCard, DEFAULT_DIRECTORY_CARD } from './social.mjs';
 
-export const CATEGORY_ORDER = ['Coding Tools', 'Inference', 'Gateways', 'Apps & Agents', 'Compute'];
+export const CATEGORY_ORDER = ['Coding Tools', 'Inference', 'Gateways', 'Apps & Agents', 'Compute', 'Sandboxes'];
 
 export function regionFilter(providers) {
   const regions = [...new Set(providers.flatMap(p => p.location?.regions ?? []))].sort();

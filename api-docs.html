@@ -4,10 +4,10 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>The Fine Print — API Documentation</title>
-  <meta name="description" content="The Fine Print read-only JSON API: filter 149 LLM provider surfaces by training, retention, ZDR, region and more. No key required." />
+  <meta name="description" content="The Fine Print read-only JSON API: filter 154 LLM provider surfaces by training, retention, ZDR, region and more. No key required." />
   <link rel="canonical" href="https://thefineprint.dev/api-docs" />
   <meta property="og:title" content="The Fine Print — API Documentation" />
-  <meta property="og:description" content="The Fine Print read-only JSON API: filter 149 LLM provider surfaces by training, retention, ZDR, region and more. No key required." />
+  <meta property="og:description" content="The Fine Print read-only JSON API: filter 154 LLM provider surfaces by training, retention, ZDR, region and more. No key required." />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="The Fine Print" />
   <meta property="og:url" content="https://thefineprint.dev/api-docs" />
@@ -18,7 +18,7 @@
   <meta property="og:image:alt" content="The Fine Print: Who trains on your prompts? 120+ products · 100+ providers" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="The Fine Print — API Documentation" />
-  <meta name="twitter:description" content="The Fine Print read-only JSON API: filter 149 LLM provider surfaces by training, retention, ZDR, region and more. No key required." />
+  <meta name="twitter:description" content="The Fine Print read-only JSON API: filter 154 LLM provider surfaces by training, retention, ZDR, region and more. No key required." />
   <meta name="twitter:image" content="https://thefineprint.dev/og/og-directory-120-100-v2.png" />
   <meta name="twitter:image:alt" content="The Fine Print: Who trains on your prompts? 120+ products · 100+ providers" />
   <meta name="theme-color" content="#FBFAF7" />
@@ -215,7 +215,7 @@
 
 <div class="docs">
   <h1>API</h1>
-  <p class="lede">Read-only JSON API over The Fine Print dataset: 149 LLM provider surfaces with data privacy, retention, model-training, and zero-data-retention fields, each backed by verbatim evidence quotes. No API key, no account, no writes. The same reference is available as <a href="https://github.com/thelaggingway/PrivacyWatch/blob/main/docs/API.md"><code>docs/API.md</code></a> in the repository.</p>
+  <p class="lede">Read-only JSON API over The Fine Print dataset: 154 LLM provider surfaces with data privacy, retention, model-training, and zero-data-retention fields, each backed by verbatim evidence quotes. No API key, no account, no writes. The same reference is available as <a href="https://github.com/thelaggingway/PrivacyWatch/blob/main/docs/API.md"><code>docs/API.md</code></a> in the repository.</p>
 
   <div class="card">
     <ul style="margin-bottom:0;">
@@ -241,12 +241,12 @@ curl "https://thefineprint.dev/api/v1/meta"</code></pre>
   <h2 id="endpoints"><a class="anchor" href="#endpoints">#</a>Endpoints</h2>
 
   <h3><code>GET /api/v1/providers</code></h3>
-  <p>Summary rows for all 149 provider surfaces, filtered in memory. Use this for comparisons, dashboards, and &ldquo;show me providers that&hellip;&rdquo; queries. Parameters are listed in the <a href="#filters">filters table</a>; all are optional. Add <code>fields=full</code> for complete rows (same shape as <code>/api/v1/providers/{id}</code>) or <code>ids=a,b,c</code> to compare a few providers side by side.</p>
+  <p>Summary rows for all 154 provider surfaces, filtered in memory. Use this for comparisons, dashboards, and &ldquo;show me providers that&hellip;&rdquo; queries. Parameters are listed in the <a href="#filters">filters table</a>; all are optional. Add <code>fields=full</code> for complete rows (same shape as <code>/api/v1/providers/{id}</code>) or <code>ids=a,b,c</code> to compare a few providers side by side.</p>
   <p>Example response (<code>?training=off&amp;zdr=default&amp;rating=clean</code>, trimmed to 1 of 12 matches):</p>
 <pre><code>{
   "meta": {
-    "version": "1.43.0",
-    "lastUpdated": "2026-12-30",
+    "version": "1.44.0",
+    "lastUpdated": "2026-12-31",
     "count": 12,
     "license": "CC-BY-SA-4.0"
   },
@@ -320,17 +320,17 @@ curl "https://thefineprint.dev/api/v1/meta"</code></pre>
   <h3><code>GET /api/v1/meta</code></h3>
   <p>Dataset version, licence, counts by rating and category, the exact filter vocabularies, and an endpoint map. Use it to validate filter values client-side or to detect dataset updates.</p>
 <pre><code>{
-  "version": "1.43.0",
-  "lastUpdated": "2026-12-30",
-  "count": 149,
+  "version": "1.44.0",
+  "lastUpdated": "2026-12-31",
+  "count": 154,
   "license": "CC-BY-SA-4.0",
   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
   "attribution": "The Fine Print by WyrdWerk (https://thefineprint.dev)",
   "counts": {
     "rating": {
       "clean": 25,
-      "caution": 72,
-      "guarded": 39,
+      "caution": 74,
+      "guarded": 42,
       "high-risk": 13
     },
     "category": {
@@ -338,7 +338,8 @@ curl "https://thefineprint.dev/api/v1/meta"</code></pre>
       "apps": 14,
       "coding": 37,
       "gateways": 4,
-      "compute": 6
+      "compute": 6,
+      "sandboxes": 5
     }
   },
   "endpoints": {
@@ -381,14 +382,14 @@ curl "https://thefineprint.dev/api/v1/meta"</code></pre>
   <p>Agent-readable pages, generated at build. <a href="/llms.txt"><code>/llms.txt</code></a> (<a href="https://llmstxt.org">llmstxt.org</a> format) gives a short guide to the ratings and training values, then lists every surface with its rating and a one-line summary, linking to <code>/p/{id}.md</code>: the Markdown copy of that surface's brief and deep dossier. Each HTML brief at <code>/p/{id}</code> links to both through <code>&lt;link rel="alternate" type="text/markdown"&gt;</code> and <code>&lt;link rel="describedby"&gt;</code>, and carries schema.org <code>Dataset</code> JSON-LD. Unknown paths return <code>404</code>.</p>
 
   <h3><code>GET /providers.json</code></h3>
-  <p>The full raw dataset — <code>meta</code> plus all 149 complete provider rows. Same data the API reads, served as a static file. Use it for bulk processing or offline analysis; use the API for filtered/point queries. CORS-enabled, cached for an hour.</p>
+  <p>The full raw dataset — <code>meta</code> plus all 154 complete provider rows. Same data the API reads, served as a static file. Use it for bulk processing or offline analysis; use the API for filtered/point queries. CORS-enabled, cached for an hour.</p>
 
   <h2 id="filters"><a class="anchor" href="#filters">#</a>Filters</h2>
   <p>All filters are optional and combine with <strong>AND</strong>. Within one filter, comma-separated values or repeated parameters mean <strong>OR</strong>. The vocabularies come from <code>scripts/lib/v2-fields.mjs</code>; <code>/api/v1/meta</code> returns the same lists at runtime.</p>
   <table>
     <thead><tr><th>Parameter</th><th>Matches</th><th>Allowed values</th></tr></thead>
     <tbody>
-      <tr><td>category</td><td><code>row.category</code></td><td><code>inference</code>, <code>apps</code>, <code>coding</code>, <code>gateways</code>, <code>compute</code>. Legacy filters <code>us-frontier</code> and <code>chinese</code> still select the original groups. Use <code>region</code> for processing locations.</td></tr>
+      <tr><td>category</td><td><code>row.category</code></td><td><code>inference</code>, <code>apps</code>, <code>coding</code>, <code>gateways</code>, <code>compute</code>, <code>sandboxes</code>. Legacy filters <code>us-frontier</code> and <code>chinese</code> still select the original groups. Use <code>region</code> for processing locations.</td></tr>
       <tr><td>rating</td><td><code>row.rating</code></td><td><code>clean</code>, <code>guarded</code>, <code>caution</code>, <code>high-risk</code>, <code>unverified</code></td></tr>
       <tr><td>surfaceType</td><td><code>row.surfaceType</code></td><td><code>api</code>, <code>consumer</code></td></tr>
       <tr><td>training</td><td><code>training.default</code></td><td><code>off</code>, <code>on</code>, <code>permitted</code>, <code>opt-in</code>, <code>tier-dependent</code>, <code>silent</code>, <code>conflicting</code></td></tr>
@@ -412,7 +413,7 @@ curl "https://thefineprint.dev/api/v1/meta"</code></pre>
     <thead><tr><th>Field</th><th>Meaning</th></tr></thead>
     <tbody>
       <tr><td>id, name, surface, surfaceType</td><td>Stable ID, display name, product surface (&ldquo;API&rdquo;, &ldquo;Consumer&rdquo;&hellip;) and its type (<code>api</code>/<code>consumer</code>)</td></tr>
-      <tr><td>category</td><td><code>inference</code>, <code>apps</code>, <code>coding</code>, <code>gateways</code>, <code>compute</code></td></tr>
+      <tr><td>category</td><td><code>inference</code>, <code>apps</code>, <code>coding</code>, <code>gateways</code>, <code>compute</code>, <code>sandboxes</code></td></tr>
       <tr><td>rating</td><td>Overall assessment — see Ratings below</td></tr>
       <tr><td>incident</td><td><code>true</code> when a confirmed breach, regulatory action, or government ban is on record</td></tr>
       <tr><td>training</td><td><code>training.default</code>: what a new account gets</td></tr>
