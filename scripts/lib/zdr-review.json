@@ -147,5 +147,10 @@
   "boundless": ["direct", "The model’s retention marker matters because some closed models have exceptions."],
   "elevenlabs": ["direct", "Eligible enterprise endpoints require the per-request logging switch."],
   "opendesign-cloud": ["limited","Router pages state zero prompt or response storage. The Terms describe no ZDR setting, and the router says it does not harmonize upstream ZDR terms."],
-  "opendesign-local": ["direct","The BYOK and local-CLI routes keep prompts off Powerformer servers. Cloud requests and optional sharing are separate."]
+  "opendesign-local": ["direct","The BYOK and local-CLI routes keep prompts off Powerformer servers. Cloud requests and optional sharing are separate."],
+  "e2b": ["limited","No zero-data-retention mode is documented for managed cloud sandboxes; BYOC keeps data in the customer VPC."],
+  "daytona": ["limited","Neither the Terms nor the public DPA documents a zero-data-retention mode."],
+  "instabox": ["limited","No zero-data-retention mode is documented; backups persist up to 90 days and Anthropic reviews redacted free-plan abuse telemetry."],
+  "blaxel": ["limited","Docs guarantee ZDR on delete only if the sandbox never entered standby mode; standby, volumes, and 30-day centralized logs sit outside ZDR."],
+  "sprites": ["direct","Security Questionnaire explicitly states no ZDR with internal AI tooling and fixed 7-day plus 30-day US S3 retention for stdout/stderr logs."]
 }

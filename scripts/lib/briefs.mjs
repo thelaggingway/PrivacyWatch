@@ -349,6 +349,96 @@ function siblingSwitcher(row, siblings) {
     </nav>`;
 }
 
+function categoryNavData(row, peers) {
+  if (!Array.isArray(peers) || peers.length < 2) return null;
+  const idx = peers.findIndex((p) => p.id === row.id);
+  if (idx < 0) return null;
+  const nameCounts = new Map();
+  for (const p of peers) nameCounts.set(p.name, (nameCounts.get(p.name) || 0) + 1);
+  const labelFor = (p) => ((nameCounts.get(p.name) || 0) > 1 && p.surface ? `${p.name} (${p.surface})` : p.name);
+  return {
+    peers,
+    idx,
+    prev: idx > 0 ? peers[idx - 1] : null,
+    next: idx < peers.length - 1 ? peers[idx + 1] : null,
+    labelFor,
+  };
+}
+
+function categoryRail(row, nav) {
+  if (!nav) return '';
+  const { peers, prev, next, labelFor } = nav;
+  const catHref = `/?cat=${attr(row.category)}#directory`;
+  const compareHref = `/compare?cat=${attr(row.category)}`;
+  const options = peers.map((p) => {
+    const r = RATING[p.rating]?.label ?? p.rating;
+    const sel = p.id === row.id ? ' selected' : '';
+    return `<option value="/p/${attr(p.id)}"${sel}>${escapeHtml(`${labelFor(p)} · ${r}`)}</option>`;
+  }).join('\n        ');
+  const prevLink = prev
+    ? `<a class="cat-step" href="/p/${attr(prev.id)}" title="${attr(labelFor(prev))}">← ${escapeHtml(labelFor(prev))}</a>`
+    : '<span class="cat-step cat-step-empty" aria-hidden="true"></span>';
+  const nextLink = next
+    ? `<a class="cat-step cat-step-next" href="/p/${attr(next.id)}" title="${attr(labelFor(next))}">${escapeHtml(labelFor(next))} →</a>`
+    : '<span class="cat-step cat-step-empty" aria-hidden="true"></span>';
+  return `<nav class="cat-rail" aria-label="Browse ${attr(row.categoryLabel)}">
+      <p class="toc-title"><a href="${catHref}">In ${escapeHtml(row.categoryLabel)}</a> <span class="cat-rail-count">(${peers.length})</span></p>
+      <label class="sr-only" for="catJump">Switch provider in ${escapeHtml(row.categoryLabel)}</label>
+      <select class="cat-jump" id="catJump" onchange="if(this.value)window.location.href=this.value">
+        ${options}
+      </select>
+      <div class="cat-steps">${prevLink}${nextLink}</div>
+      <a class="cat-rail-compare" href="${compareHref}">Compare all ${escapeHtml(row.categoryLabel)} →</a>
+    </nav>`;
+}
+
+function categoryFooterNav(row, nav) {
+  if (!nav) return '';
+  const { peers, idx, prev, next, labelFor } = nav;
+  const catHref = `/?cat=${attr(row.category)}#directory`;
+  const compareHref = `/compare?cat=${attr(row.category)}`;
+  const card = (peer, dir) => {
+    if (!peer) return '<div class="cat-card cat-card-empty" aria-hidden="true"></div>';
+    const r = RATING[peer.rating];
+    const cls = r ? peer.rating : 'unverified';
+    const ratingLabel = r ? r.label : peer.rating;
+    const eyebrow = dir === 'prev' ? `← Previous in ${row.categoryLabel}` : `Next in ${row.categoryLabel} →`;
+    return `<a class="cat-card cat-card-${dir}" href="/p/${attr(peer.id)}">
+        <span class="cat-card-kicker">${escapeHtml(eyebrow)}</span>
+        <span class="cat-card-name">${escapeHtml(labelFor(peer))}</span>
+        <span class="badge badge-${cls}">${escapeHtml(ratingLabel)}</span>
+      </a>`;
+  };
+  let chipPeers = peers.filter((p) => p.id !== row.id);
+  let truncated = false;
+  if (peers.length > 16) {
+    const start = Math.max(0, Math.min(idx - 4, peers.length - 9));
+    chipPeers = peers.slice(start, start + 9).filter((p) => p.id !== row.id);
+    truncated = true;
+  }
+  const chips = chipPeers.map((p) => {
+    const cls = RATING[p.rating] ? p.rating : 'unverified';
+    return `<a class="peer-chip" href="/p/${attr(p.id)}"><i class="peer-dot peer-dot-${cls}" aria-hidden="true"></i>${escapeHtml(labelFor(p))}</a>`;
+  }).join('\n      ');
+  const moreChip = truncated ? `<a class="peer-chip peer-chip-all" href="${catHref}">View all ${peers.length} →</a>` : '';
+  return `<nav class="cat-nav" aria-label="More in ${attr(row.categoryLabel)}">
+    <div class="cat-nav-head">
+      <p class="toc-title">More in ${escapeHtml(row.categoryLabel)}</p>
+      <div class="cat-nav-actions">
+        <a href="${catHref}">All ${escapeHtml(row.categoryLabel)} (${peers.length})</a>
+        <a href="${compareHref}">Compare table →</a>
+      </div>
+    </div>
+    <div class="cat-cards">
+      ${card(prev, 'prev')}
+      ${card(next, 'next')}
+    </div>
+    <div class="peer-chips">
+      ${chips}${moreChip ? `\n      ${moreChip}` : ''}
+    </div>
+  </nav>`;
+}
+
 // Dossier prose is stored as one string; split it into sentences and group
 // them into short paragraphs so long overviews read as text, not a wall.
 const ABBREV = /(?:\b(?:e\.g|i\.e|etc|Inc|Ltd|Pte|Co|Corp|vs|No|St|approx|fka|Mr|Ms|Dr|Art|Sec|cf)|\b[A-Z])\.$/;
@@ -735,7 +825,7 @@ ${FONTS}
     '@type': 'BreadcrumbList',
     itemListElement: [
       { '@type': 'ListItem', position: 1, name: 'Directory', item: `${site}/` },
-      { '@type': 'ListItem', position: 2, name: row.categoryLabel || row.category, item: `${site}/compare` },
+      { '@type': 'ListItem', position: 2, name: row.categoryLabel || row.category, item: `${site}/?cat=${encodeURIComponent(row.category || '')}` },
       { '@type': 'ListItem', position: 3, name: `${row.name} ${row.surface}`, item: canonical },
     ],
   })}</script>`;
@@ -1083,6 +1173,8 @@ export const STYLE = `<style>
     .brief-title { min-width: 0; }
     .brief-title h1 { font-family: var(--font-display); font-size: 46px; font-weight: 700; line-height: 1; letter-spacing: -.03em; margin-top: 6px; }
     .brief-sub { margin-top: 12px; display: flex; align-items: center; gap: 10px; flex-wrap: wrap; font-size: 13px; color: var(--text-secondary); }
+    .brief-cat-link { color: var(--text-secondary); text-decoration: none; border-bottom: 1px dashed var(--border); }
+    .brief-cat-link:hover { color: var(--accent); border-bottom-color: var(--accent); }
 
     /* Ratings are outlined stamps; the colour carries the rating in every view. */
     .badge { display: inline-flex; align-items: center; gap: 4px; padding: 2px 7px; border: 1.5px solid currentColor; border-radius: var(--radius); font-family: var(--font-mono); font-size: 10.5px; font-weight: 600; letter-spacing: .07em; text-transform: uppercase; line-height: 1.35; white-space: nowrap; color: var(--text-muted); background: transparent; }
@@ -1105,15 +1197,51 @@ export const STYLE = `<style>
     .sibling-pill.sibling-active { background: var(--text-primary); color: var(--bg); }
     .sibling-meta { font-size: 12px; opacity: .8; }
 
-    .brief-grid { display: grid; grid-template-columns: 190px minmax(0, 1fr); gap: 56px; margin-top: 32px; }
-    .toc { position: sticky; top: 92px; align-self: start; }
+    .brief-grid { display: grid; grid-template-columns: 196px minmax(0, 1fr); gap: 56px; margin-top: 32px; }
+    .brief-rail { position: sticky; top: 92px; align-self: start; display: grid; gap: 24px; }
     .toc-title { font-family: var(--font-mono); font-size: 11px; text-transform: uppercase; letter-spacing: .08em; color: var(--text-muted); margin-bottom: 10px; }
+    .toc-title a { color: inherit; text-decoration: none; }
+    .toc-title a:hover { color: var(--accent); }
     .toc ol { list-style: none; counter-reset: toc; display: grid; gap: 8px; }
     .toc li { counter-increment: toc; }
     .toc a { display: block; padding-left: 11px; border-left: 3px solid transparent; font-family: var(--font-mono); font-size: 12px; color: var(--text-muted); text-decoration: none; line-height: 1.4; }
     .toc a::before { content: counter(toc, decimal-leading-zero) " "; }
     .toc a:hover { color: var(--accent); }
     .toc a[aria-current="true"] { border-left-color: var(--accent); color: var(--text-primary); font-weight: 600; }
+    .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+    .cat-rail { padding-top: 18px; border-top: 1px solid var(--border); display: grid; gap: 10px; }
+    .cat-rail .toc-title { margin-bottom: 0; }
+    .cat-rail-count { font-weight: 400; opacity: .8; }
+    .cat-jump { width: 100%; padding: 6px 8px; border: 1px solid var(--border); border-radius: var(--radius); background: var(--input-bg, var(--surface)); color: var(--text-primary); font-family: var(--font-mono); font-size: 11.5px; cursor: pointer; }
+    .cat-jump:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+    .cat-steps { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 8px; }
+    .cat-step { font-family: var(--font-mono); font-size: 11.5px; color: var(--text-secondary); text-decoration: none; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .cat-step:hover { color: var(--accent); }
+    .cat-step-next { text-align: right; }
+    .cat-rail-compare { font-family: var(--font-mono); font-size: 11.5px; color: var(--accent); text-decoration: none; }
+    .cat-rail-compare:hover { text-decoration: underline; }
+    .cat-nav { margin-top: 36px; padding-top: 22px; border-top: 1.5px solid var(--rule-strong); display: grid; gap: 14px; }
+    .cat-nav-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+    .cat-nav-head .toc-title { margin-bottom: 0; }
+    .cat-nav-actions { display: flex; gap: 14px; flex-wrap: wrap; font-family: var(--font-mono); font-size: 11.5px; }
+    .cat-nav-actions a { color: var(--accent); text-decoration: none; }
+    .cat-nav-actions a:hover { text-decoration: underline; }
+    .cat-cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+    .cat-card { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; padding: 12px 14px; border: 1px solid var(--border); border-radius: var(--radius); background: var(--surface); color: var(--text-primary); text-decoration: none; }
+    .cat-card:hover { border-color: var(--accent); background: var(--surface-hover); }
+    .cat-card-next { align-items: flex-end; text-align: right; }
+    .cat-card-empty { visibility: hidden; pointer-events: none; }
+    .cat-card-kicker { font-family: var(--font-mono); font-size: 10.5px; text-transform: uppercase; letter-spacing: .07em; color: var(--text-muted); }
+    .cat-card-name { font-size: 15px; font-weight: 600; color: var(--text-primary); }
+    .peer-chips { display: flex; flex-wrap: wrap; gap: 7px; }
+    .peer-chip { display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border: 1px solid var(--border); border-radius: var(--radius); background: var(--surface); color: var(--text-secondary); font-size: 12.5px; text-decoration: none; }
+    .peer-chip:hover { border-color: var(--accent); color: var(--text-primary); }
+    .peer-chip-all { font-family: var(--font-mono); font-size: 11.5px; color: var(--accent); border-color: var(--accent); }
+    .peer-dot { width: 7px; height: 7px; border-radius: 50%; flex-shrink: 0; background: var(--unverified-text); }
+    .peer-dot-clean { background: var(--clean-text); }
+    .peer-dot-guarded { background: var(--guarded-text); }
+    .peer-dot-caution { background: var(--caution-text); }
+    .peer-dot-high-risk { background: var(--high-risk-text); }
     .brief-main { min-width: 0; counter-reset: sec; }
 
     .card-menu { margin-left: auto; position: relative; }
@@ -1303,7 +1431,7 @@ export const STYLE = `<style>
 
     @media (max-width: 900px) {
       .brief-grid { grid-template-columns: minmax(0, 1fr); gap: 20px; margin-top: 24px; }
-      .toc { position: static; }
+      .brief-rail { position: static; gap: 16px; }
       .toc ol { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 4px; }
       .toc a { border: 1px solid var(--border); border-radius: var(--radius); padding: 4px 9px; white-space: nowrap; }
       .toc a[aria-current="true"] { border-color: var(--accent); }
@@ -1327,6 +1455,9 @@ export const STYLE = `<style>
       .sibling-pills { flex-direction: column; width: 100%; }
       .sibling-pill { border-right: 0; border-bottom: 1.5px solid var(--rule-strong); }
       .sibling-pill:last-child { border-bottom: 0; }
+      .cat-cards { grid-template-columns: minmax(0, 1fr); }
+      .cat-card-empty { display: none; }
+      .cat-card-next { align-items: flex-start; text-align: left; }
     }
   </style>`;
 
@@ -1356,11 +1487,15 @@ function body(row, meta = {}, dossier = null) {
     ['evidence', 'Evidence', evidenceSection(row)],
   ].filter(([, , html]) => html);
 
+  const catNav = categoryNavData(row, meta.categoryPeers);
+  const catHref = `/?cat=${attr(row.category)}#directory`;
+  const compareCatHref = `/compare?cat=${attr(row.category)}`;
+
   return `<body>
 ${header('Directory')}
 
 <main class="wrap">
-  <nav class="crumb" aria-label="Breadcrumb"><a href="/">Directory</a> / ${escapeHtml(row.categoryLabel)} / ${escapeHtml(row.name)}</nav>
+  <nav class="crumb" aria-label="Breadcrumb"><a href="/">Directory</a> / <a href="${catHref}">${escapeHtml(row.categoryLabel)}</a> / <span aria-current="page">${escapeHtml(row.name)}</span></nav>
 
   <div class="brief-head">
     ${logoHtml(row)}
@@ -1369,7 +1504,7 @@ ${header('Directory')}
       <h1>${escapeHtml(row.name)}</h1>
       <div class="brief-sub">
         <span class="badge ${surfaceClass}">${escapeHtml(row.surface)}</span>
-        <span>${escapeHtml(row.categoryLabel)}</span>
+        <a class="brief-cat-link" href="${catHref}">${escapeHtml(row.categoryLabel)}</a>
         ${ratingBadge(row)}
         ${dossierBadge}
       </div>
@@ -1381,21 +1516,28 @@ ${header('Directory')}
   ${siblingSwitcher(row, meta.siblings)}
 
   <div class="brief-grid">
-    <nav class="toc" aria-label="On this page">
-      <p class="toc-title">On this page</p>
-      <ol>
-        ${sections.map(([sid, label]) => `<li><a href="#${sid}">${escapeHtml(label)}</a></li>`).join('\n        ')}
-      </ol>
-    </nav>
+    <aside class="brief-rail">
+      <nav class="toc" aria-label="On this page">
+        <p class="toc-title">On this page</p>
+        <ol>
+          ${sections.map(([sid, label]) => `<li><a href="#${sid}">${escapeHtml(label)}</a></li>`).join('\n          ')}
+        </ol>
+      </nav>
+      ${categoryRail(row, catNav)}
+    </aside>
     <div class="brief-main">
   ${sections.map(([, , html]) => html).join('\n\n  ')}
 
   ${notes}
 
+  ${categoryFooterNav(row, catNav)}
+
   <div class="brief-meta">
     <div><strong>Last verified:</strong> ${escapeHtml(formatDate(row.sourceDate))}</div>
     <div class="links">
       <a class="source-link" href="/">Back to tracker</a>
+      <a class="source-link" href="${catHref}">All ${escapeHtml(row.categoryLabel)}</a>
+      <a class="source-link" href="${compareCatHref}">Compare ${escapeHtml(row.categoryLabel)}</a>
       <a class="source-link" href="/api/v1/providers/${id}">JSON ↗</a>
       <a class="source-link" href="${attr(row.sourceUrl)}" target="_blank" rel="noopener noreferrer">Official source ↗</a>
       ${row.privacyUrl ? `<a class="source-link" href="${attr(row.privacyUrl)}" target="_blank" rel="noopener noreferrer">Privacy policy ↗</a>` : ''}

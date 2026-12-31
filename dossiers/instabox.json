@@ -1,0 +1,129 @@
+{
+  "providerId": "instabox",
+  "lastUpdated": "2026-12-31",
+  "summary": "InstaBox (operated by InsForge AI, Inc.) earns a Guarded rating. Its December 29, 2026 Privacy Policy explicitly states that InsForge does not use Customer Data to train machine learning models, and its Terms restrict use of Customer Data strictly to providing and supporting the Services. Retention is clearly scheduled: machines, snapshots, and agent-generated data stay until deleted (with 30-day active deletion and up to 90-day backup rotation after account closure), API/CLI activity logs are kept up to 12 months, and inactive free-plan machines (14+ days) may be deleted starting January 29, 2027 after 7 days' email notice. InstaBox publishes a full 16-vendor subprocessor list and a readable standard DPA (requiring bilateral signature via founders@instabox.sh) with 14-day subprocessor notice, and holds a SOC 2 Type II audit via InsForge. It caps at Guarded because there is no zero-data-retention mode, customers cannot choose or pin sandbox locations across US, EU (Germany, France), and Switzerland (and InsForge may move machines between locations), and Anthropic is listed as a subprocessor for automated abuse review of redacted process and network details from some free-plan sandboxes.",
+  "keyPoints": [
+    "Privacy Policy explicitly states InsForge does not use Customer Data to train machine learning models; Terms limit use to providing the Service.",
+    "Sandboxes persist until deleted; active systems purge within 30 days of account deletion, backups rotate out within 90 days, and API logs stay up to 12 months.",
+    "No zero-data-retention mode, and customers cannot pin sandbox regions across US, Germany, France, and Switzerland (machines may be moved).",
+    "Public 16-vendor subprocessor list (including Anthropic for free-plan abuse review), SOC 2 Type II, and standard DPA/HIPAA BAA available on request."
+  ],
+  "corporate": {
+    "entity": "InsForge AI, Inc., a Delaware corporation (operating InstaBox)",
+    "jurisdiction": "United States (Delaware); InsForge AI, Inc. is a Delaware corporation and Delaware law governs the Terms of Service",
+    "governingLaw": "Internal substantive laws of the State of Delaware (UN CISG excluded); DPA EU SCCs governed by Irish law and courts",
+    "disputeResolution": "Binding individual AAA arbitration with class action and jury trial waiver; 30-day email opt-out available via info@insforge.dev",
+    "privacyContact": "support@instabox.sh (privacy inquiries and deletion requests); founders@instabox.sh (DPA signing); info@insforge.dev (legal notices)"
+  },
+  "sources": [
+    {
+      "title": "InstaBox Terms of Service",
+      "url": "https://instabox.sh/terms",
+      "role": "terms",
+      "fetchMethod": "html",
+      "effectiveDate": "2026-12-29",
+      "retrieved": "2026-12-31",
+      "status": "active",
+      "notes": "Last updated December 29, 2026. Section 6(b) limits Customer Data license strictly to providing and supporting the Services; Section 7 covers confidentiality, US/EU/CH data location, PHI/BAA requirement, and DPA."
+    },
+    {
+      "title": "InstaBox Privacy Policy",
+      "url": "https://instabox.sh/privacy",
+      "role": "privacy",
+      "fetchMethod": "html",
+      "effectiveDate": "2026-12-29",
+      "retrieved": "2026-12-31",
+      "status": "active",
+      "notes": "Last updated December 29, 2026. Explicit no-training clause ('We do not use Customer Data to train machine learning models'), detailed retention table, 30-day deletion / 90-day backup window, and AWS Oregon + US/DE/FR/CH machine locations."
+    },
+    {
+      "title": "InstaBox Data Processing Addendum",
+      "url": "https://instabox.sh/dpa",
+      "role": "dpa",
+      "fetchMethod": "html",
+      "effectiveDate": "2026-12-26",
+      "retrieved": "2026-12-31",
+      "status": "active",
+      "notes": "Last updated December 26, 2026 (PDF also published). Publicly readable standard form, effective only upon bilateral signature via founders@instabox.sh; includes EU SCCs (Ireland), UK Addendum, Swiss FADP, and 14-day subprocessor notice."
+    },
+    {
+      "title": "InstaBox Sub-processors",
+      "url": "https://instabox.sh/subprocessors",
+      "role": "subprocessors",
+      "fetchMethod": "html",
+      "effectiveDate": "2026-12-22",
+      "retrieved": "2026-12-31",
+      "status": "active",
+      "notes": "Last updated December 22, 2026. Lists all 16 sub-processors with exact purposes and locations, including AWS, Velia.net, Google Cloud, SwissGPU, WebNX, Revyl, and Anthropic (free-plan abuse review)."
+    }
+  ],
+  "matrix": [
+    {
+      "label": "Paid Cloud Sandboxes (API/CLI/SDK)",
+      "processor": "InsForge AI, Inc. (AWS, Velia.net, Google Cloud, SwissGPU, WebNX, Revyl)",
+      "training": "Off (Privacy Policy explicitly prohibits training ML models on Customer Data)",
+      "retention": "Until deleted; 30 days active purge on account deletion, up to 90 days in backups, 12 months API/CLI logs",
+      "zdr": "Not documented",
+      "hipaa": "BAA required before storing/processing PHI (Terms §7(g))",
+      "notes": "Account metadata and secrets live in AWS US West (Oregon); sandboxes run in US, Germany, France, or Switzerland with no region pinning.",
+      "sourceUrl": "https://instabox.sh/privacy"
+    },
+    {
+      "label": "Free Plan Sandboxes",
+      "processor": "InsForge AI, Inc. (+ Anthropic for redacted abuse review)",
+      "training": "Off (Privacy Policy prohibits training ML models on Customer Data)",
+      "retention": "Until deleted; from Jan 29, 2027 inactive machines >14 days deletable after 7 days' email notice (snapshots unaffected)",
+      "zdr": "Not documented",
+      "hipaa": "BAA required before storing/processing PHI",
+      "notes": "Sub-processors page discloses Anthropic reviews redacted process and network details from some free-plan sandboxes for abuse.",
+      "sourceUrl": "https://instabox.sh/subprocessors"
+    }
+  ],
+  "contractGaps": [
+    {
+      "topic": "No customer region pinning; machines may move across US, EU, and Switzerland",
+      "severity": "carve-out",
+      "summary": "Account metadata and secrets are stored in AWS US West (Oregon), while sandboxes, disks, and snapshots run across US, Germany, France, and Switzerland with no customer region selector and explicit right to move machines.",
+      "quote": "The machines you create, and their disks and snapshots, are in data centers in the United States, the European Union (Germany and France), or Switzerland. You cannot currently choose the location, and we may move a machine from one to another.",
+      "contractSource": "https://instabox.sh/privacy"
+    },
+    {
+      "topic": "DPA is publicly readable but requires bilateral signature to take effect",
+      "severity": "carve-out",
+      "summary": "Accepting the Terms of Service does not activate the DPA; customers must email founders@instabox.sh to obtain and countersign it.",
+      "quote": "This DPA takes effect between InsForge and Customer on the date the last of them signs it. Publishing this form, or accepting the Terms of Service, does not put it into effect.",
+      "contractSource": "https://instabox.sh/dpa"
+    },
+    {
+      "topic": "No zero-data-retention mode; 12-month activity logs and 90-day backups",
+      "severity": "gap",
+      "summary": "No zero-data-retention option is offered; API/CLI activity logs are retained up to 12 months (unless earlier deletion is requested) and backups persist up to 90 days.",
+      "contractSource": "https://instabox.sh/privacy"
+    }
+  ],
+  "subprocessors": {
+    "listType": "public",
+    "url": "https://instabox.sh/subprocessors",
+    "noticeDays": 14,
+    "count": 16,
+    "summary": "Public list of 16 sub-processors updated December 22, 2026, with 14-day advance notice under the DPA and email alerts via support@instabox.sh. Notably discloses Anthropic for automated abuse review of redacted process and network details from some free-plan sandboxes.",
+    "namedVendors": [
+      "Amazon Web Services",
+      "Velia.net",
+      "Latitude.sh",
+      "Revyl",
+      "Google Cloud",
+      "SwissGPU",
+      "WebNX",
+      "Anthropic",
+      "GitHub",
+      "Vercel",
+      "Stripe",
+      "WorkOS",
+      "PostHog",
+      "Loops",
+      "Slack",
+      "Google Workspace"
+    ]
+  }
+}

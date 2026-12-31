@@ -6,7 +6,7 @@ _Formerly PrivacyWatch. Old `privacywatch.wyrdwerk.com` links redirect here._
 
 Who stores your prompts? Who trains on them? Researched from primary sources — privacy policies, ToS, DPAs, and API docs.
 
-**149 product profiles across 116 names** (check each row's `sourceDate`).
+**154 product profiles across 121 names** (check each row's `sourceDate`).
 
 **Live:** [thefineprint.dev](https://thefineprint.dev)
 
@@ -31,7 +31,7 @@ Vocabularies are defined in [`scripts/lib/v2-fields.mjs`](./scripts/lib/v2-field
 
 ## Providers covered
 
-**149 profiles across 116 names.** A product can have several profiles when its plans or deployment modes have different data practices. Categories describe function. Use the region filter for documented processing locations.
+**154 profiles across 121 names.** A product can have several profiles when its plans or deployment modes have different data practices. Categories describe function. Use the region filter for documented processing locations.
 
 **Inference (88):** AI21 · Aion Labs · AkashML · Alibaba / Qwen · Amazon Bedrock · Anthropic · AtlasCloud · Azure · Baidu · Baseten · Black Forest Labs · Boundless · ByteDance · Cerebras · Chutes · Cloudflare · Cohere · CoralBricks · Crusoe · Darkbloom · Decart · DeepInfra · DeepSeek · Deepgram · DekaLLM (Cloudeka) · DigitalOcean · ElevenLabs · Fireworks AI · Fish Audio · FriendliAI · Google Gemini · Groq · HeyGen · Inceptron · Inco · Inference.net · JarvisLabs · Krea · Liquid AI · MARA · Mancer · Meta · MiniMax · Mistral · ModelRun (Modular) · Moonshot AI / Kimi · Morph · NVIDIA · Nebius AI · Neuralwatt · Nex AGI · NextBit · Novita AI · Open Inference · OpenAI · Parasail · Perceptron · Perplexity · Phala (Redpill) · Reka AI · Relace · Runway · Sail Research · Sakana AI · SambaNova · SiliconFlow · Sourceful · StepFun · StreamLake · Tencent Cloud · Thinking Machines · Together AI · Upstage · Venice · Voyage AI · Wafer AI · Xiaomi MiMo · Zhipu AI / GLM · Zro · xAI / Grok
 
@@ -42,6 +42,8 @@ Vocabularies are defined in [`scripts/lib/v2-fields.mjs`](./scripts/lib/v2-field
 **Gateways (4):** OpenCode · OpenDesign · OpenRouter
 
 **Compute (6):** CoreWeave · GMICloud · Ionstream · Modal · Thinking Machines · io.net
+
+**Sandboxes (5):** Blaxel · Daytona · E2B · InstaBox · Sprites
 
 (Crof AI was removed from the dataset in v1.9.0 as defunct; its snapshot stays in `policies/` for the record.)
 
@@ -141,7 +143,7 @@ The Fine Print is a static site hosted on Cloudflare Pages. Pushes to `main` tri
 - **Not legal advice.** This is a good-faith summary of public policy documents.
 - **Policies change.** Always verify with primary sources before making compliance decisions.
 - **"Unknown" ≠ safe.** ⚫ Unverified means the cited document never addresses API data — not that the provider is clean. 🟠 Caution on a silent/opaque host means we looked and they still don’t say; it is not a finding that they train.
-- Research dates: all 149 rows in `providers.json` carry `sourceDate` values from `2026-12-10` to `2026-12-30`. Always check the per-row `sourceDate` and the `retrieved` dates in `evidence[]` before relying on a claim.
+- Research dates: all 154 rows in `providers.json` carry `sourceDate` values from `2026-12-10` to `2026-12-31`. Always check the per-row `sourceDate` and the `retrieved` dates in `evidence[]` before relying on a claim.
 
 ---
 

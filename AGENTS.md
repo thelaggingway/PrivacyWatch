@@ -4,6 +4,8 @@
 
 Specifically within Amp environments, reusable global skills may be available under `~/.config/agents/skills/`. Before relevant work, inspect that directory for an applicable skill. When using a skill, read its complete `SKILL.md` and all referenced bundled resources before proceeding.
 
+For adding new providers, splitting surfaces, adding categories, or rechecking existing profiles in this repo, load the repository skill [`onboarding-providers`](.agents/skills/onboarding-providers/SKILL.md).
+
 ## What this repo is
 
 The Fine Print tracks data privacy, retention, and model-training practices for 111 LLM provider surfaces (90 families): a static Cloudflare Pages site (generated Directory home page, `compare.html` table, vanilla JS/CSS) plus a public read-only JSON API at `/api/v1` (Pages Functions under `functions/`). Data licence CC BY-SA 4.0 (`LICENSE-DATA.md`), code AGPL-3.0-only (`LICENSE`).

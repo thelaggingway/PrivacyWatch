@@ -1,0 +1,157 @@
+{
+  "providerId": "blaxel",
+  "lastUpdated": "2026-12-31",
+  "summary": "Blaxel (Blaxel, Inc., acquired by Baseten on September 10, 2026 and now branded 'Baseten Sandboxes') earns a Caution rating. On the technical privacy side, Blaxel stands out for running each sandbox's root filesystem in memory and documenting Zero Data Retention when a sandbox is deleted without ever entering standby mode, alongside selectable US (Oregon, Virginia), EU (Frankfurt), and UK (London) deployment regions, a public 26-vendor subprocessor list, SOC 2 Type II, ISO 27001, and HIPAA BAA availability. However, its Standard Terms and Conditions (last amended December 10, 2025, predating the Baseten acquisition) never explicitly prohibit AI model training on Customer Data, permit Blaxel to derive De-Identified Data from Customer Logs and 'use and exploit Telemetry and De-Identified Data without restriction,' and list no public DPA on the Compliance Portal. Production logs are centralized for at least 30 days, and post-termination Customer Data is retained for up to 90 days (longer in standard backups).",
+  "keyPoints": [
+    "December 2025 Terms are silent on AI model training and allow Blaxel to exploit Telemetry and De-Identified Data from Customer Logs without restriction.",
+    "Conditional ZDR: deleting an active in-memory sandbox that never entered standby wipes all data immediately; standby, volumes, and 30-day logs sit outside ZDR.",
+    "Selectable Mark 3 deployment regions in Oregon, North Virginia, London, and Frankfurt, with a public 26-vendor subprocessor list.",
+    "SOC 2 Type II, ISO 27001, and HIPAA BAA are listed on the Compliance Portal, but no DPA is published and Terms predate the Sep 2026 Baseten acquisition."
+  ],
+  "corporate": {
+    "entity": "Blaxel, Inc. (formerly Beamlit, Inc.), a Delaware corporation",
+    "parentEntity": "Baseten (acquired Blaxel on September 10, 2026; product branded 'Baseten Sandboxes' while Terms still name Blaxel, Inc.)",
+    "jurisdiction": "United States (California); Delaware corporation with San Francisco headquarters and California governing law",
+    "address": "1637 McAllister St, San Francisco, CA 94115, USA",
+    "governingLaw": "Laws of the State of California and the United States; exclusive venue in state and federal courts in San Francisco, California",
+    "disputeResolution": "Exclusive jurisdiction in state and federal courts located in San Francisco, California",
+    "privacyContact": "security@blaxel.ai (Compliance Portal)"
+  },
+  "sources": [
+    {
+      "title": "Blaxel Standard Terms and Conditions (PDF)",
+      "url": "https://blaxel.ai/legal/terms/2025-12-10-blaxel-terms-and-conditions.pdf",
+      "role": "terms",
+      "fetchMethod": "html",
+      "effectiveDate": "2025-12-10",
+      "retrieved": "2026-12-31",
+      "status": "active",
+      "notes": "Last amended December 10, 2025. Section 4.2 permits creating De-Identified Data from Customer Logs and exploiting Telemetry and De-Identified Data without restriction; Section 12.4 caps post-termination retention at 90 days (standard backups excluded); requires Order + BAA for HIPAA."
+    },
+    {
+      "title": "Blaxel Security and Compliance",
+      "url": "https://blaxel.ai/company/security",
+      "role": "other",
+      "fetchMethod": "html",
+      "retrieved": "2026-12-31",
+      "status": "active",
+      "notes": "Documents microVM isolation, in-memory root filesystem ZDR claim, US/Europe region support, SOC 2, HIPAA BAA availability, and ISO 27001."
+    },
+    {
+      "title": "Blaxel Compliance Portal & Subprocessors",
+      "url": "https://compliance.blaxel.ai/en/subprocessors",
+      "role": "subprocessors",
+      "fetchMethod": "html",
+      "retrieved": "2026-12-31",
+      "status": "active",
+      "notes": "Probo-powered compliance portal listing 26 subprocessors, San Francisco address, 30-day centralized production logs, SOC 2 Type 2 report (on request), and ISO 27001 certificate."
+    },
+    {
+      "title": "Blaxel Docs: Sandboxes Overview",
+      "url": "https://docs.blaxel.ai/Sandboxes/Overview",
+      "role": "zdr",
+      "fetchMethod": "html",
+      "effectiveDate": "2026-12-28",
+      "retrieved": "2026-12-31",
+      "status": "active",
+      "notes": "States: 'When you delete a sandbox, all data is immediately erased. If the sandbox was never in standby mode, Blaxel guarantees ZDR (zero data retention).'"
+    },
+    {
+      "title": "Blaxel Docs: Regions",
+      "url": "https://docs.blaxel.ai/Infrastructure/Regions",
+      "role": "other",
+      "fetchMethod": "html",
+      "retrieved": "2026-12-31",
+      "status": "active",
+      "notes": "Lists Mark 3 deployment regions: us-pdx-1 (Oregon), us-was-1 (North Virginia), eu-lon-1 (London), eu-fra-1 (Frankfurt), plus auto."
+    },
+    {
+      "title": "Baseten Acquisition Announcement",
+      "url": "https://www.baseten.co/blog/blaxel-is-joining-baseten-to-build-the-future-of-agentic-cloud/",
+      "role": "other",
+      "fetchMethod": "html",
+      "effectiveDate": "2026-09-10",
+      "retrieved": "2026-12-31",
+      "status": "active",
+      "notes": "Confirms Baseten acquired Blaxel on September 10, 2026 (updated November 2, 2026)."
+    }
+  ],
+  "matrix": [
+    {
+      "label": "Ephemeral In-Memory Sandboxes (Never Standby)",
+      "processor": "Blaxel, Inc. (AWS, Google Cloud, Latitude, OVHcloud)",
+      "training": "Silent in Terms (unrestricted exploitation of Telemetry and De-Identified Data from Customer Logs)",
+      "retention": "Root filesystem wiped immediately on deletion; centralized production logs kept >=30 days",
+      "zdr": "Guaranteed ZDR on delete if sandbox never entered standby mode",
+      "hipaa": "BAA available (requires Order + separate BAA)",
+      "notes": "Selectable regions in Oregon, North Virginia, London, and Frankfurt.",
+      "sourceUrl": "https://docs.blaxel.ai/Sandboxes/Overview"
+    },
+    {
+      "label": "Standby Sandboxes, Volumes, and Agent Drive",
+      "processor": "Blaxel, Inc. (AWS, Google Cloud, Latitude, OVHcloud)",
+      "training": "Silent in Terms",
+      "retention": "Persisted until deleted or TTL expiration; up to 90 days post-termination (longer in standard backups)",
+      "zdr": "Not applicable once sandbox enters standby or uses persistent volumes",
+      "hipaa": "BAA available (requires Order + separate BAA)",
+      "notes": "Standby snapshots memory state to enable instant resume; volumes retain data across sandbox lifecycles.",
+      "sourceUrl": "https://blaxel.ai/legal/terms/2025-12-10-blaxel-terms-and-conditions.pdf"
+    }
+  ],
+  "contractGaps": [
+    {
+      "topic": "Terms silent on AI training and allow unrestricted use of De-Identified Data from Customer Logs",
+      "severity": "gap",
+      "summary": "The December 2025 Standard Terms do not explicitly forbid training AI models on Customer Data and allow Blaxel to derive De-Identified Data from Customer Logs and exploit Telemetry and De-Identified Data without restriction.",
+      "quote": "For the avoidance of doubt, once Telemetry or De-Identified Data has been derived or generated, it does not constitute Customer Data. Blaxel may use and exploit Telemetry and De-Identified Data without restriction.",
+      "contractSource": "https://blaxel.ai/legal/terms/2025-12-10-blaxel-terms-and-conditions.pdf"
+    },
+    {
+      "topic": "ZDR applies only if a sandbox never enters standby mode",
+      "severity": "carve-out",
+      "summary": "Marketing pages describe 'Zero data retention' broadly, whereas the sandbox docs clarify ZDR is guaranteed only if the sandbox was never in standby mode, and the Compliance Portal notes centralized production logs are kept for at least 30 days.",
+      "quote": "When you delete a sandbox, all data is immediately erased. If the sandbox was never in standby mode, Blaxel guarantees ZDR (zero data retention).",
+      "docSource": "https://docs.blaxel.ai/Sandboxes/Overview"
+    },
+    {
+      "topic": "Terms predate Baseten acquisition and no public DPA is listed",
+      "severity": "gap",
+      "summary": "Blaxel was acquired by Baseten in September 2026 and branded 'Baseten Sandboxes,' yet the linked Terms still date from December 2025 under Blaxel, Inc., and no Data Processing Addendum appears in the Compliance Portal document list.",
+      "contractSource": "https://compliance.blaxel.ai/en/documents"
+    }
+  ],
+  "subprocessors": {
+    "listType": "public",
+    "url": "https://compliance.blaxel.ai/en/subprocessors",
+    "count": 26,
+    "summary": "Public list of 26 subprocessors on the Probo compliance portal, including AWS, Google Cloud, Latitude, OVHcloud, Cloudflare, Tailscale, ClickHouse, PostHog, Sentry, SigNoz, Anthropic, and WorkOS.",
+    "namedVendors": [
+      "Amazon Web Services (AWS)",
+      "Google Cloud",
+      "Latitude",
+      "OVHcloud",
+      "Cloudflare",
+      "Tailscale",
+      "ClickHouse",
+      "PostHog",
+      "Sentry",
+      "SigNoz",
+      "Anthropic",
+      "Depot",
+      "Stripe",
+      "WorkOS",
+      "Resend",
+      "incident.io",
+      "Pylon",
+      "Slack",
+      "Linear",
+      "Google Workspace",
+      "Common Paper",
+      "Mendral",
+      "Attio",
+      "Fillout",
+      "Clay",
+      "La Growth Machine"
+    ]
+  }
+}

@@ -114,15 +114,24 @@ for (const file of ['compare.html', 'api-docs.html']) {
 // Per-provider brief pages: dist/p/{id}.html, served at /p/{id}.
 const dossiers = loadDossiers(root);
 const siblingsByName = new Map();
+const peersByCategory = new Map();
 for (const p of providers) {
   if (!siblingsByName.has(p.name)) siblingsByName.set(p.name, []);
   siblingsByName.get(p.name).push({ id: p.id, surface: p.surface, surfaceType: p.surfaceType, rating: p.rating });
+  if (!peersByCategory.has(p.category)) peersByCategory.set(p.category, []);
+  peersByCategory.get(p.category).push({ id: p.id, name: p.name, surface: p.surface, rating: p.rating });
+}
+for (const list of peersByCategory.values()) {
+  list.sort((a, b) =>
+    a.name.localeCompare(b.name, 'en', { sensitivity: 'base' }) ||
+    a.surface.localeCompare(b.surface, 'en', { sensitivity: 'base' }));
 }
 const briefsDir = path.join(dist, 'p');
 fs.mkdirSync(briefsDir, { recursive: true });
 for (const p of providers) {
   const siblings = siblingsByName.get(p.name) || [];
-  const briefMeta = { lastUpdated: dataset.meta?.lastUpdated, siblings, directoryCard, ogCard: cardFor(`p/${p.id}.html`) };
+  const categoryPeers = peersByCategory.get(p.category) || [];
+  const briefMeta = { lastUpdated: dataset.meta?.lastUpdated, siblings, categoryPeers, directoryCard, ogCard: cardFor(`p/${p.id}.html`) };
   fs.writeFileSync(path.join(briefsDir, `${p.id}.html`), renderBrief(p, briefMeta, dossiers.get(p.id) ?? null));
   fs.writeFileSync(path.join(briefsDir, `${p.id}.md`), renderBriefMarkdown(p, briefMeta, dossiers.get(p.id) ?? null));
 }

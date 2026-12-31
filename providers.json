@@ -1,7 +1,7 @@
 {
   "meta": {
-    "lastUpdated": "2026-12-30",
-    "version": "1.43.0",
+    "lastUpdated": "2026-12-31",
+    "version": "1.44.0",
     "description": "The Fine Print — LLM data privacy, retention, and model training tracker",
     "maintainer": "WyrdWerk (github.com/thelaggingway/PrivacyWatch)",
     "license": "CC-BY-4.0",
@@ -17128,6 +17128,515 @@
           "url": "https://open-design.ai/privacy",
           "quote": "Your projects, prompts, designs, and the API keys you provide for local BYOK (“bring your own key”) workflows stay on your device and are sent directly to the model providers you configure.",
           "retrieved": "2026-12-30"
+        }
+      ]
+    },
+    {
+      "id": "e2b",
+      "name": "E2B",
+      "surface": "Cloud Sandboxes (API/SDK)",
+      "surfaceType": "api",
+      "category": "sandboxes",
+      "categoryLabel": "Sandboxes",
+      "rating": "caution",
+      "incident": false,
+      "training": {
+        "label": "Silent — broad perpetual license",
+        "detail": "Terms of Service §9 grant FoundryLabs a perpetual, irrevocable, worldwide license to use, modify, and create derivative works of Submissions for providing the Services and \"generally operating our business,\" with no explicit prohibition on AI model training.",
+        "default": "silent",
+        "optOut": "silent"
+      },
+      "retention": {
+        "label": "Paused kept until killed (optional TTL)",
+        "detail": "Paused sandboxes are kept indefinitely by default until explicitly killed; customers can set a per-sandbox paused retention TTL from 1 hour to 100 years. The Privacy Policy sets a 13-month expiration for non-identifying website usage data, while neither the Terms nor Privacy Policy states a post-termination deletion timeline for sandbox data.",
+        "kind": "until-deleted"
+      },
+      "zdr": {
+        "label": "Not documented (BYOC available)",
+        "detail": "No zero-data-retention mode is documented for E2B managed cloud sandboxes. Bring Your Own Cloud (BYOC) deploys sandboxes inside the customer's own AWS, Google Cloud, or Azure VPC under the customer's own retention controls.",
+        "status": "none",
+        "access": "silent"
+      },
+      "location": {
+        "label": "US, EU & Singapore (AWS / GCP)",
+        "flag": "🇺🇸",
+        "detail": "Managed sandboxes run in US-East-1 (AWS, default for new Hobby/Pro), US-West-1 (GCP, default for Enterprise), US-West-2 (AWS), EU-West-1 (GCP), and AP-Southeast-1 (GCP). EU and Singapore clusters require contacting support after adding a payment method; personal information is stored in the USA.",
+        "regions": [
+          "US",
+          "EU",
+          "SG"
+        ]
+      },
+      "sourceUrl": "https://e2b.dev/terms",
+      "privacyUrl": "https://e2b.dev/privacy",
+      "relatedUrls": [
+        "https://e2b.dev/security",
+        "https://docs.e2b.dev/security",
+        "https://docs.e2b.dev/sandbox/persistence",
+        "https://docs.e2b.dev/faq/egress-ip-ranges"
+      ],
+      "sourceDate": "2026-12-31",
+      "notes": "Operated by FoundryLabs, Inc. (Delaware). Each sandbox runs in an isolated microVM on AWS or Google Cloud, with SOC 2 Type II under NDA, GDPR DPA on request via Trust Center/email, Enterprise HIPAA BAA, and BYOC. Rated Caution because the Dec 2024 Terms grant a broad perpetual license to Submissions for \"generally operating our business\" with no no-training clause, no documented ZDR, and no post-termination sandbox deletion timeline.",
+      "compliance": {
+        "dpa": "on-request",
+        "soc2": "type2",
+        "hipaaBaa": "enterprise"
+      },
+      "incidents": [],
+      "evidence": [
+        {
+          "field": "training",
+          "url": "https://e2b.dev/terms",
+          "quote": "you hereby grant (or warrant that the owner of such rights has expressly granted) to Company a perpetual, irrevocable, worldwide, non-exclusive, fully paid-up and royalty-free license to use, make, perform, modify, adapt, transmit and otherwise exploit, or create derivative works of such Submission for the purposes of providing the Services to you and generally operating our business",
+          "retrieved": "2026-12-31"
+        },
+        {
+          "field": "retention",
+          "url": "https://docs.e2b.dev/sandbox/persistence",
+          "quote": "By default, a paused sandbox is kept indefinitely: there is no default time-to-live, and it is removed only when you explicitly kill it.",
+          "retrieved": "2026-12-31"
+        },
+        {
+          "field": "retention",
+          "url": "https://docs.e2b.dev/sandbox/persistence",
+          "quote": "A paused retention is how long a sandbox may stay paused and unused before E2B deletes it. It is set per sandbox, from 1 hour to 100 years, and it is off unless you set it: a sandbox without a retention is kept until you kill it.",
+          "retrieved": "2026-12-31"
+        },
+        {
+          "field": "zdr",
+          "url": "https://e2b.dev/security",
+          "retrieved": "2026-12-31"
+        },
+        {
+          "field": "location",
+          "url": "https://docs.e2b.dev/faq/egress-ip-ranges",
+          "quote": "E2B's managed sandboxes run in the regions below. US-West-2 and US-East-1 run on AWS, and the other regions run on Google Cloud.",
+          "retrieved": "2026-12-31"
+        },
+        {
+          "field": "location",
+          "url": "https://docs.e2b.dev/faq/eu-region",
+          "quote": "Yes. E2B offers a shared EU cluster on every plan, for workspaces verified by adding a payment method. Contact support to get access.",
+          "retrieved": "2026-12-31"
+        },
+        {
+          "field": "compliance",
+          "url": "https://e2b.dev/security",
+          "quote": "Yes. E2B maintains a SOC 2 Type II report. The report is available under NDA",
+          "retrieved": "2026-12-31"
+        },
+        {
+          "field": "compliance",
+          "url": "https://e2b.dev/security",
+          "quote": "For GDPR, a Data Processing Addendum is available; request the template from the Trust Center, or email trust@e2b.dev for a signed copy.",
+          "retrieved": "2026-12-31"
+        },
+        {
+          "field": "compliance",
+          "url": "https://e2b.dev/security",
+          "quote": "HIPAA Business Associate Agreements signed on Enterprise plans.",
+          "retrieved": "2026-12-31"
+        }
+      ]
+    },
+    {
+      "id": "daytona",
+      "name": "Daytona",
+      "surface": "Cloud Sandboxes (API/SDK)",
+      "surfaceType": "api",
+      "category": "sandboxes",
+      "categoryLabel": "Sandboxes",
+      "rating": "guarded",
+      "incident": false,
+      "training": {
+        "label": "Off by contract",
+        "detail": "Terms of Service §9 explicitly state: \"Daytona does not use Customer Content to improve its services or train models, or for any purpose beyond fulfilling your requests.\"",
+        "default": "off",
+        "optOut": "not-needed"
+      },
+      "retention": {
+        "label": "Duration of Agreement / until deleted",
+        "detail": "Under the public DPA, Daytona processes Personal Data for the duration of the Agreement or until Customer instructs deletion, and promptly returns or deletes all Customer Personal Data on termination or request (unless retention is required by law).",
+        "kind": "until-deleted"
+      },
+      "zdr": {
+        "label": "Not documented",
+        "detail": "No zero-data-retention mode is documented in the Terms, DPA, or Privacy Policy; sandbox and personal data persist until deletion or termination.",
+        "status": "none",
+        "access": "silent"
+      },
+      "location": {
+        "label": "US & EU (default \"earth\" pool)",
+        "flag": "🇺🇸",
+        "detail": "Sandboxes default to the global \"earth\" region (1.0x) and can be pinned to US (East/West) or EU (Frankfurt, Prague, Dublin) regions at a 1.15x–2.0x multiplier, or run on customer hosts via BYOC. Website and account personal information is hosted in the United States.",
+        "regions": [
+          "US",
+          "EU"
+        ]
+      },
+      "sourceUrl": "https://www.daytona.com/terms-of-service",
+      "privacyUrl": "https://www.daytona.com/privacy-policy",
+      "relatedUrls": [
+        "https://www.daytona.com/dpa",
+        "https://www.daytona.com/docs/regions",
+        "https://www.daytona.com/security",
+        "https://trust.daytona.io/"
+      ],
+      "sourceDate": "2026-12-31",
+      "notes": "Operated by Daytona Platforms Inc. (New York, Delaware governing law). Strong contractual no-training clause, auto-incorporated public DPA with 30-day email notice for subprocessor updates, US/EU region pinning, and SOC 2 Type II. Capped at Guarded because no ZDR mode is documented and the DPA bars sensitive data without publishing public HIPAA BAA terms despite a HIPAA badge on the Trust Center.",
+      "compliance": {
+        "dpa": "public",
+        "soc2": "type2",
+        "hipaaBaa": "silent"
+      },
+      "incidents": [],
+      "evidence": [
+        {
+          "field": "training",
+          "url": "https://www.daytona.com/terms-of-service",
+          "quote": "Daytona does not use Customer Content to improve its services or train models, or for any purpose beyond fulfilling your requests.",
+          "retrieved": "2026-12-31"
+        },
+        {
+          "field": "retention",
+          "url": "https://www.daytona.com/dpa",
+          "quote": "Daytona processes Personal Data for the duration of the Agreement, or until Customer instructs deletion, unless retention is required by law.",
+          "retrieved": "2026-12-31"
+        },
+        {
+          "field": "retention",
+          "url": "https://www.daytona.com/dpa",
+          "quote": "At the termination or expiration of the Agreement or at the request of Customer, Daytona shall promptly either return or delete all Customer Personal Data (whichever is requested by Customer).",
+          "retrieved": "2026-12-31"
+        },
+        {
+          "field": "zdr",
+          "url": "https://www.daytona.com/dpa",
+          "retrieved": "2026-12-31"
+        },
+        {
+          "field": "location",
+          "url": "https://www.daytona.com/docs/regions",
+          "quote": "Daytona runs every sandbox in a region. Regions nest, so a broad region covers narrower ones.",
+          "retrieved": "2026-12-31"
+        },
+        {
+          "field": "location",
+          "url": "https://www.daytona.com/privacy-policy",
+          "quote": "Our Website is hosted in the United States. If you choose to use our Website from a different jurisdiction, please note that your Personal Information may be transferred to and stored in the United States.",
+          "retrieved": "2026-12-31"
+        },
+        {
+          "field": "compliance",
+          "url": "https://www.daytona.com/dpa",
+          "quote": "By accepting the Daytona Terms of Service, Customer agrees to this DPA. No separate signature is required.",
+          "retrieved": "2026-12-31"
+        },
+        {
+          "field": "compliance",
+          "url": "https://trust.daytona.io/",
+          "quote": "SOC 2 Type 2",
+          "retrieved": "2026-12-31"
+        }
+      ]
+    },
+    {
+      "id": "instabox",
+      "name": "InstaBox",
+      "surface": "Cloud Sandboxes (API/CLI/SDK)",
+      "surfaceType": "api",
+      "category": "sandboxes",
+      "categoryLabel": "Sandboxes",
+      "rating": "guarded",
+      "incident": false,
+      "training": {
+        "label": "Off by policy",
+        "detail": "Privacy Policy §2 explicitly states: \"We do not use Customer Data to train machine learning models.\" Terms §6(b) restrict Customer Data use solely to providing and supporting the Services.",
+        "default": "off",
+        "optOut": "not-needed"
+      },
+      "retention": {
+        "label": "Until deleted (30d purge / 90d backups)",
+        "detail": "Machines, snapshots, and agent-generated data are retained until deleted or for the duration of the account; on account deletion they are purged from active systems within 30 days, with backups overwritten within 90 days. API/CLI activity logs are kept up to 12 months, and inactive free-plan machines (14+ days) may be deleted starting Jan 29, 2027 after 7 days' notice.",
+        "kind": "until-deleted"
+      },
+      "zdr": {
+        "label": "Not documented",
+        "detail": "No zero-data-retention mode is documented. Backups persist up to 90 days, API/CLI logs up to 12 months, and Anthropic is listed as a subprocessor for automated abuse review of redacted process/network details from some free-plan sandboxes.",
+        "status": "none",
+        "access": "silent"
+      },
+      "location": {
+        "label": "US, EU (DE/FR) & Switzerland (unpinned)",
+        "flag": "🇺🇸",
+        "detail": "Account metadata, workspace records, and secrets live in AWS US West (Oregon). Sandboxes, disks, and snapshots run in data centers in the United States, Germany, France, or Switzerland; customers cannot currently choose the region and InsForge may move machines between locations.",
+        "regions": [
+          "US",
+          "EU",
+          "CH"
+        ]
+      },
+      "sourceUrl": "https://instabox.sh/terms",
+      "privacyUrl": "https://instabox.sh/privacy",
+      "relatedUrls": [
+        "https://instabox.sh/dpa",
+        "https://instabox.sh/subprocessors",
+        "https://app.vanta.com/insforge.dev/trust/9dxtxcntvvv5ow2tx7e4dm"
+      ],
+      "sourceDate": "2026-12-31",
+      "notes": "Operated by InsForge AI, Inc. (Delaware). Updated Dec 29, 2026 Terms, Privacy Policy, publicly readable DPA (requires bilateral signature via founders@instabox.sh, 14-day subprocessor notice), and 16-vendor subprocessor list. Explicitly bars ML model training and holds a SOC 2 Type II audit via InsForge. Capped at Guarded because there is no ZDR, sandbox locations across US/EU/CH cannot be pinned, and Anthropic reviews redacted process/network details from some free-plan sandboxes for abuse.",
+      "compliance": {
+        "dpa": "on-request",
+        "soc2": "type2",
+        "hipaaBaa": "available"
+      },
+      "incidents": [],
+      "evidence": [
+        {
+          "field": "training",
+          "url": "https://instabox.sh/privacy",
+          "quote": "We do not use Customer Data to train machine learning models.",
+          "retrieved": "2026-12-31"
+        },
+        {
+          "field": "retention",
+          "url": "https://instabox.sh/privacy",
+          "quote": "Machines, snapshots, and agent-generated data: Retained until you delete them, or for the duration of your account.",
+          "retrieved": "2026-12-31"
+        },
+        {
+          "field": "retention",
+          "url": "https://instabox.sh/privacy",
+          "quote": "Upon account deletion they are deleted from our active systems within 30 days. Backup copies may persist for up to 90 days before being overwritten.",
+          "retrieved": "2026-12-31"
+        },
+        {
+          "field": "zdr",
+          "url": "https://instabox.sh/privacy",
+          "retrieved": "2026-12-31"
+        },
+        {
+          "field": "location",
+          "url": "https://instabox.sh/privacy",
+          "quote": "Your secrets and the systems that hold your account and workspace information and meter usage are in the Amazon Web Services US West (Oregon) region. The machines you create, and their disks and snapshots, are in data centers in the United States, the European Union (Germany and France), or Switzerland. You cannot currently choose the location, and we may move a machine from one to another.",
+          "retrieved": "2026-12-31"
+        },
+        {
+          "field": "compliance",
+          "url": "https://instabox.sh/dpa",
+          "quote": "This DPA takes effect between InsForge and Customer on the date the last of them signs it. Publishing this form, or accepting the Terms of Service, does not put it into effect. To get a copy to sign, email founders@instabox.sh.",
+          "retrieved": "2026-12-31"
+        },
+        {
+          "field": "compliance",
+          "url": "https://instabox.sh/terms",
+          "quote": "InstaBox is built by InsForge, Inc., which completed a SOC 2 Type II audit.",
+          "retrieved": "2026-12-31"
+        },
+        {
+          "field": "compliance",
+          "url": "https://instabox.sh/terms",
+          "quote": "Customer will not store or process protected health information, as defined under the Health Insurance Portability and Accountability Act (HIPAA), using the Services unless Customer and InsForge have signed a Business Associate Agreement covering that use.",
+          "retrieved": "2026-12-31"
+        }
+      ]
+    },
+    {
+      "id": "blaxel",
+      "name": "Blaxel",
+      "surface": "Cloud Sandboxes (API/SDK)",
+      "surfaceType": "api",
+      "category": "sandboxes",
+      "categoryLabel": "Sandboxes",
+      "rating": "caution",
+      "incident": false,
+      "training": {
+        "label": "Silent — broad de-identified log rights",
+        "detail": "December 2025 Standard Terms never explicitly prohibit AI model training on Customer Data, and §4.2 allows Blaxel to create De-Identified Data from Customer Logs and \"use and exploit Telemetry and De-Identified Data without restriction.\"",
+        "default": "silent",
+        "optOut": "silent"
+      },
+      "retention": {
+        "label": "Wiped on delete (in-memory) / up to 90d post-term",
+        "detail": "Active sandboxes keep their root filesystem in memory and erase immediately on deletion if never placed in standby. Standby sandboxes, volumes, and archives persist until deleted or TTL expiry; post-termination Customer Data is capped at 90 days (standard backups excluded), and centralized production logs are kept for at least 30 days.",
+        "kind": "variable"
+      },
+      "zdr": {
+        "label": "Partial — in-memory sandboxes never in standby",
+        "detail": "Docs guarantee zero data retention when a sandbox is deleted without ever entering standby mode. Standby snapshots, persistent volumes, archives, and 30-day centralized production logs sit outside ZDR.",
+        "status": "partial",
+        "access": "self-serve"
+      },
+      "location": {
+        "label": "US, EU (DE) & UK selectable",
+        "flag": "🇺🇸",
+        "detail": "Mark 3 sandbox regions are selectable across us-pdx-1 (Oregon), us-was-1 (North Virginia), eu-lon-1 (London), and eu-fra-1 (Frankfurt), plus automatic closest-region routing.",
+        "regions": [
+          "US",
+          "EU",
+          "GB"
+        ]
+      },
+      "sourceUrl": "https://blaxel.ai/legal/terms/2025-12-10-blaxel-terms-and-conditions.pdf",
+      "privacyUrl": "https://blaxel.ai/legal/privacy",
+      "relatedUrls": [
+        "https://blaxel.ai/company/security",
+        "https://compliance.blaxel.ai/en/subprocessors",
+        "https://docs.blaxel.ai/Sandboxes/Overview",
+        "https://docs.blaxel.ai/Infrastructure/Regions",
+        "https://www.baseten.co/blog/blaxel-is-joining-baseten-to-build-the-future-of-agentic-cloud/"
+      ],
+      "sourceDate": "2026-12-31",
+      "notes": "Blaxel, Inc. (acquired by Baseten on Sep 10, 2026; now branded \"Baseten Sandboxes\"). Offers conditional in-memory ZDR on sandboxes that never enter standby, US/EU/UK regions, public 26-vendor subprocessor list, SOC 2 Type II, ISO 27001, and HIPAA BAA. Rated Caution because the Dec 2025 Terms predate the Baseten acquisition, are silent on AI training, grant unrestricted rights over De-Identified Data from Customer Logs, and list no DPA on the Compliance Portal.",
+      "compliance": {
+        "dpa": "silent",
+        "soc2": "type2",
+        "hipaaBaa": "available"
+      },
+      "incidents": [],
+      "evidence": [
+        {
+          "field": "training",
+          "url": "https://blaxel.ai/legal/terms/2025-12-10-blaxel-terms-and-conditions.pdf",
+          "quote": "For the avoidance of doubt, once Telemetry or De-Identified Data has been derived or generated, it does not constitute Customer Data. Blaxel may use and exploit Telemetry and De-Identified Data without restriction.",
+          "retrieved": "2026-12-31"
+        },
+        {
+          "field": "retention",
+          "url": "https://blaxel.ai/legal/terms/2025-12-10-blaxel-terms-and-conditions.pdf",
+          "quote": "No Customer Data will be retained for more than 90 days after expiration or termination of this Agreement",
+          "retrieved": "2026-12-31"
+        },
+        {
+          "field": "retention",
+          "url": "https://compliance.blaxel.ai/",
+          "quote": "We centralize our logs and keep them for at least 30 days.",
+          "retrieved": "2026-12-31"
+        },
+        {
+          "field": "zdr",
+          "url": "https://docs.blaxel.ai/Sandboxes/Overview",
+          "quote": "When you delete a sandbox, all data is immediately erased. If the sandbox was never in standby mode, Blaxel guarantees ZDR (zero data retention).",
+          "retrieved": "2026-12-31"
+        },
+        {
+          "field": "location",
+          "url": "https://docs.blaxel.ai/Infrastructure/Regions",
+          "quote": "Available deployment regions for Blaxel infrastructure including Oregon, Virginia, London, and Frankfurt",
+          "retrieved": "2026-12-31"
+        },
+        {
+          "field": "compliance",
+          "url": "https://compliance.blaxel.ai/en/documents",
+          "quote": "SOC 2 Blaxel SOC 2 Type 2 Report.pdf",
+          "retrieved": "2026-12-31"
+        },
+        {
+          "field": "compliance",
+          "url": "https://blaxel.ai/company/security",
+          "quote": "Get a signed Business Associate Agreement to use Blaxel in a HIPAA-compliant manner.",
+          "retrieved": "2026-12-31"
+        }
+      ]
+    },
+    {
+      "id": "sprites",
+      "name": "Sprites",
+      "surface": "Cloud Sandboxes (Fly.io)",
+      "surfaceType": "api",
+      "category": "sandboxes",
+      "categoryLabel": "Sandboxes",
+      "rating": "guarded",
+      "incident": false,
+      "training": {
+        "label": "Off by policy",
+        "detail": "Fly.io Security Questionnaire (COMPLIANCE-10) explicitly states: \"Fly.io does not train, fine-tune or improve AI or machine-learning models on customer data,\" and volume/database contents are never sent to AI vendors.",
+        "default": "off",
+        "optOut": "not-needed"
+      },
+      "retention": {
+        "label": "30d post-term / 90d backups; 7d+30d logs",
+        "detail": "Under the DPA, customer data is deleted within 30 days of end of services with residual encrypted backups aging out within 90 days. Application stdout/stderr logs are retained for a fixed 7 days plus a 30-day AWS S3 archive in the US with no setting to shorten them.",
+        "kind": "variable"
+      },
+      "zdr": {
+        "label": "None (fixed 7d/30d logs; internal AI tooling)",
+        "detail": "No zero-data-retention mode: stdout/stderr logs are kept 7 days + 30-day S3 archive, and Anthropic (30-day retention) and OpenAI process platform logs and support tickets for internal support/abuse tooling without ZDR or a per-org opt-out.",
+        "status": "none",
+        "access": "none"
+      },
+      "location": {
+        "label": "US control plane; unpinned Sprites storage",
+        "flag": "🌐",
+        "detail": "Control plane, account data, platform logs, metrics, and traces are operated from the United States. Sprites have no supported region setting and their durable storage (AWS and Tigris) is not confined to a single region.",
+        "regions": [
+          "US",
+          "GLOBAL"
+        ]
+      },
+      "sourceUrl": "https://fly.io/legal/terms-of-service/",
+      "privacyUrl": "https://fly.io/legal/privacy-policy/",
+      "relatedUrls": [
+        "https://fly.io/legal/security-questionnaire/",
+        "https://fly.io/legal/sub-processors/",
+        "https://docs.fly.io/sprites/index"
+      ],
+      "sourceDate": "2026-12-31",
+      "notes": "Operated by Fly.io, Inc. (California governing law; EU-U.S., UK, and Swiss DPF certified). Unusually transparent public Security Questionnaire (updated Dec 29, 2026), self-service GDPR DPA and free HIPAA BAA covering Sprites on every plan, public 42-vendor subprocessor list with 30-day notice, and explicit no-training commitment. Capped at Guarded because there is no ZDR (fixed 7d/30d log retention and no opt-out from internal AI log/support tooling), Sprites cannot be pinned to a region, and Sprites 2 is not yet in SOC 2 Type II scope (targeted Q1 2027).",
+      "compliance": {
+        "dpa": "public",
+        "soc2": "type2",
+        "hipaaBaa": "available"
+      },
+      "incidents": [],
+      "evidence": [
+        {
+          "field": "training",
+          "url": "https://fly.io/legal/security-questionnaire/",
+          "quote": "Fly.io does not train, fine-tune or improve AI or machine-learning models on customer data.",
+          "retrieved": "2026-12-31"
+        },
+        {
+          "field": "retention",
+          "url": "https://fly.io/legal/security-questionnaire/",
+          "quote": "Under Section 10 of the DPA, customer data is deleted within 30 days of the end of services (10.1), returned first on request (10.2), with written certification within 60 days (10.4).",
+          "retrieved": "2026-12-31"
+        },
+        {
+          "field": "retention",
+          "url": "https://fly.io/legal/security-questionnaire/",
+          "quote": "Application stdout and stderr are available for 7 days; this retention is fixed and there is no customer setting to shorten it. A copy of the same log lines is held in an archive in AWS S3 in the United States and is deleted after 30 days.",
+          "retrieved": "2026-12-31"
+        },
+        {
+          "field": "zdr",
+          "url": "https://fly.io/legal/security-questionnaire/",
+          "quote": "Zero data retention is not in place with these vendors: Anthropic retains inputs and outputs for 30 days under our organization's default setting, and OpenAI retains API content under its standard API terms.",
+          "retrieved": "2026-12-31"
+        },
+        {
+          "field": "location",
+          "url": "https://fly.io/legal/security-questionnaire/",
+          "quote": "The platform around them is operated from the United States: the control plane and account data, platform logs, metrics, request traces and volume snapshots... Sprites have no supported region setting, and their durable storage is not confined to a region.",
+          "retrieved": "2026-12-31"
+        },
+        {
+          "field": "compliance",
+          "url": "https://fly.io/legal/security-questionnaire/",
+          "quote": "The DPA is available to every organization on every plan, self-service from the Trust Center in the Fly.io dashboard... It covers all Fly.io products, including Sprites",
+          "retrieved": "2026-12-31"
+        },
+        {
+          "field": "compliance",
+          "url": "https://fly.io/legal/security-questionnaire/",
+          "quote": "SOC 2 Type 2: our current report was issued on September 3, 2026 by Aprio LLP and covers August 1, 2025 to July 31, 2026 (Security and Confidentiality criteria).",
+          "retrieved": "2026-12-31"
+        },
+        {
+          "field": "compliance",
+          "url": "https://fly.io/legal/security-questionnaire/",
+          "quote": "HIPAA: our BAA is self-service in the Trust Center for every organization, at no charge (see COMPLIANCE-31)",
+          "retrieved": "2026-12-31"
         }
       ]
     }

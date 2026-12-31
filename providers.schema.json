@@ -80,7 +80,8 @@
               "coding",
               "gateways",
               "apps",
-              "compute"
+              "compute",
+              "sandboxes"
             ]
           },
           "clientOnly": {

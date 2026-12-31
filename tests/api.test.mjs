@@ -1,3 +1,4 @@
+import fs from 'node:fs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { summarize, filterProviders } from '../scripts/lib/api.mjs';
@@ -65,6 +66,14 @@ test('product filters preserve regional links and distinguish clients from infer
   assert.ok(ids('category=us-frontier').includes('openai-api'));
   assert.ok(ids('category=chinese&surfaceType=consumer').includes('deepseek-consumer'));
   assert.ok(ids('category=apps').includes('deepseek-consumer'));
+});
+
+test('category=sandboxes filters real sandbox rows', () => {
+  const realRows = JSON.parse(fs.readFileSync(new URL('../providers.json', import.meta.url), 'utf8')).providers;
+  const ids = filterProviders(realRows, new URLSearchParams('category=sandboxes')).data.map((r) => r.id);
+  for (const id of ['e2b', 'daytona', 'instabox', 'blaxel', 'sprites']) {
+    assert.ok(ids.includes(id), `expected ${id} in category=sandboxes`);
+  }
 });
 
 test('filters combine with AND; commas and repeats mean OR', () => {

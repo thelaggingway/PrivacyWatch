@@ -147,5 +147,10 @@
   "boundless": ["limited", "The terms name US, UK and EU infrastructure without promising one location per request."],
   "elevenlabs": ["limited", "Regional storage options do not guarantee all processing stays in that region."],
   "opendesign-cloud": ["limited","The Privacy Policy says global cloud services may process data outside your country. EU and US in-region routing is advertised only as a workspace preview."],
-  "opendesign-local": ["direct","Local data stays on the device and inference follows the provider you configure."]
+  "opendesign-local": ["direct","Local data stays on the device and inference follows the provider you configure."],
+  "e2b": ["direct","Managed regions on AWS and GCP span US, EU, and Singapore; EU and Singapore require contacting support after adding a payment method."],
+  "daytona": ["direct","Sandboxes default to the global earth pool and can be pinned to US or EU regions at a 1.15x to 2.0x multiplier, or run via BYOC."],
+  "instabox": ["direct","Account metadata and secrets live in AWS Oregon; sandboxes run in US, Germany, France, or Switzerland with no customer region pinning."],
+  "blaxel": ["direct","Mark 3 sandbox regions are selectable across Oregon, North Virginia, London, and Frankfurt, plus automatic closest-region routing."],
+  "sprites": ["direct","Control plane and logs operate in the United States; Security Questionnaire states Sprites have no region pinning and durable storage is not region-confined."]
 }

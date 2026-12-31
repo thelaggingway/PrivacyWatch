@@ -38,7 +38,8 @@
                 "coding",
                 "gateways",
                 "apps",
-                "compute"
+                "compute",
+                "sandboxes"
               ]
             },
             "explode": true

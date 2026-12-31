@@ -7,7 +7,7 @@ export const API_BASE = '/api/v1';
 export const DATA_LICENSE = 'CC-BY-SA-4.0';
 
 const ENUMS = {
-  category: ['us-frontier', 'chinese', 'inference', 'coding', 'gateways', 'apps', 'compute'],
+  category: ['us-frontier', 'chinese', 'inference', 'coding', 'gateways', 'apps', 'compute', 'sandboxes'],
   rating: ['clean', 'guarded', 'caution', 'high-risk', 'unverified'],
   surfaceType: ['api', 'consumer'],
   training: VOCAB['training.default'],

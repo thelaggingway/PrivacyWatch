@@ -142,5 +142,10 @@
   "boundless": ["direct", "Boundless explicitly excludes training on inputs and outputs. Separate model hosts have their own terms."],
   "elevenlabs": ["limited", "Enterprise defaults and the prospective opt-out are explicit. The same terms do not apply to every account."],
   "opendesign-cloud": ["limited","The router says it does not train on Cloud content. Each upstream provider has its own training terms, which the router does not publish."],
-  "opendesign-local": ["direct","With BYOK or a local CLI, prompts go straight to the provider you configure and never reach Powerformer."]
+  "opendesign-local": ["direct","With BYOK or a local CLI, prompts go straight to the provider you configure and never reach Powerformer."],
+  "e2b": ["limited","Terms grant a perpetual, irrevocable license to Submissions for generally operating the business, with no explicit AI training prohibition."],
+  "daytona": ["direct","Terms of Service explicitly bar using Customer Content to improve services or train models."],
+  "instabox": ["direct","Privacy Policy explicitly prohibits training machine learning models on Customer Data; Terms limit use to providing the Service."],
+  "blaxel": ["limited","December 2025 Terms are silent on AI training and allow unrestricted exploitation of Telemetry and De-Identified Data from Customer Logs."],
+  "sprites": ["direct","Security Questionnaire explicitly bars training or improving AI/ML models on customer data; volume contents are never sent to AI vendors."]
 }
