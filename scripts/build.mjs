@@ -11,6 +11,7 @@ import { loadDossiers } from './lib/dossiers.mjs';
 import { renderCard, renderPrintCard, renderLogoPng, printLogoHref, assertWellFormed, SHAPES } from './lib/cards.mjs';
 import { renderCompare } from './lib/compare.mjs';
 import { resolveOgCards } from './lib/og.mjs';
+import { buildSearchIndex } from './lib/search-index.mjs';
 import {
   checkSocialMeta, selectDirectoryCard, applyDirectoryCard,
   DIRECTORY_CARD_TIERS, OG_IMAGE_COMPARE_PATH, OG_IMAGE_COMPARE_ALT, OG_IMAGE_WIDTH, OG_IMAGE_HEIGHT,
@@ -104,6 +105,7 @@ const legacyCompareCard = { imagePath: OG_IMAGE_COMPARE_PATH, imageAlt: OG_IMAGE
 const cardFor = (rel) => og.byPage.get(rel) || (rel === 'compare/chatgpt-vs-api.html' ? legacyCompareCard : directoryCard);
 const manifest = buildManifest(providers);
 fs.writeFileSync(path.join(dist, 'watch-urls.json'), JSON.stringify(manifest, null, 2) + '\n');
+fs.writeFileSync(path.join(dist, 'search-index.json'), JSON.stringify(buildSearchIndex(providers)) + '\n');
 
 // Static pages carry the directory card; stamp the tier selected for this build.
 for (const file of ['compare.html', 'api-docs.html']) {

@@ -110,7 +110,7 @@
   "claude-code-commercial": ["direct","Commercial terms exclude routine training on code and prompts. Voluntary feedback has separate rules."],
   "antigravity-personal": ["limited","Google names machine learning improvement and a settings control, without specifying which models are trained."],
   "antigravity-business": ["direct","Google explicitly excludes business data from model training. Product analytics are separate."],
-  "mistral-vibe-code": ["limited","Default CLI telemetry excludes prompts, files and outputs. This does not establish a training policy for optional content traces or hosted inference."],
+  "mistral-vibe-code": ["limited","Default CLI telemetry excludes prompts, files and outputs, but Mistral API routes exclude Labs and Public Preview models (e.g. Mistral 5 Flash/Nano) from training opt-out."],
   "mistral-vibe-web": ["limited","The personal policy permits training with an opt-out. It does not establish every business plan’s rule."],
   "pi": ["direct","Earendil rules out its own training. Requests go to the provider you select."],
   "t3-code": ["direct","T3 excludes its own training on prompts and code. The agent and model provider are separate recipients."],

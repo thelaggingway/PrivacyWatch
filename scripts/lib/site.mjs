@@ -14,6 +14,7 @@ import {
   escapeHtml, plainEnglish, scopedDefaults, formatDate, jsonLd, GAP_SEVERITY, LIST_TYPE_LABEL,
 } from './briefs.mjs';
 import { socialMeta, selectDirectoryCard, DEFAULT_DIRECTORY_CARD } from './social.mjs';
+import { rowSearchText } from './search-index.mjs';
 
 export const CATEGORY_ORDER = ['Coding Tools', 'Inference', 'Gateways', 'Apps & Agents', 'Compute', 'Sandboxes'];
 
@@ -261,7 +262,7 @@ function familyHtml(fam) {
       const name = field === 'zdr' ? 'ZDR' : field[0].toUpperCase() + field.slice(1);
       return `<span data-field="${field}"><b>${name}:</b> ${escapeHtml(cue.replaceAll(' evidence', ''))}</span>`;
     }).join('');
-    return `<a class="chip" href="/p/${attr(r.id)}" data-rating="${attr(r.rating)}" data-regions="${attr((r.location?.regions ?? []).join(' '))}">
+    return `<a class="chip" href="/p/${attr(r.id)}" data-rating="${attr(r.rating)}" data-regions="${attr((r.location?.regions ?? []).join(' '))}" data-search="${attr(rowSearchText(r))}">
           <span class="chip-surface">${escapeHtml(r.surface)}</span>
           <span class="ans ans-${kind}" title="Does it train on my prompts?">${escapeHtml(answer)}</span>
           <span class="chip-why">${badge(r.rating)}<span>${escapeHtml(gist(r))}<span class="evidence-cues">Evidence ${cues}</span></span></span>
@@ -437,16 +438,24 @@ ${THEME_JS}
     var qs = params.toString();
     history.replaceState(null, '', window.location.pathname + (qs ? '?' + qs : '') + window.location.hash);
   }
+  function matchesTokens(haystack, tokens) {
+    for (var i = 0; i < tokens.length; i++) {
+      if (!haystack.includes(tokens[i])) return false;
+    }
+    return true;
+  }
   function apply() {
     var shown = 0;
+    var tokens = state.q ? state.q.split(/\s+/).filter(Boolean) : [];
     fams.forEach(function (f) {
       f.querySelectorAll('.chip').forEach(function (chip) {
+        var chipText = chip.dataset.search || f.dataset.search || '';
         chip.hidden = (!!state.rating && chip.dataset.rating !== state.rating) ||
-          (!!region.value && !chip.dataset.regions.split(' ').includes(region.value));
+          (!!region.value && !chip.dataset.regions.split(' ').includes(region.value)) ||
+          (tokens.length > 0 && !matchesTokens(chipText, tokens));
       });
       var first = f.querySelector('.chip:not([hidden])');
-      f.hidden = !first || (!!state.tab && f.dataset.cat !== state.tab) ||
-        (!!state.q && !f.dataset.search.includes(state.q));
+      f.hidden = !first || (!!state.tab && f.dataset.cat !== state.tab);
       if (!f.hidden) {
         f.querySelector('.fam-name').href = first.href;
         shown++;
@@ -466,7 +475,13 @@ ${THEME_JS}
     document.getElementById('empty').hidden = shown > 0;
     document.getElementById('count').textContent = shown === fams.length ? '' : shown + ' shown';
   }
-  q.addEventListener('input', function () { state.q = q.value.trim().toLowerCase(); apply(); syncUrl(); });
+  var headerSearch = document.querySelector('.global-search-input');
+  q.addEventListener('input', function () {
+    state.q = q.value.trim().toLowerCase();
+    if (headerSearch && headerSearch.value !== q.value) headerSearch.value = q.value;
+    apply();
+    syncUrl();
+  });
   tabs.forEach(function (t) { t.addEventListener('click', function () { state.tab = t.dataset.tab; apply(); syncUrl(); }); });
   rating.addEventListener('change', function () { state.rating = rating.value; apply(); syncUrl(); });
   region.addEventListener('change', function () { apply(); syncUrl(); });

@@ -3,6 +3,16 @@
 All policy changes, new providers, and corrections are logged here.
 Format: `[YYYY-MM-DD] Provider — what changed — source`
 
+## v1.45.1 — 2026-12-31
+
+Added **global directory search** across every page header and re-verified **Mistral**'s Labs and Public Preview model exclusions (including Mistral 5 Flash Preview and Mistral 5 Nano Preview, released 2026-12-17).
+
+- **Global directory search:** Added a header search box and magnifying glass submit button next to `Directory` across all built HTML pages (`/`, `/compare`, `/api-docs`, `/p/<id>`, `/compare/chatgpt-vs-api`, and `/404.html`). Lazy-loads a compact build-generated `/search-index.json` for instant multi-term ranked results across provider names, aliases, surfaces, categories, ratings, regions, compliance tags, and policy details; submitting filters the Directory at `/?q=...#directory`.
+- **Mistral (`mistral`, `mistral-vibe-code`, `mistral-vibe-web`) — ratings unchanged (`Caution` / `Guarded` / `Caution`).** Re-verified live Mistral Commercial Terms (§4.2–4.3), ZDR guide, Consumer Terms, and the 2026-12-17 Public Preview release note:
+  - `mistral` (API): named Mistral 5 Flash and Mistral 5 Nano as current Public Preview examples excluded from both training opt-out and ZDR, added the ZDR guide and release note quotes, and updated the stateless ZDR endpoint count from 10 to 12.
+  - `mistral-vibe-code` (CLI): qualified ZDR and training details to warn that Vibe CLI API calls follow the underlying API endpoint's ZDR rules, so routing to Labs or Public Preview models (e.g. Mistral 5 Flash or Mistral 5 Nano) voids both Mistral API ZDR and training opt-out.
+  - `mistral-vibe-web` (Hosted web): clarified from `limits-and-lifecycle` that hosted web sessions currently run on GA Mistral Medium 3.5, so the Public Preview carve-out does not currently apply there.
+
 ## v1.45.0 — 2026-12-31
 
 Added **Executor** (`executor.sh`, Useful Software Company) as two surfaces — **Executor Cloud** under `Gateways` and **Executor Local & Self-Hosted** under `Apps & Agents` — because hosted Cloud and local/self-hosted deployments handle workspace data differently.

@@ -6,6 +6,7 @@ import { fileURLToPath } from 'node:url';
 import { renderHome, renderLlmsTxt, renderBriefMarkdown, renderNotFound } from '../scripts/lib/site.mjs';
 import { renderBrief, SITE } from '../scripts/lib/briefs.mjs';
 import { loadDossiers } from '../scripts/lib/dossiers.mjs';
+import { buildSearchIndex, rowSearchText } from '../scripts/lib/search-index.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const root = path.join(__dirname, '..');
@@ -122,4 +123,30 @@ test('directory tabs carry category slugs and sync cat/q filters to the URL', ()
   assert.ok(html.includes("params.set('cat',"), 'directory script should sync cat param to URL');
   assert.ok(html.includes("initial.get('cat')"), 'directory script should restore cat param from URL');
 });
+
+test('global header search renders across every page and indexes directory records', () => {
+  const home = renderHome(rows, meta);
+  const brief = renderBrief(rows[0], meta, dossiers.get(rows[0].id));
+  const notFound = renderNotFound(meta);
+  const compare = fs.readFileSync(path.join(root, 'compare.html'), 'utf-8');
+  const apiDocs = fs.readFileSync(path.join(root, 'api-docs.html'), 'utf-8');
+  for (const [label, html] of [['home', home], ['brief', brief], ['404', notFound], ['compare', compare], ['api-docs', apiDocs]]) {
+    assert.ok(html.includes('class="global-search"'), `${label}: missing global-search form`);
+    assert.ok(html.includes('class="global-search-btn"'), `${label}: missing magnifying glass submit button`);
+    assert.ok(html.includes('/assets/search.js'), `${label}: missing search.js script`);
+  }
+
+  const index = buildSearchIndex(rows);
+  assert.equal(index.length, rows.length);
+  const mistral = index.find((r) => r.id === 'mistral');
+  assert.ok(mistral, 'mistral missing from search index');
+  assert.ok(mistral.tags.includes('zdr'), 'mistral should have zdr tag');
+  assert.ok(mistral.tags.includes('dpa'), 'mistral should have dpa tag');
+  assert.ok(mistral.body.toLowerCase().includes('preview'), 'mistral search body should include preview text');
+
+  const mistralRow = rows.find((r) => r.id === 'mistral');
+  const text = rowSearchText(mistralRow);
+  assert.ok(text.includes('mistral') && text.includes('zdr') && text.includes('preview') && text.includes('europe'));
+});
+
 
