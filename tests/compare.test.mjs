@@ -163,6 +163,10 @@ test('custom compare page emits valid social card, scripts and complete rights l
   assert.ok(page.includes(`content="https://thefineprint.dev${OG_IMAGE_COMPARE_PATH}"`));
   assert.ok(page.includes('id="cmAddBtn"') && page.includes('id="cmPickers"') && page.includes('id="cmResults"'));
   assert.ok(page.includes('/compare/custom?ids=amp,amp-enterprise'));
+  assert.ok(page.includes('/compare/custom?ids=openai-chatgpt,openai-api'), 'ChatGPT vs OpenAI API preset');
+  assert.ok(page.includes('/compare/custom?ids=xai-grok-consumer,xai-api'), 'Grok app vs Grok API preset');
+  assert.ok(page.includes('/compare/custom?ids=openai-chatgpt,openai-api,xai-grok-consumer,xai-api'), 'OpenAI + Grok app vs API preset');
+  assert.ok(page.includes('<optgroup label=') || page.includes('optgroup'), 'optgroup markup in client script');
   assert.ok(!page.includes('</script><script>'));
 
   const scripts = [...page.matchAll(/<script>([\s\S]*?)<\/script>/g)].map((m) => m[1]).filter((s) => s.trim());

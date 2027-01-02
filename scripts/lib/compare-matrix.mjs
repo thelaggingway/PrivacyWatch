@@ -653,14 +653,27 @@ function customCompareClient() {
 
   function renderPickerBar() {
     var wrap = document.getElementById('cmPickers');
-    wrap.innerHTML = state.selected.map(function (id, i) {
-      var opts = state.providers.map(function (p) {
-        var label = p.name + ' — ' + p.surface;
-        return '<option value="' + attr(p.id) + '"' + (p.id === id ? ' selected' : '') + '>' + esc(label) + '</option>';
-      }).join('');
-      return '<div class="cm-picker"><label for="cmSelect-' + i + '">Profile ' + (i + 1) + '</label>' +
-        '<select class="cm-select" id="cmSelect-' + i + '" data-cm-picker="' + i + '">' + opts + '</select></div>';
+    // Group surfaces into <optgroup> by provider family in first-appearance order so
+    // variants (OpenAI API vs ChatGPT, Grok API vs Grok.com) sit together in dropdowns.
+    var groups = [];
+    var groupIndex = Object.create(null);
+    for (var gi = 0; gi < state.providers.length; gi++) {
+      var gp = state.providers[gi];
+      var gname = gp.name || 'Other';
+      if (!groupIndex[gname]) { groupIndex[gname] = { name: gname, rows: [] }; groups.push(groupIndex[gname]); }
+      groupIndex[gname].rows.push(gp);
+    }
+    var optsHtml = groups.map(function (g) {
+      return '<optgroup label="' + attr(g.name) + '">' + g.rows.map(function (p) {
+        return '<option value="' + attr(p.id) + '">' + esc(p.name + ' — ' + p.surface) + '</option>';
+      }).join('') + '</optgroup>';
     }).join('');
+    wrap.innerHTML = state.selected.map(function (id, i) {
+      return '<div class="cm-picker"><label for="cmSelect-' + i + '">Profile ' + (i + 1) + '</label>' +
+        '<select class="cm-select" id="cmSelect-' + i + '" data-cm-picker="' + i + '">' + optsHtml + '</select></div>';
+    }).join('');
+    var sels = wrap.querySelectorAll('[data-cm-picker]');
+    for (var si = 0; si < sels.length; si++) sels[si].value = state.selected[si];
     document.getElementById('cmAddBtn').disabled = state.selected.length >= cfg.maxCompare;
   }
 
@@ -963,6 +976,9 @@ ${header('Compare')}
     </div>
     <div class="cm-presets">
       <span>Try a preset:</span>
+      <a href="/compare/custom?ids=openai-chatgpt,openai-api">ChatGPT vs OpenAI API</a>
+      <a href="/compare/custom?ids=xai-grok-consumer,xai-api">Grok app vs Grok API</a>
+      <a href="/compare/custom?ids=openai-chatgpt,openai-api,xai-grok-consumer,xai-api">OpenAI + Grok: app vs API</a>
       <a href="/compare/custom?ids=openai-chatgpt,anthropic-claude">ChatGPT vs Claude (consumer)</a>
       <a href="/compare/custom?ids=openai-chatgpt,anthropic-claude,xai-grok-consumer">ChatGPT vs Claude vs Grok</a>
       <a href="/compare/custom?ids=openai-api,anthropic-api,google-vertex">OpenAI vs Anthropic vs Vertex APIs</a>
