@@ -1,6 +1,6 @@
 # The Fine Print API
 
-Read-only JSON API over The Fine Print dataset: 156 LLM provider surfaces with data privacy, retention, model-training, and zero-data-retention fields, each backed by verbatim evidence quotes. No API key, no account, no writes.
+Read-only JSON API over The Fine Print dataset: 156 LLM provider surfaces with data privacy, retention, model-training, zero-data-retention, and content & IP rights fields, each backed by verbatim evidence quotes. No API key, no account, no writes.
 
 - **Base URL:** `https://thefineprint.dev`
 - **CORS:** `Access-Control-Allow-Origin: *` on all API responses
@@ -37,8 +37,8 @@ Summary rows for all 156 provider surfaces, filtered in memory. Use this for com
 ```json
 {
   "meta": {
-    "version": "1.45.1",
-    "lastUpdated": "2026-12-31",
+    "version": "1.46.0",
+    "lastUpdated": "2027-01-02",
     "count": 12,
     "license": "CC-BY-SA-4.0"
   },
@@ -128,8 +128,8 @@ Dataset version, licence, counts by rating and category, the exact filter vocabu
 
 ```json
 {
-  "version": "1.45.1",
-  "lastUpdated": "2026-12-31",
+  "version": "1.46.0",
+  "lastUpdated": "2027-01-02",
   "count": 156,
   "license": "CC-BY-SA-4.0",
   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
@@ -223,6 +223,11 @@ All filters are optional and combine with **AND**. Within one filter, comma-sepa
 | `region` | value appears in `location.regions` | ISO 3166-1 alpha-2 code (e.g. `US`, `DE`), `EU`, or `GLOBAL` |
 | `maxRetentionDays` | `retention.kind` is `fixed` **and** `retention.days ≤ N` | non-negative integer. Only `fixed` retention can match; `silent`, `indefinite`, etc. never do |
 | `incident` | `row.incident` | `true`, `false` |
+| `licenseScope` | `rights.contentLicenseScope` | `service-only`, `service-and-improvement`, `business-purposes`, `any-purpose`, `tier-dependent`, `silent` |
+| `licenseTraining` | `rights.contentLicenseTraining` | `expressly-permitted`, `excluded-from-license`, `not-named`, `tier-dependent`, `silent` |
+| `inputOwnership` | `rights.inputOwnership` | `user-retains`, `provider-claims`, `tier-dependent`, `third-party-model-terms`, `silent` |
+| `outputOwnership` | `rights.outputOwnership` | `user-owns`, `provider-owns`, `shared-or-nonexclusive`, `license-to-use-only`, `tier-dependent`, `third-party-model-terms`, `silent` |
+| `optOutLicenseEffect` | `rights.optOutLicenseEffect` | `prospective-only`, `revokes-existing`, `not-stated`, `silent` |
 | `ids` | `row.id` in the list | comma-separated provider IDs (use to compare rows side by side) |
 | `fields` | response shape | `summary` (default), `full` |
 
@@ -249,6 +254,7 @@ GET /api/v1/providers?rating=great
 | `zdr` | `zdr.access`: whether a zero-data-retention option exists and what unlocks it |
 | `regions` | `location.regions` |
 | `compliance` | `{ dpa, soc2, hipaaBaa }` object (or `null`) |
+| `rights` | Compact `rights.*` values object (no `label`/`detail`), **omitted** when ToS rights were not researched (never `null`) |
 | `sourceDate` | When this row was last verified against the primary source |
 | `url`, `dossierUrl`, `briefUrl`, `markdownUrl` | Relative paths to the full JSON row, JSON dossier, HTML brief, and Markdown brief |
 
@@ -265,8 +271,22 @@ GET /api/v1/providers?rating=great
 | `compliance.dpa` | `public` · `on-request` · `enterprise` · `none` · `silent` | Data processing addendum availability |
 | `compliance.soc2` | `type1` · `type2` · `none` · `silent` | SOC 2 attestation level |
 | `compliance.hipaaBaa` | `available` · `enterprise` · `none` · `silent` | HIPAA business associate agreement availability |
+| `rights.inputOwnership` | `user-retains` · `provider-claims` · `tier-dependent` · `third-party-model-terms` · `silent` | Input/data ownership under Terms |
+| `rights.outputOwnership` | `user-owns` · `provider-owns` · `shared-or-nonexclusive` · `license-to-use-only` · `tier-dependent` · `third-party-model-terms` · `silent` | Output ownership under Terms (see row quotes for qualifiers such as adopted outputs) |
+| `rights.outputUniqueness` | `non-unique-disclaimed` · `silent` | Whether terms disclaim unique outputs |
+| `rights.contentLicenseScope` | `service-only` · `service-and-improvement` · `business-purposes` · `any-purpose` · `tier-dependent` · `silent` | Breadth of the user-to-provider content license purpose |
+| `rights.contentLicenseTraining` | `expressly-permitted` · `excluded-from-license` · `not-named` · `tier-dependent` · `silent` | Whether the license text names model training (license wording only; can differ from `training.default` practice tracking) |
+| `rights.licenseModifiers` | `silent` or tag array | Tags from `perpetual`, `irrevocable`, `royalty-free`, `transferable`, `sublicensable`, `worldwide`, `non-exclusive`, `exclusive` |
+| `rights.licenseTerminationSurvival` | `survives-termination` · `partially-survives` · `ends-on-termination` · `not-stated` · `silent` | Whether content license survives termination |
+| `rights.optOutLicenseEffect` | `prospective-only` · `revokes-existing` · `not-stated` · `silent` | Whether training/content opt-out affects licenses already granted (`prospective-only` = prior licenses kept) |
+| `rights.derivedDataRights` | `broad-or-perpetual-aggregate-use` · `restricted-or-service-only` · `silent` | Provider rights over derived, anonymized or aggregate data |
+| `rights.waiversAndRights` | `silent` or tag array | Tags from `moral-rights`, `publicity-or-portrait-rights`, `prior-review-or-approval` |
+| `rights.contentConfidentiality` | `treated-as-confidential` · `non-confidential-designated` · `feedback-excluded` · `silent` | Confidentiality status of user content in Terms |
+| `rights.thirdPartyContentSharing` | `third-party-independent-use-or-training` · `advertising-or-marketing-partners` · `service-providers-only` · `tier-dependent` · `silent` | Third-party sharing scope |
+| `rights.feedbackRights` | `broad-license` · `limited-or-no-rights` · `treated-like-user-content` · `silent` | Rights over submitted feedback/suggestions |
+| `rights.ipIndemnity` | `provider-to-user` · `user-to-provider` · `mutual` · `tier-dependent` · `silent` | IP infringement indemnity direction |
 | `incidents[]` | `{ date, type, confirmed, summary, sourceUrl }` | `type`: `breach`, `regulatory`, `ban`, `allegation`. `date` is `YYYY-MM` or `YYYY-MM-DD`. Only confirmed non-allegation entries set the row's `incident` flag |
-| `evidence[]` | `{ field, url, quote, retrieved }` | The backing for a structured field: verbatim quote from the source URL, with the date we retrieved it. `field` is one of `training`, `retention`, `zdr`, `location`, `compliance`, `incidents`. Quotes are omitted only when the value is `silent` |
+| `evidence[]` | `{ field, url, quote, retrieved }` | The backing for a structured field: verbatim quote from the source URL, with the date we retrieved it. `field` is one of `training`, `retention`, `zdr`, `location`, `compliance`, `incidents`, `rights`. Quotes are omitted only for `silent` entries (an all-silent `rights` group carries source pointers with no quote) |
 
 ### "silent" vs missing
 

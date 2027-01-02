@@ -85,6 +85,18 @@ test('plainEnglish phrases every VOCAB value without undefined/null', () => {
     'compliance.soc2': (v) => { const r = base(); r.compliance = { soc2: v }; return r; },
     'compliance.hipaaBaa': (v) => { const r = base(); r.compliance = { hipaaBaa: v }; return r; },
     'incidents.type': (v) => { const r = base(); r.incidents = [{ date: '2026-01', type: v, confirmed: true, summary: 's', sourceUrl: 'https://x.example/i' }]; return r; },
+    'rights.inputOwnership': (v) => { const r = base(); r.rights = { label: 'l', detail: 'd', inputOwnership: v }; return r; },
+    'rights.outputOwnership': (v) => { const r = base(); r.rights = { label: 'l', detail: 'd', outputOwnership: v }; return r; },
+    'rights.outputUniqueness': (v) => { const r = base(); r.rights = { label: 'l', detail: 'd', outputUniqueness: v }; return r; },
+    'rights.contentLicenseScope': (v) => { const r = base(); r.rights = { label: 'l', detail: 'd', contentLicenseScope: v }; return r; },
+    'rights.contentLicenseTraining': (v) => { const r = base(); r.rights = { label: 'l', detail: 'd', contentLicenseTraining: v }; return r; },
+    'rights.licenseTerminationSurvival': (v) => { const r = base(); r.rights = { label: 'l', detail: 'd', licenseTerminationSurvival: v }; return r; },
+    'rights.optOutLicenseEffect': (v) => { const r = base(); r.rights = { label: 'l', detail: 'd', optOutLicenseEffect: v }; return r; },
+    'rights.derivedDataRights': (v) => { const r = base(); r.rights = { label: 'l', detail: 'd', derivedDataRights: v }; return r; },
+    'rights.contentConfidentiality': (v) => { const r = base(); r.rights = { label: 'l', detail: 'd', contentConfidentiality: v }; return r; },
+    'rights.thirdPartyContentSharing': (v) => { const r = base(); r.rights = { label: 'l', detail: 'd', thirdPartyContentSharing: v }; return r; },
+    'rights.feedbackRights': (v) => { const r = base(); r.rights = { label: 'l', detail: 'd', feedbackRights: v }; return r; },
+    'rights.ipIndemnity': (v) => { const r = base(); r.rights = { label: 'l', detail: 'd', ipIndemnity: v }; return r; },
   };
   for (const [field, values] of Object.entries(VOCAB)) {
     assert.ok(builders[field], `no test builder for ${field}`);
@@ -160,7 +172,8 @@ test('sitemap lists the tracker root, /compare, the ChatGPT comparison, /api-doc
   assert.ok(locs.includes(`${SITE}/api-docs`));
   assert.ok(locs.includes(`${SITE}/compare`));
   assert.ok(locs.includes(`${SITE}/compare/chatgpt-vs-api`));
-  assert.equal(locs.length, 4 + rows.length);
+  assert.ok(locs.includes(`${SITE}/compare/custom`));
+  assert.equal(locs.length, 5 + rows.length);
   assert.equal(locs[0], `${SITE}/`);
   for (const row of rows) {
     assert.ok(locs.includes(`${SITE}/p/${row.id}`), `${row.id}: missing from sitemap`);

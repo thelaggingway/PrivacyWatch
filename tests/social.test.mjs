@@ -11,7 +11,9 @@ import {
 import { renderHome, renderNotFound } from '../scripts/lib/site.mjs';
 import { renderBrief, SITE } from '../scripts/lib/briefs.mjs';
 import { renderCompare } from '../scripts/lib/compare.mjs';
+import { renderCustomComparePage } from '../scripts/lib/compare-matrix.mjs';
 import { loadDossiers } from '../scripts/lib/dossiers.mjs';
+import { ogCards } from '../scripts/lib/og.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const root = path.join(__dirname, '..');
@@ -219,6 +221,7 @@ test('every generated page and both static pages carry the intended card image a
     { file: '404.html', html: renderNotFound({ ...meta, directoryCard: card }), expected: card },
     { file: 'p.js', html: renderBrief(row, { ...meta, directoryCard: card }, dossiers.get(row.id)), expected: card },
     { file: 'compare/chatgpt-vs-api.html', html: renderCompare(rows, dossiers, { ...meta, directoryCard: card }), expected: { imagePath: OG_IMAGE_COMPARE_PATH, imageAlt: OG_IMAGE_COMPARE_ALT } },
+    { file: 'compare/custom.html', html: renderCustomComparePage({ ...meta, ogCard: (() => { const c = ogCards(rows, root).find((card) => card.key === 'compare'); return { imagePath: c.imagePath, imageAlt: c.alt }; })() }), expected: (() => { const c = ogCards(rows, root).find((card) => card.key === 'compare'); return { imagePath: c.imagePath, imageAlt: c.alt }; })() },
     { file: 'compare.html', html: fs.readFileSync(path.join(root, 'compare.html'), 'utf-8'), expected: card },
     { file: 'api-docs.html', html: fs.readFileSync(path.join(root, 'api-docs.html'), 'utf-8'), expected: card },
   ];
@@ -236,7 +239,7 @@ test('every generated page and both static pages carry the intended card image a
   const compare = renderCompare(rows, dossiers, { ...meta, directoryCard: card });
   assert.ok(compare.includes(OG_IMAGE_COMPARE_PATH), 'comparison page must use its own card');
   assert.ok(!compare.includes(`content="${SITE}${card.imagePath}"`), 'comparison page must not use the default card');
-  for (const { file, html } of pages.filter((entry) => entry.file !== 'compare/chatgpt-vs-api.html')) {
+  for (const { file, html } of pages.filter((entry) => entry.file !== 'compare/chatgpt-vs-api.html' && entry.file !== 'compare/custom.html')) {
     assert.ok(!html.includes(OG_IMAGE_COMPARE_PATH), `${file}: must not use the comparison card`);
   }
 });

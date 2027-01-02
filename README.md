@@ -21,6 +21,7 @@ For each provider surface, we research and document a human-readable summary (`l
 | **Training use** | `training.default`, `training.optOut` | Is your data used to train or fine-tune models? (includes default on/off and how to opt out) |
 | **Zero Data Retention (ZDR)** | `zdr.access` | Does a ZDR option exist, and what tier unlocks it? |
 | **Retention duration** | `retention.kind`, `retention.days` | How long is your data stored? |
+| **Content & IP rights** | `rights.*` (14 subfields) | Who owns inputs/outputs, content license scope and modifiers, opt-out effect on prior licenses, third-party sharing, and IP indemnity? |
 | **Data location** | `location.regions` | Where is data processed and stored? (ISO country codes, `EU`, `GLOBAL`) |
 | **Compliance** | `compliance.dpa/soc2/hipaaBaa` | DPA availability, SOC 2, HIPAA BAA |
 | **Incidents** | `incidents[]` | Confirmed breaches, regulatory actions, government bans (with sources) |
@@ -47,7 +48,7 @@ Vocabularies are defined in [`scripts/lib/v2-fields.mjs`](./scripts/lib/v2-field
 
 (Crof AI was removed from the dataset in v1.9.0 as defunct; its snapshot stays in `policies/` for the record.)
 
-**Site:** the home page is a directory of every provider family, grouped by category, with a one-line summary generated from the structured fields; [/compare](https://thefineprint.dev/compare) keeps the full side-by-side table.
+**Site:** the home page is a directory of every provider family, grouped by category, with a one-line summary generated from the structured fields; [/compare](https://thefineprint.dev/compare) keeps the full table (including a sortable **Rights** column for content license scope, output ownership and license modifiers from Terms, plus a license-scope filter dropdown), where checkboxes select 2–6 profiles to open a shareable side-by-side comparison sheet at `/compare/custom` (also available directly with dropdown pickers and optional per-column plan rows).
 
 **Provider briefs:** every row has its own page at `/p/<id>` (e.g. [/p/openai-api](https://thefineprint.dev/p/openai-api)). Each dossier compares the relevant plans or features, explains limits in the policies and links to the sources behind the rating.
 
@@ -71,7 +72,7 @@ Read-only JSON API, no key required. Responses are CORS-enabled and cached for a
 
 | Endpoint | Returns |
 |---|---|
-| `GET /api/v1/providers` | Summary rows; filter with `category`, `rating`, `surfaceType`, `training`, `zdr`, `retention`, `region`, `maxRetentionDays`, `incident`, `ids` (compare), `fields=full` |
+| `GET /api/v1/providers` | Summary rows; filter with `category`, `rating`, `surfaceType`, `training`, `zdr`, `retention`, `region`, `maxRetentionDays`, `incident`, `ids` (compare), `licenseScope`, `licenseTraining`, `inputOwnership`, `outputOwnership`, `optOutLicenseEffect`, `fields=full` |
 | `GET /api/v1/providers/{id}` | One full row, including `evidence[]` (source URL + verbatim quote + retrieval date) and `incidents[]` |
 | `GET /api/v1/meta` | Version, licence, counts, filter vocabularies, endpoint map |
 | `GET /api/v1/openapi.json` | OpenAPI 3.1 spec |
@@ -119,7 +120,7 @@ A 🚩 incident flag is additive — it marks confirmed security breaches, regul
 Provider data lives in [`providers.json`](./providers.json). Each row carries human-readable `label`/`detail` text plus structured fields (vocabularies in [`scripts/lib/v2-fields.mjs`](./scripts/lib/v2-fields.mjs), enforced by [`providers.schema.json`](./providers.schema.json) and `npm run validate`). When a policy changes:
 
 1. **Research from primary sources only** — the provider's privacy policy, ToS, DPA, or API docs. Never infer from industry norms.
-2. **Edit both layers**: update the relevant `label`/`detail` text *and* the structured fields (`training`, `retention`, `zdr`, `location`, `compliance`, `incidents`).
+2. **Edit both layers**: update the relevant `label`/`detail` text *and* the structured fields (`training`, `retention`, `zdr`, `location`, `compliance`, `incidents`, `rights`).
 3. **Add evidence**: an `evidence[]` entry per field you touched — source URL, **verbatim quote**, and retrieval date (`retrieved`). A quote may be omitted only when the value is `silent`. `silent` = we read the document and it doesn't address the field; a missing field = not researched yet. Never conflate the two.
 4. **Update `sourceDate`** on the row to the verification date.
 5. **Bump the version**: `meta.version` in `providers.json` *and* `version` in `package.json` (they must match — `npm run validate` checks), update `meta.lastUpdated`, and log the change in [`CHANGELOG.md`](./CHANGELOG.md).
@@ -143,7 +144,7 @@ The Fine Print is a static site hosted on Cloudflare Pages. Pushes to `main` tri
 - **Not legal advice.** This is a good-faith summary of public policy documents.
 - **Policies change.** Always verify with primary sources before making compliance decisions.
 - **"Unknown" ≠ safe.** ⚫ Unverified means the cited document never addresses API data — not that the provider is clean. 🟠 Caution on a silent/opaque host means we looked and they still don’t say; it is not a finding that they train.
-- Research dates: all 156 rows in `providers.json` carry `sourceDate` values from `2026-12-10` to `2026-12-31`. Always check the per-row `sourceDate` and the `retrieved` dates in `evidence[]` before relying on a claim.
+- Research dates: all 156 rows in `providers.json` carry `sourceDate` values from `2026-12-10` to `2027-01-02`. Always check the per-row `sourceDate` and the `retrieved` dates in `evidence[]` before relying on a claim.
 
 ---
 

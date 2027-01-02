@@ -121,6 +121,41 @@ test('incident entries are well-formed', () => {
   }
 });
 
+test('rights groups validate enums, tag arrays, and silent vs missing evidence rules', () => {
+  // Missing rights group = not researched; valid with no rights evidence and does not count in core coverage.
+  assert.deepEqual(validateV2(base()), []);
+
+  const allSilent = base();
+  allSilent.rights = { label: 'l', detail: 'd', contentLicenseScope: 'silent', licenseModifiers: 'silent' };
+  assert.ok(validateV2(allSilent).some((e) => e.includes('rights') && e.includes('evidence')));
+  allSilent.evidence = [{ field: 'rights', url: 'https://x.example/tos', retrieved: '2026-09-30' }];
+  assert.deepEqual(validateV2(allSilent), []);
+
+  const p = base();
+  p.rights = {
+    label: 'User owns; service-only license',
+    detail: 'User owns inputs and outputs.',
+    inputOwnership: 'user-retains',
+    contentLicenseScope: 'service-only',
+    licenseModifiers: ['perpetual', 'sublicensable'],
+    waiversAndRights: 'silent',
+  };
+  p.evidence = [ev('rights')];
+  assert.deepEqual(validateV2(p), []);
+
+  p.rights.licenseModifiers = ['perpetual', 'not-a-tag'];
+  assert.ok(validateV2(p).some((e) => e.includes('rights.licenseModifiers')));
+  p.rights.licenseModifiers = ['perpetual', 'perpetual'];
+  assert.ok(validateV2(p).some((e) => e.includes('rights.licenseModifiers')));
+
+  p.rights.licenseModifiers = ['perpetual'];
+  p.rights.contentLicenseScope = 'world-domination';
+  assert.ok(validateV2(p).some((e) => e.includes('rights.contentLicenseScope')));
+  p.rights.contentLicenseScope = 'service-only';
+  p.rights.surpriseKey = 'x';
+  assert.ok(validateV2(p).some((e) => e.includes('rights.surpriseKey')));
+});
+
 test('coverage counts structured core fields per row', () => {
   const a = base();
   a.training.default = 'off';

@@ -176,6 +176,29 @@ test('compliance, clientOnly, and q text filters work on real dataset rows', () 
   assert.match(filterProviders(realRows, new URLSearchParams('soc2=type3')).error, /soc2.*type2/);
 });
 
+test('rights filters and summary distinguish silent from unresearched rows', () => {
+  const realRows = JSON.parse(fs.readFileSync(new URL('../providers.json', import.meta.url), 'utf8')).providers;
+  const ids = (q) => filterProviders(realRows, new URLSearchParams(q)).data.map((r) => r.id);
+  // neuralwatt read its ToS and recorded silent; aider has no hosted ToS in scope so rights is missing.
+  assert.ok(ids('licenseScope=silent').includes('neuralwatt'));
+  assert.ok(!ids('licenseScope=silent').includes('aider'));
+  assert.ok(ids('licenseScope=service-only').every((id) => realRows.find((r) => r.id === id).rights.contentLicenseScope === 'service-only'));
+  assert.ok(ids('optOutLicenseEffect=prospective-only').length > 0);
+  assert.match(filterProviders(realRows, new URLSearchParams('licenseScope=forever')).error, /licenseScope/);
+
+  const summary = summarize(realRows.find((r) => r.id === 'neuralwatt'));
+  assert.equal(summary.rights.contentLicenseScope, 'silent');
+  assert.equal(summary.rights.label, undefined);
+  const unresearchedSummary = summarize(realRows.find((r) => r.id === 'aider'));
+  assert.equal(unresearchedSummary.rights, undefined);
+
+  // OpenAPI Summary contract must match summarize() omitting rights when unresearched.
+  const spec = JSON.parse(fs.readFileSync(new URL('../api/v1/openapi.json', import.meta.url), 'utf8'));
+  const summarySchema = spec.components.schemas.Summary;
+  assert.equal(summarySchema.properties.rights.type, 'object');
+  assert.ok(!(summarySchema.required ?? []).includes('rights'));
+});
+
 test('function: /providers/{id}/dossier and ?include=dossier serve dossiers with proper errors', async () => {
   const sampleDossier = { providerId: 'a', lastUpdated: '2026-12-31', summary: 'Deep summary', keyPoints: ['One', 'Two', 'Three'] };
   const makeCtx = (pathAndQuery, dossierMap = { a: sampleDossier }) => {

@@ -153,7 +153,9 @@
     .rating-pill[data-rating="caution"] { color: var(--caution-text); }
     .rating-pill[data-rating="high-risk"] { color: var(--high-risk-text); }
     .rating-pill[data-rating="unverified"] { color: var(--unverified-text); }
-    #region { width: 140px; padding: 8px; font: inherit; font-size: 14px; color: var(--text-primary); background: var(--input-bg); border: 1.5px solid var(--rule-strong); border-radius: var(--radius); }
+    #region, #licenseScope { padding: 8px; font: inherit; font-size: 14px; color: var(--text-primary); background: var(--input-bg); border: 1.5px solid var(--rule-strong); border-radius: var(--radius); }
+    #region { width: 140px; }
+    #licenseScope { width: 210px; }
     .rating-pill[aria-pressed="true"] { box-shadow: inset 0 0 0 1px currentColor; }
     .rating-pill.inactive { opacity: .4; text-decoration: line-through; }
 
@@ -168,7 +170,7 @@
     table { width: 100%; border-collapse: collapse; }
     thead { position: relative; z-index: 3; background: var(--bg); box-shadow: 0 1px var(--rule-strong); }
     tbody tr[data-id], tbody a { scroll-margin-top: var(--pinned-height, 110px); }
-    th { padding: 10px 12px; text-align: left; font-family: var(--font-mono); font-size: 10.5px; font-weight: 500; color: var(--text-muted); text-transform: uppercase; letter-spacing: .07em; border-bottom: 1.5px solid var(--rule-strong); white-space: nowrap; user-select: none; cursor: pointer; background: var(--bg); }
+    th { padding: 10px 9px; text-align: left; font-family: var(--font-mono); font-size: 10.5px; font-weight: 500; color: var(--text-muted); text-transform: uppercase; letter-spacing: .07em; border-bottom: 1.5px solid var(--rule-strong); white-space: nowrap; user-select: none; cursor: pointer; background: var(--bg); }
     th:hover { color: var(--text-primary); }
     th .sort-icon { margin-left: 4px; opacity: .4; }
     th.sorted { color: var(--text-primary); }
@@ -177,7 +179,7 @@
     tbody tr { border-bottom: 1px solid var(--border); cursor: pointer; }
     tbody tr:hover { background: var(--surface-hover); }
     tbody tr.expanded { background: var(--row-expanded); }
-    td { padding: 12px 12px; vertical-align: middle; height: 58px; }
+    td { padding: 12px 9px; vertical-align: middle; height: 58px; }
     td .cell-label { white-space: normal; word-break: break-word; }
     .evidence-cue { display: block; margin-top: 5px; color: var(--accent); font: 500 12px/1.5 var(--font-mono); white-space: normal; }
     td .zdr-yes, td .zdr-partial, td .zdr-no { white-space: normal; word-break: break-word; }
@@ -203,6 +205,10 @@
 
     .cell-label { font-size: 13.5px; color: var(--text-secondary); }
     .cell-muted { color: var(--text-muted); font-size: 13px; }
+    .rights-sub { margin-top: 3px; font-size: 12.5px; color: var(--text-muted); line-height: 1.4; white-space: normal; overflow-wrap: anywhere; }
+    .rights-tags { display: block; line-height: 1.85; margin-top: 4px; }
+    .rights-tag { display: inline-block; padding: 1px 6px; margin: 0 4px 2px 0; border: 1px solid var(--border); border-radius: 999px; background: var(--surface); color: var(--text-secondary); font-size: 10.5px; font-weight: 600; line-height: 1.4; white-space: nowrap; vertical-align: middle; }
+    .rights-tag-more { color: var(--text-muted); font-family: var(--font-mono); font-weight: 500; }
     .zdr-yes { color: var(--clean-text); font-weight: 500; font-size: 13.5px; }
     .zdr-no { color: var(--text-muted); font-size: 13.5px; }
     .zdr-partial { color: var(--guarded-text); font-weight: 500; font-size: 13.5px; }
@@ -212,6 +218,21 @@
     .expanded .expand-icon { transform: rotate(180deg); }
 
     /* ── DETAIL ROW ── */
+    .compare-select { display: inline-flex; align-items: center; flex: none; margin-right: -2px; cursor: pointer; }
+    .compare-select input[type="checkbox"] { width: 15px; height: 15px; margin: 0; accent-color: var(--accent); cursor: pointer; }
+    .compare-hint { font-family: var(--font); font-size: 12px; text-transform: none; letter-spacing: 0; margin-left: 12px; }
+    #compareBar { display: none; position: fixed; left: 50%; bottom: 16px; transform: translateX(-50%); z-index: 90; width: min(980px, calc(100vw - 24px)); background: var(--surface); border: 1px solid var(--border); border-radius: 12px; box-shadow: 0 10px 30px rgba(0,0,0,.2); padding: 10px 14px; align-items: center; justify-content: space-between; gap: 10px 14px; flex-wrap: wrap; }
+    #compareBar.open { display: flex; }
+    body.compare-bar-active { padding-bottom: 76px; }
+    .compare-chips { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; min-width: 0; }
+    .compare-chip { display: inline-flex; align-items: center; gap: 6px; padding: 4px 8px; border: 1px solid var(--border); border-radius: 999px; background: var(--bg); font-size: 12px; font-weight: 600; color: var(--text-primary); }
+    .compare-chip button { border: 0; background: none; color: var(--text-muted); cursor: pointer; font-size: 15px; line-height: 1; padding: 0 2px; }
+    .compare-chip button:hover { color: var(--accent); }
+    .compare-bar-actions { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .compare-bar-btn { display: inline-block; padding: 7px 12px; border-radius: var(--radius); font-size: 13px; font-weight: 700; text-decoration: none; border: 1px solid var(--border); background: var(--bg); color: var(--text-primary); cursor: pointer; }
+    .compare-bar-btn.primary { background: var(--accent); color: var(--bg); border-color: var(--accent); }
+    .compare-bar-btn.primary:hover { opacity: .9; }
+    #compareBarNotice { font-size: 12px; color: var(--text-muted); }
     .detail-row { display: none; }
     .detail-row.open { display: table-row; }
     .detail-cell { padding: 0 !important; border-bottom: 1.5px solid var(--rule-strong) !important; }
@@ -219,6 +240,8 @@
     .detail-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 18px; }
     .detail-item h4 { font-family: var(--font-mono); font-size: 10.5px; font-weight: 500; color: var(--text-muted); text-transform: uppercase; letter-spacing: .07em; margin-bottom: 4px; }
     .detail-item p { font-size: 14px; color: var(--text-secondary); line-height: 1.55; }
+    .detail-rights { margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--border); }
+    .detail-rights p { margin-top: 4px; }
     .detail-notes { margin-top: 12px; padding: 10px 12px; background: var(--notes-bg); border: 1px solid var(--notes-border); border-radius: var(--radius); font-size: 13px; color: var(--notes-text); }
     .detail-incident { margin-top: 10px; padding: 10px 12px; background: var(--incident-bg); border: 1px solid var(--incident-border); border-radius: var(--radius); font-size: 13px; color: var(--incident-text); }
     .detail-incident strong { display: block; margin-bottom: 2px; }
@@ -317,6 +340,7 @@
       #mainTable col { min-width: 0 !important; }
       #mainTable col:nth-child(2) { width: 185px !important; }
       #mainTable col:nth-child(4) { width: 112px !important; }
+      #mainTable col.col-rights { width: 172px !important; }
     }
     @media (max-width: 960px) {
       .global-search-input { width: 136px; }
@@ -339,8 +363,9 @@
       .toolbar { padding-block: 8px; gap: 8px; }
       .search-wrap { flex: 1 1 100%; }
       .filter-tabs, .rating-filters { width: 100%; }
-      .filter-tabs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1px; background: var(--rule-strong); }
-      .filter-tabs .tab { border: 0; }
+      .filter-tabs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2px; background: var(--surface); }
+      .filter-tabs .tab { border: 0; box-shadow: 0 0 0 1px var(--rule-strong); border-radius: 0; }
+      #region, #licenseScope { flex: 1 1 150px; width: auto; max-width: 100%; min-width: 0; }
       .tab, .rating-pill { flex: 1 1 auto; padding: 7px 4px; letter-spacing: 0; white-space: normal; }
       .rating-filters { gap: 4px; }
       .col-category, .col-source { display: none; }
@@ -350,6 +375,7 @@
       .sticky-col { box-shadow: 1px 0 var(--border); }
       .detail-inner { position: sticky; left: 0; width: calc(100vw - 36px); overflow-wrap: anywhere; }
       .detail-inner .source-link { white-space: normal; }
+      #compareBar .compare-chips { max-height: 22vh; overflow-y: auto; flex: 1 1 100%; }
     }
     @media (max-width: 480px) {
       .header-meta a[href="/"], #countAll { display: none; }
@@ -396,7 +422,10 @@
   <p class="kicker">Compare · every product side by side</p>
   <h1>Compare all providers</h1>
   <p id="heroText">Track data retention, training use, and zero-data-retention policies across major LLM providers, inference APIs, and AI coding tools.</p>
-  <a class="hero-link" href="/compare/chatgpt-vs-api">ChatGPT vs OpenAI API: who can train on your prompts? →</a>
+  <div style="display:flex;flex-wrap:wrap;gap:4px 22px;align-items:baseline;">
+    <a class="hero-link" href="/compare/chatgpt-vs-api">ChatGPT vs OpenAI API: who can train on your prompts? →</a>
+    <a class="hero-link" href="/compare/custom">Build a custom comparison (2–6 profiles) →</a>
+  </div>
 </div>
 
 <!-- LEGEND -->
@@ -411,6 +440,14 @@
       <div class="legend-item"><span class="badge badge-unverified">Unverified</span>Docs never address API data</div>
     </div>
   </div>
+  <div>
+    <div class="legend-title">Rights (Terms of Service)</div>
+    <div class="legend-items">
+      <div class="legend-item">License scope, output ownership and license chips</div>
+      <div class="legend-item"><span class="rights-tag">Perpetual</span><span class="rights-tag">Irrevocable</span>Top 2 chips shown (+N for more; hover for all)</div>
+      <div class="legend-item">Silent = reviewed ToS does not address it · Client-only = local tool</div>
+    </div>
+  </div>
 </div>
 
 <!-- TOOLBAR -->
@@ -422,6 +459,18 @@
     <button class="search-clear" id="searchClear" aria-label="Clear search" type="button">×</button>
   </div>
   <!--REGION_FILTER-->
+  <label class="sr-only" for="licenseScope">Filter by content license scope</label>
+  <select id="licenseScope" aria-label="Content license scope" title="Filter by Terms of Service content license scope">
+    <option value="all">All license scopes</option>
+    <option value="service-only">Service-only license</option>
+    <option value="service-and-improvement">Service + improvement</option>
+    <option value="business-purposes">Business-purpose license</option>
+    <option value="any-purpose">Any-purpose license</option>
+    <option value="tier-dependent">Tier-dependent license</option>
+    <option value="silent">Silent on license scope</option>
+    <option value="client-only">Client-only tools</option>
+    <option value="not-researched">Rights not researched</option>
+  </select>
   <div class="filter-tabs" id="categoryTabs" role="tablist" aria-label="Filter by category">
     <button class="tab active" type="button" role="tab" aria-selected="true" data-cat="all">All <span id="countAll"></span></button>
     <button class="tab" type="button" role="tab" aria-selected="false" data-cat="coding">Coding Tools</button>
@@ -440,7 +489,7 @@
   </div>
 </div>
 
-<div class="results-bar"><span id="resultsCount" aria-live="polite" aria-atomic="true"></span></div>
+<div class="results-bar"><span id="resultsCount" aria-live="polite" aria-atomic="true"></span><span class="compare-hint">Tick checkboxes next to profiles to compare 2–6 side by side.</span></div>
 
 <!-- TABLE -->
 <div class="table-wrap">
@@ -448,25 +497,27 @@
     <div class="table-scroll">
       <table id="mainTable">
         <colgroup>
-          <col style="width:40px; min-width:40px;">
-          <col style="width:230px; min-width:210px;">
-          <col style="width:110px; min-width:100px;" class="col-category">
-          <col style="width:140px; min-width:130px;">
-          <col style="width:155px; min-width:140px;">
-          <col style="width:175px; min-width:160px;">
-          <col style="width:175px; min-width:155px;">
-          <col style="width:145px; min-width:130px;" class="col-location">
-          <col style="width:70px; min-width:60px;" class="col-source">
+          <col style="width:30px; min-width:30px;">
+          <col style="width:200px; min-width:180px;">
+          <col style="width:78px; min-width:70px;" class="col-category">
+          <col style="width:101px; min-width:95px;">
+          <col style="width:142px; min-width:125px;">
+          <col style="width:153px; min-width:135px;">
+          <col style="width:146px; min-width:130px;">
+          <col class="col-rights" style="width:165px; min-width:145px;">
+          <col style="width:138px; min-width:120px;" class="col-location">
+          <col style="width:63px; min-width:55px;" class="col-source">
         </colgroup>
         <thead>
           <tr>
-            <th style="width:40px"><span class="sr-only">Expand row</span></th>
+            <th style="width:30px;padding:10px 4px;"><span class="sr-only">Expand row</span></th>
             <th class="sticky-col" data-sort="name" tabindex="0" role="columnheader">Provider</th>
             <th class="col-category" data-sort="category" tabindex="0" role="columnheader">Category</th>
             <th data-sort="rating" tabindex="0" role="columnheader" aria-sort="ascending" class="sorted">Rating <span class="sort-icon">▴</span></th>
             <th data-sort="training" tabindex="0" role="columnheader">Training</th>
             <th data-sort="retention" tabindex="0" role="columnheader">Retention</th>
             <th data-sort="zdr" tabindex="0" role="columnheader">ZDR</th>
+            <th class="col-rights" data-sort="rights" tabindex="0" role="columnheader" title="Content &amp; IP rights from Terms of Service (sorts by license scope)">Rights</th>
             <th class="col-location" data-sort="location" tabindex="0" role="columnheader">Location</th>
             <th class="col-source">Source</th>
           </tr>
@@ -500,6 +551,15 @@
   </div>
 </noscript>
 
+<div id="compareBar" role="region" aria-label="Selected profiles to compare">
+  <div class="compare-chips" id="compareChips"></div>
+  <div class="compare-bar-actions">
+    <span id="compareBarNotice" role="status" aria-live="polite"></span>
+    <button type="button" class="compare-bar-btn" id="compareClearBtn">Clear</button>
+    <a class="compare-bar-btn primary" id="compareGoLink" href="/compare/custom">Compare selected →</a>
+  </div>
+</div>
+
 <script>
 // ── DATA ──────────────────────────────────────────────────────────────────────
 let PROVIDERS = [];
@@ -508,18 +568,25 @@ let LOADED = false;
 // ── STATE ─────────────────────────────────────────────────────────────────────
 let activeCategory = 'all';
 const region = document.getElementById('region');
+const licenseScopeSelect = document.getElementById('licenseScope');
 const VALID_RATINGS = new Set(Array.from(document.querySelectorAll('.rating-pill'), p => p.dataset.rating));
 let activeRatings = new Set(VALID_RATINGS);
+let activeLicenseScope = 'all';
 let searchQuery = '';
 let sortKey = 'rating';
 let sortDir = 1;
 let expandedId = null;
+const COMPARE_MAX = 6;
+const SELECT_STORAGE_KEY = 'pw-compare-selected';
+let selectedIds = new Set();
+let compareBarNotice = '';
 
 let META = { lastUpdated: "2026-09-30", version: "1.13.0" };
 let LOAD_ERROR = null;
 
 const VALID_CATEGORIES = new Set(['all', 'us-frontier', 'chinese', 'inference', 'coding', 'apps', 'gateways', 'compute', 'sandboxes']);
-const VALID_SORT_KEYS = new Set(['name', 'category', 'rating', 'training', 'retention', 'zdr', 'location']);
+const VALID_SORT_KEYS = new Set(['name', 'category', 'rating', 'training', 'retention', 'zdr', 'rights', 'location']);
+const VALID_LICENSE_SCOPES = new Set(['all', 'service-only', 'service-and-improvement', 'business-purposes', 'any-purpose', 'tier-dependent', 'silent', 'client-only', 'not-researched']);
 
 function formatDate(dateStr) {
   const d = new Date(dateStr + 'T00:00:00Z');
@@ -640,18 +707,25 @@ function providerLogo(name) {
   return `<div class="logo-badge" style="background:${b.bg};color:${b.fg};">${escapeHtml(b.abbr)}</div>`;
 }
 
+let rightsSummaryInfo = /*RIGHTS_SUMMARY_FN*/ (row) => (row && row.rights ? { main: row.rights.label, sub: '', tags: [], muted: false, filterKey: row.rights.contentLicenseScope || 'not-researched', title: row.rights.label, sortKey: '7|7' } : { main: row && row.clientOnly ? 'Client-only tool' : 'Not researched', sub: '', tags: [], muted: true, filterKey: row && row.clientOnly ? 'client-only' : 'not-researched', title: '', sortKey: '7|7' });
+
 function filtered() {
   return PROVIDERS.filter(p => {
     if (activeCategory !== 'all' && p.category !== activeCategory && p.legacyCategory !== activeCategory) return false;
     if (region?.value && !p.location.regions?.includes(region.value)) return false;
+    if (activeLicenseScope !== 'all' && rightsSummaryInfo(p).filterKey !== activeLicenseScope) return false;
     if (!activeRatings.has(p.rating)) return false;
     if (searchQuery) {
       const q = searchQuery.toLowerCase();
+      const rInfo = rightsSummaryInfo(p);
+      const rightsText = p.rights ? (p.rights.label + ' ' + p.rights.detail + ' ' + (Array.isArray(p.rights.licenseModifiers) ? p.rights.licenseModifiers.join(' ') : '')).toLowerCase() : '';
       if (!p.name.toLowerCase().includes(q) &&
           !p.aliases?.some(alias => alias.toLowerCase().includes(q)) &&
           !p.surface.toLowerCase().includes(q) &&
           !p.categoryLabel.toLowerCase().includes(q) &&
-          !p.training.label.toLowerCase().includes(q)) return false;
+          !p.training.label.toLowerCase().includes(q) &&
+          !(rInfo.main + ' ' + rInfo.sub).toLowerCase().includes(q) &&
+          !rightsText.includes(q)) return false;
     }
     return true;
   }).sort((a,b) => {
@@ -662,6 +736,7 @@ function filtered() {
     else if (sortKey === 'training') { av = a.training.label; bv = b.training.label; }
     else if (sortKey === 'retention') { av = a.retention.label; bv = b.retention.label; }
     else if (sortKey === 'zdr') { av = a.zdr.label; bv = b.zdr.label; }
+    else if (sortKey === 'rights') { av = rightsSummaryInfo(a).sortKey; bv = rightsSummaryInfo(b).sortKey; }
     else if (sortKey === 'location') { av = a.location.label; bv = b.location.label; }
     else { av = 0; bv = 0; }
     if (av < bv) return -sortDir;
@@ -676,15 +751,18 @@ function syncUrl() {
   const params = new URLSearchParams();
   if (activeCategory !== 'all') params.set('cat', activeCategory);
   if (region?.value) params.set('region', region.value);
+  if (activeLicenseScope !== 'all') params.set('license', activeLicenseScope);
   if (activeRatings.size < VALID_RATINGS.size) params.set('rating', [...activeRatings].join(','));
   if (sortKey !== 'rating') params.set('sort', sortKey);
   if (sortDir !== 1) params.set('dir', sortDir.toString());
   if (searchQuery) params.set('q', searchQuery);
+  if (selectedIds.size) params.set('sel', [...selectedIds].join(','));
   const url = params.toString() ? '?' + params.toString() : window.location.pathname;
   history.replaceState(null, '', url);
 }
 
 function render() {
+  updateCompareBar();
   const tbody = document.getElementById('tableBody');
   const empty = document.getElementById('emptyState');
   const loading = document.getElementById('loadingState');
@@ -744,12 +822,15 @@ function render() {
     const pIncidentDetail = p.incidentDetail ? escapeHtml(p.incidentDetail) : '';
     const pNotes = p.notes ? escapeHtml(p.notes) : '';
     const pRelatedUrls = p.relatedUrls;
+    const rInfo = rightsSummaryInfo(p);
+    const pRightsTitle = escapeHtml(rInfo.title || rInfo.main).replace(/"/g, '&quot;');
     return `
     <tr class="${isExp ? 'expanded' : ''}" data-id="${escapeHtml(p.id)}" tabindex="0" role="button" aria-expanded="${isExp}" aria-label="${pName} — ${pSurface} — ${escapeHtml(p.categoryLabel)}" aria-controls="detail-${escapeHtml(p.id)}"
       onclick="toggleRow('${escapeHtml(p.id)}')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();toggleRow('${escapeHtml(p.id)}')}">
-      <td style="width:40px;padding:10px 8px 10px 14px;text-align:center;"><span class="expand-icon" aria-hidden="true">${isExp ? '▲' : '▼'}</span><span class="sr-only">${isExp ? 'Collapse' : 'Expand'} details</span></td>
-      <td style="padding:8px 14px;" class="sticky-col">
+      <td style="width:30px;padding:10px 4px;text-align:center;"><span class="expand-icon" aria-hidden="true">${isExp ? '▲' : '▼'}</span><span class="sr-only">${isExp ? 'Collapse' : 'Expand'} details</span></td>
+      <td style="padding:8px 9px;" class="sticky-col">
         <div class="provider-cell">
+          <label class="compare-select" title="Select for side-by-side comparison" onclick="event.stopPropagation()" onkeydown="event.stopPropagation()"><input type="checkbox" class="compare-check" aria-label="Select ${pName} — ${pSurface} for comparison" ${selectedIds.has(p.id) ? 'checked' : ''} onchange="toggleCompareSelect('${escapeHtml(p.id)}', this.checked)"></label>
           <div class="provider-icon">${providerLogo(p.name)}</div>
           <div class="provider-info">
             <div class="provider-name" title="${pName}"><a href="/p/${escapeHtml(p.id)}" class="provider-link" onclick="event.stopPropagation()">${pName}</a></div>
@@ -762,11 +843,16 @@ function render() {
       <td><span class="cell-label">${pTrainingLabel}</span>${cue('training')}</td>
       <td><span class="cell-label">${pRetentionLabel}</span>${cue('retention')}</td>
       <td>${zdrCell(p.zdr)}${cue('zdr')}</td>
+      <td class="col-rights" title="${pRightsTitle}">
+        <span class="${rInfo.muted ? 'cell-muted' : 'cell-label'}">${escapeHtml(rInfo.main)}</span>
+        ${rInfo.sub ? `<div class="rights-sub">${escapeHtml(rInfo.sub)}</div>` : ''}
+        ${rInfo.tags.length ? `<div class="rights-tags">${rInfo.tags.slice(0, 2).map(t => `<span class="rights-tag">${escapeHtml(t)}</span>`).join('')}${rInfo.tags.length > 2 ? `<span class="rights-tag rights-tag-more">+${rInfo.tags.length - 2}</span>` : ''}</div>` : ''}
+      </td>
       <td class="col-location"><span class="cell-label">${pFlag} ${pLocationLabel}</span>${cue('location')}</td>
       <td class="col-source"><a class="source-link" href="${pSourceUrl}" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()">Docs ↗</a></td>
     </tr>
     <tr class="detail-row ${isExp ? 'open' : ''}" id="detail-${escapeHtml(p.id)}" data-detail="${escapeHtml(p.id)}">
-      <td class="detail-cell" colspan="9">
+      <td class="detail-cell" colspan="10">
         <div class="detail-inner">
           <div class="detail-grid">
             ${detail('training', 'Training Use')}
@@ -774,6 +860,7 @@ function render() {
             ${detail('zdr', 'Zero Data Retention')}
             ${detail('location', 'Data Location')}
           </div>
+          ${p.rights ? `<div class="detail-item detail-rights"><h4>Content &amp; IP Rights (Terms of Service)</h4><p><strong>${escapeHtml(p.rights.label)}</strong><br>${escapeHtml(p.rights.detail)}</p><div style="margin-top:6px;"><a class="source-link" href="/p/${escapeHtml(p.id)}#rights" onclick="event.stopPropagation()">Read rights terms &amp; verbatim quotes →</a></div></div>` : ''}
           ${p.incident && pIncidentDetail ? `<div class="detail-incident"><strong>🚩 Confirmed Incident / Government Action</strong>${pIncidentDetail}</div>` : ''}
           ${pNotes ? `<div class="detail-notes">📌 ${pNotes}</div>` : ''}
           <div style="margin-top:10px;"><a class="source-link" href="/p/${escapeHtml(p.id)}" onclick="event.stopPropagation()">Open full dossier →</a></div>
@@ -800,6 +887,72 @@ function toggleRow(id) {
   render();
 }
 
+// ── COMPARE SELECTION ─────────────────────────────────────────────────────────
+function saveSelectedIds() {
+  try { sessionStorage.setItem(SELECT_STORAGE_KEY, JSON.stringify([...selectedIds])); } catch (_) { /* ignore */ }
+}
+
+function toggleCompareSelect(id, checked) {
+  compareBarNotice = '';
+  const next = new Set(selectedIds);
+  if (checked) {
+    if (!next.has(id) && next.size >= COMPARE_MAX) {
+      compareBarNotice = `Up to ${COMPARE_MAX} profiles per sheet — remove one to swap.`;
+      render();
+      return;
+    }
+    next.add(id);
+  } else {
+    next.delete(id);
+  }
+  selectedIds = next;
+  saveSelectedIds();
+  render();
+}
+
+function removeCompareSelect(id) {
+  compareBarNotice = '';
+  selectedIds.delete(id);
+  saveSelectedIds();
+  render();
+}
+
+function clearCompareSelect() {
+  compareBarNotice = '';
+  selectedIds = new Set();
+  saveSelectedIds();
+  render();
+}
+
+function updateCompareBar() {
+  const bar = document.getElementById('compareBar');
+  if (!bar) return;
+  const open = selectedIds.size > 0 || Boolean(compareBarNotice);
+  bar.classList.toggle('open', open);
+  document.body.classList.toggle('compare-bar-active', open);
+
+  const nameById = new Map(PROVIDERS.map(p => [p.id, p]));
+  const chipsEl = document.getElementById('compareChips');
+  chipsEl.innerHTML = [...selectedIds].slice(0, COMPARE_MAX).map(id => {
+    const p = nameById.get(id);
+    const label = p ? `${p.name} — ${p.surface}` : id;
+    return `<span class="compare-chip">${escapeHtml(label)}<button type="button" data-remove-id="${escapeHtml(id)}" aria-label="Remove ${escapeHtml(label)} from comparison">×</button></span>`;
+  }).join('');
+
+  document.getElementById('compareBarNotice').textContent = compareBarNotice || (selectedIds.size === 1 ? 'Select 1 more to compare (or open with 1 to pick on the next page)' : '');
+  const params = new URLSearchParams();
+  if (selectedIds.size) params.set('ids', [...selectedIds].join(','));
+  const go = document.getElementById('compareGoLink');
+  go.href = '/compare/custom' + (params.toString() ? '?' + params.toString() : '');
+  go.textContent = selectedIds.size >= 2 ? `Compare ${selectedIds.size} selected →` : 'Open comparison sheet →';
+}
+
+document.getElementById('compareBar').addEventListener('click', (e) => {
+  const rm = e.target.closest('[data-remove-id]');
+  if (rm) { removeCompareSelect(rm.getAttribute('data-remove-id')); return; }
+  if (e.target.closest('#compareClearBtn')) clearCompareSelect();
+});
+
 // ── FILTERS ───────────────────────────────────────────────────────────────────
 function showFilteredResults() {
   expandedId = null;
@@ -824,6 +977,7 @@ document.getElementById('categoryTabs').addEventListener('click', e => {
 });
 
 region?.addEventListener('change', () => render());
+licenseScopeSelect?.addEventListener('change', () => { activeLicenseScope = licenseScopeSelect.value; render(); });
 document.getElementById('ratingFilters').addEventListener('click', e => {
   const pill = e.target.closest('.rating-pill');
   if (!pill) return;
@@ -924,6 +1078,11 @@ function restoreUrlState() {
     region.value = params.get('region') || '';
     if (region.selectedIndex < 0) region.selectedIndex = 0;
   }
+  if (params.has('license')) {
+    const lic = params.get('license');
+    activeLicenseScope = VALID_LICENSE_SCOPES.has(lic) ? lic : 'all';
+  }
+  if (licenseScopeSelect) licenseScopeSelect.value = activeLicenseScope;
 
   if (params.has('cat')) {
     const cat = params.get('cat');
@@ -977,6 +1136,15 @@ function restoreUrlState() {
       input.closest('.search-wrap')?.classList.toggle('has-value', searchQuery.length > 0);
     }
   }
+
+  if (params.has('sel')) {
+    selectedIds = new Set(params.get('sel').split(',').map(s => s.trim()).filter(Boolean).slice(0, COMPARE_MAX));
+  } else {
+    try {
+      const saved = JSON.parse(sessionStorage.getItem(SELECT_STORAGE_KEY) || '[]');
+      if (Array.isArray(saved)) selectedIds = new Set(saved.filter(s => typeof s === 'string').slice(0, COMPARE_MAX));
+    } catch (_) { /* ignore */ }
+  }
 }
 
 function currentTheme() {
@@ -1020,6 +1188,8 @@ async function init() {
       throw new Error('Invalid provider data payload');
     }
     PROVIDERS = json.providers;
+    const knownIds = new Set(PROVIDERS.map(p => p.id));
+    selectedIds = new Set([...selectedIds].filter(id => knownIds.has(id)).slice(0, COMPARE_MAX));
     if (json.meta) {
       if (json.meta.lastUpdated) META.lastUpdated = json.meta.lastUpdated;
       if (json.meta.version) META.version = json.meta.version;

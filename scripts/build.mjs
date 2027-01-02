@@ -5,11 +5,12 @@ import { fileURLToPath } from 'url';
 import { buildManifest } from './lib/manifest.mjs';
 import { logoMap } from './lib/logos.mjs';
 import { evidenceCues } from './lib/evidence.mjs';
-import { renderBrief, renderSitemap, SITE } from './lib/briefs.mjs';
+import { renderBrief, renderSitemap, SITE, rightsSummaryInfo } from './lib/briefs.mjs';
 import { homeSeo, regionFilter, renderHome, renderNotFound, renderLlmsTxt, renderBriefMarkdown } from './lib/site.mjs';
 import { loadDossiers } from './lib/dossiers.mjs';
 import { renderCard, renderPrintCard, renderLogoPng, printLogoHref, assertWellFormed, SHAPES } from './lib/cards.mjs';
 import { renderCompare } from './lib/compare.mjs';
+import { renderCustomComparePage } from './lib/compare-matrix.mjs';
 import { resolveOgCards } from './lib/og.mjs';
 import { buildSearchIndex } from './lib/search-index.mjs';
 import {
@@ -51,15 +52,22 @@ fs.rmSync(dist, { recursive: true, force: true });
 fs.mkdirSync(dist, { recursive: true });
 
 const dataset = JSON.parse(fs.readFileSync(path.join(root, 'providers.json'), 'utf-8'));
+const providerCues = Object.fromEntries(dataset.providers.map(p => [p.id, evidenceCues(p.id)]));
 function injectComparisonData(html) {
-  const cues = Object.fromEntries(dataset.providers.map(p => [p.id, evidenceCues(p.id)]));
+  const cues = providerCues;
   const json = JSON.stringify(logoMap());
   const needle = /const LOGO_MAP = \/\*LOGO_MAP\*\/[\s\S]*?;/;
   if (!needle.test(html)) {
     console.error('Failed to inject LOGO_MAP into compare.html (marker missing)');
     process.exit(1);
   }
+  const rightsNeedle = /let rightsSummaryInfo = \/\*RIGHTS_SUMMARY_FN\*\/[^;]*;/;
+  if (!rightsNeedle.test(html)) {
+    console.error('Failed to inject RIGHTS_SUMMARY_FN into compare.html (marker missing)');
+    process.exit(1);
+  }
   return html.replace(needle, `const LOGO_MAP = /*LOGO_MAP*/ ${json};`)
+    .replace(rightsNeedle, () => `const rightsSummaryInfo = ${rightsSummaryInfo.toString()};`)
     .replace('<!--REGION_FILTER-->', () => regionFilter(dataset.providers))
     .replace('/*EVIDENCE_CUES*/ {}', () => JSON.stringify(cues).replace(/</g, '\\u003c'));
 }
@@ -102,7 +110,7 @@ if (directoryCard.warning) console.warn(directoryCard.warning);
 const og = resolveOgCards(providers, root);
 if (og.missing.length) console.warn(`Link-preview cards not rendered for current data (${og.missing.length}): ${og.missing.slice(0, 8).join(', ')}${og.missing.length > 8 ? ', …' : ''} — run npm run og and commit og/cards; using the directory card for those pages.`);
 const legacyCompareCard = { imagePath: OG_IMAGE_COMPARE_PATH, imageAlt: OG_IMAGE_COMPARE_ALT };
-const cardFor = (rel) => og.byPage.get(rel) || (rel === 'compare/chatgpt-vs-api.html' ? legacyCompareCard : directoryCard);
+const cardFor = (rel) => og.byPage.get(rel) || (rel === 'compare/chatgpt-vs-api.html' ? legacyCompareCard : rel === 'compare/custom.html' ? (og.byPage.get('compare.html') || directoryCard) : directoryCard);
 const manifest = buildManifest(providers);
 fs.writeFileSync(path.join(dist, 'watch-urls.json'), JSON.stringify(manifest, null, 2) + '\n');
 fs.writeFileSync(path.join(dist, 'search-index.json'), JSON.stringify(buildSearchIndex(providers)) + '\n');
@@ -181,6 +189,7 @@ fs.writeFileSync(path.join(dist, '404.html'), renderNotFound({ ...siteMeta, ogCa
 const compareDir = path.join(dist, 'compare');
 fs.mkdirSync(compareDir, { recursive: true });
 fs.writeFileSync(path.join(compareDir, 'chatgpt-vs-api.html'), renderCompare(providers, dossiers, { ...siteMeta, ogCard: cardFor('compare/chatgpt-vs-api.html') }));
+fs.writeFileSync(path.join(compareDir, 'custom.html'), renderCustomComparePage({ ...siteMeta, ogCard: cardFor('compare/custom.html'), evidenceCues: providerCues }));
 
 const llmsIntro = fs.readFileSync(path.join(root, 'llms-intro.md'), 'utf-8');
 fs.writeFileSync(path.join(dist, 'llms.txt'), renderLlmsTxt(providers, siteMeta, llmsIntro));

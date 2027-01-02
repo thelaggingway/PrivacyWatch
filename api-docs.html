@@ -291,8 +291,8 @@ curl "https://thefineprint.dev/api/v1/meta"</code></pre>
   <p>Example response (<code>?training=off&amp;zdr=default&amp;rating=clean</code>, trimmed to 1 of 12 matches):</p>
 <pre><code>{
   "meta": {
-    "version": "1.45.1",
-    "lastUpdated": "2026-12-31",
+    "version": "1.46.0",
+    "lastUpdated": "2027-01-02",
     "count": 12,
     "license": "CC-BY-SA-4.0"
   },
@@ -375,8 +375,8 @@ curl "https://thefineprint.dev/api/v1/meta"</code></pre>
   <h3><code>GET /api/v1/meta</code></h3>
   <p>Dataset version, licence, counts by rating and category, the exact filter vocabularies, and an endpoint map. Use it to validate filter values client-side or to detect dataset updates.</p>
 <pre><code>{
-  "version": "1.45.1",
-  "lastUpdated": "2026-12-31",
+  "version": "1.46.0",
+  "lastUpdated": "2027-01-02",
   "count": 156,
   "license": "CC-BY-SA-4.0",
   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
@@ -459,6 +459,11 @@ curl "https://thefineprint.dev/api/v1/meta"</code></pre>
       <tr><td>region</td><td>value appears in <code>location.regions</code></td><td>ISO 3166-1 alpha-2 code (e.g. <code>US</code>, <code>DE</code>), <code>EU</code>, or <code>GLOBAL</code></td></tr>
       <tr><td>maxRetentionDays</td><td><code>retention.kind</code> is <code>fixed</code> <strong>and</strong> <code>retention.days &le; N</code></td><td>non-negative integer. Only <code>fixed</code> retention can match; <code>silent</code>, <code>indefinite</code>, etc. never do</td></tr>
       <tr><td>incident</td><td><code>row.incident</code></td><td><code>true</code>, <code>false</code></td></tr>
+      <tr><td>licenseScope</td><td><code>rights.contentLicenseScope</code></td><td><code>service-only</code>, <code>service-and-improvement</code>, <code>business-purposes</code>, <code>any-purpose</code>, <code>tier-dependent</code>, <code>silent</code></td></tr>
+      <tr><td>licenseTraining</td><td><code>rights.contentLicenseTraining</code></td><td><code>expressly-permitted</code>, <code>excluded-from-license</code>, <code>not-named</code>, <code>tier-dependent</code>, <code>silent</code></td></tr>
+      <tr><td>inputOwnership</td><td><code>rights.inputOwnership</code></td><td><code>user-retains</code>, <code>provider-claims</code>, <code>tier-dependent</code>, <code>third-party-model-terms</code>, <code>silent</code></td></tr>
+      <tr><td>outputOwnership</td><td><code>rights.outputOwnership</code></td><td><code>user-owns</code>, <code>provider-owns</code>, <code>shared-or-nonexclusive</code>, <code>license-to-use-only</code>, <code>tier-dependent</code>, <code>third-party-model-terms</code>, <code>silent</code></td></tr>
+      <tr><td>optOutLicenseEffect</td><td><code>rights.optOutLicenseEffect</code></td><td><code>prospective-only</code>, <code>revokes-existing</code>, <code>not-stated</code>, <code>silent</code></td></tr>
       <tr><td>ids</td><td><code>row.id</code> in the list</td><td>comma-separated provider IDs (use to compare rows side by side)</td></tr>
       <tr><td>fields</td><td>response shape</td><td><code>summary</code> (default), <code>full</code></td></tr>
     </tbody>
@@ -483,6 +488,7 @@ curl "https://thefineprint.dev/api/v1/meta"</code></pre>
       <tr><td>zdr</td><td><code>zdr.access</code>: whether a zero-data-retention option exists and what unlocks it</td></tr>
       <tr><td>regions</td><td><code>location.regions</code></td></tr>
       <tr><td>compliance</td><td><code>{ dpa, soc2, hipaaBaa }</code> object (or <code>null</code>)</td></tr>
+      <tr><td>rights</td><td>Compact <code>rights.*</code> values object (<strong>omitted</strong> when ToS rights were not researched, never <code>null</code>)</td></tr>
       <tr><td>sourceDate</td><td>When this row was last verified against the primary source</td></tr>
       <tr><td>url, dossierUrl, briefUrl, markdownUrl</td><td>Relative paths to the full JSON row, JSON dossier, HTML brief, and Markdown brief</td></tr>
     </tbody>
@@ -501,8 +507,22 @@ curl "https://thefineprint.dev/api/v1/meta"</code></pre>
       <tr><td>compliance.dpa</td><td><code>public</code> &middot; <code>on-request</code> &middot; <code>enterprise</code> &middot; <code>none</code> &middot; <code>silent</code></td><td>Data processing addendum availability</td></tr>
       <tr><td>compliance.soc2</td><td><code>type1</code> &middot; <code>type2</code> &middot; <code>none</code> &middot; <code>silent</code></td><td>SOC 2 attestation level</td></tr>
       <tr><td>compliance.hipaaBaa</td><td><code>available</code> &middot; <code>enterprise</code> &middot; <code>none</code> &middot; <code>silent</code></td><td>HIPAA business associate agreement availability</td></tr>
+      <tr><td>rights.inputOwnership</td><td><code>user-retains</code> &middot; <code>provider-claims</code> &middot; <code>tier-dependent</code> &middot; <code>third-party-model-terms</code> &middot; <code>silent</code></td><td>Input ownership under Terms</td></tr>
+      <tr><td>rights.outputOwnership</td><td><code>user-owns</code> &middot; <code>provider-owns</code> &middot; <code>shared-or-nonexclusive</code> &middot; <code>license-to-use-only</code> &middot; <code>tier-dependent</code> &middot; <code>third-party-model-terms</code> &middot; <code>silent</code></td><td>Output ownership under Terms (see row quotes for qualifiers)</td></tr>
+      <tr><td>rights.outputUniqueness</td><td><code>non-unique-disclaimed</code> &middot; <code>silent</code></td><td>Whether terms disclaim unique outputs</td></tr>
+      <tr><td>rights.contentLicenseScope</td><td><code>service-only</code> &middot; <code>service-and-improvement</code> &middot; <code>business-purposes</code> &middot; <code>any-purpose</code> &middot; <code>tier-dependent</code> &middot; <code>silent</code></td><td>Breadth of content license purpose</td></tr>
+      <tr><td>rights.contentLicenseTraining</td><td><code>expressly-permitted</code> &middot; <code>excluded-from-license</code> &middot; <code>not-named</code> &middot; <code>tier-dependent</code> &middot; <code>silent</code></td><td>Whether license text names model training (license wording only; can differ from training.default practice)</td></tr>
+      <tr><td>rights.licenseModifiers</td><td><code>silent</code> or tag array</td><td>Tags from <code>perpetual</code>, <code>irrevocable</code>, <code>royalty-free</code>, <code>transferable</code>, <code>sublicensable</code>, <code>worldwide</code>, <code>non-exclusive</code>, <code>exclusive</code></td></tr>
+      <tr><td>rights.licenseTerminationSurvival</td><td><code>survives-termination</code> &middot; <code>partially-survives</code> &middot; <code>ends-on-termination</code> &middot; <code>not-stated</code> &middot; <code>silent</code></td><td>Whether content license survives termination</td></tr>
+      <tr><td>rights.optOutLicenseEffect</td><td><code>prospective-only</code> &middot; <code>revokes-existing</code> &middot; <code>not-stated</code> &middot; <code>silent</code></td><td>Effect of opt-out on prior licenses (prospective-only = prior licenses kept)</td></tr>
+      <tr><td>rights.derivedDataRights</td><td><code>broad-or-perpetual-aggregate-use</code> &middot; <code>restricted-or-service-only</code> &middot; <code>silent</code></td><td>Rights over derived or aggregate data</td></tr>
+      <tr><td>rights.waiversAndRights</td><td><code>silent</code> or tag array</td><td>Tags from <code>moral-rights</code>, <code>publicity-or-portrait-rights</code>, <code>prior-review-or-approval</code></td></tr>
+      <tr><td>rights.contentConfidentiality</td><td><code>treated-as-confidential</code> &middot; <code>non-confidential-designated</code> &middot; <code>feedback-excluded</code> &middot; <code>silent</code></td><td>Confidentiality status of user content</td></tr>
+      <tr><td>rights.thirdPartyContentSharing</td><td><code>third-party-independent-use-or-training</code> &middot; <code>advertising-or-marketing-partners</code> &middot; <code>service-providers-only</code> &middot; <code>tier-dependent</code> &middot; <code>silent</code></td><td>Third-party sharing scope</td></tr>
+      <tr><td>rights.feedbackRights</td><td><code>broad-license</code> &middot; <code>limited-or-no-rights</code> &middot; <code>treated-like-user-content</code> &middot; <code>silent</code></td><td>Rights over feedback</td></tr>
+      <tr><td>rights.ipIndemnity</td><td><code>provider-to-user</code> &middot; <code>user-to-provider</code> &middot; <code>mutual</code> &middot; <code>tier-dependent</code> &middot; <code>silent</code></td><td>IP indemnity direction</td></tr>
       <tr><td>incidents[]</td><td><code>{ date, type, confirmed, summary, sourceUrl }</code></td><td><code>type</code>: <code>breach</code>, <code>regulatory</code>, <code>ban</code>, <code>allegation</code>. <code>date</code> is <code>YYYY-MM</code> or <code>YYYY-MM-DD</code>. Only confirmed non-allegation entries set the row's <code>incident</code> flag</td></tr>
-      <tr><td>evidence[]</td><td><code>{ field, url, quote, retrieved }</code></td><td>The backing for a structured field: verbatim quote from the source URL, with the date we retrieved it. <code>field</code> is one of <code>training</code>, <code>retention</code>, <code>zdr</code>, <code>location</code>, <code>compliance</code>, <code>incidents</code>. Quotes are omitted only when the value is <code>silent</code></td></tr>
+      <tr><td>evidence[]</td><td><code>{ field, url, quote, retrieved }</code></td><td>The backing for a structured field: verbatim quote from the source URL, with the date we retrieved it. <code>field</code> is one of <code>training</code>, <code>retention</code>, <code>zdr</code>, <code>location</code>, <code>compliance</code>, <code>incidents</code>, <code>rights</code>. Quotes are omitted only for <code>silent</code> entries (an all-silent rights group carries source pointers with no quote)</td></tr>
     </tbody>
   </table>
 
