@@ -235,6 +235,13 @@ const CM_STYLE = `<style>
     .cm-val { font-weight: 600; line-height: 1.45; overflow-wrap: anywhere; }
     .cm-val-warn { font-weight: 600; line-height: 1.45; overflow-wrap: anywhere; background: rgba(161, 98, 7, .09); border-left: 3px solid #A16207; padding: 6px 8px; border-radius: 0 6px 6px 0; }
     .cm-row-head { width: 190px; position: sticky; left: 0; z-index: 2; background: var(--bg); font-weight: 600; color: var(--text-primary); box-shadow: 1px 0 0 var(--border); }
+    .cm-table .cm-pin-head td { padding: 6px 12px; background: var(--surface); border-bottom: 2px solid var(--rule-strong); vertical-align: middle; position: relative; z-index: 4; }
+    .cm-table .cm-pin-head td.cm-pin-label { position: sticky; left: 0; z-index: 6; font-family: var(--font-mono); font-size: 10.5px; font-weight: 600; text-transform: uppercase; letter-spacing: .06em; color: var(--text-muted); box-shadow: 1px 0 0 var(--border); }
+    .cm-pin-inner { display: flex; align-items: center; gap: 8px; min-width: 0; }
+    .cm-pin-inner img { flex: none; width: 24px; height: 24px; border-radius: 5px; }
+    .cm-pin-txt { min-width: 0; }
+    .cm-pin-name { font-size: 13px; font-weight: 700; line-height: 1.2; color: var(--text-primary); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .cm-pin-surf { font-size: 11.5px; font-weight: 400; line-height: 1.3; color: var(--text-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-top: 1px; }
     .cm-group-cell { background: var(--surface) !important; font-family: var(--font-mono); font-size: 11px; text-transform: uppercase; letter-spacing: .06em; color: var(--accent) !important; padding: 9px 12px !important; }
     .cm-sub { font-size: 12px; color: var(--text-secondary); margin-top: 5px; line-height: 1.45; overflow-wrap: anywhere; }
     .cm-muted { color: var(--text-muted); font-size: 12.5px; font-weight: 400; }
@@ -479,9 +486,19 @@ function customCompareClient() {
         '</select></th>';
     }).join('');
 
+    // Compact identity row pinned to viewport while scrolling long matrix. Sits inside
+    // the same <table> so column widths and horizontal scrolling stay 1:1 with body cells.
+    var pinCells = rows.map(function (r) {
+      var slug = cfg.logoSlugs && cfg.logoSlugs[r.name];
+      var logo = slug ? '<img src="/assets/logos/' + attr(slug) + '.png" alt="" width="24" height="24">' : '';
+      return '<td class="cm-pin-cell" title="' + attr(r.name + ' — ' + r.surface) + '"><div class="cm-pin-inner">' + logo +
+        '<div class="cm-pin-txt"><div class="cm-pin-name">' + esc(r.name) + '</div><div class="cm-pin-surf">' + esc(r.surface) + '</div></div></div></td>';
+    }).join('');
+    var pinRow = '<tr class="cm-pin-head" aria-hidden="true"><td class="cm-pin-cell cm-pin-label">Provider</td>' + pinCells + '</tr>';
+
     var html = '<section class="cm-sec" style="margin-top:16px;"><h2>Side-by-side matrix</h2>' +
       '<div class="cm-table-wrap"><table class="cm-table" style="min-width:' + (190 + n * 230) + 'px">' + colgroup +
-      '<thead><tr><th class="cm-row-head">Attribute</th>' + headCells + '</tr></thead><tbody>';
+      '<thead><tr class="cm-full-head"><th class="cm-row-head">Attribute</th>' + headCells + '</tr>' + pinRow + '</thead><tbody>';
 
     html += rowWrap('keyPoints', 'Key points', rows.map(function (r, i) {
       var d = dossiers[i];
@@ -691,6 +708,34 @@ function customCompareClient() {
     return (cfg.rowLabels && cfg.rowLabels[key]) || key;
   }
 
+  // Pin the compact provider row to just below the sticky site header while scrolling
+  // down the matrix, and release it before the last row bottom. .cm-table-wrap only
+  // scrolls horizontally (overflow-x: auto traps native vertical sticky), so position
+  // via transform from the untransformed full-header row bottom to avoid drift.
+  function pinMatrixHead() {
+    var holder = document.getElementById('cmMatrixHolder');
+    var table = holder ? holder.querySelector('table.cm-table') : null;
+    if (!table || !table.tHead) return;
+    var pinRow = table.querySelector('tr.cm-pin-head');
+    var fullRow = table.querySelector('tr.cm-full-head');
+    if (!pinRow || !fullRow) return;
+    var tableRect = table.getBoundingClientRect();
+    if (!tableRect.height) return;
+
+    var siteHeader = document.querySelector('.header');
+    var stickyTop = siteHeader ? siteHeader.getBoundingClientRect().bottom : 0;
+    var naturalTop = fullRow.getBoundingClientRect().bottom;
+    var pinH = pinRow.getBoundingClientRect().height;
+    var maxDy = Math.max(0, (tableRect.bottom - pinH) - naturalTop);
+    var dy = Math.round(Math.max(0, Math.min(stickyTop - naturalTop, maxDy)) * 2) / 2;
+    var nextVal = dy > 0 ? 'translateY(' + dy + 'px)' : '';
+
+    var cells = pinRow.children;
+    for (var i = 0; i < cells.length; i++) {
+      if (cells[i].style.transform !== nextVal) cells[i].style.transform = nextVal;
+    }
+  }
+
   function applyMatrixVisibility() {
     var holder = document.getElementById('cmMatrixHolder');
     var diffBar = document.getElementById('cmDiffBar');
@@ -743,6 +788,7 @@ function customCompareClient() {
       btn.setAttribute('aria-pressed', btn.getAttribute('data-cm-view') === state.view ? 'true' : 'false');
     });
     syncUrl();
+    pinMatrixHead();
   }
 
   function setStatusText() {
@@ -900,6 +946,9 @@ function customCompareClient() {
       applyUrlToState(false);
       renderAll();
     });
+
+    window.addEventListener('scroll', pinMatrixHead, { passive: true });
+    window.addEventListener('resize', pinMatrixHead);
   }
 
   async function start() {
