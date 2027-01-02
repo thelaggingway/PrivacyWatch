@@ -27,6 +27,22 @@ export const RATING = {
   unverified: { emoji: '⚫', label: 'Unverified' },
 };
 
+function rightsSection(row) {
+  const r = row.rights;
+  if (!r) return '';
+  const keys = Object.keys(RIGHTS_LABEL).filter((k) => r[k] !== undefined);
+  const items = keys.map((k) => `<dt>${escapeHtml(RIGHTS_LABEL[k])}</dt><dd><div class="field-label">${escapeHtml(rightsValueText(k, r[k]))}</div></dd>`).join('\n        ');
+  return `<section class="brief-section" id="rights">
+      <h2>Content &amp; IP rights</h2>
+      <p class="section-note">Contract rights from the reviewed Terms of Service on content ownership, licences and IP. Licence wording on training can differ from actual training practice above. Silent means the reviewed Terms do not address that point; a missing section means ToS rights were not researched or readable.</p>
+      <dl class="spec">
+        <dt>Summary</dt><dd><div class="field-label">${escapeHtml(r.label)}</div><p class="field-detail">${escapeHtml(r.detail)}</p></dd>
+        ${items}
+      </dl>
+      <p class="section-note" style="margin-top:10px;"><a class="source-link" href="#evidence">See verbatim rights quotes and retrieval dates in Evidence ↓</a></p>
+    </section>`;
+}
+
 const COMPLIANCE_LABEL = { dpa: 'DPA', soc2: 'SOC 2', hipaaBaa: 'HIPAA BAA' };
 
 const COMPLIANCE_VALUE = {
@@ -108,7 +124,186 @@ export const PLAIN = {
     ban: () => 'government ban',
     allegation: () => 'allegation of misconduct',
   },
+  'rights.inputOwnership': {
+    'user-retains': () => 'User retains input ownership',
+    'provider-claims': () => 'Provider claims input ownership',
+    'tier-dependent': () => 'Input ownership depends on plan tier',
+    'third-party-model-terms': () => 'Input ownership follows model provider terms',
+    silent: () => 'Terms silent on input ownership',
+  },
+  'rights.outputOwnership': {
+    'user-owns': () => 'User owns outputs',
+    'provider-owns': () => 'Provider owns outputs',
+    'shared-or-nonexclusive': () => 'Shared or non-exclusive output rights',
+    'license-to-use-only': () => 'Outputs licensed for use, not owned',
+    'tier-dependent': () => 'Output ownership depends on plan tier',
+    'third-party-model-terms': () => 'Output ownership follows model provider terms',
+    silent: () => 'Terms silent on output ownership',
+  },
+  'rights.outputUniqueness': {
+    'non-unique-disclaimed': () => 'Outputs may be non-unique (disclaimed)',
+    silent: () => 'Terms silent on output uniqueness',
+  },
+  'rights.contentLicenseScope': {
+    'service-only': () => 'Service-only content license',
+    'service-and-improvement': () => 'License covers service and improvement',
+    'business-purposes': () => 'License covers broader business purposes',
+    'any-purpose': () => 'License covers any purpose',
+    'tier-dependent': () => 'License scope depends on plan tier',
+    silent: () => 'Terms silent on license scope',
+  },
+  'rights.contentLicenseTraining': {
+    'expressly-permitted': () => 'Content license expressly permits training',
+    'excluded-from-license': () => 'Training excluded from content license',
+    'not-named': () => 'Content license does not name training',
+    'tier-dependent': () => 'Training license scope depends on plan tier',
+    silent: () => 'Terms silent on training in license',
+  },
+  'rights.licenseTerminationSurvival': {
+    'survives-termination': () => 'Content license survives termination',
+    'partially-survives': () => 'License partly survives termination',
+    'ends-on-termination': () => 'License ends on termination',
+    'not-stated': () => 'License survival after termination not stated',
+    silent: () => 'Terms silent on license survival',
+  },
+  'rights.optOutLicenseEffect': {
+    'prospective-only': () => 'Opt-out applies going forward only (prior license kept)',
+    'revokes-existing': () => 'Opt-out revokes prior license rights',
+    'not-stated': () => 'Opt-out effect on prior license not stated',
+    silent: () => 'Terms silent on opt-out license effect',
+  },
+  'rights.derivedDataRights': {
+    'broad-or-perpetual-aggregate-use': () => 'Broad or perpetual use of derived or aggregate data',
+    'restricted-or-service-only': () => 'Derived data use restricted to service',
+    silent: () => 'Terms silent on derived data rights',
+  },
+  'rights.contentConfidentiality': {
+    'treated-as-confidential': () => 'User content treated as confidential',
+    'non-confidential-designated': () => 'Some user content designated non-confidential',
+    'feedback-excluded': () => 'Feedback excluded from confidentiality',
+    silent: () => 'Terms silent on content confidentiality',
+  },
+  'rights.thirdPartyContentSharing': {
+    'third-party-independent-use-or-training': () => 'Third parties can use or train on content independently',
+    'advertising-or-marketing-partners': () => 'Content shared with ad or marketing partners',
+    'service-providers-only': () => 'Third-party access limited to service providers',
+    'tier-dependent': () => 'Third-party sharing depends on plan tier',
+    silent: () => 'Terms silent on third-party content sharing',
+  },
+  'rights.feedbackRights': {
+    'broad-license': () => 'Broad rights to user feedback',
+    'limited-or-no-rights': () => 'Limited or no rights to feedback',
+    'treated-like-user-content': () => 'Feedback treated like user content',
+    silent: () => 'Terms silent on feedback rights',
+  },
+  'rights.ipIndemnity': {
+    'provider-to-user': () => 'Provider indemnifies user for IP claims',
+    'user-to-provider': () => 'User indemnifies provider for IP claims',
+    mutual: () => 'Mutual IP indemnity',
+    'tier-dependent': () => 'IP indemnity depends on plan tier',
+    silent: () => 'Terms silent on IP indemnity',
+  },
 };
+
+export const RIGHTS_LABEL = {
+  inputOwnership: 'Input ownership',
+  outputOwnership: 'Output ownership',
+  outputUniqueness: 'Output uniqueness disclaimed',
+  contentLicenseScope: 'Content license scope',
+  contentLicenseTraining: 'Training in content license',
+  licenseModifiers: 'License modifiers',
+  licenseTerminationSurvival: 'License after termination',
+  optOutLicenseEffect: 'Opt-out effect on license',
+  derivedDataRights: 'Derived / aggregate data',
+  waiversAndRights: 'Rights waivers',
+  contentConfidentiality: 'Content confidentiality',
+  thirdPartyContentSharing: 'Third-party content sharing',
+  feedbackRights: 'Feedback rights',
+  ipIndemnity: 'IP indemnity',
+};
+
+export const RIGHTS_TAG_LABEL = {
+  perpetual: 'Perpetual',
+  irrevocable: 'Irrevocable',
+  'royalty-free': 'Royalty-free',
+  transferable: 'Transferable',
+  sublicensable: 'Sublicensable',
+  worldwide: 'Worldwide',
+  'non-exclusive': 'Non-exclusive',
+  exclusive: 'Exclusive',
+  'moral-rights': 'Moral rights waived',
+  'publicity-or-portrait-rights': 'Publicity / likeness rights',
+  'prior-review-or-approval': 'Prior review / approval',
+};
+
+// Short reader-facing label for one rights subfield value. Undefined means the
+// subfield was not researched (distinct from "silent" in the reviewed ToS).
+export function rightsValueText(key, value) {
+  if (value === undefined || value === null) return 'Not researched';
+  if (Array.isArray(value)) return value.map((t) => RIGHTS_TAG_LABEL[t] ?? t).join(', ');
+  if (value === 'silent') return 'Silent (ToS does not address)';
+  const entry = PLAIN[`rights.${key}`]?.[value];
+  return typeof entry === 'function' ? (entry({}) ?? String(value)) : String(value);
+}
+
+// Compact summary for the main /compare Rights column (license scope, output
+// ownership and notable license modifiers). Self-contained with no module
+// closure references so scripts/build.mjs can inline it into compare.html and
+// tests can verify the browser-serialized copy matches the module function.
+export function rightsSummaryInfo(row) {
+  const SCOPE = {
+    'service-only': ['Service-only license', 0],
+    'service-and-improvement': ['Service + improvement license', 1],
+    'business-purposes': ['Business-purpose license', 2],
+    'any-purpose': ['Any-purpose license', 3],
+    'tier-dependent': ['Tier-dependent license', 4],
+    silent: ['Silent on license scope', 5],
+  };
+  const OUTPUT = {
+    'user-owns': ['User owns outputs', 0],
+    'provider-owns': ['Provider owns outputs', 1],
+    'shared-or-nonexclusive': ['Shared output rights', 2],
+    'license-to-use-only': ['Outputs licensed, not owned', 3],
+    'tier-dependent': ['Output rights vary by tier', 4],
+    'third-party-model-terms': ['Outputs follow model terms', 5],
+    silent: ['Outputs: ToS silent', 6],
+  };
+  const TAG_ORDER = ['perpetual', 'irrevocable', 'sublicensable', 'exclusive', 'transferable', 'royalty-free', 'worldwide', 'non-exclusive'];
+  const TAG_TEXT = {
+    perpetual: 'Perpetual', irrevocable: 'Irrevocable', sublicensable: 'Sublicensable',
+    exclusive: 'Exclusive', transferable: 'Transferable', 'royalty-free': 'Royalty-free',
+    worldwide: 'Worldwide', 'non-exclusive': 'Non-exclusive',
+  };
+  const r = row && row.rights;
+  if (!r) {
+    if (row && row.clientOnly) {
+      return {
+        main: 'Client-only tool', sub: 'Upstream model terms apply', tags: [], muted: false, filterKey: 'client-only',
+        title: 'Local / client-only surface: vendor content terms are not a hosted content license; upstream model provider terms apply.',
+        sortKey: '6|7',
+      };
+    }
+    return {
+      main: 'Not researched', sub: '', tags: [], muted: true, filterKey: 'not-researched',
+      title: 'ToS content and IP rights not researched for this profile',
+      sortKey: '7|7',
+    };
+  }
+  const scope = SCOPE[r.contentLicenseScope] || ['License scope not researched', 7];
+  const scopeKey = r.contentLicenseScope && Object.prototype.hasOwnProperty.call(SCOPE, r.contentLicenseScope) ? r.contentLicenseScope : 'not-researched';
+  const out = OUTPUT[r.outputOwnership] || ['', 7];
+  const tags = TAG_ORDER.filter((t) => Array.isArray(r.licenseModifiers) && r.licenseModifiers.includes(t)).map((t) => TAG_TEXT[t]);
+  const title = r.label ? r.label + (tags.length ? ' | Modifiers: ' + tags.join(', ') : '') : '';
+  return {
+    main: scope[0],
+    sub: out[0],
+    tags,
+    muted: r.contentLicenseScope === 'silent',
+    filterKey: scopeKey,
+    title,
+    sortKey: String(scope[1]) + '|' + String(out[1]),
+  };
+}
 
 const TRAINED_DEFAULTS = new Set(['on', 'permitted', 'tier-dependent', 'conflicting']);
 
@@ -307,6 +502,7 @@ const EVIDENCE_TITLE = {
   location: 'Location',
   compliance: 'Compliance',
   incidents: 'Incidents',
+  rights: 'Content & IP rights',
 };
 
 export const GAP_SEVERITY = {
@@ -321,6 +517,106 @@ export const LIST_TYPE_LABEL = {
   'on-request': { label: 'Available on request', cls: 'badge-guarded' },
   silent: { label: 'Not disclosed', cls: 'badge-unverified' },
 };
+
+export function subprocessorNoticeInfo(sp) {
+  sp = sp || {};
+  const s = String(sp.summary || '');
+  if (!s.trim()) return { label: '', sub: '', signature: '__none__' };
+  const words = { one: 1, two: 2, three: 3, four: 4, five: 5, six: 6, seven: 7, eight: 8, nine: 9, ten: 10, twelve: 12, fifteen: 15, twenty: 20, thirty: 30, forty: 40, sixty: 60, ninety: 90 };
+  const num = (w) => { const k = String(w).toLowerCase(); return words[k] !== undefined ? String(words[k]) : String(w); };
+  const make = (label, sub = '') => ({ label, sub, signature: label + '|' + sub });
+
+  // Non-current / future-effective regimes first so they never appear as active terms.
+  if (/future-effective/i.test(s)) {
+    const fm = s.match(/(\d+)[-\s]day\s+notice/i) || s.match(/at\s+least\s+(\d+)\s+days/i);
+    const label = fm ? num(fm[1]) + " days' notice (future DPA)" : 'Future-effective DPA only';
+    const sub = /excludes?\s+AI\s+model/i.test(s) ? 'Excludes AI model providers' : 'Not active yet';
+    return make(label, sub);
+  }
+  if (/not\s+presumed\s+active/i.test(s)) {
+    const fm = s.match(/(\d+)[-\s]day\s+notice/i);
+    return make(fm ? num(fm[1]) + " days' notice (DPA only)" : 'Contractual DPA notice', 'Not active by default');
+  }
+
+  // Multi-regime months + days (e.g., Azure 6 months ordinary vs 30 days AI).
+  const mm = s.match(/(\d+|six|twelve)\s+months?\s+for\s+([A-Za-z]+)\s+subprocessors?\s+and\s+(\d+)\s+(calendar\s+|business\s+)?days\s+for\s+([A-Za-z]+)\s+subprocessors?/i);
+  if (mm) {
+    const unit = mm[4] ? mm[4].trim().toLowerCase() + ' ' : '';
+    return make(num(mm[1]) + ' months (' + mm[2] + ') / ' + num(mm[3]) + ' ' + unit + 'days (' + mm[5] + ')');
+  }
+  const moOnly = s.match(/notice\s+(?:is\s+)?(?:of\s+)?(\d+|six|twelve)\s+months/i) || s.match(/(\d+|six|twelve)\s+months?['\s]+\s*notice/i);
+  if (moOnly) return make(num(moOnly[1]) + " months' notice");
+
+  // Business / working / calendar units first (never flatten these into plain days).
+  const unitRules = [
+    [/at\s+least\s+(\d+|ten)\s+(business|working|calendar)\s+days['’]?\s+(?:advance\s+)?notice/i, true],
+    [/(\d+|ten)\s+(business|working|calendar)\s+days['’]?\s+(?:advance\s+)?notice/i, false],
+  ];
+  for (const [re, least] of unitRules) {
+    const m = s.match(re);
+    if (!m) continue;
+    const label = (least ? 'At least ' : '') + num(m[1]) + ' ' + m[2].toLowerCase() + " days' notice";
+    return finish(label);
+  }
+
+  // Plain-day advance notice phrases (ordered, explicit alternatives with whitespace inside).
+  const plainRules = [
+    { re: /advance\s+(?:email\s+)?notice\s+at\s+least\s+(\d+)\s+days/i, least: true },
+    { re: /notice\s+(?:is\s+|of\s+)?at\s+least\s+(\d+)\s+days/i, least: true },
+    { re: /at\s+least\s+(\d+)\s+days['’]?\s+(?:advance\s+email\s+|advance\s+email|advance\s+|prior\s+)?notice/i, least: true },
+    { re: /(\d+)[-\s]days?\s+(?:advance\s+|change\s+)?notice/i, least: false },
+    { re: /(\d+)\s+days['’]\s+(?:advance\s+email\s+|prior\s+written\s+|advance\s+|prior\s+)?notice/i, least: false },
+    { re: /(\d+)\s+days\s+(?:advance\s+)?email\s+notice/i, least: false },
+    { re: /at\s+least\s+(\d+)\s+days\s+before\s+(?:engaging|a\s+new|an\s+additional|authorization|changes?)/i, least: true },
+  ];
+  for (const { re, least } of plainRules) {
+    const m = s.match(re);
+    if (!m) continue;
+    const label = (least ? 'At least ' : '') + num(m[1]) + " days' notice";
+    return finish(label);
+  }
+
+  // Fallbacks: unnumbered advance notice, objection-only windows, explicit none, or unstated.
+  const ob = s.match(/(\d+)[-\s]day\s+(?:written\s+)?objection\s+window/i)
+    || s.match(/objection\s+within\s+(\d+)\s+days/i)
+    || s.match(/within\s+(\d+)\s+days\s+to\s+object/i)
+    || s.match(/(\d+)\s+days\s+after\s+notice\s+to\s+object/i)
+    || s.match(/(\d+)\s+days\s+to\s+object/i)
+    || s.match(/(\d+)\s+days\s+to\s+approve/i);
+  if (ob) {
+    const n = num(ob[1]);
+    let sub;
+    if (/approve/i.test(ob[0])) sub = n + ' days to approve/reject';
+    else if (/to\s+object|objection\s+within/i.test(ob[0])) sub = 'Object within ' + n + ' days';
+    else sub = n + '-day objection window';
+    const label = /prior\s+notice|material\s+change\s+is\s+notified|change\s+is\s+notified/i.test(s) ? 'Notice stated (no day count)' : 'Advance window not stated';
+    return make(label, sub);
+  }
+  const isNeg = /does\s+not\s+(?:set|specify|give|publish|supply)[^.;]{0,60}notice|(?:\bno\b|\bnot\b|\bwithout\b)[^.;]{0,130}\b(?:change|advance)?[-\s]?notice\b|\bwithout\s+a\s+notice\s+period\b|\bno\s+(?:fixed\s+)?notice\b|Neither[^.]{0,60}notice|notice\s+period\b[^.]{0,30}not\s+(?:asserted|established)/i.test(s);
+  if (isNeg && !/promises\s+advance\s+notice/i.test(s)) {
+    return make('Not set in summary', '');
+  }
+  if (/\badvance[-\s]notice\b|\bchange[-\s]notice\b|\bchange\s+notice\b|\bsubprocessor\s+notice\b|\bnotice\s+period\b|\bnotice\s+(?:of|before|for)\s+(?:changes|additions|new\s+|a\s+new|subprocessor)|\bnotice\s+is\s+promised/i.test(s)) {
+    return make('No day count stated', 'No numeric window in summary');
+  }
+  return make('Not stated in summary', '');
+
+  function finish(label) {
+    let sub = '';
+    if (/urgent/i.test(s) && /\bbusiness\s+days\b/i.test(s)) {
+      const um = s.match(/(\d+)\s+business\s+days\s+after\s+the\s+fact/i) || s.match(/within\s+(\d+)\s+business\s+days\s+after/i);
+      if (um) sub = 'Urgent: ' + num(um[1]) + ' business days after';
+    }
+    if (/model\s+providers?\s+(?:are|is)\s+excluded/i.test(s)) sub = 'Model providers excluded';
+    const nexus = s.match(/Nexus\s+DPA\s+shortens[^.]{0,40}?(\d+)\s+days/i);
+    if (nexus) sub = 'Nexus DPA: ' + nexus[1] + ' days';
+    const wnb = s.match(/([A-Z&]+)\s+DPA\s+does\s+not\s+set\s+a\s+fixed\s+notice\s+period/i);
+    if (wnb) sub = wnb[1] + ' DPA: no fixed window';
+    if (/excluded\s+from\s+(?:that|the)\s+notice\s+and\s+objection|excludes\s+new\s+models/i.test(s) && !sub) sub = 'Exceptions apply';
+    if (/ordinary\s+unsigned\s+accounts/i.test(s) && !sub) sub = 'Not asserted for unsigned accounts';
+    return make(label, sub);
+  }
+}
 
 const FETCH_METHOD_LABEL = {
   'native-md': 'Native .md',
@@ -610,7 +906,8 @@ function subprocessorsSection(dossier) {
     const badge = LIST_TYPE_LABEL[sp.listType] ?? { label: sp.listType, cls: 'badge-unverified' };
     const metaParts = [];
     if (sp.count != null) metaParts.push(`${sp.count} listed`);
-    if (sp.noticeDays != null) metaParts.push(`${sp.noticeDays}-day notice`);
+    const noticeLabel = subprocessorNoticeInfo(sp).label;
+    if (noticeLabel) metaParts.push(noticeLabel);
     const metaText = metaParts.length ? `<span class="sp-meta">${escapeHtml(metaParts.join(' · '))}</span>` : '';
     const urlLink = sp.url
       ? ` <a class="source-link" href="${attr(sp.url)}" target="_blank" rel="noopener noreferrer">Official list ↗</a>`
@@ -1070,6 +1367,28 @@ export const CARD_JS = (id) => `<script>
 // Marks the contents-list link of the section the reader is in.
 const TOC_JS = `<script>
 (function () {
+  var root = document.documentElement;
+  var headerEl = document.querySelector('.header');
+  function syncOffset() {
+    var h = headerEl ? headerEl.offsetHeight : 62;
+    root.style.setProperty('--brief-anchor-offset', (h + 20) + 'px');
+    return h;
+  }
+  syncOffset();
+  if (window.ResizeObserver && headerEl) {
+    new ResizeObserver(function () { syncOffset(); }).observe(headerEl);
+  }
+  window.addEventListener('resize', syncOffset);
+  function alignHash() {
+    if (!window.location.hash) return;
+    var raw = window.location.hash.slice(1);
+    var id = raw;
+    try { id = decodeURIComponent(raw); } catch (e) { id = raw; }
+    var target = id ? document.getElementById(id) : '';
+    if (target) { syncOffset(); target.scrollIntoView({ block: 'start' }); }
+  }
+  window.addEventListener('load', alignHash);
+
   var links = Array.prototype.slice.call(document.querySelectorAll('.toc a'));
   if (!links.length || !('IntersectionObserver' in window)) return;
   var byId = {};
@@ -1077,9 +1396,10 @@ const TOC_JS = `<script>
   function mark(id) {
     links.forEach(function (a) { a.setAttribute('aria-current', byId[id] === a ? 'true' : 'false'); });
   }
+  var topBand = Math.max(72, syncOffset() - 12);
   var observer = new IntersectionObserver(function (entries) {
     entries.forEach(function (e) { if (e.isIntersecting) mark(e.target.id); });
-  }, { rootMargin: '-90px 0px -65% 0px' });
+  }, { rootMargin: '-' + topBand + 'px 0px -65% 0px' });
   Object.keys(byId).forEach(function (id) {
     var el = document.getElementById(id);
     if (el) observer.observe(el);
@@ -1219,6 +1539,7 @@ export const STYLE = `<style>
     .badge-high-risk { color: var(--high-risk-text); }
     .badge-unverified { color: var(--unverified-text); }
     .badge-api, .badge-consumer { color: var(--text-secondary); border-width: 1px; }
+    .brief-sub .badge-api, .brief-sub .badge-consumer { white-space: normal; overflow-wrap: anywhere; max-width: 100%; line-height: 1.4; text-align: left; }
     .badge-dossier { color: var(--accent); border-width: 1px; }
     .brief-sub .badge-rating { font-size: 12.5px; padding: 4px 10px; }
     .incident-flag { font-family: var(--font-mono); font-size: 10.5px; font-weight: 600; letter-spacing: .07em; text-transform: uppercase; color: var(--high-risk-text); cursor: help; white-space: nowrap; }
@@ -1244,7 +1565,7 @@ export const STYLE = `<style>
     .toc a:hover { color: var(--accent); }
     .toc a[aria-current="true"] { border-left-color: var(--accent); color: var(--text-primary); font-weight: 600; }
     .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
-    .cat-rail { padding-top: 18px; border-top: 1px solid var(--border); display: grid; gap: 10px; }
+    .cat-rail { padding-top: 18px; border-top: 1px solid var(--border); display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; min-width: 0; }
     .cat-rail .toc-title { margin-bottom: 0; }
     .cat-rail-count { font-weight: 400; opacity: .8; }
     .cat-jump { width: 100%; padding: 6px 8px; border: 1px solid var(--border); border-radius: var(--radius); background: var(--input-bg, var(--surface)); color: var(--text-primary); font-family: var(--font-mono); font-size: 11.5px; cursor: pointer; }
@@ -1297,7 +1618,7 @@ export const STYLE = `<style>
 
     .dossier-updated { font-family: var(--font-mono); font-size: 11px; color: var(--text-muted); text-transform: uppercase; letter-spacing: .06em; }
     .prose { padding-top: 14px; max-width: 68ch; overflow-wrap: anywhere; }
-    .evidence-topic { scroll-margin-top: 84px; overflow-wrap: anywhere; }
+    .evidence-topic { scroll-margin-top: var(--brief-anchor-offset, 84px); overflow-wrap: anywhere; }
     .policy-claim { margin: 20px 0; padding-left: 16px; border-left: 3px solid var(--accent); }
     .brief-section .policy-claim h3 { display: flex; flex-wrap: wrap; gap: 4px 16px; align-items: baseline; font: inherit; font-size: 18px; font-weight: 600; text-transform: none; letter-spacing: normal; color: var(--text-primary); }
     .policy-claim h3 span { font: 500 12px/1.5 var(--font-mono); color: var(--accent); }
@@ -1358,14 +1679,14 @@ export const STYLE = `<style>
     .col-nowrap { white-space: nowrap; }
 
     /* Sections: numbered serif headings over a heavy rule */
-    :is(.brief-section, .short-version, .dossier-summary) { margin-bottom: 40px; scroll-margin-top: 84px; }
+    :is(.brief-section, .short-version, .dossier-summary) { margin-bottom: 40px; scroll-margin-top: var(--brief-anchor-offset, 84px); }
     :is(.brief-section, .short-version, .dossier-summary) > h2, .section-head > h2 { font-family: var(--font-display); font-size: 24px; font-weight: 700; letter-spacing: -.01em; line-height: 1.2; display: flex; align-items: baseline; gap: 12px; }
     :is(.brief-section, .short-version, .dossier-summary) > h2::before, .section-head > h2::before { counter-increment: sec; content: counter(sec, decimal-leading-zero); font-family: var(--font-mono); font-size: 11px; font-weight: 500; color: var(--text-muted); letter-spacing: .06em; }
     :is(.brief-section, .short-version, .dossier-summary) > h2, .section-head { padding-bottom: 9px; border-bottom: 1.5px solid var(--rule-strong); }
     .section-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
     .brief-section h3 { font-family: var(--font-mono); font-size: 11px; font-weight: 500; text-transform: uppercase; letter-spacing: .07em; color: var(--text-muted); margin: 18px 0 6px; }
-    .field-label { font-size: 15px; font-weight: 600; color: var(--text-primary); margin-bottom: 4px; }
-    .field-detail { font-size: 14.5px; color: var(--text-secondary); line-height: 1.6; max-width: 72ch; }
+    .field-label { font-size: 15px; font-weight: 600; color: var(--text-primary); margin-bottom: 4px; overflow-wrap: anywhere; }
+    .field-detail { font-size: 14.5px; color: var(--text-secondary); line-height: 1.6; max-width: 72ch; overflow-wrap: anywhere; }
     .section-note { font-size: 13px; color: var(--text-muted); margin: 10px 0 4px; }
 
     /* Spec table: field name on the left, finding on the right */
@@ -1391,14 +1712,14 @@ export const STYLE = `<style>
     .exhibit blockquote { margin: 0; padding: 12px 14px 6px; border: 0; background: none; font-size: 15px; color: var(--text-primary); }
     .exhibit .evidence-meta, .exhibit .evidence-empty { padding: 0 14px 11px; }
     .exhibit .evidence-empty { padding-top: 12px; }
-    blockquote { margin: 0 0 4px; padding: 10px 14px; border-left: 3px solid var(--accent); background: var(--surface); border-radius: 0 var(--radius) var(--radius) 0; font-size: 14px; color: var(--text-secondary); line-height: 1.6; }
+    blockquote { margin: 0 0 4px; padding: 10px 14px; border-left: 3px solid var(--accent); background: var(--surface); border-radius: 0 var(--radius) var(--radius) 0; font-size: 14px; color: var(--text-secondary); line-height: 1.6; overflow-wrap: anywhere; }
     .evidence-meta { font-family: var(--font-mono); font-size: 11px; color: var(--text-muted); word-break: break-word; }
     .evidence-empty { font-size: 13px; color: var(--text-muted); font-style: italic; margin-bottom: 4px; }
 
     .source-link { color: var(--accent); font-size: 12px; text-decoration: none; word-break: break-word; }
     .source-link:hover { text-decoration: underline; }
 
-    .brief-notes { margin-bottom: 32px; padding: 12px 14px; background: var(--notes-bg); border: 1px solid var(--notes-border); border-radius: var(--radius); font-size: 13.5px; color: var(--notes-text); line-height: 1.55; }
+    .brief-notes { margin-bottom: 32px; padding: 12px 14px; background: var(--notes-bg); border: 1px solid var(--notes-border); border-radius: var(--radius); font-size: 13.5px; color: var(--notes-text); line-height: 1.55; overflow-wrap: anywhere; }
 
     .brief-meta { padding-top: 14px; border-top: 1.5px solid var(--rule-strong); font-size: 13px; color: var(--text-muted); display: grid; gap: 6px; }
     .brief-meta .links { display: flex; gap: 14px; flex-wrap: wrap; }
@@ -1466,7 +1787,8 @@ export const STYLE = `<style>
 
     @media (max-width: 900px) {
       .brief-grid { grid-template-columns: minmax(0, 1fr); gap: 20px; margin-top: 24px; }
-      .brief-rail { position: static; gap: 16px; }
+      .brief-rail { position: static; gap: 16px; grid-template-columns: minmax(0, 1fr); min-width: 0; }
+      .toc { min-width: 0; }
       .toc ol { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 4px; }
       .toc a { border: 1px solid var(--border); border-radius: var(--radius); padding: 4px 9px; white-space: nowrap; }
       .toc a[aria-current="true"] { border-color: var(--accent); }
@@ -1523,6 +1845,7 @@ function body(row, meta = {}, dossier = null) {
     ['short-version', 'Short version', shortVersionSection(dossier)],
     ['overview', 'Overview', dossierSummarySection(dossier)],
     ['details', 'Policy details', detailsSection(row)],
+    ['rights', 'Content & IP rights', rightsSection(row)],
     ['compliance', 'Compliance', complianceSection(row)],
     ['incidents', 'Incidents', incidentsSection(row)],
     ['matrix', 'Tier matrix', matrixSection(dossier)],
@@ -1632,6 +1955,7 @@ export function renderSitemap(providers, meta = {}) {
   const urls = [`  <url>\n    <loc>${escapeHtml(site)}/</loc>\n    <lastmod>${escapeHtml(rootLastmod)}</lastmod>\n    <changefreq>weekly</changefreq>\n    <priority>1.0</priority>\n  </url>`];
   urls.push(`  <url>\n    <loc>${escapeHtml(site)}/compare</loc>\n    <lastmod>${escapeHtml(rootLastmod)}</lastmod>\n    <changefreq>weekly</changefreq>\n    <priority>0.8</priority>\n  </url>`);
   urls.push(`  <url>\n    <loc>${escapeHtml(site)}/compare/chatgpt-vs-api</loc>\n    <lastmod>${escapeHtml(rootLastmod)}</lastmod>\n    <changefreq>weekly</changefreq>\n    <priority>0.7</priority>\n  </url>`);
+  urls.push(`  <url>\n    <loc>${escapeHtml(site)}/compare/custom</loc>\n    <lastmod>${escapeHtml(rootLastmod)}</lastmod>\n    <changefreq>weekly</changefreq>\n    <priority>0.7</priority>\n  </url>`);
   urls.push(`  <url>\n    <loc>${escapeHtml(site)}/api-docs</loc>\n    <lastmod>${escapeHtml(rootLastmod)}</lastmod>\n    <changefreq>monthly</changefreq>\n    <priority>0.5</priority>\n  </url>`);
   for (const p of providers) {
     urls.push(`  <url>\n    <loc>${escapeHtml(site)}/p/${escapeHtml(p.id)}</loc>\n    <lastmod>${escapeHtml(p.sourceDate || rootLastmod)}</lastmod>\n    <changefreq>monthly</changefreq>\n    <priority>0.6</priority>\n  </url>`);

@@ -89,11 +89,17 @@
             "description": "Rates the client alone assuming upstream zero retention is enabled."
           },
           "legacyCategory": {
-            "enum": ["us-frontier", "chinese"]
+            "enum": [
+              "us-frontier",
+              "chinese"
+            ]
           },
           "aliases": {
             "type": "array",
-            "items": { "type": "string", "minLength": 1 },
+            "items": {
+              "type": "string",
+              "minLength": 1
+            },
             "uniqueItems": true
           },
           "categoryLabel": {
@@ -363,7 +369,8 @@
                     "zdr",
                     "location",
                     "compliance",
-                    "incidents"
+                    "incidents",
+                    "rights"
                   ]
                 },
                 "url": {
@@ -378,6 +385,191 @@
                   "type": "string",
                   "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
                 }
+              }
+            }
+          },
+          "rights": {
+            "type": "object",
+            "description": "Content and IP rights from ToS. Missing group or subfield = not researched; silent = reviewed ToS does not address it.",
+            "required": [
+              "label",
+              "detail"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "label": {
+                "type": "string"
+              },
+              "detail": {
+                "type": "string"
+              },
+              "inputOwnership": {
+                "type": "string",
+                "enum": [
+                  "user-retains",
+                  "provider-claims",
+                  "tier-dependent",
+                  "third-party-model-terms",
+                  "silent"
+                ]
+              },
+              "outputOwnership": {
+                "type": "string",
+                "enum": [
+                  "user-owns",
+                  "provider-owns",
+                  "shared-or-nonexclusive",
+                  "license-to-use-only",
+                  "tier-dependent",
+                  "third-party-model-terms",
+                  "silent"
+                ]
+              },
+              "outputUniqueness": {
+                "type": "string",
+                "enum": [
+                  "non-unique-disclaimed",
+                  "silent"
+                ]
+              },
+              "contentLicenseScope": {
+                "type": "string",
+                "enum": [
+                  "service-only",
+                  "service-and-improvement",
+                  "business-purposes",
+                  "any-purpose",
+                  "tier-dependent",
+                  "silent"
+                ]
+              },
+              "contentLicenseTraining": {
+                "type": "string",
+                "enum": [
+                  "expressly-permitted",
+                  "excluded-from-license",
+                  "not-named",
+                  "tier-dependent",
+                  "silent"
+                ]
+              },
+              "licenseTerminationSurvival": {
+                "type": "string",
+                "enum": [
+                  "survives-termination",
+                  "partially-survives",
+                  "ends-on-termination",
+                  "not-stated",
+                  "silent"
+                ]
+              },
+              "optOutLicenseEffect": {
+                "type": "string",
+                "enum": [
+                  "prospective-only",
+                  "revokes-existing",
+                  "not-stated",
+                  "silent"
+                ]
+              },
+              "derivedDataRights": {
+                "type": "string",
+                "enum": [
+                  "broad-or-perpetual-aggregate-use",
+                  "restricted-or-service-only",
+                  "silent"
+                ]
+              },
+              "contentConfidentiality": {
+                "type": "string",
+                "enum": [
+                  "treated-as-confidential",
+                  "non-confidential-designated",
+                  "feedback-excluded",
+                  "silent"
+                ]
+              },
+              "thirdPartyContentSharing": {
+                "type": "string",
+                "enum": [
+                  "third-party-independent-use-or-training",
+                  "advertising-or-marketing-partners",
+                  "service-providers-only",
+                  "tier-dependent",
+                  "silent"
+                ]
+              },
+              "feedbackRights": {
+                "type": "string",
+                "enum": [
+                  "broad-license",
+                  "limited-or-no-rights",
+                  "treated-like-user-content",
+                  "silent"
+                ]
+              },
+              "ipIndemnity": {
+                "type": "string",
+                "enum": [
+                  "provider-to-user",
+                  "user-to-provider",
+                  "mutual",
+                  "tier-dependent",
+                  "silent"
+                ]
+              },
+              "licenseModifiers": {
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "enum": [
+                      "silent"
+                    ]
+                  },
+                  {
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "enum": [
+                        "perpetual",
+                        "irrevocable",
+                        "royalty-free",
+                        "transferable",
+                        "sublicensable",
+                        "worldwide",
+                        "non-exclusive",
+                        "exclusive"
+                      ]
+                    },
+                    "minItems": 1,
+                    "uniqueItems": true
+                  }
+                ],
+                "description": "\"silent\" = reviewed ToS does not address this; array = modifier/waiver tags present"
+              },
+              "waiversAndRights": {
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "enum": [
+                      "silent"
+                    ]
+                  },
+                  {
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "enum": [
+                        "moral-rights",
+                        "publicity-or-portrait-rights",
+                        "prior-review-or-approval"
+                      ]
+                    },
+                    "minItems": 1,
+                    "uniqueItems": true
+                  }
+                ],
+                "description": "\"silent\" = reviewed ToS does not address this; array = modifier/waiver tags present"
               }
             }
           }

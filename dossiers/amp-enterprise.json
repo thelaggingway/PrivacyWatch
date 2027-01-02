@@ -1,12 +1,12 @@
 {
   "providerId": "amp-enterprise",
-  "lastUpdated": "2026-12-29",
-  "summary": "The Enterprise workspace is Amp's strongest surface on the documents. The Terms state that Amp will not use, or permit a third party acting on its behalf to use, User Content to train models, and that training cannot be enabled for Enterprise workspaces; the Security Reference repeats that training can never be enabled on an Enterprise plan, paid or trial. Zero Data Retention is a contractual Enterprise entitlement for models and features the retention documentation lists as eligible, with Minimal Data Retention as the fallback; some models are not MDR-eligible either, and a workspace setting can restrict selection to ZDR-eligible models. Enterprise threads belong to the workspace, remain when a member leaves, and can be given a configured retention period on request. The Terms last updated 2026-12-18 incorporate a public Data Processing Addendum for all users, and Enterprise still lists MSA, DPA and custom terms. The Security Reference lists 17 subprocessors (Apple, Cloudflare and Modal added; Fireworks no longer listed) and marks some provider locations Global or EU while still reporting no China-based providers. The limits are that ZDR is not universal, MDR still carries safety, 30-day model, cached-token and legal exceptions, some models are not MDR-eligible, and the public documents do not state a default enterprise retention period. This surface is Clean; the non-Enterprise Hobby, Individual and Teams plans are recorded separately as amp and rated Guarded because they have no documented ZDR option and can enable training with Workspace Admin approval.",
+  "lastUpdated": "2027-01-02",
+  "summary": "The Enterprise workspace is Amp's strongest surface on the documents, and its Clean rating is unchanged after re-verifying the December 30, 2026 Terms. The Terms state that Amp will not use, or permit a third party acting on its behalf to use, User Content to train models, and that training cannot be enabled for Enterprise workspaces; the Security Reference repeats that training can never be enabled on an Enterprise plan, paid or trial. Because §8(e)(i) defines Orb Contents as User Content and excludes only §2(b), that no-training commitment also covers Orb Contents. Zero Data Retention is a contractual Enterprise entitlement for model inference through Amp-managed connections on models and features the retention documentation lists as eligible, with Minimal Data Retention as fallback; some models are not MDR-eligible either, a workspace setting can restrict selection to ZDR-eligible models, and even the Terms' ZDR definition carries safety/abuse (clause i) and legal (clause iv) exceptions. ZDR and MDR cover model inference only, not Amp's storage: the MDR page states it does not control thread storage, and new §8(e)(i) explicitly states §2(b) does not apply to Orb Contents (files, code, repositories, environment variables, credentials, processes and generated data in an Orb), which Amp and third-party orb infrastructure providers may copy, store, execute, snapshot and transmit to provide the Services. Enterprise threads belong to the workspace, remain when a member leaves, and can be given a configured retention period on request or a workspace retention setting (with member opt-outs where allowed and admin removal). Thread data is removed within 30 days after thread deletion. The public Data Processing Addendum (last updated December 21, 2026) is incorporated via Terms §6, applies automatically unless a separate signed DPA or Enterprise custom terms replace it, and under §10 and Annex 1 commits to deleting Customer Personal Data within 30 days after the Agreement ends, account or workspace deletion or written request (backups cleared in an unstated backup cycle). DPA §6.2–6.3 also set at least 10 business days' subprocessor notice with stated exceptions and objection rights (unresolved after 30 days allows termination of affected Services as sole remedy). Idle Amp-hosted orbs are deleted after 7 days without use (30 days for No Project threads) unless pinned while unarchived or on active automation, with Git work (up to 2 GB) and .amp/in/orb-backup/ (up to 2 GB on Amp-hosted orbs) restored into the next orb under a 10-minute idle-backup cap, and no numeric window published for residual deleted-orb copies or saved restore backups. Subprocessors number 17 on the dedicated Subprocessors page (updated December 22, 2026) and Security Reference; hosting is in the US with some provider locations Global or EU and none in China. This surface remains Clean; non-Enterprise Hobby, Individual and Teams remain separate as amp and rated Guarded.",
   "keyPoints": [
-    "Enterprise workspaces cannot enable training, paid or trial: Amp will not use User Content to train models.",
-    "Threads belong to the workspace, remain after a member leaves, and configurable thread retention is available on request.",
-    "Zero Data Retention covers eligible models and features; other requests fall back to Minimal Data Retention, and some models get neither.",
-    "The Terms now incorporate a public DPA; MSA, DPA and custom terms are available on Enterprise, with US hosting and some provider locations Global or EU."
+    "Enterprise workspaces cannot enable training by Amp or its agents, and Orb Contents are User Content covered by that bar.",
+    "Zero Data Retention covers eligible models and features via Amp-managed connections; it applies to model inference only.",
+    "Terms §8(e) excludes Orb Contents from ZDR and MDR: Amp and orb hosts may store and snapshot orb data to run orbs.",
+    "Public DPA sets 10-business-day subprocessor notice (with exceptions), objection rights and 30-day post-term deletion."
   ],
   "corporate": {
     "entity": "Amp Frontier Corporation",
@@ -24,45 +24,46 @@
       "url": "https://ampcode.com/terms",
       "role": "terms",
       "fetchMethod": "html",
-      "retrieved": "2026-12-29",
+      "retrieved": "2027-01-02",
       "status": "active",
-      "notes": "Last updated December 18, 2026 (the live page now prints the date). §6 incorporates a publicly linked Data Processing Addendum; §2(b) makes ZDR an Enterprise entitlement and defines MDR; §2(d) bars training in Enterprise workspaces, requires express opt-in elsewhere, and applies the provider account's training terms to BYOK and subscription inference; §2(c) excludes Sensitive Data and HIPAA."
+      "notes": "Last updated December 30, 2026. Line-level diff against December 18 confirms only the date header and new §8(e) changed; §2(a)–(d) and §8(b) unchanged. §2(b) Enterprise ZDR for eligible models/features on Amp-managed connections, MDR fallback, workspace ZDR-eligible model restriction setting, ZDR/MDR definitions (ZDR subject to clauses (i) safety and (iv) legal exceptions and provider terms); §2(d) Enterprise no-training; §8(e)(i) Orb Contents are User Content excluded from §2(b) with copy/store/execute/snapshot/transmit license for Amp and third-party orb hosts; §8(e)(ii)–(iii) idle deletion per docs, user saving responsibility, and credentials/liability terms. §6 incorporates the public DPA unless a separate signed DPA applies.",
+      "effectiveDate": "2026-12-30"
     },
     {
       "title": "Security Reference",
       "url": "https://ampcode.com/security",
       "role": "other",
       "fetchMethod": "html",
-      "retrieved": "2026-12-29",
+      "retrieved": "2027-01-02",
       "status": "active",
-      "notes": "Fetched with curl. Enterprise training can never be enabled; workspace training needs admin approval outside Enterprise; Enterprise threads remain with the workspace; 17 service providers including Apple, Cloudflare and Modal (Fireworks no longer listed); Baseten and Apple listed Global, Google Cloud US hosting plus Global Vertex/push, Modal US/EU, Namespace metadata Global; subprocessors page for changes; US infrastructure, no China-based providers."
+      "notes": "Re-verified January 2, 2027. Enterprise training can never be enabled (paid or trial); Enterprise threads owned by workspace and remain after member leaves/account deletion, deletable by thread/project/workspace or retention setting with member opt-outs where allowed (admins can see/remove opt-outs, which end when member leaves); 30-day removal after thread deletion; Orb Data (7/30-day idle deletion of Amp-hosted orbs, thread deletion deletes orb right away, self-hosted cleanup 3–30 days off by default, project snapshots reused at most 72 hours and not deleted once replaced until all derived orbs deleted); 17 providers listed and link to Subprocessors page; US/Global/EU locations, no China-based providers; SOC 2 Type II."
     },
     {
       "title": "Docs: Minimal Data Retention",
       "url": "https://ampcode.com/docs/enterprise/minimal-data-retention",
       "role": "retention",
       "fetchMethod": "html",
-      "retrieved": "2026-12-29",
+      "retrieved": "2027-01-02",
       "status": "active",
-      "notes": "Fetched with curl. MDR is the fallback when a model or feature is not ZDR-eligible; safety, 30-day model, cached-token and legal exceptions; MDR does not govern thread storage."
+      "notes": "Re-verified live January 2, 2027. MDR limits third-party model provider prompt/response retention to time needed to answer with safety, 30-day model, cached-token and legal exceptions; some models/features not MDR-eligible; states explicitly that MDR only covers data handled by third-party model providers during inference and does not control how Amp stores thread data."
     },
     {
       "title": "Docs: Pricing",
       "url": "https://ampcode.com/docs/pricing",
       "role": "catalog",
       "fetchMethod": "html",
-      "retrieved": "2026-12-29",
+      "retrieved": "2027-01-02",
       "status": "active",
-      "notes": "Fetched with curl. Enterprise includes SCIM, audit logs, minimal data retention, configurable thread retention on request, IP allowlisting and regional endpoints for BYOK providers; MSA, DPA and custom terms available."
+      "notes": "Re-verified live January 2, 2027. Enterprise includes SCIM, audit logs, minimal data retention, configurable thread retention on request, IP allowlisting and regional endpoints for BYOK providers; MSA, DPA and custom terms available."
     },
     {
       "title": "Pricing",
       "url": "https://ampcode.com/pricing",
       "role": "catalog",
       "fetchMethod": "html",
-      "retrieved": "2026-12-29",
+      "retrieved": "2027-01-02",
       "status": "active",
-      "notes": "Fetched with curl. Enterprise is custom-priced; Hobby, Individual and Teams use the Standard Terms only."
+      "notes": "Re-verified live January 2, 2027. Enterprise is custom-priced with MSA, DPA and custom terms; Hobby, Individual and Teams use the Standard Terms only."
     },
     {
       "title": "Privacy Policy",
@@ -70,9 +71,9 @@
       "role": "privacy",
       "fetchMethod": "html",
       "effectiveDate": "2026-12-27",
-      "retrieved": "2026-12-29",
+      "retrieved": "2027-01-02",
       "status": "active",
-      "notes": "Last updated December 27, 2026. Enterprise threads remain with the workspace when a user leaves or deletes an account; content is not shared with advertising partners."
+      "notes": "Last updated December 27, 2026. Enterprise threads remain with the workspace when a user leaves or deletes an account (§8 table repeats this and points to the Security page for submitted-content retention); account identifiers deleted within 30 days after account deletion subject to legal exceptions; content is not shared with advertising partners."
     },
     {
       "title": "Amp Trust Center",
@@ -101,25 +102,81 @@
       "retrieved": "2026-12-29",
       "status": "active",
       "notes": "Fetched with curl. Amp spun out of Sourcegraph as an independent company."
+    },
+    {
+      "fetchMethod": "html",
+      "retrieved": "2027-01-02",
+      "status": "active",
+      "title": "Amp Data Processing Addendum",
+      "url": "https://ampcode.com/terms/dpa",
+      "role": "dpa",
+      "effectiveDate": "2026-12-21",
+      "notes": "Last updated December 21, 2026. Applies automatically without signature unless a separate signed DPA applies (§14.1 order: SCCs/UK Addendum, DPA, Agreement; §14.3 keeps Order Date version for Enterprise Order Term unless Order Form provides otherwise). Covers Customer Personal Data (Personal Data in User Content) excluding Account Data and Usage Data. §6.2 at least 10 business days' subprocessor notice by list update and email (exceptions for existing-subprocessor models/features/integrations, customer-chosen new-subprocessor offerings identified in the Services, and urgent replacements notified within 10 business days post-change); §6.3 objection on reasonable data protection grounds to privacy@ampcode.com within notice period, 30-day unresolved discussion then termination of affected Services as sole and exclusive remedy. §10 and Annex 1: 30-day deletion after Agreement end, account/workspace deletion or written request (unless law requires further storage), backups deleted in ordinary backup cycle (length unstated), deletion certified on written request. §3.4 no training on Customer Personal Data unless enabled as permitted by Agreement; §2.5 customer-managed inference provider not a subprocessor."
+    },
+    {
+      "fetchMethod": "html",
+      "retrieved": "2027-01-02",
+      "status": "active",
+      "title": "Subprocessors",
+      "url": "https://ampcode.com/security/subprocessors",
+      "role": "subprocessors",
+      "effectiveDate": "2026-12-22",
+      "notes": "Last updated December 22, 2026. 17 subprocessors with purposes and locations matching the Security Reference table. Notes customer-connected integrations, BYOK model routing and third-party MCP servers are not Amp subprocessors; Subscribe to Updates links DPA §6 for notice rules, exceptions and objection rights."
+    },
+    {
+      "fetchMethod": "html",
+      "retrieved": "2027-01-02",
+      "status": "active",
+      "title": "Docs: Sizes & Costs — When an Orb Is Deleted and What Is Saved",
+      "url": "https://ampcode.com/docs/orbs/sizes-and-costs",
+      "role": "retention",
+      "notes": "Amp-hosted orbs deleted after 7 days without use (30 days for No Project threads) unless active message/agent work, orb runs, pinned while unarchived, or active automation. Backs up Git work up to 2 GB and, on Amp-hosted orbs only, .amp/in/orb-backup/ up to 2 GB (never from self-hosted orbs) for the next orb; deletes everything else on the disk. Idle-deletion backup capped at 10 minutes total (orb deleted without un-backed-up part after that); manual swap keeps the orb on backup failure."
+    },
+    {
+      "fetchMethod": "html",
+      "retrieved": "2027-01-02",
+      "status": "active",
+      "title": "Docs: Customizing Orbs — The Orb Lifecycle",
+      "url": "https://ampcode.com/docs/orbs/customizing",
+      "role": "retention",
+      "notes": "Project snapshots contain the repository and .agents/setup changes; snapshot matching checks shared configuration (workspace/project env vars and secrets and setup scripts) and thread environment/credentials are applied afterward. Snapshots on one base image build are reused for at most 72 hours (refreshes do not reset the clock); cached snapshots can be deleted in project settings or via CLI."
+    },
+    {
+      "fetchMethod": "html",
+      "retrieved": "2027-01-02",
+      "status": "active",
+      "title": "Docs: Self-Hosted Orbs",
+      "url": "https://ampcode.com/docs/orbs/self-hosted",
+      "role": "retention",
+      "notes": "Available on every plan including Enterprise. Compute, checkout, build output and saved orb disks stay on customer infrastructure; Amp stores tool outputs with the thread and repository Git work before swap or idle cleanup, never copying orb disks, gitignored files or .amp/in/orb-backup/. Archiving never sends delete. Idle Orb Cleanup is off by default, 3 to 30 days when enabled."
+    },
+    {
+      "fetchMethod": "html",
+      "retrieved": "2027-01-02",
+      "status": "active",
+      "title": "Docs: Handling Secrets",
+      "url": "https://ampcode.com/docs/orbs/handling-secrets",
+      "role": "other",
+      "notes": "Settings secrets are written in plain text to ~/.env (mode 0600) on orb start and masked in orb shell output. ~/.env is written after snapshot save and removed before snapshots so project snapshots never contain ~/.env, but .agents/setup receives workspace/project values and anything it writes to disk can enter snapshots; paused orb filesystems include ~/.env."
     }
   ],
   "matrix": [
     {
       "label": "Enterprise workspace",
       "processor": "Amp Frontier Corporation under an Enterprise Order Form, with Amp-managed GCP infrastructure and US model providers",
-      "training": "Never enabled by contract; Amp will not use, or permit a third party acting on its behalf to use, User Content for training.",
-      "retention": "Threads remain with the workspace; configurable retention on request; 30-day purge after deletion; ZDR for eligible models, otherwise MDR; some models are not MDR-eligible.",
-      "zdr": "ZDR for eligible models and features; access enterprise",
+      "training": "Never enabled by contract for Amp or third parties acting on its behalf; covers Orb Contents as User Content (§8(e)(i)).",
+      "retention": "Workspace threads remain with the workspace until deleted by thread/project/workspace or workspace retention setting (member opt-outs where allowed, removable by admins); 30-day purge after thread deletion and DPA §10 30-day deletion after contract end or written request. ZDR for eligible inference models, MDR otherwise (some models not MDR-eligible); Orb Contents excluded from §2(b).",
+      "zdr": "ZDR for eligible models and features on inference; Enterprise access. Not applicable to Orb Contents (§8(e)(i)).",
       "hipaa": "Not offered; Terms exclude PHI and disclaim Business Associate status",
-      "notes": "MSA, DPA and custom terms; the Terms also incorporate a public DPA for all users; SCIM, audit logs, IP allowlisting and regional BYOK endpoints. A workspace setting can restrict model selection to ZDR-eligible models.",
+      "notes": "MSA, DPA and custom terms; the Terms also incorporate the public DPA (last updated 2026-12-21 with 10-business-day subprocessor notice subject to exceptions, objection rights and 30-day post-term deletion). A workspace setting can restrict model selection to ZDR-eligible models. Terms §8(e) (2026-12-30) carves Orb Contents out of §2(b) without changing inference ZDR.",
       "sourceUrl": "https://ampcode.com/terms"
     },
     {
       "label": "Hobby, Individual and Teams",
       "processor": "Amp Frontier Corporation on the Standard Terms, with Amp-managed GCP infrastructure and US model providers",
       "training": "Off by default; express opt-in at Settings → Security, with Workspace Admin approval in a workspace.",
-      "retention": "Threads until thread or account deletion, then within 30 days; MDR inference; some models are not MDR-eligible; idle Amp-hosted orb filesystem deleted after 7 days without use (30 days for No Project threads unless pinned or active automation), self-hosted cleanup optional.",
-      "zdr": "None; MDR only",
+      "retention": "Threads until thread or account deletion, then within 30 days; idle Amp-hosted orbs deleted after 7 days without use (30 days for No Project threads) unless pinned while unarchived or on active automation, with partial Git and .amp/in/orb-backup/ restore.",
+      "zdr": "None for inference (MDR only); Orb Contents excluded from §2(b)",
       "hipaa": "Not offered; no BAA",
       "notes": "The comparison surface. No ZDR option and no contractual no-training clause beyond the express opt-in default.",
       "sourceUrl": "https://ampcode.com/security"
@@ -131,33 +188,61 @@
       "retention": "Governed by the provider's terms; not covered by Amp ZDR.",
       "zdr": "Not covered; provider terms apply",
       "hipaa": "Not covered by Amp; provider terms apply",
-      "notes": "Enterprise can get regional endpoints for BYOK providers, but retention and training follow the provider account.",
+      "notes": "Enterprise can get regional endpoints for BYOK providers, but retention and training follow the provider account. DPA §2.5 confirms a customer-managed provider is not Amp's subprocessor for that inference. Self-hosted or Enterprise-managed orb compute still runs under §8(e) for Orb Contents.",
       "sourceUrl": "https://ampcode.com/terms"
     },
     {
       "label": "Enterprise workspace threads",
       "processor": "Amp Server on Google Cloud Platform in the US",
       "training": "Not used for training.",
-      "retention": "Owned by the workspace; remain after a member leaves; deleted by thread, project, workspace or retention setting; within 30 days after thread deletion.",
+      "retention": "Owned by the workspace; remain after a member leaves or deletes their account; deleted by thread, project, workspace or retention setting (member opt-outs where allowed); removed within 30 days after thread deletion. DPA §10 and Annex 1 give 30-day deletion of Customer Personal Data after contract end, workspace deletion or written request (backups cleared in ordinary backup cycle, length unstated).",
       "zdr": "Not applicable to stored thread data; ZDR covers inference only.",
       "hipaa": "Not offered; PHI excluded",
-      "notes": "Admins can see and remove member retention opt-outs. When the enterprise contract ends, the customer can request deletion of all workspace threads and associated user data.",
+      "notes": "Admins can see and remove member retention opt-outs, which end when a member leaves. Thread attachments are stored as copies with the thread (separate from orb disk files) and follow thread deletion. Default undeleted retention period and backup-cycle length are not published.",
       "sourceUrl": "https://ampcode.com/security"
+    },
+    {
+      "label": "Enterprise Amp-hosted Orbs",
+      "processor": "Amp Frontier Corporation and its third-party orb infrastructure providers (including E2B and Modal) processing Orb Contents on Amp's behalf under §8(e)(i)",
+      "training": "Covered by Enterprise no-training: Orb Contents are User Content under §8(e)(i) and §2(d) bars training on User Content in Enterprise workspaces.",
+      "retention": "§8(e)(i) allows Amp and its service providers to copy, store, execute, snapshot and transmit Orb Contents as needed to provide the Services, and §8(e)(ii) gives no retention obligation beyond documentation or an Order Form. Idle Amp-hosted orbs are deleted after 7 days without use (30 days for No Project threads) unless pinned while unarchived or on active automation; deleting a thread deletes its orb right away. Git work (up to 2 GB) and .amp/in/orb-backup/ (up to 2 GB on Amp-hosted orbs) are saved for the next orb (10-minute backup cap on idle deletion) and the rest of the disk is deleted. Replaced project snapshots (reused at most 72 hours) cannot be deleted until all derived orbs are deleted. Residual deleted-orb copies and saved-backup lifetimes have no published numeric window.",
+      "zdr": "Not covered by ZDR or MDR: §8(e)(i) states Section 2(b) does not apply to Orb Contents.",
+      "hipaa": "Not offered; PHI excluded and not a Business Associate. §2(c) otherwise applies to Orb Contents including liability limitation.",
+      "notes": "Project snapshots exclude ~/.env itself, but .agents/setup files written to disk can be included, and paused orb filesystems include plain-text ~/.env. Users are responsible under §8(e)(iii) for saving Orb Contents they wish to keep and for credentials placed in Orbs.",
+      "sourceUrl": "https://ampcode.com/terms"
+    },
+    {
+      "label": "Enterprise Self-hosted Orbs",
+      "processor": "Customer infrastructure for orb compute and disks; Amp Frontier Corporation servers for agent loop, inference, thread data and pre-deletion Git saves",
+      "training": "Agent loop and model inference run on Amp (or customer-managed provider connections per BYOK terms); Amp's Enterprise no-training commitment applies to User Content.",
+      "retention": "Repository checkout, build output and saved orb disks stay on customer infrastructure. Amp stores tool outputs (read file contents, command output, diffs, attached files) with the thread. Archiving pauses only and never deletes an orb. Idle Orb Cleanup is optional (3–30 days, off by default); before swap or idle cleanup Amp stores repository Git work for the next orb and never copies the orb disk, gitignored files or .amp/in/orb-backup/.",
+      "zdr": "Inference ZDR on Enterprise-eligible models via Amp-managed connections; local orb disk is on customer infrastructure and Orb Contents are outside §2(b).",
+      "hipaa": "Not offered; Terms exclude PHI and disclaim Business Associate status.",
+      "notes": "Idle cleanup can be enabled per self-hosted provider with a 3-to-30-day inactivity threshold; users handle non-Git files in their own dispatch program if they need them kept beyond Git save.",
+      "sourceUrl": "https://ampcode.com/docs/orbs/self-hosted"
     }
   ],
   "contractGaps": [
     {
-      "topic": "ZDR eligibility is not universal",
+      "topic": "ZDR eligibility is not universal and ZDR itself has safety and legal exceptions",
       "severity": "gap",
-      "summary": "Enterprise ZDR applies only to models and features the retention documentation lists as eligible. Everything else falls back to Minimal Data Retention, and eligibility can change with provider terms. The public documents do not publish a per-model eligibility list; the product identifies exceptions only when the affected model or feature is enabled.",
+      "summary": "Enterprise ZDR applies to model inference through Amp-managed connections only for models and features the retention documentation lists as eligible; everything else falls back to MDR, and eligibility can change with provider terms. Even the Terms' ZDR definition is subject to safety and abuse monitoring data (clause i), legal/court/regulatory retention (clause iv), applicable legal requirements and provider terms in Amp's retention documentation. The public documents do not publish a per-model eligibility list.",
       "quote": "If Your use is pursuant to an Enterprise Subscription, then for model inference through provider connections managed by Amp, Amp applies Zero Data Retention for models and features that Amp’s then-current data retention documentation identifies as eligible for Zero Data Retention, and otherwise applies Minimal Data Retention.",
       "contractSource": "https://ampcode.com/terms",
       "docSource": "https://ampcode.com/docs/enterprise/minimal-data-retention"
     },
     {
+      "topic": "Orb Contents are explicitly excluded from ZDR and MDR under §8(e)",
+      "severity": "carve-out",
+      "summary": "Terms §8(e)(i), added 2026-12-30, states that Section 2(b) — the clause granting Enterprise ZDR and fallback MDR — does not apply to Orb Contents. Orb Contents include repository files, environment variables, credentials and anything generated in an Orb. Amp and its third-party orb infrastructure providers may copy, store, execute, snapshot and transmit them to provide the Services. Enterprise ZDR therefore protects eligible inference requests only, not the sandbox environment where agents execute code and hold secrets.",
+      "quote": "Files, code, repositories, environment variables, credentials, processes, and other data that You or the Services place in or generate within an Orb (“Orb Contents”) are User Content. The license in Section 2(a) includes the right for Amp and its service providers to copy, store, execute, snapshot, and transmit Orb Contents as needed to provide the Services. Amp may host Orbs using third-party infrastructure providers, which process Orb Contents on Amp’s behalf. Section 2(b) does not apply to Orb Contents.",
+      "contractSource": "https://ampcode.com/terms",
+      "docSource": "https://ampcode.com/docs/orbs/sizes-and-costs"
+    },
+    {
       "topic": "Non-ZDR Enterprise requests are not guaranteed MDR",
       "severity": "conflict",
-      "summary": "The Terms say an Enterprise request that is not ZDR-eligible 'otherwise applies Minimal Data Retention'. The MDR page says some models and features are not eligible for MDR and identifies those exceptions only when the affected model or feature is enabled. A workspace can avoid the gap by restricting model selection to ZDR-eligible models, but the default fallback is not a guarantee for every model.",
+      "summary": "The Terms say an Enterprise request that is not ZDR-eligible \"otherwise applies Minimal Data Retention\". The MDR page says some models and features are not eligible for MDR and identifies those exceptions only when the affected model or feature is enabled, and stresses that MDR limits third-party provider inference retention rather than guaranteeing zero retention. A workspace can avoid the model-eligibility gap by restricting selection to ZDR-eligible models, but the default fallback is not a guarantee for every model.",
       "quote": "Some models and features are not eligible for MDR. Amp identifies these exceptions where you enable the affected model or feature.",
       "contractSource": "https://ampcode.com/terms",
       "docSource": "https://ampcode.com/docs/enterprise/minimal-data-retention"
@@ -165,39 +250,57 @@
     {
       "topic": "MDR still carries safety, 30-day and legal exceptions",
       "severity": "carve-out",
-      "summary": "When an Enterprise request is not ZDR-eligible, MDR keeps ordinary prompts only for the time needed to answer, but providers may retain safety and abuse data, up to 30 days for some models, cached tokens and key-value tensors, and data required by law. MDR does not govern stored thread data.",
+      "summary": "When an Enterprise request is not ZDR-eligible, MDR keeps ordinary prompts only for the time needed to answer, but providers may retain safety and abuse data, up to 30 days for some models, cached tokens and key-value tensors, and data required by law. MDR does not govern stored thread data or Orb Contents.",
       "quote": "Under MDR, model providers retain ordinary prompts and responses only as long as needed to return a response.",
-      "contractSource": "https://ampcode.com/docs/enterprise/minimal-data-retention"
+      "contractSource": "https://ampcode.com/docs/enterprise/minimal-data-retention",
+      "docSource": "https://ampcode.com/docs/enterprise/minimal-data-retention"
     },
     {
-      "topic": "Enterprise thread retention defaults are not published",
+      "topic": "Orb post-deletion residuals and backup-cycle durations are not quantified",
       "severity": "undefined-term",
-      "summary": "Configurable thread retention is available on request, and workspace members can opt out where the workspace allows it. The public documents do not state a default period, how an opt-out interacts with an admin-set period, or what is deleted when an enterprise contract ends beyond a customer-requested deletion.",
+      "summary": "Section 8(e)(ii) states deleted Orb Contents may remain in the systems of Amp or its service providers \"for a limited period, as described in that documentation, before permanent removal\", yet the linked docs publish no numeric residual period for deleted or paused orb filesystems or for saved Git / .amp/in/orb-backup/ restore backups after a thread is deleted. Likewise, DPA §10 deletes Customer Personal Data in backups \"in the ordinary course of Amp's backup cycle\" without publishing the cycle length, and default undeleted workspace thread retention periods are not published beyond \"until deleted\".",
+      "quote": "Amp may delete an Orb, including its Orb Contents, after the period of inactivity stated in Amp’s then-current documentation. Deleted Orb Contents may remain in the systems of Amp or its service providers for a limited period, as described in that documentation, before permanent removal. Amp may, but is not required to, save and restore Orb Contents as described in that documentation. Except as stated in that documentation or an applicable Order Form, Amp has no obligation to retain any Orb or Orb Contents.",
+      "contractSource": "https://ampcode.com/terms",
+      "docSource": "https://ampcode.com/docs/orbs/sizes-and-costs"
+    },
+    {
+      "topic": "Paused orb filesystems include plain-text secrets, and §2(c) liability limits apply to Orb Contents",
+      "severity": "carve-out",
+      "summary": "Section 8(e)(iii) permits credentials needed to use Orbs despite §2(c)'s Sensitive Data prohibition, but otherwise applies §2(c) to Orb Contents including Amp's liability limitation, and places responsibility for saving Orb Contents and credentials on the customer. Settings secrets are written to ~/.env in plain text and saved in whole paused orb filesystems. Although ~/.env itself is kept out of project snapshots, setup scripts receive workspace and project environment values and anything they write to disk can be captured in a snapshot.",
+      "quote": "You are responsible for saving any Orb Contents You wish to keep to Your own repositories or systems; for any credentials, secrets, or access tokens You provide to an Orb and all actions taken with them; and for all activity in Your Orbs, including network connections made from them. Section 2(c) does not prohibit You from providing credentials to an Orb as needed to use the Services, but otherwise applies to Orb Contents, including its limitation of Amp’s liability.",
+      "contractSource": "https://ampcode.com/terms",
+      "docSource": "https://ampcode.com/docs/orbs/handling-secrets"
+    },
+    {
+      "topic": "Enterprise thread retention default period is not published",
+      "severity": "undefined-term",
+      "summary": "Configurable thread retention is available on request, and workspace members can opt out where the workspace allows it. The public documents state deletion methods (thread, project, workspace, or retention setting after the configured period) and the 30-day purge after deletion, but do not state a default time-based retention period for threads never deleted or a specific default numeric retention schedule.",
       "quote": "Configurable thread retention (on request)",
       "contractSource": "https://ampcode.com/docs/pricing",
       "docSource": "https://ampcode.com/security"
     },
     {
-      "topic": "BYOK and customer subscriptions bypass Enterprise ZDR",
+      "topic": "BYOK and customer subscriptions bypass Enterprise ZDR and subprocessor status",
       "severity": "carve-out",
-      "summary": "Model inference through a customer-managed account, key, endpoint or subscription follows that provider's training, retention and data controls. Enterprise can get regional endpoints, but Amp cannot enforce its ZDR or no-training terms on the provider account.",
+      "summary": "Model inference through a customer-managed account, key, endpoint or subscription follows that provider's training, retention and data controls. Enterprise can get regional endpoints, but Amp cannot enforce its ZDR or no-training terms on the provider account, and DPA §2.5 expressly provides that this provider is not Amp's subprocessor for that inference.",
       "quote": "Model inference through a Customer-managed provider account, API key, or endpoint, or through a Customer-provided subscription, is governed by the retention terms and settings of the applicable provider account.",
-      "contractSource": "https://ampcode.com/terms"
+      "contractSource": "https://ampcode.com/terms",
+      "docSource": "https://ampcode.com/terms/dpa"
     },
     {
-      "topic": "DPA is public, but subprocessor changes have no stated notice period",
-      "severity": "gap",
-      "summary": "The Terms now incorporate a Data Processing Addendum, publicly linked from the Agreement, and Enterprise still lists MSA, DPA and custom terms. The Security Reference names 17 service providers and points readers to a Subprocessors page for change notifications, but the fetched documents state no notice period, objection right or revision log, and that page was not retrieved in this audit.",
-      "quote": "For subprocessor change notifications, see our Subprocessors page.",
-      "contractSource": "https://ampcode.com/docs/pricing",
-      "docSource": "https://ampcode.com/security"
+      "topic": "Subprocessor notice has exceptions and a termination-only remedy",
+      "severity": "carve-out",
+      "summary": "The public DPA (last updated 2026-12-21) now provides at least 10 business days' notice of intended subprocessor additions or replacements (superseding the earlier unstated-notice-period gap), but exempts new models/features/integrations from existing subprocessors and customer-chosen offerings from a new subprocessor identified in the Services as offered by it, and allows urgent security/privacy/availability replacements to begin immediately with notice up to 10 business days after the change. Objection under §6.3 must rest on reasonable data protection grounds and be sent within the notice period; if unresolved within 30 days the customer's sole and exclusive remedy is terminating the affected Services on written notice. For Enterprise, DPA §14.3 keeps the version in effect on the Order Date for the Order Term unless the Order Form provides otherwise (and a separately signed DPA replaces the public DPA).",
+      "quote": "This notice period does not apply to a new model, feature, or integration from an existing Subprocessor, or to a model, feature, or integration from a new Subprocessor that Customer or its Users choose to use and that the Services identify as offered by that Subprocessor.",
+      "contractSource": "https://ampcode.com/terms/dpa",
+      "docSource": "https://ampcode.com/security/subprocessors"
     }
   ],
   "subprocessors": {
     "listType": "public",
-    "url": "https://ampcode.com/security",
+    "url": "https://ampcode.com/security/subprocessors",
     "count": 17,
-    "summary": "Seventeen providers are named on the Security Reference, with a separate Subprocessors page linked for change notifications. Google Cloud hosts ampcode.com and thread data in the US and offers Vertex AI globally; Anthropic, OpenAI, SpaceXAI, Meta and Bedrock provide US inference; Apple and Baseten are listed Global; Modal is US and EU; Namespace is US compute with Global tenant metadata; TypeSafe supplies the Jev classifier; E2B, Modal, Namespace and Pierre provide orbs, satellites and code storage; Cloudflare, LiveKit, Parallel, Slack, WorkOS, Stripe and Google Workspace cover communications, retrieval, authentication, billing and internal tools. Enterprise contracts do not publish a separate subprocessor notice period.",
+    "summary": "On Enterprise (and all other plans), seventeen providers are listed on the dedicated Subprocessors page (last updated December 22, 2026) and in the Security Reference infrastructure table. Google Cloud hosts ampcode.com and thread and attachment storage in the US and offers Vertex AI inference and push notifications globally; Anthropic, OpenAI, SpaceXAI, Meta and Bedrock provide US inference; Apple and Baseten are listed Global; Modal is US and EU; Namespace is US compute with Global tenant metadata; TypeSafe supplies the Jev classifier; E2B and Modal run ephemeral VMs and snapshots for Amp-hosted orbs and Pierre hosts repositories, plugins and thread diff snapshots via Code Storage; Cloudflare, LiveKit, Slack cover email, encrypted traffic relays, calls and Slack messages. Under DPA §6.2, Amp gives at least 10 business days' advance notice of intended subprocessor additions or replacements by updating the subprocessor list and emailing workspace owners/admins and individual account owners active in the prior 30 days (anyone can subscribe on the Subprocessors page). That notice period excludes new models, features or integrations from an existing subprocessor and customer-chosen offerings from a new subprocessor identified in the Services as offered by it; urgent security, privacy or availability replacements may start immediately with notice within 10 business days after the change (10-business-day objection window after that notice). Under §6.3, customers may object on reasonable data protection grounds by writing to privacy@ampcode.com within the notice period; if unresolved after 30 days of good-faith discussion, the customer may terminate the affected Services on written notice as its sole and exclusive remedy. The Subprocessors page notes that customer-connected integrations, BYOK model routing connections and third-party MCP servers are not Amp subprocessors (also DPA §2.5 for customer-managed model inference).",
     "namedVendors": [
       "Amazon Web Services (Bedrock)",
       "Anthropic",
@@ -269,6 +372,39 @@
     }
   ],
   "changelog": [
+    {
+      "date": "2027-01-02",
+      "title": "Dec 30 Terms §8(e) scopes ZDR to inference only as to Orbs; Dec 21 DPA adds notice and deletion terms",
+      "summary": "Re-verified Terms, Security Reference, MDR doc, DPA, Subprocessors page, Pricing and Orb docs from live primary pages on 2027-01-02. Terms changed from 2026-12-18 to 2026-12-30 only by adding §8(e) (Orbs) and updating the header date; §2(a)–(d) and §8(b) are unchanged. §8(e)(i) excludes Orb Contents from §2(b) ZDR/MDR and authorizes Amp and third-party orb providers to copy, store, execute, snapshot and transmit Orb Contents to provide the Services, while keeping them as User Content under §2(a) ownership and §2(d) Enterprise no-training. Clean rating is kept: Enterprise ZDR for eligible inference models and the training ban are unchanged, and Enterprise threads/orb storage were already retained until deletion rather than under inference ZDR. Documented orb idle deletion (7/30 days), 2 GB Git and 2 GB .amp/in/orb-backup/ caps, 10-minute idle backup cap, 72-hour project snapshot reuse and derived-orb gating, plain-text ~/.env in paused orb filesystems (excluded from snapshots themselves), and optional self-hosted idle cleanup (3–30 days, off by default, available on Enterprise). Re-verified public DPA (2026-12-21): §6.2 at least 10 business days' subprocessor notice and §6.3 objection right replace the prior \"no stated notice period\" gap (retained as a carve-out for exceptions and termination-only remedy); §10 and Annex 1 establish 30-day Customer Personal Data deletion after Agreement end, account/workspace deletion or written request (backups on unstated cycle). Subprocessors page (2026-12-22) confirms the same 17 vendors and DPA §6 notice/objection framework.",
+      "sourceUrl": "https://ampcode.com/terms",
+      "comparedTo": "2026-12-29",
+      "quotes": [
+        {
+          "label": "Terms header date",
+          "text": "*Last updated: December 30, 2026*"
+        },
+        {
+          "label": "Terms §8(e)(i), Orb Contents excluded from §2(b)",
+          "text": "Files, code, repositories, environment variables, credentials, processes, and other data that You or the Services place in or generate within an Orb (“Orb Contents”) are User Content. The license in Section 2(a) includes the right for Amp and its service providers to copy, store, execute, snapshot, and transmit Orb Contents as needed to provide the Services. Amp may host Orbs using third-party infrastructure providers, which process Orb Contents on Amp’s behalf. Section 2(b) does not apply to Orb Contents."
+        },
+        {
+          "label": "Terms §8(e)(iii), saving and credentials responsibility",
+          "text": "You are responsible for saving any Orb Contents You wish to keep to Your own repositories or systems; for any credentials, secrets, or access tokens You provide to an Orb and all actions taken with them; and for all activity in Your Orbs, including network connections made from them. Section 2(c) does not prohibit You from providing credentials to an Orb as needed to use the Services, but otherwise applies to Orb Contents, including its limitation of Amp’s liability."
+        },
+        {
+          "label": "MDR page, inference-only scope",
+          "text": "MDR only covers data handled by third-party model providers during inference (the process of generating a model response). It does not control how Amp stores thread data."
+        },
+        {
+          "label": "DPA §6.3, objection right",
+          "text": "Customer may object to a new Subprocessor on reasonable data protection grounds by writing to <privacy@ampcode.com> within the notice period. The parties will discuss Customer’s concerns in good faith. If the parties do not resolve the objection within 30 days, Customer may terminate the affected Services on written notice as its sole and exclusive remedy."
+        },
+        {
+          "label": "DPA §10, deletion",
+          "text": "After the Agreement ends, or when Customer deletes its account or workspace or asks Amp in writing to delete Customer Personal Data, Amp will delete Customer Personal Data within 30 days, unless applicable law requires further storage. Customer Personal Data in backups will be deleted in the ordinary course of Amp’s backup cycle and will remain protected by this DPA until deleted."
+        }
+      ]
+    },
     {
       "date": "2026-12-29",
       "title": "Terms incorporate a public DPA; Security Reference updates subprocessors and locations",

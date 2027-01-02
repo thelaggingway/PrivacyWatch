@@ -5,6 +5,32 @@
 // "silent" = we read the document and it does not address this.
 // A missing field = not researched yet. Never conflate the two.
 
+// Content & IP rights subfields (promoted from ToS rights synthesis). `silent` on a
+// subfield = reviewed ToS text does not address it; omitted subfield or omitted
+// `rights` group = not researched / ToS rights not readable. Tag-array subfields
+// (licenseModifiers, waiversAndRights) are "silent" or a non-empty unique tag list.
+export const LICENSE_MODIFIERS = ['perpetual', 'irrevocable', 'royalty-free', 'transferable', 'sublicensable', 'worldwide', 'non-exclusive', 'exclusive'];
+export const WAIVER_RIGHTS = ['moral-rights', 'publicity-or-portrait-rights', 'prior-review-or-approval'];
+
+export const RIGHTS_TAG_FIELDS = { licenseModifiers: LICENSE_MODIFIERS, waiversAndRights: WAIVER_RIGHTS };
+
+const RIGHTS_ENUM_VOCAB = {
+  inputOwnership: ['user-retains', 'provider-claims', 'tier-dependent', 'third-party-model-terms', 'silent'],
+  outputOwnership: ['user-owns', 'provider-owns', 'shared-or-nonexclusive', 'license-to-use-only', 'tier-dependent', 'third-party-model-terms', 'silent'],
+  outputUniqueness: ['non-unique-disclaimed', 'silent'],
+  contentLicenseScope: ['service-only', 'service-and-improvement', 'business-purposes', 'any-purpose', 'tier-dependent', 'silent'],
+  contentLicenseTraining: ['expressly-permitted', 'excluded-from-license', 'not-named', 'tier-dependent', 'silent'],
+  licenseTerminationSurvival: ['survives-termination', 'partially-survives', 'ends-on-termination', 'not-stated', 'silent'],
+  optOutLicenseEffect: ['prospective-only', 'revokes-existing', 'not-stated', 'silent'],
+  derivedDataRights: ['broad-or-perpetual-aggregate-use', 'restricted-or-service-only', 'silent'],
+  contentConfidentiality: ['treated-as-confidential', 'non-confidential-designated', 'feedback-excluded', 'silent'],
+  thirdPartyContentSharing: ['third-party-independent-use-or-training', 'advertising-or-marketing-partners', 'service-providers-only', 'tier-dependent', 'silent'],
+  feedbackRights: ['broad-license', 'limited-or-no-rights', 'treated-like-user-content', 'silent'],
+  ipIndemnity: ['provider-to-user', 'user-to-provider', 'mutual', 'tier-dependent', 'silent'],
+};
+
+export const RIGHTS_SUBFIELDS = [...Object.keys(RIGHTS_ENUM_VOCAB), ...Object.keys(RIGHTS_TAG_FIELDS)];
+
 export const VOCAB = {
   'training.default': ['off', 'on', 'permitted', 'opt-in', 'tier-dependent', 'silent', 'conflicting'],
   'training.optOut': ['setting', 'api-param', 'email', 'contract', 'not-needed', 'none', 'silent'],
@@ -14,9 +40,10 @@ export const VOCAB = {
   'compliance.soc2': ['type1', 'type2', 'none', 'silent'],
   'compliance.hipaaBaa': ['available', 'enterprise', 'none', 'silent'],
   'incidents.type': ['breach', 'regulatory', 'ban', 'allegation'],
+  ...Object.fromEntries(Object.entries(RIGHTS_ENUM_VOCAB).map(([k, vals]) => [`rights.${k}`, vals])),
 };
 
-export const EVIDENCE_FIELDS = ['training', 'retention', 'zdr', 'location', 'compliance', 'incidents'];
+export const EVIDENCE_FIELDS = ['training', 'retention', 'zdr', 'location', 'compliance', 'incidents', 'rights'];
 
 // Core fields that make a row "structured" for coverage reporting.
 const CORE = ['training.default', 'retention.kind', 'zdr.access', 'location.regions'];
@@ -46,6 +73,13 @@ function groupValues(p, field) {
     case 'zdr': return [p.zdr?.access];
     case 'location': return p.location?.regions ? [p.location.regions.length ? 'set' : 'silent'] : [];
     case 'compliance': return p.compliance ? Object.values(p.compliance) : [];
+    case 'rights': {
+      if (!p.rights || typeof p.rights !== 'object') return [];
+      const vals = RIGHTS_SUBFIELDS.map((k) => p.rights[k]).filter((v) => v !== undefined);
+      if (!vals.length) return [];
+      const nonSilent = vals.filter((v) => v !== 'silent' && !(Array.isArray(v) && v.length === 0));
+      return [nonSilent.length ? 'set' : 'silent'];
+    }
     default: return [];
   }
 }
@@ -63,6 +97,23 @@ export function validateV2(p) {
   if (p.compliance) {
     for (const k of Object.keys(p.compliance)) {
       if (!VOCAB[`compliance.${k}`]) err(`compliance.${k} is not a known field`);
+    }
+  }
+
+  if (p.rights !== undefined) {
+    const allowed = new Set(['label', 'detail', ...RIGHTS_SUBFIELDS]);
+    for (const k of Object.keys(p.rights)) {
+      if (!allowed.has(k)) err(`rights.${k} is not a known field`);
+    }
+    if (typeof p.rights.label !== 'string' || !p.rights.label.trim()) err('rights.label is required');
+    if (typeof p.rights.detail !== 'string' || !p.rights.detail.trim()) err('rights.detail is required');
+    for (const [k, tags] of Object.entries(RIGHTS_TAG_FIELDS)) {
+      const v = p.rights[k];
+      if (v === undefined) continue;
+      if (v === 'silent') continue;
+      if (!Array.isArray(v) || !v.length || new Set(v).size !== v.length || v.some((t) => !tags.includes(t))) {
+        err(`rights.${k} must be "silent" or a non-empty unique array from [${tags.join(', ')}]`);
+      }
     }
   }
 

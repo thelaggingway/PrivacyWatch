@@ -12,6 +12,7 @@ import { reviewed, evidenceTopics, evidenceCues } from './evidence.mjs';
 import {
   SITE, RATING, STYLE, THEME_SCRIPT, THEME_JS, FONTS, header,
   escapeHtml, plainEnglish, scopedDefaults, formatDate, jsonLd, GAP_SEVERITY, LIST_TYPE_LABEL,
+  RIGHTS_LABEL, rightsValueText, subprocessorNoticeInfo,
 } from './briefs.mjs';
 import { socialMeta, selectDirectoryCard, DEFAULT_DIRECTORY_CARD } from './social.mjs';
 import { rowSearchText } from './search-index.mjs';
@@ -614,6 +615,16 @@ export function renderBriefMarkdown(row, meta = {}, dossier = null) {
     if (f.detail) push(oneLine(f.detail));
   }
 
+  if (row.rights) {
+    section('Content & IP rights');
+    if (row.rights.label) push(`**${oneLine(row.rights.label)}**`, '');
+    if (row.rights.detail) push(oneLine(row.rights.detail), '');
+    for (const key of Object.keys(RIGHTS_LABEL)) {
+      if (row.rights[key] === undefined) continue;
+      push(`- **${RIGHTS_LABEL[key]}:** ${oneLine(rightsValueText(key, row.rights[key]))}`);
+    }
+  }
+
   if ((row.incidents ?? []).length) {
     section('Incidents');
     for (const i of row.incidents) push(`- ${i.date} · ${i.type}${i.confirmed ? ' (confirmed)' : ' (unconfirmed)'}: ${oneLine(i.summary)}${i.sourceUrl ? ` Source: ${i.sourceUrl}` : ''}`);
@@ -648,7 +659,8 @@ export function renderBriefMarkdown(row, meta = {}, dossier = null) {
   if (sp || dossier?.relays?.length) {
     section('Subprocessors');
     if (sp) {
-      const facts = [sp.listType && (LIST_TYPE_LABEL[sp.listType]?.label ?? sp.listType), sp.count != null && `${sp.count} listed`, sp.noticeDays != null && `${sp.noticeDays}-day notice`, sp.url].filter(Boolean);
+      const notice = subprocessorNoticeInfo(sp);
+      const facts = [sp.listType && (LIST_TYPE_LABEL[sp.listType]?.label ?? sp.listType), sp.count != null && `${sp.count} listed`, notice.label && (notice.sub ? `${notice.label} (${notice.sub})` : notice.label), sp.url].filter(Boolean);
       if (facts.length) push(facts.join(' · '), '');
       if (sp.summary) push(oneLine(sp.summary));
       if (sp.namedVendors?.length) push('', `Named vendors: ${sp.namedVendors.map(oneLine).join(', ')}`);

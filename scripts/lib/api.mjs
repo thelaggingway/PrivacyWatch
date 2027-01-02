@@ -1,7 +1,7 @@
 // Read-only API helpers shared by the /api/v1 Pages Function and the build.
 // Pure functions over providers.json rows; no I/O.
 
-import { VOCAB } from './v2-fields.mjs';
+import { VOCAB, RIGHTS_SUBFIELDS } from './v2-fields.mjs';
 
 export const API_BASE = '/api/v1';
 export const DATA_LICENSE = 'CC-BY-SA-4.0';
@@ -16,6 +16,11 @@ const ENUMS = {
   dpa: VOCAB['compliance.dpa'],
   soc2: VOCAB['compliance.soc2'],
   hipaaBaa: VOCAB['compliance.hipaaBaa'],
+  licenseScope: VOCAB['rights.contentLicenseScope'],
+  licenseTraining: VOCAB['rights.contentLicenseTraining'],
+  inputOwnership: VOCAB['rights.inputOwnership'],
+  outputOwnership: VOCAB['rights.outputOwnership'],
+  optOutLicenseEffect: VOCAB['rights.optOutLicenseEffect'],
   clientOnly: ['true', 'false'],
   incident: ['true', 'false'],
   fields: ['summary', 'full'],
@@ -31,9 +36,21 @@ const VALUE = {
   dpa: (p) => p.compliance?.dpa,
   soc2: (p) => p.compliance?.soc2,
   hipaaBaa: (p) => p.compliance?.hipaaBaa,
+  licenseScope: (p) => p.rights?.contentLicenseScope,
+  licenseTraining: (p) => p.rights?.contentLicenseTraining,
+  inputOwnership: (p) => p.rights?.inputOwnership,
+  outputOwnership: (p) => p.rights?.outputOwnership,
+  optOutLicenseEffect: (p) => p.rights?.optOutLicenseEffect,
   clientOnly: (p) => String(Boolean(p.clientOnly)),
   incident: (p) => String(Boolean(p.incident)),
 };
+
+function rightsValues(r) {
+  if (!r || typeof r !== 'object') return null;
+  const out = {};
+  for (const k of RIGHTS_SUBFIELDS) if (r[k] !== undefined) out[k] = r[k];
+  return out;
+}
 
 export function summarize(p) {
   return {
@@ -52,6 +69,7 @@ export function summarize(p) {
     zdr: p.zdr?.access ?? null,
     regions: p.location?.regions ?? [],
     compliance: p.compliance ?? null,
+    ...(p.rights ? { rights: rightsValues(p.rights) } : {}),
     sourceDate: p.sourceDate,
     url: `${API_BASE}/providers/${p.id}`,
     dossierUrl: `${API_BASE}/providers/${p.id}/dossier`,

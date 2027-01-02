@@ -85,6 +85,18 @@ test('plainEnglish phrases every VOCAB value without undefined/null', () => {
     'compliance.soc2': (v) => { const r = base(); r.compliance = { soc2: v }; return r; },
     'compliance.hipaaBaa': (v) => { const r = base(); r.compliance = { hipaaBaa: v }; return r; },
     'incidents.type': (v) => { const r = base(); r.incidents = [{ date: '2026-01', type: v, confirmed: true, summary: 's', sourceUrl: 'https://x.example/i' }]; return r; },
+    'rights.inputOwnership': (v) => { const r = base(); r.rights = { label: 'l', detail: 'd', inputOwnership: v }; return r; },
+    'rights.outputOwnership': (v) => { const r = base(); r.rights = { label: 'l', detail: 'd', outputOwnership: v }; return r; },
+    'rights.outputUniqueness': (v) => { const r = base(); r.rights = { label: 'l', detail: 'd', outputUniqueness: v }; return r; },
+    'rights.contentLicenseScope': (v) => { const r = base(); r.rights = { label: 'l', detail: 'd', contentLicenseScope: v }; return r; },
+    'rights.contentLicenseTraining': (v) => { const r = base(); r.rights = { label: 'l', detail: 'd', contentLicenseTraining: v }; return r; },
+    'rights.licenseTerminationSurvival': (v) => { const r = base(); r.rights = { label: 'l', detail: 'd', licenseTerminationSurvival: v }; return r; },
+    'rights.optOutLicenseEffect': (v) => { const r = base(); r.rights = { label: 'l', detail: 'd', optOutLicenseEffect: v }; return r; },
+    'rights.derivedDataRights': (v) => { const r = base(); r.rights = { label: 'l', detail: 'd', derivedDataRights: v }; return r; },
+    'rights.contentConfidentiality': (v) => { const r = base(); r.rights = { label: 'l', detail: 'd', contentConfidentiality: v }; return r; },
+    'rights.thirdPartyContentSharing': (v) => { const r = base(); r.rights = { label: 'l', detail: 'd', thirdPartyContentSharing: v }; return r; },
+    'rights.feedbackRights': (v) => { const r = base(); r.rights = { label: 'l', detail: 'd', feedbackRights: v }; return r; },
+    'rights.ipIndemnity': (v) => { const r = base(); r.rights = { label: 'l', detail: 'd', ipIndemnity: v }; return r; },
   };
   for (const [field, values] of Object.entries(VOCAB)) {
     assert.ok(builders[field], `no test builder for ${field}`);
@@ -160,7 +172,8 @@ test('sitemap lists the tracker root, /compare, the ChatGPT comparison, /api-doc
   assert.ok(locs.includes(`${SITE}/api-docs`));
   assert.ok(locs.includes(`${SITE}/compare`));
   assert.ok(locs.includes(`${SITE}/compare/chatgpt-vs-api`));
-  assert.equal(locs.length, 4 + rows.length);
+  assert.ok(locs.includes(`${SITE}/compare/custom`));
+  assert.equal(locs.length, 5 + rows.length);
   assert.equal(locs[0], `${SITE}/`);
   for (const row of rows) {
     assert.ok(locs.includes(`${SITE}/p/${row.id}`), `${row.id}: missing from sitemap`);
@@ -221,5 +234,35 @@ test('category breadcrumb links to filtered directory and category peers render 
   assert.ok(withoutPeers.includes('href="/?cat=sandboxes#directory">Sandboxes</a>'), 'breadcrumb link should render without peers');
   assert.ok(!withoutPeers.includes('class="cat-rail"'), 'category rail should not render when peers are absent');
   assert.ok(!withoutPeers.includes('class="cat-nav"'), 'bottom category nav should not render when peers are absent');
+});
+
+test('brief mobile rail CSS cannot stretch tracks past container and TOC anchors always resolve', () => {
+  const sample = renderBrief(rows.find((r) => r.id === 'amp'), meta);
+  assert.ok(sample.includes('.cat-rail { padding-top: 18px; border-top: 1px solid var(--border); display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; min-width: 0; }'), 'cat-rail explicit 1fr track');
+  assert.ok(sample.includes('.brief-rail { position: static; gap: 16px; grid-template-columns: minmax(0, 1fr); min-width: 0; }'), 'mobile brief-rail explicit 1fr track');
+  assert.ok(sample.includes('.toc { min-width: 0; }'), 'mobile toc min-width 0');
+  assert.ok(sample.includes('.brief-sub .badge-api, .brief-sub .badge-consumer { white-space: normal;'), 'long surface badges can wrap');
+  assert.ok(sample.includes('scroll-margin-top: var(--brief-anchor-offset, 84px);'), 'scroll margin tracks header offset variable');
+  const bqRule = sample.match(/\n {4}blockquote \{[^}]*\}/)[0];
+  assert.ok(bqRule.includes('overflow-wrap: anywhere;'), 'blockquote long tokens wrap');
+  const notesRule = sample.match(/\n {4}\.brief-notes \{[^}]*\}/)[0];
+  assert.ok(notesRule.includes('overflow-wrap: anywhere;'), 'brief notes long tokens wrap');
+
+  const dossiers = loadDossiers(root);
+  for (const row of rows) {
+    const peers = rows.filter((p) => p.category === row.category).map((p) => ({ id: p.id, name: p.name, surface: p.surface, rating: p.rating }));
+    const html = renderBrief(row, { ...meta, categoryPeers: peers }, dossiers.get(row.id));
+    const ids = new Set([...html.matchAll(/\bid="([^"]+)"/g)].map((m) => m[1]));
+    const tocHrefs = [...html.matchAll(/<nav class="toc"[\s\S]*?<\/nav>/g)].flatMap((b) => [...b[0].matchAll(/href="#([^"]+)"/g)].map((m) => m[1]));
+    assert.ok(tocHrefs.length > 0, `${row.id}: TOC rendered`);
+    for (const h of tocHrefs) assert.ok(ids.has(h), `${row.id}: TOC target #${h} exists`);
+    assert.equal(tocHrefs.includes('rights'), Boolean(row.rights), `${row.id}: rights TOC entry matches rights section`);
+    assert.equal(ids.has('rights'), Boolean(row.rights), `${row.id}: #rights section matches rights data`);
+  }
+
+  // Syntax-check all inline scripts on a rendered brief (including TOC_JS).
+  const inlineScripts = [...sample.matchAll(/<script>([\s\S]*?)<\/script>/g)].map((m) => m[1]).filter((s) => s.trim());
+  assert.ok(inlineScripts.some((s) => s.includes('--brief-anchor-offset') && s.includes('ResizeObserver')), 'dynamic header offset script present');
+  for (const s of inlineScripts) assert.doesNotThrow(() => new Function(s));
 });
 
