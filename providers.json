@@ -1,7 +1,7 @@
 {
   "meta": {
     "lastUpdated": "2027-01-02",
-    "version": "1.46.0",
+    "version": "1.46.1",
     "description": "The Fine Print — LLM data privacy, retention, and model training tracker",
     "maintainer": "WyrdWerk (github.com/thelaggingway/PrivacyWatch)",
     "license": "CC-BY-4.0",

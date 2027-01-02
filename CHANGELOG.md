@@ -3,6 +3,13 @@
 All policy changes, new providers, and corrections are logged here.
 Format: `[YYYY-MM-DD] Provider — what changed — source`
 
+## v1.46.1 — 2027-01-02
+
+UI-only patch (no provider data or rating changes; version bumped in `package.json` and `providers.json` `meta.version` so `/api/v1` metadata and OpenAPI match): adds a **frozen compact provider row** on `/compare/custom` and records standing table/mobile UI checks in `AGENTS.md`.
+
+- **Frozen compact provider row on `/compare/custom`:** below the full matrix header cards (which keep their plan dropdowns, brief links and verified dates at the top of the table) sits a compact `tr.cm-pin-head` strip showing only logo icon, provider name and surface/tier (`r.surface`, e.g. `API`, `ChatGPT`, `Enterprise workspace`) plus the row label `Provider`. While scrolling down the matrix it stays pinned flush beneath the sticky site header via `pinMatrixHead()` (`translateY` on the strip's cells measured from untransformed `tr.cm-full-head` bottom, anchored to live `.header` bottom, clamped above the matrix layout bottom and recomputed on scroll, resize, renders, view switches and `Show differences only` toggles). Because the strip lives inside the same `<table>` (`table-layout: fixed` + `<colgroup>`) and `.cm-table-wrap` scrolls it horizontally as part of the table, each frozen cell stays 1:1 aligned with its body column during both vertical page scroll and horizontal table scroll; the `Provider` label cell itself sticks horizontally at `left: 0` with higher `z-index` and an opaque `var(--surface)` background so rows never bleed through. Marked `aria-hidden="true"` and has no `data-cm-row-key`, so screen-reader column headers, `summarizeRows` counts and view/diff filtering are unaffected.
+- **`AGENTS.md` table & sticky-header checklist:** documented rules for frozen identity strips (minimal content, table-native alignment), `overflow-x: auto` vs vertical `sticky` pitfalls, real browser geometry assertions (`elementFromPoint`, column offset checks, 320px/390px `scrollWidth`), mobile implicit grid-track blowouts, sticky-header `scroll-margin-top` offsets, dark-mode button contrast, `agent-browser` sticky-bar click pitfalls, and scope-accurate retention labels on condensed summary cards.
+
 ## v1.46.0 — 2027-01-02
 
 Added public **Content & IP rights** fields (`rights`) across 148 profiles and a shareable **custom comparison sheet** (`/compare/custom`) built from existing data with zero new sourcing, plus an **Amp** ZDR/retention recheck from the December 30 Terms.

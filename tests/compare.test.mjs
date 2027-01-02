@@ -167,6 +167,11 @@ test('custom compare page emits valid social card, scripts and complete rights l
   assert.ok(page.includes('/compare/custom?ids=xai-grok-consumer,xai-api'), 'Grok app vs Grok API preset');
   assert.ok(page.includes('/compare/custom?ids=openai-chatgpt,openai-api,xai-grok-consumer,xai-api'), 'OpenAI + Grok app vs API preset');
   assert.ok(page.includes('<optgroup label=') || page.includes('optgroup'), 'optgroup markup in client script');
+  assert.ok(page.includes('<tr class="cm-pin-head" aria-hidden="true">') || page.includes('class="cm-pin-head" aria-hidden="true"'), 'compact frozen provider row markup');
+  assert.ok(page.includes('cm-full-head') && page.includes('pinMatrixHead'), 'pinMatrixHead wiring present');
+  const pinRowDecl = page.match(/var pinRow = '([^']+)'/);
+  assert.ok(pinRowDecl && !pinRowDecl[1].includes('data-cm-row-key'), 'frozen strip excluded from rowSignature/diff row keys');
+
   assert.ok(!page.includes('</script><script>'));
 
   const scripts = [...page.matchAll(/<script>([\s\S]*?)<\/script>/g)].map((m) => m[1]).filter((s) => s.trim());
@@ -176,6 +181,33 @@ test('custom compare page emits valid social card, scripts and complete rights l
     // Syntax check every inline script (throws on syntax error).
     new Function(code);
   }
+
+  // Deterministic scroll-position checks on serialized pinMatrixHead against stub DOM.
+  const clientSrc = scripts.find((s) => s.includes('function pinMatrixHead()'));
+  const fnMatch = clientSrc.match(/function pinMatrixHead\(\) \{[\s\S]*?\n  \}/);
+  assert.ok(fnMatch, 'pinMatrixHead function found in client script');
+  function pinTopAt(fullBottom, tableBottom, pinH, headerBottom) {
+    const cells = [{ style: {} }, { style: {} }, { style: {} }];
+    const pinRow = { children: cells, getBoundingClientRect: () => ({ height: pinH }) };
+    const fullRow = { getBoundingClientRect: () => ({ bottom: fullBottom }) };
+    const table = {
+      tHead: {},
+      getBoundingClientRect: () => ({ height: 2500, bottom: tableBottom }),
+      querySelector: (sel) => (sel.includes('cm-pin-head') ? pinRow : sel.includes('cm-full-head') ? fullRow : null),
+    };
+    const doc = {
+      getElementById: (id) => (id === 'cmMatrixHolder' ? { querySelector: () => table } : null),
+      querySelector: (sel) => (sel === '.header' ? { getBoundingClientRect: () => ({ bottom: headerBottom }) } : null),
+    };
+    new Function('document', `${fnMatch[0]}; pinMatrixHead();`)(doc);
+    const y = cells[0].style.transform === '' ? 0 : parseFloat(cells[0].style.transform.match(/-?[\d.]+/)[0]);
+    return { naturalTop: fullBottom, top: fullBottom + y };
+  }
+  assert.equal(pinTopAt(900, 3000, 46, 63).top, 900, 'natural position before pin threshold');
+  assert.equal(pinTopAt(-100, 2000, 46, 63).top, 63, 'pins flush at header bottom');
+  assert.equal(pinTopAt(-500, 100, 46, 63).top, 54, 'bottom clamp keeps strip bottom at table bottom');
+  assert.equal(pinTopAt(-500, 20, 46, 63).top, -26, 'scrolls away with table once table bottom passes');
+  assert.equal(pinTopAt(-139, 1800, 45, 140).top, 140, 'adapts to 140px mobile header');
   // Execute only the pure config assignment and verify label coverage.
   const cfgScript = scripts.find((s) => s.includes('window.__CM_CONFIG__ ='));
   new Function('window', cfgScript)(sandboxWindow);

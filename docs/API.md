@@ -37,7 +37,7 @@ Summary rows for all 156 provider surfaces, filtered in memory. Use this for com
 ```json
 {
   "meta": {
-    "version": "1.46.0",
+    "version": "1.46.1",
     "lastUpdated": "2027-01-02",
     "count": 12,
     "license": "CC-BY-SA-4.0"
@@ -128,7 +128,7 @@ Dataset version, licence, counts by rating and category, the exact filter vocabu
 
 ```json
 {
-  "version": "1.46.0",
+  "version": "1.46.1",
   "lastUpdated": "2027-01-02",
   "count": 156,
   "license": "CC-BY-SA-4.0",
