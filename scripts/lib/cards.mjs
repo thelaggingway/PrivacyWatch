@@ -160,7 +160,7 @@ const FONT_FACES = [
   ['IBM Plex Mono', 500, 'ibm-plex-mono-500.woff2'],
   ['IBM Plex Mono', 600, 'ibm-plex-mono-600.woff2'],
 ];
-const FONT_CSS = FONT_FACES.map(([family, weight, file]) => `@font-face{font-family:'${family}';font-weight:${weight};font-style:normal;src:url(/assets/fonts/${file}) format('woff2')}`).join('\n');
+export const FONT_CSS = FONT_FACES.map(([family, weight, file]) => `@font-face{font-family:'${family}';font-weight:${weight};font-style:normal;src:url(/assets/fonts/${file}) format('woff2')}`).join('\n');
 const SERIF = "Fraunces, Georgia, 'Times New Roman', serif";
 const SANS = "'Inter Tight', 'Helvetica Neue', Arial, system-ui, sans-serif";
 const MONO = "'IBM Plex Mono', ui-monospace, Menlo, Consolas, 'DejaVu Sans Mono', monospace";
@@ -206,7 +206,7 @@ li::before{content:"";position:absolute;left:.1em;top:.55em;width:.34em;height:.
 // site's fonts so Arial or Georgia still fit if a font fails to load: sans text
 // about 0.5em (Inter Tight is narrower), bold serif 0.58em, mono capitals 0.6em
 // plus letter spacing; CJK and full-width punctuation take a full em.
-function charWidth(ch, size, weight, family = 'sans') {
+export function charWidth(ch, size, weight, family = 'sans') {
   if (/[⺀-鿿가-힯＀-￯　-〿]/.test(ch)) return size;
   if (family === 'mono') return size * 0.69;
   if (family === 'serif') return size * (weight >= 600 ? 0.58 : 0.55);
@@ -451,13 +451,13 @@ ${footer(m, L)}${overflow}
 // The SVG the page draws onto a canvas for the PNG download. Chrome taints a
 // canvas for any SVG that contains a foreignObject, so this is the same card
 // built from SVG primitives and <text>, line-wrapped with the same estimates.
-function textWidth(text, size, weight, family = 'sans') {
+export function textWidth(text, size, weight, family = 'sans') {
   return [...text].reduce((w, ch) => w + charWidth(ch, size, weight, family), 0);
 }
 
 // Same greedy wrap as the browser: words keep their spaces; a word wider than
 // the line is broken between characters.
-function textLines(text, size, width, weight = 400, family = 'sans') {
+export function textLines(text, size, width, weight = 400, family = 'sans') {
   const out = [];
   let line = '';
   const push = () => { if (line) out.push(line); line = ''; };

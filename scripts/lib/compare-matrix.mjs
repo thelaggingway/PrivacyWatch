@@ -7,6 +7,8 @@ import { SITE, RATING, STYLE, THEME_SCRIPT, THEME_JS, FONTS, GAP_SEVERITY, LIST_
 import { socialMeta, DEFAULT_DIRECTORY_CARD } from './social.mjs';
 import { VOCAB } from './v2-fields.mjs';
 import { logoMap } from './logos.mjs';
+import { FONT_CSS } from './cards.mjs';
+import { compareCardScriptHeader } from './compare-card.mjs';
 
 export const MIN_COMPARE = 2;
 export const MAX_COMPARE = 6;
@@ -182,6 +184,7 @@ function buildConfig() {
       rightsEvidence: 'Rights summary & quotes',
     },
     logoSlugs: logoMap(),
+    cardFontCss: FONT_CSS,
     cues: {},
   };
 }
@@ -273,6 +276,21 @@ const CM_STYLE = `<style>
     .cm-gaps-col .gap-card blockquote { margin-top: 8px; font-size: 12px; }
     .cm-gaps-col .gap-list { display: grid; gap: 8px; list-style: none; padding: 0; margin: 0; }
     .cm-note { font-size: 12px; color: var(--text-muted); line-height: 1.5; margin-top: 8px; }
+    .cm-actions .cm-card-menu { margin-left: 0; position: relative; }
+    .cm-card-menu-list { min-width: 200px; }
+    .cm-card-menu-list .card-menu-item > span:first-child { white-space: nowrap; }
+    .cm-card-menu-list .card-menu-detail { white-space: nowrap; }
+    .cm-card-status { font-size: 12px; color: var(--text-secondary); line-height: 1.4; max-width: 100%; overflow-wrap: anywhere; }
+    .cm-fields-panel { margin-top: 14px; padding-top: 10px; border-top: 1px solid var(--border); font-size: 13px; }
+    .cm-fields-summary { cursor: pointer; font-weight: 600; color: var(--text-primary); padding: 4px 0; }
+    .cm-fields-summary span { font-weight: 400; color: var(--text-muted); margin-left: 4px; }
+    .cm-fields-actions { margin: 8px 0 10px; display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+    .cm-fields-reset { padding: 5px 10px; font-size: 12px; }
+    .cm-fields-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 5px 14px; min-width: 0; }
+    .cm-field-item { display: flex; align-items: baseline; gap: 7px; min-width: 0; padding: 3px 0; font-size: 12.5px; color: var(--text-primary); cursor: pointer; }
+    .cm-field-item input { flex: none; width: 14px; height: 14px; margin: 0; accent-color: var(--accent); cursor: pointer; }
+    .cm-field-name { min-width: 0; overflow-wrap: anywhere; }
+    .cm-field-meta { font-family: var(--font-mono); font-size: 10px; color: var(--text-muted); flex: none; }
     @media (max-width: 700px) {
       .cm-hero h1 { font-size: 29px; }
       .cm-label-col { width: 124px; }
@@ -294,6 +312,8 @@ function customCompareClient() {
     overflowNotice: false,
     view: 'full',
     diffOnly: false,
+    cardFields: null,
+    cardPanelKey: '',
     token: 0,
   };
 
@@ -692,6 +712,8 @@ function customCompareClient() {
     var sels = wrap.querySelectorAll('[data-cm-picker]');
     for (var si = 0; si < sels.length; si++) sels[si].value = state.selected[si];
     document.getElementById('cmAddBtn').disabled = state.selected.length >= cfg.maxCompare;
+    var cardToggle = document.getElementById('cmCardMenuToggle');
+    if (cardToggle) cardToggle.disabled = state.selected.length < cfg.minCompare;
   }
 
   function currentDossiers() {
@@ -740,6 +762,7 @@ function customCompareClient() {
     var holder = document.getElementById('cmMatrixHolder');
     var diffBar = document.getElementById('cmDiffBar');
     if (!holder || !diffBar) return;
+    renderCardFieldsPanel();
 
     var domRows = [].slice.call(holder.querySelectorAll('tr[data-cm-row-key]'));
     if (!domRows.length || !state.selected.length) {
@@ -791,6 +814,150 @@ function customCompareClient() {
     pinMatrixHead();
   }
 
+  function buildCardModel() {
+    var ids = state.selected.filter(function (id) { return Boolean(state.byId[id]); });
+    return compareCardModel({
+      rows: ids.map(function (id) { return state.byId[id]; }),
+      dossiers: ids.map(function (id) { return state.dossiers[id] || null; }),
+      view: state.view,
+      manualFields: state.cardFields,
+      cfg: cfg,
+    }, { summarizeRows: summarizeRows, noticeInfo: subprocessorNoticeInfo });
+  }
+
+  function renderCardFieldsPanel() {
+    var grid = document.getElementById('cmFieldsGrid');
+    var sumEl = document.getElementById('cmFieldsSummary');
+    var autoBtn = document.getElementById('cmFieldsAutoBtn');
+    if (!grid || !sumEl || !autoBtn) return;
+    var ids = state.selected.filter(function (id) { return Boolean(state.byId[id]); });
+    if (ids.length < cfg.minCompare) {
+      grid.innerHTML = '';
+      sumEl.textContent = 'select at least ' + cfg.minCompare + ' profiles first';
+      autoBtn.disabled = true;
+      state.cardPanelKey = '';
+      return;
+    }
+    var model = buildCardModel();
+    var rowObjs = ids.map(function (id) { return state.byId[id]; });
+    var dObjs = ids.map(function (id) { return state.dossiers[id] || null; });
+    var sumAll = summarizeRows(model.allViewKeys, rowObjs, dObjs, []);
+    var sharedSet = sumAll.identical;
+    var metaInfo = compareCardMeta();
+    var panelKey = model.view + '|' + ids.join(',') + '|' + sharedSet.join(',');
+
+    if (state.cardPanelKey !== panelKey) {
+      grid.innerHTML = model.allViewKeys.map(function (k) {
+        var isCore = metaInfo.core[model.view].indexOf(k) !== -1;
+        var tag = isCore ? 'core' : (sharedSet.indexOf(k) !== -1 ? 'same' : '');
+        return '<label class="cm-field-item"><input type="checkbox" data-cm-card-field="' + attr(k) + '"><span class="cm-field-name">' + esc(metaInfo.labels[k] || k) + '</span>' + (tag ? '<span class="cm-field-meta">' + tag + '</span>' : '') + '</label>';
+      }).join('');
+      state.cardPanelKey = panelKey;
+    }
+    var checkedKeys = Array.isArray(state.cardFields) ? state.cardFields : model.autoKeys;
+    var inputs = grid.querySelectorAll('input[data-cm-card-field]');
+    for (var i = 0; i < inputs.length; i++) {
+      var k = inputs[i].getAttribute('data-cm-card-field');
+      inputs[i].checked = checkedKeys.indexOf(k) !== -1;
+    }
+    if (Array.isArray(state.cardFields)) {
+      sumEl.textContent = state.cardFields.length + (state.cardFields.length === 1 ? ' field selected' : ' fields selected') + ' (custom)';
+      autoBtn.disabled = false;
+    } else {
+      sumEl.textContent = 'auto-highlighted for ' + model.viewLabel;
+      autoBtn.disabled = true;
+    }
+  }
+
+  function downloadCompareCard(shape) {
+    var toggle = document.getElementById('cmCardMenuToggle');
+    var statusEl = document.getElementById('cmCardStatus');
+    if (shape !== 'landscape' && shape !== 'portrait' && shape !== 'a4') return;
+    if (state.selected.length < cfg.minCompare) return;
+
+    function dataUrl(blob) {
+      return new Promise(function (resolve, reject) {
+        var reader = new FileReader();
+        reader.onload = function () { resolve(reader.result); };
+        reader.onerror = reject;
+        reader.readAsDataURL(blob);
+      });
+    }
+    function inlineFile(path) {
+      return fetch(path, { credentials: 'same-origin' })
+        .then(function (res) { if (!res.ok) throw new Error('HTTP ' + res.status); return res.blob(); })
+        .then(dataUrl)
+        .catch(function () { return path; });
+    }
+    function inlineAssets(svgText) {
+      var re = /(\/cards\/[^"]+\.png|\/assets\/fonts\/[\w.-]+\.woff2)/g;
+      var paths = (svgText.match(re) || []).filter(function (p, i, all) { return all.indexOf(p) === i; });
+      if (!paths.length) return Promise.resolve(new Blob([svgText], { type: 'image/svg+xml' }));
+      return Promise.all(paths.map(inlineFile)).then(function (urls) {
+        paths.forEach(function (p, i) { svgText = svgText.split(p).join(urls[i]); });
+        return new Blob([svgText], { type: 'image/svg+xml' });
+      });
+    }
+    function save(blob, filename) {
+      var url = URL.createObjectURL(blob);
+      var a = document.createElement('a');
+      a.href = url;
+      a.download = filename;
+      a.style.display = 'none';
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(function () { URL.revokeObjectURL(url); }, 4000);
+    }
+    function toPng(img, svgBlob) {
+      return new Promise(function (resolve, reject) {
+        var canvas = document.createElement('canvas');
+        canvas.width = img.naturalWidth * 2;
+        canvas.height = img.naturalHeight * 2;
+        var ctx = canvas.getContext('2d');
+        if (!ctx) { reject(new Error('no 2d context')); return; }
+        ctx.fillStyle = '#FBFAF7';
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+        ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+        try { canvas.toBlob(function (blob) { blob ? resolve(blob) : reject(new Error('toBlob failed')); }, 'image/png'); }
+        catch (err) { reject(err); }
+      }).catch(function () { return svgBlob; });
+    }
+
+    var model = buildCardModel();
+    var res = renderCompareCardSvg(model, shape);
+    var slug = state.selected.join('-').replace(/[^a-z0-9-]/gi, '').slice(0, 48);
+    var base = 'thefineprint-compare-' + slug + '-' + shape;
+    var pxLabel = shape === 'landscape' ? '2400×1260' : shape === 'portrait' ? '2160×2700' : '1588×2246';
+    toggle.setAttribute('aria-busy', 'true');
+    if (statusEl) statusEl.textContent = 'Building card image…';
+
+    inlineAssets(res.svg).then(function (svgBlob) {
+      return dataUrl(svgBlob).then(function (url) { return { blob: svgBlob, url: url }; });
+    }).then(function (pack) {
+      var img = new Image();
+      img.onload = function () {
+        toPng(img, pack.blob).then(function (outBlob) {
+          var isPng = outBlob.type === 'image/png';
+          save(outBlob, base + (isPng ? '.png' : '.svg'));
+          if (statusEl) {
+            statusEl.textContent = 'Downloaded ' + (isPng ? 'PNG (' + pxLabel + ')' : 'SVG') + ' with ' + res.keptKeys.length + ' fields' + (res.omittedLabels.length ? ' (' + res.omittedLabels.length + ' more noted on card)' : '') + '.';
+          }
+          toggle.removeAttribute('aria-busy');
+        });
+      };
+      img.onerror = function () {
+        save(pack.blob, base + '.svg');
+        if (statusEl) statusEl.textContent = 'Downloaded SVG card (browser PNG fallback).';
+        toggle.removeAttribute('aria-busy');
+      };
+      img.src = pack.url;
+    }).catch(function () {
+      toggle.removeAttribute('aria-busy');
+      if (statusEl) statusEl.textContent = 'Could not build card image. Try Copy share link instead.';
+    });
+  }
+
   function setStatusText() {
     var statusEl = document.getElementById('cmStatus');
     var msg = '';
@@ -819,6 +986,7 @@ function customCompareClient() {
       document.getElementById('cmDiffBar').style.display = 'none';
       setStatusText();
       syncUrl();
+      renderCardFieldsPanel();
       return;
     }
 
@@ -949,6 +1117,57 @@ function customCompareClient() {
 
     window.addEventListener('scroll', pinMatrixHead, { passive: true });
     window.addEventListener('resize', pinMatrixHead);
+
+    var cardToggle = document.getElementById('cmCardMenuToggle');
+    var cardMenu = document.getElementById('cmCardMenu');
+    var cardWrap = cardToggle && cardToggle.closest('.cm-card-menu');
+    function setCardMenuOpen(open) {
+      if (!cardToggle || !cardMenu) return;
+      cardToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+      cardMenu.hidden = !open;
+    }
+    if (cardToggle && cardMenu) {
+      cardToggle.addEventListener('click', function (e) {
+        e.stopPropagation();
+        setCardMenuOpen(cardMenu.hidden);
+      });
+      cardMenu.addEventListener('click', function (e) {
+        var item = e.target.closest('[data-cm-card-shape]');
+        if (!item) return;
+        setCardMenuOpen(false);
+        cardToggle.focus();
+        downloadCompareCard(item.getAttribute('data-cm-card-shape'));
+      });
+      document.addEventListener('click', function (e) {
+        if (cardWrap && !cardWrap.contains(e.target)) setCardMenuOpen(false);
+      });
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && !cardMenu.hidden) { setCardMenuOpen(false); cardToggle.focus(); }
+      });
+    }
+
+    var fieldsGrid = document.getElementById('cmFieldsGrid');
+    if (fieldsGrid) {
+      fieldsGrid.addEventListener('change', function (e) {
+        var inp = e.target.closest('input[data-cm-card-field]');
+        if (!inp) return;
+        var checked = {};
+        var onInputs = fieldsGrid.querySelectorAll('input[data-cm-card-field]:checked');
+        for (var ci = 0; ci < onInputs.length; ci++) checked[onInputs[ci].getAttribute('data-cm-card-field')] = true;
+        var model = buildCardModel();
+        var ordered = model.allViewKeys.filter(function (k) { return checked[k]; });
+        if (!ordered.length) { inp.checked = true; return; }
+        state.cardFields = ordered;
+        renderCardFieldsPanel();
+      });
+    }
+    var autoBtn = document.getElementById('cmFieldsAutoBtn');
+    if (autoBtn) {
+      autoBtn.addEventListener('click', function () {
+        state.cardFields = null;
+        renderCardFieldsPanel();
+      });
+    }
   }
 
   async function start() {
@@ -1021,7 +1240,19 @@ ${header('Compare')}
     <div class="cm-actions">
       <button type="button" class="cm-btn" id="cmAddBtn">+ Add profile</button>
       <button type="button" class="cm-btn cm-btn-primary" id="cmCopyBtn">Copy share link</button>
+      <div class="card-menu cm-card-menu">
+        <button type="button" class="card-menu-toggle" id="cmCardMenuToggle" aria-haspopup="true" aria-expanded="false" aria-controls="cmCardMenu" aria-label="Download comparison image">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/></svg>
+          Download image
+        </button>
+        <div class="card-menu-list cm-card-menu-list" id="cmCardMenu" role="menu" aria-label="Comparison card shape" hidden>
+          <button type="button" class="card-menu-item" role="menuitem" data-cm-card-shape="landscape"><span>Landscape</span><span class="card-menu-detail">1200 × 630</span></button>
+          <button type="button" class="card-menu-item" role="menuitem" data-cm-card-shape="portrait"><span>Portrait</span><span class="card-menu-detail">1080 × 1350</span></button>
+          <button type="button" class="card-menu-item" role="menuitem" data-cm-card-shape="a4"><span>A4</span><span class="card-menu-detail">794 × 1123</span></button>
+        </div>
+      </div>
       <a class="cm-btn" href="/compare">Tick on comparison table →</a>
+      <span id="cmCardStatus" class="cm-card-status" role="status" aria-live="polite"></span>
     </div>
     <div class="cm-presets">
       <span>Try a preset:</span>
@@ -1034,6 +1265,14 @@ ${header('Compare')}
       <a href="/compare/custom?ids=amp,amp-enterprise">Amp Hobby/Teams vs Amp Enterprise</a>
       <span class="cm-muted">(up to ${MAX_COMPARE} per sheet)</span>
     </div>
+    <details class="cm-fields-panel" id="cmFieldsPanel">
+      <summary class="cm-fields-summary">Card image fields:<span id="cmFieldsSummary">auto-highlighted for this view</span></summary>
+      <p class="cm-note">Choose rows for the downloaded image card. Cards keep scoped retention labels and a summary-only notice, and list any fields that do not fit under <em>Also on live sheet</em>. Ticking here never changes the live matrix rows.</p>
+      <div class="cm-fields-actions">
+        <button type="button" class="cm-btn cm-fields-reset" id="cmFieldsAutoBtn">Reset to auto-highlight</button>
+      </div>
+      <div class="cm-fields-grid" id="cmFieldsGrid"></div>
+    </details>
   </section>
 
   <div class="cm-view-bar" id="cmViewBar" role="group" aria-label="Comparison matrix view">
@@ -1073,6 +1312,7 @@ ${THEME_JS}
 <script>window.__CM_CONFIG__ = ${jsonLd(cfg)};</script>
 <script>
 var subprocessorNoticeInfo = ${subprocessorNoticeInfo.toString()};
+${compareCardScriptHeader()}
 var rowSignature = ${rowSignature.toString()};
 var summarizeRows = ${summarizeRows.toString()};
 ;(${customCompareClient.toString()})();
