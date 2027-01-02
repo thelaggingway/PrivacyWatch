@@ -1367,6 +1367,28 @@ export const CARD_JS = (id) => `<script>
 // Marks the contents-list link of the section the reader is in.
 const TOC_JS = `<script>
 (function () {
+  var root = document.documentElement;
+  var headerEl = document.querySelector('.header');
+  function syncOffset() {
+    var h = headerEl ? headerEl.offsetHeight : 62;
+    root.style.setProperty('--brief-anchor-offset', (h + 20) + 'px');
+    return h;
+  }
+  syncOffset();
+  if (window.ResizeObserver && headerEl) {
+    new ResizeObserver(function () { syncOffset(); }).observe(headerEl);
+  }
+  window.addEventListener('resize', syncOffset);
+  function alignHash() {
+    if (!window.location.hash) return;
+    var raw = window.location.hash.slice(1);
+    var id = raw;
+    try { id = decodeURIComponent(raw); } catch (e) { id = raw; }
+    var target = id ? document.getElementById(id) : '';
+    if (target) { syncOffset(); target.scrollIntoView({ block: 'start' }); }
+  }
+  window.addEventListener('load', alignHash);
+
   var links = Array.prototype.slice.call(document.querySelectorAll('.toc a'));
   if (!links.length || !('IntersectionObserver' in window)) return;
   var byId = {};
@@ -1374,9 +1396,10 @@ const TOC_JS = `<script>
   function mark(id) {
     links.forEach(function (a) { a.setAttribute('aria-current', byId[id] === a ? 'true' : 'false'); });
   }
+  var topBand = Math.max(72, syncOffset() - 12);
   var observer = new IntersectionObserver(function (entries) {
     entries.forEach(function (e) { if (e.isIntersecting) mark(e.target.id); });
-  }, { rootMargin: '-90px 0px -65% 0px' });
+  }, { rootMargin: '-' + topBand + 'px 0px -65% 0px' });
   Object.keys(byId).forEach(function (id) {
     var el = document.getElementById(id);
     if (el) observer.observe(el);
@@ -1516,6 +1539,7 @@ export const STYLE = `<style>
     .badge-high-risk { color: var(--high-risk-text); }
     .badge-unverified { color: var(--unverified-text); }
     .badge-api, .badge-consumer { color: var(--text-secondary); border-width: 1px; }
+    .brief-sub .badge-api, .brief-sub .badge-consumer { white-space: normal; overflow-wrap: anywhere; max-width: 100%; line-height: 1.4; text-align: left; }
     .badge-dossier { color: var(--accent); border-width: 1px; }
     .brief-sub .badge-rating { font-size: 12.5px; padding: 4px 10px; }
     .incident-flag { font-family: var(--font-mono); font-size: 10.5px; font-weight: 600; letter-spacing: .07em; text-transform: uppercase; color: var(--high-risk-text); cursor: help; white-space: nowrap; }
@@ -1541,7 +1565,7 @@ export const STYLE = `<style>
     .toc a:hover { color: var(--accent); }
     .toc a[aria-current="true"] { border-left-color: var(--accent); color: var(--text-primary); font-weight: 600; }
     .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
-    .cat-rail { padding-top: 18px; border-top: 1px solid var(--border); display: grid; gap: 10px; }
+    .cat-rail { padding-top: 18px; border-top: 1px solid var(--border); display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; min-width: 0; }
     .cat-rail .toc-title { margin-bottom: 0; }
     .cat-rail-count { font-weight: 400; opacity: .8; }
     .cat-jump { width: 100%; padding: 6px 8px; border: 1px solid var(--border); border-radius: var(--radius); background: var(--input-bg, var(--surface)); color: var(--text-primary); font-family: var(--font-mono); font-size: 11.5px; cursor: pointer; }
@@ -1594,7 +1618,7 @@ export const STYLE = `<style>
 
     .dossier-updated { font-family: var(--font-mono); font-size: 11px; color: var(--text-muted); text-transform: uppercase; letter-spacing: .06em; }
     .prose { padding-top: 14px; max-width: 68ch; overflow-wrap: anywhere; }
-    .evidence-topic { scroll-margin-top: 84px; overflow-wrap: anywhere; }
+    .evidence-topic { scroll-margin-top: var(--brief-anchor-offset, 84px); overflow-wrap: anywhere; }
     .policy-claim { margin: 20px 0; padding-left: 16px; border-left: 3px solid var(--accent); }
     .brief-section .policy-claim h3 { display: flex; flex-wrap: wrap; gap: 4px 16px; align-items: baseline; font: inherit; font-size: 18px; font-weight: 600; text-transform: none; letter-spacing: normal; color: var(--text-primary); }
     .policy-claim h3 span { font: 500 12px/1.5 var(--font-mono); color: var(--accent); }
@@ -1655,14 +1679,14 @@ export const STYLE = `<style>
     .col-nowrap { white-space: nowrap; }
 
     /* Sections: numbered serif headings over a heavy rule */
-    :is(.brief-section, .short-version, .dossier-summary) { margin-bottom: 40px; scroll-margin-top: 84px; }
+    :is(.brief-section, .short-version, .dossier-summary) { margin-bottom: 40px; scroll-margin-top: var(--brief-anchor-offset, 84px); }
     :is(.brief-section, .short-version, .dossier-summary) > h2, .section-head > h2 { font-family: var(--font-display); font-size: 24px; font-weight: 700; letter-spacing: -.01em; line-height: 1.2; display: flex; align-items: baseline; gap: 12px; }
     :is(.brief-section, .short-version, .dossier-summary) > h2::before, .section-head > h2::before { counter-increment: sec; content: counter(sec, decimal-leading-zero); font-family: var(--font-mono); font-size: 11px; font-weight: 500; color: var(--text-muted); letter-spacing: .06em; }
     :is(.brief-section, .short-version, .dossier-summary) > h2, .section-head { padding-bottom: 9px; border-bottom: 1.5px solid var(--rule-strong); }
     .section-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
     .brief-section h3 { font-family: var(--font-mono); font-size: 11px; font-weight: 500; text-transform: uppercase; letter-spacing: .07em; color: var(--text-muted); margin: 18px 0 6px; }
-    .field-label { font-size: 15px; font-weight: 600; color: var(--text-primary); margin-bottom: 4px; }
-    .field-detail { font-size: 14.5px; color: var(--text-secondary); line-height: 1.6; max-width: 72ch; }
+    .field-label { font-size: 15px; font-weight: 600; color: var(--text-primary); margin-bottom: 4px; overflow-wrap: anywhere; }
+    .field-detail { font-size: 14.5px; color: var(--text-secondary); line-height: 1.6; max-width: 72ch; overflow-wrap: anywhere; }
     .section-note { font-size: 13px; color: var(--text-muted); margin: 10px 0 4px; }
 
     /* Spec table: field name on the left, finding on the right */
@@ -1688,14 +1712,14 @@ export const STYLE = `<style>
     .exhibit blockquote { margin: 0; padding: 12px 14px 6px; border: 0; background: none; font-size: 15px; color: var(--text-primary); }
     .exhibit .evidence-meta, .exhibit .evidence-empty { padding: 0 14px 11px; }
     .exhibit .evidence-empty { padding-top: 12px; }
-    blockquote { margin: 0 0 4px; padding: 10px 14px; border-left: 3px solid var(--accent); background: var(--surface); border-radius: 0 var(--radius) var(--radius) 0; font-size: 14px; color: var(--text-secondary); line-height: 1.6; }
+    blockquote { margin: 0 0 4px; padding: 10px 14px; border-left: 3px solid var(--accent); background: var(--surface); border-radius: 0 var(--radius) var(--radius) 0; font-size: 14px; color: var(--text-secondary); line-height: 1.6; overflow-wrap: anywhere; }
     .evidence-meta { font-family: var(--font-mono); font-size: 11px; color: var(--text-muted); word-break: break-word; }
     .evidence-empty { font-size: 13px; color: var(--text-muted); font-style: italic; margin-bottom: 4px; }
 
     .source-link { color: var(--accent); font-size: 12px; text-decoration: none; word-break: break-word; }
     .source-link:hover { text-decoration: underline; }
 
-    .brief-notes { margin-bottom: 32px; padding: 12px 14px; background: var(--notes-bg); border: 1px solid var(--notes-border); border-radius: var(--radius); font-size: 13.5px; color: var(--notes-text); line-height: 1.55; }
+    .brief-notes { margin-bottom: 32px; padding: 12px 14px; background: var(--notes-bg); border: 1px solid var(--notes-border); border-radius: var(--radius); font-size: 13.5px; color: var(--notes-text); line-height: 1.55; overflow-wrap: anywhere; }
 
     .brief-meta { padding-top: 14px; border-top: 1.5px solid var(--rule-strong); font-size: 13px; color: var(--text-muted); display: grid; gap: 6px; }
     .brief-meta .links { display: flex; gap: 14px; flex-wrap: wrap; }
@@ -1763,7 +1787,8 @@ export const STYLE = `<style>
 
     @media (max-width: 900px) {
       .brief-grid { grid-template-columns: minmax(0, 1fr); gap: 20px; margin-top: 24px; }
-      .brief-rail { position: static; gap: 16px; }
+      .brief-rail { position: static; gap: 16px; grid-template-columns: minmax(0, 1fr); min-width: 0; }
+      .toc { min-width: 0; }
       .toc ol { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 4px; }
       .toc a { border: 1px solid var(--border); border-radius: var(--radius); padding: 4px 9px; white-space: nowrap; }
       .toc a[aria-current="true"] { border-color: var(--accent); }
