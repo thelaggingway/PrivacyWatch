@@ -861,7 +861,7 @@ function customCompareClient() {
       inputs[i].checked = checkedKeys.indexOf(k) !== -1;
     }
     if (Array.isArray(state.cardFields)) {
-      sumEl.textContent = state.cardFields.length + ' fields selected (custom)';
+      sumEl.textContent = state.cardFields.length + (state.cardFields.length === 1 ? ' field selected' : ' fields selected') + ' (custom)';
       autoBtn.disabled = false;
     } else {
       sumEl.textContent = 'auto-highlighted for ' + model.viewLabel;
